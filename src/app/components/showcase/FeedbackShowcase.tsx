@@ -21,6 +21,7 @@ import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
+import { ChipDeEstado } from "../ui/chip-de-estado";
 import { ChipFiltravel, GrupoDeChips } from "../ui/chip-filtravel";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
@@ -204,10 +205,10 @@ function TituloDaLista({ titulo, componente }: { titulo: string; componente: str
 const badgeVariants = [
   { label: { en: "Default", pt: "Padrão" },  cls: "bg-muted text-foreground border-border" },
   { label: { en: "Primary", pt: "Primário" },  cls: "bg-[var(--primary-suave)] text-primary-text border-primary/20" },
-  { label: { en: "Success", pt: "Sucesso" },  cls: "bg-success/10 text-success border-success/20" },
+  { label: { en: "Success", pt: "Sucesso" },  cls: "bg-success/10 text-success-text border-success/20" },
   { label: { en: "Warning", pt: "Aviso" },  cls: "bg-warning/10 text-warning-text border-warning/20" },
   { label: { en: "Error", pt: "Erro" },    cls: "bg-[var(--error-muted)] text-error-text border-error/20" },
-  { label: { en: "Info", pt: "Info" },     cls: "bg-info/10 text-info border-info/20" },
+  { label: { en: "Info", pt: "Info" },     cls: "bg-info/10 text-info-text border-info/20" },
 ];
 
 const chipVariants = [
@@ -490,16 +491,13 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
 
         <SubSection title={t("Badges", "Badges")}>
           <ShowcaseCard>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {badgeVariants.map(b => (
                 <span key={b.label.en} className={`inline-flex items-center px-2 py-1 rounded-sm text-label font-semibold border ${b.cls}`}>
                   {bi(b.label)}
                 </span>
               ))}
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-label font-semibold border bg-[var(--primary-suave)] text-primary-text border-primary/20">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                {t("Live", "Ao vivo")}
-              </span>
+              <ChipDeEstado tom="sucesso" aoVivo>{t("Live", "Ao vivo")}</ChipDeEstado>
               <span className="inline-flex items-center px-2 py-1 rounded-full text-caption font-bold bg-primary text-primary-foreground">
                 42
               </span>

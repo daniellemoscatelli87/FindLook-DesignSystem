@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Nov 2026", kind: "Updated", title: pt("\"No ar\": etiqueta com a bolinha piscando"),
+    desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: \"A tag no ar está fora de padrão. Onde 'no ar' aparecer ele tem que vir no formato de tag com a bolinha piscando.\" O ChipDeEstado ganha aoVivo (mesma API do DS Dani Moscatelli): uma bolinha na cor do tom antes do texto (8 px), com um halo que pulsa (animate-ping); com \"menos movimento\", o halo some e a bolinha fica parada. A bolinha é aria-hidden: quem diz o estado é o texto. \"No ar\" = tom=\"sucesso\" aoVivo; \"Fora do ar\" = chip neutro, sem bolinha. O resto do chip não muda. Documentado em Chips e estados › Chip de estado, com exemplo ao vivo e faça/não faça. O badge \"Ao vivo\" de Feedback › Badges (tinha uma bolinha parada feita à mão) passa a ser esse chip. Na mesma linha, os badges de exemplo Sucesso e Info passam ao texto --success-text e --info-text (estavam em 4,1:1; agora passam de 4,5:1, como no DS Dani Moscatelli)."),
+    page: "chips-e-estados", anchor: "chip-de-estado-no-ar",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Contorno e secundário viram um botão só"),
     desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: \"Acho que o botão contorno e o secundário podem virar um único botão.\" O Button tem um botão secundário só, o Secundário (contorno): use variant=\"secondary\"; variant=\"outline\" continua funcionando como apelido do mesmo desenho (borda --input, fundo transparente, hover cinza), para nada quebrar nos produtos. Hierarquia: principal preenchido em pink para a única ação principal; secundário de contorno para as outras; ghost para ações terciárias; link para navegação de baixa ênfase; o contorno pink fica para uma ação secundária que pede destaque da marca. A página Botões mostra o secundário uma vez só (sem \"Contorno\" e \"Secundário\" separados), e a tabela de hierarquia de ações (Usabilidade) e o catálogo foram atualizados."),
     page: "buttons",
