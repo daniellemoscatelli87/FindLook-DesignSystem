@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 130,
     "componentesExportados": 470,
-    "templatesEPadroesSoEmDemonstracao": 87,
+    "templatesEPadroesSoEmDemonstracao": 88,
     "secoesComMarcacaoAMao": 52,
     "tokens": 187,
     "paginas": 37,
@@ -9372,13 +9372,14 @@
         {
           "nome": "LinhaDeLista",
           "tipo": "componente",
-          "linha": 59,
+          "linha": 76,
           "descricao": "",
           "props": [
             "as",
             "inicio",
             "titulo",
             "descricao",
+            "linhasDaDescricao",
             "fim",
             "quebraAcoes",
             "alinharAcoesAbaixo",
@@ -17131,6 +17132,30 @@
       ],
       "usaComponentes": [
         "Badge"
+      ],
+      "elementosFeitosAMao": 2
+    },
+    {
+      "nome": "ListaDescricaoLonga",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/RegraDasLinhas.tsx",
+      "linha": 192,
+      "descricao": "",
+      "pagina": "data",
+      "paginaRotulo": "Exibição de dados",
+      "onde": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "linhas-colunas",
+          "titulo": "Linhas com tags e ações",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 505
+        }
+      ],
+      "usaComponentes": [
+        "Badge",
+        "LinhaDeLista"
       ],
       "elementosFeitosAMao": 2
     },

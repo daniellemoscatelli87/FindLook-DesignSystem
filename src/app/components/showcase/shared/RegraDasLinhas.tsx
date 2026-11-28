@@ -50,7 +50,7 @@ function Tag({ estado }: { estado: Estado }) {
 const lixeira = "flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /** Moldura com a largura de um celular (360 px), para mostrar a linha como ela fica no telefone. */
-function Celular({ tipo, legenda, children }: { tipo: "certo" | "errado"; legenda: string; children: React.ReactNode }) {
+function Celular({ tipo, legenda, titulo, children }: { tipo: "certo" | "errado"; legenda: string; titulo?: string; children: React.ReactNode }) {
   const { t } = useI18n();
   const certo = tipo === "certo";
   return (
@@ -64,7 +64,7 @@ function Celular({ tipo, legenda, children }: { tipo: "certo" | "errado"; legend
       </figcaption>
       <div className="w-full max-w-[22.5rem] overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-4 py-2">
-          <span className="text-label font-semibold text-foreground">{t("Tasks", "Tarefas")}</span>
+          <span className="text-label font-semibold text-foreground">{titulo ?? t("Tasks", "Tarefas")}</span>
           <span className="text-caption text-muted-foreground">360 px</span>
         </div>
         {children}
@@ -170,12 +170,50 @@ function ListaAoLado() {
   );
 }
 
+/** Regra 4 (28/11/2026): descrição longa limitada a 2 linhas, com reticências. Nomes e textos fictícios. */
+const LONGAS: { id: number; titulo: Bi; texto: Bi; data: Bi }[] = [
+  {
+    id: 1,
+    titulo: { en: "Ana Souza (fictitious)", pt: "Ana Souza (fictício)" },
+    texto: {
+      en: "Studio Exemplo · My main area is business development and growth, connecting sales strategy, marketing and data analysis to find opportunities, create demand and drive results.",
+      pt: "Estúdio Exemplo · Minha principal área é desenvolvimento de negócios e crescimento, conectando estratégia comercial, marketing e análise de dados para identificar oportunidades, gerar demanda e impulsionar resultados.",
+    },
+    data: { en: "Nov 14", pt: "14 de nov." },
+  },
+  {
+    id: 2,
+    titulo: { en: "Bruno Lima (fictitious)", pt: "Bruno Lima (fictício)" },
+    texto: { en: "Product Design", pt: "Product Design" },
+    data: { en: "Oct 28", pt: "28 de out." },
+  },
+];
+
+function ListaDescricaoLonga() {
+  const { t, bi } = useI18n();
+  return (
+    <ul className="divide-y divide-border" aria-label={t("Applications (example)", "Candidaturas (exemplo)")}>
+      {LONGAS.map(i => (
+        <LinhaDeLista
+          key={i.id}
+          as="li"
+          interativa
+          titulo={bi(i.titulo)}
+          descricao={bi(i.texto)}
+          fim={<><Badge variant="outline" className="h-6 rounded-full bg-card px-2">{t("Seen", "Vista")}</Badge><span className="text-body-sm text-muted-foreground">{bi(i.data)}</span></>}
+        />
+      ))}
+    </ul>
+  );
+}
+
 const codigo = `<ul className="divide-y divide-border">
   <LinhaDeLista
     as="li"
     inicio={<Checkbox aria-label="Selecionar" />}
     titulo="Revisar os textos da página inicial"
     descricao="Conferir os títulos e o botão principal."
+    /* padrão: a descrição mostra até 2 linhas e termina em reticências; linhasDaDescricao="todas" mostra tudo */
     fim={<><Badge variant="outline">Em andamento</Badge><BotaoExcluir /></>}
     /* padrão quebraAcoes="estreito": no celular, tags e ações descem para baixo de todo o texto.
        quebraAcoes={false} as mantém ao lado; quebraAcoes as põe sempre abaixo. */
@@ -197,6 +235,11 @@ export function RegraDasLinhas() {
         <p className="mt-1">{t(
           "The hover background (--row-hover) is painted on the whole row, including the leading controls (checkbox, avatar) and the trailing tags and actions, with border-radius 0. The only exception is a row that is itself a standalone card: it keeps the card's radius. The selected or checked row has the same shape. Inner controls (checkbox, trash, menu) may keep their own small hover, but the row hover is never a rounded-sm box around part of the row. Keyboard focus on the row: an inset outline, no radius.",
           "O fundo do hover (--row-hover) pinta a linha inteira, incluindo os controles do início (caixa de seleção, avatar) e as tags e ações do fim, com border-radius 0. A única exceção é a linha que é um card sozinho: ela mantém o raio do card. A linha selecionada ou marcada tem a mesma forma. Os controles internos (caixa de seleção, lixeira, menu) podem ter o hover pequeno deles, mas o hover da linha nunca é uma caixa arredondada em volta de parte da linha. Foco do teclado na linha: contorno por dentro, sem cantos.",
+        )}</p>
+        <p className="mt-3 font-semibold text-foreground">{t("4. The description shows at most 2 lines and ends with an ellipsis (product owner's decision, 28/11/2026).", "4. A descrição mostra no máximo 2 linhas e termina em reticências (decisão da dona do produto, 28/11/2026).")}</p>
+        <p className="mt-1">{t(
+          "In list rows, a longer description is cut at the end of the second line with \"…\", so every row keeps a similar height and the list stays easy to scan. The full text stays in the page and screen readers read all of it; to read everything, open the item. In LinhaDeLista this is the default (linhasDaDescricao={2}); use 1 or 3 when the content asks for it, or \"todas\" to show the whole text.",
+          "Nas linhas de lista, a descrição mais longa é cortada no fim da segunda linha com \"…\", para as linhas terem alturas parecidas e a lista ser fácil de percorrer. O texto inteiro continua na página e os leitores de tela leem tudo; para ler tudo, abra o item. Na LinhaDeLista é o padrão (linhasDaDescricao={2}); use 1 ou 3 quando o conteúdo pedir, ou \"todas\" para mostrar o texto inteiro.",
         )}</p>
       </Callout>
       <Callout title={t("Product owner's decision (27/11/2026)", "Decisão da dona do produto (27/11/2026)")}>
@@ -221,6 +264,20 @@ export function RegraDasLinhas() {
         "Passe o mouse ou toque numa linha do exemplo certo: a linha inteira acende, sem cantos, da caixa de seleção à lixeira. A linha marcada usa a mesma forma.",
       )}</p>
 
+      <div data-cards-ignorar="" className="grid gap-6 md:grid-cols-2 md:items-start">
+        <div className="min-w-0">
+          <p className="mb-2 text-body-sm font-semibold text-foreground">{t("Long descriptions: 2 lines and an ellipsis", "Descrição longa: 2 linhas e reticências")}</p>
+          <ul className="list-disc space-y-1 pl-5 text-body-sm leading-relaxed text-muted-foreground">
+            <li>{t("The first row has a long description: it stops at the second line with \"…\".", "A primeira linha tem uma descrição longa: ela para na segunda linha com \"…\".")}</li>
+            <li>{t("A short description is shown as it is, with no ellipsis.", "A descrição curta aparece como é, sem reticências.")}</li>
+            <li>{t("The title, the tags and the date are never cut.", "O título, as tags e a data nunca são cortados.")}</li>
+          </ul>
+        </div>
+        <Celular tipo="certo" legenda={t("description limited to 2 lines (linhasDaDescricao={2}, the default)", "descrição limitada a 2 linhas (linhasDaDescricao={2}, o padrão)")} titulo={t("Applications", "Candidaturas")}>
+          <ListaDescricaoLonga />
+        </Celular>
+      </div>
+
       {/* Molduras de celular (exemplos, não cards de conteúdo): fora da conferência de altura dos cards. */}
       <div data-cards-ignorar className="grid gap-6 md:grid-cols-2 md:items-start">
         <div className="min-w-0">
@@ -242,6 +299,7 @@ export function RegraDasLinhas() {
           t("Use LinhaDeLista (ui/linha-de-lista.tsx): grid auto | minmax(0,1fr) | auto.", "Use a LinhaDeLista (ui/linha-de-lista.tsx): grade auto | minmax(0,1fr) | auto."),
           t("Keep the trailing column at its width and top-aligned when the text wraps.", "Mantenha a coluna final na largura dela e no topo quando o texto quebra."),
           t("Wrap, clamp or truncate the text inside its own column.", "Quebre, limite as linhas ou encurte o texto dentro da coluna dele."),
+          t("Limit the description to 2 lines with an ellipsis (the LinhaDeLista default).", "Limite a descrição a 2 linhas, com reticências (o padrão da LinhaDeLista)."),
           t("Paint the hover and the selection on the whole row, square.", "Pinte o hover e a seleção na linha inteira, sem cantos."),
         ]}
         donts={[
