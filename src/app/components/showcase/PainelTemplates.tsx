@@ -7,7 +7,7 @@ import {
 import logoClaro from "../../../imports/findlook/findlook-horizontal-sobre-claro.png";
 import logoEscuro from "../../../imports/findlook/findlook-horizontal-sobre-grafite.png";
 import {
-  SeletorDeLoja, ItemDoMenu, GrupoDoMenu, CardDePlano, CampoDeBuscaGlobal, BotaoDeNotificacoes, GatilhoDaConta,
+  SeletorDeLoja, ItemDoMenu, GrupoDoMenu, CardDePlano, CampoDeBuscaGlobal, BotaoDeNotificacoes,
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, BarraSuperiorDoPainel,
 } from "../ui/painel-shell";
 import { CabecalhoDaPagina, SeletorDePeriodo, BotaoDividido, BannerPromocional } from "../ui/painel-cabecalho";
@@ -19,6 +19,7 @@ import { TabelaDeProdutos, type Produto } from "../ui/painel-produtos";
 import { IconeModa } from "../ui/fashion-icons";
 import { UploadDropzone, UploadList, type UploadFile } from "../ui/upload";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { MenuDaConta, ItemDaConta, SeparadorDaConta } from "../ui/menu-da-conta";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../ui/command";
 import { GradeDeCards } from "../ui/grade-de-cards";
 
@@ -201,27 +202,17 @@ function MenuDeNotificacoes() {
   );
 }
 
-function MenuDaConta() {
+function MenuDaContaDoPainel() {
   const ir = useNavegar();
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <GatilhoDaConta nome="Ana Oliveira" papel="Proprietária" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="font-normal">
-          <span className="block text-body-sm font-semibold text-foreground">Ana Oliveira</span>
-          <span className="block text-label text-muted-foreground">Proprietária · Ateliê Aurora</span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => ir("perfil")}><Store />Perfil da loja</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => ir("planos")}><CreditCard />Planos e assinatura</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => ir("configuracoes")}><Settings />Configurações</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => ir("ajuda")}><LifeBuoy />Ajuda e suporte</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem><LogOut />Sair</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <MenuDaConta nome="Ana Oliveira" papel="Proprietária" detalhe="Proprietária · Ateliê Aurora">
+      <ItemDaConta icone={<Store />} onSelect={() => ir("perfil")}>Perfil da loja</ItemDaConta>
+      <ItemDaConta icone={<CreditCard />} onSelect={() => ir("planos")}>Planos e assinatura</ItemDaConta>
+      <ItemDaConta icone={<Settings />} onSelect={() => ir("configuracoes")}>Configurações</ItemDaConta>
+      <ItemDaConta icone={<LifeBuoy />} onSelect={() => ir("ajuda")}>Ajuda e suporte</ItemDaConta>
+      <SeparadorDaConta />
+      <ItemDaConta icone={<LogOut />}>Sair</ItemDaConta>
+    </MenuDaConta>
   );
 }
 
@@ -319,7 +310,7 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
                 <Search aria-hidden className="h-5 w-5" />
               </button>
               <MenuDeNotificacoes />
-              <MenuDaConta />
+              <MenuDaContaDoPainel />
             </div>
           </BarraSuperiorDoPainel>
 

@@ -516,6 +516,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "pagination",       label: "Pagination", sectionId: "overlays" },
           { id: "menu-painel",      label: "Menu do painel",       sectionId: "overlays" },
           { id: "barra-superior",   label: "Barra superior",       sectionId: "overlays" },
+          { id: "menu-da-conta",    label: "Menu da conta",        sectionId: "overlays" },
           { id: "cabecalho-pagina", label: "Cabeçalho da página",  sectionId: "overlays" },
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },

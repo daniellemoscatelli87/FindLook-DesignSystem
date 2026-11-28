@@ -27,6 +27,8 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
 import { SectionHeader } from "./shared/SectionHeader";
+import { MenuDaContaDocs } from "./shared/MenuDaContaDocs";
+import { MenuDaConta, ItemDaConta, SeparadorDaConta } from "../ui/menu-da-conta";
 import { Callout } from "./shared/Guidance";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
@@ -478,24 +480,24 @@ export function OverlaysShowcase() {
                   <DropdownMenuItem className={menuItem}>Ver todas as notificações</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <GatilhoDaConta nome="Ana Oliveira" papel="Proprietária" className="shrink-0" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={6} className={menuConteudo} style={{ boxShadow: "var(--shadow-lg)" }}>
-                  <DropdownMenuLabel className="px-3 py-1">
-                    <span className="block text-body-sm font-semibold text-foreground">Ana Oliveira</span>
-                    <span className="block text-label font-normal text-muted-foreground">Proprietária · Ateliê Aurora</span>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator className="my-1 bg-border" />
-                  <DropdownMenuItem className={menuItem}><UserRound />Meu perfil</DropdownMenuItem>
-                  <DropdownMenuItem className={menuItem}><Settings />Configurações da conta</DropdownMenuItem>
-                  <DropdownMenuItem className={menuItem}><ArrowLeftRight />Trocar de loja</DropdownMenuItem>
-                  <DropdownMenuSeparator className="my-1 bg-border" />
-                  <DropdownMenuItem className={menuItem}><LogOut />Sair</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <MenuDaConta nome="Ana Oliveira" papel="Proprietária" detalhe="Proprietária · Ateliê Aurora" classeDoGatilho="shrink-0" sideOffset={6}>
+                <ItemDaConta icone={<UserRound />}>Meu perfil</ItemDaConta>
+                <ItemDaConta icone={<Settings />}>Configurações da conta</ItemDaConta>
+                <ItemDaConta icone={<ArrowLeftRight />}>Trocar de loja</ItemDaConta>
+                <SeparadorDaConta />
+                <ItemDaConta icone={<LogOut />}>Sair</ItemDaConta>
+              </MenuDaConta>
             </div>
+          </ShowcaseCard>
+        </SubSection>
+      </section>
+
+      {/* ── MENU DA CONTA ── */}
+      <section id="menu-da-conta">
+        <SectionHeader title="Menu da conta" description="O menu do perfil que abre do avatar no cabeçalho do painel: nome e e-mail como texto, nunca link, e as ações da conta." />
+        <SubSection title="Menu da conta">
+          <ShowcaseCard>
+            <MenuDaContaDocs />
           </ShowcaseCard>
         </SubSection>
       </section>
