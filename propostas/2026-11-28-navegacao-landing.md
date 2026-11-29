@@ -44,3 +44,6 @@ O parallax e a barra de leitura funcionam sem JavaScript nos navegadores com ani
 
 ## Testes
 `pnpm build` e `pnpm catalogo:check`; `comparar-ds.mjs` limpo; navegador (Playwright) em 390 e 1280 px: aba (medidas iguais às do site, rolagem até a seção certa abaixo do menu fixo, foco na seção), menu (item atual muda com a rolagem, último item no fim), barra de leitura (0 a 1), parallax (a camada se move), seção fixa (para no topo no computador, empilha no celular), voltar ao topo; `todas-paginas.js`, `quebras-paginas.js`, axe na página nova. Capturas e comparação lado a lado com o site no ar no relatório do branch.
+
+## Documentação no padrão (29/11/2026)
+Pedido da dona do produto ("Vc precisa seguir o padrão de documentação dos componentes"): cada peça virou um bloco no padrão das páginas de componente (`SectionBlock`): quando usar, arquivo, componentes, exemplo ao vivo, variações, estados, props, HTML puro (as mesmas classes), acessibilidade, como usar e faça/não faça. Estados e acessibilidade escritos a partir do código dos componentes, do theme.css e da seção Acessibilidade acima. A página de exemplo e a tabela de classes continuam; mesmas âncoras; nenhum componente mudou.
