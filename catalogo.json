@@ -189,7 +189,7 @@
           "ancora": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 120,
+          "linha": 121,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -577,7 +577,7 @@
           "ancora": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 145,
+          "linha": 146,
           "uso": "direto",
           "exports": [
             "Avaliacao"
@@ -753,7 +753,7 @@
           "ancora": "etiquetas-tons",
           "titulo": "Etiquetas e bases por tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 91,
+          "linha": 92,
           "uso": "direto",
           "exports": [
             "Badge"
@@ -1558,7 +1558,7 @@
           "ancora": "chips-filtro",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1570,7 +1570,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 131,
+          "linha": 132,
           "uso": "direto",
           "exports": [
             "Button"
@@ -3841,13 +3841,13 @@
         {
           "nome": "ChipDeEstado",
           "tipo": "componente",
-          "linha": 52,
+          "linha": 57,
           "descricao": "",
           "props": [
             "tom",
             "icone",
             "tamanho",
-            "aoVivo",
+            "ponto",
             "className",
             "children"
           ],
@@ -4024,7 +4024,7 @@
           "ancora": "chips-filtro",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "direto",
           "exports": [
             "ChipFiltravel",
@@ -5559,7 +5559,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 131,
+          "linha": 132,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
@@ -6665,7 +6665,7 @@
           "ancora": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 120,
+          "linha": 121,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -6677,7 +6677,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 131,
+          "linha": 132,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7255,7 +7255,7 @@
           "ancora": "chips-filtro",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 65,
+          "linha": 66,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7267,7 +7267,7 @@
           "ancora": "etiquetas-tons",
           "titulo": "Etiquetas e bases por tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 91,
+          "linha": 92,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11283,7 +11283,7 @@
           "ancora": "etiquetas-tons",
           "titulo": "Etiquetas e bases por tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 91,
+          "linha": 92,
           "uso": "direto",
           "exports": [
             "IconeComBase"
@@ -14648,7 +14648,7 @@
           "ancora": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 145,
+          "linha": 146,
           "uso": "direto",
           "exports": [
             "TituloDeGrupo"
@@ -20054,9 +20054,9 @@
     },
     {
       "arquivo": "propostas/2026-11-28-etiqueta-no-ar.md",
-      "titulo": "Etiqueta \"No ar\" com a bolinha piscando",
-      "status": "aprovada (decisão da dona do produto, 28/11/2026)",
-      "componente": "ChipDeEstado, nova prop aoVivo em src/app/components/ui/chip-de-estado.tsx (mesma API no DS Dani Moscatelli)"
+      "titulo": "Etiquetas \"Online\" e \"Offline\" com bolinha",
+      "status": "aprovada (decisões da dona do produto, 28 e 29/11/2026)",
+      "componente": "ChipDeEstado, nova prop ponto em src/app/components/ui/chip-de-estado.tsx (mesma API no DS Dani Moscatelli)"
     },
     {
       "arquivo": "propostas/2026-11-28-link-de-rede-social.md",
@@ -21907,31 +21907,31 @@
           "id": "chips-filtro",
           "titulo": "Chips de filtro",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 65
+          "linha": 66
         },
         {
           "id": "etiquetas-tons",
           "titulo": "Etiquetas e bases por tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 91
+          "linha": 92
         },
         {
           "id": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 120
+          "linha": 121
         },
         {
           "id": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 131
+          "linha": 132
         },
         {
           "id": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 145
+          "linha": 146
         }
       ]
     },

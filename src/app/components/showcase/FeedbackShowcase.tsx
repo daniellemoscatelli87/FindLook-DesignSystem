@@ -497,7 +497,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
                   {bi(b.label)}
                 </span>
               ))}
-              <ChipDeEstado tom="sucesso" aoVivo>{t("Live", "Ao vivo")}</ChipDeEstado>
+              <ChipDeEstado tom="sucesso" ponto="aceso">{t("Live", "Ao vivo")}</ChipDeEstado>
               <span className="inline-flex items-center px-2 py-1 rounded-full text-caption font-bold bg-primary text-primary-foreground">
                 42
               </span>
