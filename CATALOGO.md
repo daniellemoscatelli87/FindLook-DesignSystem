@@ -1004,7 +1004,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardDePlano` (props: `compacto`, `plano`, `preco`, `descricao`, `acao`, `onAcao`, `className`)
   - `CardDeAjuda` (props: `titulo`, `texto`, `href`, `className`): Card de ajuda (rodapé do menu)
   - `CampoDeBuscaGlobal` (props: `placeholder`, `atalho`, `onAbrir`, `className`): Barra superior
-  - `BotaoDeNotificacoes` (props: `naoLidas`, `indicador`, `className`): indicador: "ponto" (padrão aqui) ou "numero" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli.
+  - `BotaoDeNotificacoes` (props: `naoLidas`, `indicador`, `className`): indicador: "ponto" (padrão aqui) ou "numero" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli. O ponto e o contador ficam acima e à direita do sino, encostados no canto superior direito do ícone, cobrindo só uma ponta dele (o …
   - `GatilhoDaConta` (props: `nome`, `papel`, `foto`, `className`)
 - **Funções e constantes:** `LARGURA_EXPANDIDO`, `LARGURA_RECOLHIDO`, `useMenuLateral`, `useMenuRecolhido`, `iniciais`
 - **Onde ver:** Cards › Card de plano (`cards#card-plano`) · Sobreposições (overlays) › Menu do painel (`overlays#menu-painel`) · Sobreposições (overlays) › Barra superior (`overlays#barra-superior`) · e mais 1 seções (ver `catalogo.json`)

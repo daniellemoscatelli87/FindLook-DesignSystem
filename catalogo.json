@@ -11824,8 +11824,8 @@
         {
           "nome": "BotaoDeNotificacoes",
           "tipo": "componente",
-          "linha": 636,
-          "descricao": "indicador: \"ponto\" (padrão aqui) ou \"numero\" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli.",
+          "linha": 641,
+          "descricao": "indicador: \"ponto\" (padrão aqui) ou \"numero\" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli. O ponto e o contador ficam acima e à direita do sino, encostados no canto superior direito do ícone, cobrindo só uma ponta dele (o …",
           "props": [
             "naoLidas",
             "indicador",
@@ -11836,7 +11836,7 @@
         {
           "nome": "GatilhoDaConta",
           "tipo": "componente",
-          "linha": 658,
+          "linha": 666,
           "descricao": "",
           "props": [
             "nome",
