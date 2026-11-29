@@ -31,3 +31,6 @@ o badge "Ao vivo" de Feedback › Badges (bolinha parada feita à mão), com a b
 
 ## Vocabulário padronizado (29/11/2026)
 Decisão da dona do produto: "Padronize tudo onde requer alterações". "Online" e "Offline" no lugar de "no ar" e "fora do ar" em todo texto de estado ou ação. No DS: o exemplo de retorno de Usabilidade passa a "Online às 14:32. Os visitantes já veem a atualização."; no template de Configurações da loja, "Vitrine no ar" passa a "Vitrine online" (o oposto continua "Vitrine pausada").
+
+## Documentação no padrão (29/11/2026)
+Na página Chips e estados, o "Online" e "Offline" deixou de ser um bloco à parte com faça/não faça próprio: virou a variação "estado ao vivo" dentro da seção do Chip de estado, antes da tabela de props, e as regras entraram no faça/não faça único da seção, como nas outras seções. Mesma âncora (`chip-de-estado-no-ar`).

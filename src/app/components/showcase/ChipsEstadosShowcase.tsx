@@ -40,10 +40,8 @@ export function ChipsEstadosShowcase() {
             <ChipDeEstado tamanho="md" tom="aviso" icone={<AlertCircle />}>Pendente</ChipDeEstado>
           </div>
         </Panel>
-        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>tom</Mono>, "marca · neutro (padrão) · sucesso · info · aviso · erro"], [<Mono>tamanho</Mono>, "sm (24 px, listas) · md (28 px)"], [<Mono>icone</Mono>, "ícone lucide de 14 px (opcional)"], [<Mono>ponto</Mono>, "aceso: bolinha do tom com halo pulsando antes do texto (estado ao vivo, como \"Online\"), parada com \"menos movimento\" · apagado: bolinha cinza parada, sem halo (\"Offline\")"]]} />
-        <DoDont dos={["O mesmo tom para o mesmo sentido na tela inteira.", "Na linha da lista, o chip vai na coluna do fim."]} donts={["Estado só por cor, sem texto.", "Mais de quatro tons numa lista."]} />
         <div id="chip-de-estado-no-ar" className="scroll-mt-32 space-y-4">
-          <SubTitle>Estado ao vivo: "Online" e "Offline" (ponto)</SubTitle>
+          <SubTitle>Variação: estado ao vivo, "Online" e "Offline" (ponto)</SubTitle>
           <p className="m-0 max-w-3xl text-body leading-relaxed text-muted-foreground">
             Onde "Online" aparecer: etiqueta com a bolinha verde piscando; "Offline": bolinha cinza apagada (decisões da dona do produto, 28 e 29/11/2026). ponto="aceso" põe uma bolinha na cor do tom antes do texto, com um halo que pulsa; com "menos movimento", a bolinha fica parada. ponto="apagado" põe uma bolinha cinza no mesmo tamanho e lugar, parada e sem halo. A bolinha é decorativa: quem diz o estado é o texto.
           </p>
@@ -56,11 +54,12 @@ export function ChipsEstadosShowcase() {
             </div>
             <p className="m-0 flex flex-wrap gap-2 text-body-sm text-muted-foreground"><Mono>{'<ChipDeEstado tom="sucesso" ponto="aceso">Online</ChipDeEstado>'}</Mono><Mono>{'<ChipDeEstado tom="neutro" ponto="apagado">Offline</ChipDeEstado>'}</Mono></p>
           </Panel>
-          <DoDont
-            dos={["\"Online\" sempre como ChipDeEstado tom=\"sucesso\" ponto=\"aceso\", na coluna do fim da linha.", "\"Offline\" como chip neutro com ponto=\"apagado\" (bolinha cinza, parada), no mesmo lugar.", "Use a bolinha acesa só para o que está ativo agora (online, ao vivo)."]}
-            donts={["\"Online\" ou \"Offline\" como texto solto na descrição, ou como chip sem a bolinha.", "A bolinha sozinha, sem o texto; ou bolinha piscando no \"Offline\".", "Bolinha piscando em estados que não são ao vivo (novo, pendente, concluído)."]}
-          />
         </div>
+        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>tom</Mono>, "marca · neutro (padrão) · sucesso · info · aviso · erro"], [<Mono>tamanho</Mono>, "sm (24 px, listas) · md (28 px)"], [<Mono>icone</Mono>, "ícone lucide de 14 px (opcional)"], [<Mono>ponto</Mono>, "aceso: bolinha do tom com halo pulsando antes do texto (estado ao vivo, como \"Online\"), parada com \"menos movimento\" · apagado: bolinha cinza parada, sem halo (\"Offline\")"]]} />
+        <DoDont
+          dos={["O mesmo tom para o mesmo sentido na tela inteira.", "Na linha da lista, o chip vai na coluna do fim.", "\"Online\" sempre como ChipDeEstado tom=\"sucesso\" ponto=\"aceso\", na coluna do fim da linha.", "\"Offline\" como chip neutro com ponto=\"apagado\" (bolinha cinza, parada), no mesmo lugar.", "Use a bolinha acesa só para o que está ativo agora (online, ao vivo)."]}
+          donts={["Estado só por cor, sem texto.", "Mais de quatro tons numa lista.", "\"Online\" ou \"Offline\" como texto solto na descrição, ou como chip sem a bolinha.", "A bolinha sozinha, sem o texto; ou bolinha piscando no \"Offline\".", "Bolinha piscando em estados que não são ao vivo (novo, pendente, concluído)."]}
+        />
       </section>
 
       <section id="chips-filtro" className="scroll-mt-32 space-y-6">
