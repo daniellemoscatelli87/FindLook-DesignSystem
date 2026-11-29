@@ -28,3 +28,6 @@ Chips e estados › Chip de estado (`#chip-de-estado-no-ar`, em `showcase/ChipsE
 
 ## Onde já passa a valer no DS
 o badge "Ao vivo" de Feedback › Badges (bolinha parada feita à mão), com a bolinha acesa.
+
+## Vocabulário padronizado (29/11/2026)
+Decisão da dona do produto: "Padronize tudo onde requer alterações". "Online" e "Offline" no lugar de "no ar" e "fora do ar" em todo texto de estado ou ação. No DS: o exemplo de retorno de Usabilidade passa a "Online às 14:32. Os visitantes já veem a atualização."; no template de Configurações da loja, "Vitrine no ar" passa a "Vitrine online" (o oposto continua "Vitrine pausada").

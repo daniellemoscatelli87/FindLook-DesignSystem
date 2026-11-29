@@ -67,7 +67,7 @@ function FeedbackDemo() {
         {t("Publish changes", "Publicar alterações")}
       </BotaoDeEnvio>
       <p role="status" className="text-body-sm text-muted-foreground min-h-[1.25rem]">
-        {state === "loading" ? t("Publishing 3 files. This usually takes a few seconds.", "Publicando 3 arquivos. Isso costuma levar alguns segundos.") : state === "done" ? t("Live at 14:32. Visitors see the update now.", "No ar às 14:32. Os visitantes já veem a atualização.") : t("Click to see the three feedback states.", "Clique para ver os três estados de feedback.")}
+        {state === "loading" ? t("Publishing 3 files. This usually takes a few seconds.", "Publicando 3 arquivos. Isso costuma levar alguns segundos.") : state === "done" ? t("Online at 14:32. Visitors see the update now.", "Online às 14:32. Os visitantes já veem a atualização.") : t("Click to see the three feedback states.", "Clique para ver os três estados de feedback.")}
       </p>
     </Panel>
   );

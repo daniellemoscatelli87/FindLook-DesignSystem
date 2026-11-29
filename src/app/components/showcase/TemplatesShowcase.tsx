@@ -323,7 +323,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 nivel={3}
                 icone={<Store />}
                 tom={vitrinePausada ? "neutro" : "marca"}
-                titulo={vitrinePausada ? "Vitrine pausada" : "Vitrine no ar"}
+                titulo={vitrinePausada ? "Vitrine pausada" : "Vitrine online"}
                 descricao={<span role="status">{vitrinePausada ? "Sua loja não aparece nas buscas até você reativar." : "Sua loja aparece nas buscas da região."}</span>}
                 acao={
                   <button
