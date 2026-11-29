@@ -35,16 +35,17 @@ const COLUNAS: ColunaDoQuadro<Etapa>[] = [
   { id: "cadastro", titulo: "Cadastro", icone: <ClipboardCheck />, vazio: "Arraste para cá quem se cadastrar." },
 ];
 
-const ETAPA: Record<Etapa, { rotulo: string; tom: "neutro" | "aviso" | "marca" }> = {
-  a_contatar: { rotulo: "A contatar", tom: "neutro" },
-  contato: { rotulo: "Contato", tom: "aviso" },
-  visita: { rotulo: "Visita", tom: "aviso" },
-  cadastro: { rotulo: "Cadastro", tom: "marca" },
+/* Um ícone por estado (decisão de 29/11/2026), os mesmos de Chips e estados. */
+const ETAPA: Record<Etapa, { rotulo: string; tom: "neutro" | "aviso" | "marca"; icone: React.ReactNode }> = {
+  a_contatar: { rotulo: "A contatar", tom: "neutro", icone: <Circle /> },
+  contato: { rotulo: "Contato", tom: "aviso", icone: <MessageCircle /> },
+  visita: { rotulo: "Visita", tom: "aviso", icone: <MapPin /> },
+  cadastro: { rotulo: "Cadastro", tom: "marca", icone: <ClipboardCheck /> },
 };
 
 const COLUNAS_DA_TABELA: ColunaDaTabela<LojaExemplo>[] = [
   { id: "nome", titulo: "Loja", principal: true, largura: 180, ordenavel: true, celula: (l) => l.nome },
-  { id: "etapa", titulo: "Etapa", largura: 130, prioridade: 1, celula: (l) => <ChipDeEstado tom={ETAPA[l.etapa].tom}>{ETAPA[l.etapa].rotulo}</ChipDeEstado> },
+  { id: "etapa", titulo: "Etapa", largura: 130, prioridade: 1, celula: (l) => <ChipDeEstado tom={ETAPA[l.etapa].tom} icone={ETAPA[l.etapa].icone}>{ETAPA[l.etapa].rotulo}</ChipDeEstado> },
   { id: "bairro", titulo: "Bairro", largura: 130, prioridade: 2, ordenavel: true, celula: (l) => l.bairro },
   { id: "nota", titulo: "Nota", largura: 110, prioridade: 3, ordenavel: true, celula: (l) => <Avaliacao nota={l.nota} total={l.total} /> },
   { id: "tipo", titulo: "Tipo", largura: 100, prioridade: 4, celula: (l) => l.tipo },

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, ClipboardCheck, Circle, GraduationCap, Info, Lock, MapPin, MessageCircle, Plus, SearchX, Sparkles, Star, Store, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, ClipboardCheck, Hourglass, Circle, GraduationCap, Info, Lock, MapPin, MessageCircle, Plus, SearchX, Sparkles, Star, Store, XCircle } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
+import { VejaEm } from "./shared/VejaEm";
 import { DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { ChipDeFiltro, ChipFiltravel, GrupoDeChips, ListaDeFiltrosAtivos } from "../ui/chip-filtravel";
@@ -24,7 +25,8 @@ export function ChipsEstadosShowcase() {
   return (
     <div className="space-y-16 pb-16">
       <section id="chip-de-estado" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Chip de estado" description="O estado de um item (etapa da loja, situação da peça) sempre em texto, com ícone opcional, na pílula do tom. Mesma API do Chip de estado do DS Dani Moscatelli. Para os cinco estados de informação fixos, use o StatusChip." />
+        <SectionHeader title="Chip de estado" description="A etiqueta de estado: o estado de um item (etapa da loja, situação da peça) sempre em texto e sempre com ícone (um por estado), na pílula do tom, com as cores dos alertas. Mesma API do Chip de estado do DS Dani Moscatelli. Para os cinco estados de informação fixos, use o StatusChip." />
+        <VejaEm secao="badges" ancora="etiqueta-de-estado" titulo="A regra completa fica em Etiquetas" texto="Tons, a tabela estado → tom → ícone e a etiqueta novo (a única preenchida) estão em Etiquetas e rótulos › Etiquetas, com os outros tipos de etiqueta." rotuloBotao="Ver Etiquetas" />
         <Panel className="space-y-4 p-6 sm:p-8">
           <div className="flex flex-wrap gap-2">
             <ChipDeEstado icone={<Circle />}>A contatar</ChipDeEstado>
@@ -37,11 +39,11 @@ export function ChipsEstadosShowcase() {
           </div>
           <div className="flex flex-wrap gap-2">
             <ChipDeEstado tamanho="md" tom="sucesso" icone={<CheckCircle2 />}>Publicada</ChipDeEstado>
-            <ChipDeEstado tamanho="md" tom="aviso" icone={<AlertCircle />}>Pendente</ChipDeEstado>
+            <ChipDeEstado tamanho="md" tom="aviso" icone={<Hourglass />}>Pendente</ChipDeEstado>
           </div>
         </Panel>
-        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>tom</Mono>, "marca · neutro (padrão) · sucesso · info · aviso · erro"], [<Mono>tamanho</Mono>, "sm (24 px, listas) · md (28 px)"], [<Mono>icone</Mono>, "ícone lucide de 14 px (opcional)"], [<Mono>ponto</Mono>, "aceso: bolinha do tom com halo pulsando antes do texto (estado ao vivo, como \"Online\"), parada com \"menos movimento\" · apagado: bolinha cinza parada, sem halo (\"Offline\")"]]} />
-        <DoDont dos={["O mesmo tom para o mesmo sentido na tela inteira.", "Na linha da lista, o chip vai na coluna do fim."]} donts={["Estado só por cor, sem texto.", "Mais de quatro tons numa lista."]} />
+        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>tom</Mono>, "novo (preenchido, cor da marca: novo, pede ação) · marca (o mesmo que novo) · neutro (padrão) · sucesso · info · aviso · erro"], [<Mono>tamanho</Mono>, "sm (24 px, listas) · md (28 px)"], [<Mono>icone</Mono>, "ícone Lucide do estado, 14 px: sempre (opcional no código só para os usos antigos não quebrarem); Online e Offline levam o ponto"], [<Mono>ponto</Mono>, "aceso: bolinha do tom com halo pulsando antes do texto (estado ao vivo, como \"Online\"), parada com \"menos movimento\" · apagado: bolinha cinza parada, sem halo (\"Offline\")"]]} />
+        <DoDont dos={["O mesmo tom e o mesmo ícone para o mesmo sentido na tela inteira.", "Na linha da lista, o chip vai na coluna do fim."]} donts={["Estado só por cor, sem texto, ou sem ícone.", "Mais de quatro tons numa lista."]} />
         <div id="chip-de-estado-no-ar" className="scroll-mt-32 space-y-4">
           <SubTitle>Estado ao vivo: "Online" e "Offline" (ponto)</SubTitle>
           <p className="m-0 max-w-3xl text-body leading-relaxed text-muted-foreground">

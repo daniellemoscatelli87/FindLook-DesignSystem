@@ -4,7 +4,7 @@ import * as React from "react";
 import { Heart, Flame, PackageCheck, RefreshCw, Bell, ChevronRight } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
-import { Selo } from "./selo";
+import { EtiquetaComMarcador } from "./etiqueta";
 import { IconeModa, type NomeIconeModa } from "./fashion-icons";
 import { useOrientacaoDoCard } from "./grade-de-cards";
 
@@ -42,7 +42,7 @@ export type ProductCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   preco: number | string;
   /** Preço anterior, quando há desconto: aparece riscado acima do atual, com o percentual calculado (só com números). */
   precoAntigo?: number | string;
-  /** Peça recém-cadastrada: Selo "Novo" sobre a imagem, canto inferior esquerdo. */
+  /** Peça recém-cadastrada: etiqueta "Novo" sobre a imagem (EtiquetaComMarcador pequena), canto inferior esquerdo. */
   novo?: boolean;
   /** Imagem da peça; sem ela, um ícone de moda ocupa a área. */
   imagem?: { src: string; alt: string };
@@ -102,7 +102,7 @@ export function ProductCard({
             <IconeModa nome={icone} size={compacto || horizontal ? 56 : 88} strokeWidth={1.5} className="text-[var(--primary-text,var(--primary))] opacity-80" titulo={nome} />
           )}
           {!horizontal && tagEstoque && <span className="absolute left-3 top-3">{tagEstoque}</span>}
-          {novo && <span className="absolute bottom-3 left-3"><Selo size="sm" tone="primary" dot={false} className="bg-card shadow-[var(--shadow-sm)]">Novo</Selo></span>}
+          {novo && <span className="absolute bottom-3 left-3"><EtiquetaComMarcador tamanho="pequena">Novo</EtiquetaComMarcador></span>}
         </div>
         <button
           type="button"

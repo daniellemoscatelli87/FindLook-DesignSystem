@@ -178,7 +178,7 @@ export function SecaoCardDeDepoimento() {
         head={["Prop", "O que faz"]}
         rows={[
           [<Mono>nome · cargo · foto</Mono>, "Quem escreveu. Sem foto, aparecem as iniciais na base rosa clara."],
-          [<Mono>perfil</Mono>, "\"consumidor\" (selo Cliente) ou \"lojista\" (selo Loja parceira), no ChipDeEstado neutro, embaixo do nome."],
+          [<Mono>perfil</Mono>, "\"consumidor\" (selo Cliente) ou \"lojista\" (selo Loja parceira), na etiqueta de tema (.ds-etiqueta-tema), embaixo do nome."],
           [<Mono>loja</Mono>, "O nome da loja, na linha do cargo (\"Proprietária · Loja de exemplo\")."],
           [<Mono>nota</Mono>, "A nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e número), no alto à direita. Sem nota, nada aparece."],
           [<Mono>origem</Mono>, "De onde veio o depoimento (opcional; usado no DS Dani Moscatelli: \"Recomendação no LinkedIn\")."],

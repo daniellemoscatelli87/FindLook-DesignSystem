@@ -4,6 +4,7 @@ import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionLabel, CardGrid, useGo, type Navigate, type CardItem } from "./GetStartedShowcase";
 import { changelog, type ChangeKind } from "./shared/changelog";
 import { withHighlight } from "@/app/components/ui/heading";
+import { EtiquetaComMarcador } from "@/app/components/ui/etiqueta";
 
 const display = "font-[family-name:var(--font-display)]";
 
@@ -68,9 +69,7 @@ export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
           <img src={logoSimbolo} alt="" className="hidden sm:block h-24 w-auto object-contain shrink-0" />
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/12 text-primary-text border border-primary/25 text-label font-semibold uppercase tracking-[0.08em]">
-                Design System
-              </span>
+              <EtiquetaComMarcador>Design System</EtiquetaComMarcador>
               <span className="text-caption font-semibold uppercase tracking-[0.12em] text-muted-foreground">v1.0</span>
             </div>
             <h1 className={`${display} text-h2 sm:text-h1 font-extrabold tracking-[-0.035em] text-foreground mb-3 leading-none`}>

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "./utils";
 import { Logo } from "./logo";
-import { Selo } from "./selo";
+import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
  * MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli.
@@ -68,7 +68,7 @@ function MolduraDeConta({
           >
             {logo ?? <Logo variante="horizontal" superficie="auto" className="h-9" />}
           </Link>
-          {selo && <div className="mb-3">{typeof selo === "string" ? <Selo size="sm">{selo}</Selo> : selo}</div>}
+          {selo && <div className="mb-3">{typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}</div>}
           <h1 className="m-0 text-h3 font-extrabold leading-tight tracking-[-0.02em] text-foreground text-balance">{titulo}</h1>
           {descricao && <p className="m-0 mt-2 text-pretty text-body-sm leading-relaxed text-muted-foreground sm:text-body">{descricao}</p>}
           <div className="mt-6">{children}</div>

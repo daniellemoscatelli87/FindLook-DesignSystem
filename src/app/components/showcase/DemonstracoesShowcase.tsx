@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { BarChart3, Eye, Heart, House, Package, Play, RotateCcw, Search, Settings, Shirt } from "lucide-react";
+import { BarChart3, CircleCheck, Eye, Heart, House, Hourglass, Package, Play, RotateCcw, Search, Settings, Shirt } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { SurgirAoRolar, TituloQueSurge } from "../ui/surgir-ao-rolar";
@@ -126,8 +126,8 @@ export function DemonstracoesShowcase() {
             ]} />
             <GraficoDaMiniatura titulo="Desempenho da descoberta" valores={[140, 260, 380, 410, 380, 470, 620, 690, 660, 700, 830, 950, 900, 1000, 1090, 1150]} eixoX={["02 out", "16 out", "30 out"]} />
             <TabelaDaMiniatura linhas={[
-              { nome: "Calça wide leg", detalhe: "Tam. 38", quantidade: 3, preco: "R$ 189,90", situacao: <ChipDeEstado tom="sucesso">Publicada</ChipDeEstado> },
-              { nome: "Vestido midi", detalhe: "Linho · Tam. P", quantidade: 2, preco: "R$ 249,90", situacao: <ChipDeEstado tom="aviso">Pendente</ChipDeEstado> },
+              { nome: "Calça wide leg", detalhe: "Tam. 38", quantidade: 3, preco: "R$ 189,90", situacao: <ChipDeEstado tom="sucesso" icone={<CircleCheck />}>Publicada</ChipDeEstado> },
+              { nome: "Vestido midi", detalhe: "Linho · Tam. P", quantidade: 2, preco: "R$ 249,90", situacao: <ChipDeEstado tom="aviso" icone={<Hourglass />}>Pendente</ChipDeEstado> },
             ]} />
           </MiniaturaDoPainel>
         </div>
