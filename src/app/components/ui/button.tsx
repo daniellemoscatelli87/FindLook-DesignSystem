@@ -26,6 +26,14 @@ const buttonVariants = cva(
         // Use variant="secondary". variant="outline" é apelido do mesmo botão, mantido para nada quebrar nos produtos.
         secondary: varianteSecundaria,
         outline: varianteSecundaria,
+        // Suave (29/11/2026, decisão da dona do produto, "Opção B"): rosa clarinho com o texto num vermelho mais escuro.
+        // Para uma ação de importância secundária que ainda pede cor, como a inscrição "Notificar lançamento" do
+        // CampoComBotao; nunca para a ação principal da página (essa é o default, cheio). Fundo --primary-muted, texto
+        // --primary-text, sem borda. Hover um passo mais forte (8% da primária no fundo). Medido: claro 5,1:1 (#BC0A41
+        // sobre #FEDFE6), hover 4,6:1; escuro 7,3:1 (#F78BA7 sobre o rosa a 16% no card), hover 6,8:1. Desabilitado e
+        // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
+        suave:
+          "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 disabled:bg-transparent disabled:hover:bg-transparent dark:disabled:bg-transparent",
         link: "text-primary-text underline-offset-4 hover:underline disabled:bg-transparent disabled:hover:bg-transparent disabled:no-underline",
