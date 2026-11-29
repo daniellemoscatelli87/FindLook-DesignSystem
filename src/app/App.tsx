@@ -405,6 +405,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "buttons",        label: "Button Variants", sectionId: "buttons" },
           { id: "botao-principal", label: "Um botão principal", sectionId: "buttons" },
+          { id: "botao-suave",    label: "Botão suave",     sectionId: "buttons" },
           { id: "inputs",         label: "Form Controls",   sectionId: "buttons" },
           { id: "password",       label: "Senha",           sectionId: "buttons" },
           { id: "cartoes-de-escolha", label: "Cartões de escolha", sectionId: "buttons" },
@@ -600,6 +601,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "campo-texto-longo",     label: "Texto longo com contador",    sectionId: "campos" },
           { id: "grupo-de-opcoes",       label: "Grupo de opções e interruptor", sectionId: "campos" },
           { id: "caixa-de-consentimento", label: "Caixa de consentimento",    sectionId: "campos" },
+          { id: "campo-com-botao", label: "Campo com botão",          sectionId: "campos" },
           { id: "seletor-de-quantidade", label: "Seletor de quantidade",       sectionId: "campos" },
           { id: "caixa-de-codigo",       label: "Caixa de código",             sectionId: "campos" },
           { id: "botao-de-envio",        label: "Botão de envio",              sectionId: "campos" },

@@ -3,7 +3,7 @@ import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { useI18n } from "../../i18n";
 import {
   Search, Eye, EyeOff, ChevronDown, Plus, Send, Upload, Trash2, Edit3, Copy, Share, MoreHorizontal,
-  ArrowRight, Check, X, Zap, Star, XCircle,
+  ArrowRight, Check, X, Zap, Star, XCircle, Mail,
 } from "lucide-react";
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
@@ -110,6 +110,7 @@ function FormShowcaseBase() {
               <Btn variant="ghost">Ghost</Btn>
               <Btn variant="link">{t("Link button", "Botão link")}</Btn>
               <Btn variant="pink-outline">{t("Pink Outline", "Contorno Pink")}</Btn>
+              <Button variant="suave">Suave</Button>
               <Btn variant="primary" disabled>{t("Disabled", "Desabilitado")}</Btn>
               <Button carregando textoCarregando={t("Loading", "Carregando")}>{t("Save", "Salvar")}</Button>
             </div>
@@ -160,6 +161,42 @@ function FormShowcaseBase() {
 // Carregando: a ação está trabalhando (passe sempre true ou false: a largura não pula)
 <Button carregando={salvando} textoCarregando="Salvando…">Salvar</Button>`}</code></pre>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title="Suave (rosa clarinho)">
+          <div id="botao-suave" className="scroll-mt-32">
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              variant="suave" (29/11/2026, a mesma variante do DS Dani Moscatelli, "Opção B" da dona do produto): fundo rosa clarinho (--primary-muted, pink-100) com o texto no pink de texto (--primary-text, pink-600), sem borda. Para uma ação de importância secundária que ainda pede cor, como o botão do Campo com botão. Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.
+            </p>
+            <div className="grid gap-6 sm:grid-cols-3">
+              <div>
+                <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">Parado e hover</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button variant="suave"><Mail aria-hidden />Receber novidades</Button>
+                </div>
+              </div>
+              <div>
+                <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">Carregando</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button variant="suave" carregando textoCarregando="Enviando…">Receber novidades</Button>
+                </div>
+              </div>
+              <div>
+                <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">Desabilitado</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button variant="suave" disabled>Receber novidades</Button>
+                </div>
+              </div>
+            </div>
+            <p className="mt-6 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              Contraste medido: claro 5,2:1 (#BC0A41 sobre #FEDFE6), hover 4,6:1 (8% da primária no fundo); escuro 7,3:1 (#F78BA7 sobre o pink a 16% no card), hover 6,8:1. Carregando a 80%: 4,1:1 no claro e 5,1:1 no escuro (estado ocupado, como todo botão carregando).
+            </p>
+            <pre className="mt-4 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`<Button variant="suave"><Mail /> Receber novidades</Button>
+
+// Em HTML puro (theme.css, bloco "@ds-css-puro"): .ds-botao-suave`}</code></pre>
+          </ShowcaseCard>
+          </div>
         </SubSection>
 
         <SubSection title={t("Ghost and Link Buttons", "Botões Ghost e Link")}>
@@ -642,6 +679,8 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
       { name: "--primary",               description: t("Primary button background", "Fundo do botão primário"),     light: "#E8004E", dark: "#E8004E", isColor: true },
       { name: "--primary-foreground",    description: t("Text on primary button", "Texto no botão primário"),        light: "#FFFFFF", dark: "#FFFFFF", isColor: true },
       { name: "--primary-hover",         description: t("Hover state of primary", "Estado hover do primário"),        light: "#D20648", dark: "#D20648", isColor: true },
+      { name: "--primary-muted",         description: t("Fundo do botão suave (variant=\"suave\")", "Fundo do botão suave (variant=\"suave\")"), light: "#FEDFE6", dark: "rgba(252,2,86,0.16)", isColor: true },
+      { name: "--primary-text",          description: t("Texto do botão suave", "Texto do botão suave"),             light: "#BC0A41", dark: "#F78BA7", isColor: true },
       { name: "--secondary",             description: t("Secondary button background", "Fundo do botão secundário"),   light: "#F6F6F7", dark: "rgba(44,44,51,0.80)", isColor: true },
       { name: "--secondary-foreground",  description: t("Text on secondary button", "Texto no botão secundário"),      light: "#19191C", dark: "#F6F6F7", isColor: true },
       { name: "--muted",                 description: t("Ghost button hover background", "Fundo de hover do botão ghost"), light: "#E9E9EC", dark: "rgba(44,44,51,0.60)", isColor: true },

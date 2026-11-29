@@ -16,6 +16,7 @@ import { CampoDeEndereco, type SugestaoDeEndereco } from "../ui/campo-de-enderec
 import { GradeDeCampos } from "../ui/cadastro-lojista";
 import { SecaoCamposComAfixo, SecaoEscolhaOrdenada, SecaoEscalaDeNotas } from "./shared/LacunasDocs";
 import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
+import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 
 /* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão (27/11/2026). */
 
@@ -136,6 +137,8 @@ function CamposShowcaseBase() {
       </section>
 
       <SecaoCaixaDeConsentimento />
+
+      <SecaoCampoComBotao />
 
       <section id="seletor-de-quantidade" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Seletor de quantidade" description="Menos, o número e mais: estoque por tamanho. O menos para no mínimo e o mais no máximo; o número pulsa de leve a cada mudança e é anunciado." />
