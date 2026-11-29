@@ -249,6 +249,14 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       { estado: "Offline", tom: "neutro", ponto: "apagado" },
     ],
     origemDosEstados: "Estados que já aparecem nos templates e demonstrações deste DS (situação da peça, etapas da ativação de lojas, Online e Offline). A etapa \"Cadastro\" fica de fora desta tabela até a dona do produto decidir o tom: hoje ela usa tom=\"marca\", que passou a ser preenchido (o mesmo que \"novo\").",
+    /* Contraste medido no navegador (proposta 2026-11-29-tipos-de-etiqueta). */
+    contraste: {
+      marcador: "Contraste medido (texto sobre o fundo): 10,6:1 (escuro 11,8:1; contorno 14,2:1); o marcador, 4,6:1 (escuro 3,8:1), acima dos 3:1 de elemento gráfico.",
+      secao: "Contraste medido: 5,9:1 (escuro 6,9:1 a 8,6:1).",
+      tema: "Contraste medido: 19,4:1 (escuro 14,2:1).",
+      pilula: "Contraste medido: texto 20,3:1; o ícone acima de 3:1.",
+      estado: "Contraste medido (sobre o card, 29/11/2026): novo 4,62:1, sucesso 4,9:1, aviso 6,3:1, erro 5,5:1, info 4,9:1, neutro 19,4:1; no escuro: novo 4,62:1, sucesso 5,8:1, aviso 8,2:1, erro 7,3:1, info 5,7:1, neutro 14,7:1.",
+    },
   };
   const [defaultTab,   setDefaultTab]   = useState("overview");
   const [underlineTab, setUnderlineTab] = useState("overview");

@@ -38,3 +38,6 @@ Marcadores e ícones `aria-hidden`; o texto diz tudo. Contraste medido no navega
 
 ## Testes (29/11/2026)
 Build sem erro; catálogo `--check` em dia; `comparar-ds.mjs` com saída 0; `todas-paginas.js` (34 páginas) e `quebras-paginas.js` sem falha; `cab-check.cjs` só com as sobreposições esperadas dos seletores de idioma e tema; `grid-colunas-check.cjs` sem falha; `cards-altura-check.cjs` sem falha; axe sem violações na página nova a 390 e 1280 px, claro e escuro. Capturas em `etiquetas/` da pasta de trabalho.
+
+## Documentação no padrão (29/11/2026)
+Pedido da dona do produto ("Vc precisa seguir o padrão de documentação dos componentes"): cada tipo virou um bloco no padrão das páginas de componente (`SectionBlock`): quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações, estados, props, HTML puro, acessibilidade, como usar e faça/não faça. A acessibilidade de cada tipo traz o contraste medido neste DS; o da etiqueta de estado foi medido de novo sobre o card da documentação, no claro e no escuro (axe, 29/11/2026). Mesmas âncoras; nenhum componente mudou.
