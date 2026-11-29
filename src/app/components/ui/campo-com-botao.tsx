@@ -11,12 +11,12 @@ import { MensagemDeErro } from "./campo";
 /**
  * CampoComBotao (um campo e um botão numa cápsula branca flutuante)
  *
- * Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail corporativo" + "Notificar
- * lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona do produto (29/11/2026,
- * "Opção B"): a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no rosa clarinho, a
- * variante "suave" do Button. Mesma API do CampoComBotao do design system Dani Moscatelli; aqui, com os tokens do
- * FindLook (texto pink-600 sobre pink-100: 5,2:1). O produto FindLook ainda não tem esse bloco: use quando houver um
- * campo e uma ação só (por exemplo, uma lista de novidades), nunca para a ação principal da página com a variante suave.
+ * Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail
+ * corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona
+ * do produto (29/11/2026, "Opção B"): a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no
+ * rosa clarinho, a variante "suave" do Button, com o texto mais escuro (--primary-text: 5,1:1 no Dani Moscatelli,
+ * 5,2:1 no FindLook). Mesmo arquivo e mesma API nos dois design systems. Use quando há um campo e uma ação só; com a
+ * variante suave, nunca para a ação principal da página.
  *
  * Desenho
  * - Cápsula: branco a 95% (--card), sombra --shadow-md, 8 px de respiro e 8 px entre o campo e o botão. Do tablet em
@@ -74,7 +74,7 @@ export type CampoComBotaoProps = Omit<React.ComponentProps<"form">, "onSubmit" |
   /** Variante do Button. Padrão "suave" (rosa clarinho); "default" quando esta é a ação principal da página. */
   variante?: VariantProps<typeof buttonVariants>["variant"];
   estado?: EstadoDoCampoComBotao;
-  /** Texto de apoio embaixo da cápsula ("Prometemos valor e zero spam."). Com erro, o erro ocupa o lugar dele. */
+  /** Texto de apoio embaixo da cápsula (por exemplo, "Texto de apoio (exemplo)"). Com erro, o erro ocupa o lugar dele. */
   ajuda?: React.ReactNode;
   /** Textos dos estados: enviando, sucesso, invalido (e-mail fora do formato) e erro (envio que falhou). */
   mensagens?: Partial<typeof MENSAGENS_PADRAO>;
