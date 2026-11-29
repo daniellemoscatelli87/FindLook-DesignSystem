@@ -49,3 +49,6 @@ Também a pedido da dona: "remova essa marcação vermelha que deixa o item sele
 
 ## Capturas
 `conta/` da pasta de trabalho: menu aberto a 390 e 1280, e-mail longo, gatilho depois do toque (390) e depois do Esc (1280), nos dois DS.
+
+## Documentação no padrão (29/11/2026)
+Pedido da dona do produto ("Vc precisa seguir o padrão de documentação dos componentes"): a seção virou um bloco no padrão das páginas de componente (`SectionBlock`): quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações, estados (tirados do código: hover do gatilho, aberto, ação em destaque e desativada do DropdownMenu, foco depois do toque e do teclado, e-mail longo), props, HTML puro, acessibilidade, como usar e faça/não faça. Mesma âncora (`overlays#menu-da-conta`); o componente não mudou.

@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 131,
     "componentesExportados": 474,
-    "templatesEPadroesSoEmDemonstracao": 88,
+    "templatesEPadroesSoEmDemonstracao": 87,
     "secoesComMarcacaoAMao": 51,
     "tokens": 187,
     "paginas": 37,
@@ -74,7 +74,7 @@
           "ancora": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 699,
+          "linha": 692,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -1774,7 +1774,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 612,
+          "linha": 605,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2299,7 +2299,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 612,
+          "linha": 605,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -4884,7 +4884,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 612,
+          "linha": 605,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -5299,7 +5299,7 @@
           "ancora": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 564,
+          "linha": 557,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -6548,6 +6548,19 @@
           ]
         },
         {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "menu-da-conta",
+          "titulo": "Menu da conta",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
           "pagina": "header",
           "paginaRotulo": "Header e menus",
           "ancora": "header-scroll",
@@ -7003,18 +7016,6 @@
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 216,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Sobreposições (overlays)",
-          "ancora": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 496,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10034,9 +10035,9 @@
           "paginaRotulo": "Sobreposições (overlays)",
           "ancora": "menu-da-conta",
           "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 496,
-          "uso": "dentro de outro exemplo",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32,
+          "uso": "direto",
           "exports": [
             "MenuDaConta",
             "ItemDaConta"
@@ -10854,7 +10855,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506,
+          "linha": 499,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -11490,7 +11491,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -11696,7 +11697,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -12321,7 +12322,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 612,
+          "linha": 605,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -14277,7 +14278,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -14890,7 +14891,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 549,
+          "linha": 542,
           "uso": "direto",
           "exports": [
             "Tooltip",
@@ -17451,7 +17452,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -17459,31 +17460,6 @@
         "CabecalhoDaPagina",
         "CardComCabecalho",
         "Switch"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
-      "nome": "MenuDaContaDocs",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
-      "linha": 11,
-      "descricao": "Documentação do MenuDaConta (28/11/2026): o menu do perfil que abre do avatar no cabeçalho do painel. O mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
-      "pagina": "overlays",
-      "paginaRotulo": "Sobreposições (overlays)",
-      "onde": [
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Sobreposições (overlays)",
-          "ancora": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 496
-        }
-      ],
-      "usaComponentes": [
-        "GradeDeCards",
-        "ItemDaConta",
-        "MenuDaConta"
       ],
       "elementosFeitosAMao": 1
     },
@@ -18167,7 +18143,7 @@
       "ancora": "tooltips",
       "titulo": "Dica de contexto (tooltip)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 549,
+      "linha": 542,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Tooltip"
@@ -18179,7 +18155,7 @@
       "ancora": "dropdown",
       "titulo": "Menu suspenso (dropdown)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 564,
+      "linha": 557,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -18195,7 +18171,7 @@
       "ancora": "dialogs",
       "titulo": "Diálogos",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 612,
+      "linha": 605,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Calendar",
@@ -18209,7 +18185,7 @@
       "ancora": "accordion",
       "titulo": "Sanfona (accordion)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 699,
+      "linha": 692,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -21614,46 +21590,46 @@
           "linha": 461
         },
         {
-          "id": "menu-da-conta",
-          "titulo": "Menu da conta",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 496
-        },
-        {
           "id": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 506
+          "linha": 499
         },
         {
           "id": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 549
+          "linha": 542
         },
         {
           "id": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 564
+          "linha": 557
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 612
+          "linha": 605
         },
         {
           "id": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 699
+          "linha": 692
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 777
+          "linha": 770
+        },
+        {
+          "id": "menu-da-conta",
+          "titulo": "Menu da conta",
+          "arquivo": "src/app/components/showcase/shared/MenuDaContaDocs.tsx",
+          "linha": 32
         }
       ]
     },

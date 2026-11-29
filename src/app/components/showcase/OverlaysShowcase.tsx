@@ -493,14 +493,7 @@ export function OverlaysShowcase() {
       </section>
 
       {/* ── MENU DA CONTA ── */}
-      <section id="menu-da-conta">
-        <SectionHeader title="Menu da conta" description="O menu do perfil que abre do avatar no cabeçalho do painel: nome e e-mail como texto, nunca link, e as ações da conta." />
-        <SubSection title="Menu da conta">
-          <ShowcaseCard>
-            <MenuDaContaDocs />
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      <MenuDaContaDocs />
 
       {/* ── CABEÇALHO DA PÁGINA ── */}
       <section id="cabecalho-pagina">
