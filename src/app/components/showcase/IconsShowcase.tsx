@@ -242,16 +242,11 @@ export function IconsShowcase() {
       </section>
 
       {/* ── BASE DO ÍCONE (regra da dona do produto, 28/11/2026: três estados; substitui a de 20/11/2026) ── */}
-      <section id="icon-base">
-        <SectionHeader
-          title={t("Icon base: when to use", "Base do ícone: quando usar")}
-          description={t(
-            "An icon on a base has three states, chosen by what the component does: disabled, informative or clickable. Component: IconeComBase (ui/painel-dados).",
-            "O ícone com base tem três estados, escolhidos pelo que o componente faz: desabilitado, informativo ou clicável. Componente: IconeComBase (ui/painel-dados).",
-          )}
-        />
-        <RegraDoIconeComBase />
-      </section>
+      <RegraDoIconeComBase
+        id="icon-base"
+        medidas="Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 36 px com ícone de 18 px · lg 44 px com ícone de 20 px."
+        contraste="Contraste medido: ícone (#BC0A41) na base cinza (#F6F6F7), 6,0:1; na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
+      />
 
       {/* ── LIBRARY ── */}
       <section id="icon-library">

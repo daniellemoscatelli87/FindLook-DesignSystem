@@ -43,3 +43,6 @@ Na página Projeto Piloto do site do estúdio, "Para sua empresa" e "Para o Stud
 
 ## Testes
 `pnpm build`, `gerar-catalogo --check`, `comparar-ds.mjs` sem diferenças novas, `todas-paginas.js`, axe e medidas (alinhamento: a 768, 1024 e 1280 px, etiqueta, título e lista com o mesmo topo nas duas colunas, com títulos de uma e de duas linhas).
+
+## Documentação no padrão (29/11/2026)
+Pedido da dona do produto ("Vc precisa seguir o padrão de documentação dos componentes"): a seção virou um `SectionBlock`: quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações, estados (do alternador, tirados do theme.css), props, HTML puro, acessibilidade, como usar e faça/não faça. Mesmo conteúdo e mesma âncora; o componente não mudou.

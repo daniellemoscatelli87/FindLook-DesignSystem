@@ -21,3 +21,6 @@ A regra de 20/11 ("base rosa com ícone vermelho = pede ação; base cinza com �
 
 ## Acessibilidade
 Ícone colorido na base cinza: DM `--primary-text` (#B82828) sobre `--muted` (#E8EDF3) 5,3:1; FindLook (#BC0A41) sobre #F6F6F7 6,0:1. Na base colorida: 5,1:1 e 5,2:1. Desabilitado fica fora da exigência de contraste (indisponível), e o estado vem também escrito.
+
+## Documentação no padrão (29/11/2026)
+Pedido da dona do produto ("Vc precisa seguir o padrão de documentação dos componentes"): o `RegraDoIconeComBase` virou o bloco do `IconeComBase` no padrão das páginas de componente (`SectionBlock`): quando usar, arquivo, componentes, a regra dos três estados como "Estados", os tamanhos como "Variações", props, HTML puro, acessibilidade (o contraste acima, passado por cada DS), como usar e faça/não faça. Os exemplos da regra continuam. No DM, o bloco saiu de Peças do painel (subseção 4) para uma entrada própria, `templates#template-icone-com-base`; no FindLook, continua em `icons#icon-base`.

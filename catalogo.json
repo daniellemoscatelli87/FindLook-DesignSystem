@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 126,
     "componentesExportados": 462,
-    "templatesEPadroesSoEmDemonstracao": 88,
+    "templatesEPadroesSoEmDemonstracao": 89,
     "secoesComMarcacaoAMao": 50,
     "tokens": 179,
     "paginas": 37,
@@ -9508,7 +9508,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 257,
+          "linha": 252,
           "uso": "direto",
           "exports": [
             "versaoLucide"
@@ -16899,8 +16899,8 @@
       "nome": "RegraDoIconeComBase",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/RegraDoIconeComBase.tsx",
-      "linha": 14,
-      "descricao": "Regra do ícone com base (decisão da dona do produto, 28/11/2026): três estados, pelo que o componente faz. Arquivo igual nos dois DS (Dani Moscatelli e FindLook).",
+      "linha": 26,
+      "descricao": "",
       "pagina": "icons",
       "paginaRotulo": "Ícones",
       "onde": [
@@ -17146,6 +17146,30 @@
         "SidePanelTrigger"
       ],
       "elementosFeitosAMao": 6
+    },
+    {
+      "nome": "SecaoBeneficiosDosDoisLados",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx",
+      "linha": 22,
+      "descricao": "",
+      "pagina": "site",
+      "paginaRotulo": "Moldura do site",
+      "onde": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-beneficios",
+          "titulo": "Benefícios dos dois lados",
+          "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
+          "linha": 175
+        }
+      ],
+      "usaComponentes": [
+        "BeneficiosDosDoisLados",
+        "GradeDeCards"
+      ],
+      "elementosFeitosAMao": 2
     },
     {
       "nome": "DemoDoCursor",
@@ -20993,13 +21017,13 @@
           "id": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 257
+          "linha": 252
         },
         {
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 329
+          "linha": 324
         }
       ]
     },

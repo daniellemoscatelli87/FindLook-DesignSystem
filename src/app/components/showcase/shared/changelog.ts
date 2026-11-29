@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Nov 2026", kind: "Updated", title: pt("Ícone com base e benefícios dos dois lados: documentação no padrão dos componentes"),
+    desc: pt("As duas páginas seguem agora o padrão de documentação de componente do DS (quando usar, arquivo, componentes, exemplo ao vivo, variações, estados, props, HTML puro, acessibilidade, como usar, faça/não faça). O ícone com base ganhou um bloco próprio, com a regra dos três estados como os estados e os tamanhos como as variações. Nada mudou nos componentes."),
+    page: "icons", anchor: "icon-base",
+  },
+  {
     date: "Nov 2026", kind: "New", title: pt("Benefícios dos dois lados"),
     desc: pt("BeneficiosDosDoisLados (28/11/2026, prévia aprovada pela dona do produto; mesmo arquivo nos dois DS): o que cada lado ganha numa parceria, num card só. No celular, um alternador compacto no alto (trilho cinza, a opção escolhida em branco com o ícone colorido; rádios de verdade, com setas do teclado; cada opção com a largura do próprio nome, sem reticências) e, embaixo, o título e a lista do lado escolhido. Com espaço (contêiner a partir de 40rem; 56rem com três lados), os lados ficam em colunas no mesmo card, separadas por uma linha, cada uma com o ícone informativo (colorido na base cinza clara), a etiqueta em maiúsculas, o título e a lista com CircleCheckBig de 20 px; etiqueta, título e lista começam na mesma altura em todas as colunas (subgrid), mesmo com títulos de tamanhos diferentes. Uma fonte só do desenho: as classes .ds-beneficios-lados em CSS puro (theme.css, bloco @ds-css-puro:beneficios-dos-dois-lados, igual nos dois DS), que as páginas em HTML puro usam direto, sem JavaScript. API: lados [{ id, rotulo, icone, titulo, itens }] (dois ou três), ladoInicial, rotulo, nivel. Na documentação, um exemplo fictício (Para quem compra · Para a loja)."),
     page: "site", anchor: "site-beneficios",
