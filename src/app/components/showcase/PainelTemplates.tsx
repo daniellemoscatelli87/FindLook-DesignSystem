@@ -10,7 +10,7 @@ import {
   SeletorDeLoja, ItemDoMenu, GrupoDoMenu, CardDePlano, CampoDeBuscaGlobal, BotaoDeNotificacoes,
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, BarraSuperiorDoPainel,
 } from "../ui/painel-shell";
-import { CabecalhoDaPagina, SeletorDePeriodo, BotaoDividido, BannerPromocional } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, SeletorDePeriodo, BannerPromocional } from "../ui/painel-cabecalho";
 import {
   CardIndicador, GraficoDeDesempenho, ItemDeAtividade, ItemDeAcao, ListaDeTendencias, ItemDeChecklist, AnelDePontuacao,
   CarrosselDeDicas, FaixaDeBeneficios, CardDoPainel, LinkVerTudo, Variacao, formatarNumero,
@@ -298,7 +298,7 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
         {/* Moldura igual à do site do design system: barra superior branca de ponta
             a ponta, com o logo à esquerda e busca, sino e perfil à direita; embaixo, o menu lateral branco (≡ Menu no topo)
             e o conteúdo sobre o fundo --graphite-50 (bg-muted). */}
-        <div className="@container/painel relative flex h-[min(780px,85vh)] min-h-[560px] flex-col overflow-hidden bg-background">
+        <div data-destino-da-barra className="@container/painel relative [contain:layout] flex h-[min(780px,85vh)] min-h-[560px] flex-col overflow-hidden bg-background">
           <BarraSuperiorDoPainel>
             <button ref={botaoMenuRef} type="button" onClick={() => setGaveta(true)} aria-label="Abrir menu" aria-expanded={gaveta} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @4xl/painel:hidden">
               <Menu aria-hidden className="h-5 w-5" />
@@ -362,13 +362,6 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
 /* ─────────────────────────────────────────────
    Páginas
 ───────────────────────────────────────────── */
-function BotaoContorno({ children, onClick, href = "#", externo }: { children: React.ReactNode; onClick?: React.MouseEventHandler<HTMLAnchorElement>; href?: string; externo?: boolean }) {
-  return (
-    <a href={href} onClick={onClick} target={externo ? "_blank" : undefined} rel={externo ? "noreferrer" : undefined} className="inline-flex h-10 toque:h-11 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-transparent px-5 text-button font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      {children}
-    </a>
-  );
-}
 
 function PaginaInicio() {
   const ir = useNavegar();
@@ -379,18 +372,22 @@ function PaginaInicio() {
     <>
       <div className="grid gap-4 @6xl:grid-cols-[minmax(0,1fr)_22rem] @6xl:items-start">
         <CabecalhoDaPagina
-          saudacao="Olá, Ana! 👋"
+          preTitulo="Olá, Ana! 👋"
           titulo="Sua loja em destaque na **FindLook**"
           descricao="Acompanhe o desempenho, gerencie seus produtos e veja como suas peças estão sendo descobertas por pessoas da sua região."
-          acoes={<>
-            <SeletorDePeriodo valor={periodo} onChange={setPeriodo} />
-            <BotaoContorno externo>Ver minha loja <ExternalLink aria-hidden className="h-4 w-4" /><span className="sr-only">(abre em nova aba)</span></BotaoContorno>
-            <BotaoDividido rotulo="Cadastrar produto" icone={<Plus />} onClick={() => ir("produtos")} acoes={[{ rotulo: "Cadastrar produto", icone: <Plus />, onSelect: () => ir("produtos") }, { rotulo: "Importar planilha", icone: <FileSpreadsheet />, onSelect: () => ir("importar") }, { rotulo: "Cadastrar com fotos", icone: <ImagePlus />, onSelect: () => ir("produtos") }]} />
-          </>}
+          acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus />, onClick: () => ir("produtos") }}
+          maisAcoes={[
+            { rotulo: "Importar planilha", icone: <FileSpreadsheet />, onSelect: () => ir("importar") },
+            { rotulo: "Cadastrar com fotos", icone: <ImagePlus />, onSelect: () => ir("produtos") },
+            { rotulo: "Ver minha loja", icone: <ExternalLink />, href: "#" },
+          ]}
+          textos={{ acoesDaPagina: "Ações da página (template Painel)" }}
         />
         {banner && <BannerPromocional titulo="Destaque sua coleção" texto="Deixe sua vitrine ainda mais atrativa com fotos de alta qualidade." acao="Ver dicas de foto" imagem={<IconeModa nome="cabide" size={44} />} onFechar={() => setBanner(false)} />}
       </div>
 
+      {/* O período vale para os indicadores: fica com eles, não no cabeçalho da página. */}
+      <div className="flex justify-end"><SeletorDePeriodo valor={periodo} onChange={setPeriodo} /></div>
       <GradeDeCards className="gap-3 @lg:grid-cols-2 @min-[44rem]:grid-cols-3 @6xl:grid-cols-5">
         <CardIndicador icone={<Shirt />} valor={128} rotulo="Produtos publicados" variacao={12} comparacao="vs. 30 dias" />
         <CardIndicador icone={<Eye />} valor={1284} rotulo="Visualizações" variacao={18.6} comparacao="vs. 30 dias" />
@@ -482,12 +479,13 @@ function PaginaProdutos() {
   return (
     <>
       <CabecalhoDaPagina
+        trilha={[{ rotulo: "Início", onClick: () => ir("inicio") }, { rotulo: "Produtos" }]}
         titulo="Produtos"
         descricao="Cadastre, edite e acompanhe as peças da sua loja. Peças pendentes não aparecem na vitrine até serem revisadas."
-        acoes={<>
-          <BotaoContorno onClick={irPara(ir, "importar")}><FileSpreadsheet aria-hidden className="h-4 w-4" /> Importar planilha</BotaoContorno>
-          <BotaoDividido rotulo="Cadastrar produto" icone={<Plus />} acoes={[{ rotulo: "Cadastrar produto", icone: <Plus /> }, { rotulo: "Cadastrar com fotos", icone: <ImagePlus /> }]} />
-        </>}
+        acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus /> }}
+        acaoSecundaria={{ rotulo: "Importar planilha", icone: <FileSpreadsheet />, onClick: () => ir("importar") }}
+        maisAcoes={[{ rotulo: "Cadastrar com fotos", icone: <ImagePlus /> }]}
+        textos={{ acoesDaPagina: "Ações da página (template Produtos)", trilha: "Trilha (template Produtos)" }}
       />
       <GradeDeCards className="grid-cols-2 gap-3 @min-[44rem]:grid-cols-4">
         <CardIndicador icone={<Shirt />} valor={128} rotulo="Publicados" variacao={12} />

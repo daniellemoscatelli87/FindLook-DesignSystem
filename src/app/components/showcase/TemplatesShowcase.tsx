@@ -37,9 +37,8 @@ import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "../ui/cartao-de-escolh
 import { IconeModa, type NomeIconeModa } from "../ui/fashion-icons";
 import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionHeader } from "./shared/SectionHeader";
-import { CabecalhoDaPagina } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
 import { CardComCabecalho } from "../ui/painel-dados";
-import { AbasComContador } from "../ui/painel-produtos";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { CardDePreco } from "../ui/card-de-preco";
 import { MolduraDeConta } from "../ui/moldura-de-conta";
@@ -183,8 +182,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
           titulo="Configurações da loja"
           descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
           abas={
-            <AbasComContador
-              estilo="pagina"
+            <AbasDaPagina
               idBase={pre}
               rotulo="Seções das configurações"
               abas={tabs.map(tb => ({ valor: tb.id, rotulo: tb.label }))}
@@ -752,19 +750,10 @@ function InboxTemplate() {
           nivel={2}
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
-          acoes={
-            <button
-              type="button"
-              disabled={unread === 0}
-              onClick={() => setItems(prev => prev.map(n => ({ ...n, lida: true })))}
-              className={`h-10 px-4 rounded-md border border-[var(--border-strong)] bg-card flex items-center gap-2 whitespace-nowrap text-body-sm font-medium text-foreground hover:bg-accent disabled:opacity-50 disabled:pointer-events-none ${foco}`}
-            >
-              <CheckCheck aria-hidden className="h-4 w-4" /> Marcar todas como lidas
-            </button>
-          }
+          acaoSecundaria={{ rotulo: "Marcar todas como lidas", icone: <CheckCheck />, desabilitada: unread === 0, onClick: () => setItems(prev => prev.map(n => ({ ...n, lida: true }))) }}
+          barraNoCelular={false}
           abas={
-            <AbasComContador
-              estilo="pagina"
+            <AbasDaPagina
               idBase={pre}
               rotulo="Mostrar"
               abas={[{ valor: "todas", rotulo: "Todas", quantidade: items.length }, { valor: "nao-lidas", rotulo: "Não lidas", quantidade: unread }]}

@@ -11,16 +11,16 @@ import { Breadcrumb as UiBreadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbL
 import { Pagination as UiPagination, PaginationContent, PaginationItem, PaginationLink, PaginationEllipsis, PaginationStatus } from "../ui/pagination";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "../ui/sheet";
 import { Button } from "../ui/button";
-import { House, ShoppingBag, Package, ChartColumn, Store, Users, Plus as PlusIcon, FileSpreadsheet, Camera, UserRound, ArrowLeftRight, LogOut, CalendarCheck, Star, Send, Mail, Smartphone } from "lucide-react";
+import { House, ShoppingBag, Package, ChartColumn, Store, Users, UserRound, ArrowLeftRight, LogOut, CalendarCheck, Star, Send, Mail, Smartphone } from "lucide-react";
 import { CardComCabecalho } from "../ui/painel-dados";
-import { AbasComContador } from "../ui/painel-produtos";
 import { Switch } from "../ui/switch";
 import {
   SeletorDeLoja, ItemDoMenu, GrupoDoMenu, CardDePlano, CampoDeBuscaGlobal, BotaoDeNotificacoes, GatilhoDaConta,
   MenuLateralProvider, MenuLateral, NavDoMenu, TopoDoMenu, BarraSuperiorDoPainel,
 } from "../ui/painel-shell";
 import logoFindLook from "../../../imports/findlook/findlook-horizontal-sobre-claro.png";
-import { CabecalhoDaPagina, SeletorDePeriodo, BotaoDividido } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
+import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
@@ -257,9 +257,10 @@ function ExemploOpcaoA() {
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
       <CabecalhoDaPagina
         nivel={3}
+        modo="computador"
         titulo="Configurações da loja"
         descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
-        abas={<AbasComContador estilo="pagina" idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil da loja" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
+        abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil da loja" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
       />
       <div id="exemplo-opcao-a-painel" role="tabpanel" aria-labelledby={`exemplo-opcao-a-aba-${aba}`} className="space-y-4">
         {aba === "notificacoes" ? (
@@ -287,12 +288,12 @@ function ExemploOpcaoA() {
 }
 
 const regrasOpcaoA: { titulo: string; texto: string }[] = [
-  { titulo: "Cabeçalho da página fora do card", texto: "Título, descrição e abas ficam no fundo da página, sem card em volta e sem linha embaixo. Ações da página (um botão) ficam à direita do título." },
-  { titulo: "Abas da página", texto: "Logo abaixo do título (AbasComContador estilo=\"pagina\" com idBase). Sem linha de base de ponta a ponta: só a aba ativa tem o sublinhado. No celular, quebram de linha; nunca rolam para o lado." },
+  { titulo: "Cabeçalho da página fora do card", texto: "Título, descrição e abas ficam no fundo da página, sem card em volta (CabecalhoDaPagina). As ações da página ficam na linha de cima, à direita." },
+  { titulo: "Abas da página", texto: "Logo abaixo da descrição (AbasDaPagina com idBase): sublinhadas, com a linha divisória sutil na largura toda. No celular, rolam para o lado quando não cabem, com a aba ativa sempre à vista." },
   { titulo: "Conteúdo em cards com cabeçalho de ícone", texto: "CardComCabecalho: ícone de 40 px informativo, colorido (--primary-text) na base cinza clara (--muted), porque o card não se toca, título no estilo de título de card e uma linha de descrição; ação opcional à direita, alinhada ao topo. Um card por assunto (ex.: “O que avisar” e “Onde avisar”)." },
   { titulo: "Cabeçalho do card separado por um divisor suave", texto: "Cabeçalho do card separado por um divisor suave, que desaparece nas laterais (DivisorSuave: linha de 1 px em degradê, transparente → --border-strong → transparente). É o padrão do CardComCabecalho (cabecalho=\"divisor\"); cabecalho=\"simples\" separa só com o espaçamento." },
-  { titulo: "Sem linhas desnecessárias", texto: "Nada de linha embaixo do título da página, nas abas ou entre grupos dentro do card: o espaçamento separa. A linha fica só onde tem sentido: o divisor suave entre o cabeçalho do card e o conteúdo e as linhas entre as linhas de uma lista ou tabela." },
-  { titulo: "Título com espaço", texto: "O título e a descrição usam a largura disponível (descrição até cerca de 65 caracteres por linha). As ações ficam no alto, à direita, quando cabem; quando não cabem, descem juntas para baixo do texto, sem apertar o título." },
+  { titulo: "Sem linhas desnecessárias", texto: "Nada de linha embaixo do título da página ou entre grupos dentro do card: o espaçamento separa. A linha fica só onde tem sentido: a divisória das abas, o divisor suave entre o cabeçalho do card e o conteúdo e as linhas entre as linhas de uma lista ou tabela." },
+  { titulo: "Título com espaço", texto: "O título usa a largura toda, porque as ações ficam na linha de cima; a descrição vai até cerca de 65 caracteres por linha." },
   { titulo: "O modelo antigo sai", texto: "Título e abas dentro do cabeçalho de um card grande não são mais usados." },
 ];
 
@@ -359,7 +360,6 @@ function OverlaysShowcaseBase() {
   const [paginationPage, setPaginationPage] = useState(4);
   const [itemAtivo, setItemAtivo] = useState("pedidos");
   const [avisoBusca, setAvisoBusca] = useState("");
-  const [periodoCabecalho, setPeriodoCabecalho] = useState("30");
   const rotuloAtivo = [...itensDoMenu, ...itensDaLoja].find(i => i.id === itemAtivo)?.rotulo;
 
   return (
@@ -487,31 +487,10 @@ function OverlaysShowcaseBase() {
       <MenuDaContaDocs />
 
       {/* ── CABEÇALHO DA PÁGINA ── */}
-      <section id="cabecalho-pagina">
-        <SectionHeader title="Cabeçalho da página" description="Abertura de cada página do painel: saudação, título, uma frase de contexto e as ações da página. Cabeçalho da página fora do card: título, descrição e abas; conteúdo em cards com cabeçalho de ícone." />
-        <SubSection title="Cabeçalho com ações">
-          <ShowcaseCard>
-            <div className="@container rounded-lg border border-border bg-background p-5">
-              <CabecalhoDaPagina nivel={3}
-                saudacao="Olá, Ana! 👋"
-                titulo="Sua loja em destaque na **FindLook**"
-                descricao="Veja como sua loja está indo e o que fazer hoje para vender mais."
-                acoes={<>
-                  <SeletorDePeriodo valor={periodoCabecalho} onChange={setPeriodoCabecalho} />
-                  <BotaoDividido
-                    rotulo="Cadastrar produto"
-                    icone={<PlusIcon />}
-                    acoes={[
-                      { rotulo: "Cadastrar produto", icone: <PlusIcon /> },
-                      { rotulo: "Importar planilha", icone: <FileSpreadsheet /> },
-                      { rotulo: "Cadastrar com fotos", icone: <Camera /> },
-                    ]}
-                  />
-                </>}
-              />
-            </div>
-          </ShowcaseCard>
-        </SubSection>
+      <SecaoCabecalhoDaPagina marca="fl" />
+
+      {/* ── PÁGINA COM ABAS E CARDS ── */}
+      <section id="cabecalho-pagina-cards">
         <SubSection title="Página com abas e cards">
           <ShowcaseCard>
             <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
