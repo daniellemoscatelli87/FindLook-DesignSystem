@@ -161,7 +161,7 @@ export function CatalogoShowcase() {
             <div key={i.nome} className={`grid grid-cols-1 gap-1 px-5 py-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)_minmax(0,0.9fr)] md:gap-4 ${n < lista.length - 1 ? "border-b border-border" : ""}`}>
               <div className="min-w-0">
                 <p className="text-body font-semibold text-foreground">{i.nome}</p>
-                <code className="block truncate text-caption text-muted-foreground" title={`@/app/components/ui/${i.nome}`}>ui/{i.nome}</code>
+                <code className="block text-caption text-muted-foreground [overflow-wrap:anywhere]">ui/{i.nome}</code>
               </div>
               <p className="text-body-sm leading-relaxed text-muted-foreground">{t(i.en, i.pt)}</p>
               <div className="flex items-start">

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { CheckCircle, XCircle, Copy, Check, Download, Monitor, Tablet, Smartphone, Globe, Share2, Image as ImageIcon, UserCircle2, LayoutDashboard, AlertCircle } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
+import { Dica } from "../ui/tooltip";
 
 import pngSimbolo from "@/imports/findlook/findlook-simbolo.png";
 import pngSimboloMonoBranco from "@/imports/findlook/findlook-simbolo-mono-branco.png";
@@ -52,24 +53,26 @@ function DownloadButtons({ asset }: { asset: DownloadAsset }) {
     "inline-flex items-center justify-center gap-1 rounded-full max-sm:min-h-11 border border-border bg-background px-3 py-1 text-label font-semibold text-foreground transition-colors hover:border-[var(--border-strong)] hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   return (
     <div className="ml-auto flex shrink-0 items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
+      <Dica texto={"PNG, fundo transparente"}>
       <button
         type="button"
         onClick={() => downloadPng(asset.png, `${asset.filename}.png`)}
         className={btn}
         aria-label={`Baixar ${asset.filename} em PNG com fundo transparente`}
-        title="PNG, fundo transparente"
       >
         <Download size={13} aria-hidden /> PNG
       </button>
+      </Dica>
+      <Dica texto={"SVG, vetorial"}>
       <button
         type="button"
         onClick={() => downloadSvg(asset.svg, `${asset.filename}.svg`)}
         className={btn}
         aria-label={`Baixar ${asset.filename} em SVG`}
-        title="SVG, vetorial"
       >
         <Download size={13} aria-hidden /> SVG
       </button>
+      </Dica>
     </div>
   );
 }

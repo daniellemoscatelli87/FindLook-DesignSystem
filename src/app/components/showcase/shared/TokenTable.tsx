@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useI18n } from "../../../i18n";
 import { valorDoToken } from "./temaTokens";
+import { Dica } from "../../ui/tooltip";
 
 export type TokenRow = {
   name: string;
@@ -61,13 +62,14 @@ function TokenRowItem({ token: digitado, isDark }: { token: TokenRow; isDark: bo
 
       <div className="flex items-center gap-1 justify-end">
         {token.isColor && <Swatch value={value} />}
-        <code title={value} className="max-w-[16rem] truncate text-caption font-mono text-foreground/70 whitespace-nowrap">{value}</code>
-        {/* Dot indicator when a dark variant exists but isn't currently shown */}
-        {hasDarkVariant && (
-          <span
-            title={isDark ? `${t("Light", "Claro")}: ${token.light}` : `${t("Dark", "Escuro")}: ${token.dark}`}
-            className="ml-1 h-1.5 w-1.5 rounded-full bg-muted-foreground/30 shrink-0 cursor-help"
-          />
+        {/* Valor inteiro, quebrando a linha (30/11/2026): nada de reticências com o title do navegador. Com variante do
+            outro tema, ela aparece na Dica do DS (mouse, foco e toque). */}
+        {hasDarkVariant ? (
+          <Dica texto={isDark ? `${t("Light", "Claro")}: ${token.light}` : `${t("Dark", "Escuro")}: ${token.dark}`}>
+            <code tabIndex={0} className="max-w-[16rem] rounded-sm text-caption font-mono text-foreground/70 [overflow-wrap:anywhere] underline decoration-dotted decoration-muted-foreground/50 underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{value}</code>
+          </Dica>
+        ) : (
+          <code className="max-w-[16rem] text-caption font-mono text-foreground/70 [overflow-wrap:anywhere]">{value}</code>
         )}
       </div>
     </div>

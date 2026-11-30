@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "./utils";
+import { Dica } from "./tooltip";
 
 /**
  * Voltar ao topo
@@ -61,13 +62,14 @@ export function VoltarAoTopo({ rolagem, limiar = 160, rotulo = "Voltar ao topo",
     }
   };
 
+  // O nome aparece na dica do DS (mouse, foco e toque), nunca no balão do navegador (title).
   return (
+    <Dica texto={rotulo} lado="left">
     <button
       type="button"
       data-slot="voltar-ao-topo"
       data-visivel={visivel ? "sim" : "nao"}
       aria-label={rotulo}
-      title={rotulo}
       aria-hidden={visivel ? undefined : true}
       tabIndex={visivel ? undefined : -1}
       onClick={subir}
@@ -82,5 +84,6 @@ export function VoltarAoTopo({ rolagem, limiar = 160, rotulo = "Voltar ao topo",
     >
       <ArrowUp className="size-5" aria-hidden />
     </button>
+    </Dica>
   );
 }
