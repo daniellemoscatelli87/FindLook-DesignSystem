@@ -1,6 +1,6 @@
 /**
- * Busca do site do design system (30/11/2026, pedido da dona do produto: "Se eu digito 'Aba' tem que me mostrar
- * exatamente a correspondência de aba pra facilitar a encontrabilidade dos itens").
+ * Busca do site do design system: o que corresponde exatamente ao que foi digitado vem primeiro (quem digita "Aba"
+ * encontra a aba antes de tudo).
  *
  * Este arquivo é IGUAL nos dois DS (Dani Moscatelli e FindLook). O App de cada DS só passa o menu, as traduções e o que
  * fazer ao escolher um resultado.
@@ -26,11 +26,10 @@
  * Pedaços no meio de uma palavra ("aba" dentro de "acabamentos") só contam a partir de 4 letras e ficam por último.
  */
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronRight, LibraryBig, Puzzle, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useI18n } from "./i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./components/ui/dialog";
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from "./components/ui/command";
-import { IconeComBase } from "./components/ui/painel-dados";
 import { EstadoVazio } from "./components/ui/estado-vazio";
 
 /* ───────────────────────── Texto: normalizar, separar palavras, plural ───────────────────────── */
@@ -214,7 +213,6 @@ type Entrada = {
   arquivo?: string;
   secao: string;
   ancora?: string;
-  icone: React.ComponentType<{ className?: string }>;
   ordem: number;
   // preparados (calculados uma vez)
   pRotulo: Preparado;
@@ -234,24 +232,31 @@ type Catalogo = {
   }[];
 };
 
+/**
+ * Linha de resultado: só texto, sem ícone (o nome, onde fica e o trecho encontrado já dizem o que é cada item).
+ * min-h-12 + py-2: toda linha tem pelo menos 48 px, com uma ou duas linhas de texto, e a lista mantém o mesmo ritmo.
+ * px-2: o texto começa no mesmo ponto do título do grupo (Páginas, Seções, Componentes).
+ */
+const CLASSE_DA_LINHA = "min-h-12 gap-3 px-2 py-2 data-[selected=true]:bg-muted";
+
 const unicos = (lista: (string | undefined | null)[], tirar: string) =>
   [...new Set(lista.filter((x): x is string => !!x && x !== tirar))];
 
 function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: Record<string, string>, catalogo: Catalogo | null): Entrada[] {
   const saida: Omit<Entrada, "pRotulo" | "pAlternativos" | "pNomes" | "pArquivo" | "pDescricao">[] = [];
-  const paginaInfo: Record<string, { rotulo: string; grupo: string; icone: Entrada["icone"] }> = {};
+  const paginaInfo: Record<string, { rotulo: string; grupo: string }> = {};
   const porAncora: Record<string, (typeof saida)[number]> = {};
   let ordem = 0;
 
   for (const g of menu) {
     for (const item of g.items) {
       const rotulo = tl(item.label);
-      paginaInfo[item.id] = { rotulo, grupo: tl(g.group), icone: item.icon };
+      paginaInfo[item.id] = { rotulo, grupo: tl(g.group) };
       saida.push({
         chave: `pagina:${item.id}`, tipo: "pagina", rotulo,
         alternativos: unicos([item.label, ptLabels[item.label]], rotulo), nomes: [],
         onde: tl(g.group) !== rotulo ? tl(g.group) : "", grupoDoMenu: tl(g.group),
-        secao: item.id, icone: item.icon, ordem: ordem++,
+        secao: item.id, ordem: ordem++,
       });
       for (const sub of item.items ?? []) {
         const r = tl(sub.label);
@@ -259,7 +264,7 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
           chave: `secao:${sub.sectionId}#${sub.id}`, tipo: "secao" as const, rotulo: r,
           alternativos: unicos([sub.label, ptLabels[sub.label]], r), nomes: [],
           onde: [tl(g.group), rotulo].filter((x, i, a) => a.indexOf(x) === i).join(" › "),
-          secao: sub.sectionId, ancora: sub.id, icone: item.icon, ordem: ordem++,
+          secao: sub.sectionId, ancora: sub.id, ordem: ordem++,
         };
         if (porAncora[`${sub.sectionId}#${sub.id}`]) continue;
         porAncora[`${sub.sectionId}#${sub.id}`] = e;
@@ -282,7 +287,7 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
       const e = {
         chave: `secao:${pg.id}#${a.id}`, tipo: "secao" as const, rotulo: a.titulo, alternativos: [], nomes: [],
         onde: [info.grupo, info.rotulo].filter((x, i, arr) => arr.indexOf(x) === i).join(" › "),
-        secao: pg.id, ancora: a.id, icone: info.icone, ordem: ordem++,
+        secao: pg.id, ancora: a.id, ordem: ordem++,
       };
       porAncora[`${pg.id}#${a.id}`] = e;
       saida.push(e);
@@ -313,7 +318,7 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
       onde: info ? [info.rotulo, tituloDoLocal].filter((x, i, arr) => x && arr.indexOf(x) === i).join(" › ") : tl("Component catalog"),
       arquivo: `${c.nome}.tsx`,
       secao: info ? ver!.pagina : "catalogo", ancora: info ? ver?.ancora ?? undefined : undefined,
-      icone: Puzzle, ordem: ordem++,
+      ordem: ordem++,
     });
   }
 
@@ -473,20 +478,14 @@ export function BuscaDoSite({
   const total = semConsulta ? paginas.length : resultados.length;
 
   const linha = (e: Entrada, r?: Resultado) => {
-    const Icone = e.icone;
     const pista = r?.pista && (r.pista.tipo === "descricao" ? trecho(r.pista.texto, r.pista.faixas) : curta(r.pista));
     return (
       <CommandItem
         key={e.chave}
         value={e.chave}
         onSelect={() => escolher(e)}
-        className="gap-3 px-3 py-2 data-[selected=true]:bg-muted"
+        className={CLASSE_DA_LINHA}
       >
-        {/* Resultado é clicável: IconeComBase clicavel (ícone na cor da marca sobre a base colorida clara).
-            text-current no ícone: o CommandItem pinta de cinza todo ícone sem classe de cor; assim ele herda a cor da base. */}
-        <IconeComBase tom="clicavel" tamanho="sm">
-          <Icone className="text-current" aria-hidden />
-        </IconeComBase>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-body-sm font-medium text-foreground">
             <Destacado texto={e.rotulo} faixas={r?.faixasDoRotulo ?? []} />
@@ -504,7 +503,6 @@ export function BuscaDoSite({
             </span>
           )}
         </span>
-        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
       </CommandItem>
     );
   };
@@ -572,13 +570,9 @@ export function BuscaDoSite({
                   <CommandItem
                     value="sugestao:catalogo"
                     onSelect={() => ir("catalogo")}
-                    className="gap-3 px-3 py-2 data-[selected=true]:bg-muted"
+                    className={CLASSE_DA_LINHA}
                   >
-                    <IconeComBase tom="clicavel" tamanho="sm">
-                      <LibraryBig className="text-current" aria-hidden />
-                    </IconeComBase>
                     <span className="min-w-0 flex-1 truncate text-body-sm font-medium text-foreground">{tl("Component catalog")}</span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
                   </CommandItem>
                 </CommandGroup>
               </>
