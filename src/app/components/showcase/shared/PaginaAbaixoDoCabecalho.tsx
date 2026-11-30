@@ -5,7 +5,7 @@ import { SegmentedControl } from "../../ui/segmented-control";
 import { Button } from "../../ui/button";
 import { PaginaDeErro } from "../../ui/estado-vazio";
 
-/* Demonstração do espaço abaixo do cabeçalho (28/11/2026): o cabeçalho do site e a página 404 do FindLook (ilustração
+/* Demonstração do espaço abaixo do cabeçalho: o cabeçalho do site e a página 404 do FindLook (ilustração
    da Nyx e "Voltar ao início") numa moldura de celular (390 px) ou de computador. As media queries seguem a janela da
    documentação, não a moldura; por isso a moldura define os valores da tela escolhida (--espaco-abaixo-do-cabecalho),
    os mesmos do theme.css. */

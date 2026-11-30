@@ -12,7 +12,7 @@ import { cn } from "./utils";
  * Use para escolhas curtas e exclusivas (2 a 5 opções, rótulos de uma ou duas palavras):
  * filtro, condição, período, modo de exibição. Sempre há uma opção selecionada.
  * Teclado: setas movem a seleção; Tab entra e sai do grupo.
- * O rótulo de cada opção nunca quebra de linha (27/11/2026): com fullWidth, as opções dividem a largura igualmente e
+ * O rótulo de cada opção nunca quebra de linha: com fullWidth, as opções dividem a largura igualmente e
  * o respiro lateral diminui no celular; no toque, cada opção tem 44 px de altura.
  */
 export type SegmentedOption<T extends string = string> = {
@@ -38,14 +38,14 @@ export type SegmentedControlProps<T extends string = string> = Omit<
 };
 
 const sizes = {
-  // Trilho em pílula (28/11/2026, "pílula como padrão"): a primeira e a última opção ganham 4 px a mais por fora.
+  // Trilho em pílula (a pílula é o padrão): a primeira e a última opção ganham 4 px a mais por fora.
   sm: { root: "rounded-full", item: "first:pl-4 last:pr-4 h-8 px-3 text-button gap-1 [&_svg]:size-3.5 toque:h-11 toque:min-w-11" },
   md: { root: "rounded-full", item: "first:pl-5 last:pr-5 h-10 px-4 text-button gap-2 [&_svg]:size-4 toque:h-11 toque:min-w-11 max-sm:px-3" },
   lg: { root: "rounded-full", item: "first:pl-6 last:pr-6 h-11 px-5 text-body gap-2 [&_svg]:size-5 max-sm:px-3" },
 } as const;
 
 /**
- * Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto (28/11/2026): valor controlado ou não,
+ * Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto: valor controlado ou não,
  * sempre uma opção selecionada, e as setas selecionando a próxima opção habilitada (como em um grupo de rádio), com
  * volta ao início e o foco acompanhando a seleção.
  */

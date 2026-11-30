@@ -12,7 +12,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
  * grupo do menu, card de plano, card de ajuda, campo de busca que abre a busca global (Ctrl + K),
  * botão de notificações e gatilho do menu da conta. Todas usam só tokens do DS.
  *
- * Moldura igual à do site do design system (decisão da dona do produto, 23/11/2026): BarraSuperiorDoPainel branca de
+ * Moldura igual à do site do design system: BarraSuperiorDoPainel branca de
  * ponta a ponta no alto (logo à esquerda; busca, notificações e perfil à direita) e, embaixo dela, o menu lateral branco
  * com linha à direita. No topo do menu, o botão "≡ Menu" (BotaoRecolherMenu, dentro de TopoDoMenu) recolhe e expande:
  * expandido (ícone + nome, 240 px) ou recolhido (só ícones, 64 px, com tooltip), a partir de 1024 px. Itens no estilo do
@@ -22,7 +22,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
  */
 
 /* ── Menu lateral recolhível ─────────────────────────────────── */
-// Mesmas larguras do menu do site do design system (w-60 / w-16), pedido da dona do produto em 23/11/2026.
+// Mesmas larguras do menu do site do design system (w-60 / w-16).
 const LARGURA_EXPANDIDO = 240;
 const LARGURA_RECOLHIDO = 64;
 const MIDIA_RECOLHIVEL = "(min-width: 1024px)";
@@ -134,7 +134,7 @@ type MenuLateralProps = React.ComponentProps<"aside"> & {
   /**
    * Página que rola inteira: altura do cabeçalho fixo acima do menu, em px. O menu vira uma coluna da altura da página
    * e o conteúdo dele fica grudado logo abaixo do cabeçalho enquanto a página rola. Sem ele, o menu ocupa a altura do
-   * contêiner (h-full), para painéis com rolagem própria. Mesma prop do DS Dani Moscatelli (27/11/2026).
+   * contêiner (h-full), para painéis com rolagem própria. Mesma prop do DS Dani Moscatelli.
    */
   grudarAbaixoDe?: number;
 };
@@ -154,7 +154,7 @@ const MenuLateral = React.forwardRef<HTMLElement, MenuLateralProps>(function Men
     const id = window.requestAnimationFrame(() => setMontado(true));
     return () => window.cancelAnimationFrame(id);
   }, []);
-  // Os nomes dos itens só entram com o esmaecer quando a pessoa abre ou recolhe o menu (27/11/2026). Quando quem muda
+  // Os nomes dos itens só entram com o esmaecer quando a pessoa abre ou recolhe o menu. Quando quem muda
   // é a largura da janela (o menu volta a expandir abaixo de 1024 px), eles aparecem prontos, sem repetir a animação.
   const [escolhaAnterior, setEscolhaAnterior] = React.useState(escolha);
   const [animar, setAnimar] = React.useState(false);
@@ -232,7 +232,7 @@ function DicaDoMenu({ texto, ativa = true, children }: { texto: React.ReactNode;
  * Só aparece dentro do MenuLateral e em tela larga; na gaveta do celular, não aparece.
  * O nome acessível diz a ação ("Recolher menu" / "Expandir menu") e contém o texto visível "Menu".
  */
-/** Textos do botão (mesmas props do DS Dani Moscatelli, 27/11/2026). */
+/** Textos do botão (mesmas props do DS Dani Moscatelli). */
 type BotaoRecolherMenuProps = React.ComponentProps<"button"> & { rotulo?: string; rotuloRecolher?: string; rotuloExpandir?: string };
 const BotaoRecolherMenu = React.forwardRef<HTMLButtonElement, BotaoRecolherMenuProps>(function BotaoRecolherMenu(
   { className, onClick, rotulo: nomeDoBotao = "Menu", rotuloRecolher = "Recolher menu", rotuloExpandir = "Expandir menu", ...props },
@@ -374,8 +374,8 @@ type ItemDoMenuProps = React.ComponentProps<"a"> & {
 
 const ItemDoMenu = React.forwardRef<HTMLAnchorElement, ItemDoMenuProps>(function ItemDoMenu({ icone, ativo, contador, rotuloContador = "novos", as: Comp = "a", className, children, ...props }, ref) {
   const { recolhido, dentro } = React.useContext(ContextoDoRecolhido);
-  // Visual do menu do site do design system (23/11/2026): ícone de 16 px, nome, cantos de 8 px. Regra dos rosas claros
-  // (dona do produto, 27/11/2026): o ativo fica no rosa do selecionado (--primary-suave) com texto --primary-text e
+  // Visual do menu do site do design system: ícone de 16 px, nome, cantos de 8 px. Regra dos rosas claros:
+  // o ativo fica no rosa do selecionado (--primary-suave) com texto --primary-text e
   // continua rosa com o mouse em cima; o hover dos outros itens é cinza claro (--accent), nunca rosa.
   const item = (
     <Comp
@@ -421,7 +421,7 @@ type GrupoDoMenuProps = {
   children: React.ReactNode;
   className?: string;
   /**
-   * Grupo que abre e fecha, como no site do design system (23/11/2026): ícone, nome e seta; os itens ficam embaixo,
+   * Grupo que abre e fecha, como no site do design system: ícone, nome e seta; os itens ficam embaixo,
    * numa linha-guia à esquerda. Recolhido, mostra só o ícone (com tooltip); um clique expande o menu e abre o grupo.
    * Quando fechado (ou com o menu recolhido) e um item de dentro está ativo, o grupo aparece ativo.
    */
@@ -636,7 +636,7 @@ function CampoDeBuscaGlobal({ placeholder = "Buscar no painel (produtos, pedidos
  * indicador: "ponto" (padrão aqui) ou "numero" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli.
  * O ponto e o contador ficam acima e à direita do sino, encostados no canto superior direito do ícone, cobrindo só uma
  * ponta dele (o contador, cerca de 12% do desenho; o ponto, quase nada), com anel de 2 px na cor da barra (--card, como no DS Dani Moscatelli); o contador com
- * dois ou mais algarismos cresce para a direita, nunca por cima do sino (29/11/2026: antes o contador escondia a cúpula do sino).
+ * dois ou mais algarismos cresce para a direita, nunca por cima do sino (antes o contador escondia a cúpula do sino).
  */
 const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button"> & { naoLidas?: number; indicador?: "ponto" | "numero" }>(function BotaoDeNotificacoes({ naoLidas = 0, indicador = "ponto", className, ...props }, ref) {
   return (

@@ -70,7 +70,7 @@ export function ShineBorder({
 }
 
 /**
- * Borda do card selecionado (decisão da dona do produto, 27/11/2026): o estado selecionado padrão de cards
+ * Borda do card selecionado: o estado selecionado padrão de cards
  * selecionáveis (CardDePreco, cartões de Cards › Estados) é a borda de 2 px na primária com o brilho do ShineBorder
  * (preset "primaria": o --chart-2, #FF6F95, corre por cima da borda).
  * - O card continua com `border-2 border-primary` (a borda parada); este brilho fica exatamente em cima dela
@@ -83,7 +83,7 @@ export function BrilhoDeSelecionado({ className, ...props }: Omit<ShineBorderPro
 }
 
 /**
- * Moldura do card selecionável (27/11/2026): a borda que acompanha o BrilhoDeSelecionado, igual em todos os cards que
+ * Moldura do card selecionável: a borda que acompanha o BrilhoDeSelecionado, igual em todos os cards que
  * se escolhem (CartaoDeEscolha, cartões de Cards › Estados e, quando selecionado, CardDePreco).
  * Selecionado: borda de 2 px na primária (ponha o BrilhoDeSelecionado dentro do card). Não selecionado: borda neutra
  * de 2 px (a mesma espessura, para nada pular ao selecionar) que escurece no hover.

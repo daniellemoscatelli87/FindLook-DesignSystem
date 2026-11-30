@@ -8,7 +8,7 @@ import { cn } from "./utils";
  * celular desce para uma linha própria embaixo do texto. Para os cinco estados de informação fixos (confirmado, a
  * confirmar…), use o StatusChip.
  *
- * Decisões da dona do produto (29/11/2026), iguais nos dois design systems:
+ * Regras, iguais nos dois design systems:
  * - SEMPRE com ícone, um ícone por estado, que diz o que o estado significa (só Lucide). A exceção é "Online" e
  *   "Offline", que levam o ponto (ponto="aceso" / "apagado") no lugar do ícone. No código, `icone` continua opcional
  *   só para não quebrar quem já usa o chip sem ícone; a regra da documentação é usar sempre.
@@ -21,8 +21,8 @@ import { cn } from "./utils";
  *   (continua funcionando, agora preenchido).
  * Tons suaves: texto escuro do tom sobre a tinta do tom, todos com 4,5:1 ou mais sobre o card. Use poucos tons por
  * lista e o mesmo tom para o mesmo sentido em toda a tela.
- * ponto (decisões da dona do produto, 28 e 29/11/2026: "Onde 'no ar' aparecer ele tem que vir no formato de tag com a
- * bolinha piscando"; "no 'fora do ar' tem que ter a bolinha cinza apagada", com os textos "Online" e "Offline"):
+ * ponto (onde "no ar" aparecer, é uma etiqueta com a bolinha piscando; "fora do ar" leva a bolinha cinza apagada,
+ * com os textos "Online" e "Offline"):
  * - "aceso": bolinha na cor do tom antes do texto, com um halo que pulsa (parado com "menos movimento");
  * - "apagado": bolinha cinza (--muted-foreground), parada, no mesmo tamanho e lugar, sem halo.
  * A bolinha é decorativa (aria-hidden); o texto ("Online", "Offline", "Ao vivo") carrega o sentido.

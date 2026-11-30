@@ -233,7 +233,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
             "O 1º passo na gaveta “Vamos apresentar sua loja?” (nome da loja e e-mail) e as peças do cadastro em 5 etapas: moldura com o Stepper, layout da etapa com coluna lateral, barra de ações e o resumo da revisão.",
           )}
         />
-        {/* Pedido da dona do produto (27/11/2026): a gaveta fica na linha dela e o cadastro em 5 etapas ganha a largura toda. */}
+        {/* A gaveta fica na linha dela e o cadastro em 5 etapas ganha a largura toda. */}
         <div data-cards-ignorar className="grid min-w-0 gap-6 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:items-start">
           <div className="min-w-0 space-y-3">
             <SubTitle>{t("Drawer (store page, dark theme)", "Gaveta (página do lojista, tema escuro)")}</SubTitle>
@@ -413,7 +413,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
   );
 }
 
-/* Vitrine de exemplo (23/11/2026): dados fictícios só para mostrar os componentes. */
+/* Vitrine de exemplo: dados fictícios só para mostrar os componentes. */
 const PECAS_DA_VITRINE = [
   { id: "p1", nome: "Vestido midi preto", preco: 289.9, tamanhos: "Tamanhos P, M e G", dias: "Publicada há 2 dias", icone: "vestido" as const },
   { id: "p2", nome: "Blazer alfaiataria areia", preco: 349.9, precoAntigo: 399.9, tamanhos: "Tamanho M", dias: "Publicada hoje", icone: "jaqueta" as const },

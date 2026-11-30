@@ -27,7 +27,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      // Nunca quebra de linha (27/11/2026): uma seta sozinha na linha de baixo confunde. No celular, use poucas páginas
+      // Nunca quebra de linha: uma seta sozinha na linha de baixo confunde. No celular, use poucas páginas
       // ou o resumo "Página 4 de 12" (PaginationStatus) entre as setas.
       className={cn("flex flex-row flex-nowrap items-center gap-1", className)}
       {...props}
@@ -119,7 +119,7 @@ function PaginationEllipsis({
   );
 }
 
-/** Resumo da posição ("Página 4 de 12"), para o celular, entre as setas, no lugar dos números (27/11/2026). */
+/** Resumo da posição ("Página 4 de 12"), para o celular, entre as setas, no lugar dos números. */
 function PaginationStatus({ atual, total, className, ...props }: React.ComponentProps<"span"> & { atual: number; total: number }) {
   return (
     <span data-slot="pagination-status" aria-current="page" className={cn("whitespace-nowrap px-2 text-body-sm font-medium tabular-nums text-foreground", className)} {...props}>

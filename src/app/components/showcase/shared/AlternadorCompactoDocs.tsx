@@ -5,7 +5,7 @@ import { AlternadorCompacto } from "../../ui/alternador-compacto";
 import { DoDont } from "./Guidance";
 
 /**
- * Documentação do AlternadorCompacto (28/11/2026), em Controles de formulário, ao lado do Controle segmentado.
+ * Documentação do AlternadorCompacto, em Controles de formulário, ao lado do Controle segmentado.
  * O mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).
  */
 export function AlternadorCompactoDocs() {

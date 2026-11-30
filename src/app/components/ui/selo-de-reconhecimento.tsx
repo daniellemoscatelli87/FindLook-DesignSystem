@@ -7,7 +7,7 @@ import { IconeComBase, superficieDoCard } from "./painel-dados";
 
 /**
  * Selo de reconhecimento: mostra que algo (uma loja, por exemplo) conquistou um reconhecimento.
- * Montado com os componentes do DS: IconeComBase (informativo: o selo não se toca, regra de 28/11/2026), Selo (pílula)
+ * Montado com os componentes do DS: IconeComBase (informativo: o selo não se toca), Selo (pílula)
  * e Badge (versão compacta).
  * O nome, a frase e a validade vêm do produto; o DS não define critérios de concessão.
  */

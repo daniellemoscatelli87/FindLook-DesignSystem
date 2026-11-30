@@ -138,7 +138,7 @@ const planStyles: Record<string, string> = {
 
 type SortDir = "asc" | "desc" | null;
 
-/* Balão dos gráficos: o tooltip de gráfico do DS (30/11/2026), com a seta apontando para o ponto. */
+/* Balão dos gráficos: o tooltip de gráfico do DS, com a seta apontando para o ponto. */
 const formatarValor = (v: number | string) => (typeof v === "number" && v > 1000 ? `$${(v / 1000).toFixed(0)}K` : v);
 
 /* ── Rótulo de variante, código e regras de uso (componentes do painel) ── */
@@ -316,7 +316,7 @@ function DataShowcaseBase() {
         </ShowcaseCard>
       </section>
 
-      {/* ── PARTICIPAÇÃO E COMPARAÇÃO (19/11/2026) ── */}
+      {/* ── PARTICIPAÇÃO E COMPARAÇÃO ── */}
       <section id="grafico-participacao">
         <SectionHeader title="Rosca, barras horizontais e mapa" description="Rosca para as partes de um todo; barras horizontais para comparar grupos, simples ou empilhadas. Cor pela paleta de gráficos (--chart-1 a --chart-7), fixa por categoria e em ordem de importância (o principal no tom 1, Outros em --chart-neutral); valor sempre escrito; 2 px entre as partes; dica ao passar o mouse; os rótulos quebram de linha, sem rolagem para o lado. Com menos movimento, aparecem prontas. Dados de exemplo." />
         <GradeDeCards className="gap-4 lg:grid-cols-2">
@@ -491,7 +491,7 @@ function DataShowcaseBase() {
       </section>
 
 
-      {/* ── LINHAS COM TAGS E AÇÕES (regras da dona do produto, 24/11/2026) ── */}
+      {/* ── LINHAS COM TAGS E AÇÕES ── */}
       <section id="linhas-colunas" className="scroll-mt-32">
         <SectionHeader
           title={t("Rows with tags and actions", "Linhas com tags e ações")}
@@ -672,7 +672,7 @@ export function AndamentoDeTarefa() {
               { icone: <CircleDashed />, valor: "27", rotulo: "bairros restantes" },
             ]}
           />
-          {/* Linha da ação à direita (regra da ação nos cards, 28/11/2026) */}
+          {/* Linha da ação à direita (regra da ação nos cards) */}
           <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border pt-4">
             <LinkVerTudo icone={<ListTree />} onClick={() => {}}>Ver resultados por bairro</LinkVerTudo>
             <LinkVerTudo tom="neutro" href="#card-andamento">Ver todas as buscas</LinkVerTudo>
@@ -709,7 +709,7 @@ function MapaDeExemplo() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function DataShowcase() {
   return (
     <>

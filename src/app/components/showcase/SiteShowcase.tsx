@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { AtSign, LogIn, ShieldCheck, ShoppingBag, Store } from "lucide-react";
+import { AtSign, LogIn, MessageCircle, Search, ShieldCheck, ShoppingBag, Sparkles, Store } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { Callout, DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
@@ -17,8 +17,9 @@ import { Campo } from "../ui/campo";
 import { Button } from "../ui/button";
 import { Heading } from "../ui/heading";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
+import { CardComLuzDocs, type ContrasteMedido, type ExemploDeFrente } from "./shared/CardComLuzDocs";
 
-/* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes (27/11/2026). */
+/* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes. */
 
 const itens: ItemDoCabecalho[] = [
   { id: "como-funciona", rotulo: "Como funciona", href: "#site-cabecalho" },
@@ -37,6 +38,22 @@ function Exemplo({ titulo, children }: { titulo: string; children: React.ReactNo
     </div>
   );
 }
+
+/* Card com luz: exemplo com os textos da demonstração "Do outro lado da busca" da página do lojista (etapas Procura,
+   Descoberta e Contato). É exemplo de uso do componente, identificado como tal na página. */
+const EXEMPLO_CARD_COM_LUZ: ExemploDeFrente[] = [
+  { numero: "01", icone: <Search />, titulo: "Procura", subtitulo: "Seu próximo cliente já sabe o que procura.",
+    descricao: "O consumidor descreve a peça que deseja encontrar e pode incluir uma foto de referência. A FindLook interpreta as características da busca para localizar opções compatíveis.",
+    temas: ["Descrição", "Foto de referência"] },
+  { numero: "02", icone: <Sparkles />, titulo: "Descoberta", subtitulo: "Sua vitrine entra no radar de quem procura.",
+    descricao: "As peças compatíveis aparecem nos resultados, conectando o consumidor a lojas da região e permitindo descobrir marcas que talvez ainda não conheça.",
+    temas: ["Resultados", "Lojas da região"] },
+  { numero: "03", icone: <MessageCircle />, titulo: "Contato", subtitulo: "O interesse pode começar por uma peça e ir além dela.",
+    descricao: "O consumidor pode explorar sua vitrine, conhecer outras peças, favoritar produtos, seguir sua loja, consultar disponibilidade ou solicitar uma reserva.",
+    temas: ["Vitrine", "Favoritos", "Reserva"] },
+];
+/** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "10,4:1" };
 
 export function SiteShowcase() {
   const palco = useRef<HTMLDivElement>(null);
@@ -77,7 +94,7 @@ export function SiteShowcase() {
             [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). No FindLook, telaLarga: lg (1024 px) ou xl (1280 px)."],
             [<Mono>superficie</Mono>, "\"escura\" na página do lojista (logo da versão sobre grafite)."],
             [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e, no FindLook, comoLink (Next.js)."],
-            [<Mono>logo</Mono>, "Logo no celular (28/11/2026, padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Header e menus › Logo no celular."],
+            [<Mono>logo</Mono>, "Logo no celular (padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Header e menus › Logo no celular."],
           ]}
         />
         <DoDont
@@ -133,7 +150,7 @@ export function SiteShowcase() {
           title="Página de erro (404)"
           description="A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). No FindLook: a ilustração 404 da Nyx, o título e Voltar ao início, começando à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px)."
         />
-        <Callout title="Regra (decisão da dona do produto, 28/11/2026)">
+        <Callout title="Regra">
           Link quebrado ou incompleto = página 404 padrão; nunca mostrar formulário com botão desativado e aviso, nem uma página ou variante "link incompleto".
         </Callout>
         <PaginaAbaixoDoCabecalho />
@@ -225,6 +242,9 @@ export function SiteShowcase() {
   </div>
 </div>`}
       />
+
+      {/* Exemplo com os textos da página do lojista (não é uma seção nova do produto). */}
+      <CardComLuzDocs id="site-card-com-luz" exemplos={EXEMPLO_CARD_COM_LUZ} ficticio contraste={CONTRASTE_CARD_COM_LUZ} />
 
       <section id="site-logo" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Logo" description="A assinatura oficial desenhada no próprio componente: Find na cor do fundo e Look e o símbolo no rosa da marca. Com href, vira o link para a página inicial (44 px de toque)." />

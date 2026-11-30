@@ -10,7 +10,7 @@ import { CartaoDePecaDoPainel } from "../ui/cartao-de-peca-do-painel";
 import { MolduraDeCelular, CabecalhoDaConversa, Conversa, BalaoDaConversa, CampoDeMensagem, type FotoDoCampo } from "../ui/conversa";
 
 /*
- * Documentação das peças do FindLook que o produto ainda fazia à mão (28/11/2026): MapaCoropletico com faixas fixas,
+ * Documentação das peças do FindLook que o produto ainda fazia à mão: MapaCoropletico com faixas fixas,
  * números e "+N"; BarrasHorizontais com link por linha; CartaoDePecaDoPainel; CampoDeMensagem com a ref, o anexar
  * desligado e a prévia das fotos. Todos os dados são de exemplo.
  */

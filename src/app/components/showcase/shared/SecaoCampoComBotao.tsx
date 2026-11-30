@@ -5,7 +5,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { SectionHeader } from "./SectionHeader";
 import { DataTable, DoDont, Mono, Panel, SubTitle } from "./Guidance";
 
-/* Documentação do CampoComBotao (29/11/2026; mesma API do DS Dani Moscatelli, "Opção B" da dona do produto).
+/* Documentação do CampoComBotao (mesma API do DS Dani Moscatelli).
    O produto FindLook não tem esse bloco hoje: o exemplo é genérico (uma lista de novidades), marcado como exemplo. */
 
 const SVG_ENVELOPE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>';
@@ -57,7 +57,7 @@ export function SecaoCampoComBotao() {
     <section id="campo-com-botao" className="scroll-mt-32 space-y-6">
       <SectionHeader
         title="Campo com botão (inscrição por e-mail)"
-        description={"Um campo e uma ação numa cápsula branca flutuante. No computador, o campo e o botão dividem uma pílula; no celular, o campo fica em cima e o botão embaixo, na largura inteira. O botão é a variante suave (rosa clarinho) por padrão: uma ação que importa, mas não é a principal da página. Mesma peça do DS Dani Moscatelli (\"Opção B\" da dona do produto, 29/11/2026). O produto FindLook não tem esse bloco hoje: os exemplos abaixo usam uma lista de novidades genérica, só para mostrar a peça."}
+        description={"Um campo e uma ação numa cápsula branca flutuante. No computador, o campo e o botão dividem uma pílula; no celular, o campo fica em cima e o botão embaixo, na largura inteira. O botão é a variante suave (rosa clarinho) por padrão: uma ação que importa, mas não é a principal da página. Mesma peça do DS Dani Moscatelli. O produto FindLook não tem esse bloco hoje: os exemplos abaixo usam uma lista de novidades genérica, só para mostrar a peça."}
       />
       <p className="flex flex-wrap gap-2 text-body-sm text-muted-foreground">
         <span>Arquivo</span><Mono>ui/campo-com-botao.tsx</Mono><Mono>ui/button.tsx</Mono><Mono>styles/theme.css (@ds-css-puro)</Mono>

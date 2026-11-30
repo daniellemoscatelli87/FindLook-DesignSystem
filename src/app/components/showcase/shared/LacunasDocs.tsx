@@ -18,7 +18,7 @@ import { EscolhaOrdenada } from "../../ui/escolha-ordenada";
 import { EscalaDeNotas, GrupoDeEscalas } from "../../ui/escala-de-notas";
 
 /*
- * Documentação das peças de 28/11/2026, igual nos dois design systems (FindLook e Dani Moscatelli): RecorteDeFoto,
+ * Documentação destas peças, igual nos dois design systems (FindLook e Dani Moscatelli): RecorteDeFoto,
  * Confete e EstadoFinal comemorar, Input com prefixo e sufixo, Label obrigatorio, campos desabilitados, Button quebra,
  * AvatarCircles decorativo, BarrasOrdenadas destaque e Funil, EscolhaOrdenada, EscalaDeNotas e GrupoDeEscalas. Cada página monta a seção que lhe cabe.
  */

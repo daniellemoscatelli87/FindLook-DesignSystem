@@ -9,21 +9,21 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } fr
 
 /**
  * CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system
- * Dani Moscatelli, no modelo Faixa inteira do padrão "Header e menus" (o modelo escolhido pela dona do produto para o
+ * Dani Moscatelli, no modelo Faixa inteira do padrão "Header e menus" (o modelo do
  * FindLook; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
- * Comportamento (o mesmo do produto desde 14/11/2026):
+ * Comportamento (o mesmo do produto):
  * - transparenteNoTopo (FindLook): transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com
  *   desfoque, borda e --shadow-sm.
  * - iconeAoRolar (FindLook): o logo completo vira o símbolo quando a página rola.
- * - Logo no celular (28/11/2026, pedido da dona do produto; a mesma regra do DS Dani Moscatelli): abaixo de 640 px, só
+ * - Logo no celular (a mesma regra do DS Dani Moscatelli): abaixo de 640 px, só
  *   o símbolo; o logo completo (com o nome) a partir de 640 px. É o padrão, sem prop; tela="celular" mostra o símbolo.
  * - esconderAoRolar: some ao descer (mais de 6 px) e volta ao subir ou quando algo dentro dele recebe o foco.
  * - Computador: logo, links (`itens`; o `atual` no rosa do selecionado, com aria-current; hover cinza), a ação
  *   secundária (FindLook: pílula de contorno) e a `acao` principal (pílula preenchida). Celular (abaixo de `telaLarga`,
- *   ou `tela="celular"`): logo e o botão Menu (44 px), que abre o MenuDoCelular em folha inferior. Sem `itens`
- *   (28/11/2026), não há botão Menu: as ações aparecem na faixa também no celular.
+ *   ou `tela="celular"`): logo e o botão Menu (44 px), que abre o MenuDoCelular em folha inferior. Sem `itens`,
+ *   não há botão Menu: as ações aparecem na faixa também no celular.
  * - superficie "escura": logo da versão sobre grafite (página do lojista, tema escuro).
- * Props em comum com o DS Dani Moscatelli (27/11/2026; lá, com o modelo pílula ou faixa): acaoSecundaria, transparenteNoTopo, iconeAoRolar, telaLarga ("lg" 1024 px ou "xl"
+ * Props em comum com o DS Dani Moscatelli (lá, com o modelo pílula ou faixa): acaoSecundaria, transparenteNoTopo, iconeAoRolar, telaLarga ("lg" 1024 px ou "xl"
  * 1280 px), comoLink (o Link do Next.js) e containerDoMenu (demonstrações).
  * Movimento: --duration-slow com --ease-snappy; com "menos movimento", troca sem transição.
  */
@@ -61,8 +61,7 @@ export function useRolagemDoCabecalho(raiz?: React.RefObject<HTMLElement | null>
 }
 
 /**
- * Uma ação como link (href) ou botão (onClick), desenhada pelo Button do DS em pílula (forma="pilula", 28/11/2026;
- * antes as pílulas tinham classes próprias). `variant`: "default" (cheia) ou "outline" (contorno).
+ * Uma ação como link (href) ou botão (onClick), desenhada pelo Button do DS em pílula (forma="pilula"). `variant`: "default" (cheia) ou "outline" (contorno).
  */
 function Acao({ acao, variant = "default", className, comoLink, envolver }: { acao: AcaoDoCabecalho; variant?: "default" | "outline"; className?: string; comoLink?: React.ElementType; envolver?: (el: React.ReactElement) => React.ReactElement }) {
   const Link = comoLink ?? "a";
@@ -85,14 +84,14 @@ export type MenuDoCelularProps = {
   textos?: { principal?: string; menu?: string };
   /** Onde a folha é montada (padrão: body). Demonstrações dentro de uma moldura. */
   container?: HTMLElement | null;
-  /** O botão que abriu o menu: o foco volta para ele ao fechar (28/11/2026). */
+  /** O botão que abriu o menu: o foco volta para ele ao fechar. */
   retornarFocoPara?: React.RefObject<HTMLElement | null>;
 };
 
 /**
  * Menu do celular em folha inferior: os itens um por linha (48 px, seta à direita; o atual no rosa do selecionado)
  * e as ações lado a lado embaixo. Fecha com Esc, com o fundo, arrastando para baixo e ao escolher um item.
- * Foco (28/11/2026): ao abrir, vai para o item da página atual (ou o primeiro item) e fica preso na folha enquanto ela
+ * Foco: ao abrir, vai para o item da página atual (ou o primeiro item) e fica preso na folha enquanto ela
  * está aberta; ao fechar, volta ao botão Menu (`retornarFocoPara`). Antes ficava no botão Menu, atrás da folha.
  */
 export function MenuDoCelular({ aberto, onAbertoChange, itens, atual, acao, acaoSecundaria, comoLink, textos, container, retornarFocoPara }: MenuDoCelularProps) {
@@ -182,7 +181,7 @@ export type CabecalhoDoSiteProps = {
   /** A partir de qual largura os itens aparecem na faixa ("md", "lg", padrão, ou "xl"). */
   telaLarga?: "md" | "lg" | "xl";
   /**
-   * Modelo do cabeçalho no computador. Prop em comum com o DS Dani Moscatelli (27/11/2026), que tem a pílula e a faixa;
+   * Modelo do cabeçalho no computador. Prop em comum com o DS Dani Moscatelli, que tem a pílula e a faixa;
    * o FindLook tem só a faixa (o modelo da marca), então qualquer valor mostra a faixa.
    */
   modelo?: "faixa" | "pilula";
@@ -227,7 +226,7 @@ export function CabecalhoDoSite({
   const completo = logo?.completo ?? (
     <Logo superficie={superficie} className={cn("h-9", tela === "computador" ? "h-11" : tela === "celular" ? "" : telaLarga === "xl" ? "xl:h-11" : telaLarga === "md" ? "md:h-11" : "lg:h-11")} />
   );
-  // Sem itens (28/11/2026): não há o que pôr no menu do celular; o botão Menu some e as ações ficam na faixa.
+  // Sem itens: não há o que pôr no menu do celular; o botão Menu some e as ações ficam na faixa.
   const semMenu = itens.length === 0;
   const acaoNaTela = semMenu ? "flex" : naTela;
 
@@ -254,7 +253,7 @@ export function CabecalhoDoSite({
           ) : tela === "computador" ? (
             completo
           ) : (
-            // Celular (28/11/2026, pedido da dona do produto): abaixo de 640 px, só o símbolo; o nome a partir de 640 px.
+            // Celular: abaixo de 640 px, só o símbolo; o nome a partir de 640 px.
             <>
               <span className="inline-flex sm:hidden">{simbolo}</span>
               <span className="hidden sm:inline-flex">{completo}</span>

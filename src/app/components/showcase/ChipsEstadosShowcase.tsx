@@ -14,7 +14,7 @@ import { TituloDeGrupo } from "../ui/titulo-de-grupo";
 import { Button } from "../ui/button";
 import { GradeDeCards } from "../ui/grade-de-cards";
 
-/* Chips, etiquetas e estados: as peças de estado que o produto montava à mão (27/11/2026). */
+/* Chips, etiquetas e estados: as peças de estado que o produto montava à mão. */
 
 const TIPOS = ["Loja", "Brechó", "Ateliê", "Outlet"];
 const FILTROS_INICIAIS = ["Bairro: Batel", "Nota 4,5 ou mais", "Só lojas novas"];
@@ -47,7 +47,7 @@ export function ChipsEstadosShowcase() {
         <div id="chip-de-estado-no-ar" className="scroll-mt-32 space-y-4">
           <SubTitle>Estado ao vivo: "Online" e "Offline" (ponto)</SubTitle>
           <p className="m-0 max-w-3xl text-body leading-relaxed text-muted-foreground">
-            Onde "Online" aparecer: etiqueta com a bolinha verde piscando; "Offline": bolinha cinza apagada (decisões da dona do produto, 28 e 29/11/2026). ponto="aceso" põe uma bolinha na cor do tom antes do texto, com um halo que pulsa; com "menos movimento", a bolinha fica parada. ponto="apagado" põe uma bolinha cinza no mesmo tamanho e lugar, parada e sem halo. A bolinha é decorativa: quem diz o estado é o texto.
+            Onde "Online" aparecer: etiqueta com a bolinha verde piscando; "Offline": bolinha cinza apagada. ponto="aceso" põe uma bolinha na cor do tom antes do texto, com um halo que pulsa; com "menos movimento", a bolinha fica parada. ponto="apagado" põe uma bolinha cinza no mesmo tamanho e lugar, parada e sem halo. A bolinha é decorativa: quem diz o estado é o texto.
           </p>
           <Panel className="space-y-3 p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">

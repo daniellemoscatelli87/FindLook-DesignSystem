@@ -144,7 +144,7 @@ function EnterPresets() {
 
   return (
     <Section id="enter-presets" title={t("Enter & Exit Presets", "Presets de entrada e saída")} sub={t("Ready-made animation variants for mounting components into the DOM. Click «Replay all» to watch them in sequence.", "Variantes de animação prontas para montar componentes no DOM. Clique em «Repetir todos» para vê-los em sequência.")}>
-      {/* "Repetir todos" alinhado à esquerda, com o título e a descrição do grupo (27/11/2026) */}
+      {/* "Repetir todos" alinhado à esquerda, com o título e a descrição do grupo */}
       <Button type="button" variant="outline" size="sm" onClick={replayAll}>
         <RefreshCw aria-hidden className="h-3.5 w-3.5" /> {t("Replay all", "Repetir todos")}
       </Button>
@@ -928,7 +928,7 @@ function LoadersSection() {
         {/* Typing dots */}
         <div className="rounded-lg border border-border bg-card p-5 space-y-4">
           <div className="text-label font-bold text-foreground">{t("Chat States", "Estados de chat")}</div>
-          {/* IndicadorDeDigitacao e BalaoDaConversa do DS (ui/conversa, 27/11/2026). */}
+          {/* IndicadorDeDigitacao e BalaoDaConversa do DS (ui/conversa). */}
           <Conversa rotulo={t("Chat states", "Estados de chat")} alinhamento="lados">
             <IndicadorDeDigitacao />
             <BalaoDaConversa autor="eu" quando="10:05" estado="enviada">{t("Message sent", "Mensagem enviada")}</BalaoDaConversa>
@@ -940,7 +940,7 @@ function LoadersSection() {
   );
 }
 
-/** Carregamento de página (componente Carregando, 21/11/2026): como aparece e o aviso de demora, sem esperar 10 s. */
+/** Carregamento de página (componente Carregando): como aparece e o aviso de demora, sem esperar 10 s. */
 function DemoCarregando() {
   const [vez, setVez] = useState(0);
   const [demora, setDemora] = useState(false);
@@ -1541,7 +1541,7 @@ const avatarRings: AvatarOrbitRingDef[] = [
 
 type AvatarHoverInfo = AvatarPerson | null;
 
-/* AvatarRing — cada avatar é o gatilho da DicaDeAvatar do DS (30/11/2026, tipo 5 do padrão de balões): abre no mouse,
+/* AvatarRing — cada avatar é o gatilho da DicaDeAvatar do DS (tipo 5 do padrão de balões): abre no mouse,
    no foco do teclado e no toque; enquanto ela está aberta, as órbitas param. O balão fica no fim da página (portal) e
    acompanha o avatar que cresce (acompanhar). A escala fica no mesmo elemento da rotação, sem camada extra. */
 function AvatarRing({

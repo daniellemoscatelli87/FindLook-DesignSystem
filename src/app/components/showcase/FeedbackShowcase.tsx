@@ -248,14 +248,14 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       { estado: "A contatar", tom: "neutro", icone: Circle, nomeDoIcone: "Circle" },
       { estado: "Offline", tom: "neutro", ponto: "apagado" },
     ],
-    origemDosEstados: "Estados que já aparecem nos templates e demonstrações deste DS (situação da peça, etapas da ativação de lojas, Online e Offline). A etapa \"Cadastro\" fica de fora desta tabela até a dona do produto decidir o tom: hoje ela usa tom=\"marca\", que passou a ser preenchido (o mesmo que \"novo\").",
+    origemDosEstados: "Estados que já aparecem nos templates e demonstrações deste DS (situação da peça, etapas da ativação de lojas, Online e Offline). A etapa \"Cadastro\" fica de fora desta tabela porque o tom dela ainda não foi definido: hoje ela usa tom=\"marca\", que passou a ser preenchido (o mesmo que \"novo\").",
     /* Contraste medido no navegador (proposta 2026-11-29-tipos-de-etiqueta). */
     contraste: {
       marcador: "Contraste medido (texto sobre o fundo): 10,6:1 (escuro 11,8:1; contorno 14,2:1); o marcador, 4,6:1 (escuro 3,8:1), acima dos 3:1 de elemento gráfico.",
       secao: "Contraste medido: 5,9:1 (escuro 6,9:1 a 8,6:1).",
       tema: "Contraste medido: 19,4:1 (escuro 14,2:1).",
       pilula: "Contraste medido: texto 20,3:1; o ícone acima de 3:1.",
-      estado: "Contraste medido (sobre o card, 29/11/2026): novo 4,62:1, sucesso 4,9:1, aviso 6,3:1, erro 5,5:1, info 4,9:1, neutro 19,4:1; no escuro: novo 4,62:1, sucesso 5,8:1, aviso 8,2:1, erro 7,3:1, info 5,7:1, neutro 14,7:1.",
+      estado: "Contraste medido (sobre o card): novo 4,62:1, sucesso 4,9:1, aviso 6,3:1, erro 5,5:1, info 4,9:1, neutro 19,4:1; no escuro: novo 4,62:1, sucesso 5,8:1, aviso 8,2:1, erro 7,3:1, info 5,7:1, neutro 14,7:1.",
     },
   };
   const [defaultTab,   setDefaultTab]   = useState("overview");
@@ -507,14 +507,14 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── BADGES CHIPS TAGS ── */}
       {parte === "rotulos" && (
       <section id="badges" className="space-y-12">
-        {/* Etiquetas: os tipos (29/11/2026). Substituem os antigos Badges, Tags, Selo e Selo de seção desta página. */}
+        {/* Etiquetas: os tipos. Substituem os antigos Badges, Tags, Selo e Selo de seção desta página. */}
         <SecaoEtiquetas exemplos={exemplosFl} />
 
         <div id="chips-filtraveis" className="scroll-mt-32">
         <SubSection title={t("Filter chips (clickable)", "Chips filtráveis (clicáveis)")}>
           <ShowcaseCard>
-            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Não é etiqueta: o chip filtrável liga e desliga um filtro, e uma etiqueta de tema que precisa de clique vira este chip. Chip ativo (regra dos rosas claros da dona do produto, 27/11/2026): fundo no rosa do selecionado (--primary-suave), texto --primary-text (5,7:1), borda rosa sutil e o check, e continua rosa com o mouse em cima; chip não ativo com o mouse em cima: cinza claro (--accent), nunca rosa; nunca preenchido de pink, porque só a ação principal da área é preenchida. aria-pressed diz se está marcado.</p>
-            {/* ChipFiltravel do DS (ui/chip-filtravel, 27/11/2026). */}
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Não é etiqueta: o chip filtrável liga e desliga um filtro, e uma etiqueta de tema que precisa de clique vira este chip. Chip ativo (regra dos rosas claros): fundo no rosa do selecionado (--primary-suave), texto --primary-text (5,7:1), borda rosa sutil e o check, e continua rosa com o mouse em cima; chip não ativo com o mouse em cima: cinza claro (--accent), nunca rosa; nunca preenchido de pink, porque só a ação principal da área é preenchida. aria-pressed diz se está marcado.</p>
+            {/* ChipFiltravel do DS (ui/chip-filtravel). */}
             <GrupoDeChips rotulo={t("Filters", "Filtros")}>
               {chipVariants.map(c => {
                 const active = chipActive.includes(c.label);
@@ -633,7 +633,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {parte === "rotulos" && (
       <section id="empty-states">
         <SectionHeader title={t("Empty States", "Estados vazios")} description={t("Clear, actionable empty states that guide users forward.", "Estados vazios claros e acionáveis que orientam o usuário.")} />
-        {/* EstadoVazio do DS (ui/estado-vazio, 27/11/2026); mais exemplos em Chips e estados › Estado vazio. */}
+        {/* EstadoVazio do DS (ui/estado-vazio); mais exemplos em Chips e estados › Estado vazio. */}
         <GradeDeCards className="md:grid-cols-2 gap-4">
           <EstadoVazio
             moldura="card"
@@ -797,7 +797,7 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
   },
 ];
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>

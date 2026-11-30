@@ -17,7 +17,7 @@ import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 import { DataTable } from "./Guidance";
 
 /**
- * Tooltips: o padrão único dos balões (decisão da dona do produto, 29 e 30/11/2026), os cinco tipos, o motivo do botão
+ * Tooltips: o padrão único dos balões, os cinco tipos, o motivo do botão
  * desabilitado e a mensagem abaixo (validação). Mesmo arquivo nos dois DS; em Overlays › Tooltips.
  */
 
@@ -293,8 +293,8 @@ export function TooltipsDocs() {
         <SectionHeader
           title={t("Tooltips", "Tooltips")}
           description={t(
-            "One standard for every balloon (owner’s decision, 29 and 30/11/2026: “all of them must be white, with a thin border and a little arrow that connects to the information being shown”). Five types, the same look: white (--popover), 1 px border, 12 px corners, medium shadow and the arrow with the same border.",
-            "Um padrão só para todos os balões (decisão da dona do produto, 29 e 30/11/2026: “todos devem ser brancos, com borda fina e uma setinha que conecta com a informação que está sendo exibida”). Cinco tipos, o mesmo desenho: branco (--popover), borda de 1 px, cantos de 12 px, sombra média e a seta com a mesma borda.",
+            "One standard for every balloon: all of them are white, with a thin border and a small arrow that connects the balloon to the information it explains. Five types, the same look: white (--popover), 1 px border, 12 px corners, medium shadow and the arrow with the same border.",
+            "Um padrão só para todos os balões: todos são brancos, com borda fina e uma setinha que liga o balão à informação que ele explica. Cinco tipos, o mesmo desenho: branco (--popover), borda de 1 px, cantos de 12 px, sombra média e a seta com a mesma borda.",
           )}
         />
         <DataTable
@@ -476,8 +476,8 @@ export function TooltipsDocs() {
           <SectionHeader
             title={t("Grey button or message below?", "Botão cinza ou mensagem abaixo?")}
             description={t(
-              "Owner’s decisions (30/11/2026), in both DS: for the specific case of the grey button, “use a standard tooltip on hover to show the message”; and “if the message is showing it is because the user tapped the button, so the button needs to be active to show required-field messages and similar”.",
-              "Decisões da dona do produto (30/11/2026), nos dois DS: no cenário específico do botão cinza, “use um tooltip padrão no hover para mostrar a mensagem”; e “se a mensagem está aparecendo é pq o usuário tocou no botão, então o botão precisa estar ativo para exibir mensagem de campos obrigatórios e similares”.",
+              "In both DS: on the grey (disabled) button, the message appears in a standard tooltip on hover. A message that appears after a tap means the person tapped the button, so the button stays active to show required-field messages and similar.",
+              "Nos dois DS: no botão cinza (desabilitado), a mensagem aparece num tooltip padrão ao passar o mouse. Uma mensagem que aparece depois do toque quer dizer que a pessoa tocou no botão; por isso, o botão fica ativo para mostrar a mensagem de campos obrigatórios e similares.",
             )}
           />
           <DataTable

@@ -12,7 +12,7 @@ import { Button } from "./button";
  * A ação pode estar indisponível: o motivo aparece em texto, ligado ao botão por aria-describedby.
  * ItemDeLoja: linha da lista ao lado do mapa; tocar seleciona a loja (aria-pressed) e leva o mapa até ela.
  * A loja selecionada ganha fundo rosa claro e um check (o estado não depende só da cor).
- * Numa GradeDeCards, o CardDeLoja estica até a altura da linha e a ação desce para a base (27/11/2026).
+ * Numa GradeDeCards, o CardDeLoja estica até a altura da linha e a ação desce para a base.
  */
 
 
@@ -95,7 +95,7 @@ function ItemDeLoja({ nome, estilo, bairro, selecionada = false, onSelecionar, c
       onClick={onSelecionar}
       aria-pressed={selecionada}
       className={cn(
-        // Linha de lista: hover e seleção na linha inteira, sem cantos; foco por dentro (regra da dona do produto, 24/11/2026).
+        // Linha de lista: hover e seleção na linha inteira, sem cantos; foco por dentro.
         "flex w-full min-w-0 items-center gap-3 rounded-none px-2 py-2 text-left transition-colors hover:bg-row-hover aria-pressed:bg-primary-suave aria-pressed:hover:bg-primary-suave",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         className,

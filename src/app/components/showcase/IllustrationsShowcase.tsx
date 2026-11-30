@@ -159,7 +159,7 @@ function EmptyStateMock({ src, alt, mobile = false }: { src: string; alt: string
   return (
     <div className={mobile ? "mx-auto w-[300px] rounded-xl border-[6px] border-[var(--graphite-900)] bg-white p-4 pt-8 shadow-[var(--shadow-md)]" : "rounded-lg border border-border bg-white p-8 shadow-[var(--shadow-xs)]"}>
       {!mobile && <div className="mb-6 flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[var(--graphite-300)]" /><span className="h-2 w-16 rounded-full bg-[var(--graphite-200)]" /><span className="ml-auto h-2 w-10 rounded-full bg-[var(--graphite-200)]" /></div>}
-      {/* EstadoVazio do DS (ui/estado-vazio, 27/11/2026); os textos são marcadores, não copy do produto. */}
+      {/* EstadoVazio do DS (ui/estado-vazio); os textos são marcadores, não copy do produto. */}
       <EstadoVazio
         className="py-0"
         ilustracao={src}

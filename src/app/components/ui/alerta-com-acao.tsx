@@ -8,7 +8,7 @@ import { AlertCircle, Check, CheckCircle2, Clock, Info, X, XCircle } from "lucid
 import { cn } from "./utils";
 
 /**
- * Alerta com ação (aprovado pela dona do produto em 23/11/2026)
+ * Alerta com ação
  *
  * Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto,
  * uma ação principal de contorno (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta).
@@ -21,9 +21,9 @@ import { cn } from "./utils";
  * (--info-text, --success-text, --warning-text, --error-text), --card, --foreground, --muted-foreground, --ring,
  * --disabled e os tokens de movimento. O arquivo é o mesmo nos dois design systems; só os tokens mudam.
  * O texto de apoio usa --muted-foreground com 15% de --foreground, para passar de 4,5:1 em todos os fundos coloridos,
- * inclusive o rosado do erro (27/11/2026).
+ * inclusive o rosado do erro.
  *
- * Celular (abaixo de 640 px; pedido da dona do produto, 27/11/2026): uma borda esquerda só. A base do ícone fica menor
+ * Celular (abaixo de 640 px): uma borda esquerda só. A base do ícone fica menor
  * (36 px) e na mesma linha do título, centralizada com ele; a descrição, o botão e o link começam todos na borda do
  * respiro do card, alinhados com a base do ícone. Botão e link ficam lado a lado, centralizados na altura um do outro,
  * e só quebram de linha quando não cabem (o link, então, começa na mesma borda). Do 640 px em diante, o layout de
@@ -206,7 +206,7 @@ function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAle
         "inline-flex min-h-10 max-w-full items-center justify-center gap-2 rounded-full toque:min-h-11 border-[length:1.5px] border-[color:var(--alerta-cor)] bg-transparent px-4 py-1 text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto)]",
         "hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_8%,transparent)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:border-transparent aria-disabled:bg-disabled aria-disabled:text-disabled-foreground",
-        // Ocupado (aria-busy, 28/11/2026): como o Button carregando, fica na cor do tom, um pouco esmaecido e sem clique.
+        // Ocupado (aria-busy): como o Button carregando, fica na cor do tom, um pouco esmaecido e sem clique.
         "aria-busy:pointer-events-none aria-busy:opacity-80",
         transicao,
         foco,

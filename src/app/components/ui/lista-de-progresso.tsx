@@ -28,7 +28,7 @@ export type ItemDeProgresso = {
 export function ListaDeProgresso({ itens, onSelecionar, desabilitada = false, className }: {
   itens: ItemDeProgresso[];
   /**
-   * Base do ícone pela regra dos três estados (28/11/2026): com onSelecionar, as linhas se tocam e o ícone é clicável
+   * Base do ícone pela regra dos três estados: com onSelecionar, as linhas se tocam e o ícone é clicável
    * (colorido na base colorida); sem, informativo (colorido na base cinza). desabilitada: ícone cinza na base cinza.
    */
   desabilitada?: boolean;

@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader } from "../ui/card";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { useMenosMovimento } from "../ui/movimento";
 
-/* Demonstrações animadas: entrada ao rolar, número que sobe, cursor que conta a história e miniatura do painel (27/11/2026). */
+/* Demonstrações animadas: entrada ao rolar, número que sobe, cursor que conta a história e miniatura do painel. */
 
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

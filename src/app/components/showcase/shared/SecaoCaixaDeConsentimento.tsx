@@ -4,7 +4,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { SectionHeader } from "./SectionHeader";
 import { DataTable, DoDont, Mono, Panel, SubTitle } from "./Guidance";
 
-/* Documentação da CaixaDeConsentimento (28/11/2026, aprovada pela dona do produto; mesma API do DS Dani Moscatelli). */
+/* Documentação da CaixaDeConsentimento (mesma API do DS Dani Moscatelli). */
 export function SecaoCaixaDeConsentimento() {
   const [aceito, setAceito] = useState(true);
   const [termos, setTermos] = useState(false);

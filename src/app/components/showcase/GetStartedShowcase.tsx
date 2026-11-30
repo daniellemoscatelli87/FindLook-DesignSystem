@@ -90,7 +90,7 @@ export function CopyLinkButton({ id }: { id: string }) {
     setTimeout(() => setCopied(false), 1400);
   };
   return (
-    // Dica do DS (30/11/2026): o nome do botão e o "Copiado" no mesmo balão branco com seta de todo o DS.
+    // Dica do DS: o nome do botão e o "Copiado" no mesmo balão branco com seta de todo o DS.
     <Dica texto={copied ? t("Copied", "Copiado") : t("Copy link", "Copiar link")} aberto={copied || undefined} lado="bottom">
       <button
         type="button"

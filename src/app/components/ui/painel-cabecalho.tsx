@@ -16,7 +16,7 @@ import {
 const display = "font-[family-name:var(--font-display)]";
 
 /** Destaca em primária o trecho entre ** **, como no Heading do DS. */
-/* Destaque do título (26 a 32 px, extranegrito: texto grande) no tom forte do lenço, --primary-destaque (25/11/2026) */
+/* Destaque do título (26 a 32 px, extranegrito: texto grande) no tom forte do lenço, --primary-destaque */
 function destacar(texto: string) {
   return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
     parte.startsWith("**") ? <span key={i} className="text-[var(--primary-destaque,var(--primary))]">{parte.slice(2, -2)}</span> : parte,
@@ -25,7 +25,7 @@ function destacar(texto: string) {
 
 type CabecalhoDaPaginaProps = {
   /**
-   * Abas da página (Opção A, decisão da dona do produto, 23/11/2026): logo abaixo do título, fora de qualquer card,
+   * Abas da página: logo abaixo do título, fora de qualquer card,
    * sublinhadas, com a linha divisória. Use AbasComContador estilo="sublinhado" com idBase.
    */
   abas?: React.ReactNode;
@@ -41,21 +41,21 @@ type CabecalhoDaPaginaProps = {
 };
 
 /**
- * Cabeçalho da página fora do card (Opção A): título, descrição, ações e, opcionalmente, as abas da página.
+ * Cabeçalho da página fora do card: título, descrição, ações e, opcionalmente, as abas da página.
  * O conteúdo vem embaixo, em cards com cabeçalho de ícone (CardComCabecalho).
  */
 function CabecalhoDaPagina({ saudacao, titulo, descricao, acoes, abas, nivel = 1, idDoTitulo, className }: CabecalhoDaPaginaProps) {
   const Titulo = `h${nivel}` as "h1" | "h2" | "h3";
   const topo = (
     // Texto primeiro, com largura garantida (base de 36rem): as ações ficam no alto, à direita, quando cabem na mesma
-    // linha; quando não cabem, descem juntas para baixo do texto, sem apertar o título (pedido da dona do produto, 23/11/2026).
+    // linha; quando não cabem, descem juntas para baixo do texto, sem apertar o título.
     <header data-slot="cabecalho-da-pagina" className={cn("flex flex-wrap items-start justify-between gap-x-8 gap-y-4", !abas && className)}>
       <div className="min-w-0 flex-[1_1_36rem]">
         {saudacao && <p className="mb-1 text-body font-bold text-[var(--primary-text,var(--primary))]">{saudacao}</p>}
         <Titulo id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className={`${display} text-h3 @xl:text-h2 font-extrabold leading-[1.1] tracking-[-0.025em] text-foreground outline-none`}>{destacar(titulo)}</Titulo>
         {descricao && <p className="mt-2 max-w-[65ch] text-body leading-relaxed text-muted-foreground">{descricao}</p>}
       </div>
-      {/* Celular (abaixo de 640 px, 27/11/2026): as ações ficam uma por linha, todas com a largura toda, na mesma borda
+      {/* Celular (abaixo de 640 px): as ações ficam uma por linha, todas com a largura toda, na mesma borda
           esquerda do título; nunca uma escada de larguras diferentes. Do 640 px em diante, lado a lado. */}
       {acoes && <div data-slot="acoes-da-pagina" className="flex max-w-full flex-wrap items-center gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*]:w-full max-sm:[&>*]:justify-center">{acoes}</div>}
     </header>
@@ -155,7 +155,7 @@ function BannerPromocional({ titulo, texto, acao, onAcao, onFechar, imagem, clas
         <button
           type="button"
           onClick={onAcao}
-          // "Um botão principal por área visível" (decisão da dona do produto, 23/11/2026): o banner usa o botão
+          // "Um botão principal por área visível": o banner usa o botão
           // secundário (contorno, fundo branco); o botão principal fica com a ação da página.
           className="ml-auto mt-3 flex w-fit h-10 items-center justify-center gap-1 rounded-md max-sm:w-full border border-input bg-card px-4 text-button font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >

@@ -5,7 +5,7 @@ import { AlternadorCompacto } from "../../ui/alternador-compacto";
 import { DoDont } from "./Guidance";
 
 /**
- * Regra do logo no cabeçalho do celular (28/11/2026, pedido da dona do produto, a mesma nos dois DS): abaixo de 640 px,
+ * Regra do logo no cabeçalho do celular (a mesma nos dois DS): abaixo de 640 px,
  * o cabeçalho mostra só o símbolo; o nome aparece a partir de 640 px. O mesmo arquivo nos dois DS; cada um passa a
  * própria marca.
  */

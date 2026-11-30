@@ -24,7 +24,7 @@ export type SeletorDeQuantidadeProps = {
 
 export function SeletorDeQuantidade({ valor, onValorChange, rotulo, min = 0, max = 999, passo = 1, desabilitado = false, className }: SeletorDeQuantidadeProps) {
   const nome = rotulo.charAt(0).toLowerCase() + rotulo.slice(1);
-  // Botões dentro de um campo: a exceção forma="quadrado" do Button (28/11/2026, "pílula como padrão").
+  // Botões dentro de um campo: a exceção forma="quadrado" do Button (a pílula é o padrão).
   const botao = "size-10 toque:size-11";
   return (
     <div role="group" aria-label={rotulo} data-slot="seletor-de-quantidade" className={cn("inline-flex items-center rounded-md border border-input bg-card", desabilitado && "opacity-50", className)}>

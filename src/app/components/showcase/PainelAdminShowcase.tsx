@@ -17,7 +17,7 @@ import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoTabelaLinhaAtual, SecaoQuadroComLinkEsticado } from "./shared/PecasDoProdutoDocs";
 import { SecaoCartaoDePecaDoPainel, SecaoCampoDeMensagemComFotos } from "./PecasDoPainelDocs";
 
-/* Quadro, conversa e tabela: as peças da área administrativa e do painel do lojista (27/11/2026). Dados de exemplo. */
+/* Quadro, conversa e tabela: as peças da área administrativa e do painel do lojista. Dados de exemplo. */
 
 type Etapa = "a_contatar" | "contato" | "visita" | "cadastro";
 type LojaExemplo = { id: string; nome: string; bairro: string; tipo: string; etapa: Etapa; nota: number | null; total: number | null; contato: string };
@@ -37,7 +37,7 @@ const COLUNAS: ColunaDoQuadro<Etapa>[] = [
   { id: "cadastro", titulo: "Cadastro", icone: <ClipboardCheck />, vazio: "Arraste para cá quem se cadastrar." },
 ];
 
-/* Um ícone por estado (decisão de 29/11/2026), os mesmos de Chips e estados. */
+/* Um ícone por estado, os mesmos de Chips e estados. */
 const ETAPA: Record<Etapa, { rotulo: string; tom: "neutro" | "aviso" | "marca"; icone: React.ReactNode }> = {
   a_contatar: { rotulo: "A contatar", tom: "neutro", icone: <Circle /> },
   contato: { rotulo: "Contato", tom: "aviso", icone: <MessageCircle /> },
@@ -229,7 +229,7 @@ function PainelAdminShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function PainelAdminShowcase() {
   return (
     <>

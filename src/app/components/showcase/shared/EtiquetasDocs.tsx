@@ -15,9 +15,9 @@ import { ChipDeEstado, type TomDoChip } from "../../ui/chip-de-estado";
 import { BotaoDeNotificacoes } from "../../ui/painel-shell";
 import type { LucideIcon } from "lucide-react";
 
-/* Etiquetas: os tipos (decisões da dona do produto, 28 e 29/11/2026). A mesma documentação nos dois design systems;
+/* Etiquetas: os tipos. A mesma documentação nos dois design systems;
    cada DS passa os seus exemplos (textos reais dos seus sites e painéis) e o contraste medido nele. Cada tipo segue o
-   padrão de documentação de componente do DS (SectionBlock, 29/11/2026): quando usar e quando não usar, arquivo,
+   padrão de documentação de componente do DS (SectionBlock): quando usar e quando não usar, arquivo,
    componentes, exemplo ao vivo, variações, estados, props, HTML puro, acessibilidade, como usar e faça/não faça.
    Não é componente do DS (andaime de documentação). */
 
@@ -168,8 +168,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         <SectionHeader
           title={t("Tags: the types", "Etiquetas: os tipos")}
           description={t(
-            "Five kinds of tag, each with one job, one drawing and the situations where it is used: a model to replicate on any page, in any product. The owner's decision (28 and 29/11/2026): \"we won't take, for example, the hero tag; we will take types ... and explain in which situations they are used, that is, creating a model to be replicated.\"",
-            "Cinco tipos de etiqueta, cada um com um papel só, um desenho só e as situações em que é usado: um modelo para replicar em qualquer página, em qualquer produto. Decisão da dona do produto (28 e 29/11/2026): \"a gente não vai levar por exemplo tag do Hero, a gente vai levar tipos ... e explicar em que situações eles são usados, ou seja criando um modelo a ser replicado.\"",
+            "Five kinds of tag, each with one job, one drawing and the situations where it is used: a model to replicate on any page, in any product. The DS documents types, not the tags of a single page: each type comes with the situations where it is used.",
+            "Cinco tipos de etiqueta, cada um com um papel só, um desenho só e as situações em que é usado: um modelo para replicar em qualquer página, em qualquer produto. O DS documenta tipos, e não as etiquetas de uma página: cada tipo vem com as situações em que é usado.",
           )}
         />
 
@@ -210,8 +210,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         id="etiqueta-com-marcador"
         titulo={t("Tag with marker", "Etiqueta com marcador")}
         quando={t(
-          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. White background, thin graphite-200 border, a small shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). The owner's decision: \"Standardise the hero tags so that all have the same type size, height and colour.\"",
-          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. Fundo branco, borda fina graphite-200, sombra pequena, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Decisão da dona do produto: \"Padronize as etiquetas do Hero para que todas tenham o mesmo tamanho de tipografia altura cor.\"",
+          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. White background, thin graphite-200 border, a small shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). Every hero tag has the same type size, height and colour.",
+          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. Fundo branco, borda fina graphite-200, sombra pequena, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor.",
         )}
         arquivo="ui/etiqueta.tsx · styles/theme.css (.ds-etiqueta-marcador)"
         nomes={["EtiquetaComMarcador", "htmlDaEtiquetaComMarcador"]}

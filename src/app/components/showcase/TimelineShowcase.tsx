@@ -136,7 +136,7 @@ import { Target, Search } from "lucide-react";
   );
 }
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function TimelineShowcase() {
   return (
     <>

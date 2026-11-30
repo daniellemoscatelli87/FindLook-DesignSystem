@@ -627,6 +627,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "site-erro",      label: "Página de erro (404)",        sectionId: "site" },
           { id: "site-hero",      label: "Vantagens e prova social",    sectionId: "site" },
           { id: "site-beneficios", label: "Benefícios dos dois lados",  sectionId: "site" },
+          { id: "site-card-com-luz", label: "Card com luz",              sectionId: "site" },
           { id: "site-logo",      label: "Logo",                        sectionId: "site" },
           { id: "site-links",     label: "Links de texto",              sectionId: "site" },
           { id: "site-prosa",     label: "Prosa (textos longos)",       sectionId: "site" },
@@ -817,7 +818,7 @@ function AppShell() {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  // Menu lateral do site (pedido da dona do produto, 23/11/2026): o botão "≡ Menu" recolhe e expande; expandido, o
+  // Menu lateral do site: o botão "≡ Menu" recolhe e expande; expandido, o
   // menu empurra o conteúdo (nunca fica por cima dele). A escolha fica guardada neste navegador.
   const [menuRecolhido, setMenuRecolhidoState] = useState<boolean>(() => {
     try { return window.localStorage.getItem("findlook-ds:site:menu-recolhido") === "1"; } catch { return false; }
@@ -922,7 +923,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-graphite-50 dark:bg-background flex flex-col">
-      {/* Estrutura igual à do DS Dani Moscatelli (pedido da dona do produto, 23/11/2026): o fundo da página e a faixa da
+      {/* Estrutura igual à do DS Dani Moscatelli: o fundo da página e a faixa da
           trilha ficam no cinza da página (--graphite-50, #F6F6F7; no DM, o --background #EDF0F5), com os cards brancos
           por cima. O --background da FindLook continua branco (é o fundo dos campos e dos botões de contorno). */}
       {/* ── TOP NAV ── */}
@@ -975,7 +976,7 @@ function AppShell() {
         `}</style>
         <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 text-left">
           <img src={logoSimbolo} alt="" className="h-[34px] w-auto object-contain shrink-0" />
-          {/* Celular (28/11/2026, pedido da dona do produto): abaixo de 640 px, só o símbolo, como no DS Dani Moscatelli;
+          {/* Celular: abaixo de 640 px, só o símbolo, como no DS Dani Moscatelli;
               o nome e "| Design System" aparecem a partir de 640 px (não encostam na busca em nenhuma largura). */}
           <div className="hidden sm:flex items-center gap-0">
             <span
@@ -1017,7 +1018,7 @@ function AppShell() {
         </button>
 
 
-        {/* Tema: o AlternadorCompacto do DS (28/11/2026), o mesmo desenho do seletor feito à mão antes */}
+        {/* Tema: o AlternadorCompacto do DS, o mesmo desenho do seletor feito à mão antes */}
         <AlternadorCompacto
           aria-label={t("Theme", "Tema")}
           value={dark ? "escuro" : "claro"}

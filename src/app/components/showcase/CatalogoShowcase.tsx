@@ -86,9 +86,9 @@ const itens: Item[] = [
   { nome: "menubar", en: "Horizontal menu bar, like desktop apps.", pt: "Barra de menus horizontal, como em programas de computador." },
   { nome: "navigation-menu", en: "Site navigation with submenus.", pt: "Navegação de site com submenus." },
   { nome: "pagination", en: "Page navigation with active page in the primary color.", pt: "Navegação entre páginas, com a ativa na cor primária.", pagina: P.overlays },
-  { nome: "painel-cabecalho", en: "Cabeçalho das páginas do painel: título, seletor de período e botão dividido. Com abas da página (Opção A).", pt: "Cabeçalho das páginas do painel: título, seletor de período e botão dividido. Com abas da página (Opção A).", pagina: P.form },
-  { nome: "painel-dados", en: "Indicadores do painel: card de KPI, gráfico, anel de pontuação e checklist. CardComCabecalho: card com cabeçalho de ícone (Opção A), separado do conteúdo pelo DivisorSuave.", pt: "Indicadores do painel: card de KPI, gráfico, anel de pontuação e checklist. CardComCabecalho: card com cabeçalho de ícone (Opção A), separado do conteúdo pelo DivisorSuave.", pagina: P.dados },
-  { nome: "painel-produtos", en: "Tabela de produtos com abas, ações em lote e desempenho. Abas também no estilo da página (Opção A).", pt: "Tabela de produtos com abas, ações em lote e desempenho. Abas também no estilo da página (Opção A).", pagina: P.dados },
+  { nome: "painel-cabecalho", en: "Cabeçalho das páginas do painel: título, seletor de período e botão dividido. Com abas da página.", pt: "Cabeçalho das páginas do painel: título, seletor de período e botão dividido. Com abas da página.", pagina: P.form },
+  { nome: "painel-dados", en: "Indicadores do painel: card de KPI, gráfico, anel de pontuação e checklist. CardComCabecalho: card com cabeçalho de ícone, separado do conteúdo pelo DivisorSuave.", pt: "Indicadores do painel: card de KPI, gráfico, anel de pontuação e checklist. CardComCabecalho: card com cabeçalho de ícone, separado do conteúdo pelo DivisorSuave.", pagina: P.dados },
+  { nome: "painel-produtos", en: "Tabela de produtos com abas, ações em lote e desempenho. Abas também no estilo da página.", pt: "Tabela de produtos com abas, ações em lote e desempenho. Abas também no estilo da página.", pagina: P.dados },
   { nome: "painel-shell", en: "Moldura do painel: seletor de loja, menu lateral recolhível (só ícones), busca, notificações e conta.", pt: "Moldura do painel: seletor de loja, menu lateral recolhível (só ícones), busca, notificações e conta.", pagina: P.templates },
   { nome: "partner-card", en: "Invitation card with highlight, main action and secondary link.", pt: "Card de convite com destaque, ação principal e link secundário.", pagina: P.cards },
   { nome: "password-field", en: "Password with show/hide, strength and requirements.", pt: "Senha com mostrar/ocultar, força e requisitos.", pagina: P.form },
@@ -124,6 +124,9 @@ const itens: Item[] = [
   { nome: "upload", en: "Photo and file upload with preview and validation.", pt: "Envio de fotos e arquivos com prévia e validação.", pagina: P.upload },
   { nome: "voltar-ao-topo", en: "Round button that takes the person back to the top of the page.", pt: "Botão redondo que leva de volta ao topo da página.", pagina: P.templates },
   { nome: "use-mobile", en: "Hook that tells whether the screen is mobile size.", pt: "Hook que diz se a tela tem tamanho de celular." },
+  { nome: "card-frente", en: "Card com luz (ícone, título, subtítulo na cor da marca, texto e temas) e a grade dele.", pt: "Card com luz (ícone, título, subtítulo na cor da marca, texto e temas) e a grade dele.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
+  { nome: "luz-do-cursor", en: "LuzDoCursor e useLuzDoCursor: a luz suave na cor da marca que segue o mouse dentro de qualquer card, com o contorno aceso.", pt: "LuzDoCursor e useLuzDoCursor: a luz suave na cor da marca que segue o mouse dentro de qualquer card, com o contorno aceso.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
+  { nome: "ligar-luz-do-cursor", en: "ligarLuzDoCursor(): o script pequeno da luz para páginas de HTML puro.", pt: "ligarLuzDoCursor(): o script pequeno da luz para páginas de HTML puro.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
   { nome: "utils", en: "cn() helper to combine classes.", pt: "Função cn() para combinar classes." },
 ];
 

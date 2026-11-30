@@ -22,8 +22,7 @@ function CodeBlockSimples({ children }: { children: string }) {
 }
 
 /*
- * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações (decisão da dona do produto,
- * 28/11/2026). O mesmo arquivo nos dois design systems; marca escolhe os exemplos (estúdio ou FindLook). Os exemplos
+ * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (estúdio ou FindLook). Os exemplos
  * são fictícios: nenhum nome de loja, preço ou dado real.
  */
 export type Marca = "dm" | "fl";
@@ -137,8 +136,8 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("The action in the card", "A ação no card")}
         description={t(
-          "Rule of the product owner (28/11/2026), for every kind of card: the action sits on the right, or takes the whole width of the card. On phones, two buttons take the whole width, one below the other; on tablets and computers, side by side when there is room.",
-          "Regra da dona do produto (28/11/2026), para todo tipo de card: a ação fica no lado direito, ou ocupa a largura toda do card. No celular, dois botões ocupam a largura toda, um embaixo do outro; no tablet e no computador, lado a lado, quando há espaço.",
+          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones, two buttons take the whole width, one below the other; on tablets and computers, side by side when there is room.",
+          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular, dois botões ocupam a largura toda, um embaixo do outro; no tablet e no computador, lado a lado, quando há espaço.",
         )}
       />
       <div className="space-y-8">

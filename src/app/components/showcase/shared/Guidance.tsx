@@ -80,7 +80,7 @@ export function PrincipleGrid({ items, cols = "lg:grid-cols-3" }: { items: Princ
 }
 
 /**
- * Tabela de documentação (a mesma nos dois DS, 27/11/2026). Regra do DS: card nunca rola na horizontal.
+ * Tabela de documentação (a mesma nos dois DS). Regra do DS: card nunca rola na horizontal.
  * - Com espaço (a partir de 576 px de largura da própria tabela), a tabela de sempre.
  * - No estreito (celular), toda tabela vira lista: cada linha vira um bloco com o primeiro valor em destaque (o nome
  *   da prop, a tecla, o token) e, embaixo, os outros valores. Com 3 colunas ou mais, cada valor leva o nome da coluna

@@ -117,7 +117,7 @@ function Swatch({
 }: { entry: PaletteEntry; active: boolean; disabled: boolean; onToggle: () => void }) {
   const { t } = useI18n();
   const isWhite = entry.display === "#FFFFFF";
-  // Nome e ação na Dica do DS (mouse, foco e toque) e no aria-label; nunca no title do navegador (30/11/2026).
+  // Nome e ação na Dica do DS (mouse, foco e toque) e no aria-label; nunca no title do navegador.
   const nome = `${entry.label}${active ? t(" — click to remove", " — clique para remover") : disabled ? t(" — maximum reached", " — máximo atingido") : t(" — click to add", " — clique para adicionar")}`;
   return (
     <Dica texto={nome}>

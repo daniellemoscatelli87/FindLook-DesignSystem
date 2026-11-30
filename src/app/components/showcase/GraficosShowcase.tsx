@@ -20,7 +20,7 @@ import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
 import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 import { SecaoBarrasComLink } from "./shared/PecasDoProdutoDocs";
 
-/* Gráficos e visualizações (19/11/2026). Todos os números desta página são dados de exemplo, fictícios:
+/* Gráficos e visualizações. Todos os números desta página são dados de exemplo, fictícios:
    nenhum descreve lojas, bairros ou buscas reais. */
 
 const SELO = "Dados de exemplo";
@@ -214,7 +214,7 @@ const PASSOS_INTELIGENCIA = [
   { n: "04", t: "Ação recomendada", d: "Um próximo passo concreto, ao alcance da pessoa, sem prometer resultado." },
 ];
 
-/** Paleta da FindLook (decisão da dona do produto, 21/11/2026), em ordem de importância. */
+/** Paleta da FindLook, em ordem de importância. */
 const PALETA = ["#FC0256", "#FF6F95", "#F9B5BF", "#E2919E", "#C29AA0", "#D4D4D4", "#EBEBEB"];
 
 const FAIXAS_DA_PALETA = [
@@ -258,7 +258,7 @@ function SecaoCores() {
     <section id="graficos-cores" className="scroll-mt-32">
       <SectionHeader
         title="Cores dos gráficos"
-        description="Paleta da FindLook: 7 tons em ordem de importância, do pink da marca ao cinza, os mesmos no tema claro e no escuro. Quanto mais à esquerda, mais ênfase visual; quanto mais à direita, mais neutro e contextual. Decisão da dona do produto, 21/11/2026."
+        description="Paleta da FindLook: 7 tons em ordem de importância, do pink da marca ao cinza, os mesmos no tema claro e no escuro. Quanto mais à esquerda, mais ênfase visual; quanto mais à direita, mais neutro e contextual."
       />
       <Cartao>
         <Rotulo>Paleta em ordem de importância</Rotulo>
@@ -346,7 +346,7 @@ function SecaoCores() {
         <div className="mt-6 border-t border-border pt-5">
           <Rotulo>Texto nos gráficos</Rotulo>
           <p className="text-body font-semibold leading-snug text-foreground">Nenhum texto sobre a cor do gráfico: valores e rótulos ficam fora da marca, sempre na mesma cor de texto.</p>
-          <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground">Nenhuma cor de texto passa de 4,5:1 sobre todos os tons da paleta, e trocar a cor do texto de uma parte para outra confunde a leitura. Por isso barras, fatias, células, blocos e bolhas não levam número nem nome. Valores e nomes em --foreground; --muted-foreground só no texto secundário, como os eixos. Quando o valor precisa ser ligado a uma parte (barras empilhadas, mosaico, rosca), ele vem depois de um ponto na cor dela, na mesma ordem das partes. Decisão da dona do produto, 19/11/2026.</p>
+          <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground">Nenhuma cor de texto passa de 4,5:1 sobre todos os tons da paleta, e trocar a cor do texto de uma parte para outra confunde a leitura. Por isso barras, fatias, células, blocos e bolhas não levam número nem nome. Valores e nomes em --foreground; --muted-foreground só no texto secundário, como os eixos. Quando o valor precisa ser ligado a uma parte (barras empilhadas, mosaico, rosca), ele vem depois de um ponto na cor dela, na mesma ordem das partes.</p>
           <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Áreas:</span> linha fina na cor da série e preenchimento em degradê transparente.</p>
         </div>
       </Cartao>
@@ -386,7 +386,7 @@ function SecaoCores() {
   );
 }
 
-/** Tabela que vira lista no celular (card nunca rola na horizontal): a TabelaAdaptavel do DS (27/11/2026). */
+/** Tabela que vira lista no celular (card nunca rola na horizontal): a TabelaAdaptavel do DS. */
 function TabelaQueQuebra({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   const colunas: ColunaDaTabela<{ i: number; c: React.ReactNode[] }>[] = head.map((h, j) => ({
     id: String(j), titulo: h, principal: j === 0, largura: 180, prioridade: j, celula: (l) => l.c[j],
@@ -911,7 +911,7 @@ function GraficosShowcaseBase() {
         </div>
       </section>
 
-      {/* ── CARD DE INSIGHT (duas camadas, 23/11/2026) ── */}
+      {/* ── CARD DE INSIGHT (duas camadas) ── */}
       <section id="graficos-insight" className="scroll-mt-32">
         <SectionHeader
           title="Card de insight"
@@ -1130,7 +1130,7 @@ function GraficosShowcaseBase() {
       <SecaoCatalogo />
 
       {/* ── DESIGN DE INTELIGÊNCIA ── */}
-      {/* ── Comparação com referência (30/11/2026) ── */}
+      {/* ── Comparação com referência ── */}
       <section id="graficos-comparacao" className="scroll-mt-32">
         <SectionHeader
           title="Comparação com referência"
@@ -1210,7 +1210,7 @@ function GraficosShowcaseBase() {
         </div>
       </section>
 
-      {/* ── CARD DE RESULTADO E RESUMO (30/11/2026, no bloco do card de descoberta) ── */}
+      {/* ── CARD DE RESULTADO E RESUMO (no bloco do card de descoberta) ── */}
       <SecaoCardDeResultado />
       <SecaoResumoDeResultado />
 
@@ -1294,7 +1294,7 @@ function GraficosShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function GraficosShowcase() {
   return (
     <>

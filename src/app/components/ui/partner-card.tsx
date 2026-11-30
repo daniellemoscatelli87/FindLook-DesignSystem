@@ -13,9 +13,9 @@ import { AcoesDoCard } from "./acoes-do-card";
  * PartnerCard (card de convite ao parceiro)
  *
  * Card que convida ao cadastro: selo, título com destaque, texto curto, ação principal (no horizontal, o visual fica à
- * esquerda, como a mídia do Card, e as ações na ponta direita; 28/11/2026)
+ * esquerda, como a mídia do Card, e as ações na ponta direita)
  * e link secundário opcional. Vertical ou horizontal; tamanhos p, m e g. Sem orientation, segue a GradeDeCards:
- * horizontal quando a grade virou lista (regra da dona do produto, 27/11/2026).
+ * horizontal quando a grade virou lista.
  * Fundo de card com um brilho suave na cor primária no canto, como o hero do site.
  */
 type Size = "p" | "m" | "g";
@@ -81,16 +81,16 @@ export function PartnerCard({
       <div className={cn("@container/parceiro min-w-0", horizontal ? "flex-1" : "flex flex-1 flex-col")}>
         {eyebrow && (
           <div className="mb-3">
-            {/* Etiqueta com marcador (29/11/2026): a clara no card claro; só o contorno no card escuro. */}
+            {/* Etiqueta com marcador: a clara no card claro; só o contorno no card escuro. */}
             <EtiquetaComMarcador tamanho="pequena" variante={dark ? "contorno" : "clara"}>{eyebrow}</EtiquetaComMarcador>
           </div>
         )}
         <h3 className={cn("font-bold [text-wrap:pretty]", titleSize[size], dark ? "text-white" : "text-foreground")} style={{ fontFamily: "var(--font-sans)" }}>
-          {/* Destaque no tom do lenço só em texto grande; o título pequeno (18 px) no fundo claro usa o pink de texto (25/11/2026) */}
+          {/* Destaque no tom do lenço só em texto grande; o título pequeno (18 px) no fundo claro usa o pink de texto */}
           {withHighlight(title, size === "p" && !dark ? "text-primary-text" : "text-primary-destaque")}
         </h3>
         {description && <p className={cn("mt-2 max-w-prose leading-relaxed", descSize[size], dark ? "text-white/70" : surface === "tint" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{description}</p>}
-        {/* Ações (regra da ação nos cards, dona do produto, 28/11/2026): divisor e a linha da ação (AcoesDoCard), com a
+        {/* Ações (regra da ação nos cards): divisor e a linha da ação (AcoesDoCard), com a
             ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
             toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
         <div className={cn("mt-auto", size === "p" ? "pt-4" : "pt-6")}>

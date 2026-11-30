@@ -4,7 +4,7 @@ import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "..
 import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
 /**
- * Documentação do Alerta com ação (aprovado pela dona do produto em 23/11/2026).
+ * Documentação do Alerta com ação.
  * Textos de exemplo iguais aos da proposta aprovada (mock11).
  */
 
@@ -203,7 +203,7 @@ export function AlertaComAcaoDoc() {
           ))}
         </Panel>
         <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-          <Mono>--info-text</Mono>, <Mono>--success-text</Mono> e <Mono>--error-text</Mono> são novos (23/11/2026): servem só para texto e ícone sobre fundo claro. No tema escuro, <Mono>--info-text</Mono> e <Mono>--success-text</Mono> apontam para <Mono>--info</Mono> e <Mono>--success</Mono>, como o <Mono>--warning-text</Mono>; o <Mono>--error-text</Mono> aponta para o <Mono>--primary-text</Mono> nos dois temas. O link usa <Mono>--foreground</Mono>, com sublinhado a 35% que fica inteiro no hover.
+          <Mono>--info-text</Mono>, <Mono>--success-text</Mono> e <Mono>--error-text</Mono> são novos: servem só para texto e ícone sobre fundo claro. No tema escuro, <Mono>--info-text</Mono> e <Mono>--success-text</Mono> apontam para <Mono>--info</Mono> e <Mono>--success</Mono>, como o <Mono>--warning-text</Mono>; o <Mono>--error-text</Mono> aponta para o <Mono>--primary-text</Mono> nos dois temas. O link usa <Mono>--foreground</Mono>, com sublinhado a 35% que fica inteiro no hover.
         </p>
       </div>
 
