@@ -124,6 +124,9 @@ const itens: Item[] = [
   { nome: "upload", en: "Photo and file upload with preview and validation.", pt: "Envio de fotos e arquivos com prévia e validação.", pagina: P.upload },
   { nome: "voltar-ao-topo", en: "Round button that takes the person back to the top of the page.", pt: "Botão redondo que leva de volta ao topo da página.", pagina: P.templates },
   { nome: "use-mobile", en: "Hook that tells whether the screen is mobile size.", pt: "Hook que diz se a tela tem tamanho de celular." },
+  { nome: "card-frente", en: "Card com luz (ícone, título, subtítulo na cor da marca, texto e temas) e a grade dele.", pt: "Card com luz (ícone, título, subtítulo na cor da marca, texto e temas) e a grade dele.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
+  { nome: "luz-do-cursor", en: "LuzDoCursor e useLuzDoCursor: a luz suave na cor da marca que segue o mouse dentro de qualquer card, com o contorno aceso.", pt: "LuzDoCursor e useLuzDoCursor: a luz suave na cor da marca que segue o mouse dentro de qualquer card, com o contorno aceso.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
+  { nome: "ligar-luz-do-cursor", en: "ligarLuzDoCursor(): o script pequeno da luz para páginas de HTML puro.", pt: "ligarLuzDoCursor(): o script pequeno da luz para páginas de HTML puro.", pagina: { ...P.site, ancora: "site-card-com-luz" } },
   { nome: "utils", en: "cn() helper to combine classes.", pt: "Função cn() para combinar classes." },
 ];
 
