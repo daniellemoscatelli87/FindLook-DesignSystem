@@ -481,7 +481,6 @@ export function CardDeInsight({ tema, destaque, titulo, contexto, base, periodo,
             <Rodape
               {...(href ? { href } : { type: "button" as const })}
               onClick={onClick}
-              aria-label={clicavel ? `${r.explorar}: ${titulo}` : undefined}
               className={cn(
                 "flex w-full items-start justify-between gap-3 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 clicavel && "after:absolute after:inset-0 after:rounded-lg after:content-['']",
@@ -491,6 +490,8 @@ export function CardDeInsight({ tema, destaque, titulo, contexto, base, periodo,
               <span className="min-w-0">
                 <span className="block text-[0.875rem] font-semibold text-foreground">{proximoPasso ? r.passo : r.explorar}</span>
                 {proximoPasso && <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-muted-foreground">{proximoPasso}</span>}
+                {/* O nome do link começa pelo texto visível (WCAG 2.5.3) e termina dizendo aonde ele leva. */}
+                {clicavel && <span className="sr-only">. {r.explorar}: {titulo}</span>}
               </span>
               {clicavel && (
                 <span className="inline-flex shrink-0 items-center gap-1 text-[0.8125rem] font-semibold text-[var(--primary-text,var(--primary))]">

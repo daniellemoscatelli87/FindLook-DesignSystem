@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Shirt } from "lucide-react";
 import { cn } from "./utils";
+import { Dica } from "./tooltip";
 
 /**
  * Cartão de peça do painel (28/11/2026): a peça como a loja a vê no painel (Peças do lojista, ficha da loja parceira na
@@ -82,9 +83,13 @@ export function CartaoDePecaDoPainel({
         {comNumero.length > 0 && (
           <span aria-hidden className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-label font-medium tabular-nums text-muted-foreground" data-indicadores-da-peca>
             {comNumero.map((i) => (
-              <span key={i.rotulo} title={i.rotulo} className="inline-flex items-center gap-1 [&_svg]:size-3.5 [&_svg]:shrink-0">
-                {i.icone} {i.valor}
-              </span>
+              // Dica do DS ao passar o mouse (no lugar do title do navegador); no toque, o toque abre a peça. O texto inteiro
+              // está no nome do cartão para leitores de tela.
+              <Dica key={i.rotulo} texto={i.rotulo} abrirNoToque={false}>
+                <span className="inline-flex items-center gap-1 [&_svg]:size-3.5 [&_svg]:shrink-0">
+                  {i.icone} {i.valor}
+                </span>
+              </Dica>
             ))}
           </span>
         )}

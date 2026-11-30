@@ -1099,7 +1099,7 @@
         {
           "nome": "BotaoDeAcoes",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 57,
           "descricao": "",
           "props": [
             "opcoes",
@@ -4750,7 +4750,7 @@
         {
           "nome": "CartaoDePecaDoPainel",
           "tipo": "componente",
-          "linha": 62,
+          "linha": 63,
           "descricao": "",
           "props": [
             "titulo",
@@ -9513,7 +9513,7 @@
         {
           "nome": "GradeDeMiniaturas",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 49,
           "descricao": "",
           "props": [
             "itens",
@@ -10547,7 +10547,7 @@
         {
           "nome": "EtiquetaDeNatureza",
           "tipo": "componente",
-          "linha": 518,
+          "linha": 519,
           "descricao": "Etiqueta da natureza (sempre ícone + texto).",
           "props": [
             "natureza",
@@ -10559,7 +10559,7 @@
         {
           "nome": "BlocoDoInsight",
           "tipo": "componente",
-          "linha": 535,
+          "linha": 536,
           "descricao": "Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema; hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.",
           "props": [
             "natureza",
@@ -10575,7 +10575,7 @@
         {
           "nome": "LegendaDoGrafico",
           "tipo": "componente",
-          "linha": 551,
+          "linha": 552,
           "descricao": "Legenda compacta (sempre junto de rótulos diretos, nunca sozinha)",
           "props": [
             "itens",
@@ -10586,7 +10586,7 @@
         {
           "nome": "arco",
           "tipo": "utilitário",
-          "linha": 583,
+          "linha": 584,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -10594,7 +10594,7 @@
         {
           "nome": "GraficoDeRosca",
           "tipo": "componente",
-          "linha": 595,
+          "linha": 596,
           "descricao": "Rosca de participação, no traço fino do DS: as partes nos tons por importância (da maior para a menor; a maior no tom 1), \"Outros\" em cinza de contexto no fim, percentuais escritos junto de cada parte e lista com nome, quantidade e …",
           "props": [
             "partes",
@@ -10610,7 +10610,7 @@
         {
           "nome": "BarrasOrdenadas",
           "tipo": "componente",
-          "linha": 715,
+          "linha": 716,
           "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do …",
           "props": [
             "itens",
@@ -10629,7 +10629,7 @@
         {
           "nome": "faixa",
           "tipo": "utilitário",
-          "linha": 797,
+          "linha": 798,
           "descricao": "Faixa da escala sequencial (0 a 3) para um valor.",
           "props": [],
           "reexportaDe": null
@@ -10637,7 +10637,7 @@
         {
           "nome": "LegendaSequencial",
           "tipo": "componente",
-          "linha": 802,
+          "linha": 803,
           "descricao": "",
           "props": [
             "menos",
@@ -10648,7 +10648,7 @@
         {
           "nome": "MapaDeCalorPorRegiao",
           "tipo": "componente",
-          "linha": 820,
+          "linha": 821,
           "descricao": "Mapa de calor esquemático: cada região é um bloco numa grade, na posição aproximada (não é mapa em escala). As posições vêm por props; nada de dados geográficos é buscado. O nome fica escrito acima de cada bloco, fora da cor;",
           "props": [
             "regioes",
@@ -10665,7 +10665,7 @@
         {
           "nome": "GraficoDeHalteres",
           "tipo": "componente",
-          "linha": 887,
+          "linha": 888,
           "descricao": "Halteres: para cada item, um ponto para cada medida ligados por uma linha; os valores ficam escritos nos pontos.",
           "props": [
             "itens",
@@ -10681,7 +10681,7 @@
         {
           "nome": "GraficoDeLinhas",
           "tipo": "componente",
-          "linha": 970,
+          "linha": 971,
           "descricao": "Linhas finas com o nome e o último valor escritos no fim de cada linha; passe o cursor para ler cada ponto. Cores: com uma série em `destaque`, ela fica no tom 1 e as outras no contexto (do tom 6 em diante);",
           "props": [
             "series",
@@ -10698,7 +10698,7 @@
         {
           "nome": "GraficoDeInclinacao",
           "tipo": "componente",
-          "linha": 1091,
+          "linha": 1092,
           "descricao": "Duas colunas (antes e agora) ligadas por linhas: o destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10714,7 +10714,7 @@
         {
           "nome": "Mosaico",
           "tipo": "componente",
-          "linha": 1182,
+          "linha": 1183,
           "descricao": "Mosaico (treemap): a área de cada bloco é a fatia do total. Tons por importância, do maior bloco (tom 1) ao menor; \"Outros\" em cinza de contexto.",
           "props": [
             "itens",
@@ -10728,7 +10728,7 @@
         {
           "nome": "BarrasEmpilhadas100",
           "tipo": "componente",
-          "linha": 1249,
+          "linha": 1250,
           "descricao": "Barras 100%: cada linha soma 100%; o percentual de cada parte fica escrito logo acima dela. Categorias em ordem de importância.",
           "props": [
             "categorias",
@@ -10743,7 +10743,7 @@
         {
           "nome": "GraficoDeBolhas",
           "tipo": "componente",
-          "linha": 1296,
+          "linha": 1297,
           "descricao": "Bolhas: posição em dois eixos e tamanho como terceira medida. O destaque no tom 1; o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10760,7 +10760,7 @@
         {
           "nome": "MapaDeCalorMatricial",
           "tipo": "componente",
-          "linha": 1375,
+          "linha": 1376,
           "descricao": "Matriz com a cor de cada célula pela escala sequencial. É uma tabela de verdade: as células não mostram o número (ele fica para leitores de tela, na dica ao passar o cursor e em Ver dados);",
           "props": [
             "linhas",
@@ -10778,7 +10778,7 @@
         {
           "nome": "GraficoDeRanking",
           "tipo": "componente",
-          "linha": 1438,
+          "linha": 1439,
           "descricao": "Bump chart: como a posição de cada item muda ao longo dos períodos. O destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "series",
@@ -10791,7 +10791,7 @@
         {
           "nome": "Funil",
           "tipo": "componente",
-          "linha": 1506,
+          "linha": 1507,
           "descricao": "Funil: etapas da jornada com o valor escrito e, entre elas, quanto seguiu para a próxima. A maior perda fica marcada: a etapa logo depois dela é o ponto de atenção (tom 1) e as outras ficam no cinza de contexto. Sem a marca, todas no tom 1.",
           "props": [
             "etapas",

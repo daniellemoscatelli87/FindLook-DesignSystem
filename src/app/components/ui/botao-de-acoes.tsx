@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronDown, EllipsisVertical } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
+import { Dica } from "./tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
 
 /**
@@ -56,27 +57,31 @@ export type BotaoDeAcoesProps = {
 function BotaoDeAcoes({ opcoes = [], rotulo = "Ações", soIcone = false, desabilitado, alinhar = "end", children, textos, className }: BotaoDeAcoesProps) {
   const tx = { novaAba: " (abre em nova aba)", ...textos };
   const primeiraDestrutiva = opcoes.findIndex((o) => o.destrutiva);
+  const gatilho = (
+    <DropdownMenuTrigger asChild disabled={desabilitado}>
+      <Button
+        type="button"
+        variant="outline"
+        aria-label={rotulo}
+        className={cn(
+          "group/acoes",
+          soIcone ? "size-10 px-0 toque:size-11 max-sm:size-11 pointer-coarse:size-11" : "max-sm:size-11 max-sm:px-0",
+        )}
+      >
+        {!soIcone && <span aria-hidden className="max-sm:hidden">{rotulo}</span>}
+        {!soIcone && (
+          <ChevronDown aria-hidden className="max-sm:hidden transition-transform duration-[var(--duration-fast)] group-data-[state=open]/acoes:rotate-180 motion-reduce:transition-none" />
+        )}
+        <EllipsisVertical aria-hidden className={soIcone ? "" : "sm:hidden"} />
+      </Button>
+    </DropdownMenuTrigger>
+  );
   return (
     <span data-slot="botao-de-acoes" className={cn("inline-flex shrink-0", className)}>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild disabled={desabilitado}>
-          <Button
-            type="button"
-            variant="outline"
-            aria-label={rotulo}
-            title={soIcone ? rotulo : undefined}
-            className={cn(
-              "group/acoes",
-              soIcone ? "size-10 px-0 toque:size-11 max-sm:size-11 pointer-coarse:size-11" : "max-sm:size-11 max-sm:px-0",
-            )}
-          >
-            {!soIcone && <span aria-hidden className="max-sm:hidden">{rotulo}</span>}
-            {!soIcone && (
-              <ChevronDown aria-hidden className="max-sm:hidden transition-transform duration-[var(--duration-fast)] group-data-[state=open]/acoes:rotate-180 motion-reduce:transition-none" />
-            )}
-            <EllipsisVertical aria-hidden className={soIcone ? "" : "sm:hidden"} />
-          </Button>
-        </DropdownMenuTrigger>
+        {/* Só com ícone: o nome aparece na Dica do DS (mouse e foco do teclado), nunca no balão do navegador (title).
+            No toque, o toque abre o menu, sem dica. */}
+        {soIcone ? <Dica texto={rotulo} abrirNoToque={false}>{gatilho}</Dica> : gatilho}
         <DropdownMenuContent align={alinhar} className="min-w-56">
           {children ??
             opcoes.map((o, i) => {

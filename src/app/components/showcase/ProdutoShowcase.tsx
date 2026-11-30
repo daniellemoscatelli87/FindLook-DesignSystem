@@ -424,7 +424,9 @@ function VitrineDeExemplo() {
   const [marcadas, setMarcadas] = useState<string[]>([]);
   return (
     <div className="relative space-y-5 rounded-lg border border-dashed border-border p-3 sm:p-5">
+      {/* Prévia dentro da página do DS: o nome da loja fica no nível 3, embaixo do título da seção (ordem dos títulos). */}
       <CabecalhoDaVitrine
+        nivel={3}
         nome="Ateliê Aurora"
         descricao="Moda feminina autoral e peças de brechó selecionadas. Do PP ao GG."
         etiquetas={["Loja multimarcas", "Peças novas", "Segunda mão"]}

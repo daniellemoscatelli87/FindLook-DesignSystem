@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Clock, Info, Lock, TriangleAlert, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Clock, Info, Lock, TriangleAlert, X, AlertCircle } from "lucide-react";
 import { cn } from "./utils";
 import { Dica } from "./tooltip";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "./dica-de-grafico";
@@ -431,7 +431,7 @@ function ItemDeChecklist({ estado, texto, href = "#", onClick, className }: { es
   const grande = estado === "feito" || estado === "pendente";
   return (
     <li>
-      <a data-slot="item-de-checklist" data-estado={estado} href={href} onClick={onClick} className={cn("flex items-center rounded-md transition-colors toque:min-h-11 hover:bg-row-hover", grande ? "gap-3 px-3 py-3" : "gap-2 px-3 py-2", foco, className)}>
+      <a data-slot="item-de-checklist" data-estado={estado} href={href} onClick={onClick} className={cn("flex items-center rounded-none transition-colors toque:min-h-11 hover:bg-row-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", grande ? "gap-3 px-3 py-3" : "gap-2 px-3 py-2", className)}>
         {icone}
         <span className="sr-only">{leitura}</span>
         <span className={cn("min-w-0 flex-1 text-body-sm text-foreground")}>{texto}</span>

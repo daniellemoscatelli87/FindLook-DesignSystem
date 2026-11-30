@@ -13,7 +13,8 @@ import { cn } from "./utils";
  * - `maximo` corta a lista (padrão: todas); `vazio` aparece quando não há itens.
  * - Sem foto: o ícone de imagem em cinza, no mesmo quadrado (a grade não pula).
  * - Com `href` (ou `onClick`), cada miniatura vira link (ou botão) com hover cinza e foco visível; sem, só mostra.
- * Texto: nome em text-label (12 px, médio, até 2 linhas, com o nome inteiro no title) e detalhe em text-caption
+ * Texto: nome em text-label (12 px, médio), inteiro, quebrando a linha (30/11/2026, padrão único de balões: sem
+ * reticências nem o title do navegador), e detalhe em text-caption
  * (11 px) cinza, até 2 linhas. A foto é decorativa (alt vazio): o nome escrito diz o que ela é.
  * Movimento: as fotos aparecem com um esmaecer curto; com "menos movimento", aparecem prontas.
  */
@@ -62,7 +63,7 @@ export function GradeDeMiniaturas({ itens, colunas = 2, maximo, vazio, rotulo, c
                   <ImageOff aria-hidden className="size-5 text-muted-foreground" />
                 )}
               </span>
-              <span title={m.titulo} className="mt-1 line-clamp-2 text-label font-medium leading-snug text-foreground">{m.titulo}</span>
+              <span className="mt-1 text-label font-medium leading-snug text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]">{m.titulo}</span>
               {m.detalhe && <span className="line-clamp-2 text-caption leading-snug text-muted-foreground">{m.detalhe}</span>}
             </>
           );
