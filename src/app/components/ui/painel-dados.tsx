@@ -138,6 +138,11 @@ type CardIndicadorProps = {
    */
   formato?: "numero" | "percentual";
   formatar?: (n: number) => string;
+  /**
+   * Linha curta embaixo do número (30/11/2026, como no DS Dani Moscatelli): o contexto ("nos últimos 7 dias") ou, no
+   * ResumoDeResultado, a resposta que o número descreve ("Preços mais atrativos").
+   */
+  apoio?: React.ReactNode;
   variacao?: number;
   comparacao?: string;
   explicacao?: React.ReactNode;
@@ -167,7 +172,7 @@ type CardIndicadorProps = {
  * de cards, os números ficam na mesma altura, tenham eles variação ou não. Em card estreito (menos de 176 px, como na
  * grade 2 × 2 do celular), o ícone sai para o rótulo ter a largura toda e nunca ser cortado.
  */
-function CardIndicador({ icone, valor, total, rotulo, formato = "numero", formatar, variacao, comparacao, explicacao, grafico, href, onClick, comoLink, className }: CardIndicadorProps) {
+function CardIndicador({ icone, valor, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, grafico, href, onClick, comoLink, className }: CardIndicadorProps) {
   const mostrar = (n: number) => (formatar ? formatar(n) : formato === "percentual" ? `${formatarNumero(n)}%` : formatarNumero(n));
   const palavras = rotulo.split(" ");
   const ultima = palavras.pop() ?? "";
@@ -198,6 +203,7 @@ function CardIndicador({ icone, valor, total, rotulo, formato = "numero", format
         {mostrar(valor)}
         {total !== undefined && <span className="ml-1 text-body font-semibold tracking-normal text-muted-foreground">de {mostrar(total)}</span>}
       </p>
+      {apoio && <p className="mt-2 text-body-sm leading-snug text-muted-foreground">{apoio}</p>}
       {grafico && <div aria-hidden className="mt-4 h-12">{grafico}</div>}
       {(variacao !== undefined || clicavel) && (
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">

@@ -6,7 +6,7 @@
   "pagination.tsx": ["PaginationStatus"],
   "painel-cabecalho.tsx": ["SeletorDePeriodo", "BotaoDividido", "BannerPromocional"],
   "painel-dados.tsx": ["GraficoDeDesempenho", "ItemDeAtividade", "ItemDeAcao", "ListaDeTendencias", "ItemDeChecklist", "AnelDePontuacao", "CarrosselDeDicas", "FaixaDeBeneficios", "CardDoPainel", "ConteudoRecolhivel", "PainelDeUso", "CardDeUso", "FaixaDeEstado", "ProgressoRotulado", "ResumoEmLinha"],
-  "painel-dados.tsx#CardIndicador": ["comoLink", "estilo", "grafico", "acao", "apoio", "as", "compacto", "selo", "soNumeroNoCelular", "tom"],
+  "painel-dados.tsx#CardIndicador": ["comoLink", "estilo", "grafico", "acao", "as", "compacto", "selo", "soNumeroNoCelular", "tom"],
   "painel-shell.tsx": ["SeletorDeLoja", "CardDePlano", "ContadorDoPainel"],
   "upload.tsx": ["UploadTextsProvider"]
 }
