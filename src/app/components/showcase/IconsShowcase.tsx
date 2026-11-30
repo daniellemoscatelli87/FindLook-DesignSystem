@@ -244,7 +244,7 @@ export function IconsShowcase() {
       {/* ── BASE DO ÍCONE (regra da dona do produto, 28/11/2026: três estados; substitui a de 20/11/2026) ── */}
       <RegraDoIconeComBase
         id="icon-base"
-        medidas="Base e ícone: sm 32 px com ícone de 16 px · md (padrão) 36 px com ícone de 18 px · lg 44 px com ícone de 20 px."
+        medidas="Base e ícone: sm 32 px com ícone de 16 px (lista compacta) · md (padrão) 36 px com ícone de 18 px (cards) · lg 44 px com ícone de 20 px (itens de ação e destaques de abertura de página). Cantos md; a base redonda fica para as linhas de lista e de atividade."
         contraste="Contraste medido: ícone (#BC0A41) na base cinza (#F6F6F7), 6,0:1; na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
       />
 

@@ -5,13 +5,13 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 151,
-    "componentesExportados": 510,
-    "templatesEPadroesSoEmDemonstracao": 101,
-    "secoesComMarcacaoAMao": 53,
-    "tokens": 189,
+    "arquivosDeComponentes": 166,
+    "componentesExportados": 538,
+    "templatesEPadroesSoEmDemonstracao": 103,
+    "secoesComMarcacaoAMao": 55,
+    "tokens": 194,
     "paginas": 38,
-    "ancoras": 318,
+    "ancoras": 327,
     "propostas": 66
   },
   "componentes": [
@@ -290,7 +290,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -464,7 +464,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 76,
+          "linha": 82,
           "descricao": "",
           "props": [
             "tom",
@@ -473,6 +473,9 @@
             "acoes",
             "onFechar",
             "rotuloFechar",
+            "destaque",
+            "itens",
+            "rotulosDosItens",
             "className",
             "children"
           ],
@@ -481,7 +484,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 160,
+          "linha": 196,
           "descricao": "Ação principal do alerta: só contorno, na cor do estado; texto e ícone na cor de texto do estado.",
           "props": [
             "tom",
@@ -493,7 +496,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 187,
+          "linha": 223,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
           "props": [
             "asChild",
@@ -581,7 +584,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -1038,7 +1041,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1448,7 +1451,7 @@
           "ancora": "produto-busca",
           "titulo": "Busca do hero",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 77,
+          "linha": 96,
           "uso": "direto",
           "exports": [
             "BuscaDePecas",
@@ -1539,7 +1542,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102,
+          "linha": 103,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1611,7 +1614,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167,
+          "linha": 168,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2103,7 +2106,19 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2115,7 +2130,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2287,6 +2302,47 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/cabecalho-com-ilustracao.tsx",
+      "nome": "cabecalho-com-ilustracao",
+      "quandoUsar": "Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita, uma ilustração sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto. As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CabecalhoComIlustracao",
+          "tipo": "componente",
+          "linha": 14,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "subtitulo",
+            "descricao",
+            "ilustracao",
+            "abas",
+            "nivel",
+            "fundo",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CabecalhoComIlustracao"
           ]
         }
       ]
@@ -2629,7 +2685,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "CampoDoCadastro",
@@ -3005,7 +3061,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167,
+          "linha": 168,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3017,7 +3073,7 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329,
+          "linha": 330,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3079,7 +3135,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -3283,6 +3339,77 @@
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/campo-de-valor.tsx",
+      "nome": "campo-de-valor",
+      "quandoUsar": "Campo de valor em reais: o valor entra e sai em centavos (número inteiro) e aparece com \"R$\" e vírgula. Aceita \"12\", \"12,5\", \"12,50\" e \"1.200,00\"; ao sair do campo, formata (\"12,50\"). Vazio vira null. Rótulo, ajuda e erro ficam ligados ao campo (aria-describedby, aria-invalid).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "centavosParaTexto",
+          "tipo": "utilitário",
+          "linha": 11,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "textoParaCentavos",
+          "tipo": "utilitário",
+          "linha": 16,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CampoDeValor",
+          "tipo": "componente",
+          "linha": 24,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "valor",
+            "onChange",
+            "ajuda",
+            "erro",
+            "opcional",
+            "disabled",
+            "placeholder",
+            "className",
+            "id"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "campo-de-valor",
+          "titulo": "Campo de valor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 84,
+          "uso": "direto",
+          "exports": [
+            "CampoDeValor"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CampoDeValor"
           ]
         }
       ]
@@ -4069,6 +4196,50 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/card-de-nota.tsx",
+      "nome": "card-de-nota",
+      "quandoUsar": "Card de nota: a nota de agora em destaque (número grande sobre um total, com a classificação embaixo) e, ao lado, uma mensagem curta sobre o próximo passo, com uma barra de progresso. Sem nota, mostra o traço e o texto de estado. A mensagem, a classificação e o progresso vêm do produto. No celular, a mensagem desce para baixo da nota. `detalheProgresso` (opcional) aparece embaixo da barra, à direita (ex.: \"8 de 10\").",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CardDeNota",
+          "tipo": "componente",
+          "linha": 14,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "explicacao",
+            "valor",
+            "total",
+            "selo",
+            "titulo",
+            "texto",
+            "progresso",
+            "rotuloProgresso",
+            "detalheProgresso",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CardDeNota"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/card-de-preco.tsx",
       "nome": "card-de-preco",
       "quandoUsar": "Card de preço (CardDePreco), o card do template \"Planos e assinatura\" (Templates › Pricing), agora reaproveitável (extraído em 27/11/2026, sem mudar o visual do template).",
@@ -4137,7 +4308,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -4343,7 +4514,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 134,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "CardDeLoja"
@@ -4535,7 +4706,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -4561,7 +4732,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -4737,7 +4908,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -4797,7 +4968,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -7143,7 +7314,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 134,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "FaixaDeParceiros"
@@ -7351,6 +7522,45 @@
       "tipos": [],
       "variantes": {},
       "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/formulario-de-relato.tsx",
+      "nome": "formulario-de-relato",
+      "quandoUsar": "Formulário de relato: a pessoa escolhe o que aconteceu (categorias vindas do produto), descreve e anexa evidências. Valida antes de enviar e mostra os estados enviando, enviado (AlertaComAcao de sucesso) e erro (o texto fica). Montado com RadioGroup, Textarea, UploadDropzone, Button e AlertaComAcao. Envio e regras ficam no produto.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "FormularioDeRelato",
+          "tipo": "componente",
+          "linha": 38,
+          "descricao": "",
+          "props": [
+            "categorias",
+            "contexto",
+            "rodape",
+            "onEnviar",
+            "hrefAcompanhar",
+            "textos"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "FormularioDeRelato"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/glass-card.tsx",
@@ -7688,7 +7898,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 134,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -7999,7 +8209,7 @@
           "ancora": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 914,
+          "linha": 975,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8011,7 +8221,7 @@
           "ancora": "graficos-acessibilidade",
           "titulo": "Acessibilidade dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1192,
+          "linha": 1253,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8393,7 +8603,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8405,7 +8615,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8417,7 +8627,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9338,6 +9548,61 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/grade-semanal.tsx",
+      "nome": "grade-semanal",
+      "quandoUsar": "Grade semanal: em quais períodos de cada dia algo acontece (atendimento, entrega, agenda). Cada linha é um dia; cada período é um botão que liga e desliga (aria-pressed), com o rótulo e o detalhe (horário). Em cima, atalhos para ligar ou desligar um período em todos os dias. Os dias, os períodos e os horários vêm do produto. Sem rolagem horizontal: os períodos dividem a largura;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "GradeSemanal",
+          "tipo": "componente",
+          "linha": 25,
+          "descricao": "",
+          "props": [
+            "dias",
+            "periodos",
+            "valor",
+            "onChange",
+            "rotuloAtalhos",
+            "disabled",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "ItemDaGrade",
+        "ValorDaGrade"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "grade-semanal",
+          "titulo": "Grade semanal",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 57,
+          "uso": "direto",
+          "exports": [
+            "GradeSemanal"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeSemanal"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/graficos.tsx",
       "nome": "graficos",
       "quandoUsar": "Gráficos de participação e comparação (FindLook): Rosca: partes de um todo (até 5 partes), com o total ou o número de partes no centro e legenda com a porcentagem. BarrasHorizontais: compara grupos numa medida; cada linha pode ter uma parte (barra simples) ou várias (barra empilhada).",
@@ -9994,7 +10259,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1139,
+          "linha": 1200,
           "uso": "direto",
           "exports": [
             "BarrasAgrupadas",
@@ -10256,9 +10521,61 @@
           "reexportaDe": null
         },
         {
+          "nome": "CardDeInsight",
+          "tipo": "componente",
+          "linha": 400,
+          "descricao": "",
+          "props": [
+            "tema",
+            "destaque",
+            "titulo",
+            "contexto",
+            "base",
+            "periodo",
+            "indicadores",
+            "barras",
+            "notaDasBarras",
+            "interpretacao",
+            "proximoPasso",
+            "href",
+            "onClick",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "EtiquetaDeNatureza",
+          "tipo": "componente",
+          "linha": 518,
+          "descricao": "Etiqueta da natureza (sempre ícone + texto).",
+          "props": [
+            "natureza",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BlocoDoInsight",
+          "tipo": "componente",
+          "linha": 535,
+          "descricao": "Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema; hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.",
+          "props": [
+            "natureza",
+            "titulo",
+            "rotulo",
+            "aviso",
+            "contorno",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "LegendaDoGrafico",
           "tipo": "componente",
-          "linha": 356,
+          "linha": 551,
           "descricao": "Legenda compacta (sempre junto de rótulos diretos, nunca sozinha)",
           "props": [
             "itens",
@@ -10269,7 +10586,7 @@
         {
           "nome": "arco",
           "tipo": "utilitário",
-          "linha": 388,
+          "linha": 583,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -10277,7 +10594,7 @@
         {
           "nome": "GraficoDeRosca",
           "tipo": "componente",
-          "linha": 400,
+          "linha": 595,
           "descricao": "Rosca de participação, no traço fino do DS: as partes nos tons por importância (da maior para a menor; a maior no tom 1), \"Outros\" em cinza de contexto no fim, percentuais escritos junto de cada parte e lista com nome, quantidade e …",
           "props": [
             "partes",
@@ -10293,7 +10610,7 @@
         {
           "nome": "BarrasOrdenadas",
           "tipo": "componente",
-          "linha": 520,
+          "linha": 715,
           "descricao": "Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é um link ou um botão: o nome do …",
           "props": [
             "itens",
@@ -10312,7 +10629,7 @@
         {
           "nome": "faixa",
           "tipo": "utilitário",
-          "linha": 602,
+          "linha": 797,
           "descricao": "Faixa da escala sequencial (0 a 3) para um valor.",
           "props": [],
           "reexportaDe": null
@@ -10320,7 +10637,7 @@
         {
           "nome": "LegendaSequencial",
           "tipo": "componente",
-          "linha": 607,
+          "linha": 802,
           "descricao": "",
           "props": [
             "menos",
@@ -10331,7 +10648,7 @@
         {
           "nome": "MapaDeCalorPorRegiao",
           "tipo": "componente",
-          "linha": 625,
+          "linha": 820,
           "descricao": "Mapa de calor esquemático: cada região é um bloco numa grade, na posição aproximada (não é mapa em escala). As posições vêm por props; nada de dados geográficos é buscado. O nome fica escrito acima de cada bloco, fora da cor;",
           "props": [
             "regioes",
@@ -10348,7 +10665,7 @@
         {
           "nome": "GraficoDeHalteres",
           "tipo": "componente",
-          "linha": 692,
+          "linha": 887,
           "descricao": "Halteres: para cada item, um ponto para cada medida ligados por uma linha; os valores ficam escritos nos pontos.",
           "props": [
             "itens",
@@ -10364,7 +10681,7 @@
         {
           "nome": "GraficoDeLinhas",
           "tipo": "componente",
-          "linha": 775,
+          "linha": 970,
           "descricao": "Linhas finas com o nome e o último valor escritos no fim de cada linha; passe o cursor para ler cada ponto. Cores: com uma série em `destaque`, ela fica no tom 1 e as outras no contexto (do tom 6 em diante);",
           "props": [
             "series",
@@ -10381,7 +10698,7 @@
         {
           "nome": "GraficoDeInclinacao",
           "tipo": "componente",
-          "linha": 896,
+          "linha": 1091,
           "descricao": "Duas colunas (antes e agora) ligadas por linhas: o destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10397,7 +10714,7 @@
         {
           "nome": "Mosaico",
           "tipo": "componente",
-          "linha": 987,
+          "linha": 1182,
           "descricao": "Mosaico (treemap): a área de cada bloco é a fatia do total. Tons por importância, do maior bloco (tom 1) ao menor; \"Outros\" em cinza de contexto.",
           "props": [
             "itens",
@@ -10411,7 +10728,7 @@
         {
           "nome": "BarrasEmpilhadas100",
           "tipo": "componente",
-          "linha": 1054,
+          "linha": 1249,
           "descricao": "Barras 100%: cada linha soma 100%; o percentual de cada parte fica escrito logo acima dela. Categorias em ordem de importância.",
           "props": [
             "categorias",
@@ -10426,7 +10743,7 @@
         {
           "nome": "GraficoDeBolhas",
           "tipo": "componente",
-          "linha": 1101,
+          "linha": 1296,
           "descricao": "Bolhas: posição em dois eixos e tamanho como terceira medida. O destaque no tom 1; o restante no cinza de contexto.",
           "props": [
             "itens",
@@ -10443,7 +10760,7 @@
         {
           "nome": "MapaDeCalorMatricial",
           "tipo": "componente",
-          "linha": 1180,
+          "linha": 1375,
           "descricao": "Matriz com a cor de cada célula pela escala sequencial. É uma tabela de verdade: as células não mostram o número (ele fica para leitores de tela, na dica ao passar o cursor e em Ver dados);",
           "props": [
             "linhas",
@@ -10461,7 +10778,7 @@
         {
           "nome": "GraficoDeRanking",
           "tipo": "componente",
-          "linha": 1243,
+          "linha": 1438,
           "descricao": "Bump chart: como a posição de cada item muda ao longo dos períodos. O destaque no tom 1 (um 2º no tom 2), o restante no cinza de contexto.",
           "props": [
             "series",
@@ -10474,7 +10791,7 @@
         {
           "nome": "Funil",
           "tipo": "componente",
-          "linha": 1311,
+          "linha": 1506,
           "descricao": "Funil: etapas da jornada com o valor escrito e, entre elas, quanto seguiu para a próxima. A maior perda fica marcada: a etapa logo depois dela é o ponto de atenção (tom 1) e as outras ficam no cinza de contexto. Sem a marca, todas no tom 1.",
           "props": [
             "etapas",
@@ -10513,10 +10830,12 @@
         }
       ],
       "tipos": [
+        "BarraDoInsight",
         "BarrasEmpilhadas100Props",
         "BarrasOrdenadasProps",
         "BaseDoGrafico",
         "BolhaDoGrafico",
+        "CardDeInsightProps",
         "DadosDaTabela",
         "DescobertaVisualProps",
         "Formatador",
@@ -10531,9 +10850,11 @@
         "MapaDeCalorMatricialProps",
         "MapaDeCalorPorRegiaoProps",
         "MosaicoProps",
+        "NaturezaDoInsight",
         "ParteDaRosca",
         "RegiaoDoMapa",
-        "SerieDeLinha"
+        "SerieDeLinha",
+        "TomDoDestaqueDoInsight"
       ],
       "variantes": {},
       "ondeVer": [
@@ -10543,7 +10864,7 @@
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1071,
+          "linha": 1132,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -10607,10 +10928,24 @@
         {
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
+          "ancora": "graficos-insight",
+          "titulo": "Insight card",
+          "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
+          "linha": 914,
+          "uso": "direto",
+          "exports": [
+            "CardDeInsight",
+            "BlocoDoInsight",
+            "BarrasOrdenadas"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
           "ancora": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 914,
+          "linha": 975,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -10633,7 +10968,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1139,
+          "linha": 1200,
           "uso": "direto",
           "exports": [
             "DescobertaVisual",
@@ -10941,7 +11276,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -11373,6 +11708,58 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/ilustracao-estrela.tsx",
+      "nome": "ilustracao-estrela",
+      "quandoUsar": "Estrela arredondada em volume: borda rosa clara, face vermelha com brilho e uma estrela branca no centro. As pontas arredondadas vêm do traço com junção redonda.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "IlustracaoEstrela",
+          "tipo": "componente",
+          "linha": 77,
+          "descricao": "Ilustração da estrela: uma estrela arredondada em volume, nas cores da marca, sobre um pedestal, com brilhos ao lado. Para o topo de páginas de reconhecimento e conquista. Flutua devagar (sem animação com \"menos movimento\").",
+          "props": [
+            "tamanho",
+            "animar",
+            "rotulo",
+            "frase",
+            "src",
+            "alt",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "IconeEstrela",
+          "tipo": "componente",
+          "linha": 154,
+          "descricao": "A mesma estrela, pequena e sem pedestal, para acompanhar o nome do reconhecimento em linhas e faixas. Decorativa.",
+          "props": [
+            "tamanho",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "IlustracaoEstrela",
+            "IconeEstrela"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/input.tsx",
       "nome": "input",
       "quandoUsar": "Input (campo de digitar). Repassa a ref (forwardRef, 28/11/2026), como o Button: funciona dentro de um Radix com asChild (PopoverTrigger, FormControl) e com react-hook-form.",
@@ -11403,7 +11790,7 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329,
+          "linha": 330,
           "uso": "direto",
           "exports": [
             "Input"
@@ -11594,7 +11981,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -11622,6 +12009,60 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/linha-com-interruptor.tsx",
+      "nome": "linha-com-interruptor",
+      "quandoUsar": "Linha com interruptor: um ajuste que liga e desliga, com título, descrição e ícone opcional. É a linha das configurações (template Configurações): várias linhas seguidas, separadas por divide-y, dentro de um CardComCabecalho. A descrição pode mudar com o estado (\"Ligado, …\" / \"Desligado, …\"). Conteúdo extra (por exemplo, os campos que o ajuste libera) entra em `children` e aparece só com o interruptor ligado.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "LinhaComInterruptor",
+          "tipo": "componente",
+          "linha": 14,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "descricao",
+            "icone",
+            "checked",
+            "onCheckedChange",
+            "disabled",
+            "children",
+            "className",
+            "id"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44,
+          "uso": "direto",
+          "exports": [
+            "LinhaComInterruptor"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "LinhaComInterruptor"
           ]
         }
       ]
@@ -11921,6 +12362,55 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/lista-de-etapas.tsx",
+      "nome": "lista-de-etapas",
+      "quandoUsar": "Lista de etapas: como um processo acontece, passo a passo, para explicar regras e prazos dentro de um card. Lista ordenada (o leitor de tela anuncia a ordem), cada etapa com ícone em base rosa, título, quando acontece (prazo) e a descrição inteira, sem cortar. Uma linha fina liga os ícones. Diferente do ItemDeAtividade (feed do que já aconteceu, com a descrição cortada em uma linha).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ListaDeEtapas",
+          "tipo": "componente",
+          "linha": 13,
+          "descricao": "",
+          "props": [
+            "etapas",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "Etapa"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71,
+          "uso": "direto",
+          "exports": [
+            "ListaDeEtapas"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ListaDeEtapas"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/lista-de-passos.tsx",
       "nome": "lista-de-passos",
       "quandoUsar": "Lista de passos (28/11/2026, igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.",
@@ -11988,6 +12478,45 @@
             "NumeroDoPasso",
             "PassoDaLista",
             "ListaDePassos"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/lista-de-progresso.tsx",
+      "nome": "lista-de-progresso",
+      "quandoUsar": "Lista de progresso: vários itens comparados lado a lado, cada um com ícone, nome, uma etiqueta curta (peso, meta…), uma barra e o valor. Para mostrar \"onde estou melhor e onde focar\" sem tabela. Sem valor, a barra fica vazia e o texto explica (ex.: \"Sem dados\"). Em telas estreitas, a barra desce para baixo do nome. As barras crescem ao aparecer (sem animação com \"menos movimento\").",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ListaDeProgresso",
+          "tipo": "componente",
+          "linha": 28,
+          "descricao": "",
+          "props": [
+            "itens",
+            "onSelecionar",
+            "desabilitada",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "ItemDeProgresso"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ListaDeProgresso"
           ]
         }
       ]
@@ -12270,12 +12799,55 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 134,
+          "linha": 153,
           "uso": "direto",
           "exports": [
             "MapaDeLojas",
             "MapaIlustrativo",
             "ConviteAoMapa"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/marca-find.tsx",
+      "nome": "marca-find",
+      "quandoUsar": "MarcaFind: nomes da família FindLook escritos com a mesma estética do logo: \"Find\" em preto (foreground) e a segunda palavra no rosa da marca (tom de texto --primary-text, que passa no contraste em qualquer tamanho), Plus Jakarta Sans ExtraBold e espaçamento fechado, como no wordmark oficial. O produto usa este componente sempre que um nome \"Find + palavra\" aparecer na interface, nunca o texto solto.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "MarcaFind",
+          "tipo": "componente",
+          "linha": 10,
+          "descricao": "",
+          "props": [
+            "palavra",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "textoComMarcas",
+          "tipo": "utilitário",
+          "linha": 25,
+          "descricao": "Troca, dentro de um texto, os nomes \"Find + palavra\" informados pelo MarcaFind. Ex.: textoComMarcas(\"Conheça a FindLook\", [\"Look\"]).",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "MarcaFind"
           ]
         }
       ]
@@ -13253,7 +13825,7 @@
           "ancora": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "direto",
           "exports": [
             "BotaoDividido"
@@ -13265,7 +13837,7 @@
           "ancora": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 602,
+          "linha": 603,
           "uso": "direto",
           "exports": [
             "SeletorDePeriodo"
@@ -13335,7 +13907,7 @@
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 54,
+          "linha": 55,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -13343,7 +13915,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 59,
+          "linha": 60,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -13351,7 +13923,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "",
           "props": [
             "tom",
@@ -13365,7 +13937,7 @@
         {
           "nome": "superficieDoCard",
           "tipo": "utilitário",
-          "linha": 88,
+          "linha": 89,
           "descricao": "Superfície dos cards Padrão \"Só borda\" do DS (card parado): borda de 1 px (border-border), fundo branco e nenhuma sombra em repouso. A dona do produto voltou a este padrão em 23/11/2026; sombra fica só no que abre por cima da tela.",
           "props": [],
           "reexportaDe": null
@@ -13373,7 +13945,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 93,
+          "linha": 94,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -13381,7 +13953,7 @@
         {
           "nome": "formatarPreco",
           "tipo": "utilitário",
-          "linha": 94,
+          "linha": 95,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -13389,7 +13961,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 96,
+          "linha": 97,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -13397,7 +13969,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 102,
+          "linha": 103,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -13409,7 +13981,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 118,
+          "linha": 119,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -13420,11 +13992,13 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 176,
+          "linha": 182,
           "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone com base à direita e variação embaixo. Ícone pela regra dos três estados (28/11/2026): card parado, informativo (colorido na base cinza);",
           "props": [
             "icone",
             "valor",
+            "semValor",
+            "rodape",
             "total",
             "rotulo",
             "formato",
@@ -13444,7 +14018,7 @@
         {
           "nome": "GraficoDeDesempenho",
           "tipo": "componente",
-          "linha": 234,
+          "linha": 244,
           "descricao": "",
           "props": [
             "dados",
@@ -13453,6 +14027,7 @@
             "visiveisIniciais",
             "altura",
             "destacarUltimo",
+            "tetoY",
             "className"
           ],
           "reexportaDe": null
@@ -13460,7 +14035,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 308,
+          "linha": 318,
           "descricao": "Até duas iniciais do nome, sem palavras de ligação (\"Loja da Ana\" → \"LA\"; \"Brechó\" → \"BR\").",
           "props": [],
           "reexportaDe": null
@@ -13468,7 +14043,7 @@
         {
           "nome": "ItemDeAtividade",
           "tipo": "componente",
-          "linha": 321,
+          "linha": 331,
           "descricao": "Item de atividade. icone: o ícone do tipo de evento; ou iniciais (o nome de quem aparece na lista), quando o título do card já diz o tipo e o ícone repetido não ajuda a diferenciar os itens (pedido da dona do produto, 20/11/2026).",
           "props": [
             "icone",
@@ -13483,8 +14058,8 @@
         {
           "nome": "ItemDeAcao",
           "tipo": "componente",
-          "linha": 341,
-          "descricao": "O item é um link: ícone clicável, colorido na base colorida (regra de 28/11/2026). tom=\"desabilitado\" para um item indisponível;",
+          "linha": 354,
+          "descricao": "Ícone pela regra dos três estados (28/11/2026): o item com link ou clique é clicável (ícone colorido na base colorida); sem `href` e sem `onClick`, o item é só informativo (ícone colorido na base cinza, sem seta e sem estado de clique;",
           "props": [
             "midia",
             "titulo",
@@ -13492,6 +14067,7 @@
             "href",
             "onClick",
             "tom",
+            "variante",
             "className"
           ],
           "reexportaDe": null
@@ -13499,7 +14075,7 @@
         {
           "nome": "ListaDeTendencias",
           "tipo": "componente",
-          "linha": 360,
+          "linha": 406,
           "descricao": "Lista de tendências",
           "props": [
             "itens",
@@ -13510,12 +14086,13 @@
         {
           "nome": "ItemDeChecklist",
           "tipo": "componente",
-          "linha": 375,
-          "descricao": "Item de checklist",
+          "linha": 423,
+          "descricao": "estado: \"ok\" (em dia, check verde) e \"atencao\" (triângulo) para pendências do painel; \"feito\" (check cheio na cor da marca) e \"pendente\" (círculo vazio) para listas do que fazer, como \"Como evoluir\". Com onClick, vira botão.",
           "props": [
             "estado",
             "texto",
             "href",
+            "onClick",
             "className"
           ],
           "reexportaDe": null
@@ -13523,7 +14100,7 @@
         {
           "nome": "faixaDaPontuacao",
           "tipo": "utilitário",
-          "linha": 390,
+          "linha": 445,
           "descricao": "Anel de pontuação",
           "props": [],
           "reexportaDe": null
@@ -13531,7 +14108,7 @@
         {
           "nome": "AnelDePontuacao",
           "tipo": "componente",
-          "linha": 396,
+          "linha": 451,
           "descricao": "",
           "props": [
             "valor",
@@ -13544,7 +14121,7 @@
         {
           "nome": "CarrosselDeDicas",
           "tipo": "componente",
-          "linha": 431,
+          "linha": 486,
           "descricao": "Carrossel de dicas (27/11/2026): a dica num card; embaixo dela, alinhados à esquerda com a borda do card da dica, os controles (anterior, \"1 de 3\", próxima).",
           "props": [
             "dicas",
@@ -13556,13 +14133,90 @@
         {
           "nome": "FaixaDeBeneficios",
           "tipo": "componente",
-          "linha": 458,
-          "descricao": "Faixa de benefícios",
+          "linha": 518,
+          "descricao": "tom \"marca\" (padrão): fundo rosa claro. tom \"neutro\": card branco com borda, para fechar uma página com um convite. variante \"linha\" (com tom neutro): tudo numa linha só, separado por divisores, sem caixas nos itens, com o título grande ao …",
           "props": [
             "icone",
             "titulo",
+            "rotulo",
             "texto",
             "beneficios",
+            "acao",
+            "tom",
+            "variante",
+            "tituloGrande",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeResumo",
+          "tipo": "componente",
+          "linha": 596,
+          "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
+          "props": [
+            "partes",
+            "destaque",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeNivel",
+          "tipo": "componente",
+          "linha": 634,
+          "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
+          "props": [
+            "icone",
+            "titulo",
+            "subtitulo",
+            "itens",
+            "situacao",
+            "atual",
+            "href",
+            "onClick",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AnelDeProgresso",
+          "tipo": "componente",
+          "linha": 684,
+          "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
+          "props": [
+            "valor",
+            "total",
+            "rotulo",
+            "tamanho",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ListaDeCondicoes",
+          "tipo": "componente",
+          "linha": 708,
+          "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
+          "props": [
+            "itens",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CardDeInformacao",
+          "tipo": "componente",
+          "linha": 726,
+          "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo (regra de 28/11/2026); tom=\"desabilitado\" para uma informação indisponível.",
+          "props": [
+            "icone",
+            "rotulo",
+            "valor",
+            "texto",
+            "tom",
             "className"
           ],
           "reexportaDe": null
@@ -13570,7 +14224,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 481,
+          "linha": 740,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -13587,7 +14241,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 505,
+          "linha": 764,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa (pedido da dona do produto, 23/11/2026).",
           "props": [
             "className"
@@ -13597,7 +14251,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 527,
+          "linha": 792,
           "descricao": "",
           "props": [
             "icone",
@@ -13606,6 +14260,9 @@
             "acao",
             "tom",
             "cabecalho",
+            "fundo",
+            "iconeGrande",
+            "rodape",
             "children",
             "className",
             "id",
@@ -13618,7 +14275,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 562,
+          "linha": 831,
           "descricao": "Conteúdo de card sem rolagem própria (pedido da dona do produto, 21/11/2026: cards com rolagem por dentro prendiam a roda do mouse e dificultavam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -13637,7 +14294,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 642,
+          "linha": 911,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -13653,7 +14310,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 668,
+          "linha": 937,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -13668,7 +14325,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 687,
+          "linha": 956,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -13681,7 +14338,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 707,
+          "linha": 976,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -13692,7 +14349,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 755,
+          "linha": 1024,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -13710,7 +14367,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 803,
+          "linha": 1072,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -13766,6 +14423,42 @@
           "uso": "direto",
           "exports": [
             "CardIndicador"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "CardIndicador"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44,
+          "uso": "direto",
+          "exports": [
+            "CardComCabecalho"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71,
+          "uso": "direto",
+          "exports": [
+            "CardComCabecalho"
           ]
         },
         {
@@ -13875,11 +14568,39 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
             "DivisorSuave"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ItemDeAcao",
+            "ItemDeChecklist",
+            "FaixaDeBeneficios",
+            "CardDeInformacao",
+            "CardComCabecalho"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CardComCabecalho"
           ]
         },
         {
@@ -14001,7 +14722,7 @@
         {
           "nome": "CelulaDeProduto",
           "tipo": "componente",
-          "linha": 138,
+          "linha": 139,
           "descricao": "",
           "props": [
             "nome",
@@ -14015,7 +14736,7 @@
         {
           "nome": "MedidorDeDesempenho",
           "tipo": "componente",
-          "linha": 152,
+          "linha": 153,
           "descricao": "nivel de 0 a 5. Sempre acompanhado do número em texto.",
           "props": [
             "nivel",
@@ -14028,7 +14749,7 @@
         {
           "nome": "statusInfo",
           "tipo": "utilitário",
-          "linha": 175,
+          "linha": 176,
           "descricao": "Mesmas cores e formato do Chip de status (Estados de informação).",
           "props": [],
           "reexportaDe": null
@@ -14036,7 +14757,7 @@
         {
           "nome": "StatusDePublicacao",
           "tipo": "componente",
-          "linha": 183,
+          "linha": 184,
           "descricao": "",
           "props": [
             "status",
@@ -14048,7 +14769,7 @@
         {
           "nome": "BarraDeAcoesEmLote",
           "tipo": "componente",
-          "linha": 212,
+          "linha": 213,
           "descricao": "",
           "props": [
             "selecionados",
@@ -14068,7 +14789,7 @@
         {
           "nome": "TabelaDeProdutos",
           "tipo": "componente",
-          "linha": 281,
+          "linha": 282,
           "descricao": "",
           "props": [
             "produtos",
@@ -14757,7 +15478,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -14769,7 +15490,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PasswordConfirm"
@@ -14947,7 +15668,7 @@
         {
           "nome": "ProductCard",
           "tipo": "componente",
-          "linha": 64,
+          "linha": 76,
           "descricao": "",
           "props": [
             "nome",
@@ -14962,6 +15683,8 @@
             "onFavoritar",
             "estoque",
             "cta",
+            "mostrarFavorito",
+            "selecao",
             "compacto",
             "orientation",
             "className"
@@ -14983,6 +15706,18 @@
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1253,
           "uso": "direto",
+          "exports": [
+            "ProductCard"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-vitrine",
+          "titulo": "Store showcase",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 405,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "ProductCard"
           ]
@@ -15071,6 +15806,60 @@
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/progresso-de-requisitos.tsx",
+      "nome": "progresso-de-requisitos",
+      "quandoUsar": "Progresso de requisitos: quanto falta para cumprir uma lista de metas (por exemplo, para liberar um recurso). CardComCabecalho com um ProgressoRotulado por requisito e a contagem de requisitos cumpridos no canto. As metas e os textos vêm do produto.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ProgressoDeRequisitos",
+          "tipo": "componente",
+          "linha": 13,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "descricao",
+            "itens",
+            "icone",
+            "rotuloCumprido",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ListaDeRequisitos",
+          "tipo": "componente",
+          "linha": 53,
+          "descricao": "",
+          "props": [
+            "itens",
+            "rotulos",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "Requisito",
+        "RequisitoDaLista"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "ProgressoDeRequisitos"
           ]
         }
       ]
@@ -15246,7 +16035,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -15259,7 +16048,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup"
@@ -15556,7 +16345,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -15757,6 +16546,61 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/selecao-em-grupos.tsx",
+      "nome": "selecao-em-grupos",
+      "quandoUsar": "Seleção em grupos: escolher vários itens de uma lista longa organizada em grupos (por exemplo, bairros por região). Busca por nome (sem acento), caixa de seleção do grupo inteiro (marcada, parcial ou vazia), contagem e o resumo do que já foi escolhido, com botão para tirar cada item. Os grupos começam fechados; a busca abre os que têm resultado. Os grupos e os itens vêm do produto.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "SelecaoEmGrupos",
+          "tipo": "componente",
+          "linha": 31,
+          "descricao": "",
+          "props": [
+            "grupos",
+            "valor",
+            "onChange",
+            "rotulo",
+            "maxResumo",
+            "textos",
+            "disabled",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "GrupoDeSelecao"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "selecao-em-grupos",
+          "titulo": "Seleção em grupos",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 64,
+          "uso": "direto",
+          "exports": [
+            "SelecaoEmGrupos"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SelecaoEmGrupos"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/select.tsx",
       "nome": "select",
       "quandoUsar": "Lista de seleção em campo de 40 px.",
@@ -15871,7 +16715,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Select",
@@ -16037,6 +16881,47 @@
       "tipos": [],
       "variantes": {},
       "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/selo-de-reconhecimento.tsx",
+      "nome": "selo-de-reconhecimento",
+      "quandoUsar": "Selo de reconhecimento: mostra que algo (uma loja, por exemplo) conquistou um reconhecimento. Montado com os componentes do DS: IconeComBase (informativo: o selo não se toca, regra de 28/11/2026), Selo (pílula) e Badge (versão compacta). O nome, a frase e a validade vêm do produto; o DS não define critérios de concessão.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "SeloDeReconhecimento",
+          "tipo": "componente",
+          "linha": 31,
+          "descricao": "",
+          "props": [
+            "nome",
+            "frase",
+            "rotulo",
+            "validade",
+            "descricaoAcessivel",
+            "icone",
+            "variante",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "SeloDeReconhecimento"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/selo-secao.tsx",
@@ -17065,7 +17950,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -17232,7 +18117,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1139,
+          "linha": 1200,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
@@ -17414,6 +18299,113 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/termometro.tsx",
+      "nome": "termometro",
+      "quandoUsar": "Termômetro: uma pontuação de 0 a 100 numa escala de até 5 faixas, da mais crítica à mais favorável (tokens --termometro-1..5). As faixas recebidas do produto podem ter tamanhos diferentes: o termômetro desenha cada uma proporcional ao intervalo de pontos e marca a posição real. Só a faixa atual fica em cor cheia, e o nome dela vem sempre escrito (BadgeDeFaixa), para a cor nunca ser a única pista.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "faixaDoValor",
+          "tipo": "utilitário",
+          "linha": 29,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "valorExibido",
+          "tipo": "utilitário",
+          "linha": 35,
+          "descricao": "Número para a tela, arredondado para baixo (nunca mostra a pontuação de uma faixa que ainda não foi alcançada).",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "corDoTom",
+          "tipo": "utilitário",
+          "linha": 37,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BadgeDeFaixa",
+          "tipo": "componente",
+          "linha": 41,
+          "descricao": "`preenchida`: fundo claro no tom da faixa, maior, para o destaque da nota (o nome continua escrito).",
+          "props": [
+            "faixa",
+            "semFaixa",
+            "preenchida",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "Termometro",
+          "tipo": "componente",
+          "linha": 56,
+          "descricao": "Termômetro",
+          "props": [
+            "faixas",
+            "valor",
+            "rotulo",
+            "compacto",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "EscalaDeFaixas",
+          "tipo": "componente",
+          "linha": 115,
+          "descricao": "Escala de faixas: todas as faixas de uma pontuação, uma por linha, no tom de cada faixa. À esquerda, o ícone num quadrado cheio no tom; depois o nome em destaque e o intervalo numa pílula; à direita, a explicação.",
+          "props": [
+            "faixas",
+            "intervalo",
+            "descricao",
+            "icone",
+            "atual",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "FaixaDoTermometro"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332,
+          "uso": "direto",
+          "exports": [
+            "faixaDoValor",
+            "valorExibido",
+            "BadgeDeFaixa",
+            "Termometro"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "BadgeDeFaixa"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/textarea.tsx",
       "nome": "textarea",
       "quandoUsar": "Textarea. `contador` (com maxLength) mostra \"120 de 500\" embaixo, alinhado à borda esquerda do campo: cinza enquanto há folga, no tom de aviso quando faltam 10% ou menos e no tom de erro no limite. Para leitores de tela, o aviso só fala quando faltam 20 caracteres ou menos (\"Restam 12 caracteres\"), para não anunciar cada letra.",
@@ -17442,7 +18434,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -18460,7 +19452,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 663,
+          "linha": 666,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -18837,7 +19829,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ImageUpload"
@@ -18936,7 +19928,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209,
+          "linha": 228,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -19024,6 +20016,66 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/vitrine-da-loja.tsx",
+      "nome": "vitrine-da-loja",
+      "quandoUsar": "Vitrine da loja (FindLook, 23/11/2026): a página pública da loja, com link próprio para a loja divulgar.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CabecalhoDaVitrine",
+          "tipo": "componente",
+          "linha": 42,
+          "descricao": "",
+          "props": [
+            "nome",
+            "descricao",
+            "capa",
+            "logo",
+            "etiquetas",
+            "bairro",
+            "endereco",
+            "horario",
+            "instagram",
+            "acoes",
+            "nivel",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BarraDeSelecao",
+          "tipo": "componente",
+          "linha": 98,
+          "descricao": "",
+          "props": [
+            "quantidade",
+            "rotulo"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "BarraDeSelecaoProps",
+        "CabecalhoDaVitrineProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-vitrine",
+          "titulo": "Store showcase",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 405,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CabecalhoDaVitrine",
+            "BarraDeSelecao"
           ]
         }
       ]
@@ -20349,6 +21401,40 @@
       "elementosFeitosAMao": 77
     },
     {
+      "nome": "AberturaDeDesempenho",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+      "linha": 14,
+      "descricao": "Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto.",
+      "pagina": "produto",
+      "paginaRotulo": "Padrões do produto",
+      "onde": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320
+        }
+      ],
+      "usaComponentes": [
+        "BadgeDeFaixa",
+        "Button",
+        "CabecalhoComIlustracao",
+        "CardComCabecalho",
+        "CardDeInformacao",
+        "CardDeNota",
+        "FaixaDeBeneficios",
+        "IconeEstrela",
+        "IlustracaoEstrela",
+        "ItemDeAcao",
+        "ItemDeChecklist",
+        "ListaDeProgresso"
+      ],
+      "elementosFeitosAMao": 6
+    },
+    {
       "nome": "CadastroEmEtapasDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
@@ -20363,7 +21449,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209
+          "linha": 228
         }
       ],
       "usaComponentes": [
@@ -20410,13 +21496,38 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209
+          "linha": 228
         }
       ],
       "usaComponentes": [
         "GradeDeCards"
       ],
       "elementosFeitosAMao": 4
+    },
+    {
+      "nome": "VitrineDeExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+      "linha": 423,
+      "descricao": "",
+      "pagina": "produto",
+      "paginaRotulo": "Padrões do produto",
+      "onde": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-vitrine",
+          "titulo": "Store showcase",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 405
+        }
+      ],
+      "usaComponentes": [
+        "BarraDeSelecao",
+        "CabecalhoDaVitrine",
+        "ProductCard"
+      ],
+      "elementosFeitosAMao": 3
     },
     {
       "nome": "CanvasRevealCard",
@@ -20843,7 +21954,7 @@
           "ancora": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1139
+          "linha": 1200
         }
       ],
       "usaComponentes": [
@@ -20890,7 +22001,7 @@
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1071
+          "linha": 1132
         }
       ],
       "usaComponentes": [],
@@ -22268,12 +23379,30 @@
       ]
     },
     {
+      "pagina": "produto",
+      "paginaRotulo": "Padrões do produto",
+      "ancora": "produto-termometro",
+      "titulo": "Termômetro, selo e relato",
+      "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+      "linha": 332,
+      "elementosFeitosAMao": 4,
+      "usaComponentes": [
+        "BadgeDeFaixa",
+        "CardIndicador",
+        "FormularioDeRelato",
+        "MarcaFind",
+        "ProgressoDeRequisitos",
+        "SeloDeReconhecimento",
+        "Termometro"
+      ]
+    },
+    {
       "pagina": "buttons",
       "paginaRotulo": "Botões",
       "ancora": "botao-suave",
       "titulo": "Botão suave",
       "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-      "linha": 167,
+      "linha": 168,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Button",
@@ -22399,10 +23528,24 @@
     {
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
+      "ancora": "graficos-insight",
+      "titulo": "Insight card",
+      "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
+      "linha": 914,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "BarrasOrdenadas",
+        "BlocoDoInsight",
+        "CardDeInsight"
+      ]
+    },
+    {
+      "pagina": "graficos",
+      "paginaRotulo": "Gráficos",
       "ancora": "graficos-inteligencia",
       "titulo": "Design de inteligência",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-      "linha": 1071,
+      "linha": 1132,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "BarrasOrdenadas",
@@ -23829,6 +24972,41 @@
         "nome": "--ring",
         "claro": "rgba(252, 2, 86, 0.40)",
         "escuro": "rgba(252, 2, 86, 0.45)",
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--termometro-1",
+        "claro": "var(--pink-500)",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--termometro-2",
+        "claro": "#F5871F",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--termometro-3",
+        "claro": "#F6CC3C",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--termometro-4",
+        "claro": "#86B83C",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--termometro-5",
+        "claro": "#2F8F45",
+        "escuro": null,
         "papel": "",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
@@ -25475,19 +26653,37 @@
           "id": "produto-busca",
           "titulo": "Busca do hero",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 77
+          "linha": 96
         },
         {
           "id": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 134
+          "linha": 153
         },
         {
           "id": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 209
+          "linha": 228
+        },
+        {
+          "id": "produto-abertura-desempenho",
+          "titulo": "Performance page opening",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 320
+        },
+        {
+          "id": "produto-termometro",
+          "titulo": "Termômetro, selo e relato",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 332
+        },
+        {
+          "id": "produto-vitrine",
+          "titulo": "Store showcase",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 405
         }
       ]
     },
@@ -25497,58 +26693,88 @@
       "grupo": "Componentes",
       "ancoras": [
         {
+          "id": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44
+        },
+        {
+          "id": "grade-semanal",
+          "titulo": "Grade semanal",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 57
+        },
+        {
+          "id": "selecao-em-grupos",
+          "titulo": "Seleção em grupos",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 64
+        },
+        {
+          "id": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71
+        },
+        {
+          "id": "campo-de-valor",
+          "titulo": "Campo de valor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 84
+        },
+        {
           "id": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102
+          "linha": 103
         },
         {
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167
+          "linha": 168
         },
         {
           "id": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329
+          "linha": 330
         },
         {
           "id": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346
+          "linha": 347
         },
         {
           "id": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456
+          "linha": 457
         },
         {
           "id": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 583
+          "linha": 584
         },
         {
           "id": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 602
+          "linha": 603
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618
+          "linha": 619
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 663
+          "linha": 666
         },
         {
           "id": "botao-quebra",
@@ -25835,28 +27061,34 @@
           "linha": 864
         },
         {
+          "id": "graficos-insight",
+          "titulo": "Insight card",
+          "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
+          "linha": 914
+        },
+        {
           "id": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 914
+          "linha": 975
         },
         {
           "id": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1071
+          "linha": 1132
         },
         {
           "id": "graficos-componentes",
           "titulo": "Componentes e props",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1139
+          "linha": 1200
         },
         {
           "id": "graficos-acessibilidade",
           "titulo": "Acessibilidade dos gráficos",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 1192
+          "linha": 1253
         },
         {
           "id": "card-de-resultado",

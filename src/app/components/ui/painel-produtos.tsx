@@ -25,7 +25,7 @@ const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /* ── Abas com contador ───────────────────────────────────────── */
-type Aba = { valor: string; rotulo: string; quantidade?: number };
+type Aba = { valor: string; rotulo: string; quantidade?: number; /** Ícone opcional antes do rótulo (decorativo). */ icone?: React.ReactNode };
 
 /**
  * estilo "pagina" (Opção A, 23/11/2026): abas da página, logo abaixo do título, sem linha de base de ponta a ponta;
@@ -105,6 +105,7 @@ function AbasComContador({ abas, valor, onChange, estilo = "pilula", rotulo = "F
                     : cn("-mb-px min-h-10 border-b-2 px-4 py-2 text-body-sm toque:min-h-11", ativa ? "border-primary text-[var(--primary-text,var(--primary))]" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"),
               )}
             >
+              {a.icone && <span aria-hidden className="[&>svg]:size-4">{a.icone}</span>}
               {a.rotulo}
               {a.quantidade !== undefined && <span className={cn("rounded-full px-2 text-caption font-semibold tabular-nums", ativa ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]" : "bg-muted-foreground/10 text-muted-foreground")}>{formatarNumero(a.quantidade)}</span>}
             </button>

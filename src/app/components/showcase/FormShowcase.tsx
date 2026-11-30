@@ -24,6 +24,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { DoDont } from "./shared/Guidance";
 import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigatoriaDemo";
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
+import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
 
@@ -640,6 +641,8 @@ const [confirmacao, setConfirmacao] = useState("");
             </div>
           </ShowcaseCard>
         </SubSection>
+
+        <ControlesDeConfiguracao />
 
         <SubSection title={t("Search Bar", "Barra de busca")}>
           <ShowcaseCard>

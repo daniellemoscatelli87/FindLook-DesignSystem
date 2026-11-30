@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Info, X, AlertCircle } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Clock, Info, Lock, TriangleAlert, X } from "lucide-react";
 import { cn } from "./utils";
 import { Dica } from "./tooltip";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "./dica-de-grafico";
 import { Progress } from "./progress";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
+import { AcoesDoCard } from "./acoes-do-card";
 
 /**
  * Dados do painel da loja (FindLook)
@@ -129,7 +130,12 @@ function Explicacao({ termo, children }: { termo: string; children: React.ReactN
 /* ── Card de indicador (KPI) ─────────────────────────────────── */
 type CardIndicadorProps = {
   icone: React.ReactNode;
-  valor: number;
+  /** Sem valor (critério sem dados, por exemplo): use `semValor` com o motivo, e o número vira "—". */
+  valor?: number;
+  /** Motivo de não haver valor ("Dados insuficientes. Entra no cálculo quando houver histórico."). */
+  semValor?: React.ReactNode;
+  /** Linha discreta embaixo do número (peso, registros, contribuição…), no lugar da variação. */
+  rodape?: React.ReactNode;
   /** Total de que o valor faz parte (por exemplo, 48 de 75 bairros): aparece "de 75", menor, ao lado do número. */
   total?: number;
   rotulo: string;
@@ -173,7 +179,7 @@ type CardIndicadorProps = {
  * de cards, os números ficam na mesma altura, tenham eles variação ou não. Em card estreito (menos de 176 px, como na
  * grade 2 × 2 do celular), o ícone sai para o rótulo ter a largura toda e nunca ser cortado.
  */
-function CardIndicador({ icone, valor, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, grafico, href, onClick, comoLink, className }: CardIndicadorProps) {
+function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, grafico, href, onClick, comoLink, className }: CardIndicadorProps) {
   const mostrar = (n: number) => (formatar ? formatar(n) : formato === "percentual" ? `${formatarNumero(n)}%` : formatarNumero(n));
   const palavras = rotulo.split(" ");
   const ultima = palavras.pop() ?? "";
@@ -201,9 +207,10 @@ function CardIndicador({ icone, valor, total, rotulo, formato = "numero", format
         <IconeComBase tom={clicavel ? "clicavel" : "informativo"} className="@max-[11rem]/indicador:hidden">{icone}</IconeComBase>
       </div>
       <p className="mt-2 text-h3 font-bold leading-none tracking-[-0.025em] text-foreground">
-        {mostrar(valor)}
-        {total !== undefined && <span className="ml-1 text-body font-semibold tracking-normal text-muted-foreground">de {mostrar(total)}</span>}
+        {valor === undefined ? <span className="text-muted-foreground">—</span> : mostrar(valor)}
+        {valor !== undefined && total !== undefined && <span className="ml-1 text-body font-semibold tracking-normal text-muted-foreground">de {mostrar(total)}</span>}
       </p>
+      {valor === undefined && semValor && <p className="mt-2 text-label leading-snug text-muted-foreground">{semValor}</p>}
       {apoio && <p className="mt-2 text-body-sm leading-snug text-muted-foreground">{apoio}</p>}
       {grafico && <div aria-hidden className="mt-4 h-12">{grafico}</div>}
       {(variacao !== undefined || clicavel) && (
@@ -212,6 +219,7 @@ function CardIndicador({ icone, valor, total, rotulo, formato = "numero", format
           {clicavel && <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" />}
         </div>
       )}
+      {rodape && <p className="mt-2 text-label leading-snug text-muted-foreground">{rodape}</p>}
     </Raiz>
   );
 }
@@ -228,10 +236,12 @@ type GraficoDeDesempenhoProps = {
   altura?: number;
   /** Destaca o último valor da primeira série visível. */
   destacarUltimo?: boolean;
+  /** Teto fixo do eixo Y (por exemplo, 100 para pontuações de 0 a 100). Sem ele, o teto acompanha os dados. */
+  tetoY?: number;
   className?: string;
 };
 
-function GraficoDeDesempenho({ dados, chaveX, series, visiveisIniciais, altura = 220, destacarUltimo = true, className }: GraficoDeDesempenhoProps) {
+function GraficoDeDesempenho({ dados, chaveX, series, visiveisIniciais, altura = 220, destacarUltimo = true, tetoY, className }: GraficoDeDesempenhoProps) {
   const [visiveis, setVisiveis] = React.useState<string[]>(visiveisIniciais ?? series.map(s => s.chave));
   const idBase = React.useId().replace(/:/g, "");
   const alternar = (chave: string) => setVisiveis(v => v.includes(chave) ? (v.length > 1 ? v.filter(c => c !== chave) : v) : [...v, chave]);
@@ -267,7 +277,7 @@ function GraficoDeDesempenho({ dados, chaveX, series, visiveisIniciais, altura =
             </defs>
             <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis dataKey={chaveX} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} interval="preserveStartEnd" minTickGap={24} />
-            <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} tickFormatter={(v: number) => formatarNumero(v)} width={52} domain={[0, (max: number) => Math.max(1, Math.ceil(max * 1.18))]} allowDecimals={false} />
+            <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} tickFormatter={(v: number) => formatarNumero(v)} width={52} domain={[0, tetoY ?? ((max: number) => Math.max(1, Math.ceil(max * 1.18)))]} allowDecimals={false} />
             <ReTooltip
               cursor={{ stroke: "var(--border)" }}
               {...propsDaDicaDeGrafico}
@@ -334,19 +344,55 @@ function ItemDeAtividade({ icone, iniciaisDe, titulo, detalhe, quando, className
 }
 
 /* ── Item de ação (insight / próxima ação) ───────────────────── */
-/** O item é um link: ícone clicável, colorido na base colorida (regra de 28/11/2026). tom="desabilitado" para um item
-    indisponível; os nomes antigos ("marca", "neutro") e "informativo" continuam aceitos e ficam clicáveis, porque o item se toca.
-    Hover cinza claro, nunca rosa (regra dos rosas claros, 27/11/2026): fundo --muted (graphite-50), com a borda cinza forte (--border-strong; desde 27/11/2026, nunca rosa no hover)
-    a descrição cinza fica em 5,0:1 e a base rosa do ícone continua visível. */
-function ItemDeAcao({ midia, titulo, descricao, href = "#", onClick, tom = "marca", className }: { midia: React.ReactNode; titulo: string; descricao?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>; tom?: TomDoIcone; className?: string }) {
+/** Ícone pela regra dos três estados (28/11/2026): o item com link ou clique é clicável (ícone colorido na base colorida);
+ *  sem `href` e sem `onClick`, o item é só informativo (ícone colorido na base cinza, sem seta e sem estado de clique;
+ *  ex.: "Por que é avaliado?"). tom="desabilitado" para um item indisponível (ícone cinza na base cinza). Os nomes
+ *  antigos ("marca", "neutro") e "informativo" continuam aceitos e seguem o que o item faz.
+ *  variante "card": atalho em card (ícone no alto, sem base; título; descrição com a seta ao lado), para levar às
+ *  próximas telas de uma área, em grade.
+ *  Hover cinza claro, nunca rosa (regra dos rosas claros, 27/11/2026): fundo --muted, com a borda cinza forte (--border-strong). */
+function ItemDeAcao({ midia, titulo, descricao, href, onClick, tom, variante = "linha", className }: { midia: React.ReactNode; titulo: string; descricao?: React.ReactNode; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>; tom?: TomDoIcone; variante?: "linha" | "card"; className?: string }) {
+  const desabilitado = tom !== undefined && resolverTomDoIcone(tom) === "desabilitado";
+  if (href === undefined && !onClick) {
+    return (
+      <div data-slot="item-de-acao" data-variante="informativo" className={cn("flex items-center gap-4 rounded-md border border-border bg-card p-3", className)}>
+        <IconeComBase tom={desabilitado ? "desabilitado" : "informativo"} tamanho="lg">{midia}</IconeComBase>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body-sm font-semibold text-foreground">{titulo}</span>
+          {descricao && <span className="mt-0.5 block text-body-sm leading-snug text-muted-foreground">{descricao}</span>}
+        </span>
+      </div>
+    );
+  }
+  const destino = href ?? "#";
+  if (variante === "card") {
+    return (
+      <a
+        data-slot="item-de-acao"
+        data-variante="card"
+        href={destino}
+        onClick={onClick}
+        className={cn("group flex h-full flex-col gap-3 rounded-lg border border-border bg-card p-5 transition-[background-color,border-color,box-shadow,transform] duration-150 hover:border-[var(--border-strong)] hover:bg-muted hover:shadow-[var(--shadow-xs)] motion-safe:hover:-translate-y-0.5 active:scale-[0.995]", foco, className)}
+      >
+        <span aria-hidden className={cn("[&>svg]:h-7 [&>svg]:w-7", desabilitado ? "text-muted-foreground" : "text-[var(--primary-text,var(--primary))]")}>{midia}</span>
+        <span className="flex items-center gap-3">
+          <span className="min-w-0 flex-1">
+            <span className="block text-body font-bold leading-snug text-foreground">{titulo}</span>
+            {descricao && <span className="mt-1 block text-body-sm leading-snug text-muted-foreground">{descricao}</span>}
+          </span>
+          <Seta aria-hidden className="mt-6 h-4 w-4 shrink-0 text-foreground transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </a>
+    );
+  }
   return (
     <a
       data-slot="item-de-acao"
-      href={href}
+      href={destino}
       onClick={onClick}
       className={cn("group flex items-center gap-3 rounded-md border border-border bg-card p-3 transition-[background-color,border-color,box-shadow] duration-150 hover:border-[var(--border-strong)] hover:bg-muted hover:shadow-[var(--shadow-xs)] active:scale-[0.995]", foco, className)}
     >
-      <IconeComBase tom={resolverTomDoIcone(tom) === "desabilitado" ? "desabilitado" : "clicavel"} tamanho="lg">{midia}</IconeComBase>
+      <IconeComBase tom={desabilitado ? "desabilitado" : "clicavel"} tamanho="lg">{midia}</IconeComBase>
       <span className="min-w-0 flex-1">
         <span className="block text-body-sm font-semibold text-foreground">{titulo}</span>
         {descricao && <span className="block text-body-sm text-muted-foreground">{descricao}</span>}
@@ -372,14 +418,23 @@ function ListaDeTendencias({ itens, className }: { itens: { termo: string; varia
 }
 
 /* ── Item de checklist ───────────────────────────────────────── */
-function ItemDeChecklist({ estado, texto, href = "#", className }: { estado: "ok" | "atencao"; texto: string; href?: string; className?: string }) {
-  const ok = estado === "ok";
+/** estado: "ok" (em dia, check verde) e "atencao" (triângulo) para pendências do painel; "feito" (check cheio na cor da
+ *  marca) e "pendente" (círculo vazio) para listas do que fazer, como "Como evoluir". Com onClick, vira botão. */
+function ItemDeChecklist({ estado, texto, href = "#", onClick, className }: { estado: "ok" | "atencao" | "feito" | "pendente"; texto: React.ReactNode; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>; className?: string }) {
+  const icone = {
+    ok: <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-success" />,
+    atencao: <TriangleAlert aria-hidden className="h-4 w-4 shrink-0 text-warning-text" />,
+    feito: <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-3 w-3" strokeWidth={3} /></span>,
+    pendente: <span aria-hidden className="h-5 w-5 shrink-0 rounded-full border-2 border-[var(--border-strong,var(--border))]" />,
+  }[estado];
+  const leitura = { ok: "Em dia:", atencao: "Precisa de atenção:", feito: "Feito:", pendente: "A fazer:" }[estado];
+  const grande = estado === "feito" || estado === "pendente";
   return (
     <li>
-      <a data-slot="item-de-checklist" href={href} className={cn("flex items-center gap-2 rounded-none px-3 py-2 toque:min-h-11 transition-colors hover:bg-row-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", className)}>
-        {ok ? <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-success" /> : <AlertCircle aria-hidden className="h-4 w-4 shrink-0 text-warning-text" />}
-        <span className="sr-only">{ok ? "Em dia:" : "Precisa de atenção:"}</span>
-        <span className="min-w-0 flex-1 text-body-sm text-foreground">{texto}</span>
+      <a data-slot="item-de-checklist" data-estado={estado} href={href} onClick={onClick} className={cn("flex items-center rounded-md transition-colors toque:min-h-11 hover:bg-row-hover", grande ? "gap-3 px-3 py-3" : "gap-2 px-3 py-2", foco, className)}>
+        {icone}
+        <span className="sr-only">{leitura}</span>
+        <span className={cn("min-w-0 flex-1 text-body-sm text-foreground")}>{texto}</span>
         <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
       </a>
     </li>
@@ -455,24 +510,228 @@ function CarrosselDeDicas({ dicas, onFechar, className }: { dicas: Dica[]; onFec
 }
 
 /* ── Faixa de benefícios ─────────────────────────────────────── */
-function FaixaDeBeneficios({ icone, titulo, texto, beneficios, className }: { icone?: React.ReactNode; titulo: string; texto: string; beneficios: { icone: React.ReactNode; rotulo: string }[]; className?: string }) {
+/** tom "marca" (padrão): fundo rosa claro. tom "neutro": card branco com borda, para fechar uma página com um convite.
+ *  variante "linha" (com tom neutro): tudo numa linha só, separado por divisores, sem caixas nos itens, com o título
+ *  grande ao lado do ícone (ex.: nome de um reconhecimento). Em telas estreitas, empilha.
+ *  acao: botão ou link à direita (ex.: "Ver critérios"). O título pode ser um nome da marca (MarcaFind); nesse caso,
+ *  informe `rotulo` em texto para leitores de tela. */
+function FaixaDeBeneficios({ icone, titulo, rotulo, texto, beneficios, acao, tom = "marca", variante = "caixas", tituloGrande = true, className }: { icone?: React.ReactNode; titulo: React.ReactNode; rotulo?: string; texto: React.ReactNode; beneficios: { icone: React.ReactNode; rotulo: React.ReactNode }[]; acao?: React.ReactNode; tom?: "marca" | "neutro"; /** "soltos": só os benefícios, em cartões brancos lado a lado, sem moldura nem título (o título fica para leitores de tela). */ variante?: "caixas" | "linha" | "soltos"; /** Na variante linha: título grande (nome de marca) ou médio (frase), com o texto embaixo dele. */ tituloGrande?: boolean; className?: string }) {
+  const nome = rotulo ?? (typeof titulo === "string" ? titulo : undefined);
+  if (variante === "soltos") {
+    return (
+      <div className={cn("@container", className)}>
+        <ul data-slot="faixa-de-beneficios" data-variante="soltos" aria-label={nome} className="m-0 grid list-none grid-cols-1 gap-3 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
+          {beneficios.map((b, i) => (
+            <li key={i} className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-[0.875rem] font-semibold leading-tight text-foreground">
+              <span aria-hidden className="shrink-0 text-[var(--primary-text,var(--primary))] [&>svg]:h-6 [&>svg]:w-6">{b.icone}</span>
+              <span className="min-w-0">{b.rotulo}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+  if (variante === "linha") {
+    return (
+      <div className={cn("@container", className)}>
+        <section data-slot="faixa-de-beneficios" data-tom={tom} data-variante="linha" aria-label={nome} className={cn("flex flex-col gap-4 rounded-lg px-5 py-5 @5xl:flex-row @5xl:items-center @5xl:gap-0", tom === "marca" ? "border border-primary/15 bg-[var(--primary-muted)]" : superficieDoCard)}>
+          {tituloGrande ? (
+            <>
+              <div className="flex shrink-0 items-center gap-2.5 @5xl:pr-5">
+                {icone && <span aria-hidden className="text-[var(--primary-text,var(--primary))] [&>svg]:h-8 [&>svg]:w-8">{icone}</span>}
+                <p className={`${display} text-[1.75rem] font-extrabold leading-none text-foreground`}>{titulo}</p>
+              </div>
+              <p className="text-[0.875rem] leading-snug text-muted-foreground @5xl:min-w-0 @5xl:max-w-[17rem] @5xl:flex-1 @5xl:border-l @5xl:border-border @5xl:px-5">{texto}</p>
+            </>
+          ) : (
+            <div className="flex min-w-0 items-center gap-3 @5xl:flex-1 @5xl:pr-5">
+              {icone && <span aria-hidden className="shrink-0 text-[var(--primary-text,var(--primary))] [&>svg]:h-8 [&>svg]:w-8">{icone}</span>}
+              <div className="min-w-0">
+                <p className={`${display} text-[1.125rem] font-bold leading-snug text-foreground`}>{titulo}</p>
+                <p className="mt-0.5 text-[0.875rem] leading-snug text-muted-foreground">{texto}</p>
+              </div>
+            </div>
+          )}
+          <ul className="grid min-w-0 grid-cols-1 gap-3 @md:grid-cols-3 @5xl:flex @5xl:gap-0">
+            {beneficios.map((b, i) => (
+              <li key={i} className="flex items-center gap-2.5 text-[0.875rem] font-semibold leading-tight text-foreground @5xl:shrink-0 @5xl:border-l @5xl:border-border @5xl:px-4 @5xl:whitespace-nowrap">
+                <span aria-hidden className="shrink-0 text-[var(--primary-text,var(--primary))] [&>svg]:h-6 [&>svg]:w-6">{b.icone}</span>
+                <span className="min-w-0">{b.rotulo}</span>
+              </li>
+            ))}
+          </ul>
+          {acao && <div className="shrink-0 @5xl:ml-auto @5xl:pl-3">{acao}</div>}
+        </section>
+      </div>
+    );
+  }
   return (
-    <section data-slot="faixa-de-beneficios" aria-label={titulo} className={cn("flex flex-col gap-4 rounded-lg border border-primary/15 bg-[var(--primary-muted)] p-5 @5xl:flex-row @5xl:items-center", className)}>
-      <div className="flex min-w-0 gap-3 @5xl:w-80 @5xl:shrink-0">
-        {icone && <span aria-hidden className="mt-1 text-[var(--primary-text,var(--primary))] [&>svg]:h-7 [&>svg]:w-7">{icone}</span>}
+    <div className={cn("@container", className)}>
+    <section data-slot="faixa-de-beneficios" data-tom={tom} aria-label={nome} className={cn("flex flex-col gap-4 rounded-lg p-5 @4xl:flex-row @4xl:items-center", tom === "marca" ? "border border-primary/15 bg-[var(--primary-muted)]" : superficieDoCard)}>
+      <div className="flex min-w-0 gap-3 @4xl:w-64 @4xl:shrink-0">
+        {icone && <span aria-hidden className="mt-0.5 text-[var(--primary-text,var(--primary))] [&>svg]:h-7 [&>svg]:w-7">{icone}</span>}
         <div className="min-w-0">
           <p className={`${display} text-subtitle font-bold text-foreground`}>{titulo}</p>
           <p className="mt-1 text-body-sm leading-snug text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]">{texto}</p>
         </div>
       </div>
-      <ul className="grid min-w-0 flex-1 grid-cols-1 gap-2 @md:grid-cols-2 @2xl:grid-cols-4">
-        {beneficios.map(b => (
-          <li key={b.rotulo} className="flex items-center gap-2 rounded-md bg-card px-3 py-2 text-body-sm font-medium leading-tight text-foreground shadow-[var(--shadow-xs)]">
+      <ul className={cn("grid min-w-0 flex-1 grid-cols-1 gap-2 @md:grid-cols-2", beneficios.length === 3 ? "@2xl:grid-cols-3" : "@2xl:grid-cols-4")}>
+        {beneficios.map((b, i) => (
+          <li key={i} className={cn("flex items-center gap-2.5 rounded-md px-3 py-2.5 text-[0.8125rem] font-medium leading-tight text-foreground", tom === "marca" ? "bg-card shadow-[var(--shadow-xs)]" : "bg-muted/60")}>
             <span aria-hidden className="shrink-0 text-[var(--primary-text,var(--primary))] [&>svg]:h-5 [&>svg]:w-5">{b.icone}</span>
-            {b.rotulo}
+            <span className="min-w-0">{b.rotulo}</span>
           </li>
         ))}
       </ul>
+      {acao && <div className="shrink-0">{acao}</div>}
+    </section>
+    </div>
+  );
+}
+
+/* ── Card de resumo ─────────────────────────────────────────── */
+/** Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi
+ *  conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência). Com
+ *  `href` no destaque, ele vira um link com seta (card clicável). Em telas estreitas, as partes ficam uma embaixo da outra. */
+function CardDeResumo({ partes, destaque, className }: {
+  partes: { rotulo: React.ReactNode; conteudo: React.ReactNode }[];
+  destaque?: { icone: React.ReactNode; titulo: React.ReactNode; texto?: React.ReactNode; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> };
+  className?: string;
+}) {
+  const corpo = destaque && (
+    <>
+      <IconeComBase tom={destaque.href ? "clicavel" : "informativo"} tamanho="lg" className="bg-card">{destaque.icone}</IconeComBase>
+      <span className="min-w-0 flex-1">
+        <span className={`${display} block text-[1.0625rem] font-bold leading-snug text-foreground`}>{destaque.titulo}</span>
+        {destaque.texto && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">{destaque.texto}</span>}
+      </span>
+      {destaque.href && <Seta aria-hidden className="h-5 w-5 shrink-0 text-[var(--primary-text,var(--primary))] transition-transform group-hover:translate-x-0.5" />}
+    </>
+  );
+  return (
+    <section data-slot="card-de-resumo" className={cn("@container rounded-lg p-4 @xl:p-5", superficieDoCard, className)}>
+      <div className="flex flex-col gap-4 @4xl:flex-row @4xl:items-stretch @4xl:gap-0">
+        {partes.map((p, i) => (
+          <div key={i} className={cn("min-w-0 @4xl:flex-1 @4xl:px-6 first:@4xl:pl-1", i > 0 && "border-t border-border pt-4 @4xl:border-l @4xl:border-t-0 @4xl:pt-0")}>
+            <p className="m-0 text-[0.875rem] font-semibold text-foreground">{p.rotulo}</p>
+            <div className="mt-2">{p.conteudo}</div>
+          </div>
+        ))}
+        {destaque && (destaque.href ? (
+          <a href={destaque.href} onClick={destaque.onClick} data-slot="destaque-do-resumo" className={cn("group flex items-center gap-4 rounded-lg bg-[var(--primary-muted)] p-4 transition-[box-shadow,transform] hover:shadow-[var(--shadow-xs)] motion-safe:hover:-translate-y-0.5 @4xl:ml-2 @4xl:w-[34%] @4xl:shrink-0", foco)}>{corpo}</a>
+        ) : (
+          <div data-slot="destaque-do-resumo" className="flex items-center gap-4 rounded-lg bg-[var(--primary-muted)] p-4 @4xl:ml-2 @4xl:w-[34%] @4xl:shrink-0">{corpo}</div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── Card de nível ──────────────────────────────────────────── */
+/** Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check
+ *  quando liberado, círculo vazio quando não); e a situação à direita (ex.: "Conquistadas 3 de 3" ou "A conquistar"). O
+ *  nível atual ganha o fundo rosa claro. Com `href`, o card inteiro vira link (com seta). Textos e itens vêm do produto. */
+function CardDeNivel({ icone, titulo, subtitulo, itens, situacao, atual = false, href, onClick, rotulos = { liberado: "Liberada: ", bloqueado: "Ainda não liberada: " }, className }: {
+  icone: React.ReactNode; titulo: React.ReactNode; subtitulo?: React.ReactNode;
+  itens: { texto: React.ReactNode; liberado: boolean }[];
+  situacao: { liberado: boolean; titulo: React.ReactNode; texto?: React.ReactNode };
+  atual?: boolean; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  rotulos?: { liberado: string; bloqueado: string }; className?: string;
+}) {
+  const conteudo = (
+    <div className="flex flex-col gap-4 @3xl:flex-row @3xl:items-center @3xl:gap-6">
+      <div className="flex min-w-0 items-center gap-3 @3xl:w-60 @3xl:shrink-0">
+        <IconeComBase tom={href ? "clicavel" : "informativo"} tamanho="lg">{icone}</IconeComBase>
+        <div className="min-w-0">
+          <p className={`${display} m-0 text-[1.25rem] font-extrabold leading-tight text-foreground`}>{titulo}</p>
+          {subtitulo && <p className="m-0 mt-0.5 text-[0.8125rem] text-muted-foreground">{subtitulo}</p>}
+        </div>
+      </div>
+      <ul className="m-0 min-w-0 flex-1 list-none space-y-2 p-0 @3xl:border-l @3xl:border-border @3xl:pl-6">
+        {itens.map((it, i) => (
+          <li key={i} className="flex items-center gap-2.5 text-[0.875rem] text-foreground">
+            {it.liberado
+              ? <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-3 w-3" strokeWidth={3} /></span>
+              : <span aria-hidden className="size-5 shrink-0 rounded-full border-2 border-[var(--border-strong,var(--border))]" />}
+            <span className="min-w-0"><span className="sr-only">{it.liberado ? rotulos.liberado : rotulos.bloqueado}</span>{it.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-3 @3xl:shrink-0">
+        <div className={cn("flex items-center gap-2.5 rounded-lg px-4 py-2.5", situacao.liberado ? "bg-[color:color-mix(in_oklab,var(--success)_12%,var(--card))]" : "bg-muted")}>
+          <span aria-hidden className={cn("[&>svg]:size-5", situacao.liberado ? "text-[color:var(--success-text,var(--success))]" : "text-muted-foreground")}>{situacao.liberado ? <CheckCircle2 /> : <Lock />}</span>
+          <span>
+            <span className="block text-[0.875rem] font-bold text-foreground">{situacao.titulo}</span>
+            {situacao.texto && <span className="block text-[0.75rem] text-muted-foreground">{situacao.texto}</span>}
+          </span>
+        </div>
+        {href && <Seta aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />}
+      </div>
+    </div>
+  );
+  const classes = cn("@container block rounded-lg border p-4 @xl:p-5", atual ? "border-primary/25 bg-[linear-gradient(90deg,var(--primary-muted),var(--card))]" : "border-border bg-card", className);
+  return href ? (
+    <a data-slot="card-de-nivel" data-atual={atual} href={href} onClick={onClick} className={cn("group transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-[var(--shadow-xs)]", classes, foco)}>{conteudo}</a>
+  ) : (
+    <section data-slot="card-de-nivel" data-atual={atual} className={classes}>{conteudo}</section>
+  );
+}
+
+/* ── Anel de progresso ──────────────────────────────────────── */
+/** Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: "1 de 4 requisitos cumpridos"), na cor da
+ *  marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao. O anel cresce ao aparecer (sem animação com
+ *  "menos movimento"). */
+function AnelDeProgresso({ valor, total, rotulo, tamanho = 136, className }: { valor: number; total: number; /** Texto embaixo do número (ex.: "requisitos cumpridos"). */ rotulo: string; tamanho?: number; className?: string }) {
+  const r = 42, c = 2 * Math.PI * r;
+  const pct = total > 0 ? Math.max(0, Math.min(1, valor / total)) : 0;
+  const [visivel, setVisivel] = React.useState(false);
+  React.useEffect(() => { const t = requestAnimationFrame(() => setVisivel(true)); return () => cancelAnimationFrame(t); }, []);
+  return (
+    <div data-slot="anel-de-progresso" role="img" aria-label={`${valor} de ${total} ${rotulo}`} className={cn("relative inline-flex shrink-0 items-center justify-center", className)} style={{ width: tamanho, height: tamanho }}>
+      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--muted)" strokeWidth="8" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--primary)" strokeWidth="8" strokeLinecap="round" strokeDasharray={c}
+          strokeDashoffset={c * (1 - (visivel ? pct : 0))} className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none" />
+      </svg>
+      <span aria-hidden className="absolute flex max-w-[70%] flex-col items-center text-center">
+        <span className={`${display} block font-extrabold leading-none text-foreground`} style={{ fontSize: Math.round(tamanho * 0.19) }}>{valor} de {total}</span>
+        <span className="mt-1 block text-[0.75rem] leading-tight text-muted-foreground">{rotulo}</span>
+      </span>
+    </div>
+  );
+}
+
+/* ── Lista de condições ────────────────────────────────────── */
+/** Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não
+ *  (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do
+ *  produto. */
+function ListaDeCondicoes({ itens, rotulos = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " }, className }: { itens: { texto: React.ReactNode; cumprido: boolean }[]; rotulos?: { cumprido: string; pendente: string }; className?: string }) {
+  return (
+    <ul data-slot="lista-de-condicoes" className={cn("@container m-0 grid list-none grid-cols-1 gap-3 p-0", itens.length === 2 ? "@xl:grid-cols-2" : itens.length >= 3 ? "@2xl:grid-cols-3" : "", className)}>
+      {itens.map((it, i) => (
+        <li key={i} data-cumprido={it.cumprido} className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-[0.875rem] text-foreground">
+          <span aria-hidden className={cn("flex size-8 shrink-0 items-center justify-center rounded-full [&>svg]:size-4", it.cumprido ? "bg-[color:color-mix(in_oklab,var(--success)_16%,var(--card))] text-[color:var(--success-text,var(--success))]" : "bg-muted text-muted-foreground")}>
+            {it.cumprido ? <Check strokeWidth={3} /> : <Clock />}
+          </span>
+          <span className="min-w-0"><span className="sr-only">{it.cumprido ? rotulos.cumprido : rotulos.pendente}</span>{it.texto}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ── Card de informação (ícone grande + rótulo + valor em destaque) ── */
+/** Uma informação só, em destaque, com o ícone à esquerda (ex.: "Próxima avaliação · 1 de dezembro"). O card não se
+ *  toca: ícone informativo (regra de 28/11/2026); tom="desabilitado" para uma informação indisponível. */
+function CardDeInformacao({ icone, rotulo, valor, texto, tom = "informativo", className }: { icone: React.ReactNode; rotulo: React.ReactNode; valor: React.ReactNode; texto?: React.ReactNode; tom?: TomDoIcone; className?: string }) {
+  return (
+    <section data-slot="card-de-informacao" className={cn("flex items-center gap-4 rounded-lg p-5 @xl:px-6", superficieDoCard, className)}>
+      <IconeComBase tom={tomSemClique(tom)} tamanho="lg">{icone}</IconeComBase>
+      <div className="min-w-0">
+        <p className="m-0 text-[1.0625rem] font-semibold text-foreground">{rotulo}</p>
+        <p className={`${display} m-0 mt-0.5 text-[1.625rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground`}>{valor}</p>
+        {texto && <p className="m-0 mt-2 text-[0.875rem] text-muted-foreground">{texto}</p>}
+      </div>
     </section>
   );
 }
@@ -521,29 +780,39 @@ function DivisorSuave({ className }: { className?: string }) {
  * para um card indisponível. Os nomes antigos ("marca", "neutro") continuam aceitos e ficam informativos.
  *
  * cabecalho: "divisor" (padrão, decisão da dona do produto de 23/11/2026): o cabeçalho é separado do conteúdo por um
- * DivisorSuave, que desaparece nas laterais. "simples": sem divisor, só o espaçamento. (As faixas de cor saíram.)
+ * DivisorSuave, que desaparece nas laterais. "simples": sem divisor, só o espaçamento. "destaque": um traço vertical na
+ * cor da marca entre o ícone e o título, com o título maior, para o card que fecha ou resume uma seção. (As faixas de cor
+ * saíram.)
+ * fundo "marca": card com degradê rosa claro e o conteúdo num painel branco (para a lista de ações em destaque da página).
+ * iconeGrande: base do ícone de 44 px (itens de destaque), para cards de abertura de página.
+ * rodape: a ação do card embaixo do conteúdo (ex.: "Ver detalhes"), na linha da ação (AcoesDoCard: divisor e o botão à
+ * direita; no celular, na largura toda).
  */
-type EstiloDoCabecalhoDoCard = "divisor" | "simples";
-function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo", cabecalho = "divisor", children, className, id, nivel = 2, sangria = false, idDoTitulo }: { icone: React.ReactNode; titulo: string; descricao?: React.ReactNode; acao?: React.ReactNode; tom?: TomDoIcone; cabecalho?: EstiloDoCabecalhoDoCard; children?: React.ReactNode; className?: string; id?: string; nivel?: 2 | 3 | 4; /** O conteúdo vai de ponta a ponta do card (listas com hover de linha inteira). */ sangria?: boolean; /** Id do título (aria-labelledby da seção). */ idDoTitulo?: string }) {
+type EstiloDoCabecalhoDoCard = "divisor" | "simples" | "destaque";
+function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo", cabecalho = "divisor", fundo = "card", iconeGrande = false, rodape, children, className, id, nivel = 2, sangria = false, idDoTitulo }: { icone: React.ReactNode; titulo: React.ReactNode; descricao?: React.ReactNode; acao?: React.ReactNode; tom?: TomDoIcone; cabecalho?: EstiloDoCabecalhoDoCard; fundo?: "card" | "marca"; iconeGrande?: boolean; /** A ação do card, embaixo do conteúdo (ex.: "Ver detalhes"). */ rodape?: React.ReactNode; children?: React.ReactNode; className?: string; id?: string; nivel?: 2 | 3 | 4; /** O conteúdo vai de ponta a ponta do card (listas com hover de linha inteira). */ sangria?: boolean; /** Id do título (aria-labelledby da seção). */ idDoTitulo?: string }) {
   const gerado = React.useId();
   const tid = idDoTitulo ?? gerado;
   const Titulo = `h${nivel}` as "h2" | "h3" | "h4";
   const temConteudo = children !== undefined && children !== null && children !== false;
+  const destaque = cabecalho === "destaque";
   return (
-    <section id={id} aria-labelledby={tid} data-slot="card-com-cabecalho" data-cabecalho={cabecalho} className={cn("@container min-w-0 rounded-lg p-4 @xl:p-5", superficieDoCard, className)}>
+    <section id={id} aria-labelledby={tid} data-slot="card-com-cabecalho" data-cabecalho={cabecalho} className={cn("@container min-w-0 rounded-lg p-4 @xl:p-5", fundo === "marca" ? "border border-primary/10 bg-[linear-gradient(160deg,var(--primary-muted),var(--card)_75%)]" : superficieDoCard, className)}>
       {/* Cabeçalho (27/11/2026): ícone, título e descrição; a ação fica à direita quando o card tem espaço (448 px ou
           mais) e, em card estreito, desce para baixo da descrição, na coluna do texto (mesma borda do título). */}
-      <div data-slot="cabecalho-do-card" className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3", acao && "@md:grid-cols-[auto_minmax(0,1fr)_auto]", temConteudo && cabecalho === "simples" && "mb-5")}>
-        {/* Mesma base de ícone do CardIndicador ("Produtos publicados"): IconeComBase no tamanho padrão. */}
-        <IconeComBase tom={tomSemClique(tom)}>{icone}</IconeComBase>
+      <div data-slot="cabecalho-do-card" className={cn("grid items-start gap-x-3", destaque ? "grid-cols-[auto_auto_minmax(0,1fr)]" : "grid-cols-[auto_minmax(0,1fr)]", acao && (destaque ? "@md:grid-cols-[auto_auto_minmax(0,1fr)_auto]" : "@md:grid-cols-[auto_minmax(0,1fr)_auto]"), temConteudo && (cabecalho === "simples" || destaque) && "mb-5")}>
+        {/* Mesma base de ícone do CardIndicador ("Produtos publicados"): IconeComBase no tamanho padrão (44 px com
+            iconeGrande ou no cabeçalho destaque). O card não se toca: ícone informativo (ou desabilitado). */}
+        <IconeComBase tom={tomSemClique(tom)} tamanho={iconeGrande || destaque ? "lg" : "md"}>{icone}</IconeComBase>
+        {destaque && <span aria-hidden className="w-0.5 self-stretch rounded-full bg-primary" />}
         <div className="min-w-0 self-center">
-          <Titulo id={tid} className={`${display} text-subtitle font-bold leading-snug tracking-[-0.01em] text-foreground`}>{titulo}</Titulo>
+          <Titulo id={tid} className={cn(display, "font-bold leading-snug tracking-[-0.01em] text-foreground", destaque ? "text-h4" : "text-subtitle")}>{titulo}</Titulo>
           {descricao && <p className="mt-1 text-body-sm leading-snug text-muted-foreground">{descricao}</p>}
         </div>
-        {acao && <div className="col-start-2 mt-2 flex min-w-0 flex-wrap items-center gap-2 @md:col-start-3 @md:row-start-1 @md:mt-0 @md:self-center">{acao}</div>}
+        {acao && <div className={cn("mt-2 flex min-w-0 flex-wrap items-center gap-2 @md:row-start-1 @md:mt-0 @md:self-center", destaque ? "col-start-3 @md:col-start-4" : "col-start-2 @md:col-start-3")}>{acao}</div>}
       </div>
       {temConteudo && cabecalho === "divisor" && <DivisorSuave className="my-4 @xl:my-5" />}
-      {sangria ? <div data-slot="conteudo-do-card" className="-mx-4 min-w-0 @xl:-mx-5">{children}</div> : children}
+      {fundo === "marca" && temConteudo ? <div className="rounded-md bg-card px-2 py-1 shadow-[var(--shadow-xs)]">{children}</div> : sangria ? <div data-slot="conteudo-do-card" className="-mx-4 min-w-0 @xl:-mx-5">{children}</div> : children}
+      {rodape && <AcoesDoCard data-slot="rodape-do-card" className="mt-4">{rodape}</AcoesDoCard>}
     </section>
   );
 }
@@ -829,7 +1098,7 @@ function CardDeUso({ icone, rotulo, usado, limite, semLimite = "Sem limite", cla
 export {
   formatarNumero, formatarPreco, formatarVariacao, Variacao, Explicacao, CardIndicador, GraficoDeDesempenho,
   ItemDeAtividade, ItemDeAcao, ListaDeTendencias, ItemDeChecklist, AnelDePontuacao, faixaDaPontuacao,
-  CarrosselDeDicas, FaixaDeBeneficios, CardDoPainel, CardComCabecalho, DivisorSuave, ConteudoRecolhivel, LinkVerTudo, PainelDeUso, CardDeUso, IconeComBase, resolverTomDoIcone, tomSemClique,
+  CarrosselDeDicas, FaixaDeBeneficios, CardDeInformacao, ListaDeCondicoes, AnelDeProgresso, CardDeResumo, CardDeNivel, CardDoPainel, CardComCabecalho, DivisorSuave, ConteudoRecolhivel, LinkVerTudo, PainelDeUso, CardDeUso, IconeComBase, resolverTomDoIcone, tomSemClique,
   FaixaDeEstado, ProgressoRotulado, ResumoEmLinha, iniciais,
 };
 export type { TomDoIcone, TomDaBase, EstiloDoCabecalhoDoCard };
