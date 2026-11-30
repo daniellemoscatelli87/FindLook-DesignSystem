@@ -3582,7 +3582,7 @@
         {
           "nome": "ResumoDeResultado",
           "tipo": "componente",
-          "linha": 55,
+          "linha": 58,
           "descricao": "Resumo de resultado: o CardIndicador do DS com o recheio do \"resumo\" (rótulo do que se mede, o número grande e a resposta).",
           "props": [
             "rotulo",
@@ -3598,7 +3598,7 @@
         {
           "nome": "CardDeResultado",
           "tipo": "componente",
-          "linha": 153,
+          "linha": 159,
           "descricao": "Card de resultado: cabeçalho (rótulo, título, quantos responderam), o resumo em destaque (ResumoDeResultado), o gráfico (barras ou children), notas e \"Ver números\". Card do DS só de borda; o resumo é um CardIndicador dentro dele.",
           "props": [
             "rotulo",

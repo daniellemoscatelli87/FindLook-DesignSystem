@@ -223,8 +223,8 @@ export function SecaoResumoDeResultado() {
       id="resumo-de-resultado"
       titulo={t("Result summary", "Resumo de resultado")}
       quando={t(
-        "The summary on its own: a CardIndicador with what the number measures on top (\"Most chosen answer\", the default), the big number (percentage by default) and, underneath, the answer it describes, in bold. The informative icon (Trophy by default) sits on the grey base, the DS rule for icons that only identify the type of information. It is the summary inside the Result card and can also stand alone in a panel, next to other indicators. It exists as its own piece (a thin layer over CardIndicador) to fix this use: the same label, icon and format everywhere. Don't use it for a loose number with a trend (plain CardIndicador) or for a conclusion that needs a sentence (DescobertaVisual).",
-        "O resumo sozinho: um CardIndicador com o que o número mede em cima (\"Resposta mais escolhida\", o padrão), o número grande (percentual por padrão) e, embaixo, a resposta que ele descreve, em negrito. O ícone informativo (Trophy por padrão) fica na base cinza, a regra do DS para ícones que só identificam o tipo de informação. É o resumo de dentro do Card de resultado e também pode ficar sozinho num painel, ao lado de outros indicadores. Existe como peça própria (uma camada fina sobre o CardIndicador) para fixar esse uso: o mesmo rótulo, ícone e formato em todo lugar. Não use para um número solto com variação (o CardIndicador simples) nem para uma conclusão que pede uma frase (DescobertaVisual).",
+        "The summary on its own: a CardIndicador with what the number measures on top (\"Most chosen answer\", the default), the big number (percentage by default) and, underneath, the answer it describes, in bold. The icon (Trophy by default) is coloured (--primary-text) on the light grey base (--muted): the owner's three-state icon rule (28/11/2026) says coloured on grey = informative, not clickable; coloured on a light coloured base = clickable; grey on grey = disabled. It is the summary inside the Result card and can also stand alone in a panel, next to other indicators. It exists as its own piece (a thin layer over CardIndicador) to fix this use: the same label, icon and format everywhere. Don't use it for a loose number with a trend (plain CardIndicador) or for a conclusion that needs a sentence (DescobertaVisual).",
+        "O resumo sozinho: um CardIndicador com o que o número mede em cima (\"Resposta mais escolhida\", o padrão), o número grande (percentual por padrão) e, embaixo, a resposta que ele descreve, em negrito. O ícone (Trophy por padrão) é colorido (--primary-text) na base cinza clara (--muted): pela regra dos três estados da dona do produto (28/11/2026), colorido na base cinza = informativo, não se toca; colorido na base colorida clara = clicável; cinza na base cinza = desabilitado. É o resumo de dentro do Card de resultado e também pode ficar sozinho num painel, ao lado de outros indicadores. Existe como peça própria (uma camada fina sobre o CardIndicador) para fixar esse uso: o mesmo rótulo, ícone e formato em todo lugar. Não use para um número solto com variação (o CardIndicador simples) nem para uma conclusão que pede uma frase (DescobertaVisual).",
       )}
       arquivo="ui/card-de-resultado.tsx · ui/painel-dados.tsx (CardIndicador)"
       nomes={["ResumoDeResultado", "CardIndicador"]}
@@ -239,7 +239,7 @@ export function SecaoResumoDeResultado() {
         t("Change the icon only for another meaning (Star for a score, Store for shops).", "Troque o ícone só para outro sentido (Star para nota, Store para lojas)."),
       ]}
       naoFaca={[
-        t("Don't use the pink base: the summary informs, it doesn't call to action.", "Não use a base rosa: o resumo informa, não convida a agir."),
+        t("Don't use the pink base or a grey icon: the summary informs (coloured icon on grey), it is not clickable nor disabled.", "Não use a base rosa nem o ícone cinza: o resumo informa (ícone colorido na base cinza), não é clicável nem desabilitado."),
         t("Don't round to a number the chart doesn't show.", "Não arredonde para um número que o gráfico não mostra."),
         t("Don't put two numbers in the same summary.", "Não ponha dois números no mesmo resumo."),
       ]}
@@ -265,6 +265,7 @@ export function SecaoResumoDeResultado() {
       <ShowcaseCard rotulo={t("Accessibility", "Acessibilidade")}>
         <ul className="m-0 list-disc space-y-1 pl-5 text-body-sm leading-relaxed text-muted-foreground">
           <li>{t("Read in order: label, number, answer. The icon is decorative (aria-hidden): the label says what it is.", "Lido na ordem: rótulo, número, resposta. O ícone é decorativo (aria-hidden): quem diz o que é é o rótulo.")}</li>
+          <li>{t("The coloured icon on the grey base passes 3:1 (non-text contrast), measured in both themes.", "O ícone colorido na base cinza passa de 3:1 (contraste de elemento gráfico), medido nos dois temas.")}</li>
           <li>{t("Grey text (--muted-foreground) and the answer in --foreground, both above 4.5:1 on the card; the number is large and bold.", "Texto cinza (--muted-foreground) e a resposta em --foreground, os dois acima de 4,5:1 no card; o número é grande e em negrito.")}</li>
           <li>{t("Inside the Result card, it is a group named \"Summary\".", "Dentro do Card de resultado, é um grupo chamado \"Resumo\".")}</li>
         </ul>
