@@ -1269,8 +1269,8 @@
         {
           "nome": "AvisoDoWhatsApp",
           "tipo": "componente",
-          "linha": 138,
-          "descricao": "Aviso ao lado do botão do WhatsApp: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na altura dele.",
+          "linha": 140,
+          "descricao": "Aviso ao lado do botão do WhatsApp. A partir de 640 px: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na …",
           "props": [
             "titulo",
             "texto",
@@ -1294,7 +1294,7 @@
         {
           "nome": "htmlDoBotaoWhatsApp",
           "tipo": "utilitário",
-          "linha": 202,
+          "linha": 204,
           "descricao": "O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone.",
           "props": [],
           "reexportaDe": null
@@ -1302,7 +1302,7 @@
         {
           "nome": "htmlDoAvisoDoWhatsApp",
           "tipo": "utilitário",
-          "linha": 211,
+          "linha": 213,
           "descricao": "O mesmo aviso em HTML puro (páginas sem React): mesmas classes e mesmos ícones. Nessas páginas, quem fecha é o script da página: no clique do X (.ds-aviso-whatsapp__fechar) e no da ação, põe o atributo hidden no aviso e guarda na sessão.",
           "props": [],
           "reexportaDe": null

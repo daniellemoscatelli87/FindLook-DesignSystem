@@ -242,7 +242,7 @@ export function SecaoBotaoWhatsApp() {
           <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pela FindLook." rotulo="Conversar com a loja no WhatsApp (exemplo)" />
         </div>
       </ShowcaseCard>
-      <ShowcaseCard rotulo="Com o aviso (AvisoDoWhatsApp): computador e celular (textos de exemplo)">
+      <ShowcaseCard rotulo="Com o aviso (AvisoDoWhatsApp): computador (a partir de 640 px) e celular (até 639 px) (textos de exemplo)">
         <div className="grid gap-4 lg:grid-cols-2">
           <div data-demo="aviso-whatsapp" className="relative h-56 overflow-hidden rounded-lg border border-border bg-muted">
             <div aria-hidden className="space-y-3 p-4">
@@ -272,10 +272,10 @@ export function SecaoBotaoWhatsApp() {
           [<Mono>rotulo · titulo</Mono>, "O nome lido pelos leitores de tela (com \" (abre em nova aba)\" no fim) e a dica do mouse."],
           [<Mono>fixo</Mono>, "true (padrão): fixo na página, 20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e dos outros flutuantes, 44). false: dentro de uma caixa."],
           [<Mono>.ds-botao-whatsapp (--na-caixa) · __icone · .ds-espaco-botao-whatsapp</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"); HTML pronto em htmlDoBotaoWhatsApp. A classe do rodapé deixa 96 px embaixo do conteúdo, para o botão nunca cobrir o fim da página."],
-          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), sempre à ESQUERDA do botão e centralizado nele, com a seta apontando para ele. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada). Até 320 px de largura e nunca mais largo que o espaço à esquerda do botão; até 639 px, ícone de 32 px e textos de 14 e 12 px."],
+          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso de sempre do site Dani Moscatelli, como estava no ar (decisão da dona do produto, 30/11/2026: \"No desktop aprovado a mudança, no mobile deixar como está hj com 390px\"): da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada)."],
           [<Mono>href · numero · mensagem · destino · onAcao</Mono>, "O balão todo abre a conversa em nova aba. O nome dele começa pelo que está escrito (título e texto, regra 2.5.3 da WCAG) e termina com destino, lido só pelos leitores de tela (padrão: o rótulo do botão), e \"(abre em nova aba)\". O clique também fecha o aviso."],
           [<Mono>rotuloFechar · onFechar · lembrarFechado · chaveDaSessao</Mono>, "O X (\"Fechar aviso\") fecha; fechado, não volta na mesma sessão (sessionStorage, chave em chaveDaSessao). Desligue lembrarFechado em demonstrações."],
-          [<Mono>fixo · compacto · animar</Mono>, "fixo={false}: dentro de uma caixa, ao lado de um BotaoWhatsApp fixo={false}. compacto: o tamanho do celular em qualquer largura (demonstrações). animar: entra 0,6 s depois de a página abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com \"menos movimento\"."],
+          [<Mono>fixo · compacto · animar</Mono>, "fixo={false}: dentro de uma caixa, ao lado de um BotaoWhatsApp fixo={false}. compacto: o desenho do celular em qualquer largura (demonstrações). animar: entra 0,6 s depois de a página abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com \"menos movimento\"."],
           [<Mono>.ds-aviso-whatsapp (--na-caixa, --compacto, --parado) · __acao · __icone · __textos · __titulo · __texto · __fechar</Mono>, "O mesmo aviso em HTML puro (bloco \"@ds-css-puro\"), HTML pronto em htmlDoAvisoDoWhatsApp. Lá, quem fecha é o script da página: o atributo hidden e a chave da sessão, no X e na ação."],
         ]}
       />
