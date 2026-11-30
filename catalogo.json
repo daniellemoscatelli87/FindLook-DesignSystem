@@ -5,13 +5,13 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 142,
-    "componentesExportados": 498,
+    "arquivosDeComponentes": 147,
+    "componentesExportados": 503,
     "templatesEPadroesSoEmDemonstracao": 91,
     "secoesComMarcacaoAMao": 53,
     "tokens": 194,
     "paginas": 37,
-    "ancoras": 287,
+    "ancoras": 292,
     "propostas": 45
   },
   "componentes": [
@@ -497,7 +497,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -1334,7 +1334,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102,
+          "linha": 103,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1406,7 +1406,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167,
+          "linha": 168,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1838,7 +1838,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2676,7 +2676,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167,
+          "linha": 168,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -2688,7 +2688,7 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329,
+          "linha": 330,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -2736,7 +2736,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -2940,6 +2940,77 @@
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/campo-de-valor.tsx",
+      "nome": "campo-de-valor",
+      "quandoUsar": "Campo de valor em reais: o valor entra e sai em centavos (número inteiro) e aparece com \"R$\" e vírgula. Aceita \"12\", \"12,5\", \"12,50\" e \"1.200,00\"; ao sair do campo, formata (\"12,50\"). Vazio vira null. Rótulo, ajuda e erro ficam ligados ao campo (aria-describedby, aria-invalid).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "centavosParaTexto",
+          "tipo": "utilitário",
+          "linha": 11,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "textoParaCentavos",
+          "tipo": "utilitário",
+          "linha": 16,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CampoDeValor",
+          "tipo": "componente",
+          "linha": 24,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "valor",
+            "onChange",
+            "ajuda",
+            "erro",
+            "opcional",
+            "disabled",
+            "placeholder",
+            "className",
+            "id"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "campo-de-valor",
+          "titulo": "Campo de valor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 84,
+          "uso": "direto",
+          "exports": [
+            "CampoDeValor"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CampoDeValor"
           ]
         }
       ]
@@ -3917,7 +3988,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -4067,7 +4138,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -7416,7 +7487,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102,
+          "linha": 103,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7428,7 +7499,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7977,6 +8048,61 @@
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/grade-semanal.tsx",
+      "nome": "grade-semanal",
+      "quandoUsar": "Grade semanal: em quais períodos de cada dia algo acontece (atendimento, entrega, agenda). Cada linha é um dia; cada período é um botão que liga e desliga (aria-pressed), com o rótulo e o detalhe (horário). Em cima, atalhos para ligar ou desligar um período em todos os dias. Os dias, os períodos e os horários vêm do produto. Sem rolagem horizontal: os períodos dividem a largura;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "GradeSemanal",
+          "tipo": "componente",
+          "linha": 25,
+          "descricao": "",
+          "props": [
+            "dias",
+            "periodos",
+            "valor",
+            "onChange",
+            "rotuloAtalhos",
+            "disabled",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "ItemDaGrade",
+        "ValorDaGrade"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "grade-semanal",
+          "titulo": "Grade semanal",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 57,
+          "uso": "direto",
+          "exports": [
+            "GradeSemanal"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeSemanal"
           ]
         }
       ]
@@ -10001,7 +10127,7 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329,
+          "linha": 330,
           "uso": "direto",
           "exports": [
             "Input"
@@ -10152,6 +10278,60 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/linha-com-interruptor.tsx",
+      "nome": "linha-com-interruptor",
+      "quandoUsar": "Linha com interruptor: um ajuste que liga e desliga, com título, descrição e ícone opcional. É a linha das configurações (template Configurações): várias linhas seguidas, separadas por divide-y, dentro de um CardComCabecalho. A descrição pode mudar com o estado (\"Ligado, …\" / \"Desligado, …\"). Conteúdo extra (por exemplo, os campos que o ajuste libera) entra em `children` e aparece só com o interruptor ligado.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "LinhaComInterruptor",
+          "tipo": "componente",
+          "linha": 14,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "descricao",
+            "icone",
+            "checked",
+            "onCheckedChange",
+            "disabled",
+            "children",
+            "className",
+            "id"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44,
+          "uso": "direto",
+          "exports": [
+            "LinhaComInterruptor"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "LinhaComInterruptor"
           ]
         }
       ]
@@ -10445,6 +10625,55 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinkDeTexto"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/lista-de-etapas.tsx",
+      "nome": "lista-de-etapas",
+      "quandoUsar": "Lista de etapas: como um processo acontece, passo a passo, para explicar regras e prazos dentro de um card. Lista ordenada (o leitor de tela anuncia a ordem), cada etapa com ícone em base rosa, título, quando acontece (prazo) e a descrição inteira, sem cortar. Uma linha fina liga os ícones. Diferente do ItemDeAtividade (feed do que já aconteceu, com a descrição cortada em uma linha).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ListaDeEtapas",
+          "tipo": "componente",
+          "linha": 13,
+          "descricao": "",
+          "props": [
+            "etapas",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "Etapa"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71,
+          "uso": "direto",
+          "exports": [
+            "ListaDeEtapas"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ListaDeEtapas"
           ]
         }
       ]
@@ -11565,7 +11794,7 @@
           "ancora": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "direto",
           "exports": [
             "BotaoDividido"
@@ -11577,7 +11806,7 @@
           "ancora": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 602,
+          "linha": 603,
           "uso": "direto",
           "exports": [
             "SeletorDePeriodo"
@@ -12161,6 +12390,30 @@
           ]
         },
         {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44,
+          "uso": "direto",
+          "exports": [
+            "CardComCabecalho"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71,
+          "uso": "direto",
+          "exports": [
+            "CardComCabecalho"
+          ]
+        },
+        {
           "pagina": "cards",
           "paginaRotulo": "Cards",
           "ancora": "card-layout",
@@ -12287,6 +12540,18 @@
             "ItemDeChecklist",
             "FaixaDeBeneficios",
             "CardDeInformacao",
+            "CardComCabecalho"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
             "CardComCabecalho"
           ]
         },
@@ -13086,7 +13351,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -13567,7 +13832,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -13811,7 +14076,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456,
+          "linha": 457,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -13964,6 +14229,61 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/selecao-em-grupos.tsx",
+      "nome": "selecao-em-grupos",
+      "quandoUsar": "Seleção em grupos: escolher vários itens de uma lista longa organizada em grupos (por exemplo, bairros por região). Busca por nome (sem acento), caixa de seleção do grupo inteiro (marcada, parcial ou vazia), contagem e o resumo do que já foi escolhido, com botão para tirar cada item. Os grupos começam fechados; a busca abre os que têm resultado. Os grupos e os itens vêm do produto.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "SelecaoEmGrupos",
+          "tipo": "componente",
+          "linha": 31,
+          "descricao": "",
+          "props": [
+            "grupos",
+            "valor",
+            "onChange",
+            "rotulo",
+            "maxResumo",
+            "textos",
+            "disabled",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "GrupoDeSelecao"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "selecao-em-grupos",
+          "titulo": "Seleção em grupos",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 64,
+          "uso": "direto",
+          "exports": [
+            "SelecaoEmGrupos"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "alternador-compacto",
+          "titulo": "Alternador compacto",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SelecaoEmGrupos"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/select.tsx",
       "nome": "select",
       "quandoUsar": "Lista de seleção em campo de 40 px.",
@@ -14078,7 +14398,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Select",
@@ -15220,7 +15540,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618,
+          "linha": 619,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -15679,7 +15999,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346,
+          "linha": 347,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -19243,7 +19563,7 @@
       "ancora": "botao-suave",
       "titulo": "Botão suave",
       "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-      "linha": 167,
+      "linha": 168,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Button",
@@ -22376,58 +22696,88 @@
       "grupo": "Componentes",
       "ancoras": [
         {
+          "id": "linha-interruptor",
+          "titulo": "Linha com interruptor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 44
+        },
+        {
+          "id": "grade-semanal",
+          "titulo": "Grade semanal",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 57
+        },
+        {
+          "id": "selecao-em-grupos",
+          "titulo": "Seleção em grupos",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 64
+        },
+        {
+          "id": "lista-de-etapas",
+          "titulo": "Lista de etapas",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 71
+        },
+        {
+          "id": "campo-de-valor",
+          "titulo": "Campo de valor",
+          "arquivo": "src/app/components/showcase/ControlesDeConfiguracao.tsx",
+          "linha": 84
+        },
+        {
           "id": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 102
+          "linha": 103
         },
         {
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 167
+          "linha": 168
         },
         {
           "id": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 329
+          "linha": 330
         },
         {
           "id": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 346
+          "linha": 347
         },
         {
           "id": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 456
+          "linha": 457
         },
         {
           "id": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 583
+          "linha": 584
         },
         {
           "id": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 602
+          "linha": 603
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 618
+          "linha": 619
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 663
+          "linha": 666
         },
         {
           "id": "botao-quebra",

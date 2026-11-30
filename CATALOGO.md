@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 142 arquivos de componentes em `src/app/components/ui/` com 498 componentes exportados · 91 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 194 tokens · 37 páginas e 287 âncoras no site (https://designsystem.findlook.com.br) · 45 propostas de componente.
+**Resumo:** 147 arquivos de componentes em `src/app/components/ui/` com 503 componentes exportados · 91 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 194 tokens · 37 páginas e 292 âncoras no site (https://designsystem.findlook.com.br) · 45 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -288,6 +288,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeEndereco` (props: `valor`, `onValorChange`, `buscar`, `onEscolher`, `atraso`, `minimo`, `textos`, `icone`, `id`, `className`, `placeholder`, `disabled`, `name`, `maxLength`, `autoFocus`)
 - **Funções e constantes:** `textoDaSugestao`, `enderecoDoPhoton`, `buscaNoPhoton`
 - **Onde ver:** Campos e formulários › Endereço com sugestões (CampoDeEndereco) (`campos#campo-de-endereco`)
+
+### campo-de-valor
+
+- **Arquivo:** [src/app/components/ui/campo-de-valor.tsx](src/app/components/ui/campo-de-valor.tsx)
+- **Quando usar:** Campo de valor em reais: o valor entra e sai em centavos (número inteiro) e aparece com "R$" e vírgula. Aceita "12", "12,5", "12,50" e "1.200,00"; ao sair do campo, formata ("12,50"). Vazio vira null. Rótulo, ajuda e erro ficam ligados ao campo (aria-describedby, aria-invalid).
+- **Componentes:**
+  - `CampoDeValor` (props: `rotulo`, `valor`, `onChange`, `ajuda`, `erro`, `opcional`, `disabled`, `placeholder`, `className`, `id`)
+- **Funções e constantes:** `centavosParaTexto`, `textoParaCentavos`
+- **Onde ver:** Botões › Campo de valor (`buttons#campo-de-valor`) · Botões › Alternador compacto (`buttons#alternador-compacto`)
 
 ### card
 
@@ -670,6 +679,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
 - **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 105 seções (ver `catalogo.json`)
 
+### grade-semanal
+
+- **Arquivo:** [src/app/components/ui/grade-semanal.tsx](src/app/components/ui/grade-semanal.tsx)
+- **Quando usar:** Grade semanal: em quais períodos de cada dia algo acontece (atendimento, entrega, agenda). Cada linha é um dia; cada período é um botão que liga e desliga (aria-pressed), com o rótulo e o detalhe (horário). Em cima, atalhos para ligar ou desligar um período em todos os dias. Os dias, os períodos e os horários vêm do produto. Sem rolagem horizontal: os períodos dividem a largura;
+- **Componentes:**
+  - `GradeSemanal` (props: `dias`, `periodos`, `valor`, `onChange`, `rotuloAtalhos`, `disabled`, `className`)
+- **Onde ver:** Botões › Grade semanal (`buttons#grade-semanal`) · Botões › Alternador compacto (`buttons#alternador-compacto`)
+
 ### graficos
 
 - **Arquivo:** [src/app/components/ui/graficos.tsx](src/app/components/ui/graficos.tsx)
@@ -820,6 +837,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Label` (props: `className`, `obrigatorio`, `children`)
 - **Onde ver:** Campos e formulários › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) · Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`)
 
+### linha-com-interruptor
+
+- **Arquivo:** [src/app/components/ui/linha-com-interruptor.tsx](src/app/components/ui/linha-com-interruptor.tsx)
+- **Quando usar:** Linha com interruptor: um ajuste que liga e desliga, com título, descrição e ícone opcional. É a linha das configurações (template Configurações): várias linhas seguidas, separadas por divide-y, dentro de um CardComCabecalho. A descrição pode mudar com o estado ("Ligado, …" / "Desligado, …"). Conteúdo extra (por exemplo, os campos que o ajuste libera) entra em `children` e aparece só com o interruptor ligado.
+- **Componentes:**
+  - `LinhaComInterruptor` (props: `titulo`, `descricao`, `icone`, `checked`, `onCheckedChange`, `disabled`, `children`, `className`, `id`)
+- **Onde ver:** Botões › Linha com interruptor (`buttons#linha-interruptor`) · Botões › Alternador compacto (`buttons#alternador-compacto`)
+
 ### linha-de-lista
 
 - **Arquivo:** [src/app/components/ui/linha-de-lista.tsx](src/app/components/ui/linha-de-lista.tsx)
@@ -856,6 +881,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `LinkDeVoltar` (props: `href`, `comoLink`, `className`, `children`)
   - `LinkPularConteudo` (props: `href`, `children`, `className`)
 - **Onde ver:** Moldura do site › Links de texto (`site#site-links`) · Moldura do site › Moldura das telas de conta (`site#site-conta`) · Templates › Entrar e criar conta (`templates#template-auth`)
+
+### lista-de-etapas
+
+- **Arquivo:** [src/app/components/ui/lista-de-etapas.tsx](src/app/components/ui/lista-de-etapas.tsx)
+- **Quando usar:** Lista de etapas: como um processo acontece, passo a passo, para explicar regras e prazos dentro de um card. Lista ordenada (o leitor de tela anuncia a ordem), cada etapa com ícone em base rosa, título, quando acontece (prazo) e a descrição inteira, sem cortar. Uma linha fina liga os ícones. Diferente do ItemDeAtividade (feed do que já aconteceu, com a descrição cortada em uma linha).
+- **Componentes:**
+  - `ListaDeEtapas` (props: `etapas`, `className`)
+- **Onde ver:** Botões › Lista de etapas (`buttons#lista-de-etapas`) · Botões › Alternador compacto (`buttons#alternador-compacto`)
 
 ### lista-de-progresso
 
@@ -1048,7 +1081,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `PainelDeUso` (props: `icone`, `sobretitulo`, `titulo`, `descricao`, `usado`, `limite`, `unidade`, `selo`, `className`): Destaque do uso do mês, no padrão clean dos templates: card branco, ícone de marca (base rosa, é o foco da página), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.
   - `CardDeUso` (props: `icone`, `rotulo`, `usado`, `limite`, `semLimite`, `className`): Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone em base cinza; embaixo, a barra e a porcentagem do limite.
 - **Funções e constantes:** `superficieDoCard`, `formatarNumero`, `formatarPreco`, `formatarVariacao`, `iniciais`, `faixaDaPontuacao`
-- **Onde ver:** Cards › Faixa de benefícios (`cards#faixa-beneficios`) · Exibição de dados › Gráfico de desempenho (`data#grafico-desempenho`) · Quadro, conversa e tabela › Card de indicador clicável (`painel-e-admin#card-indicador-link`) · e mais 16 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Faixa de benefícios (`cards#faixa-beneficios`) · Exibição de dados › Gráfico de desempenho (`data#grafico-desempenho`) · Quadro, conversa e tabela › Card de indicador clicável (`painel-e-admin#card-indicador-link`) · e mais 19 seções (ver `catalogo.json`)
 
 ### painel-produtos
 
@@ -1228,6 +1261,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
 - **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · Upload › Recorte de foto (`upload#recorte-de-foto`) · e mais 10 seções (ver `catalogo.json`)
+
+### selecao-em-grupos
+
+- **Arquivo:** [src/app/components/ui/selecao-em-grupos.tsx](src/app/components/ui/selecao-em-grupos.tsx)
+- **Quando usar:** Seleção em grupos: escolher vários itens de uma lista longa organizada em grupos (por exemplo, bairros por região). Busca por nome (sem acento), caixa de seleção do grupo inteiro (marcada, parcial ou vazia), contagem e o resumo do que já foi escolhido, com botão para tirar cada item. Os grupos começam fechados; a busca abre os que têm resultado. Os grupos e os itens vêm do produto.
+- **Componentes:**
+  - `SelecaoEmGrupos` (props: `grupos`, `valor`, `onChange`, `rotulo`, `maxResumo`, `textos`, `disabled`, `className`)
+- **Onde ver:** Botões › Seleção em grupos (`buttons#selecao-em-grupos`) · Botões › Alternador compacto (`buttons#alternador-compacto`)
 
 ### select
 
@@ -1713,7 +1754,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1708](src/app/components/showcase/MotionShowcase.tsx#L1708) |  | 6 |
 | Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:149](src/app/components/showcase/CatalogoShowcase.tsx#L149) | `Input` | 5 |
 | Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:332](src/app/components/showcase/ProdutoShowcase.tsx#L332) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
-| Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:167](src/app/components/showcase/FormShowcase.tsx#L167) | `Button`, `Campo` | 5 |
+| Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:168](src/app/components/showcase/FormShowcase.tsx#L168) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:669](src/app/components/showcase/CardShowcase.tsx#L669) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:1025](src/app/components/showcase/CardShowcase.tsx#L1025) | `BrilhoDeSelecionado`, `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards` +3 | 3 |
 | Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1179](src/app/components/showcase/CardShowcase.tsx#L1179) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
@@ -2091,7 +2132,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Templates** (`templates`): `template-dashboard` Painel da loja (protótipo) · `template-auth` Entrar e criar conta · `template-landing` Landing page para lojistas · `template-flutuantes` Botões flutuantes · `templates-tokens` Tokens
 - **Catálogo de componentes** (`catalogo`): `catalogo-lista` Todos os componentes
 - **Padrões do produto** (`produto`): `produto-busca` Busca do hero · `produto-loja-mapa` Card de loja e mapa · `produto-cadastro` Cadastro do lojista · `produto-abertura-desempenho` Performance page opening · `produto-termometro` Termômetro, selo e relato · `produto-vitrine` Store showcase
-- **Botões** (`buttons`): `buttons` Variantes de botão · `botao-suave` Botão suave · `inputs` Controles de formulário · `password` Senha · `cartoes-de-escolha` Cartões de escolha · `botao-dividido` Botão dividido · `seletor-periodo` Seletor de período · `alternador-compacto` Alternador compacto · `buttons-tokens` Tokens · `botao-quebra` Texto longo no botão
+- **Botões** (`buttons`): `linha-interruptor` Linha com interruptor · `grade-semanal` Grade semanal · `selecao-em-grupos` Seleção em grupos · `lista-de-etapas` Lista de etapas · `campo-de-valor` Campo de valor · `buttons` Variantes de botão · `botao-suave` Botão suave · `inputs` Controles de formulário · `password` Senha · `cartoes-de-escolha` Cartões de escolha · `botao-dividido` Botão dividido · `seletor-periodo` Seletor de período · `alternador-compacto` Alternador compacto · `buttons-tokens` Tokens · `botao-quebra` Texto longo no botão
 - **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-uso` Uso com limite · `card-andamento` Andamento de tarefa · `card-states` Estados · `card-animacao` Animação · `card-shine` Borda brilhante (shine border) · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-produto` Card de peça · `card-plano` Card de plano · `card-dica` Card de dica · `card-mostrar-mais` Card com Mostrar mais · `faixa-beneficios` Faixa de benefícios · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-glass-escuro` Vidro no tema escuro · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card
 - **Gráficos** (`graficos`): `graficos-cores` Cores dos gráficos · `graficos-catalogo` Catálogo completo · `graficos-catalogo-comparacao` · `graficos-catalogo-tempo` · `graficos-catalogo-composicao` · `graficos-catalogo-relacoes` · `graficos-catalogo-distribuicao` · `graficos-catalogo-geografia` · `graficos-escolher` Como escolher · `graficos-rosca` Rosca · `graficos-insight` Insight card · `graficos-recomendados` Gráficos recomendados · `graficos-inteligencia` Design de inteligência · `graficos-componentes` Componentes e props · `graficos-acessibilidade` Acessibilidade dos gráficos · `barras-destaque-e-funil` Escala em ordem e funil
 - **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `kpi-painel` Indicador do painel · `charts` Gráficos · `grafico-desempenho` Gráfico de desempenho · `grafico-participacao` Rosca, barras e mapa · `grafico-anel` Gráfico de anel · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `tabela-produtos` Tabela de produtos · `data-tokens` Tokens
