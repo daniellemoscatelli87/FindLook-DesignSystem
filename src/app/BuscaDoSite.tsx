@@ -30,6 +30,8 @@ import { ChevronRight, LibraryBig, Puzzle, Search } from "lucide-react";
 import { useI18n } from "./i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./components/ui/dialog";
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from "./components/ui/command";
+import { IconeComBase } from "./components/ui/painel-dados";
+import { EstadoVazio } from "./components/ui/estado-vazio";
 
 /* ───────────────────────── Texto: normalizar, separar palavras, plural ───────────────────────── */
 
@@ -480,9 +482,11 @@ export function BuscaDoSite({
         onSelect={() => escolher(e)}
         className="gap-3 px-3 py-2 data-[selected=true]:bg-muted"
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]">
-          <Icone className="h-4 w-4" aria-hidden />
-        </span>
+        {/* Resultado é clicável: IconeComBase clicavel (ícone na cor da marca sobre a base colorida clara).
+            text-current no ícone: o CommandItem pinta de cinza todo ícone sem classe de cor; assim ele herda a cor da base. */}
+        <IconeComBase tom="clicavel" tamanho="sm">
+          <Icone className="text-current" aria-hidden />
+        </IconeComBase>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-body-sm font-medium text-foreground">
             <Destacado texto={e.rotulo} faixas={r?.faixasDoRotulo ?? []} />
@@ -540,18 +544,19 @@ export function BuscaDoSite({
             className="h-full text-body-sm text-foreground"
           />
           {!semConsulta && resultados.length === 0 && (
-            <div className="px-4 pb-2 pt-8 text-center" role="status">
-              <Search className="mx-auto mb-3 h-6 w-6 text-muted-foreground" aria-hidden />
-              <p className="text-body-sm font-medium text-foreground">
-                {t(`Nothing found for “${consulta.trim()}”`, `Nada encontrado para “${consulta.trim()}”`)}
-              </p>
-              <p className="mx-auto mt-1 max-w-sm text-label text-muted-foreground">
-                {t(
-                  "Check the spelling or try a shorter word, such as “tab”, “button” or “card”. You can also browse every component in the catalog.",
-                  "Confira a grafia ou tente uma palavra mais curta, como “aba”, “botão” ou “card”. Você também pode ver todos os componentes no catálogo.",
-                )}
-              </p>
-            </div>
+            /* Estado vazio do DS: só informa, então o ícone fica na base cinza clara (informativo) */
+            <EstadoVazio
+              role="status"
+              tamanho="sm"
+              nivel={3}
+              className="px-4 pb-2"
+              icone={<Search />}
+              titulo={t(`Nothing found for “${consulta.trim()}”`, `Nada encontrado para “${consulta.trim()}”`)}
+              descricao={t(
+                "Check the spelling or try a shorter word, such as “tab”, “button” or “card”. You can also browse every component in the catalog.",
+                "Confira a grafia ou tente uma palavra mais curta, como “aba”, “botão” ou “card”. Você também pode ver todos os componentes no catálogo.",
+              )}
+            />
           )}
           <CommandList className="max-h-[min(60vh,28rem)] scroll-py-2 p-2">
             {semConsulta ? (
@@ -569,9 +574,9 @@ export function BuscaDoSite({
                     onSelect={() => ir("catalogo")}
                     className="gap-3 px-3 py-2 data-[selected=true]:bg-muted"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]">
-                      <LibraryBig className="h-4 w-4" aria-hidden />
-                    </span>
+                    <IconeComBase tom="clicavel" tamanho="sm">
+                      <LibraryBig className="text-current" aria-hidden />
+                    </IconeComBase>
                     <span className="min-w-0 flex-1 truncate text-body-sm font-medium text-foreground">{tl("Component catalog")}</span>
                     <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
                   </CommandItem>
