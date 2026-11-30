@@ -7,12 +7,12 @@
   "resumo": {
     "arquivosDeComponentes": 169,
     "componentesExportados": 542,
-    "templatesEPadroesSoEmDemonstracao": 104,
+    "templatesEPadroesSoEmDemonstracao": 105,
     "secoesComMarcacaoAMao": 55,
     "tokens": 194,
     "paginas": 38,
-    "ancoras": 329,
-    "propostas": 69
+    "ancoras": 330,
+    "propostas": 70
   },
   "componentes": [
     {
@@ -798,7 +798,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 444,
+          "linha": 468,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1099,11 +1099,12 @@
         {
           "nome": "BotaoDeAcoes",
           "tipo": "componente",
-          "linha": 57,
+          "linha": 64,
           "descricao": "",
           "props": [
             "opcoes",
             "rotulo",
+            "contexto",
             "soIcone",
             "desabilitado",
             "alinhar",
@@ -1874,7 +1875,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 474,
+          "linha": 528,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1886,7 +1887,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492,
+          "linha": 546,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2282,7 +2283,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318,
+          "linha": 340,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2294,7 +2295,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380,
+          "linha": 402,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2306,7 +2307,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 582,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3153,7 +3154,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 582,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -6493,7 +6494,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 412,
+          "linha": 436,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico",
@@ -7862,6 +7863,19 @@
             "GlassCard",
             "GlassScene"
           ]
+        },
+        {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-base",
+          "titulo": "Base do ícone",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 245,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GlassCard",
+            "GlassScene"
+          ]
         }
       ]
     },
@@ -9099,7 +9113,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318,
+          "linha": 340,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9111,7 +9125,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350,
+          "linha": 372,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9123,7 +9137,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380,
+          "linha": 402,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9135,7 +9149,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 412,
+          "linha": 436,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9147,7 +9161,19 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 444,
+          "linha": 468,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9159,7 +9185,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492,
+          "linha": 546,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9171,7 +9197,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 582,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11257,7 +11283,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 412,
+          "linha": 436,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GraficoDeLinhas"
@@ -12186,7 +12212,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492,
+          "linha": 546,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -13130,7 +13156,7 @@
         {
           "nome": "MenuDaConta",
           "tipo": "componente",
-          "linha": 60,
+          "linha": 65,
           "descricao": "",
           "props": [
             "nome",
@@ -13156,8 +13182,8 @@
         {
           "nome": "CabecalhoDaConta",
           "tipo": "componente",
-          "linha": 102,
-          "descricao": "Nome e e-mail no topo do menu: texto simples, nunca link (anula também os links que o Safari do iPhone cria).",
+          "linha": 113,
+          "descricao": "Nome e e-mail no topo do menu, num cabeçalho cinza claro (--muted): texto simples, nunca link (anula também os links que o Safari do iPhone cria).",
           "props": [
             "nome",
             "email",
@@ -13169,21 +13195,24 @@
         {
           "nome": "ItemDaConta",
           "tipo": "componente",
-          "linha": 127,
+          "linha": 143,
           "descricao": "Uma ação da conta. Com asChild, o ícone entra dentro do link filho (ex.: o link do roteador do produto).",
           "props": [
             "icone",
             "asChild",
-            "children"
+            "children",
+            "className"
           ],
           "reexportaDe": null
         },
         {
           "nome": "SeparadorDaConta",
           "tipo": "componente",
-          "linha": 145,
-          "descricao": "Divisor entre grupos de ações (o mesmo do DropdownMenu).",
-          "props": [],
+          "linha": 161,
+          "descricao": "Separa grupos de ações por espaço (8 px), sem linha: o leitor de tela continua ouvindo o separador.",
+          "props": [
+            "className"
+          ],
           "reexportaDe": null
         }
       ],
@@ -13210,6 +13239,19 @@
         {
           "pagina": "overlays",
           "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498,
+          "uso": "direto",
+          "exports": [
+            "MenuDaConta",
+            "ItemDaConta"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
@@ -13219,6 +13261,18 @@
             "MenuDaConta",
             "ItemDaConta",
             "SeparadorDaConta"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltips",
+          "titulo": "Dica de contexto (tooltip)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 312,
+          "uso": "direto",
+          "exports": [
+            "MenuDaConta"
           ]
         },
         {
@@ -14176,7 +14230,7 @@
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 55,
+          "linha": 59,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -14184,7 +14238,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 60,
+          "linha": 64,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -14192,7 +14246,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 70,
           "descricao": "",
           "props": [
             "tom",
@@ -14206,7 +14260,7 @@
         {
           "nome": "superficieDoCard",
           "tipo": "utilitário",
-          "linha": 89,
+          "linha": 93,
           "descricao": "Superfície dos cards Padrão \"Só borda\" do DS (card parado): borda de 1 px (border-border), fundo branco e nenhuma sombra em repouso. Sombra fica só no que abre por cima da tela.",
           "props": [],
           "reexportaDe": null
@@ -14214,7 +14268,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 94,
+          "linha": 98,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14222,7 +14276,7 @@
         {
           "nome": "formatarPreco",
           "tipo": "utilitário",
-          "linha": 95,
+          "linha": 99,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14230,7 +14284,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 97,
+          "linha": 101,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -14238,7 +14292,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 103,
+          "linha": 107,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -14250,7 +14304,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 119,
+          "linha": 123,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -14261,7 +14315,7 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 182,
+          "linha": 186,
           "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone com base à direita e variação embaixo. Ícone pela regra dos três estados: card parado, informativo (colorido na base cinza);",
           "props": [
             "icone",
@@ -14287,7 +14341,7 @@
         {
           "nome": "GraficoDeDesempenho",
           "tipo": "componente",
-          "linha": 244,
+          "linha": 248,
           "descricao": "",
           "props": [
             "dados",
@@ -14304,7 +14358,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 318,
+          "linha": 322,
           "descricao": "Até duas iniciais do nome, sem palavras de ligação (\"Loja da Ana\" → \"LA\"; \"Brechó\" → \"BR\").",
           "props": [],
           "reexportaDe": null
@@ -14312,7 +14366,7 @@
         {
           "nome": "ItemDeAtividade",
           "tipo": "componente",
-          "linha": 331,
+          "linha": 335,
           "descricao": "Item de atividade. icone: o ícone do tipo de evento; ou iniciais (o nome de quem aparece na lista), quando o título do card já diz o tipo e o ícone repetido não ajuda a diferenciar os itens.",
           "props": [
             "icone",
@@ -14327,7 +14381,7 @@
         {
           "nome": "ItemDeAcao",
           "tipo": "componente",
-          "linha": 354,
+          "linha": 358,
           "descricao": "Ícone pela regra dos três estados: o item com link ou clique é clicável (ícone colorido na base colorida); sem `href` e sem `onClick`, o item é só informativo (ícone colorido na base cinza, sem seta e sem estado de clique;",
           "props": [
             "midia",
@@ -14344,7 +14398,7 @@
         {
           "nome": "ListaDeTendencias",
           "tipo": "componente",
-          "linha": 406,
+          "linha": 410,
           "descricao": "Lista de tendências",
           "props": [
             "itens",
@@ -14355,7 +14409,7 @@
         {
           "nome": "ItemDeChecklist",
           "tipo": "componente",
-          "linha": 423,
+          "linha": 427,
           "descricao": "estado: \"ok\" (em dia, check verde) e \"atencao\" (triângulo) para pendências do painel; \"feito\" (check cheio na cor da marca) e \"pendente\" (círculo vazio) para listas do que fazer, como \"Como evoluir\". Com onClick, vira botão.",
           "props": [
             "estado",
@@ -14369,7 +14423,7 @@
         {
           "nome": "faixaDaPontuacao",
           "tipo": "utilitário",
-          "linha": 445,
+          "linha": 449,
           "descricao": "Anel de pontuação",
           "props": [],
           "reexportaDe": null
@@ -14377,7 +14431,7 @@
         {
           "nome": "AnelDePontuacao",
           "tipo": "componente",
-          "linha": 451,
+          "linha": 455,
           "descricao": "",
           "props": [
             "valor",
@@ -14390,7 +14444,7 @@
         {
           "nome": "CarrosselDeDicas",
           "tipo": "componente",
-          "linha": 486,
+          "linha": 490,
           "descricao": "Carrossel de dicas: a dica num card; embaixo dela, alinhados à esquerda com a borda do card da dica, os controles (anterior, \"1 de 3\", próxima). O botão de fechar fica no canto superior direito da dica, onde se espera um \"fechar\".",
           "props": [
             "dicas",
@@ -14402,7 +14456,7 @@
         {
           "nome": "FaixaDeBeneficios",
           "tipo": "componente",
-          "linha": 518,
+          "linha": 522,
           "descricao": "tom \"marca\" (padrão): fundo rosa claro. tom \"neutro\": card branco com borda, para fechar uma página com um convite. variante \"linha\" (com tom neutro): tudo numa linha só, separado por divisores, sem caixas nos itens, com o título grande ao …",
           "props": [
             "icone",
@@ -14421,7 +14475,7 @@
         {
           "nome": "CardDeResumo",
           "tipo": "componente",
-          "linha": 596,
+          "linha": 600,
           "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
           "props": [
             "partes",
@@ -14433,7 +14487,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 635,
+          "linha": 639,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -14452,7 +14506,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 685,
+          "linha": 689,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -14466,7 +14520,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 709,
+          "linha": 713,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -14478,7 +14532,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 727,
+          "linha": 731,
           "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo; tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
@@ -14493,7 +14547,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 741,
+          "linha": 745,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -14510,7 +14564,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 765,
+          "linha": 769,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
             "className"
@@ -14520,7 +14574,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 793,
+          "linha": 797,
           "descricao": "",
           "props": [
             "icone",
@@ -14544,7 +14598,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 832,
+          "linha": 836,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -14563,7 +14617,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 912,
+          "linha": 916,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -14579,7 +14633,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 938,
+          "linha": 942,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -14594,7 +14648,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 957,
+          "linha": 961,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -14607,7 +14661,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 977,
+          "linha": 981,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -14618,7 +14672,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1025,
+          "linha": 1029,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -14636,7 +14690,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1073,
+          "linha": 1077,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -14788,7 +14842,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350,
+          "linha": 372,
           "uso": "direto",
           "exports": [
             "Explicacao"
@@ -18283,7 +18337,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492,
+          "linha": 546,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -18971,7 +19025,7 @@
         {
           "nome": "classeDoBalao",
           "tipo": "utilitário",
-          "linha": 30,
+          "linha": 32,
           "descricao": "Desenho do balão (fundo, borda fina, cantos, sombra). Exportado para os balões que não são do Radix (gráficos).",
           "props": [],
           "reexportaDe": null
@@ -18979,7 +19033,7 @@
         {
           "nome": "SetaDoBalao",
           "tipo": "componente",
-          "linha": 37,
+          "linha": 39,
           "descricao": "A seta do balão: um losango com a mesma borda fina, recortado pela metade. Sobe 1 px para cobrir a borda do balão onde os dois se encontram, assim a borda do balão continua pela seta sem linha no meio. 16 × 8 px.",
           "props": [
             "className",
@@ -18990,7 +19044,7 @@
         {
           "nome": "TooltipProvider",
           "tipo": "componente",
-          "linha": 57,
+          "linha": 59,
           "descricao": "",
           "props": [
             "delayDuration"
@@ -19000,7 +19054,7 @@
         {
           "nome": "Tooltip",
           "tipo": "componente",
-          "linha": 78,
+          "linha": 80,
           "descricao": "",
           "props": [
             "open",
@@ -19014,7 +19068,7 @@
         {
           "nome": "TooltipTrigger",
           "tipo": "componente",
-          "linha": 119,
+          "linha": 121,
           "descricao": "",
           "props": [
             "onPointerDown",
@@ -19025,7 +19079,7 @@
         {
           "nome": "TooltipContent",
           "tipo": "componente",
-          "linha": 163,
+          "linha": 165,
           "descricao": "",
           "props": [
             "className",
@@ -19040,7 +19094,7 @@
         {
           "nome": "Dica",
           "tipo": "componente",
-          "linha": 222,
+          "linha": 224,
           "descricao": "Dica (tipos 1 e 2): o jeito curto de pôr um balão num elemento. <Dica texto=\"Notificações\"><Button size=\"icon\" aria-label=\"Notificações\"><Bell /></Button></Dica> <Dica variante=\"longa\" texto=\"Buscas feitas por pessoas da sua região que …",
           "props": [
             "texto",
@@ -19058,7 +19112,7 @@
         {
           "nome": "DicaDeAvatar",
           "tipo": "componente",
-          "linha": 250,
+          "linha": 252,
           "descricao": "Tipo 5, tooltip do avatar: ao passar o mouse, focar ou tocar no avatar, a foto, o nome e o papel da pessoa.",
           "props": [
             "nome",
@@ -19075,7 +19129,7 @@
         {
           "nome": "BotaoComMotivo",
           "tipo": "componente",
-          "linha": 302,
+          "linha": 304,
           "descricao": "Motivo do botão desabilitado: no botão cinza (desabilitado), a mensagem aparece num tooltip padrão ao passar o mouse. Um botão desabilitado de verdade (disabled) não recebe o mouse nem o foco;",
           "props": [
             "motivo",
@@ -19101,7 +19155,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 292,
+          "linha": 312,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -19113,7 +19167,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318,
+          "linha": 340,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -19125,7 +19179,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350,
+          "linha": 372,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -19137,7 +19191,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380,
+          "linha": 402,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -19149,7 +19203,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492,
+          "linha": 546,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -19161,7 +19215,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 474,
+          "linha": 528,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -19173,7 +19227,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528,
+          "linha": 582,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -19886,7 +19940,7 @@
         {
           "nome": "TooltipInformacional",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 63,
           "descricao": "",
           "props": [
             "rotulo",
@@ -19910,6 +19964,7 @@
       ],
       "tipos": [
         "NumeroDoTooltip",
+        "RetanguloDaAncora",
         "TooltipInformacionalProps"
       ],
       "variantes": {},
@@ -19920,7 +19975,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380,
+          "linha": 402,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -19932,7 +19987,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 292,
+          "linha": 312,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -22725,7 +22780,7 @@
       "nome": "RegraDoIconeComBase",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/RegraDoIconeComBase.tsx",
-      "linha": 26,
+      "linha": 27,
       "descricao": "",
       "pagina": "icons",
       "paginaRotulo": "Ícones",
@@ -22741,6 +22796,8 @@
       ],
       "usaComponentes": [
         "Card",
+        "GlassCard",
+        "GlassScene",
         "GradeDeCards",
         "IconeComBase"
       ],
@@ -22826,7 +22883,7 @@
       "nome": "Ficha",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 27,
+      "linha": 28,
       "descricao": "Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22837,7 +22894,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318
+          "linha": 340
         },
         {
           "pagina": "overlays",
@@ -22845,7 +22902,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350
+          "linha": 372
         },
         {
           "pagina": "overlays",
@@ -22853,7 +22910,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380
+          "linha": 402
         },
         {
           "pagina": "overlays",
@@ -22861,7 +22918,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 412
+          "linha": 436
         },
         {
           "pagina": "overlays",
@@ -22869,7 +22926,15 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 444
+          "linha": 468
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498
         },
         {
           "pagina": "overlays",
@@ -22877,7 +22942,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492
+          "linha": 546
         },
         {
           "pagina": "overlays",
@@ -22885,7 +22950,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528
+          "linha": 582
         }
       ],
       "usaComponentes": [],
@@ -22895,7 +22960,7 @@
       "nome": "Palco",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 40,
+      "linha": 41,
       "descricao": "",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22906,7 +22971,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318
+          "linha": 340
         },
         {
           "pagina": "overlays",
@@ -22914,7 +22979,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350
+          "linha": 372
         },
         {
           "pagina": "overlays",
@@ -22922,7 +22987,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380
+          "linha": 402
         },
         {
           "pagina": "overlays",
@@ -22930,7 +22995,15 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 444
+          "linha": 468
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498
         }
       ],
       "usaComponentes": [],
@@ -22940,7 +23013,7 @@
       "nome": "DemoCurta",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 47,
+      "linha": 48,
       "descricao": "1. Dica curta",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22951,7 +23024,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318
+          "linha": 340
         }
       ],
       "usaComponentes": [
@@ -22964,7 +23037,7 @@
       "nome": "DemoInformacional",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 105,
+      "linha": 106,
       "descricao": "3. Tooltip informacional",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22975,7 +23048,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380
+          "linha": 402
         }
       ],
       "usaComponentes": [
@@ -22985,10 +23058,34 @@
       "elementosFeitosAMao": 2
     },
     {
+      "nome": "DemoMenuDaConta",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+      "linha": 212,
+      "descricao": "6. Tooltip do menu da conta",
+      "pagina": "overlays",
+      "paginaRotulo": "Sobreposições (overlays)",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498
+        }
+      ],
+      "usaComponentes": [
+        "ItemDaConta",
+        "MenuDaConta"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "DemoValidacao",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 244,
+      "linha": 264,
       "descricao": "Mensagem abaixo (validação)",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22999,7 +23096,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528
+          "linha": 582
         }
       ],
       "usaComponentes": [
@@ -26207,6 +26304,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-tooltip-menu-da-conta.md",
+      "titulo": "Tooltip do menu da conta, \"Mais ações\", ícone sobre vidro e um balão por vez",
+      "status": "em revisão",
+      "componente": "MenuDaConta em src/app/components/ui/menu-da-conta.tsx · BotaoDeAcoes em src/app/components/ui/botao-de-acoes.tsx · IconeComBase (tom vidro) em src/app/components/ui/painel-dados.tsx · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx"
+    },
+    {
       "arquivo": "propostas/2026-11-30-tooltips.md",
       "titulo": "Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo",
       "status": "aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo)",
@@ -27819,55 +27922,61 @@
           "id": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 292
+          "linha": 312
         },
         {
           "id": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 318
+          "linha": 340
         },
         {
           "id": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 350
+          "linha": 372
         },
         {
           "id": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 380
+          "linha": 402
         },
         {
           "id": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 412
+          "linha": 436
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 444
+          "linha": 468
+        },
+        {
+          "id": "tooltip-menu-da-conta",
+          "titulo": "6. Tooltip do menu da conta",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 498
         },
         {
           "id": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 474
+          "linha": 528
         },
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 492
+          "linha": 546
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 528
+          "linha": 582
         }
       ]
     },

@@ -16,7 +16,10 @@ import { cn } from "./utils";
  * borda); diferente da Dica, abre no clique ou no toque e só fecha no X, no Esc ou num toque fora, porque tem ações.
  *
  * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
- * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`).
+ * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`). A âncora também pode ser um
+ * retângulo calculado (`{ getBoundingClientRect }`): no computador, a faixa que vai do bairro até a borda direita do
+ * mapa, com `lado="right"`, abre o cartão ao lado do mapa, sem cobrir o mapa, com a seta na altura do bairro.
+ * Um balão por vez: enquanto o cartão está aberto, as dicas curtas do mesmo lugar ficam desligadas.
  * Acessibilidade: é uma janela não modal (role="dialog") com o nome do título; ao abrir, o foco vai para o cartão; ao
  * fechar, volta ao gatilho. A informação também precisa existir fora do balão (por exemplo, a vista em lista do mapa).
  */
@@ -27,6 +30,9 @@ type NumeroDoTooltip = {
   /** Número em destaque (fundo --primary-muted, valor em --primary-text), como o "+11 para conferir". */
   destaque?: boolean;
 };
+
+/** Um retângulo calculado na hora (o mesmo formato de um elemento da página para quem posiciona o balão). */
+type RetanguloDaAncora = { getBoundingClientRect: () => DOMRect };
 
 type TooltipInformacionalProps = {
   /** Linha pequena acima do título ("Bairro selecionado"). */
@@ -42,8 +48,9 @@ type TooltipInformacionalProps = {
   children?: React.ReactNode;
   /** O botão que abre o cartão. */
   gatilho?: React.ReactElement;
-  /** Ou o elemento em que a seta aponta, quando o produto controla a abertura (`aberto`). */
-  ancora?: Element | null | React.RefObject<Element | null>;
+  /** Ou o elemento em que a seta aponta, quando o produto controla a abertura (`aberto`); ou um retângulo calculado
+   *  (`{ getBoundingClientRect }`), por exemplo a faixa do bairro até a borda do mapa. */
+  ancora?: Element | null | React.RefObject<Element | null> | RetanguloDaAncora;
   aberto?: boolean;
   abertoInicial?: boolean;
   onAbertoChange?: (aberto: boolean) => void;
@@ -125,4 +132,4 @@ function TooltipInformacional({
 }
 
 export { TooltipInformacional };
-export type { TooltipInformacionalProps, NumeroDoTooltip };
+export type { TooltipInformacionalProps, NumeroDoTooltip, RetanguloDaAncora };
