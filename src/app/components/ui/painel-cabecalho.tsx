@@ -7,9 +7,9 @@ import { cn } from "./utils";
 import { Heading } from "./heading";
 import { abasSublinhadas } from "./tabs";
 import { Button, buttonVariants } from "./button";
-import { BotaoDeAcoes, type OpcaoDeAcao } from "./botao-de-acoes";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./breadcrumb";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
+import { Command, CommandGroup, CommandItem, CommandList } from "./command";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "./alert-dialog";
@@ -29,13 +29,17 @@ import {
  *  5. abas da página (AbasDaPagina): só as sublinhadas, alinhadas à esquerda, na largura toda, com a linha divisória.
  *
  * Ações (no máximo dois botões): acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria (botão secundário, à
- * esquerda da principal) e maisAcoes (o menu "Mais ações", o BotaoDeAcoes do DS). Com principal, secundária e mais
- * ações, a secundária entra no topo do menu, para nunca passar de dois botões. Ações destrutivas ficam no menu, por
- * último, e pedem confirmação (confirmacao). Sem ações complementares, o menu não aparece.
+ * esquerda da principal) e maisAcoes (o botão "Mais ações"). Com principal, secundária e mais ações, a secundária
+ * entra no topo da lista, para nunca passar de dois botões. As opções de "Mais ações" abrem numa janela no estilo da
+ * busca do DS (Dialog + Command): centralizada no tablet e no computador, folha na largura toda no celular; setas,
+ * Enter e Esc; foco preso na janela e devolvido ao botão. Ações destrutivas ficam por último, depois de uma linha, e
+ * pedem confirmação (confirmacao). Sem ações complementares, o botão não aparece.
  *
  * Celular e tablet (abaixo de 1280 px de tela): a trilha vira "voltar" (seta para a página de cima e o nome da página
  * atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para uma barra
- * flutuante no pé da tela, à direita: o botão redondo de mais ações (secundária e menu) e a ação principal em pílula.
+ * flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No tablet (768 a 1279 px), os
+ * dois à direita; no celular (abaixo de 768 px), a barra ocupa a largura toda: o botão redondo à esquerda e a pílula
+ * crescendo até a borda direita.
  * A barra respeita a área segura do aparelho e reserva espaço no fim da rolagem, para não cobrir o conteúdo.
  *
  * A barra é desenhada no fim do <body> (portal); dentro de um elemento marcado com data-destino-da-barra (moldura de
@@ -79,6 +83,8 @@ type TextosDoCabecalho = {
   /** Nome da barra de ações do celular. Padrão: "Ações da página". */
   acoesDaPagina?: string;
   cancelar?: string;
+  /** Dica do teclado no pé da janela de mais ações (tablet e computador). */
+  dicaDaJanela?: string;
   /** Nome da trilha para leitores de tela (padrão: o do Breadcrumb do DS). Dê um nome único se houver mais de uma na página. */
   trilha?: string;
 };
@@ -172,18 +178,129 @@ const Destino = React.forwardRef<HTMLElement, DestinoProps>(function Destino({ h
   return <button ref={ref as React.Ref<HTMLButtonElement>} type="button" onClick={onClick} {...props}>{children}</button>;
 });
 
+/* ── Janela de "Mais ações" ──────────────────────────────────── */
+/* Linha da lista: o mesmo desenho das linhas da busca do DS (48 px, cinza quando escolhida pelo teclado ou pelo mouse). */
+const CLASSE_DA_LINHA = "min-h-12 gap-3 px-3 py-2 text-body-sm font-medium text-foreground data-[selected=true]:bg-muted data-[selected=true]:text-foreground";
+
+type JanelaDeAcoesProps = {
+  aberta: boolean;
+  onAbertaChange: (aberta: boolean) => void;
+  titulo: string;
+  descricao: string;
+  itens: AcaoDoMenuDaPagina[];
+  onEscolher: (a: AcaoDoMenuDaPagina) => void;
+  componenteDeLink?: React.ElementType;
+  textos?: { dica?: string };
+  onCloseAutoFocus?: (e: Event) => void;
+};
+
+/**
+ * Janela com as opções de "Mais ações", no estilo da busca do DS: Dialog do DS com a lista do Command (cmdk).
+ * Tablet e computador: centralizada, a 12% do alto da tela, com a dica do teclado no pé. Celular (abaixo de 768 px):
+ * folha presa à base, na largura toda, com a área segura. A lista recebe o foco ao abrir (setas, Home, End, Enter);
+ * Esc ou o X fecham. Destrutivas num grupo próprio, depois de uma linha, na cor de erro.
+ */
+function JanelaDeAcoes({ aberta, onAbertaChange, titulo, descricao, itens, onEscolher, componenteDeLink, textos, onCloseAutoFocus }: JanelaDeAcoesProps) {
+  // Caixa em volta do Command: a lista do DS não repassa ref, então ela é encontrada aqui dentro.
+  const caixa = React.useRef<HTMLDivElement>(null);
+  const lista = () => caixa.current?.querySelector<HTMLElement>("[cmdk-list]") ?? null;
+  const [selecionado, setSelecionado] = React.useState("acao-0");
+  const descricaoId = React.useId();
+  React.useEffect(() => { if (aberta) setSelecionado(`acao-${itens.findIndex((a) => !a.desabilitada)}`); }, [aberta, itens]);
+  // O foco fica na lista e a linha escolhida (cinza) mostra onde ele está, como na busca.
+  // A lista é o elemento com foco (listbox, alcançável pelo Tab): aria-activedescendant aponta a opção escolhida, como
+  // no campo da busca. O cmdk escreve tabIndex -1 na lista, por isso os dois atributos vão direto no elemento.
+  React.useEffect(() => {
+    if (!aberta) return;
+    const id = requestAnimationFrame(() => {
+      const el = lista();
+      if (!el) return;
+      el.tabIndex = 0;
+      const opcao = el.querySelector('[cmdk-item][data-selected="true"]')?.id;
+      if (opcao) el.setAttribute("aria-activedescendant", opcao); else el.removeAttribute("aria-activedescendant");
+    });
+    return () => cancelAnimationFrame(id);
+  }, [aberta, selecionado]);
+
+  const linha = (a: AcaoDoMenuDaPagina, i: number) => {
+    const valor = `acao-${i}`;
+    const L = componenteDeLink ?? "a";
+    return (
+      <CommandItem
+        key={valor}
+        value={valor}
+        disabled={a.desabilitada}
+        onSelect={() => {
+          // Link: o próprio link é acionado (o roteador do produto cuida da navegação).
+          if (a.href && !a.confirmacao) { lista()?.querySelector<HTMLElement>(`[data-acao-link="${i}"]`)?.click(); onAbertaChange(false); return; }
+          onEscolher(a);
+        }}
+        className={cn(CLASSE_DA_LINHA, a.destrutiva && "text-destructive data-[selected=true]:text-destructive [&_svg]:!text-destructive")}
+      >
+        {a.icone && <span aria-hidden className="flex size-5 shrink-0 items-center justify-center [&>svg]:size-4">{a.icone}</span>}
+        {a.href && !a.confirmacao ? (
+          <L href={a.href} tabIndex={-1} data-acao-link={i} className="pointer-events-none min-w-0 flex-1 truncate">{a.rotulo}</L>
+        ) : (
+          <span className="min-w-0 flex-1 truncate">{a.rotulo}</span>
+        )}
+      </CommandItem>
+    );
+  };
+  const comuns = itens.map((a, i) => [a, i] as const).filter(([a]) => !a.destrutiva);
+  const destrutivas = itens.map((a, i) => [a, i] as const).filter(([a]) => a.destrutiva);
+
+  return (
+    <Dialog open={aberta} onOpenChange={onAbertaChange}>
+      <DialogContent
+        aria-describedby={descricaoId}
+        onOpenAutoFocus={(e) => { e.preventDefault(); lista()?.focus(); }}
+        onCloseAutoFocus={onCloseAutoFocus}
+        className={cn(
+          "top-[12vh] translate-y-0 gap-0 overflow-hidden bg-popover p-0 text-popover-foreground backdrop-blur-xl md:max-w-md",
+          // Celular: folha presa à base, na largura toda, subindo.
+          "max-md:top-auto max-md:bottom-0 max-md:left-0 max-md:max-w-none max-md:translate-x-0 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)]",
+          "max-md:data-[state=open]:zoom-in-100 max-md:data-[state=closed]:zoom-out-100 max-md:data-[state=open]:slide-in-from-bottom-8 max-md:data-[state=closed]:slide-out-to-bottom-8",
+        )}
+      >
+        <div className="flex h-14 items-center border-b border-border pl-4 pr-14">
+          <DialogTitle className="truncate text-body-sm font-semibold leading-5 text-foreground">{titulo}</DialogTitle>
+        </div>
+        <DialogDescription id={descricaoId} className="sr-only">{descricao}</DialogDescription>
+        <div ref={caixa}>
+        <Command loop value={selecionado} onValueChange={setSelecionado} className="rounded-none bg-transparent">
+          <CommandList
+            label={titulo}
+            className="max-h-[min(60vh,28rem)] px-2 py-2 outline-none"
+          >
+            <CommandGroup className="p-0">{comuns.map(([a, i]) => linha(a, i))}</CommandGroup>
+            {destrutivas.length > 0 && (
+              <CommandGroup className={cn("p-0", comuns.length > 0 && "mt-2 border-t border-border pt-2")}>{destrutivas.map(([a, i]) => linha(a, i))}</CommandGroup>
+            )}
+          </CommandList>
+        </Command>
+        </div>
+        <div className="hidden items-center justify-end border-t border-border bg-muted/40 px-4 py-2 text-caption text-muted-foreground md:flex">
+          <span>{textos?.dica ?? "↑ ↓ para andar · Enter para escolher · Esc para fechar"}</span>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 /* ── Cabeçalho ───────────────────────────────────────────────── */
 function CabecalhoDaPagina({
   titulo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
   barraNoCelular = true, modo = "auto", nivel = 1, idDoTitulo, textos, className,
 }: CabecalhoDaPaginaProps) {
-  const tx = { maisAcoes: "Mais ações", voltarPara: "Voltar para", acoesDaPagina: "Ações da página", cancelar: "Cancelar", ...textos };
+  const tx = { maisAcoes: "Mais ações", voltarPara: "Voltar para", acoesDaPagina: "Ações da página", cancelar: "Cancelar", dicaDaJanela: "↑ ↓ para andar · Enter para escolher · Esc para fechar", ...textos };
   const raiz = React.useRef<HTMLElement>(null);
   const compacto = useCompacto(modo);
   const [destino, setDestino] = React.useState<HTMLElement | null>(null);
   const [pendente, setPendente] = React.useState<AcaoDoMenuDaPagina | null>(null);
-  // Botão que abriu o menu: recebe o foco de volta quando a confirmação fecha.
+  // Janela de "Mais ações" e o botão que a abriu (recebe o foco de volta, também depois da confirmação).
+  const [janela, setJanela] = React.useState(false);
   const gatilho = React.useRef<HTMLElement | null>(null);
+  const vaiConfirmar = React.useRef(false);
   const pre = preTitulo ?? saudacao;
 
   /* Regra dos dois botões: com principal, secundária e mais ações, a secundária entra no topo do menu. */
@@ -200,16 +317,13 @@ function CabecalhoDaPagina({
   const temAcoes = temEstruturadas || !!acoes;
   const naBarra = barraNoCelular && temEstruturadas;
 
-  /** Executa a ação do menu, ou abre a confirmação (depois que o menu fecha, para o foco voltar certo). */
+  const abrirJanela = (e: React.MouseEvent<HTMLElement>) => { gatilho.current = e.currentTarget; setJanela(true); };
+  /** Escolha na janela: fecha a janela e executa a ação, ou abre a confirmação depois que a janela fecha. */
   const escolher = (a: AcaoDoMenuDaPagina) => {
-    gatilho.current = document.querySelector<HTMLElement>('[aria-haspopup="menu"][data-state="open"]');
-    if (a.confirmacao) window.setTimeout(() => setPendente(a), 0);
-    else a.onSelect?.();
+    if (a.confirmacao) { vaiConfirmar.current = true; setJanela(false); window.setTimeout(() => setPendente(a), 0); return; }
+    setJanela(false);
+    a.onSelect?.();
   };
-  const opcoes: OpcaoDeAcao[] = itensDoMenu.map((a) => ({
-    rotulo: a.rotulo, icone: a.icone, destrutiva: a.destrutiva, desabilitada: a.desabilitada,
-    ...(a.href && !a.confirmacao ? { href: a.href } : { onSelect: () => escolher(a) }),
-  }));
 
   // A barra vai para o fim do <body>, ou para a moldura de demonstração marcada com data-destino-da-barra.
   React.useEffect(() => {
@@ -232,12 +346,13 @@ function CabecalhoDaPagina({
   /** Botão de uma ação: no cabeçalho, o tamanho padrão; na barra flutuante, 48 px (classe). */
   const botao = (a: AcaoDaPagina, variante: "default" | "secondary", flutuante = false) => {
     const tamanho = flutuante ? "lg" : "default";
-    const classe = flutuante ? cn("pointer-events-auto h-12 shadow-[var(--shadow-lg)]", variante === "secondary" && "bg-card dark:bg-card") : undefined;
+    const classe = flutuante ? cn("pointer-events-auto h-12 min-w-0 shadow-[var(--shadow-lg)]", variante === "secondary" && "bg-card backdrop-blur-md dark:bg-card") : undefined;
+    const marca = flutuante ? { "data-pilula": "" } : {};
     if (a.href && !a.desabilitada) {
       const L = componenteDeLink ?? "a";
-      return <Button asChild variant={variante} size={tamanho} className={classe}><L href={a.href} onClick={a.onClick}>{a.icone}{a.rotulo}</L></Button>;
+      return <Button asChild variant={variante} size={tamanho} className={classe} {...marca}><L href={a.href} onClick={a.onClick}>{a.icone}{a.rotulo}</L></Button>;
     }
-    return <Button type="button" variant={variante} size={tamanho} onClick={a.onClick} disabled={a.desabilitada} className={classe}>{a.icone}{a.rotulo}</Button>;
+    return <Button type="button" variant={variante} size={tamanho} onClick={a.onClick} disabled={a.desabilitada} className={classe} {...marca}>{a.icone}{a.rotulo}</Button>;
   };
 
   const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modo] : SO_COMPACTO[modo]);
@@ -251,7 +366,12 @@ function CabecalhoDaPagina({
       {temEstruturadas ? (
         <>
           {secundariaVisivel && botao(secundariaVisivel, "secondary")}
-          {opcoes.length > 0 && <BotaoDeAcoes rotulo={tx.maisAcoes} opcoes={opcoes} />}
+          {itensDoMenu.length > 0 && (
+            <Button type="button" variant="secondary" aria-haspopup="dialog" aria-expanded={janela} onClick={abrirJanela}>
+              <EllipsisVertical aria-hidden />
+              {tx.maisAcoes}
+            </Button>
+          )}
           {acaoPrincipal && botao(acaoPrincipal, "default")}
         </>
       ) : acoes}
@@ -324,36 +444,27 @@ function CabecalhoDaPagina({
           aria-label={tx.acoesDaPagina}
           data-slot="barra-de-acoes-da-pagina"
           className={cn(
-            "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-end gap-3 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6",
-            // No celular, uma faixa do fundo da página sobe por trás dos botões, para eles lerem bem sobre o conteúdo.
-            "max-sm:bg-gradient-to-t max-sm:from-background max-sm:via-background/85 max-sm:to-transparent",
+            "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-end gap-3 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]",
+            "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]",
+            // Celular (abaixo de 768 px): a barra ocupa a largura toda; o botão redondo fica à esquerda e a pílula cresce
+            // até a borda direita. Uma faixa do fundo da página sobe por trás dos botões, para eles lerem bem sobre o conteúdo.
+            "max-md:justify-start max-md:bg-gradient-to-t max-md:from-background max-md:via-background/85 max-md:to-transparent max-md:[&>[data-pilula]]:flex-1",
             "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-[var(--duration-slow)]",
           )}
         >
           {itensDoMenu.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="secondary" size="icon-lg" aria-label={tx.maisAcoes} className="pointer-events-auto size-12 bg-card shadow-[var(--shadow-lg)] dark:bg-card">
-                  <EllipsisVertical aria-hidden className="size-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent side="top" align="end" sideOffset={8} className="min-w-56">
-                {itensDoMenu.map((a, i) => (
-                  <React.Fragment key={a.rotulo + i}>
-                    {i > 0 && a.destrutiva && !itensDoMenu[i - 1]!.destrutiva && <DropdownMenuSeparator />}
-                    <DropdownMenuItem
-                      variant={a.destrutiva ? "destructive" : "default"}
-                      disabled={a.desabilitada}
-                      onSelect={() => escolher(a)}
-                      asChild={!!a.href && !a.confirmacao}
-                      className="min-h-11"
-                    >
-                      {a.href && !a.confirmacao ? <a href={a.href}>{a.icone}{a.rotulo}</a> : <>{a.icone}{a.rotulo}</>}
-                    </DropdownMenuItem>
-                  </React.Fragment>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-lg"
+              aria-label={tx.maisAcoes}
+              aria-haspopup="dialog"
+              aria-expanded={janela}
+              onClick={abrirJanela}
+              className="pointer-events-auto size-12 shrink-0 bg-card shadow-[var(--shadow-lg)] backdrop-blur-md dark:bg-card"
+            >
+              <EllipsisVertical aria-hidden className="size-5" />
+            </Button>
           )}
           {/* Sem principal, a secundária é a pílula da barra (de contorno). */}
           {secundariaVisivel && !acaoPrincipal && botao(secundariaVisivel, "secondary", true)}
@@ -362,7 +473,24 @@ function CabecalhoDaPagina({
         destino,
       )}
 
-      {/* Confirmação das ações destrutivas do menu. */}
+      {/* Janela de "Mais ações", no estilo da busca do DS. */}
+      <JanelaDeAcoes
+        aberta={janela}
+        onAbertaChange={setJanela}
+        titulo={tx.maisAcoes}
+        descricao={`${tx.acoesDaPagina}: ${titulo.replace(/\*\*/g, "")}`}
+        itens={itensDoMenu}
+        onEscolher={escolher}
+        componenteDeLink={componenteDeLink}
+        textos={{ dica: tx.dicaDaJanela }}
+        onCloseAutoFocus={(e) => {
+          // Com confirmação a caminho, o foco vai para a confirmação (e volta ao botão quando ela fechar).
+          if (vaiConfirmar.current) { e.preventDefault(); vaiConfirmar.current = false; return; }
+          if (gatilho.current?.isConnected) { e.preventDefault(); gatilho.current.focus(); }
+        }}
+      />
+
+      {/* Confirmação das ações destrutivas. */}
       <AlertDialog open={!!pendente} onOpenChange={(v) => { if (!v) setPendente(null); }}>
         <AlertDialogContent onCloseAutoFocus={(e) => { if (gatilho.current?.isConnected) { e.preventDefault(); gatilho.current.focus(); } }}>
           <AlertDialogHeader>
@@ -557,7 +685,9 @@ export type { CabecalhoDaPaginaProps, AbasDaPaginaProps, AbaDaPagina, AcaoDaPagi
    Peças só do FindLook (fora da parte comum aos dois design systems, que vai até aqui)
    ════════════════════════════════════════════════════════════ */
 import { CalendarDays, ChevronDown, X, ArrowRight } from "lucide-react";
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel } from "./dropdown-menu";
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel,
+} from "./dropdown-menu";
 
 /** Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa). */
 function destacar(texto: string) {

@@ -106,7 +106,7 @@ function TelaDeExemplo({ marca, modo, idBase, altura, nome, className }: { marca
           acaoPrincipal={x.principal}
           acaoSecundaria={x.secundaria}
           maisAcoes={x.mais}
-          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t(`Page actions (${nome})`, `Ações da página (${nome})`), cancelar: t("Cancel", "Cancelar"), trilha: t(`Trail (${nome})`, `Trilha (${nome})`) }}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t(`Page actions (${nome})`, `Ações da página (${nome})`), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar"), trilha: t(`Trail (${nome})`, `Trilha (${nome})`) }}
           abas={<AbasDaPagina idBase={idBase} rotulo={t("Sections of the page (example)", "Seções da página (exemplo)")} abas={x.abas} valor={aba} onChange={setAba} />}
         />
         <ConteudoDaAba idBase={idBase} aba={aba} rotulo={t(`Content of the “${rotuloAba}” tab`, `Conteúdo da aba “${rotuloAba}”`)} />
@@ -119,7 +119,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
   const { t } = useI18n();
   const x = useExemplo(marca, t);
   const [abaVariacao, setAbaVariacao] = useState("todas");
-  const textos = { maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar") };
+  const textos = { maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar") };
 
   return (
     <SectionBlock
@@ -130,7 +130,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         "A abertura de toda tela do painel e da área restrita: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório, e cada parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
-      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Breadcrumb", "Button", "BotaoDeAcoes", "Heading", "AlertDialog"]}
+      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Breadcrumb", "Button", "Dialog", "Command", "Heading", "AlertDialog"]}
       api={`import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
 
 <CabecalhoDaPagina
@@ -155,7 +155,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       faca={[
         t("Only the title is required: leave out what the page does not need.", "Só o título é obrigatório: deixe de fora o que a página não precisa."),
         t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
-        t("Extra actions in \"More actions\"; destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\"; as destrutivas por último, com confirmação."),
+        t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
         t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
         t("Page tabs follow the tabs rule (Feedback › Tabs): AbasDaPagina has the same underlined design as TabsList estilo=\"sublinhado\"; pills only inside cards.", "As abas da página seguem a regra das abas (Feedback › Abas): as AbasDaPagina têm o mesmo desenho sublinhado da TabsList estilo=\"sublinhado\"; pílula só dentro de cards."),
       ]}
@@ -243,7 +243,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Pre-title", "Pré-título"), t("Greeting, module or category, in the brand colour, above the title.", "Saudação, módulo ou categoria, na cor da marca, acima do título."), t("The same.", "O mesmo.")],
           [t("Title", "Título"), t("Page title token (h1), the whole width, wraps naturally.", "Token de título da página (h1), na largura toda, quebra a linha natural."), t("The same, smaller on the phone.", "O mesmo, menor no celular.")],
           [t("Description", "Descrição"), t("Secondary text, up to about 65 characters per line.", "Texto secundário, até cerca de 65 caracteres por linha."), t("The same.", "O mesmo.")],
-          [t("Actions", "Ações"), t("On the right of the first line: secondary (or \"More actions\") and the main one on the far right.", "À direita da primeira linha: secundária (ou \"Mais ações\") e a principal na ponta."), t("Floating bar at the foot of the screen, on the right: round button with the other actions and the main action as a pill.", "Barra flutuante no pé da tela, à direita: botão redondo com as outras ações e a principal em pílula.")],
+          [t("Actions", "Ações"), t("On the right of the first line: secondary (or \"More actions\") and the main one on the far right.", "À direita da primeira linha: secundária (ou \"Mais ações\") e a principal na ponta."), t("Floating bar at the foot of the screen. Tablet (768 to 1279 px): both buttons on the right. Phone (below 768 px): the bar takes the whole width, with the round \"More actions\" button on the left and the main action growing to the right edge.", "Barra flutuante no pé da tela. Tablet (768 a 1279 px): os dois botões à direita. Celular (abaixo de 768 px): a barra ocupa a largura toda, com o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita.")],
           [t("Tabs", "Abas"), t("Underlined, the whole width, with the divider line.", "Sublinhadas, na largura toda, com a linha divisória."), t("They scroll sideways when they do not fit; the active tab stays in view.", "Rolam para o lado quando não cabem; a aba ativa fica sempre à vista.")],
         ]}
       />
@@ -254,8 +254,9 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("None", "Nenhuma"), t("The action area disappears.", "A área das ações some.")],
           [t("Only the main one", "Só a principal"), t("The filled button, on the right.", "O botão cheio, à direita.")],
           [t("Main + secondary", "Principal + secundária"), t("Secondary button on the left of the main one.", "Botão secundário à esquerda da principal.")],
-          [t("Main + secondary + more", "Principal + secundária + outras"), t("\"More actions\" (with the secondary at the top of the menu) and the main one: never more than two buttons.", "\"Mais ações\" (com a secundária no topo do menu) e a principal: nunca mais de dois botões.")],
-          [t("Destructive (delete, erase)", "Destrutiva (excluir, apagar)"), t("In the menu, last, after a separator, in the error colour; confirmacao opens the confirmation before it runs.", "No menu, por último, depois de um separador, na cor de erro; confirmacao abre a confirmação antes de executar.")],
+          [t("Main + secondary + more", "Principal + secundária + outras"), t("\"More actions\" (with the secondary at the top of the list) and the main one: never more than two buttons.", "\"Mais ações\" (com a secundária no topo da lista) e a principal: nunca mais de dois botões.")],
+          [t("\"More actions\" options", "Opções de \"Mais ações\""), t("They open in a window in the style of the DS search (Dialog + Command): centred near the top on tablet and computer, a sheet at the foot of the screen, the whole width, on the phone. One row per action, with its icon; arrows move, Enter chooses, Esc or the X close, and the focus goes back to the button.", "Abrem numa janela no estilo da busca do DS (Dialog + Command): centralizada perto do alto no tablet e no computador, folha no pé da tela, na largura toda, no celular. Uma linha por ação, com o ícone; as setas andam, Enter escolhe, Esc ou o X fecham, e o foco volta para o botão.")],
+          [t("Destructive (delete, erase)", "Destrutiva (excluir, apagar)"), t("In the window, last, after a line, in the error colour; confirmacao opens the confirmation before it runs.", "Na janela, por último, depois de uma linha, na cor de erro; confirmacao abre a confirmação antes de executar.")],
         ]}
       />
 
@@ -265,6 +266,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Entrance", "Entrada"), t("The header appears rising 8 px and fading in (slow duration token); the floating bar rises from the foot. With reduced motion, everything appears in place.", "O cabeçalho aparece subindo 8 px e surgindo (token de duração lenta); a barra flutuante sobe do pé. Com menos movimento, tudo aparece no lugar.")],
           [t("Tab: hover, focus, active", "Aba: hover, foco, ativa"), t("Hover darkens the text; keyboard focus shows the DS ring inside the tab; the active one has the brand text and the indicator, which slides to it (normal duration, snappy curve).", "O hover escurece o texto; o foco pelo teclado mostra o anel do DS dentro da aba; a ativa tem o texto da marca e o indicador, que desliza até ela (duração normal, curva snappy).")],
           [t("Buttons", "Botões"), t("The states of the DS Button (hover, focus, disabled with desabilitada).", "Os estados do Button do DS (hover, foco, desabilitado com desabilitada).")],
+          [t("Actions window", "Janela de ações"), t("Opens with the DS dialog movement (fades and grows on tablet and computer; rises from the foot on the phone); the row chosen with the keyboard or the mouse turns grey, as in the search.", "Abre com o movimento das janelas do DS (aparece e cresce no tablet e no computador; sobe do pé no celular); a linha escolhida pelo teclado ou pelo mouse fica cinza, como na busca.")],
           [t("Confirmation", "Confirmação"), t("The DS AlertDialog: Cancel and the action in the error colour.", "O AlertDialog do DS: Cancelar e a ação na cor de erro.")],
         ]}
       />
@@ -275,8 +277,9 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Structure", "Estrutura"), <>{t("<header> with the title as the page h1 (nivel changes it); the trail is a <nav> with the current page marked (aria-current).", "<header> com o título como o h1 da página (nivel troca); a trilha é uma <nav> com a página atual marcada (aria-current).")}</>],
           [t("Back", "Voltar"), t("The back arrow is called \"Back to\" + the page above; the page name beside it is not repeated to screen readers.", "A seta de voltar se chama \"Voltar para\" + a página de cima; o nome da página ao lado não é repetido para leitores de tela.")],
           [t("Tabs", "Abas"), <>{t("Without href: role=\"tablist\", arrows, Home and End change the tab, and idBase links each tab to its panel. With href: links in a <nav>, with aria-current on the current one.", "Sem href: role=\"tablist\", setas, Home e End trocam de aba, e idBase liga cada aba ao seu painel. Com href: links numa <nav>, com aria-current na atual.")} <Mono>idBase</Mono></>],
+          [t("Actions window", "Janela de ações"), t("Dialog with a title (\"More actions\") and the page name for screen readers; the list receives the focus (listbox with the chosen option announced), the focus stays inside the window and goes back to the button when it closes, also after the confirmation.", "Janela com título (\"Mais ações\") e o nome da página para leitores de tela; a lista recebe o foco (lista de opções com a escolhida anunciada), o foco fica preso na janela e volta para o botão quando ela fecha, também depois da confirmação.")],
           [t("Order", "Ordem"), t("Reading and Tab order: trail, actions, title, description, tabs. In the floating bar, the round button comes before the main action.", "Ordem de leitura e do Tab: trilha, ações, título, descrição, abas. Na barra flutuante, o botão redondo vem antes da ação principal.")],
-          [t("Touch", "Toque"), t("Back arrow, tabs, menu items and the floating buttons with 44 px or more.", "Seta de voltar, abas, itens do menu e os botões flutuantes com 44 px ou mais.")],
+          [t("Touch", "Toque"), t("Back arrow, tabs, the rows of the actions window and the floating buttons with 44 px or more.", "Seta de voltar, abas, as linhas da janela de ações e os botões flutuantes com 44 px ou mais.")],
           [t("Nothing hidden", "Nada escondido"), t("The floating bar respects the device safe area and adds space at the end of the scroll, so the end of the page is never under it.", "A barra flutuante respeita a área segura do aparelho e soma espaço no fim da rolagem, para o fim da página nunca ficar embaixo dela.")],
         ]}
       />

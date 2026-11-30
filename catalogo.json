@@ -14062,7 +14062,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 176,
+          "linha": 291,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14088,7 +14088,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 417,
+          "linha": 545,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14104,7 +14104,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 563,
+          "linha": 693,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14112,7 +14112,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 570,
+          "linha": 700,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14120,7 +14120,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 577,
+          "linha": 707,
           "descricao": "",
           "props": [
             "valor",
@@ -14133,7 +14133,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 606,
+          "linha": 736,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14148,7 +14148,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 644,
+          "linha": 774,
           "descricao": "",
           "props": [
             "titulo",
