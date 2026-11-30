@@ -5,7 +5,7 @@ import { Callout, DataTable } from "./Guidance";
 import { Button } from "../../ui/button";
 import { Campo, GradeDeCampos } from "../../ui/campo";
 import { EtiquetaComMarcador } from "../../ui/etiqueta";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 
 /*
  * Documentação das faixas do painel lateral (cabeçalho e barra de ação em degradê, classes .ds-painel-lateral__… do
@@ -16,11 +16,13 @@ const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" cl
   <div class="ds-painel-lateral__topo px-6 pt-5">…etiqueta, título e texto…</div>
   <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
   <div class="ds-painel-lateral__acoes px-6"><button type="submit">Enviar</button></div>
-  <!-- rodapé opcional: a nota fica separada por uma linha fina -->
+  <!-- nota opcional: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
+  <div class="ds-painel-lateral__rodape px-6"><svg aria-hidden="true">…cadeado…</svg> Ambiente seguro.</div>
 </aside>
 
 <!-- Em React, o SidePanel já aplica as três classes: -->
-<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>`;
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>
+<SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>`;
 
 /** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
 function PainelDeExemplo({ rotulo }: { rotulo: string }) {
@@ -48,6 +50,7 @@ function PainelDeExemplo({ rotulo }: { rotulo: string }) {
       <div className="ds-painel-lateral__acoes px-6">
         <Button className="w-full" type="button">{t("Continuar", "Continuar")}<ArrowRight aria-hidden /></Button>
       </div>
+      <div className="ds-painel-lateral__rodape px-6"><Lock aria-hidden /> {t("Ambiente seguro.", "Ambiente seguro.")}</div>
     </div>
   );
 }
@@ -65,12 +68,13 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       faca={[
         t("Use o SidePanel completo: as faixas vêm prontas.", "Use o SidePanel completo: as faixas vêm prontas."),
         t("Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
-        t("Deixe só o botão principal na barra de ação; uma nota (segurança, assinatura) vai no rodapé, embaixo dela.", "Deixe só o botão principal na barra de ação; uma nota (segurança, assinatura) vai no rodapé, embaixo dela."),
+        t("Deixe só o botão principal na barra de ação; a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela.", "Deixe só o botão principal na barra de ação; a nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
       ]}
       naoFaca={[
         t("Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
         t("Não dê fundo próprio à barra de ação (bg-card, bg-white): ele cobre o degradê.", "Não dê fundo próprio à barra de ação (bg-card, bg-white): ele cobre o degradê."),
         t("Não use espaçamento vertical utilitário (py-…, pb-…) no corpo ou na barra: ele anula o respiro do degradê.", "Não use espaçamento vertical utilitário (py-…, pb-…) no corpo ou na barra: ele anula o respiro do degradê."),
+        t("Não ponha linha entre a barra de ação e a nota, nem nome de marca ao lado da nota: o painel já diz onde a pessoa está.", "Não ponha linha entre a barra de ação e a nota, nem nome de marca ao lado da nota: o painel já diz onde a pessoa está."),
       ]}
     >
       <ShowcaseCard rotulo={t("Exemplo ao vivo · role os campos", "Exemplo ao vivo · role os campos")}>
@@ -84,7 +88,7 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
           [t("Barra de ação", "Barra de ação"), t("O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.", "O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.")],
           [t("Corpo", "Corpo"), t("Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
           [t("Clique e rolagem", "Clique e rolagem"), t("Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
-          [t("Rodapé (opcional)", "Rodapé (opcional)"), t("Embaixo da barra de ação, separado por uma linha fina (--border), fundo --muted a 60%: é uma nota, não faz parte da ação.", "Embaixo da barra de ação, separado por uma linha fina (--border), fundo --muted a 60%: é uma nota, não faz parte da ação.")],
+          [t("Nota de segurança (opcional)", "Nota de segurança (opcional)"), t("Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.", "Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
         ]}
       />
     </SectionBlock>
@@ -107,7 +111,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
           [
             t("Painel lateral (SidePanel)", "Painel lateral (SidePanel)"),
             t("Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações."),
-            t("Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e rodapé; faixas do cabeçalho e da ação em degradê.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e rodapé; faixas do cabeçalho e da ação em degradê."),
+            t("Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê."),
           ],
           [
             t("Sheet", "Sheet"),
