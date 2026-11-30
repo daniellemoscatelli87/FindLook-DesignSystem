@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Nov 2026", kind: "New", title: pt("Comparação com referência"),
+    desc: pt("Pedido da dona do produto (30/11/2026): numa tela de comparativos, o filtro mudava só um dos cards e o outro ficava fixo. Novo padrão: um card só, com o total como linha de referência no mesmo desenho dos grupos. BarrasEmpilhadas100 ganha linhas[].referencia (leve destaque, sempre a primeira) e o DescobertaVisual ganha controles (filtros que valem para o card inteiro, logo abaixo do contexto)."),
+    page: "graficos", anchor: "graficos-comparacao",
+  },
+  {
     date: "Nov 2026", kind: "Fixed", title: pt("Card de resumo: contraste do texto no destaque"),
     desc: pt("Com o rosa claro novo (--primary-muted em pink-100), o texto cinza do destaque do CardDeResumo ficava abaixo de 4,5:1. Ele passa a usar um cinza um pouco mais escuro (mistura de --muted-foreground com --foreground), como a descrição do AlertaComAcao."),
     page: "data",

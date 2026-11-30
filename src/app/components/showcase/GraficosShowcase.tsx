@@ -1,6 +1,7 @@
 import React from "react";
 import { ChartColumnBig, ChartLine, ChartPie, ChartScatter, ChartSpline, MapPinned, Check, X, MessageSquareText, ChartColumn, ChevronDown, AlertCircle } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { VejaEm } from "./shared/VejaEm";
 import { Callout, DoDont } from "./shared/Guidance";
 import {
@@ -1127,6 +1128,23 @@ function GraficosShowcaseBase() {
       <SecaoCatalogo />
 
       {/* ── DESIGN DE INTELIGÊNCIA ── */}
+      {/* ── Comparação com referência (30/11/2026) ── */}
+      <section id="graficos-comparacao" className="scroll-mt-32">
+        <SectionHeader
+          title="Comparação com referência"
+          description="Grupos comparados com o total, no mesmo desenho: a linha de referência (o total) vem primeiro, com um leve destaque, e os grupos logo abaixo. O filtro fica dentro do card (controles do DescobertaVisual), perto do que ele muda, e vale para tudo o que está no card."
+        />
+        <ComparacaoComReferenciaDemo />
+        <ul className="mt-5 space-y-1.5 text-body-sm text-muted-foreground">
+          {[
+            "Um card só: o total e os grupos no mesmo gráfico, para comparar direto (\"este grupo tem mais do que a média?\").",
+            "Uma linha de referência só, sempre a primeira (referencia: true).",
+            "O filtro vai em controles: ele muda o card inteiro, nunca só parte da tela.",
+            "Evite um segundo card com o mesmo dado em outro desenho (por exemplo, uma rosca ao lado das barras).",
+          ].map(p => <li key={p} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />{p}</li>)}
+        </ul>
+      </section>
+
       <section id="graficos-inteligencia" className="scroll-mt-32">
         <SectionHeader
           title="Design de inteligência, não apenas um dashboard"
@@ -1280,5 +1298,42 @@ export function GraficosShowcase() {
         </div>
       )}
     </>
+  );
+}
+
+/* Comparação com referência: dados fictícios e genéricos, só para mostrar o padrão. */
+const GRUPOS_DA_COMPARACAO: { rotulo: string; valores: number[] }[] = [
+  { rotulo: "Região A", valores: [52, 40, 31, 377] },
+  { rotulo: "Região B", valores: [30, 14, 12, 184] },
+  { rotulo: "Região C", valores: [28, 18, 15, 149] },
+  { rotulo: "Região D", valores: [16, 9, 8, 137] },
+  { rotulo: "Região E", valores: [14, 7, 6, 103] },
+  { rotulo: "Região F", valores: [9, 4, 3, 64] },
+];
+function ComparacaoComReferenciaDemo() {
+  const [todas, setTodas] = React.useState(false);
+  const grupos = todas ? GRUPOS_DA_COMPARACAO : GRUPOS_DA_COMPARACAO.slice(0, 3);
+  const total = GRUPOS_DA_COMPARACAO[0]!.valores.map((_, i) => GRUPOS_DA_COMPARACAO.reduce((s, g) => s + g.valores[i]!, 0));
+  const soma = (v: number[]) => v.reduce((a, b) => a + b, 0);
+  const categorias = [{ rotulo: "Formato 1" }, { rotulo: "Formato 2" }, { rotulo: "Formato 3" }, { rotulo: "Outros formatos", neutro: true }];
+  const linhas = [{ rotulo: `Cidade toda · ${soma(total)} lojas`, valores: total, referencia: true }, ...grupos.map(g => ({ rotulo: `${g.rotulo} · ${soma(g.valores)} lojas`, valores: g.valores }))];
+  return (
+    <DescobertaVisual
+      tema="Tipos de loja por região" selo={SELO}
+      conclusao="As Regiões B e C têm mais lojas do Formato 1 do que a média da cidade"
+      contexto="Parte de cada formato nas lojas de cada região, comparada com a cidade toda."
+      controles={
+        <Select value={todas ? "todas" : "3"} onValueChange={v => setTodas(v === "todas")}>
+          <SelectTrigger aria-label="Quantas regiões mostrar" className="w-auto min-w-[13rem]"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="3">3 regiões com mais lojas</SelectItem>
+            <SelectItem value="todas">Todas as regiões</SelectItem>
+          </SelectContent>
+        </Select>
+      }
+      dados={{ colunas: ["Grupo", ...categorias.map(c => c.rotulo)], linhas: linhas.map(l => [l.rotulo, ...l.valores.map(String)]) }}
+    >
+      <BarrasEmpilhadas100 rotulo="Tipos de loja por região, com a cidade toda como referência (dados de exemplo)" categorias={categorias} linhas={linhas} />
+    </DescobertaVisual>
   );
 }

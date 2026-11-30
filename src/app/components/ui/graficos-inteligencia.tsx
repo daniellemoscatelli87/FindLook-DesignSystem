@@ -283,6 +283,9 @@ export type DescobertaVisualProps = {
   dados?: DadosDaTabela;
   /** Selo de origem dos dados (ex.: "Dados de exemplo"). */
   selo?: string;
+  /** Controles que valem para o card inteiro (ex.: um Select "5 regiões com mais lojas"). Ficam logo abaixo do contexto,
+   *  antes do gráfico, para ficar claro o que eles mudam (o controle perto do que ele afeta). */
+  controles?: React.ReactNode;
   /** Mostra os números 01 a 04 de cada parte (útil em documentação). */
   numerar?: boolean;
   rotulos?: { porQue?: string; acao?: string; verDados?: string; ocultarDados?: string };
@@ -295,7 +298,7 @@ function Passo({ n, mostrar }: { n: string; mostrar?: boolean }) {
 }
 
 /** Card de descoberta: conclusão, gráfico, por que importa, próximo passo e dados (recolhidos). */
-export function DescobertaVisual({ tema, conclusao, contexto, children, porQueImporta, acao, dados, selo, numerar, rotulos, className }: DescobertaVisualProps) {
+export function DescobertaVisual({ tema, conclusao, contexto, children, porQueImporta, acao, dados, selo, controles, numerar, rotulos, className }: DescobertaVisualProps) {
   const [aberto, setAberto] = React.useState(false);
   const id = React.useId();
   const r = { porQue: "Por que importa", acao: "Próximo passo", verDados: "Ver dados", ocultarDados: "Ocultar dados", ...rotulos };
@@ -309,6 +312,7 @@ export function DescobertaVisual({ tema, conclusao, contexto, children, porQueIm
       )}
       <h3 className="flex items-start text-subtitle font-bold leading-snug tracking-[-0.01em] text-foreground"><Passo n="01" mostrar={numerar} /><span>{conclusao}</span></h3>
       {contexto && <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{contexto}</p>}
+      {controles && <div data-slot="controles-da-descoberta" className="mt-4 flex flex-wrap items-center gap-2">{controles}</div>}
       <div className="relative mt-5 min-w-0">
         {numerar && <span className="absolute -top-3 left-0"><Passo n="02" mostrar /></span>}
         <div className={cn(numerar && "pt-4")}>{children}</div>
@@ -1184,8 +1188,9 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
 
 export type BarrasEmpilhadas100Props = BaseDoGrafico & {
   categorias: { rotulo: string; neutro?: boolean }[];
-  /** Uma linha por grupo; `valores` na ordem de `categorias`. */
-  linhas: { rotulo: string; valores: number[] }[];
+  /** Uma linha por grupo; `valores` na ordem de `categorias`. `referencia`: a linha de comparação (ex.: o total da
+   *  cidade), com um leve destaque e separada das demais; use uma só, sempre a primeira. */
+  linhas: { rotulo: string; valores: number[]; referencia?: boolean }[];
   /** Percentual mínimo para escrever o valor em cima da parte (padrão 9). */
   minimoParaRotulo?: number;
   localidade?: string;
@@ -1203,8 +1208,8 @@ export function BarrasEmpilhadas100({ categorias, linhas, minimoParaRotulo = 9, 
         {linhas.map((l, li) => {
           const t = soma(l.valores) || 1;
           return (
-            <div key={l.rotulo}>
-              <p className="mb-1 text-body-sm font-medium text-foreground">{l.rotulo}</p>
+            <div key={l.rotulo} data-referencia={l.referencia || undefined} className={cn(l.referencia && "-mx-3 rounded-md bg-muted px-3 pb-3 pt-2")}>
+              <p className={cn("mb-1 text-body-sm text-foreground", l.referencia ? "font-bold" : "font-medium")}>{l.rotulo}</p>
               <div className="flex gap-0" aria-hidden>
                 {l.valores.map((v, i) => (
                   <span key={i} className="min-w-0 text-center text-label font-semibold tabular-nums text-foreground" style={{ flex: `${v} 1 0` }}>
