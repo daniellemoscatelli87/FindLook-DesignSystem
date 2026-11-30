@@ -62,7 +62,7 @@ function TokenRowItem({ token: digitado, isDark }: { token: TokenRow; isDark: bo
 
       <div className="flex items-center gap-1 justify-end">
         {token.isColor && <Swatch value={value} />}
-        {/* Valor inteiro, quebrando a linha (30/11/2026): nada de reticências com o title do navegador. Com variante do
+        {/* Valor inteiro, quebrando a linha: nada de reticências com o title do navegador. Com variante do
             outro tema, ela aparece na Dica do DS (mouse, foco e toque). */}
         {hasDarkVariant ? (
           <Dica texto={isDark ? `${t("Light", "Claro")}: ${token.light}` : `${t("Dark", "Escuro")}: ${token.dark}`}>

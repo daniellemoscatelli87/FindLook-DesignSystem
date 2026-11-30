@@ -102,7 +102,7 @@ function SidePanelHeader({
     <div data-slot="side-panel-header" className={cn("relative z-10 shrink-0 border-b border-border bg-card px-6 pb-3 pt-5 pr-14 sm:px-8 sm:pr-16", className)}>
       {eyebrow && (
         <div className="mb-2">
-          {/* Etiqueta de abertura do painel: EtiquetaComMarcador no tamanho pequeno (29/11/2026). */}
+          {/* Etiqueta de abertura do painel: EtiquetaComMarcador no tamanho pequeno. */}
           <EtiquetaComMarcador tamanho="pequena">{eyebrow}</EtiquetaComMarcador>
         </div>
       )}

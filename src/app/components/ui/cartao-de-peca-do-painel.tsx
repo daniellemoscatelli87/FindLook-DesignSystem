@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { Dica } from "./tooltip";
 
 /**
- * Cartão de peça do painel (28/11/2026): a peça como a loja a vê no painel (Peças do lojista, ficha da loja parceira na
+ * Cartão de peça do painel: a peça como a loja a vê no painel (Peças do lojista, ficha da loja parceira na
  * área administrativa). O ProductCard é da vitrine (favorito, "Ver peça", estoque para quem compra); este é de quem
  * cuida da peça:
  * - foto 4:5 (ou o ícone, sem foto) com a situação por cima (um ChipDeEstado do DS, numa base branca para ficar legível

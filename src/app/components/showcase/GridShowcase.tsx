@@ -285,7 +285,7 @@ export function GridShowcase() {
       <section id="grid-celular" className="scroll-mt-32">
         <SectionHeader
           title={t("Phone: alignment, touch and what does not fit", "Celular: alinhamento, toque e o que não cabe")}
-          description={t("Rules of 27/11/2026, applied in the components themselves, so every page that uses them follows them.", "Regras de 27/11/2026, aplicadas dentro dos próprios componentes, para toda página que os usa já seguir.")}
+          description={t("Rules applied in the components themselves, so every page that uses them follows them.", "Regras aplicadas dentro dos próprios componentes, para toda página que os usa já seguir.")}
         />
         <DataTable
           head={[t("Subject", "Assunto"), t("Rule", "Regra")]}
@@ -313,7 +313,7 @@ export function GridShowcase() {
           ]}
           donts={[
             t("Use values outside the scale (13 px, 18 px, 30 px).", "Não use valores fora da escala (13 px, 18 px, 30 px)."),
-            t("Use half steps of the scale (2, 6, 10 or 14 px, the classes ending in .5): they break the 4/8 px rhythm. Since 27/11/2026 the components use only whole steps; a half step goes to the nearest one (6 → 4, 10 → 8, 14 → 12, 2 → 4).", "Não use meios passos da escala (2, 6, 10 ou 14 px, as classes terminadas em .5): eles quebram o ritmo de 4/8 px. Desde 27/11/2026 os componentes usam só passos inteiros; o meio passo vai para o mais perto (6 → 4, 10 → 8, 14 → 12, 2 → 4)."),
+            t("Use half steps of the scale (2, 6, 10 or 14 px, the classes ending in .5): they break the 4/8 px rhythm. The components use only whole steps; a half step goes to the nearest one (6 → 4, 10 → 8, 14 → 12, 2 → 4).", "Não use meios passos da escala (2, 6, 10 ou 14 px, as classes terminadas em .5): eles quebram o ritmo de 4/8 px. Os componentes usam só passos inteiros; o meio passo vai para o mais perto (6 → 4, 10 → 8, 14 → 12, 2 → 4)."),
             t("Let text lines run the full width of a large screen: use the reading width.", "Não deixe linhas de texto ocuparem a largura toda de uma tela grande: use a largura de leitura."),
             t("Use a span larger than the columns of the screen (more than 4 on phone, 8 on tablet).", "Não use span maior que as colunas da tela (mais de 4 no celular, 8 no tablet)."),
             t("Remove the side margin to gain space on the phone.", "Não tire a margem lateral para ganhar espaço no celular."),

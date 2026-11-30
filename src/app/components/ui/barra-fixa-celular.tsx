@@ -9,7 +9,7 @@ import { cn } from "./utils";
  * - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).
  * - Respeita a área segura do aparelho (env(safe-area-inset-bottom)) e fica em z-40, abaixo de menus e gavetas.
  * - aria-haspopup="dialog": avisa leitores de tela que o botão abre uma janela.
- * - Espaço no fim da página (27/11/2026): a barra reserva sozinha, no lugar onde é colocada, a altura dela mais a área
+ * - Espaço no fim da página: a barra reserva sozinha, no lugar onde é colocada, a altura dela mais a área
  *   segura (96 px num aparelho sem área segura; 160 px quando a página também tem o Voltar ao topo, que fica acima
  *   dela). Coloque a barra no fim da página, depois do rodapé, e nada do fim da página fica escondido atrás dela.
  *   O espaço continua lá enquanto a gaveta está aberta, para a página não pular. Se a barra precisar ficar em outro

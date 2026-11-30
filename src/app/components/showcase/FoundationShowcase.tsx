@@ -36,14 +36,14 @@ const pinkScale = [
   { name: "950", hex: "#2B0813" },
 ];
 
-/* Papéis do pink (decisão da dona do produto, 25/11/2026): contrastes medidos sobre o branco */
+/* Papéis do pink: contrastes medidos sobre o branco */
 const papeisDoPink = [
   { papel: "Botão principal (texto branco)", token: "--primary", passo: "pink-550", hex: "#E8004E", fundo: "var(--pink-550)", cor: "#FFFFFF", amostra: "Encontrar peças", amostraCls: "text-body font-semibold", uso: "Fundo de botões e áreas cheias com texto branco; hover em pink-575 (#D20648, 5,4:1).", contraste: "Texto branco: 4,6:1 (AA)" },
   { papel: "Texto colorido grande", token: "--primary-destaque", passo: "pink-500", hex: "#FC0256", fundo: "#FFFFFF", cor: "var(--pink-500)", amostra: "descoberta", amostraCls: "text-h2 font-bold tracking-[-0.02em]", uso: "Só texto grande (24 px ou mais, ou negrito de 18,66 px ou mais): destaques de títulos e do hero.", contraste: "Sobre o branco: 3,98:1 (AA para texto grande)" },
   { papel: "Texto colorido pequeno", token: "--primary-text", passo: "pink-600", hex: "#BC0A41", fundo: "#FFFFFF", cor: "var(--pink-600)", amostra: "Ver todas as lojas", amostraCls: "text-body-sm font-semibold underline underline-offset-4", uso: "Links, item ativo do menu, chips, rótulos pequenos e texto de erro.", contraste: "Sobre o branco: 6,4:1 · sobre --primary-muted: 5,2:1" },
 ];
 
-/* Regra dos rosas claros (decisão da dona do produto, 27/11/2026, igual nos dois design systems): o selecionado fica no
+/* Regra dos rosas claros (igual nos dois design systems): o selecionado fica no
    rosa do meio, o hover passa a ser cinza claro (nunca rosa) e o rosa mais forte é só destaque. Texto em --primary-text
    (pink-600, #BC0A41) sobre os rosas. --primary-sutil (#FFF5F8) deixa de ser usado para seleção. */
 const rosasClaros = [
@@ -159,7 +159,7 @@ export function FoundationShowcase() {
 
         <SubSection title={t("Pink roles", "Papéis do pink")}>
           <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-            A escala nasce do lenço do gato, <span className="font-mono text-foreground">#FC0256</span> (rosa-cereja; decisão da dona do produto, 25/11/2026). Cada passo foi calculado em OKLCH com a mesma luminosidade da escala anterior, o matiz do lenço e o croma ajustado. O tom do lenço com texto branco fica em 3,98:1, por isso cada uso tem o seu tom.
+            A escala nasce do lenço do gato, <span className="font-mono text-foreground">#FC0256</span> (rosa-cereja). Cada passo foi calculado em OKLCH com a mesma luminosidade da escala anterior, o matiz do lenço e o croma ajustado. O tom do lenço com texto branco fica em 3,98:1, por isso cada uso tem o seu tom.
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
             {papeisDoPink.map((p) => (
@@ -182,7 +182,7 @@ export function FoundationShowcase() {
         <div id="rosas-claros" className="scroll-mt-32" />
         <SubSection title="Rosas claros: selecionado, hover e destaque">
           <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-            Decisão da dona do produto (27/11/2026), igual nos dois design systems: o que está selecionado fica no rosa do meio (e continua rosa com o mouse em cima), o hover dos itens não selecionados é cinza claro, nunca rosa, e o rosa mais forte é só para destaque, como a base dos ícones. Só a ação principal de cada área é um botão preenchido.
+            Igual nos dois design systems: o que está selecionado fica no rosa do meio (e continua rosa com o mouse em cima), o hover dos itens não selecionados é cinza claro, nunca rosa, e o rosa mais forte é só para destaque, como a base dos ícones. Só a ação principal de cada área é um botão preenchido.
           </p>
           <div className="grid gap-3 sm:grid-cols-3" data-rosas-claros>
             {rosasClaros.map((r) => (
@@ -339,7 +339,7 @@ export function FoundationShowcase() {
             <div className="h-px flex-1 bg-border" />
           </div>
           <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-            {t("Every size of this scale is a token (since 27/11/2026): --text-h1, --text-body-sm, --text-caption and the others, used as classes (text-h1, text-body-sm, text-caption). Only the size: the line height comes from the element. Sizes outside the scale are not used; they go to the nearest step (13 px → 14 px, 15 px → 16 px, or 14 px in buttons, 10 px → 11 px). The button text uses --text-button (14 px).", "Cada tamanho desta escala é um token (desde 27/11/2026): --text-h1, --text-body-sm, --text-caption e os outros, usados como classes (text-h1, text-body-sm, text-caption). Só o tamanho: a altura da linha vem do elemento. Tamanhos fora da escala não são usados; vão para o passo mais perto (13 px → 14 px, 15 px → 16 px, ou 14 px nos botões, 10 px → 11 px). O texto do botão usa --text-button (14 px).")}
+            {t("Every size of this scale is a token: --text-h1, --text-body-sm, --text-caption and the others, used as classes (text-h1, text-body-sm, text-caption). Only the size: the line height comes from the element. Sizes outside the scale are not used; they go to the nearest step (13 px → 14 px, 15 px → 16 px, or 14 px in buttons, 10 px → 11 px). The button text uses --text-button (14 px).", "Cada tamanho desta escala é um token: --text-h1, --text-body-sm, --text-caption e os outros, usados como classes (text-h1, text-body-sm, text-caption). Só o tamanho: a altura da linha vem do elemento. Tamanhos fora da escala não são usados; vão para o passo mais perto (13 px → 14 px, 15 px → 16 px, ou 14 px nos botões, 10 px → 11 px). O texto do botão usa --text-button (14 px).")}
           </p>
           <div className="bg-card rounded-lg border border-border overflow-hidden" style={{ boxShadow: "var(--shadow-xs)" }}>
             {typeScaleItems.map((item, i) => (
@@ -667,7 +667,7 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
     group: t("Shape", "Forma"),
     tokens: [
       { name: "--radius",    description: t("Base border radius", "Raio de borda base"),    light: "0.75rem",                   dark: undefined },
-      { name: "--radius-xs", description: t("Só a caixa de marcar (6 px, 28/11/2026)", "Só a caixa de marcar (6 px, 28/11/2026)"),   light: "calc(0.75rem - 6px)",        dark: undefined },
+      { name: "--radius-xs", description: t("Só a caixa de marcar (6 px)", "Só a caixa de marcar (6 px)"),   light: "calc(0.75rem - 6px)",        dark: undefined },
       { name: "--radius-sm", description: t("Small radius (card)", "Raio pequeno (card)"),   light: "calc(0.75rem - 4px)",        dark: undefined },
       { name: "--radius-md", description: t("Medium radius", "Raio médio"),         light: "0.75rem",                   dark: undefined },
       { name: "--radius-lg", description: t("Large radius (dialog)", "Raio grande (diálogo)"), light: "calc(0.75rem + 4px)",        dark: undefined },

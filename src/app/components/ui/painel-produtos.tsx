@@ -11,7 +11,7 @@ import { LinhaDeLista } from "./linha-de-lista";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
 
 
-// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).
+// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 /**
  * Produtos no painel da loja (FindLook)
@@ -28,12 +28,12 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
 type Aba = { valor: string; rotulo: string; quantidade?: number; /** Ícone opcional antes do rótulo (decorativo). */ icone?: React.ReactNode };
 
 /**
- * estilo "pagina" (Opção A, 23/11/2026): abas da página, logo abaixo do título, sem linha de base de ponta a ponta;
+ * estilo "pagina": abas da página, logo abaixo do título, sem linha de base de ponta a ponta;
  * só a aba ativa tem o sublinhado. "sublinhado" mantém a linha de base (abas dentro de um card, como na tabela).
  * idBase (opcional): liga cada aba ao seu painel (id = `${idBase}-aba-${valor}`, aria-controls = `${idBase}-painel`).
- * O painel usa id `${idBase}-painel`, role="tabpanel" e aria-labelledby da aba ativa. Uso nas abas da página (Opção A).
+ * O painel usa id `${idBase}-painel`, role="tabpanel" e aria-labelledby da aba ativa. Uso nas abas da página.
  *
- * Quando as abas não cabem numa linha só (27/11/2026, regra das abas): elas nunca quebram em linhas irregulares
+ * Quando as abas não cabem numa linha só (regra das abas): elas nunca quebram em linhas irregulares
  * (2 + 2 + 1, com a última sozinha). O componente mede o espaço e, se faltar, troca as abas por uma lista de seleção
  * (Select do DS) com o mesmo rótulo, as mesmas opções e a quantidade de cada uma; a opção ativa aparece no campo.
  * No toque, cada aba tem 44 px de altura.
@@ -100,7 +100,7 @@ function AbasComContador({ abas, valor, onChange, estilo = "pilula", rotulo = "F
                   ? cn("h-8 rounded-lg border border-transparent px-3 text-body-sm toque:h-10", ativa ? "bg-card text-foreground shadow-sm dark:border-input dark:bg-input-fundo/30" : "text-foreground dark:text-muted-foreground")
                   : estilo === "pagina"
                     // Aba ativa: só o sublinhado e a cor do texto, sem caixa. Foco só pelo teclado (:focus-visible), com o anel
-                    // sutil do DS colado ao rótulo (sem afastamento), nunca depois de um clique (pedido de 23/11/2026).
+                    // sutil do DS colado ao rótulo (sem afastamento), nunca depois de um clique (pedido).
                     ? cn("min-h-10 border-b-2 px-3 py-2 text-body focus-visible:rounded-sm focus-visible:ring-offset-0 toque:min-h-11", ativa ? "border-primary font-semibold text-[var(--primary-text,var(--primary))]" : "border-transparent text-muted-foreground hover:text-foreground")
                     : cn("-mb-px min-h-10 border-b-2 px-4 py-2 text-body-sm toque:min-h-11", ativa ? "border-primary text-[var(--primary-text,var(--primary))]" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"),
               )}
@@ -196,7 +196,7 @@ function StatusDePublicacao({ status, motivo, className }: { status: StatusProdu
 
 /* ── Barra de ações em lote ──────────────────────────────────── */
 /**
- * Textos configuráveis (27/11/2026), para qualquer lista (lojas, peças, agendamentos): `itemNoSingular` e
+ * Textos configuráveis, para qualquer lista (lojas, peças, agendamentos): `itemNoSingular` e
  * `itemNoPlural` formam "1 loja selecionada" / "3 lojas selecionadas" (padrão: produto/produtos, no masculino; para
  * itens no feminino use `selecionadaNoFeminino`), ou `textoDaContagem` escreve a frase inteira. `rotuloDaRegiao` dá o
  * nome da barra para leitores de tela (padrão: "Ações para os <plural> selecionados"). `rotuloLimpar` muda o nome do X.
@@ -383,7 +383,7 @@ function TabelaDeProdutos({ produtos, titulo, descricao, total, limite, selecion
       </div>
 
       {/* Lista (quadros estreitos): cada produto vira um item com as mesmas informações. Uma borda esquerda só para o
-          texto (27/11/2026): a caixa de seleção e a foto ficam na coluna do início; nome, detalhes, preço, status e o menu
+          texto: a caixa de seleção e a foto ficam na coluna do início; nome, detalhes, preço, status e o menu
           de ações ficam todos na coluna do texto, começando no mesmo x do nome. O menu fica na linha do status, no fim. */}
       <ul className="divide-y divide-border/50 border-t border-border @2xl:hidden" aria-label="Produtos da loja">
         {visiveis.map(p => {

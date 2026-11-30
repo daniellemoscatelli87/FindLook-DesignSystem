@@ -9,10 +9,10 @@ import { Button, classeDoCarregando } from "./button";
  * BotaoDeEnvio (botão com os estados de envio): mesma API do BotaoDeEnvio do design system Dani Moscatelli.
  * O Button do DS com o retorno de cada envio, sem mudar de tamanho: parado → "Enviando…" (girando) → "Enviado" com
  * check → volta sozinho ao estado parado; ou "Tentar de novo" quando falha. Veio dos botões Salvar e Conferir do
- * produto, que pintavam os estados à mão (regra de interação da dona do produto, 17/11/2026).
+ * produto, que pintavam os estados à mão (cada ação dá um retorno visual).
  *
- * estado: "parado" | "enviando" | "feito" | "erro". Em "enviando" o botão fica ocupado como o Button carregando
- * (28/11/2026): na cor de sempre, um pouco esmaecido, aria-busy e aria-disabled, sem receber clique (nunca o cinza de
+ * estado: "parado" | "enviando" | "feito" | "erro". Em "enviando" o botão fica ocupado como o Button carregando:
+ * na cor de sempre, um pouco esmaecido, aria-busy e aria-disabled, sem receber clique (nunca o cinza de
  * desabilitado, que quer dizer "não disponível"); em "feito" fica no verde de sucesso (--success, texto branco 4,6:1) com o
  * check; `voltarApos` (ms, padrão 2400) chama onVoltar para o produto trocar o estado para "parado". Em "erro", o
  * texto vira `textos.erro` e o clique tenta de novo. A largura fica fixa na maior das quatro mensagens.

@@ -15,7 +15,7 @@ import { Button } from "../ui/button";
 import { VoltarAoTopo } from "../ui/voltar-ao-topo";
 import { DoodleTexture } from "../ui/doodle-texture";
 
-/* Navegação de landing page (28/11/2026, aprovada pela dona do produto; mesma página do DS Dani Moscatelli): as peças que conduzem a leitura de uma página
+/* Navegação de landing page (mesma página do DS Dani Moscatelli): as peças que conduzem a leitura de uma página
    longa. Todo o conteúdo das demonstrações é de exemplo. Cada demonstração rola dentro da própria caixa (a página do
    DS tem o cabeçalho dela), passando a caixa como `raiz`. */
 
@@ -61,7 +61,7 @@ function Bloco({ id, titulo, quando, arquivo, nomes, children, api, props, html,
   faca: string[]; naoFaca: string[];
 }) {
   const { t } = useI18n();
-  /* Padrão de documentação de componente do DS (SectionBlock, 29/11/2026): exemplo ao vivo, variações, estados, props,
+  /* Padrão de documentação de componente do DS (SectionBlock): exemplo ao vivo, variações, estados, props,
      HTML puro e acessibilidade; o SectionBlock põe o "Como usar" e o faça/não faça no fim. */
   return (
     <SectionBlock id={id} titulo={titulo} quando={quando} arquivo={arquivo} nomes={nomes} api={api} faca={faca} naoFaca={naoFaca}>

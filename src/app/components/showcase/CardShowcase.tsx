@@ -392,7 +392,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
   const { t } = useI18n();
   const regras: Record<FundoSolido, { painel: string; card: string; sombra?: string; regra: string }> = {
     branco: { painel: "bg-white", card: "border border-[var(--graphite-100)]", regra: t("Border, no shadow", "Borda, sem sombra") },
-    // Card direto sobre o fundo da página é sempre "Só borda", no branco ou no cinza (dona do produto, 23/11/2026).
+    // Card direto sobre o fundo da página é sempre "Só borda", no branco ou no cinza.
     cinza: { painel: "bg-[var(--graphite-50)]", card: "border border-[var(--graphite-100)]", regra: t("Border, no shadow", "Borda, sem sombra") },
     escuro: { painel: "bg-[var(--graphite-950)]", card: "", sombra: "var(--shadow-lg)", regra: t("No border, strong shadow", "Sem borda, sombra forte") },
   };
@@ -411,7 +411,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
 
 /** Foto de exemplo para os cards com imagem (a mesma do Header e menus). */
 const FOTO = { src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=70&auto=format&fit=crop", alt: { en: "Clothing store with racks and shelves", pt: "Loja de roupas com araras e prateleiras" } };
-/* ── Mesma altura, ou um por linha (regra da dona do produto, 27/11/2026) ── */
+/* ── Mesma altura, ou um por linha ── */
 /** Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. */
 function DemoMesmaAltura() {
   const { t } = useI18n();
@@ -691,7 +691,7 @@ export function CardShowcase() {
             {[
               { raio: "rounded-xl", valor: "24 px · rounded-xl", uso: t("Default card, lists, forms and data.", "Card padrão, listas, formulários e dados.") },
               { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Media, highlight and partner cards.", "Cards com mídia, de destaque e de convite.") },
-              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Glass cards (since 27/11/2026, on the --radius-lg token; before, 20 px).", "Cards de vidro (desde 27/11/2026, no token --radius-lg; antes, 20 px).") },
+              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Glass cards (--radius-lg token).", "Cards de vidro (token --radius-lg).") },
             ].map(x => (
               <div key={x.uso} className={cn("border border-border bg-card p-5", x.raio)}>
                 <p className="font-mono text-body-sm text-foreground">{x.valor}</p>
@@ -767,7 +767,7 @@ export function CardShowcase() {
         <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("Same Card, same parts: orientacao=\"horizontal\" puts the CardMidia on the left and the header and content in the rest of the width; the footer goes below, across the whole card. Inside a GradeDeCards that became a list, the Card turns horizontal on its own.", "O mesmo Card, as mesmas partes: orientacao=\"horizontal\" põe a CardMidia à esquerda e o cabeçalho e o conteúdo no resto da largura; o rodapé vai para baixo, na largura inteira do card. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho.")}</p>
         <div className="mt-4">
           <Callout title={t("Card with an action: divider and the action on the right", "Card com ação: divisor e a ação à direita")}>
-            <p>{t("Rules of the product owner (27/11 and 28/11/2026). In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons go one below the other. See The action in the card, below.", "Regras da dona do produto (27/11 e 28/11/2026). No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões ficam um embaixo do outro. Veja A ação no card, mais abaixo.")}</p>
+            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons go one below the other. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões ficam um embaixo do outro. Veja A ação no card, mais abaixo.")}</p>
           </Callout>
         </div>
       </section>
@@ -776,8 +776,8 @@ export function CardShowcase() {
         <SectionHeader
           title={t("Same height, or one per row", "Mesma altura, ou um por linha")}
           description={t(
-            "Rule of the product owner (27/11/2026): cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
-            "Regra da dona do produto (27/11/2026): cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
+            "Cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
+            "Cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
           )}
         />
         <div className="space-y-6">
@@ -1054,7 +1054,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
                       <CardDescription>{labels[index][1]}</CardDescription>
                     </CardHeader>
                     <CardFooter>
-                      {/* Opção A (27/11/2026): selecionado é contorno de 2 px (a espessura da borda do card) com check, fundo no rosa do selecionado (--primary-suave); só a ação principal da área é preenchida. */}
+                      {/* Selecionado é contorno de 2 px (a espessura da borda do card) com check, fundo no rosa do selecionado (--primary-suave); só a ação principal da área é preenchida. */}
                       <Button
                         className={`w-full ${isSelected ? "border-2 border-primary bg-[var(--primary-suave)] text-primary-text hover:bg-[var(--primary-suave)] hover:text-primary-text" : ""}`}
                         variant="outline"
@@ -1088,7 +1088,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
                   [t("Resting", "Parado"), t("Rule of the background (see How to choose).", "Regra do fundo (veja Como escolher).")],
                   [t("Hover (clickable card)", "Hover (card clicável)"), t("Stronger border and medium shadow; may rise 2 px.", "Borda mais forte e sombra média; pode subir 2 px.")],
                   [t("Focus", "Foco"), t("Visible focus ring around the whole card.", "Anel de foco visível em volta do card inteiro.")],
-                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida (Opção A, 27/11/2026). aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Controles de formulário › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
+                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida. aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Controles de formulário › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
                   [t("Loading", "Carregando"), t("Skeleton in the shape of the content and aria-busy.", "Skeleton no formato do conteúdo e aria-busy.")],
                 ]}
               />
@@ -1172,7 +1172,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
                   [t("Hierarchy", "Hierarquia"), t("Reserve for recommended, premium or newly highlighted content.", "Reserve para conteúdo recomendado, premium ou recém-destacado.")],
                   [t("Interaction", "Interação"), t("The border is decorative and never captures pointer events.", "A borda é decorativa e nunca captura eventos de ponteiro.")],
                   [t("Reduced motion", "Movimento reduzido"), t("The border remains visible but stops animating.", "A borda continua visível, mas deixa de animar.")],
-                  ["Card selecionado", "Estado selecionado padrão (27/11/2026): BrilhoDeSelecionado (preset primaria, 2 px) em cima da borda primária de 2 px do card, que continua branco. Com menos movimento, só a borda parada. Usado no CardDePreco e nos cartões de Cards › Estados."],
+                  ["Card selecionado", "Estado selecionado padrão: BrilhoDeSelecionado (preset primaria, 2 px) em cima da borda primária de 2 px do card, que continua branco. Com menos movimento, só a borda parada. Usado no CardDePreco e nos cartões de Cards › Estados."],
                 ]}
               />
             </div>
@@ -1578,7 +1578,7 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
             dos={[
               t("Group content that shares one subject or task.", "Agrupe conteúdos que compartilham um assunto ou tarefa."),
               t("Keep card structures consistent within the same grid.", "Mantenha estruturas consistentes no mesmo grid."),
-              t("Put cards side by side in a GradeDeCards: same height, actions at the bottom and, with very different content, one per row (rule of 27/11/2026).", "Coloque cards lado a lado numa GradeDeCards: mesma altura, ações na base e, com conteúdo muito diferente, um por linha (regra de 27/11/2026)."),
+              t("Put cards side by side in a GradeDeCards: same height, actions at the bottom and, with very different content, one per row.", "Coloque cards lado a lado numa GradeDeCards: mesma altura, ações na base e, com conteúdo muito diferente, um por linha."),
               t("Choose border and shadow by the background (see How to choose).", "Escolha borda e sombra pelo fundo (veja Como escolher)."),
               t("Use one primary action and move secondary actions to the footer or menu.", "Use uma ação principal e mova ações secundárias para o rodapé ou menu."),
             ]}

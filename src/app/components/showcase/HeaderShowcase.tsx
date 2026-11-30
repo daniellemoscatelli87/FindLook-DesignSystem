@@ -99,7 +99,7 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
 const textoMarca = "text-[var(--primary-text,var(--primary))]";
 
 /* ── Controles da demonstração ── */
-/* Controles da demonstração com os componentes do DS (27/11/2026): até 3 opções, Controle segmentado; mais que isso,
+/* Controles da demonstração com os componentes do DS: até 3 opções, Controle segmentado; mais que isso,
    lista de seleção (Select), que cabe em qualquer largura. O interruptor é o Switch. */
 function Segmentado<T extends string>({ rotulo, valor, opcoes, onChange }: {
   rotulo: string; valor: T; opcoes: { id: T; rotulo: string; Icone: React.ElementType }[]; onChange: (v: T) => void;
@@ -261,7 +261,7 @@ function DemoHeader({ tela, modelo, fundo, menuCel, opcoes }: { tela: Tela; mode
   const sobreEscuro = superficie !== "clara";
 
   // Logo: a pílula usa sempre o ícone; no celular, qualquer modelo também; ao rolar, vira ícone se a opção estiver ligada
-  // Logo no celular (28/11/2026, pedido da dona do produto, regra igual nos dois DS): abaixo de 640 px, só o símbolo
+  // Logo no celular (regra igual nos dois DS): abaixo de 640 px, só o símbolo
   const soIcone = pilula || !desktop || (opcoes.iconeAoRolar && rolado);
   const corLink = sobreEscuro ? "text-white/90 hover:text-white" : "text-foreground hover:text-[var(--primary-text,var(--primary))]";
   const sombraTexto = superficie === "imagem" ? { textShadow: "0 1px 2px rgb(0 0 0 / .35)" } : undefined;

@@ -18,17 +18,17 @@ import { useOrientacaoDoCard } from "./grade-de-cards";
  * acessível (aria-pressed); estoque sempre com ícone + texto, nunca só cor.
  *
  * Sempre presentes: estoque com quantidade e "Atualizado há …", acima do divisor; abaixo dele, só a ação.
- * Nome da peça inteiro, quebrando a linha (30/11/2026: sem reticências nem o title do navegador).
+ * Nome da peça inteiro, quebrando a linha (sem reticências nem o title do navegador).
  * Escassez: `quantidade <= estoque.poucasAte` (padrão 3) mostra a tag na primária ("Só 2 restantes" /
  * "Última peça") e a contagem na primária. Esgotada (0): imagem e textos em preto e branco, só o favorito
  * e o botão coloridos, botão "Avise-me" com sino.
  * `orientation="horizontal"`: imagem à esquerda, conteúdo à direita (listas e resultados em linha). Sem orientation, segue a
- * GradeDeCards: horizontal quando a grade virou lista (regra da dona do produto, 27/11/2026). Na horizontal, a ação fica
+ * GradeDeCards: horizontal quando a grade virou lista. Na horizontal, a ação fica
  * abaixo do divisor, no canto inferior direito (Card com ação: divisor e botão no canto inferior direito).
  * Desconto: `precoAntigo` mostra o preço anterior riscado, na primária, acima do atual; o percentual "-N%" fica ao lado do atual.
  * Ações: "Ver peça" (primária, com chevron) ou, esgotada, "Avise-me" (contorno na primária, com sino), à direita da
- * linha da ação, depois do divisor; no celular, na largura toda (regra da ação nos cards, 28/11/2026).
- * Vitrine da loja (23/11/2026): mostrarFavorito={false} esconde o coração; estoque.texto troca "N disponíveis" (por
+ * linha da ação, depois do divisor; no celular, na largura toda (regra da ação nos cards).
+ * Vitrine da loja: mostrarFavorito={false} esconde o coração; estoque.texto troca "N disponíveis" (por
  * exemplo, pelos tamanhos) e estoque.legenda troca "Atualizado há …" (por exemplo, "Publicada há 3 dias"); cta.icone troca
  * o chevron; selecao mostra o botão "Marcar" (alternância com aria-pressed e check), para juntar várias peças numa
  * mensagem só (BarraDeSelecao). Com poucasAte={0} a tag de escassez não aparece.
@@ -138,7 +138,7 @@ export function ProductCard({
         <div className={cn("flex min-w-0 flex-1 flex-col", compacto || horizontal ? "gap-2" : "gap-3", esgotado && "grayscale")}>
           <div>
             {horizontal && tagEstoque && <div className="mb-2">{tagEstoque}</div>}
-            {/* Nome inteiro, quebrando a linha (30/11/2026): cortar com reticências escondia o resto num title do navegador. */}
+            {/* Nome inteiro, quebrando a linha: cortar com reticências escondia o resto num title do navegador. */}
             <h3 className={cn("font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
             <p className="mt-1 truncate text-body-sm text-muted-foreground">{loja}{estilo ? ` · ${estilo}` : ""}</p>
           </div>
@@ -161,7 +161,7 @@ export function ProductCard({
             <span className="inline-flex items-center gap-1">{estoque.legenda ? <Clock className="h-3 w-3" aria-hidden /> : <RefreshCw className="h-3 w-3" aria-hidden />}{estoque.legenda ?? `Atualizado ${estoque.atualizadoHa}`}</span>
           </div>
         </div>
-        {/* Linha da ação (regra da ação nos cards, 28/11/2026): divisor e os botões à direita; no celular, na largura toda.
+        {/* Linha da ação (regra da ação nos cards): divisor e os botões à direita; no celular, na largura toda.
             "Marcar" (secundária) vem antes de "Ver peça" (principal), que fica na ponta direita (e em cima, no celular). */}
         <AcoesDoCard className={horizontal ? "pt-3" : undefined}>
           {selecao && !esgotado && (

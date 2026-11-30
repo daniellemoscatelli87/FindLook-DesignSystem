@@ -189,7 +189,7 @@ const itensDaLoja = [
   { id: "equipe", rotulo: "Equipe", icone: <Users /> },
 ];
 
-/* Exemplo da moldura do painel, igual à do site do design system (23/11/2026): barra superior branca de ponta a ponta
+/* Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta
    (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão "≡ Menu" no topo, que recolhe e expande. */
 function ExemploMenuRecolhivel() {
   const [ativo, setAtivo] = useState("inicio");
@@ -238,7 +238,7 @@ const regrasMenuRecolhivel: { titulo: string; texto: string }[] = [
   { titulo: "Cabeçalho e perfil", texto: "Cabeçalho branco, igual ao menu lateral, com linha fina embaixo; perfil sempre no cabeçalho, à direita. O perfil nunca vai para o menu lateral." },
 ];
 
-/* Opção A (decisão da dona do produto, 23/11/2026): cabeçalho da página fora do card (título, descrição e abas);
+/* Cabeçalho da página fora do card (título, descrição e abas);
    conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. */
 function ExemploOpcaoA() {
   const [aba, setAba] = useState("notificacoes");
@@ -314,7 +314,7 @@ const accordionStyles = `
   .animate-accordion-up   { animation: accordion-up   0.18s ease-in; }
 `;
 
-/* Campo de data dentro de uma janela (27/11/2026): o Popover com o Calendar abre ancorado no campo, por cima da janela. */
+/* Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. */
 function DataNaJanela() {
   const { t } = useI18n();
   const [aberta, setAberta] = useState(false);
@@ -512,7 +512,7 @@ function OverlaysShowcaseBase() {
             </div>
           </ShowcaseCard>
         </SubSection>
-        <SubSection title="Página com abas e cards (Opção A)">
+        <SubSection title="Página com abas e cards">
           <ShowcaseCard>
             <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
               <ExemploOpcaoA />
@@ -529,7 +529,7 @@ function OverlaysShowcaseBase() {
         </SubSection>
       </section>
 
-      {/* ── TOOLTIPS: o padrão único dos balões (30/11/2026) ── */}
+      {/* ── TOOLTIPS: o padrão único dos balões ── */}
       <TooltipsDocs />
 
       {/* ── DROPDOWN ── */}
@@ -587,7 +587,7 @@ function OverlaysShowcaseBase() {
         <SectionHeader title={t("Dialogs & Modals", "Diálogos e modais")} description={t("Focused overlay panels for forms, confirmations, and contextual actions.", "Painéis sobrepostos e focados para formulários, confirmações e ações contextuais.")} />
         <div className="mb-6">
           <Callout title="Tudo que abre por cima da tela tem sombra">
-            <p>Tudo que abre por cima da tela tem sombra (decisão da dona do produto, 23/11/2026). Diálogos, gavetas (sheet e drawer) e painéis laterais: --shadow-xl. Menus, popovers, listas de seleção, busca (Ctrl + K), cards de passar o mouse, tooltips e avisos (toast): --shadow-md; submenus, --shadow-lg. Os componentes de ui/ já trazem a sombra; não é preciso acrescentar.</p>
+            <p>Tudo que abre por cima da tela tem sombra. Diálogos, gavetas (sheet e drawer) e painéis laterais: --shadow-xl. Menus, popovers, listas de seleção, busca (Ctrl + K), cards de passar o mouse, tooltips e avisos (toast): --shadow-md; submenus, --shadow-lg. Os componentes de ui/ já trazem a sombra; não é preciso acrescentar.</p>
           </Callout>
         </div>
         <SubSection title={t("Date field inside a dialog", "Campo de data dentro de uma janela")}>
@@ -902,7 +902,7 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
   },
 ];
 
-/* Peças de 28/11/2026 (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
+/* Peças do produto (shared/PecasDoProdutoDocs): a mesma documentação nos dois design systems. */
 export function OverlaysShowcase() {
   return (
     <>

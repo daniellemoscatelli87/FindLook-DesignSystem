@@ -25,7 +25,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.
  * - ResumoDeErros: Alerta de erro com a lista dos campos a conferir (cada item leva ao campo).
  *
- * Responsivo pela largura do próprio cadastro (container queries, decisão da dona do produto de 27/11/2026), não pela
+ * Responsivo pela largura do próprio cadastro (container queries), não pela
  * largura da tela: o mesmo cadastro funciona na página inteira, num card estreito ou ao lado de outra coluna.
  * - A coluna lateral só fica ao lado do formulário quando a etapa tem 56rem (896 px) ou mais; antes disso, desce para
  *   baixo do formulário. O formulário é sempre a coluna principal; a lateral tem de 15rem a 18rem.
@@ -42,7 +42,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /* ── Campo com rótulo, ajuda e erro ─────────────────────────────── */
-/* Desde 27/11/2026 o campo padrão do DS é o Campo (ui/campo.tsx): CampoDoCadastro e MensagemDeErro são os mesmos
+/* O campo padrão do DS é o Campo (ui/campo.tsx): CampoDoCadastro e MensagemDeErro são os mesmos
    componentes, com os nomes de antes para quem já os usa. */
 type CampoDoCadastroProps = CampoProps;
 const CampoDoCadastro = Campo;
@@ -159,7 +159,7 @@ function FormularioApresentarLoja({ variante = "card", idTitulo, valoresIniciais
 type GavetaApresentarLojaProps = Omit<FormularioApresentarLojaProps, "variante" | "idTitulo"> & {
   aberta: boolean;
   onAbertaChange: (aberta: boolean) => void;
-  /** escuro: na página do lojista, que usa o tema escuro (decisão de 01/11/2026). */
+  /** escuro: na página do lojista, que usa o tema escuro. */
   tom?: "claro" | "escuro";
   container?: HTMLElement | null;
 };
@@ -267,7 +267,7 @@ type BarraDaEtapaProps = {
   desativado?: boolean;
   /**
    * id do texto que explica o Continuar (por exemplo, "Você revisa tudo antes de publicar" ou o motivo de estar
-   * desativado): vira o aria-describedby do botão principal (27/11/2026).
+   * desativado): vira o aria-describedby do botão principal.
    */
   descricaoDoContinuar?: string;
   /** Troca os botões padrão. */
@@ -277,7 +277,7 @@ type BarraDaEtapaProps = {
 
 function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carregando = false, textoCarregando = "Salvando…", desativado = false, descricaoDoContinuar, children, className }: BarraDaEtapaProps) {
   // Os dois botões dividem a linha quando cabem; quando não cabem (rótulo longo no celular), cada um ocupa a largura
-  // toda e o principal fica em cima (27/11/2026: nunca passam da borda nem ficam com larguras diferentes).
+  // toda e o principal fica em cima (nunca passam da borda nem ficam com larguras diferentes).
   const botao = "flex-[1_1_auto] @min-[40rem]/etapa:min-w-40 @min-[40rem]/etapa:flex-none";
   return (
     <div data-slot="barra-da-etapa" className={cn("sticky bottom-0 z-10 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl border-t border-border bg-card px-4 py-3 @min-[40rem]/etapa:px-7 @min-[40rem]/etapa:py-4", className)}>
@@ -288,7 +288,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
               <ArrowLeft aria-hidden className="@min-[40rem]/etapa:hidden" /> {rotuloVoltar}
             </Button>
           )}
-          {/* Carregando = o Button carregando (28/11/2026): na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
+          {/* Carregando = o Button carregando: na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
           <Button type="submit" size="lg" className={botao} disabled={desativado} carregando={carregando} textoCarregando={textoCarregando} aria-describedby={descricaoDoContinuar}>
             {rotuloContinuar ?? (
               <>

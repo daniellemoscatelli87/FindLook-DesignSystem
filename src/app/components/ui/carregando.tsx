@@ -1,6 +1,6 @@
 "use client";
 
-// Carregamento de página ou de seção (pedido da dona do produto, 21/11/2026: "crie um loading melhor para a plataforma").
+// Carregamento de página ou de seção.
 // O símbolo da FindLook quica como um pin que encontra o lugar, com a sombra e uma onda rosa a cada pouso; embaixo, o que
 // está carregando e uma barra indeterminada. Aparece depois de 200 ms (carregamento rápido não pisca na tela). Se passar do
 // tempo de demora, avisa e oferece "Tentar de novo". Com "menos movimento", nada se mexe: fica o símbolo e o texto.

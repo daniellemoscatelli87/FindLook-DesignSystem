@@ -9,18 +9,18 @@ import { IconeComBase } from "./painel-dados";
 
 /**
  * Card de preço (CardDePreco), o card do template "Planos e assinatura" (Templates › Pricing), agora reaproveitável
- * (extraído em 27/11/2026, sem mudar o visual do template).
+ * (extraído, sem mudar o visual do template).
  *
  * Estrutura: ícone do plano informativo (colorido na base cinza: o card não se toca, só a ação) e, no plano em destaque, o selo "Recomendado" · nome · descrição ·
  * "Para quem" opcional (caixa neutra, até 4 linhas, mesma altura em todos os cards) · Ver/Ocultar recursos do plano
  * (abre e fecha a lista com incluído e não incluído) · divisor · preço com período à esquerda e a ação à direita
  * (empilham quando o card fica estreito).
  *
- * Estado selecionado (Opção A, decisões da dona do produto de 27/11/2026: só a ação principal da área é preenchida):
+ * Estado selecionado (só a ação principal da área é preenchida):
  * o card continua branco, com a borda de 2 px na primária e o brilho animado do design system por cima dela
  * (BrilhoDeSelecionado, de ui/shine-border; parado com "menos movimento"); a ação vira um botão de contorno de 2 px
  * (a mesma espessura da borda do card) com "✓ Plano selecionado", texto --primary-text e fundo no rosa do selecionado (--primary-suave;
- * hover dos outros no cinza claro, --accent; regra de 27/11/2026). Nunca só cor: o check e o texto mudam. A borda do selecionado é a moldura
+ * hover dos outros no cinza claro, --accent; regra dos rosas claros). Nunca só cor: o check e o texto mudam. A borda do selecionado é a moldura
  * comum dos cards que se escolhem (molduraDoSelecionavel, de ui/shine-border), a mesma do CartaoDeEscolha. O plano em destaque também tem a borda de 2 px; o selo "Recomendado" usa o nível 2
  * (--primary-suave).
  *
@@ -170,7 +170,7 @@ export function CardDePreco({
       <p className="mb-4 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>
 
       {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Caixa neutra em cinza,
-          nos dois temas: é uma dica, não um aviso (decisão da dona do produto, 20/11/2026) */}
+          nos dois temas: é uma dica, não um aviso */}
       {paraQuem && (
         <div className="mb-5 flex gap-2 sm:gap-2 rounded-md border border-border bg-muted px-2 sm:px-3 py-2">
           <Lightbulb aria-hidden className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />

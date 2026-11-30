@@ -277,7 +277,7 @@ function UploadShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function UploadShowcase() {
   return (
     <>

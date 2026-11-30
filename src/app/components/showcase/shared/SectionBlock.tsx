@@ -3,7 +3,7 @@ import { useI18n } from "../../../i18n";
 import { SectionHeader } from "./SectionHeader";
 import { DoDont, Mono } from "./Guidance";
 
-/* Andaimes das páginas de componentes novos (27/11/2026): título, quando usar, arquivo, exemplos ao vivo, API e
+/* Andaimes das páginas de componentes novos: título, quando usar, arquivo, exemplos ao vivo, API e
    faça/não faça. Não é componente do DS (o catálogo ignora SectionBlock e CodeBlock). */
 
 export function CodeBlock({ children }: { children: string }) {

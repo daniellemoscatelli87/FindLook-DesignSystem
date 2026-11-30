@@ -58,7 +58,7 @@ function FeedbackDemo() {
   };
   return (
     <Panel className="p-5 flex flex-col items-start gap-3">
-      {/* O BotaoDeEnvio do DS (28/11/2026): publicando = cor do botão um pouco esmaecida, com o giro; publicado = check. */}
+      {/* O BotaoDeEnvio do DS: publicando = cor do botão um pouco esmaecida, com o giro; publicado = check. */}
       <BotaoDeEnvio
         estado={state === "loading" ? "enviando" : state === "done" ? "feito" : "parado"}
         textos={{ enviando: t("Publishing…", "Publicando…"), feito: t("Published", "Publicado") }}
@@ -230,7 +230,7 @@ function HierarchyDemo() {
           </p>
           <div className="rounded-md border border-border bg-background/40 p-4">
             <p className="text-body-sm font-medium text-foreground mb-3">{t("Discard unsaved draft?", "Descartar rascunho não salvo?")}</p>
-            {/* Celular: uma ação por linha, todas com a mesma largura. Com espaço, lado a lado (27/11/2026). */}
+            {/* Celular: uma ação por linha, todas com a mesma largura. Com espaço, lado a lado. */}
             <div className="@container">
             <div className="grid grid-cols-1 gap-2 @md:flex @md:flex-wrap @md:items-center">
               {c.good ? (

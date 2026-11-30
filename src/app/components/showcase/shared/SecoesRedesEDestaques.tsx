@@ -10,7 +10,7 @@ import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhats
 import { Button } from "../../ui/button";
 import { CodeBlock, SectionBlock, ShowcaseCard } from "./SectionBlock";
 
-/* Documentação do LinkDeRedeSocial e da PilulaDeDestaque (28/11/2026, aprovados pela dona do produto; mesma API e
+/* Documentação do LinkDeRedeSocial e da PilulaDeDestaque (mesma API e
    mesmas classes do DS Dani Moscatelli). Os links de exemplo levam à página inicial de cada rede. */
 
 function Codigo({ children }: { children: string }) {
@@ -102,7 +102,7 @@ export function SecaoLinkDeRedeSocial() {
         />
       </div>
       <Callout title="Exceções registradas">
-        Cores das marcas (dona do produto, 19/11 e 28/11/2026): cada ícone mantém a cor oficial da rede (--marca-linkedin #0A66C2, --marca-instagram #E1306C, --marca-whatsapp #25D366, --marca-facebook #1877F2, --marca-youtube #FF0000, --marca-tiktok preto, branco no escuro, --marca-behance #1769FF), só no ícone. Sombra: a pílula é um link, não um card, então a regra &quot;card sem sombra parada&quot; não vale para ela; fica a sombra suave (--shadow-suave). O hover é cinza (--accent), como todo estado do DS.
+        Cores das marcas: cada ícone mantém a cor oficial da rede (--marca-linkedin #0A66C2, --marca-instagram #E1306C, --marca-whatsapp #25D366, --marca-facebook #1877F2, --marca-youtube #FF0000, --marca-tiktok preto, branco no escuro, --marca-behance #1769FF), só no ícone. Sombra: a pílula é um link, não um card, então a regra &quot;card sem sombra parada&quot; não vale para ela; fica a sombra suave (--shadow-suave). O hover é cinza (--accent), como todo estado do DS.
       </Callout>
       <DoDont
         dos={["Escreva o que o link abre (\"Perfil da loja\") ou o nome da rede.", "Deixe as pílulas num GrupoDeRedesSociais, centralizadas embaixo de um título curto.", "Use a cor oficial só no ícone; o texto fica em --foreground."]}
@@ -272,7 +272,7 @@ export function SecaoBotaoWhatsApp() {
           [<Mono>rotulo · titulo</Mono>, "O nome lido pelos leitores de tela (com \" (abre em nova aba)\" no fim) e a dica do mouse."],
           [<Mono>fixo</Mono>, "true (padrão): fixo na página, 20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e dos outros flutuantes, 44). false: dentro de uma caixa."],
           [<Mono>.ds-botao-whatsapp (--na-caixa) · __icone · .ds-espaco-botao-whatsapp</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"); HTML pronto em htmlDoBotaoWhatsApp. A classe do rodapé deixa 96 px embaixo do conteúdo, para o botão nunca cobrir o fim da página."],
-          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso de sempre do site Dani Moscatelli, como estava no ar (decisão da dona do produto, 30/11/2026: \"No desktop aprovado a mudança, no mobile deixar como está hj com 390px\"): da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada)."],
+          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso de sempre do site Dani Moscatelli, com o desenho do site: da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada)."],
           [<Mono>href · numero · mensagem · destino · onAcao</Mono>, "O balão todo abre a conversa em nova aba. O nome dele começa pelo que está escrito (título e texto, regra 2.5.3 da WCAG) e termina com destino, lido só pelos leitores de tela (padrão: o rótulo do botão), e \"(abre em nova aba)\". O clique também fecha o aviso."],
           [<Mono>rotuloFechar · onFechar · lembrarFechado · chaveDaSessao</Mono>, "O X (\"Fechar aviso\") fecha; fechado, não volta na mesma sessão (sessionStorage, chave em chaveDaSessao). Desligue lembrarFechado em demonstrações."],
           [<Mono>fixo · compacto · animar</Mono>, "fixo={false}: dentro de uma caixa, ao lado de um BotaoWhatsApp fixo={false}. compacto: o desenho do celular em qualquer largura (demonstrações). animar: entra 0,6 s depois de a página abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com \"menos movimento\"."],
@@ -282,7 +282,7 @@ export function SecaoBotaoWhatsApp() {
       <CodeBlock>{htmlDoBotaoWhatsApp({ numero: "55…", rotulo: "Conversar no WhatsApp" }).replace(/<path d="[^"]+"/, '<path d="…"')}</CodeBlock>
       <CodeBlock>{htmlDoAvisoDoWhatsApp({ numero: "55…", titulo: "…", texto: "…" }).replace(/<svg[^]*?<\/svg>/g, "<svg…/>").replace(/></g, ">\n<")}</CodeBlock>
       <Callout title="Acessibilidade e exceção">
-        Alvo de 56 × 56 px (acima de 44 px), nome em rotulo, anel de foco, cresce 5% no hover e fica parado com &quot;menos movimento&quot;. Na barra fixa do celular, o botão fica acima dela (camada 45). O verde do WhatsApp com o ícone branco é exceção da dona do produto (19/11/2026): o ícone sobre o verde tem 2:1, abaixo dos 3:1 dos elementos gráficos; o nome do botão é o que os leitores de tela leem. Aviso: a ação é um link cujo nome começa pelo texto visível e termina com destino; o X é um botão à parte (&quot;Fechar aviso&quot;), 32 px de desenho e 44 px de toque, alcançável pelo teclado; sem animação com &quot;menos movimento&quot;. O aviso é só um convite: o botão continua na página depois que ele fecha.
+        Alvo de 56 × 56 px (acima de 44 px), nome em rotulo, anel de foco, cresce 5% no hover e fica parado com &quot;menos movimento&quot;. Na barra fixa do celular, o botão fica acima dela (camada 45). O verde do WhatsApp com o ícone branco é uma exceção à paleta do DS: o ícone sobre o verde tem 2:1, abaixo dos 3:1 dos elementos gráficos; o nome do botão é o que os leitores de tela leem. Aviso: a ação é um link cujo nome começa pelo texto visível e termina com destino; o X é um botão à parte (&quot;Fechar aviso&quot;), 32 px de desenho e 44 px de toque, alcançável pelo teclado; sem animação com &quot;menos movimento&quot;. O aviso é só um convite: o botão continua na página depois que ele fecha.
       </Callout>
     </SectionBlock>
   );

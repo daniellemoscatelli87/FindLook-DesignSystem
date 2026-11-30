@@ -71,7 +71,7 @@ export function MiniaturaDoPainel({ titulo, menu, ativo = 0, logo, avatar, aviso
   );
 }
 
-export type IndicadorDaMiniatura = { icone: React.ReactNode; valor: number; rotulo: string; sinal?: "check" | "alta"; /** Aceito por compatibilidade: a miniatura só informa, então o ícone é sempre informativo (regra de 28/11/2026). */ tom?: "marca" | "neutro" };
+export type IndicadorDaMiniatura = { icone: React.ReactNode; valor: number; rotulo: string; sinal?: "check" | "alta"; /** Aceito por compatibilidade: a miniatura só informa, então o ícone é sempre informativo. */ tom?: "marca" | "neutro" };
 
 export function IndicadoresDaMiniatura({ itens, className }: { itens: IndicadorDaMiniatura[]; className?: string }) {
   return (

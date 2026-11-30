@@ -7,9 +7,9 @@ import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 import { Callout, DataTable, Mono } from "./Guidance";
 
 /**
- * Documentação do MenuDaConta (28/11/2026): o menu do perfil que abre do avatar no cabeçalho do painel.
+ * Documentação do MenuDaConta: o menu do perfil que abre do avatar no cabeçalho do painel.
  * O mesmo arquivo nos dois DS (Dani Moscatelli e FindLook). Segue o padrão de documentação de componente do DS
- * (SectionBlock, 29/11/2026): quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações,
+ * (SectionBlock): quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações,
  * estados, props, acessibilidade, como usar e faça/não faça.
  */
 
@@ -122,7 +122,7 @@ export function MenuDaContaDocs() {
           <li>{t("The cut e-mail stays whole in the page for screen readers; name and e-mail have translate=\"no\".", "O e-mail cortado continua inteiro na página para o leitor de tela; nome e e-mail têm translate=\"no\".")}</li>
           <li>{t("Keyboard: Enter or Space opens, the arrows, Home and End move between actions, Esc closes. After a tap or click the trigger is not left marked; with the keyboard, focus returns with the ring (WCAG 2.4.7).", "Teclado: Enter ou Espaço abre, as setas, Home e End passam pelas ações, Esc fecha. Depois de tocar, o gatilho não fica marcado; pelo teclado, o foco volta com o anel (WCAG 2.4.7).")}</li>
           <li>{t("The trigger's name for screen readers is hidden text that includes the visible name (WCAG 2.5.3).", "O nome do gatilho para o leitor de tela é um texto escondido que inclui o nome visível (WCAG 2.5.3).")}</li>
-          <li>{t("Actions are 28 px tall, as in the panel: above the 24 px of WCAG 2.5.8 and below the 44 px phone rule; kept so as not to change the DropdownMenu, and taken to the product owner.", "As ações têm 28 px de altura, como no painel: acima dos 24 px da WCAG 2.5.8 e abaixo dos 44 px da regra do celular; mantido para não mudar o DropdownMenu, e levado à dona do produto.")}</li>
+          <li>{t("Actions are 28 px tall, as in the panel: above the 24 px of WCAG 2.5.8 and below the 44 px phone rule; kept so as not to change the DropdownMenu.", "As ações têm 28 px de altura, como no painel: acima dos 24 px da WCAG 2.5.8 e abaixo dos 44 px da regra do celular; mantido para não mudar o DropdownMenu.")}</li>
           <li>{t("The iPhone's automatic links can't be reproduced in a desktop browser: the protection was checked in the code and in Chrome, not on an iPhone.", "Os links automáticos do iPhone não aparecem no navegador do computador: a proteção foi conferida no código e no Chrome, não num iPhone.")}</li>
         </ul>
       </Callout>

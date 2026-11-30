@@ -19,7 +19,7 @@ import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
 import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 import { SecaoItemMarcavel } from "./shared/PecasDoProdutoDocs";
 
-/* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão (27/11/2026). */
+/* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão. */
 
 /* Exemplo do CampoDeEndereco sem chamar serviço nenhum: uma lista de exemplo filtrada, com uma espera de 400 ms para
    mostrar o "Procurando…". No produto, passe a busca de verdade (por exemplo, buscaNoPhoton()). */
@@ -74,7 +74,7 @@ function CamposShowcaseBase() {
       <section id="campo-padrao" className="scroll-mt-32 space-y-6">
         <SectionHeader
           title="Campo (o campo padrão)"
-          description="Um campo só para todo o produto (decisão de 27/11/2026): rótulo visível em cima, ajuda embaixo e, com erro, a mensagem com ícone no lugar da ajuda. O CampoDoCadastro do cadastro do lojista é este mesmo componente. 44 px de altura no toque, 40 px no computador."
+          description="Um campo só para todo o produto: rótulo visível em cima, ajuda embaixo e, com erro, a mensagem com ícone no lugar da ajuda. O CampoDoCadastro do cadastro do lojista é este mesmo componente. 44 px de altura no toque, 40 px no computador."
         />
         <Panel className="p-6 sm:p-8">
           <GradeDeCampos>
@@ -181,7 +181,7 @@ function CamposShowcaseBase() {
       </section>
 
       <section id="calendario" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Seletor de data (Calendar)" description="O mês para escolher uma data num campo. Com mouse, dias de 32 px; no toque, dias de 40 px com área de toque de 44 px, para o mês inteiro caber em 304 px e entrar num card de celular a partir de 320 px. O dia escolhido fica no rosa de selecionado e hoje tem contorno. Desde 28/11/2026, usa o react-day-picker 9, que funciona com React 16.8 a 19 (o produto usa o 19) e traz as datas em português; não é preciso instalar o date-fns." />
+        <SectionHeader title="Seletor de data (Calendar)" description="O mês para escolher uma data num campo. Com mouse, dias de 32 px; no toque, dias de 40 px com área de toque de 44 px, para o mês inteiro caber em 304 px e entrar num card de celular a partir de 320 px. O dia escolhido fica no rosa de selecionado e hoje tem contorno. Usa o react-day-picker 9, que funciona com React 16.8 a 19 (o produto usa o 19) e traz as datas em português; não é preciso instalar o date-fns." />
         <Panel className="p-6 sm:p-8">
           <div className="mx-auto w-full rounded-xl border border-border bg-card sm:w-fit">
             <Calendar mode="single" selected={data} onSelect={setData} defaultMonth={new Date(2026, 10, 1)} />
@@ -200,7 +200,7 @@ function CamposShowcaseBase() {
   );
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function CamposShowcase() {
   return (
     <>

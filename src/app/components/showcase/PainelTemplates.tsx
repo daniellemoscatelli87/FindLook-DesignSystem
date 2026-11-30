@@ -115,7 +115,7 @@ export function MolduraDoPainel({ children, endereco = "Painel da loja · FindLo
   );
 }
 
-/** Logo do painel: fica na barra superior, à esquerda, como no site do design system (23/11/2026). */
+/** Logo do painel: fica na barra superior, à esquerda, como no site do design system. */
 function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`flex h-9 shrink-0 items-center ${className}`}>
@@ -295,7 +295,7 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
     <Navegar.Provider value={ir}>
       <MenuLateralProvider chave="findlook-ds:painel-da-loja:menu-recolhido">
       <MolduraDoPainel endereco={`Painel da loja · ${titulos[pagina]}`}>
-        {/* Moldura igual à do site do design system (decisão da dona do produto, 23/11/2026): barra superior branca de ponta
+        {/* Moldura igual à do site do design system: barra superior branca de ponta
             a ponta, com o logo à esquerda e busca, sino e perfil à direita; embaixo, o menu lateral branco (≡ Menu no topo)
             e o conteúdo sobre o fundo --graphite-50 (bg-muted). */}
         <div className="@container/painel relative flex h-[min(780px,85vh)] min-h-[560px] flex-col overflow-hidden bg-background">

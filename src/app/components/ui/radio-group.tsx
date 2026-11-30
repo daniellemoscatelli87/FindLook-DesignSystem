@@ -19,7 +19,7 @@ function RadioGroup({
   );
 }
 
-/** Opção de rádio: desenho de 20 px; no toque, área clicável de 44 × 44 px em volta, sem mudar o desenho (27/11/2026). */
+/** Opção de rádio: desenho de 20 px; no toque, área clicável de 44 × 44 px em volta, sem mudar o desenho. */
 function RadioGroupItem({
   className,
   ...props

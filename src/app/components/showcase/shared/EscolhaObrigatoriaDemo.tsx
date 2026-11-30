@@ -5,7 +5,7 @@ import { MensagemDeErro } from "../../ui/campo";
 import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "../../ui/cartao-de-escolha";
 
 /**
- * Demonstração: cartões de escolha obrigatórios num formulário (28/11/2026). Enviar sem escolher mostra o erro abaixo
+ * Demonstração: cartões de escolha obrigatórios num formulário. Enviar sem escolher mostra o erro abaixo
  * da pergunta e leva o foco ao grupo; os cartões continuam do mesmo tamanho (antes, no celular, o grupo sumia).
  */
 export function EscolhaObrigatoriaDemo({ pergunta, opcoes }: { pergunta: string; opcoes: { valor: string; titulo: string; descricao: string; icone: React.ReactNode }[] }) {

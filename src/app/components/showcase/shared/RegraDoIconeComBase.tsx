@@ -8,10 +8,10 @@ import { SectionBlock } from "./SectionBlock";
 import { Callout, DataTable, Mono } from "./Guidance";
 
 /**
- * Documentação do IconeComBase, com a regra dos três estados (decisão da dona do produto, 28/11/2026): o tom sai do
+ * Documentação do IconeComBase, com a regra dos três estados: o tom sai do
  * que o componente faz. Arquivo igual nos dois DS (Dani Moscatelli e FindLook); cada DS passa as medidas e o contraste
  * dele. Usado em Templates › Ícone com base (DM) e em Ícones › Base do ícone (FindLook). Segue o padrão de
- * documentação de componente do DS (SectionBlock, 29/11/2026): a regra é a parte "Estados".
+ * documentação de componente do DS (SectionBlock): a regra é a parte "Estados".
  */
 
 /** Subtítulo dentro de um bloco de componente (o mesmo estilo do "Como usar" do SectionBlock). */
@@ -60,8 +60,8 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
       id={id}
       titulo={t("Icon with base", "Ícone com base")}
       quando={t(
-        "Use it for an icon on a base (a card's icon, a list row's icon, an empty state). It has three states, chosen by what the component does, never by taste (owner's decision, 28/11/2026): disabled (grey icon on a grey base), informative (coloured icon on a light grey base) and clickable (coloured icon on a light coloured base). Don't use it for a small icon next to text (16 to 20 px): that one has no base and takes the colour of its context.",
-        "Use para um ícone sobre uma base (o ícone de um card, de uma linha de lista, de um estado vazio). Ele tem três estados, escolhidos pelo que o componente faz, nunca por gosto (decisão da dona do produto, 28/11/2026): desabilitado (ícone cinza na base cinza), informativo (ícone colorido na base cinza clara) e clicável (ícone colorido na base colorida clara). Não use para um ícone pequeno ao lado do texto (16 a 20 px): esse fica sem base, na cor do contexto.",
+        "Use it for an icon on a base (a card's icon, a list row's icon, an empty state). It has three states, chosen by what the component does, never by taste: disabled (grey icon on a grey base), informative (coloured icon on a light grey base) and clickable (coloured icon on a light coloured base). Don't use it for a small icon next to text (16 to 20 px): that one has no base and takes the colour of its context.",
+        "Use para um ícone sobre uma base (o ícone de um card, de uma linha de lista, de um estado vazio). Ele tem três estados, escolhidos pelo que o componente faz, nunca por gosto: desabilitado (ícone cinza na base cinza), informativo (ícone colorido na base cinza clara) e clicável (ícone colorido na base colorida clara). Não use para um ícone pequeno ao lado do texto (16 a 20 px): esse fica sem base, na cor do contexto.",
       )}
       arquivo="ui/painel-dados.tsx"
       nomes={["IconeComBase", "resolverTomDoIcone", "tomSemClique"]}

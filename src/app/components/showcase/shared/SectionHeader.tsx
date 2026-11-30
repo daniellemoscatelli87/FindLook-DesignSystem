@@ -2,7 +2,7 @@ import React from "react";
 
 const display = "font-[family-name:var(--font-display)]";
 
-/** Título de seção das páginas do DS: um estilo só, com a fonte de títulos (decisão de 18/11/2026). */
+/** Título de seção das páginas do DS: um estilo só, com a fonte de títulos. */
 export function SectionHeader({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mb-8">

@@ -5,9 +5,9 @@ import { Callout, DataTable, Mono } from "./Guidance";
 import { BeneficiosDosDoisLados, type LadoDosBeneficios } from "../../ui/beneficios-dos-dois-lados";
 
 /*
- * Documentação do BeneficiosDosDoisLados (28/11/2026). Arquivo igual nos dois DS: cada página passa o próprio exemplo
+ * Documentação do BeneficiosDosDoisLados. Arquivo igual nos dois DS: cada página passa o próprio exemplo
  * (no Dani Moscatelli, o conteúdo real do Projeto Piloto; no FindLook, um exemplo fictício, identificado como tal).
- * Segue o padrão de documentação de componente do DS (SectionBlock, 29/11/2026).
+ * Segue o padrão de documentação de componente do DS (SectionBlock).
  */
 
 /** Subtítulo dentro de um bloco de componente (o mesmo estilo do "Como usar" do SectionBlock). */

@@ -5,7 +5,7 @@ import { AlertCircle, CheckCircle2, Info, XCircle } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Alerta (padrão de todos os alertas, decisão da dona do produto de 23/11/2026)
+ * Alerta (padrão de todos os alertas)
  *
  * Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do
  * estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base
@@ -14,11 +14,11 @@ import { cn } from "./utils";
  * <AlertDescription>. Para pedir uma ação de quem lê, use o AlertaComAcao.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  *
- * Alerta só com descrição (sem AlertTitle, 27/11/2026): a frase é a informação principal, então fica na cor do texto
+ * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor do texto
  * principal (--foreground), ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
  * equilibrada (text-pretty). É automático: basta não usar o AlertTitle.
  * Texto de apoio sobre os fundos coloridos (info, sucesso, aviso, erro): --muted-foreground com 15% de --foreground,
- * para passar de 4,5:1 também no fundo rosado do erro (27/11/2026). No alerta neutro continua --muted-foreground.
+ * para passar de 4,5:1 também no fundo rosado do erro. No alerta neutro continua --muted-foreground.
  */
 const alertVariants = cva(
   [
@@ -49,13 +49,13 @@ const alertVariants = cva(
 );
 
 /**
- * tom (27/11/2026, mesma API do DS Dani Moscatelli): neutro, info, sucesso, aviso e erro, ligados à variante e ao ícone de
+ * tom (mesma API do DS Dani Moscatelli): neutro, info, sucesso, aviso e erro, ligados à variante e ao ícone de
  * cada estado, que o Alert põe sozinho como primeiro filho. Com tom, não ponha outro svg; `icone` troca o ícone
  * (ou `icone={false}` tira). Sem tom, continua como antes: variant + o svg filho.
  */
 type TomDoAlerta = "neutro" | "info" | "sucesso" | "aviso" | "erro";
 const VARIANTE_DO_TOM = { neutro: "default", info: "info", sucesso: "success", aviso: "warning", erro: "error" } as const;
-// Ícones de estado (27/11/2026, iguais nos dois DS e no AlertaComAcao, EstadoFinal e Conversa): aviso = AlertCircle
+// Ícones de estado (iguais nos dois DS e no AlertaComAcao, EstadoFinal e Conversa): aviso = AlertCircle
 // ("!" no círculo, atenção), erro = XCircle ("X" no círculo, algo falhou). O triângulo não é usado para estado.
 const ICONE_DO_TOM = { neutro: Info, info: Info, sucesso: CheckCircle2, aviso: AlertCircle, erro: XCircle } as const;
 

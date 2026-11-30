@@ -28,7 +28,7 @@ import { ChipFiltravel } from "../ui/chip-filtravel";
 import { navegarPara } from "./shared/VejaEm";
 
 /*
- * Demonstração do cadastro do lojista em 5 etapas (pedido da dona do produto, 27/11/2026): cada etapa combina
+ * Demonstração do cadastro do lojista em 5 etapas: cada etapa combina
  * componentes do design system. Só apresentação: nada é gravado, a consulta do CEP é simulada e planos e preços
  * são exemplos (R$ 00,00). As regras de negócio (planos, preços, CNPJ, pagamento) ficam no produto.
  */
@@ -172,7 +172,7 @@ function Grupo({ titulo, descricao, children }: { titulo: string; descricao?: st
   );
 }
 
-/* Chip filtrável: o ChipFiltravel do DS (ui/chip-filtravel, 27/11/2026). */
+/* Chip filtrável: o ChipFiltravel do DS (ui/chip-filtravel). */
 const Chip = ChipFiltravel;
 
 /* ── Demonstração ── */
@@ -503,7 +503,7 @@ export function CadastroEmEtapasDemo() {
                         onValueChange={(v) => mudar("plano", v)}
                         className="block"
                       >
-                        {/* Cards lado a lado com a mesma altura (GradeDeCards, regra de 27/11/2026); o card selecionado
+                        {/* Cards lado a lado com a mesma altura (GradeDeCards); o card selecionado
                             (borda de 2 px e BrilhoDeSelecionado) funciona dentro da grade sem overflow-hidden. */}
                         <GradeDeCards className="gap-5 @min-[48rem]/planos:grid-cols-3">
                         {plans.map((p, i) => {
@@ -749,7 +749,7 @@ const COMBINACOES: { etapa: string; titulo: string; formula: string; pecas: Peca
 
 export function CombinacoesDoCadastro() {
   return (
-    // GradeDeCards do DS (27/11/2026): lado a lado com a mesma altura; se o conteúdo for muito diferente, vira lista
+    // GradeDeCards do DS: lado a lado com a mesma altura; se o conteúdo for muito diferente, vira lista
     <div className="min-w-0">
       <GradeDeCards role="list" colunas={{ base: 1, md: 2, xl: 3 }} className="gap-3">
         {COMBINACOES.map((c) => (

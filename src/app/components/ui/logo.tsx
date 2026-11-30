@@ -15,8 +15,8 @@ import { cn } from "./utils";
  * Tamanho pela altura (className; padrão h-10). Não recolorir, esticar nem aplicar sombra (Marca › Regras).
  * Acessibilidade: com `rotulo`, o SVG é uma imagem com nome; sem rotulo, é decorativo (o link em volta tem o nome).
  * A mais no FindLook: `href` (e `comoLink`, para o Link do Next.js) põe o logo num link de 44 px de toque, com o nome
- * "FindLook, página inicial" (ou `rotulo`). Mesma API do Logo do DS Dani Moscatelli. fill-rule evenodd por padrão
- * (27/11/2026), igual nos dois DS; os furos das letras saem iguais aos dos arquivos oficiais de src/imports/svg/.
+ * "FindLook, página inicial" (ou `rotulo`). Mesma API do Logo do DS Dani Moscatelli. fill-rule evenodd por padrão,
+ * igual nos dois DS; os furos das letras saem iguais aos dos arquivos oficiais de src/imports/svg/.
  */
 export type LogoProps = Omit<React.SVGProps<SVGSVGElement>, "children"> & {
   variante?: "horizontal" | "simbolo";

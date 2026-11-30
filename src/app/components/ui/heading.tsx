@@ -5,7 +5,7 @@ import { cn } from "./utils";
  * Heading com destaque
  *
  * Padrão do hero do site do estúdio: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave
- * no tom forte do lenço (--primary-destaque, pink-500 #FC0256: só texto grande, 3,98:1 sobre branco; decisão de 25/11/2026). Escreva o destaque entre dois asteriscos:
+ * no tom forte do lenço (--primary-destaque, pink-500 #FC0256: só texto grande, 3,98:1 sobre branco). Escreva o destaque entre dois asteriscos:
  *   <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading>
  * Regras: um destaque por título, de uma a três palavras, nunca o título inteiro.
  */

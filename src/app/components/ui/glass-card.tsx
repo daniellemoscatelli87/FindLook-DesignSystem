@@ -70,7 +70,7 @@ const finishes: Record<Exclude<GlassFinish, "padrao">, { blur: string; clara: Re
     // reflexo diagonal
     extra: "after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.45)_45%,rgba(255,255,255,0.08)_52%,transparent_60%)] dark:after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.18)_45%,rgba(255,255,255,0.03)_52%,transparent_60%)] data-[tone=escura]:after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.14)_45%,rgba(255,255,255,0.03)_52%,transparent_60%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35),0_8px_32px_rgba(0,0,0,0.10)]",
   },
-  // Vidro do painel (tema escuro): o mesmo do painel conceitual da página de lojistas (13/11/2026).
+  // Vidro do painel (tema escuro): o mesmo do painel conceitual da página de lojistas.
   painel: {
     blur: "backdrop-blur-[8px]",
     clara: { leve: "bg-white/40 dark:bg-white/8", media: "bg-white/55 dark:bg-white/12", forte: "bg-white/70 dark:bg-white/16" },

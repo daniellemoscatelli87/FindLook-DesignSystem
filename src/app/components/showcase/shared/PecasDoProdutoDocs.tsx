@@ -19,7 +19,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { CabecalhoDoSite } from "../../ui/cabecalho-do-site";
 
 /*
- * Documentação das peças que o produto FindLook ainda fazia à mão (28/11/2026), igual nos dois design systems:
+ * Documentação das peças que o produto FindLook ainda fazia à mão, igual nos dois design systems:
  * ListaDePassos (e NumeroDoPasso), SeletorDeEtapa, ItemMarcavel, GradeDeMiniaturas, BarrasOrdenadas com link por linha,
  * TabelaAdaptavel com linhaAtual e ImageUpload ocupado e com iniciais. Cada página monta a seção que lhe cabe.
  * Todos os dados são de exemplo.
@@ -534,7 +534,7 @@ export function SecaoJanelasECabecalho() {
     <section id="janelas-e-cabecalho" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Janela, busca de comandos e cabeçalho sem itens"
-        quando="Ajustes de 28/11/2026: o X de fechar das janelas com 44 px de área no toque; a busca de comandos com o título dentro da janela e as props de busca do Command; o cabeçalho do site sem itens, sem o botão Menu no celular."
+        quando="O X de fechar das janelas tem 44 px de área no toque; a busca de comandos tem o título dentro da janela e as props de busca do Command; o cabeçalho do site sem itens não tem o botão Menu no celular."
         arquivo="ui/dialog.tsx · ui/command.tsx · ui/cabecalho-do-site.tsx"
         nomes={["DialogContent (fechar)", "CommandDialog (filter, shouldFilter, loop, value, onValueChange)", "CabecalhoDoSite (itens vazios)"]}
       />

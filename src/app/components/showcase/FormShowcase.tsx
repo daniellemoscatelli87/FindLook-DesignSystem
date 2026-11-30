@@ -101,7 +101,7 @@ function FormShowcaseBase() {
 
       {/* ── BUTTONS ── */}
       <section id="buttons">
-        <SectionHeader title={t("Buttons", "Botões")} description={t("Button hierarchy: primary filled in pink for the one main action; secondary with an outline for the other actions (a single variant, owner's decision of 28/11/2026: use variant=\"secondary\"; variant=\"outline\" is the same button, kept as an alias); ghost for tertiary actions; link for low-emphasis navigation. The Pink outline is for a secondary action that needs brand emphasis.", "Hierarquia de botões: principal preenchido em pink para a única ação principal; secundário de contorno para as outras ações (uma variante só, decisão da dona do produto de 28/11/2026: use variant=\"secondary\"; variant=\"outline\" é o mesmo botão, mantido como apelido); ghost para ações terciárias; link para navegação de baixa ênfase. O contorno pink fica para uma ação secundária que pede destaque da marca.")} />
+        <SectionHeader title={t("Buttons", "Botões")} description={t("Button hierarchy: primary filled in pink for the one main action; secondary with an outline for the other actions (a single variant: use variant=\"secondary\"; variant=\"outline\" is the same button, kept as an alias); ghost for tertiary actions; link for low-emphasis navigation. The Pink outline is for a secondary action that needs brand emphasis.", "Hierarquia de botões: principal preenchido em pink para a única ação principal; secundário de contorno para as outras ações (uma variante só: use variant=\"secondary\"; variant=\"outline\" é o mesmo botão, mantido como apelido); ghost para ações terciárias; link para navegação de baixa ênfase. O contorno pink fica para uma ação secundária que pede destaque da marca.")} />
 
         <SubSection title={t("Variants", "Variantes")}>
           <ShowcaseCard>
@@ -122,8 +122,8 @@ function FormShowcaseBase() {
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "Two different states that never share a look (owner's decision, 28/11/2026). Disabled means the action is not available right now (something is missing, or there is no permission): grey background, no colour, no click. Loading means the action was accepted and is working: the button keeps its own colour, slightly faded (80%), with the spinner before the text; it is marked aria-busy, takes no clicks and keeps its width. With reduced motion the spinner stops and the text still says it is loading.",
-                "Dois estados diferentes, que nunca têm a mesma cara (decisão da dona do produto, 28/11/2026). Desabilitado quer dizer que a ação não está disponível agora (falta preencher algo ou não há permissão): fundo cinza, sem cor, sem clique. Carregando quer dizer que a ação foi aceita e está trabalhando: o botão mantém a própria cor, um pouco esmaecido (80%), com o giro antes do texto; fica marcado como ocupado (aria-busy), não recebe clique e não muda de largura. Com \"menos movimento\", o giro fica parado e o texto continua dizendo que está carregando.",
+                "Two different states that never share a look. Disabled means the action is not available right now (something is missing, or there is no permission): grey background, no colour, no click. Loading means the action was accepted and is working: the button keeps its own colour, slightly faded (80%), with the spinner before the text; it is marked aria-busy, takes no clicks and keeps its width. With reduced motion the spinner stops and the text still says it is loading.",
+                "Dois estados diferentes, que nunca têm a mesma cara. Desabilitado quer dizer que a ação não está disponível agora (falta preencher algo ou não há permissão): fundo cinza, sem cor, sem clique. Carregando quer dizer que a ação foi aceita e está trabalhando: o botão mantém a própria cor, um pouco esmaecido (80%), com o giro antes do texto; fica marcado como ocupado (aria-busy), não recebe clique e não muda de largura. Com \"menos movimento\", o giro fica parado e o texto continua dizendo que está carregando.",
               )}
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -168,7 +168,7 @@ function FormShowcaseBase() {
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
-              variant="suave" (29/11/2026, a mesma variante do DS Dani Moscatelli, "Opção B" da dona do produto): fundo rosa clarinho (--primary-muted, pink-100) com o texto no pink de texto (--primary-text, pink-600), sem borda. Para uma ação de importância secundária que ainda pede cor, como o botão do Campo com botão. Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.
+              variant="suave" (a mesma variante do DS Dani Moscatelli): fundo rosa clarinho (--primary-muted, pink-100) com o texto no pink de texto (--primary-text, pink-600), sem borda. Para uma ação de importância secundária que ainda pede cor, como o botão do Campo com botão. Nunca para a ação principal da página: essa é o botão cheio. Hover um passo mais forte; desabilitado e carregando seguem as regras de todos os botões.
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
               <div>
@@ -253,7 +253,7 @@ function FormShowcaseBase() {
 
         <SubSection title={t("Forma: pílula como padrão, quadrado como exceção rara", "Forma: pílula como padrão, quadrado como exceção rara")}>
           <ShowcaseCard>
-            <p className="mb-4 max-w-2xl text-body-sm text-muted-foreground">{t("Decisão da dona do produto (28/11/2026), igual nos dois design systems: \"Pílula como padrão em ambos os projetos\". Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.", "Decisão da dona do produto (28/11/2026), igual nos dois design systems: \"Pílula como padrão em ambos os projetos\". Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.")}</p>
+            <p className="mb-4 max-w-2xl text-body-sm text-muted-foreground">{t("Igual nos dois design systems: a pílula é a forma padrão. Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.", "Igual nos dois design systems: a pílula é a forma padrão. Todo botão é pílula, em qualquer variante e tamanho, e o botão só de ícone é um círculo; os componentes que desenham botões (janelas, calendário, paginação, botões do alerta, controle segmentado) seguem a mesma regra. forma=\"quadrado\" (cantos de 12 px) é exceção rara: um botão colado a um campo ou dentro de uma barra de ferramentas de cantos retos. size=\"icon\" tem 40 px com mouse e 44 px no toque; size=\"icon-lg\" tem 44 px sempre. Todo botão tem 44 px de altura no celular (abaixo de 640 px) e em telas de toque.")}</p>
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
               <Button variant="secondary">{t("Secondary", "Secundário")}</Button>
@@ -285,7 +285,7 @@ function FormShowcaseBase() {
 
       {/* ── UM BOTÃO PRINCIPAL POR ÁREA VISÍVEL ── */}
       <section id="botao-principal">
-        <SectionHeader title="Um botão principal por área visível" description="Regra da dona do produto (23/11/2026): numa tela ou região visível, no máximo um botão principal preenchido. A ação principal da página fica com ele; o resto usa o botão secundário (contorno) ou um botão link, para ações de pouca ênfase. Banners e cards promocionais usam o secundário ou um link com seta." />
+        <SectionHeader title="Um botão principal por área visível" description="Numa tela ou região visível, no máximo um botão principal preenchido. A ação principal da página fica com ele; o resto usa o botão secundário (contorno) ou um botão link, para ações de pouca ênfase. Banners e cards promocionais usam o secundário ou um link com seta." />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
             { certo: true, rotulo: "Faça: um principal, banner com secundário" },
@@ -696,7 +696,7 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
     tokens: [
       { name: "--input",            description: t("Outline of fields, outline buttons and chips (at least 3:1)", "Contorno de campos, botões de contorno e chips (pelo menos 3:1)"), light: "var(--graphite-400)",         dark: "var(--graphite-500)", isColor: true },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(25,25,28,0.60)", isColor: true },
-      { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input; 28/11/2026)"), light: "#FFFFFF", dark: "rgba(25,25,28,0.60)", isColor: true },
+      { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(25,25,28,0.60)", isColor: true },
       { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(25,25,28,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(25,25,28,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
@@ -708,7 +708,7 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
     group: t("Shape", "Forma"),
     tokens: [
       { name: "--radius-sm", description: t("Small inputs / badges", "Inputs pequenos / badges"),     light: "calc(0.75rem - 4px)" },
-      { name: "--radius-md", description: t("Campos de texto (botões são pílula desde 28/11/2026)", "Campos de texto (botões são pílula desde 28/11/2026)"),      light: "0.75rem" },
+      { name: "--radius-md", description: t("Campos de texto (botões são pílula)", "Campos de texto (botões são pílula)"),      light: "0.75rem" },
       { name: "--radius-lg", description: t("Large controls", "Controles grandes"),            light: "calc(0.75rem + 4px)" },
     ],
   },
@@ -723,7 +723,7 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 ];
 }
 
-/* Peças de 28/11/2026 (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+/* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
 export function FormShowcase() {
   return (
     <>

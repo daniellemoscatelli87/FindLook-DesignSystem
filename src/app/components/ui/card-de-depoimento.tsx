@@ -6,7 +6,7 @@ import { Avaliacao } from "./avaliacao";
 /**
  * CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma)
  *
- * O cartão padrão de depoimento nos dois design systems (decisão da dona do produto, 28/11/2026): o ícone de aspas, o
+ * O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o
  * depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como
  * "Recomendação no LinkedIn"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas
  * de apresentação; no FindLook, o feedback de quem usou a plataforma, com o perfil ("Cliente" ou "Loja parceira"), a
@@ -68,7 +68,7 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, child
           {origem && <span className="ds-card-depoimento__origem">{origem}</span>}
           {perfil && (
             <span className="ds-card-depoimento__perfil">
-              {/* Quem escreveu é uma categoria, não um estado: etiqueta de tema (29/11/2026). */}
+              {/* Quem escreveu é uma categoria, não um estado: etiqueta de tema. */}
               <span className="ds-etiqueta-tema">{SELO_DO_PERFIL[perfil]}</span>
             </span>
           )}

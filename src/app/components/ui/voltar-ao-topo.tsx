@@ -10,7 +10,7 @@ import { Dica } from "./tooltip";
  *
  * Botão redondo de 48 px, secundário (superfície branca, borda, seta na cor de texto da marca e a sombra dos elementos
  * que flutuam, --shadow-lg), que aparece quando a pessoa chega ao fim da página e a leva de volta ao topo. É secundário
- * de propósito (27/11/2026): ao lado da barra de ação do celular, que é preenchida, só a ação principal fica cheia.
+ * de propósito: ao lado da barra de ação do celular, que é preenchida, só a ação principal fica cheia.
  * Fica fixo no canto inferior direito. Quando a página tem a BarraFixaDoCelular, ele sobe sozinho para ficar logo
  * acima dela (12 px de folga, contando a área segura do aparelho), sem cobrir o botão; a barra também reserva o espaço
  * dos dois no fim da página. Com "menos movimento", a volta é instantânea. Ao voltar, o foco vai para o elemento de

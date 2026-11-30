@@ -11,7 +11,7 @@ export function navegarPara(secao: string, ancora?: string) {
  * Aviso de conteúdo que mudou de lugar: o assunto agora fica centralizado em outra página
  * (por exemplo, tudo sobre cards fica em Cards). Mostra o motivo e um botão para ir até lá.
  *
- * Mesmo alinhamento do AlertaComAcao (27/11/2026). Celular: o ícone fica na linha do título, centralizado com ele, e o
+ * Mesmo alinhamento do AlertaComAcao. Celular: o ícone fica na linha do título, centralizado com ele, e o
  * texto e o botão começam na mesma borda esquerda (a do ícone): uma borda só. Do 640 px em diante: ícone numa coluna,
  * título e texto na coluna do texto e o botão à direita, centralizado na altura do bloco.
  */

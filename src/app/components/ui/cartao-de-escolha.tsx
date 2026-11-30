@@ -11,7 +11,7 @@ import { IconeComBase } from "./painel-dados";
 /**
  * Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções
  * grandes, com ícone, título e uma linha de explicação, como "Como você vai usar a FindLook?" no cadastro
- * (proposta de 27/11/2026, tirada do cadastro do produto, que montava o cartão à mão).
+ * (proposta, tirada do cadastro do produto, que montava o cartão à mão).
  *
  * Quando usar: 2 a 4 opções que mudam o caminho da pessoa e precisam de uma frase de explicação. Para opções curtas
  * (uma ou duas palavras), use o Controle segmentado; para listas longas, o Select; para várias escolhas ao mesmo tempo,
@@ -20,7 +20,7 @@ import { IconeComBase } from "./painel-dados";
  * Aparência (a do card selecionável do design system, Cards › Estados): card branco com borda de 2 px; selecionado,
  * a borda fica na primária com o brilho animado (BrilhoDeSelecionado; parado com "menos movimento") e o rádio à
  * direita fica marcado. Não selecionado: borda neutra, que escurece no hover, e rádio vazio. O card nunca fica rosa por
- * inteiro: a seleção aparece na borda e no rádio, nunca só na cor. O ícone segue a regra dos três estados (28/11/2026):
+ * inteiro: a seleção aparece na borda e no rádio, nunca só na cor. O ícone segue a regra dos três estados:
  * o cartão se toca, então fica no tom clicável (colorido na base colorida), escolhido ou não; desabilitado, no tom
  * desabilitado.
  *
@@ -52,7 +52,7 @@ function GrupoDeCartoesDeEscolha({ value, defaultValue, onValueChange, colunas =
   };
   return (
     <ValorDoGrupo.Provider value={valor}>
-      {/* Sem consulta de contêiner (28/11/2026): o grupo dentro de um <fieldset> sumia (0 × 0 px) no Chromium do celular
+      {/* Sem consulta de contêiner: o grupo dentro de um <fieldset> sumia (0 × 0 px) no Chromium do celular
           depois de um envio com erro, até alguma classe mudar. As duas colunas agora saem da própria grade: cada coluna
           tem no mínimo 13,625 rem (a metade de 28 rem menos o espaço entre elas) e no máximo metade da largura. */}
       <div className="min-w-0">

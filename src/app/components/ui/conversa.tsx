@@ -269,7 +269,7 @@ export type CampoDeMensagemProps = {
   /** Algo pronto para enviar sem texto (por exemplo, uma foto escolhida). */
   podeEnviarSemTexto?: boolean;
   /**
-   * Prévia das fotos escolhidas (28/11/2026): miniaturas acima do campo, cada uma com o botão de remover, e o texto ao
+   * Prévia das fotos escolhidas: miniaturas acima do campo, cada uma com o botão de remover, e o texto ao
    * lado (`tituloDasFotos`, `descricaoDasFotos`). Com fotos, o enviar fica livre mesmo sem texto.
    */
   fotos?: FotoDoCampo[];
@@ -282,7 +282,7 @@ export type CampoDeMensagemProps = {
 };
 
 /**
- * Campo de mensagem: anexar (clipe), texto e enviar, todos com 44 px. Repassa a ref para o campo de texto (28/11/2026),
+ * Campo de mensagem: anexar (clipe), texto e enviar, todos com 44 px. Repassa a ref para o campo de texto,
  * para quem usa devolver o foco ao campo depois de enviar, escolher ou tirar uma foto; ao remover uma foto da prévia,
  * o foco volta sozinho ao campo. Movimento: a faixa das fotos desliza de baixo e cada miniatura aparece com uma
  * pequena escala; com "menos movimento", só aparecem.
@@ -357,7 +357,7 @@ export const CampoDeMensagem = React.forwardRef<HTMLInputElement, CampoDeMensage
           maxLength={2000}
           className="h-11 min-w-0 flex-1 rounded-full bg-background px-4 text-body"
         />
-        {/* Enviando: o Button carregando (28/11/2026), na cor do botão e um pouco esmaecido, com o giro no lugar do ícone; o cinza fica só para "ainda não dá para enviar". */}
+        {/* Enviando: o Button carregando, na cor do botão e um pouco esmaecido, com o giro no lugar do ícone; o cinza fica só para "ainda não dá para enviar". */}
         <Button type="submit" size="icon" className="size-11 shrink-0 rounded-full transition-transform active:scale-95 motion-reduce:active:scale-100 [&_svg[data-giro]]:!size-5" aria-label={rotuloEnviar} disabled={!ocupado && !pode} carregando={ocupado}>
           <SendHorizontal aria-hidden className="size-5" />
         </Button>

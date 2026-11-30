@@ -71,7 +71,7 @@ function TemplateLabel({ icon: Icon, label }: { icon: React.ElementType; label: 
 /* Wraps each template in a browser-chrome frame */
 function TemplateFrame({ children, className = "", url = "Painel da loja · FindLook" }: { children: React.ReactNode; className?: string; url?: string }) {
   const embutido = React.useContext(PainelEmbutido);
-  // Dentro do protótipo do painel (Opção A, 23/11/2026): sem moldura nem card em volta; a página monta o próprio
+  // Dentro do protótipo do painel: sem moldura nem card em volta; a página monta o próprio
   // cabeçalho (fora de card) e os cards com cabeçalho de ícone.
   if (embutido) return <div className={className}>{children}</div>;
   return (
@@ -172,7 +172,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
     </div>
   );
 
-  // Opção A (decisão da dona do produto, 23/11/2026): título, descrição e abas fora de qualquer card, no fundo da
+  // Título, descrição e abas fora de qualquer card, no fundo da
   // página; embaixo, o conteúdo da aba em cards brancos com cabeçalho de ícone, um card por assunto.
   const rotulo = (id: string, texto: string) => <label htmlFor={`${pre}-${id}`} className="block text-label font-medium text-foreground mb-1">{texto}</label>;
   return (
@@ -282,7 +282,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
 
           {activeTab === "aparencia" && (
             <CardComCabecalho nivel={3} icone={<Sun />} titulo="Tema do painel" descricao="Escolha como o painel aparece para você.">
-              {/* Cartões de escolha do DS (rádio de verdade), no lugar dos botões feitos à mão (27/11/2026) */}
+              {/* Cartões de escolha do DS (rádio de verdade), no lugar dos botões feitos à mão */}
               <GrupoDeCartoesDeEscolha
                 aria-label="Tema do painel"
                 colunas={2}
@@ -353,7 +353,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
    3. Entrar e criar conta (loja parceira)
 ───────────────────────────────────────────── */
 function AuthTemplate() {
-  // MolduraDeConta, Campo, SegmentedControl e EstadoFinal do DS (27/11/2026): o template é feito só de componentes.
+  // MolduraDeConta, Campo, SegmentedControl e EstadoFinal do DS: o template é feito só de componentes.
   const uid = useId();
   const pre = `auth${uid.replace(/:/g, "")}`;
   const [tab, setTab] = useState<"entrar" | "criar">("entrar");
@@ -494,7 +494,7 @@ function TeamTemplate() {
     setConvidando(false);
   };
 
-  // Opção A (23/11/2026): cabeçalho da página fora do card; convite e lista em cards com cabeçalho de ícone.
+  // Cabeçalho da página fora do card; convite e lista em cards com cabeçalho de ícone.
   return (
     <TemplateFrame url="Painel da loja · Equipe">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
@@ -803,7 +803,7 @@ function InboxTemplate() {
                       <p className="text-caption text-muted-foreground leading-tight line-clamp-2">{n.texto}</p>
                       <span className="text-caption text-muted-foreground">{n.quando}</span>
                     </div>
-                    {/* Coluna própria para o ponto de não lida: o texto nunca passa por baixo dele (regra de 24/11/2026). */}
+                    {/* Coluna própria para o ponto de não lida: o texto nunca passa por baixo dele. */}
                     <span aria-hidden className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${!n.lida ? "bg-primary" : ""}`} />
                   </button>
                 </li>
@@ -929,7 +929,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 
   return (
     <TemplateFrame>
-      {/* Opção A (23/11/2026): título, descrição e a escolha mensal/anual fora de card; os planos são os cards. */}
+      {/* Título, descrição e a escolha mensal/anual fora de card; os planos são os cards. */}
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
@@ -1028,7 +1028,7 @@ function ContactTemplate() {
     setSent(true);
   };
 
-  // Opção A (23/11/2026): cabeçalho fora do card; mensagem, canais e guias em cards com cabeçalho de ícone.
+  // Cabeçalho fora do card; mensagem, canais e guias em cards com cabeçalho de ícone.
   return (
     <TemplateFrame url="Painel da loja · Suporte">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
@@ -1179,7 +1179,7 @@ function ContactTemplate() {
 /* ─────────────────────────────────────────────
    Main export
 ───────────────────────────────────────────── */
-/* Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo (27/11/2026). */
+/* Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. */
 function DemoBotoesFlutuantes() {
   const { t } = useI18n();
   const rolagem = useRef<HTMLDivElement>(null);
@@ -1239,7 +1239,7 @@ export function TemplatesShowcase() {
         <LandingTemplate />
       </section>
 
-      {/* 9 — Botões flutuantes (padrão de 16/11/2026) */}
+      {/* 9 — Botões flutuantes (padrão) */}
       <section id="template-flutuantes" className="space-y-5">
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Floating buttons", "Botões flutuantes")}</h2>
@@ -1864,7 +1864,7 @@ function LandingTemplate() {
                       <div className={`h-9 w-9 rounded-md flex items-center justify-center ${ch.iconBg}`}>
                         <Icon aria-hidden className="h-5 w-5" />
                       </div>
-                      {/* Prazo embaixo do texto, na mesma borda do título (27/11/2026) */}
+                      {/* Prazo embaixo do texto, na mesma borda do título */}
                       <div>
                         <div className="text-body-sm font-bold text-foreground mb-1">{ch.label}</div>
                         <div className="text-caption text-muted-foreground">{ch.value}</div>
@@ -2045,7 +2045,7 @@ function LandingTemplate() {
           <div className="max-w-2xl mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
               <MarcaFindLook />
-              {/* Celular: links em 2 colunas iguais, com 44 px de toque; do 640 px em diante, numa linha (27/11/2026) */}
+              {/* Celular: links em 2 colunas iguais, com 44 px de toque; do 640 px em diante, numa linha */}
               <div className="grid w-full grid-cols-2 gap-x-4 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
                 {["Para quem procura", "Para lojas", "Planos", "Ajuda", "Contato"].map(l => (
                   <button key={l} type="button" className={`inline-flex min-h-10 items-center text-left text-label text-muted-foreground hover:text-foreground transition-colors rounded-sm toque:min-h-11 ${foco}`}>{l}</button>

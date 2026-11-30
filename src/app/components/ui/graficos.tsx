@@ -14,13 +14,13 @@ import { GraficoDeRosca } from "./graficos-inteligencia";
  * (--mapa-1 a --mapa-5 = tons 7, 6, 4, 2 e 1 da paleta, do cinza ao rosa; sem valor, --mapa-vazio; borda --mapa-borda;
  * escolhida, contorno --mapa-escolhida de 7 unidades), com legenda, marcadores opcionais e escolha de uma região por
  * clique ou toque. As formas vêm de quem usa. faixaDoMapa(n, maximo) diz a faixa de um valor (para a lista ao lado).
- * Desde 28/11/2026: `faixas` fixas (0–25, 26–75…) com a legenda em lista (LegendaDoMapa, também avulsa), `etiquetas`
+ * `faixas` fixas (0–25, 26–75…) com a legenda em lista (LegendaDoMapa, também avulsa), `etiquetas`
  * (o número de cada região numa pílula e o "+N" no vermelho da marca), `semDado` (cor de quem está fora dos dados) e a
  * escolhida desenhada por último. corDoMapa(n, maximo, faixas) dá a cor de um valor. BarrasHorizontais: `href` ou
  * `onClick` por linha (a linha inteira vira link ou botão).
  *
- * Regras (método de dataviz do DS): cor por token da paleta da FindLook (--chart-1 a --chart-7; decisão da dona do
- * produto, 21/11/2026), fixa por categoria e em ordem de importância: o principal no tom 1, as outras séries pelos tons
+ * Regras (método de dataviz do DS): cor por token da paleta da FindLook (--chart-1 a --chart-7),
+ * fixa por categoria e em ordem de importância: o principal no tom 1, as outras séries pelos tons
  * de coresPorImportancia (graficos-paleta.ts: em sequência), contexto (referência, comparação secundária) nos tons 6 e 7 e
  * "Outros" em --chart-neutral; nunca mais de 2 tons intensos (1 e 2) no mesmo gráfico;
  * 2 px de espaço entre as partes; valor sempre escrito (legenda ou fim da barra), então a cor nunca é a única pista;
@@ -44,7 +44,7 @@ function useMontado() {
 }
 
 /* ── Rosca ───────────────────────────────────────────────────────
-   Desde 19/11/2026 a rosca do DS é a redesenhada (GraficoDeRosca, em graficos-inteligencia.tsx):
+   A rosca do DS é a redesenhada (GraficoDeRosca, em graficos-inteligencia.tsx):
    anel fino, tons por importância (coresPorImportancia) da maior para a menor parte, "Outros" em cinza
    e por último, percentual escrito junto de cada parte. Esta função mantém a mesma assinatura para quem
    já usa <Rosca> (a Central de Inteligência do produto); a cor de cada parte vem da paleta, não de `cor`. */
@@ -85,7 +85,7 @@ type LinhaDeBarra = {
   partes: ParteDoGrafico[];
   /** Valor escrito no fim da linha (por exemplo, "14 lojas" ou "88%"). */
   texto: string;
-  /** A linha inteira leva a outra tela (28/11/2026): vira link, com o nome "rótulo, texto". */
+  /** A linha inteira leva a outra tela: vira link, com o nome "rótulo, texto". */
   href?: string;
   /** Ou faz uma ação nesta tela: a linha inteira vira botão. */
   onClick?: () => void;
@@ -177,7 +177,7 @@ function BarrasHorizontais({
 /* ── Mapa coroplético ────────────────────────────────────────── */
 type RegiaoDoMapa = { nome: string; d: string; cx?: number; cy?: number };
 
-/** Faixa fixa do mapa (28/11/2026): até quanto vai e o texto da legenda ("26 – 75 lojas"). Use Infinity na última. */
+/** Faixa fixa do mapa: até quanto vai e o texto da legenda ("26 – 75 lojas"). Use Infinity na última. */
 type FaixaDoMapa = { ate: number; rotulo: string };
 
 /** O número escrito sobre uma região: a pílula com o valor e, opcional, o "+N" no vermelho da marca ao lado. */
@@ -188,7 +188,7 @@ const ESCALA_DO_MAPA = ["var(--mapa-1)", "var(--mapa-2)", "var(--mapa-3)", "var(
 /** Faixa (0 a 4) de um valor: divide de 0 ao máximo em 5 partes iguais; -1 quando não há valor. */
 export const faixaDoMapa = (n: number, maximo: number) => (n <= 0 ? -1 : Math.min(ESCALA_DO_MAPA.length - 1, Math.floor((n / Math.max(1, maximo)) * ESCALA_DO_MAPA.length)));
 /**
- * Cor de um valor (28/11/2026): com `faixas`, a primeira faixa em que o valor cabe (a 1ª faixa no --mapa-1, a 5ª no
+ * Cor de um valor: com `faixas`, a primeira faixa em que o valor cabe (a 1ª faixa no --mapa-1, a 5ª no
  * --mapa-5; até 5 faixas); sem, as 5 partes iguais de 0 ao máximo. Sem valor (0), --mapa-vazio. Serve também para o
  * ponto de cor de uma lista ao lado do mapa.
  */
@@ -255,12 +255,12 @@ function MapaCoropletico({
   nomesCurtos?: Record<string, string>;
   /** Textos das pontas da legenda contínua (sem `faixas`). */
   legenda?: [string, string];
-  /** Faixas fixas (28/11/2026), da menor para a maior, até 5: a cor segue a faixa e a legenda vira lista. */
+  /** Faixas fixas, da menor para a maior, até 5: a cor segue a faixa e a legenda vira lista. */
   faixas?: FaixaDoMapa[];
   /** Mostra a legenda embaixo do mapa (padrão: sim). Use false para pôr a LegendaDoMapa em outro lugar. */
   mostrarLegenda?: boolean;
   /**
-   * Número escrito sobre cada região (28/11/2026; usam cx e cy): a pílula com o valor e o "+N" opcional ao lado, no
+   * Número escrito sobre cada região (usam cx e cy): a pílula com o valor e o "+N" opcional ao lado, no
    * vermelho da marca. Devolva null para não escrever nada na região. Na escolhida, a pílula fica grafite.
    */
   etiquetas?: (nome: string, valor: number) => EtiquetaDaRegiao | null | undefined;
@@ -271,10 +271,10 @@ function MapaCoropletico({
   const montado = useMontado();
   const maximo = Math.max(1, ...valores.values());
   // O marcador (ponto e etiqueta) foi desenhado para o mapa de Curitiba (1027 de largura); em mapas menores, encolhe na
-  // mesma proporção, para a etiqueta nunca ficar maior que a região (27/11/2026).
+  // mesma proporção, para a etiqueta nunca ficar maior que a região.
   const larguraDoMapa = Number(viewBox.trim().split(/[\s,]+/)[2]) || 1027;
   const k = Math.min(1, larguraDoMapa / 1027);
-  // A escolhida é desenhada por último, para o contorno ficar por cima das vizinhas (28/11/2026).
+  // A escolhida é desenhada por último, para o contorno ficar por cima das vizinhas.
   const emOrdem = escolhida ? [...regioes.filter((r) => r.nome !== escolhida), ...regioes.filter((r) => r.nome === escolhida)] : regioes;
   const cor = (nome: string) => (!valores.has(nome) && semDado ? semDado : corDoMapa(valores.get(nome) ?? 0, maximo, faixas));
   return (

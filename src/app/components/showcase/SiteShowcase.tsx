@@ -18,7 +18,7 @@ import { Button } from "../ui/button";
 import { Heading } from "../ui/heading";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 
-/* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes (27/11/2026). */
+/* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes. */
 
 const itens: ItemDoCabecalho[] = [
   { id: "como-funciona", rotulo: "Como funciona", href: "#site-cabecalho" },
@@ -77,7 +77,7 @@ export function SiteShowcase() {
             [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). No FindLook, telaLarga: lg (1024 px) ou xl (1280 px)."],
             [<Mono>superficie</Mono>, "\"escura\" na página do lojista (logo da versão sobre grafite)."],
             [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e, no FindLook, comoLink (Next.js)."],
-            [<Mono>logo</Mono>, "Logo no celular (28/11/2026, padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Header e menus › Logo no celular."],
+            [<Mono>logo</Mono>, "Logo no celular (padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Header e menus › Logo no celular."],
           ]}
         />
         <DoDont
@@ -133,7 +133,7 @@ export function SiteShowcase() {
           title="Página de erro (404)"
           description="A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). No FindLook: a ilustração 404 da Nyx, o título e Voltar ao início, começando à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px)."
         />
-        <Callout title="Regra (decisão da dona do produto, 28/11/2026)">
+        <Callout title="Regra">
           Link quebrado ou incompleto = página 404 padrão; nunca mostrar formulário com botão desativado e aviso, nem uma página ou variante "link incompleto".
         </Callout>
         <PaginaAbaixoDoCabecalho />
