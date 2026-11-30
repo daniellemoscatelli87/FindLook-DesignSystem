@@ -243,22 +243,26 @@ const CLASSE_DA_LINHA = "min-h-12 gap-3 px-2 py-2 data-[selected=true]:bg-muted"
 
 /**
  * Grupo de resultados: o título é um rótulo em maiúsculas com espaçamento entre letras (o mesmo dos cabeçalhos de tabela
- * do DS), com a quantidade ao lado. Ele fica preso no topo da lista enquanto os resultados do grupo rolam, com o fundo
+ * do DS), com a quantidade entre parênteses ao lado. Ele fica preso no topo da lista enquanto os resultados do grupo rolam, com o fundo
  * da janela, para a pessoa sempre saber em que grupo está. overflow-visible: sem isso o título não fica preso.
  */
 const CLASSE_DO_GRUPO = [
   "overflow-visible p-0",
   "[&_[cmdk-group-heading]]:sticky [&_[cmdk-group-heading]]:top-0 [&_[cmdk-group-heading]]:z-10 [&_[cmdk-group-heading]]:bg-popover",
-  "[&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-baseline [&_[cmdk-group-heading]]:gap-2",
   "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-4 [&_[cmdk-group-heading]]:pb-2",
   "[&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:leading-4 [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.06em] [&_[cmdk-group-heading]]:text-muted-foreground",
 ].join(" ");
 
-/** Título do grupo: o nome e, ao lado, quantos resultados ele tem. */
-const tituloDoGrupo = (nome: string, quantidade: number) => (
+/**
+ * Título do grupo: o nome e, entre parênteses, quantos resultados ele tem ("Seções (6)"). Para leitores de tela, a
+ * palavra "resultados" completa o número ("Seções (6 resultados)").
+ */
+const tituloDoGrupo = (nome: string, quantidade: number, palavra: string) => (
   <>
-    <span>{nome}</span>{" "}
-    <span data-quantidade className="font-medium tabular-nums">{quantidade}</span>
+    {nome}{" "}
+    <span data-quantidade className="font-medium tabular-nums">
+      ({quantidade}<span className="sr-only"> {palavra}</span>)
+    </span>
   </>
 );
 
@@ -505,6 +509,7 @@ export function BuscaDoSite({
   };
 
   const total = semConsulta ? paginas.length : resultados.length;
+  const palavraResultados = (n: number) => (n === 1 ? t("result", "resultado") : t("results", "resultados"));
 
   const linha = (e: Entrada, r?: Resultado) => {
     const pista = r?.pista && (r.pista.tipo === "descricao" ? trecho(r.pista.texto, r.pista.faixas) : curta(r.pista));
@@ -589,7 +594,7 @@ export function BuscaDoSite({
           <CommandList className="max-h-[min(60vh,28rem)] scroll-pt-10 scroll-pb-2 px-2 pt-0 pb-2">
             {semConsulta ? (
               paginasPorGrupo.map(([grupo, itens], i) => (
-                <CommandGroup key={grupo} heading={tituloDoGrupo(grupo, itens.length)} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
+                <CommandGroup key={grupo} heading={tituloDoGrupo(grupo, itens.length, palavraResultados(itens.length))} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
                   {itens.map((e) => linha(e))}
                 </CommandGroup>
               ))
@@ -609,7 +614,7 @@ export function BuscaDoSite({
               </>
             ) : (
               grupos.map((g, i) => (
-                <CommandGroup key={g.tipo} heading={tituloDoGrupo(nomeDoGrupo[g.tipo], g.itens.length)} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
+                <CommandGroup key={g.tipo} heading={tituloDoGrupo(nomeDoGrupo[g.tipo], g.itens.length, palavraResultados(g.itens.length))} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
                   {g.itens.map((r) => linha(r.entrada, r))}
                 </CommandGroup>
               ))
