@@ -17,7 +17,7 @@ import { useOrientacaoDoCard } from "./grade-de-cards";
  * acessível (aria-pressed); estoque sempre com ícone + texto, nunca só cor.
  *
  * Sempre presentes: estoque com quantidade e "Atualizado há …", acima do divisor; abaixo dele, só a ação.
- * Nome da peça em até duas linhas, com reticências.
+ * Nome da peça inteiro, quebrando a linha (30/11/2026: sem reticências nem o title do navegador).
  * Escassez: `quantidade <= estoque.poucasAte` (padrão 3) mostra a tag na primária ("Só 2 restantes" /
  * "Última peça") e a contagem na primária. Esgotada (0): imagem e textos em preto e branco, só o favorito
  * e o botão coloridos, botão "Avise-me" com sino.
@@ -124,7 +124,8 @@ export function ProductCard({
         <div className={cn("flex min-w-0 flex-1 flex-col", compacto || horizontal ? "gap-2" : "gap-3", esgotado && "grayscale")}>
           <div>
             {horizontal && tagEstoque && <div className="mb-2">{tagEstoque}</div>}
-            <h3 className={cn("line-clamp-2 font-semibold tracking-[-0.01em] text-foreground", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }} title={nome}>{nome}</h3>
+            {/* Nome inteiro, quebrando a linha (30/11/2026): cortar com reticências escondia o resto num title do navegador. */}
+            <h3 className={cn("font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
             <p className="mt-1 truncate text-body-sm text-muted-foreground">{loja}{estilo ? ` · ${estilo}` : ""}</p>
           </div>
           <div>

@@ -5,6 +5,7 @@ import {
   Image, LayoutTemplate, Link as LinkIcon, Check,
 } from "lucide-react";
 import { useI18n, type Bi } from "../../i18n";
+import { Dica } from "../ui/tooltip";
 import { withHighlight } from "@/app/components/ui/heading";
 
 export type Navigate = (id: string, anchor?: string) => void;
@@ -89,22 +90,17 @@ export function CopyLinkButton({ id }: { id: string }) {
     setTimeout(() => setCopied(false), 1400);
   };
   return (
-    <span className="relative inline-flex group/link">
+    // Dica do DS (30/11/2026): o nome do botão e o "Copiado" no mesmo balão branco com seta de todo o DS.
+    <Dica texto={copied ? t("Copied", "Copiado") : t("Copy link", "Copiar link")} aberto={copied || undefined} lado="bottom">
       <button
         type="button"
         onClick={copy}
-        aria-label={t("Copy link", "Copiar link")}
+        aria-label={copied ? t("Copied", "Copiado") : t("Copy link", "Copiar link")}
         className="h-7 w-7 rounded-[var(--radius)] inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <LinkIcon className="h-3.5 w-3.5" />}
       </button>
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-caption font-medium text-background opacity-0 group-hover/link:opacity-100 group-focus-within/link:opacity-100 transition-opacity z-10"
-      >
-        {copied ? t("Copied", "Copiado") : t("Copy link", "Copiar link")}
-      </span>
-    </span>
+    </Dica>
   );
 }
 

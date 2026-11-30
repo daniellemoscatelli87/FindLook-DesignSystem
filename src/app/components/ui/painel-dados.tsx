@@ -4,7 +4,8 @@ import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Info, X, AlertCircle } from "lucide-react";
 import { cn } from "./utils";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Dica } from "./tooltip";
+import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "./dica-de-grafico";
 import { Progress } from "./progress";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
 
@@ -96,15 +97,15 @@ function Variacao({ valor, comparacao, className }: { valor: number; comparacao?
   );
 }
 
-/* ── Explicação acessível (toque, teclado e mouse) ───────────── */
+/* ── Explicação acessível (toque, teclado e mouse): a Dica longa do DS ── */
 function Explicacao({ termo, children }: { termo: string; children: React.ReactNode }) {
+  // Dica longa do DS (30/11/2026, padrão único de balões): abre no mouse, no foco e no toque, branca com borda e seta.
   return (
-    <Popover>
-      <PopoverTrigger data-alvo-compacto aria-label={`O que é ${termo}?`} className={cn("relative inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground after:absolute after:-inset-2.5 after:content-['']", foco)}>
+    <Dica variante="longa" texto={children}>
+      <button type="button" data-alvo-compacto aria-label={`O que é ${termo}?`} className={cn("relative inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground after:absolute after:-inset-2.5 after:content-['']", foco)}>
         <Info aria-hidden className="h-3.5 w-3.5" />
-      </PopoverTrigger>
-      <PopoverContent className="w-64 text-body-sm leading-relaxed">{children}</PopoverContent>
-    </Popover>
+      </button>
+    </Dica>
   );
 }
 
@@ -244,8 +245,8 @@ function GraficoDeDesempenho({ dados, chaveX, series, visiveisIniciais, altura =
             <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} tickFormatter={(v: number) => formatarNumero(v)} width={52} domain={[0, (max: number) => Math.max(1, Math.ceil(max * 1.18))]} allowDecimals={false} />
             <ReTooltip
               cursor={{ stroke: "var(--border)" }}
-              contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12, color: "var(--popover-foreground)" }}
-              formatter={(v: number, nome: string) => [formatarNumero(v), series.find(s => s.chave === nome)?.rotulo ?? nome]}
+              {...propsDaDicaDeGrafico}
+              content={<ConteudoDaDicaDeGrafico formatar={(v) => formatarNumero(Number(v))} nomes={Object.fromEntries(series.map(s => [s.chave, s.rotulo]))} />}
             />
             {series.filter(s => visiveis.includes(s.chave)).map(s => (
               <Area key={s.chave} type="monotone" dataKey={s.chave} stroke={s.cor} strokeWidth={2.5} fill={`url(#${idBase}-${s.chave})`} isAnimationActive={false} />

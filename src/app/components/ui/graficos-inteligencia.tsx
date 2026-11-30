@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Info, Lightbulb } from "lucide-react";
 import { cn } from "./utils";
+import { DicaDeGrafico, DicasDoGrafico } from "./dica-de-grafico";
 import { TOTAL_DE_TONS, TOM_NEUTRO, tonsPorImportancia, tomDosOutros, tonsDeContexto } from "./graficos-paleta";
 
 
@@ -592,6 +593,7 @@ export function MapaDeCalorPorRegiao({ regioes, colunas, linhas, destaque, rotul
   const resumo = `${rotulo}: ${[...regioes].sort((a, b) => b.valor - a.valor).map(x => `${x.rotulo} ${formatar(x.valor)}`).join(", ")}.`;
   return (
     <div className={cn("space-y-3", className)}>
+      <DicasDoGrafico />
       <div
         role="img"
         aria-label={resumo}
@@ -604,7 +606,7 @@ export function MapaDeCalorPorRegiao({ regioes, colunas, linhas, destaque, rotul
           return (
             <motion.div
               key={x.id}
-              title={`${x.rotulo}: ${formatar(x.valor)}`}
+              data-dica={`${x.rotulo}: ${formatar(x.valor)}`} data-dica-cor={e.cor}
               className="group flex min-w-0 flex-col gap-1"
               style={{ gridColumn: `${x.coluna} / span ${x.largura ?? 1}`, gridRow: `${x.linha} / span ${x.altura ?? 1}` }}
               initial={menos ? false : { opacity: 0, scale: 0.96 }}
@@ -766,6 +768,15 @@ export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = t
     const px = e.clientX - caixa.left;
     setIndice(Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (w || 1)) * (n - 1)))));
   };
+  // No toque, o balão abre ao tocar no período e fecha ao tocar fora do gráfico (30/11/2026); Esc também fecha.
+  React.useEffect(() => {
+    if (indice == null) return;
+    const fora = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setIndice(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setIndice(null); };
+    document.addEventListener("pointerdown", fora);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", fora); document.removeEventListener("keydown", esc); };
+  }, [indice, ref]);
 
   return (
     <div ref={ref} className={cn("relative w-full", className)}>
@@ -810,21 +821,22 @@ export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = t
               {series.map((s, si) => <circle key={s.rotulo} cx={x(indice)} cy={y(s.valores[indice] ?? 0)} r={4} fill="var(--card)" stroke={cores[si]} strokeWidth={2} />)}
             </g>
           )}
-          <rect x={m.l} y={m.t} width={w} height={h} fill="transparent" onPointerMove={aoMover} onPointerLeave={() => setIndice(null)} />
+          <rect x={m.l} y={m.t} width={w} height={h} fill="transparent" onPointerMove={aoMover} onPointerDown={aoMover} onPointerLeave={e => { if (e.pointerType === "mouse") setIndice(null); }} />
         </svg>
       )}
-      {indice != null && largura > 0 && (
-        <div aria-hidden className="pointer-events-none absolute top-0 z-10 rounded-md border border-border bg-card px-2 py-1 text-label shadow-md"
-          style={{ left: Math.min(Math.max(0, x(indice) - 70), largura - 150), width: 140 }}>
-          <p className="mb-1 font-semibold text-foreground">{rotulosX[indice]}</p>
-          {series.map((s, si) => (
-            <p key={s.rotulo} className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="flex min-w-0 items-center gap-1"><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: cores[si] }} /><span className="truncate">{s.rotulo}</span></span>
-              <span className="tabular-nums text-foreground">{formatar(s.valores[indice] ?? 0)}</span>
-            </p>
-          ))}
-        </div>
-      )}
+      {indice != null && largura > 0 && (() => {
+        // Balão do DS (DicaDeGrafico) acima do ponto mais alto do período, com a seta no período; perto das bordas, o
+        // balão desliza para dentro e a seta continua no ponto.
+        const px = x(indice), meia = 80;
+        const centro = Math.min(Math.max(px, meia), Math.max(meia, largura - meia));
+        const topo = Math.min(...series.map(s => y(s.valores[indice] ?? 0)));
+        return (
+          <div aria-hidden className="pointer-events-none absolute z-10" style={{ left: centro, top: topo, transform: "translate(-50%, calc(-100% - 12px))" }}>
+            <DicaDeGrafico titulo={rotulosX[indice]} deslocamentoDaSeta={px - centro}
+              linhas={series.map((s, si) => ({ rotulo: s.rotulo, valor: formatar(s.valores[indice] ?? 0), cor: cores[si] }))} />
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -943,6 +955,7 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
   const resumo = `${rotulo}: ${lista.map(i => `${i.rotulo} ${pct(i.valor)}`).join(", ")}.`;
   return (
     <div className={cn("@container", className)}>
+      <DicasDoGrafico />
       <div className="flex flex-col gap-4 @min-[36rem]:flex-row @min-[36rem]:items-start">
         <div ref={ref} role="img" aria-label={resumo} className="relative w-full min-w-0 @min-[36rem]:flex-[1.4]" style={{ height: altura }} onMouseLeave={() => setAtivo(null)}>
           {rets.map((r, i) => {
@@ -950,7 +963,7 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
             return (
               <motion.div
                 key={item.rotulo}
-                title={`${item.rotulo}: ${pct(item.valor)}`}
+                data-dica={`${item.rotulo}: ${pct(item.valor)}`} data-dica-cor={cores[i]}
                 className="absolute"
                 style={{ left: r.x + 1, top: r.y + 1, width: Math.max(0, r.w - 2), height: Math.max(0, r.h - 2) }}
                 onMouseEnter={() => setAtivo(i)}
@@ -1066,6 +1079,7 @@ export function GraficoDeBolhas({ itens, eixoX, eixoY, rotuloTamanho, formatarTa
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
             <text x={m.l} y={10} className="fill-muted-foreground text-caption font-semibold">{eixoY.rotulo} ↑</text>
             {my.map(v => (
               <g key={"y" + v}>
@@ -1082,8 +1096,7 @@ export function GraficoDeBolhas({ itens, eixoX, eixoY, rotuloTamanho, formatarTa
               const cx = X(b.x), cy = Y(b.y), r = R(b.tamanho);
               const direita = cx + r + 6 + larguraTexto(b.rotulo, 11) < m.l + w + m.r;
               return (
-                <g key={b.rotulo} className="group">
-                  <title>{`${b.rotulo}: ${eixoX.rotulo} ${fx(b.x)}, ${eixoY.rotulo} ${fy(b.y)}, ${rotuloTamanho} ${formatarTamanho(b.tamanho)}`}</title>
+                <g key={b.rotulo} className="group" data-dica={`${b.rotulo}: ${eixoX.rotulo} ${fx(b.x)}, ${eixoY.rotulo} ${fy(b.y)}, ${rotuloTamanho} ${formatarTamanho(b.tamanho)}`}>
                   <motion.circle cx={cx} cy={cy} r={r} fill={cor} fillOpacity={b.destaque ? 0.22 : 0.28} stroke={cor} strokeWidth={1.5}
                     className="transition-[fill-opacity] duration-200 group-hover:[fill-opacity:0.45] motion-reduce:transition-none"
                     initial={menos ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
@@ -1135,6 +1148,7 @@ export function MapaDeCalorMatricial({ linhas, colunas, valores, rotuloLinhas = 
   const valorAlvo = valores[alvo[0]]?.[alvo[1]];
   return (
     <div className={cn("space-y-3", className)}>
+      <DicasDoGrafico />
       <table className="w-full table-fixed border-separate border-spacing-[3px] text-body-sm">
         <caption className="sr-only">{rotulo}</caption>
         <thead>
@@ -1152,7 +1166,7 @@ export function MapaDeCalorMatricial({ linhas, colunas, valores, rotuloLinhas = 
                 const e = ESCALA_SEQUENCIAL[faixa(v, min, max)]!;
                 const marcado = alvo[0] === li && alvo[1] === ci;
                 return (
-                  <motion.td key={c} title={`${l}, ${c}: ${formatar(v)}`}
+                  <motion.td key={c} data-dica={`${l}, ${c}: ${formatar(v)}`} data-dica-cor={e.cor}
                     className={cn("h-10 rounded-sm transition-[filter] duration-200 hover:brightness-95 motion-reduce:transition-none", marcado && "outline outline-2 outline-offset-1 outline-foreground")}
                     style={{ background: e.cor }}
                     initial={menos ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: menos ? 0 : 0.02 * (li * colunas.length + ci) }}>

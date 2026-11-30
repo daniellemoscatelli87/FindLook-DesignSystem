@@ -25,6 +25,7 @@ import {
   XAxis, YAxis, CartesianGrid,
   ResponsiveContainer, Tooltip as ReTooltip,
 } from "recharts";
+import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
 import { useI18n } from "../../i18n";
 import { PrototipoDoPainel, PainelEmbutido } from "./PainelTemplates";
 import { Switch } from "../ui/switch";
@@ -47,6 +48,7 @@ import { ListaDeVantagens } from "../ui/lista-de-vantagens";
 import { LinkDeTexto } from "../ui/links";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
+import { Dica } from "../ui/tooltip";
 import { plans, pricingFeatures } from "./shared/planos";
 
 type L = { en: string; pt: string };
@@ -637,9 +639,11 @@ function TeamTemplate() {
                           <option value="estoquista">Estoquista</option>
                         </select>
                       ) : (
-                        <span title={papeis[m.papel].desc} className={`inline-flex items-center px-2 py-1 rounded-full border text-caption font-semibold ${papeis[m.papel].cor}`}>
-                          {papeis[m.papel].rotulo}
-                        </span>
+                        <Dica variante="longa" texto={papeis[m.papel].desc}>
+                          <span tabIndex={0} className={`inline-flex items-center px-2 py-1 rounded-full border text-caption font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${papeis[m.papel].cor}`}>
+                            {papeis[m.papel].rotulo}
+                          </span>
+                        </Dica>
                       )}
                     </td>
                     <td className="hidden @2xl:table-cell px-2 py-3">
@@ -1543,7 +1547,7 @@ function LandingTemplate() {
                         </linearGradient>
                       </defs>
                       <XAxis dataKey="m" tick={{ fontSize: 8, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                      <ReTooltip formatter={(v: number) => [v, "Visualizações"]} contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 10, color: "var(--popover-foreground)" }} />
+                      <ReTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />
                       <Area type="monotone" dataKey="v" name="Visualizações" stroke="var(--primary)" strokeWidth={2} fill="url(#lRevGrad)" dot={false} />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -1644,7 +1648,7 @@ function LandingTemplate() {
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                     <XAxis dataKey="m" tick={{ fontSize: 9, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fontSize: 9, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                    <ReTooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 10, color: "var(--popover-foreground)" }} />
+                    <ReTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />
                     <Bar dataKey="v" name="Buscas compatíveis" fill="var(--primary)" radius={[4, 4, 0, 0]} opacity={0.9} />
                   </ReBarChart>
                 </ResponsiveContainer>

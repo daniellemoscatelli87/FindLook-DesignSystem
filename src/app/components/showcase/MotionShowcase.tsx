@@ -12,6 +12,7 @@ import { Button } from "../ui/button";
 import { ShineBorder, shinePresets, type ShinePreset } from "../ui/shine-border";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { BalaoDaConversa, Conversa, IndicadorDeDigitacao } from "../ui/conversa";
+import { DicaDeAvatar } from "../ui/tooltip";
 
 /* ── Section wrapper ── */
 function Section({ id, title, sub, children }: { id: string; title: string; sub: string; children: React.ReactNode }) {
@@ -1538,11 +1539,11 @@ const avatarRings: AvatarOrbitRingDef[] = [
   },
 ];
 
-type AvatarHoverInfo = { person: AvatarPerson; cx: number; cy: number } | null;
+type AvatarHoverInfo = AvatarPerson | null;
 
-/* AvatarRing — tooltip is NOT rendered here; it lives at canvas level to escape
-   all transform stacking contexts. Scale applied directly on the outer div via
-   whileHover so no inner compositing layer darkens sibling elements. */
+/* AvatarRing — cada avatar é o gatilho da DicaDeAvatar do DS (30/11/2026, tipo 5 do padrão de balões): abre no mouse,
+   no foco do teclado e no toque; enquanto ela está aberta, as órbitas param. O balão fica no fim da página (portal) e
+   acompanha o avatar que cresce (acompanhar). A escala fica no mesmo elemento da rotação, sem camada extra. */
 function AvatarRing({
   ring,
   globalPaused,
@@ -1583,9 +1584,12 @@ function AvatarRing({
         const ly  = Math.sin(rad) * ring.radius;
 
         return (
-          <motion.div
-            key={i}
-            className="absolute cursor-pointer"
+          <DicaDeAvatar key={i} nome={person.name} papel={person.role} foto={person.photo} acompanhar onAbertoChange={(aberto) => onHover(aberto ? person : null)}>
+          <motion.span
+            tabIndex={0}
+            role="img"
+            aria-label={person.name}
+            className="absolute block cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             style={{
               width: person.size,
               height: person.size,
@@ -1597,26 +1601,18 @@ function AvatarRing({
             /* Scale lives here — same element as rotate so they compose cleanly.
                No inner wrapper div → no extra compositing layer → no gray siblings. */
             whileHover={{ scale: 2, zIndex: 50 }}
+            whileFocus={{ scale: 2, zIndex: 50 }}
             transition={{ type: "spring", stiffness: 340, damping: 22 }}
-            onMouseEnter={() => {
-              /* Capture canvas-space position at the moment of pause */
-              const totalRad = (rot.get() + person.angleOffset) * Math.PI / 180;
-              onHover({
-                person,
-                cx: Math.cos(totalRad) * ring.radius,
-                cy: Math.sin(totalRad) * ring.radius,
-              });
-            }}
-            onMouseLeave={() => onHover(null)}
           >
             <img
               src={person.photo}
-              alt={person.name}
+              alt=""
               draggable={false}
               className="w-full h-full rounded-full object-cover select-none"
               style={{ boxShadow: "0 0 0 2px var(--border), var(--shadow-sm)" }}
             />
-          </motion.div>
+          </motion.span>
+          </DicaDeAvatar>
         );
       })}
     </motion.div>
@@ -1663,41 +1659,6 @@ function AvatarOrbitCanvas() {
         />
       ))}
 
-      {/* ── Tooltip rendered at canvas level ──
-          Lives outside every ring's transform stacking context so z-index: 9999
-          actually works. Position derived from canvas-space coordinates captured
-          at hover time. */}
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.person.name}
-            initial={{ opacity: 0, scale: 0.88, y: 4 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.88, y: 4 }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute pointer-events-none"
-            style={{
-              /* Center on the avatar, then lift above 2× expanded size + gap */
-              left: `calc(50% + ${hovered.cx}px)`,
-              top:  `calc(50% + ${hovered.cy}px)`,
-              transform: `translate(-50%, calc(-100% - ${hovered.person.size + 10}px))`,
-              zIndex: 9999,
-            }}
-          >
-            <div
-              className="whitespace-nowrap rounded-sm border border-border bg-popover text-popover-foreground px-3 py-2"
-              style={{ boxShadow: "var(--shadow-md)" }}
-            >
-              <div className="text-label font-bold leading-tight">{hovered.person.name}</div>
-              <div className="text-caption text-muted-foreground leading-tight mt-1">{hovered.person.role}</div>
-            </div>
-            {/* Arrow */}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 overflow-hidden" style={{ width: 12, height: 7 }}>
-              <div className="w-3 h-3 bg-popover border-r border-b border-border rotate-45 mx-auto" style={{ marginTop: -6 }} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -1769,7 +1730,7 @@ function OrbitingCirclesSection() {
           <div className="flex items-center justify-between w-full mb-2">
             <div>
               <div className="text-label font-bold text-foreground">{t("Avatars with tooltip", "Avatares com tooltip")}</div>
-              <div className="text-caption text-muted-foreground">{t("Hover over an avatar to pause and see the name", "Passe o mouse sobre um avatar para pausar e ver o nome")}</div>
+              <div className="text-caption text-muted-foreground">{t("Hover, focus or tap an avatar to pause and see the name and role", "Passe o mouse, foque ou toque num avatar para pausar e ver o nome e o papel")}</div>
             </div>
             <span className="text-caption text-muted-foreground px-2 py-1 rounded-full border border-border bg-muted">{t("hover to pause", "passe o mouse para pausar")}</span>
           </div>
@@ -1959,7 +1920,7 @@ export function WobbleCardConteudo() {
                 <button
                   key={opt.id}
                   onClick={() => setSpotlightId(opt.id)}
-                  title={t(opt.label, opt.labelPt)}
+                  aria-pressed={spotlightId === opt.id}
                   className="flex items-center gap-1 px-2 py-1 rounded-sm text-caption font-semibold transition-all"
                   style={spotlightId === opt.id
                     ? activeStyle

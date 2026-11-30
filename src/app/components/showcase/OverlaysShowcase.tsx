@@ -6,11 +6,9 @@ import {
   ChevronDown, Plus, Minus,
   ShieldCheck, CreditCard, Zap, MessageSquare, Globe,
 } from "lucide-react";
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { useI18n } from "../../i18n";
 import { Breadcrumb as UiBreadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "../ui/breadcrumb";
 import { Pagination as UiPagination, PaginationContent, PaginationItem, PaginationLink, PaginationEllipsis, PaginationStatus } from "../ui/pagination";
-import { Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "../ui/sheet";
 import { Button } from "../ui/button";
 import { House, ShoppingBag, Package, ChartColumn, Store, Users, Plus as PlusIcon, FileSpreadsheet, Camera, UserRound, ArrowLeftRight, LogOut, CalendarCheck, Star, Send, Mail, Smartphone } from "lucide-react";
@@ -27,6 +25,7 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
 import { SectionHeader } from "./shared/SectionHeader";
+import { TooltipsDocs } from "./shared/TooltipsDocs";
 import { Callout } from "./shared/Guidance";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
@@ -132,16 +131,6 @@ function Pagination({ total = 12, current = 4, onChange }: { total?: number; cur
   );
 }
 
-/* ── Tooltip wrapper ── */
-function TooltipDemo({ content, children }: { content: Bi; children: React.ReactNode }) {
-  const { bi } = useI18n();
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent sideOffset={6}>{bi(content)}</TooltipContent>
-    </Tooltip>
-  );
-}
 
 /* ── Drawer ── */
 function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -543,20 +532,8 @@ export function OverlaysShowcase() {
         </SubSection>
       </section>
 
-      {/* ── TOOLTIPS ── */}
-      <section id="tooltips">
-        <SectionHeader title={t("Tooltips", "Tooltips")} description={t("Contextual information on hover for icons and interactive elements.", "Informações contextuais ao passar o mouse sobre ícones e elementos interativos.")} />
-        <SubSection title={t("Tooltip Variants", "Variantes de tooltip")}>
-          <ShowcaseCard>
-            <div className="flex flex-wrap gap-4">
-              <TooltipDemo content={{ en: "View notifications", pt: "Ver notificações" }}><button className="h-10 w-10 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground hover:bg-accent transition-colors"><Bell className="h-4.5 w-4.5" style={{ height: "18px", width: "18px" }} /></button></TooltipDemo>
-              <TooltipDemo content={{ en: "Open settings", pt: "Abrir configurações" }}><button className="h-10 w-10 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground hover:bg-accent transition-colors"><Settings className="h-4.5 w-4.5" style={{ height: "18px", width: "18px" }} /></button></TooltipDemo>
-              <TooltipDemo content={{ en: "Get help and documentation", pt: "Obter ajuda e documentação" }}><button className="h-10 w-10 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground hover:bg-accent transition-colors"><HelpCircle className="h-4.5 w-4.5" style={{ height: "18px", width: "18px" }} /></button></TooltipDemo>
-              <TooltipDemo content={{ en: "Important information about this field", pt: "Informação importante sobre este campo" }}><button className="inline-flex items-center gap-1 text-body-sm text-muted-foreground underline underline-offset-2 decoration-dashed hover:text-foreground transition-colors"><Info className="h-4 w-4" />{t("Learn more", "Saiba mais")}</button></TooltipDemo>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      {/* ── TOOLTIPS: o padrão único dos balões (30/11/2026) ── */}
+      <TooltipsDocs />
 
       {/* ── DROPDOWN ── */}
       <section id="dropdown">
@@ -884,8 +861,8 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
   {
     group: t("Elevation", "Elevação"),
     tokens: [
-      { name: "--shadow-sm", description: t("Tooltip micro-shadow", "Micro-sombra do tooltip"),    light: "0 1px 3px …" },
-      { name: "--shadow-md", description: t("Dropdown / popover", "Dropdown / popover"),      light: "0 4px 12px …" },
+      { name: "--shadow-sm", description: t("Small raised items (thumb of a switch, pills)", "Peças pequenas elevadas (polegar do alternador, pílulas)"),    light: "0 1px 3px …" },
+      { name: "--shadow-md", description: t("Tooltip, dropdown, popover", "Tooltip, dropdown, popover"),      light: "0 4px 12px …" },
       { name: "--shadow-lg", description: t("Dialog / modal", "Diálogo / modal"),          light: "0 8px 24px …" },
       { name: "--shadow-xl", description: t("Full-page overlay", "Overlay de página inteira"),       light: "0 16px 48px …" },
     ],
@@ -899,8 +876,8 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
   {
     group: t("Shape", "Forma"),
     tokens: [
-      { name: "--radius-sm", description: t("Tooltip corner radius", "Raio de canto do tooltip"),  light: "calc(0.75rem - 4px)" },
-      { name: "--radius-md", description: t("Dropdown corner radius", "Raio de canto do dropdown"), light: "0.75rem" },
+      { name: "--radius-sm", description: t("Menu items and small buttons", "Itens de menu e botões pequenos"),  light: "calc(0.75rem - 4px)" },
+      { name: "--radius-md", description: t("Tooltip, dropdown and popover corner radius", "Raio de canto do tooltip, do dropdown e do popover"), light: "0.75rem" },
       { name: "--radius-lg", description: t("Dialog corner radius", "Raio de canto do diálogo"),   light: "calc(0.75rem + 4px)" },
     ],
   },

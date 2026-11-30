@@ -55,7 +55,7 @@ export function MiniaturaDoPainel({ titulo, menu, ativo = 0, logo, avatar, aviso
         <div className="flex">
           <div className="flex w-12 shrink-0 flex-col items-center gap-2 border-r border-border py-4 sm:w-14">
             {menu.map((m, i) => (
-              <span key={m.rotulo} title={m.rotulo} className={cn("flex size-8 items-center justify-center rounded-md [&>svg]:size-4", i === ativo ? "bg-[var(--primary-suave)] text-primary-text" : "text-muted-foreground")}>
+              <span key={m.rotulo} className={cn("flex size-8 items-center justify-center rounded-md [&>svg]:size-4", i === ativo ? "bg-[var(--primary-suave)] text-primary-text" : "text-muted-foreground")}>
                 {m.icone}
               </span>
             ))}

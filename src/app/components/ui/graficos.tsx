@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "./utils";
+import { DicasDoGrafico } from "./dica-de-grafico";
 import { GraficoDeRosca } from "./graficos-inteligencia";
 
 /**
@@ -103,6 +104,7 @@ function BarrasHorizontais({
   const max = maximo ?? Math.max(1, ...linhas.map(total));
   return (
     <figure data-slot="barras-horizontais" className={cn("m-0", className)}>
+      <DicasDoGrafico />
       <ul aria-label={rotulo} className="m-0 list-none space-y-3 p-0">
         {linhas.map((l, i) => {
           const t = total(l);
@@ -117,7 +119,7 @@ function BarrasHorizontais({
                   style={{ width: montado ? `${Math.max(t > 0 ? 3 : 0, (t / max) * 100)}%` : "0%", transitionDelay: `${i * 60}ms` }}
                 >
                   {l.partes.filter((p) => p.valor > 0).map((p) => (
-                    <span key={p.rotulo} className="h-full" style={{ background: p.cor, flexGrow: p.valor, flexBasis: 0 }} title={`${l.rotulo} · ${p.rotulo}: ${fmt.format(p.valor)}${l.partes.length > 1 ? ` (${pct(p.valor, t)}%)` : ""}`} />
+                    <span key={p.rotulo} className="h-full" style={{ background: p.cor, flexGrow: p.valor, flexBasis: 0 }} data-dica={`${l.rotulo} · ${p.rotulo}: ${fmt.format(p.valor)}${l.partes.length > 1 ? ` (${pct(p.valor, t)}%)` : ""}`} data-dica-cor={p.cor} />
                   ))}
                 </span>
               </span>
@@ -192,6 +194,8 @@ function MapaCoropletico({
   return (
     <figure data-slot="mapa-coropletico" className={cn("m-0", className)}>
       <svg viewBox={viewBox} role="img" aria-label={rotulo} className={cn("mx-auto h-auto w-full motion-safe:transition-opacity motion-safe:duration-500", montado ? "opacity-100" : "opacity-0 motion-reduce:opacity-100")}>
+        {/* Dica do DS ao passar o mouse ou tocar numa região ("Mossunguê: 390 lojas"), no lugar do <title> do navegador. */}
+        <DicasDoGrafico emSvg />
         {regioes.map((r) => {
           const n = valores.get(r.nome) ?? 0;
           const ativa = escolhida === r.nome;
@@ -204,9 +208,8 @@ function MapaCoropletico({
               strokeWidth={ativa ? 7 : 2}
               className={cn("transition-[fill,stroke-width] duration-200", onEscolher ? "cursor-pointer hover:opacity-85" : "cursor-default")}
               onClick={onEscolher ? () => onEscolher(ativa ? null : r.nome) : undefined}
-            >
-              <title>{`${r.nome}: ${rotuloDoValor(n)}`}</title>
-            </path>
+              data-dica={`${r.nome}: ${rotuloDoValor(n)}`}
+            />
           );
         })}
         {marcadores.map((nome) => {

@@ -4,6 +4,7 @@ import React, {
 import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
+import { Dica } from "../ui/tooltip";
 import { SegmentedControl } from "../ui/segmented-control";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { DoodleTexture, doodleTextureFiles } from "@/app/components/ui/doodle-texture";
@@ -116,10 +117,15 @@ function Swatch({
 }: { entry: PaletteEntry; active: boolean; disabled: boolean; onToggle: () => void }) {
   const { t } = useI18n();
   const isWhite = entry.display === "#FFFFFF";
+  // Nome e ação na Dica do DS (mouse, foco e toque) e no aria-label; nunca no title do navegador (30/11/2026).
+  const nome = `${entry.label}${active ? t(" — click to remove", " — clique para remover") : disabled ? t(" — maximum reached", " — máximo atingido") : t(" — click to add", " — clique para adicionar")}`;
   return (
+    <Dica texto={nome}>
     <button
+      type="button"
       onClick={onToggle}
-      title={`${entry.label}${active ? t(" — click to remove", " — clique para remover") : disabled ? t(" — maximum reached", " — máximo atingido") : t(" — click to add", " — clique para adicionar")}`}
+      aria-label={nome}
+      aria-pressed={active}
       style={{
         width: 24, height: 24, borderRadius: "50%", flexShrink: 0,
         background: entry.display,
@@ -144,6 +150,7 @@ function Swatch({
         }}>✓</span>
       )}
     </button>
+    </Dica>
   );
 }
 
