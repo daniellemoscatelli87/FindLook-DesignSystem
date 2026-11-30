@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "./utils";
 import { IconeDeRedeSocial, svgDaRedeSocial } from "./link-de-rede-social";
