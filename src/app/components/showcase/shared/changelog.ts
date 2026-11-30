@@ -263,6 +263,9 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "New", title: pt("Card de insight em duas camadas"),
     desc: pt("Pedido da dona do produto (23/11/2026). CardDeInsight (camada 1, entendido em uns 5 segundos): etiqueta do tema, destaque à direita com ícone e texto, título conclusivo, um indicador principal (um segundo, opcional), até 3 barras na mesma escala, \"O que isso significa?\" e \"Próximo passo sugerido\"; o card inteiro abre o insight. BlocoDoInsight e EtiquetaDeNatureza (camada 2): o insight aberto separa fato observado, hipótese (marcada como tal, nunca certeza) e recomendação. Em graficos-inteligencia.tsx."),
     page: "graficos", anchor: "graficos-insight",
+    date: "Nov 2026", kind: "New", title: pt("Vitrine da loja"),
+    desc: pt("Pedido da dona do produto (23/11/2026, E5): a página pública da loja, com link próprio. CabecalhoDaVitrine (capa ou degradê da marca, logo ou iniciais, nome, descrição, etiquetas, bairro ou endereço, horário e Instagram) e BarraDeSelecao (sobe da base quando há peças marcadas: quantas, Limpar e Tenho interesse), em ui/vitrine-da-loja.tsx. ProductCard ganhou mostrarFavorito, estoque.texto, estoque.legenda, cta.icone e selecao (botão Marcar)."),
+    page: "produto", anchor: "produto-vitrine",
   },
   {
     date: "Nov 2026", kind: "Updated", title: pt("Site do DS com a estrutura do DS Dani Moscatelli"),
