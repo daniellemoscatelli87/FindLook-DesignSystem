@@ -16,6 +16,7 @@ import {
 import { TabelaAdaptavel, type ColunaDaTabela } from "../ui/tabela-adaptavel";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
+import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 
 /* Gráficos e visualizações (19/11/2026). Todos os números desta página são dados de exemplo, fictícios:
    nenhum descreve lojas, bairros ou buscas reais. */
@@ -1129,6 +1130,10 @@ function GraficosShowcaseBase() {
         </div>
       </section>
 
+      {/* ── CARD DE RESULTADO E RESUMO (30/11/2026, no bloco do card de descoberta) ── */}
+      <SecaoCardDeResultado />
+      <SecaoResumoDeResultado />
+
       {/* ── COMPONENTES ── */}
       <section id="graficos-componentes" className="scroll-mt-32">
         <SectionHeader title="Componentes e props" description="Os recomendados ficam em ui/graficos-inteligencia.tsx e os do catálogo completo em ui/graficos-catalogo.tsx. São de apresentação: recebem os dados prontos por props e não buscam nada. Cada um aceita rotulo (nome acessível), formatar (como escrever os valores) e className." />
@@ -1137,6 +1142,7 @@ function GraficosShowcaseBase() {
           rows={[
             ["coresPorImportancia", "Tons das séries por importância", "n (número de séries): devolve os tons de 1 a 7 em sequência, do mais importante ao mais contextual; com coresDasSeries, coresDeFoco e coresDeContexto"],
             ["DescobertaVisual", "Card com os 4 passos e Ver dados", "tema, conclusao, contexto, porQueImporta, acao, dados, selo, numerar"],
+            ["CardDeResultado · ResumoDeResultado", "Resultado de uma pergunta: cabeçalho, resumo, barras, notas e Ver números (ui/card-de-resultado.tsx)", "rotulo, titulo, respostas, contexto, resumo, itens, children, notas, extra, dados, recolherNoCelular, expandido, vazio, carregando"],
             ["GraficoDeRosca", "Participação de até 5 partes", "partes (rotulo, valor, neutro), centro, formatarQuantidade, tamanho"],
             ["BarrasOrdenadas", "Ranking de valores", "itens, destaques, ordenar, posicao, cores (\"foco\" ou \"importancia\")"],
             ["MapaDeCalorPorRegiao", "Calor por região (esquemático)", "regioes (id, rotulo, valor, coluna, linha), colunas, linhas, destaque"],
