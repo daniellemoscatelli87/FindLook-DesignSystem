@@ -1,6 +1,7 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Clock, Instagram, MapPin, MessageCircle, X } from "lucide-react";
+import { Clock, MapPin, MessageCircle, X } from "lucide-react";
+import { Instagram } from "./icones-preservados";
 import { cn } from "./utils";
 
 /**
