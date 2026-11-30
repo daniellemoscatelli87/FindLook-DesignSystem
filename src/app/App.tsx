@@ -476,6 +476,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "graficos-rosca",          label: "Donut chart",         sectionId: "graficos" },
           { id: "graficos-insight",        label: "Insight card",        sectionId: "graficos" },
           { id: "graficos-recomendados",   label: "Recommended charts",  sectionId: "graficos" },
+          { id: "graficos-comparacao",     label: "Comparison with reference", sectionId: "graficos" },
           { id: "graficos-catalogo",       label: "Full catalog",        sectionId: "graficos" },
           { id: "graficos-inteligencia",   label: "Intelligence design", sectionId: "graficos" },
           { id: "card-de-resultado",       label: "Result card",         sectionId: "graficos" },

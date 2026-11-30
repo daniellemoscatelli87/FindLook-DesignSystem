@@ -40,7 +40,8 @@ const luz = useLuzDoCursor();
 
 ## Acessibilidade e contraste
 - Cada card é um `article` nomeado pelo título; os temas são uma lista com nome; ícone, luz, número e barra com `aria-hidden`.
-- Contraste medido com o mouse em 3 pontos do card (30/11/2026), no texto mais fraco (o texto corrido), contra o pior pixel de fundo debaixo dele com a luz acesa: DM 4,9:1 no claro e 4,9:1 no escuro; FindLook 4,7:1 no claro e 8,2:1 no escuro. Títulos e subtítulos acima disso. Na página do Projeto Piloto (fundo com as manchas vermelhas), ver o relatório do site.
+- Contraste medido com o mouse em 3 pontos do card (30/11/2026), no texto mais fraco, contra o pior pixel de fundo debaixo dele com a luz acesa: DM 4,9:1 no claro e 6,8:1 no escuro; FindLook 4,7:1 no claro e 10,4:1 no escuro. Na página do Projeto Piloto (seção escura com as manchas vermelhas), nos 6 cards: texto corrido 5,3:1 e subtítulo 5,4:1 no pior ponto.
+- No escuro, o subtítulo e o texto corrido do card são um pouco mais claros que o padrão do tema: `color-mix(--primary-text 75%, --primary-foreground)` e `color-mix(--muted-foreground 65%, --foreground)`. Com as cores padrão, a luz de 22% sobre as manchas vermelhas do Projeto Piloto derrubava o texto corrido para 3,8:1 e o subtítulo para 4,2:1.
 - axe sem violações na seção, a 390 e 1280 px, claro e escuro, nos dois DS.
 
 ## Testes

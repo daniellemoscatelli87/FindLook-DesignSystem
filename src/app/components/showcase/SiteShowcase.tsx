@@ -53,7 +53,7 @@ const EXEMPLO_CARD_COM_LUZ: ExemploDeFrente[] = [
     temas: ["Vitrine", "Favoritos", "Reserva"] },
 ];
 /** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
-const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "8,2:1" };
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "10,4:1" };
 
 export function SiteShowcase() {
   const palco = useRef<HTMLDivElement>(null);
