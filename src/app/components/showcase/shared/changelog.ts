@@ -42,6 +42,11 @@ export const changelog: ChangeEntry[] = [
     page: "data", anchor: "linhas-colunas",
   },
   {
+    date: "Nov 2026", kind: "Updated", title: pt("O contador não esconde mais o sino"),
+    desc: pt("Pedido da dona do produto (29/11/2026), nos dois DS: \"o badge está praticamente escondendo completamente o ícone\". No BotaoDeNotificacoes, o contador (indicador=\"numero\") subiu e foi para a direita: agora fica acima do canto superior direito do sino (esquerda 22 px, topo -4 px no botão de 40 px) e cobre só a ponta da cúpula, cerca de 12% do desenho em vez de 31%; com dois ou mais algarismos, cresce para a direita, nunca por cima do sino. O ponto (indicador=\"ponto\", o padrão) mudou do mesmo jeito (direita 4 px, topo 6 px) e cobre cerca de 3% em vez de 23%. O anel de 2 px passou a usar a cor da barra (--card, como o ponto do menu e o DS Dani Moscatelli), para não aparecer como um contorno mais escuro no tema escuro. O contador continua com 20 px e o botão com 40 px."),
+    page: "overlays", anchor: "barra-superior",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Contorno e secundário viram um botão só"),
     desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: \"Acho que o botão contorno e o secundário podem virar um único botão.\" O Button tem um botão secundário só, o Secundário (contorno): use variant=\"secondary\"; variant=\"outline\" continua funcionando como apelido do mesmo desenho (borda --input, fundo transparente, hover cinza), para nada quebrar nos produtos. Hierarquia: principal preenchido em pink para a única ação principal; secundário de contorno para as outras; ghost para ações terciárias; link para navegação de baixa ênfase; o contorno pink fica para uma ação secundária que pede destaque da marca. A página Botões mostra o secundário uma vez só (sem \"Contorno\" e \"Secundário\" separados), e a tabela de hierarquia de ações (Usabilidade) e o catálogo foram atualizados."),
     page: "buttons",

@@ -632,7 +632,12 @@ function CampoDeBuscaGlobal({ placeholder = "Buscar no painel (produtos, pedidos
   );
 }
 
-/** indicador: "ponto" (padrão aqui) ou "numero" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli. */
+/**
+ * indicador: "ponto" (padrão aqui) ou "numero" (a quantidade num círculo). Mesmas props do DS Dani Moscatelli.
+ * O ponto e o contador ficam acima e à direita do sino, encostados no canto superior direito do ícone, cobrindo só uma
+ * ponta dele (o contador, cerca de 12% do desenho; o ponto, quase nada), com anel de 2 px na cor da barra (--card, como no DS Dani Moscatelli); o contador com
+ * dois ou mais algarismos cresce para a direita, nunca por cima do sino (29/11/2026: antes o contador escondia a cúpula do sino).
+ */
 const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button"> & { naoLidas?: number; indicador?: "ponto" | "numero" }>(function BotaoDeNotificacoes({ naoLidas = 0, indicador = "ponto", className, ...props }, ref) {
   return (
     <button
@@ -649,8 +654,11 @@ const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, React.ComponentP
     >
       <Bell aria-hidden className="h-5 w-5" />
       {naoLidas > 0 && (indicador === "numero"
-        ? <span aria-hidden className="absolute left-[22px] top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-caption font-bold tabular-nums text-primary-foreground ring-2 ring-background">{naoLidas}</span>
-        : <span aria-hidden className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-background" />)}
+        // Sino de 20 px centralizado no botão de 40 px: o ícone ocupa de 10 a 30 px nos dois eixos. Contador (20 px de
+        // altura): esquerda 22 px, topo -4 px (sai 4 px do botão, 6 px com o anel), cobre só a ponta de cima à direita da cúpula.
+        ? <span aria-hidden className="absolute left-5.5 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-caption font-bold tabular-nums text-primary-foreground ring-2 ring-card">{naoLidas}</span>
+        // Ponto (10 px): esquerda 26 px, topo 6 px; encosta no canto do ícone sem cobrir a cúpula.
+        : <span aria-hidden className="absolute right-1 top-1.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-card" />)}
     </button>
   );
 });
