@@ -72,6 +72,16 @@ export const changelog: ChangeEntry[] = [
     page: "icons", anchor: "icon-base",
   },
   {
+    date: "Nov 2026", kind: "Updated", title: pt("Navegação de landing page: documentação no padrão dos componentes"),
+    desc: pt("Cada peça (hero com a aba Saiba mais, curva, parallax, menu de âncoras, progresso de leitura, seção fixa, entrada ao rolar e voltar ao topo) segue agora o padrão de documentação de componente do DS: quando usar, arquivo, componentes, exemplo ao vivo, variações, estados, props, HTML puro, acessibilidade, como usar e faça/não faça. A página de exemplo e a tabela de classes continuam; mesmas âncoras; nada mudou nos componentes."),
+    page: "navegacao-landing", anchor: "nav-hero-aba",
+  },
+  {
+    date: "Nov 2026", kind: "New", title: pt("Navegação de landing page"),
+    desc: pt("Página nova (28/11/2026, aprovada pela dona do produto; mesma API nos dois DS) com as peças que conduzem a leitura de uma página longa. HeroComAba e AbaSaibaMais: o hero do site do estúdio Dani Moscatelli trazido como está, um painel arredondado (16 px de respiro, cantos de 32 px) com uma aba branca de 320 × 56 recortada no centro da base (cantos de cima de 40 px, texto de 16 px, cápsula da seta de 20 × 32); no celular, a seção seguinte começa com cantos de 28 px e a aba de 132 × 28, com área de toque de 44 px; o toque leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá. CurvaSecao (nova aqui, mesma API do DS Dani Moscatelli), Parallax (só transform, parado com menos movimento e nas telas de toque), MenuDeAncoras (a seção em leitura no rosa de selecionado, com aria-current; chips que quebram de linha, lista vertical no computador ou lista de seleção no celular; gruda abaixo do cabeçalho do site), ProgressoDeLeitura (barra de 4 px na cor da marca, aria-hidden, sem transição) e SecaoFixa (coluna parada no computador, empilhada no celular). SurgirAoRolar e VoltarAoTopo ficam na mesma página. Cada peça tem classes de CSS puro (.ds-hero-com-aba, .ds-aba-saiba-mais, .ds-curva-secao, .ds-parallax, .ds-menu-de-ancoras, .ds-progresso-de-leitura, .ds-secao-fixa) num bloco próprio do theme.css, usadas também pelos componentes."),
+    page: "navegacao-landing",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Contorno e secundário viram um botão só"),
     desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: \"Acho que o botão contorno e o secundário podem virar um único botão.\" O Button tem um botão secundário só, o Secundário (contorno): use variant=\"secondary\"; variant=\"outline\" continua funcionando como apelido do mesmo desenho (borda --input, fundo transparente, hover cinza), para nada quebrar nos produtos. Hierarquia: principal preenchido em pink para a única ação principal; secundário de contorno para as outras; ghost para ações terciárias; link para navegação de baixa ênfase; o contorno pink fica para uma ação secundária que pede destaque da marca. A página Botões mostra o secundário uma vez só (sem \"Contorno\" e \"Secundário\" separados), e a tabela de hierarquia de ações (Usabilidade) e o catálogo foram atualizados."),
     page: "buttons",
