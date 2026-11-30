@@ -26,11 +26,12 @@
  * Pedaços no meio de uma palavra ("aba" dentro de "acabamentos") só contam a partir de 4 letras e ficam por último.
  */
 import React, { useEffect, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import { useI18n } from "./i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./components/ui/dialog";
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from "./components/ui/command";
 import { EstadoVazio } from "./components/ui/estado-vazio";
+import { cn } from "./components/ui/utils";
 
 /* ───────────────────────── Texto: normalizar, separar palavras, plural ───────────────────────── */
 
@@ -233,11 +234,39 @@ type Catalogo = {
 };
 
 /**
- * Linha de resultado: só texto, sem ícone (o nome, onde fica e o trecho encontrado já dizem o que é cada item).
+ * Linha de resultado: texto à esquerda (sem ícone; o nome, onde fica e o trecho encontrado já dizem o que é cada item) e
+ * a seta à direita, que mostra que a linha abre uma página.
  * min-h-12 + py-2: toda linha tem pelo menos 48 px, com uma ou duas linhas de texto, e a lista mantém o mesmo ritmo.
  * px-2: o texto começa no mesmo ponto do título do grupo (Páginas, Seções, Componentes).
  */
 const CLASSE_DA_LINHA = "min-h-12 gap-3 px-2 py-2 data-[selected=true]:bg-muted";
+
+/**
+ * Grupo de resultados: o título é um rótulo em maiúsculas com espaçamento entre letras (o mesmo dos cabeçalhos de tabela
+ * do DS), com a quantidade ao lado. Ele fica preso no topo da lista enquanto os resultados do grupo rolam, com o fundo
+ * da janela, para a pessoa sempre saber em que grupo está. overflow-visible: sem isso o título não fica preso.
+ */
+const CLASSE_DO_GRUPO = [
+  "overflow-visible p-0",
+  "[&_[cmdk-group-heading]]:sticky [&_[cmdk-group-heading]]:top-0 [&_[cmdk-group-heading]]:z-10 [&_[cmdk-group-heading]]:bg-popover",
+  "[&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-baseline [&_[cmdk-group-heading]]:gap-2",
+  "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-4 [&_[cmdk-group-heading]]:pb-2",
+  "[&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:leading-4 [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.06em] [&_[cmdk-group-heading]]:text-muted-foreground",
+].join(" ");
+
+/** Título do grupo: o nome e, ao lado, quantos resultados ele tem. */
+const tituloDoGrupo = (nome: string, quantidade: number) => (
+  <>
+    <span>{nome}</span>{" "}
+    <span data-quantidade className="font-medium tabular-nums">{quantidade}</span>
+  </>
+);
+
+/**
+ * Linha fina entre um grupo e outro: a borda de cima do grupo, a partir do segundo. Não usa o CommandSeparator porque
+ * dentro da lista de resultados um separador quebra a leitura dos leitores de tela (a lista só pode ter grupos e itens).
+ */
+const DIVISAO_ENTRE_GRUPOS = "mt-2 border-t border-border";
 
 const unicos = (lista: (string | undefined | null)[], tirar: string) =>
   [...new Set(lista.filter((x): x is string => !!x && x !== tirar))];
@@ -503,6 +532,7 @@ export function BuscaDoSite({
             </span>
           )}
         </span>
+        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
       </CommandItem>
     );
   };
@@ -556,29 +586,30 @@ export function BuscaDoSite({
               )}
             />
           )}
-          <CommandList className="max-h-[min(60vh,28rem)] scroll-py-2 p-2">
+          <CommandList className="max-h-[min(60vh,28rem)] scroll-pt-10 scroll-pb-2 px-2 pt-0 pb-2">
             {semConsulta ? (
-              paginasPorGrupo.map(([grupo, itens]) => (
-                <CommandGroup key={grupo} heading={grupo} className="p-0">
+              paginasPorGrupo.map(([grupo, itens], i) => (
+                <CommandGroup key={grupo} heading={tituloDoGrupo(grupo, itens.length)} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
                   {itens.map((e) => linha(e))}
                 </CommandGroup>
               ))
             ) : resultados.length === 0 ? (
               <>
                 {/* Sem resultado: a mensagem fica acima da lista e a lista oferece o catálogo */}
-                <CommandGroup className="p-0">
+                <CommandGroup className="p-0 pt-2">
                   <CommandItem
                     value="sugestao:catalogo"
                     onSelect={() => ir("catalogo")}
                     className={CLASSE_DA_LINHA}
                   >
                     <span className="min-w-0 flex-1 truncate text-body-sm font-medium text-foreground">{tl("Component catalog")}</span>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
                   </CommandItem>
                 </CommandGroup>
               </>
             ) : (
-              grupos.map((g) => (
-                <CommandGroup key={g.tipo} heading={nomeDoGrupo[g.tipo]} className="p-0">
+              grupos.map((g, i) => (
+                <CommandGroup key={g.tipo} heading={tituloDoGrupo(nomeDoGrupo[g.tipo], g.itens.length)} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
                   {g.itens.map((r) => linha(r.entrada, r))}
                 </CommandGroup>
               ))
