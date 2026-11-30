@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 169,
+    "arquivosDeComponentes": 170,
     "componentesExportados": 542,
     "templatesEPadroesSoEmDemonstracao": 104,
     "secoesComMarcacaoAMao": 55,
     "tokens": 194,
     "paginas": 38,
     "ancoras": 329,
-    "propostas": 69
+    "propostas": 70
   },
   "componentes": [
     {
@@ -1320,7 +1320,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1958,7 +1958,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4243,7 +4243,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 80,
           "descricao": "",
           "props": [
             "nome",
@@ -9363,7 +9363,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12193,6 +12193,41 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "src/app/components/ui/ligar-cargo-do-depoimento.ts",
+      "nome": "ligar-cargo-do-depoimento",
+      "quandoUsar": "ligarCargoDoDepoimento (o cargo cortado do CardDeDepoimento, em páginas de HTML puro)",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "cargoCortado",
+          "tipo": "utilitário",
+          "linha": 18,
+          "descricao": "O texto do elemento passa da largura dele (as reticências estão aparecendo)?",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "marcarCargoDoDepoimento",
+          "tipo": "utilitário",
+          "linha": 23,
+          "descricao": "Põe ou tira a dica e o foco de um cargo, conforme ele esteja cortado ou não.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ligarCargoDoDepoimento",
+          "tipo": "utilitário",
+          "linha": 36,
+          "descricao": "Liga a dica nos cargos dos cards de depoimento de dentro de `raiz` (a página toda, se não for passada). Mede de novo quando a largura do cargo muda e quando as fontes terminam de carregar. Devolve a função que desliga.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/ligar-luz-do-cursor.ts",
@@ -24033,7 +24068,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 212,
+      "linha": 227,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -26195,6 +26230,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-card-de-depoimento-borda-e-altura.md",
+      "titulo": "Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em uma linha",
+      "status": "decisão da dona do produto (30/11/2026): \"Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar.\" Depois, ela confirmou a posição das aspas: \"É canto superior esquerdo\".",
+      "componente": "CardDeDepoimento em src/app/components/ui/card-de-depoimento.tsx e o novo ligarCargoDoDepoimento em src/app/components/ui/ligar-cargo-do-depoimento.ts (arquivos idênticos nos dois DS); classes .ds-card-depoimento no bloco @ds-css-puro do theme.css (igual nos dois DS)."
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
@@ -28161,7 +28202,7 @@
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212
+          "linha": 227
         }
       ]
     },
