@@ -574,7 +574,8 @@ function CardDeResumo({ partes, destaque, className }: {
       <IconeComBase tom={destaque.href ? "marca" : "informativo"} tamanho="lg" className="bg-card">{destaque.icone}</IconeComBase>
       <span className="min-w-0 flex-1">
         <span className={`${display} block text-[1.0625rem] font-bold leading-snug text-foreground`}>{destaque.titulo}</span>
-        {destaque.texto && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">{destaque.texto}</span>}
+        {/* Sobre o rosa claro, o cinza do texto é um pouco mais escuro para manter o contraste de 4,5:1. */}
+        {destaque.texto && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-[color:color-mix(in_oklab,var(--muted-foreground)_70%,var(--foreground))]">{destaque.texto}</span>}
       </span>
       {destaque.href && <Seta aria-hidden className="h-5 w-5 shrink-0 text-[var(--primary-text,var(--primary))] transition-transform group-hover:translate-x-0.5" />}
     </>
