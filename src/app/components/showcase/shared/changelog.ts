@@ -32,6 +32,11 @@ export const changelog: ChangeEntry[] = [
     page: "overlays", anchor: "tooltips",
   },
   {
+    date: "Nov 2026", kind: "Fixed", title: pt("Card de resumo: contraste do texto no destaque"),
+    desc: pt("Com o rosa claro novo (--primary-muted em pink-100), o texto cinza do destaque do CardDeResumo ficava abaixo de 4,5:1. Ele passa a usar um cinza um pouco mais escuro (mistura de --muted-foreground com --foreground), como a descrição do AlertaComAcao."),
+    page: "data",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Etiquetas: documentação no padrão dos componentes"),
     desc: pt("Cada um dos cinco tipos de etiqueta (e a fronteira do contador) segue agora o padrão de documentação de componente do DS: quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações, estados, props, HTML puro, acessibilidade (com o contraste medido neste DS), como usar e faça/não faça. Mesmo conteúdo e as mesmas âncoras; nada mudou nos componentes."),
     page: "badges", anchor: "etiquetas",
