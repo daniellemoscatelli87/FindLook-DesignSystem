@@ -1920,9 +1920,11 @@
      Decisão da dona do produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
      esquerdo pra não ficar acima dos ícones de redes sociais."
      <div class="ds-aviso-whatsapp">
-       <a class="ds-aviso-whatsapp__acao" href="https://wa.me/…" target="_blank" rel="noopener" aria-label="Tem um projeto? Conversar…">
+       <a class="ds-aviso-whatsapp__acao" href="https://wa.me/…" target="_blank" rel="noopener">
          <span class="ds-aviso-whatsapp__icone" aria-hidden="true"><svg…/></span>
-         <span class="ds-aviso-whatsapp__textos"><span class="ds-aviso-whatsapp__titulo">…</span><span class="ds-aviso-whatsapp__texto">…</span></span>
+         <span class="ds-aviso-whatsapp__textos"><span class="ds-aviso-whatsapp__titulo">Tem um projeto?</span>
+           <span class="ds-aviso-whatsapp__texto">Vamos conversar sobre ele.</span>
+           <span class="ds-so-leitor"> Conversar com a Dani no WhatsApp (abre em nova aba)</span></span>
        </a>
        <button type="button" class="ds-aviso-whatsapp__fechar" aria-label="Fechar aviso"><svg…/></button>
      </div>
@@ -1932,6 +1934,7 @@
      celular, a largura que sobra à esquerda do botão, com 20 px da borda). Até 639 px, ícone de 32 px e textos de 14 e
      12 px. Camada 44 (abaixo do botão, 45). O X tem 32 px de desenho e 44 px de toque. Entra 0,6 s depois de a página
      abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com "menos movimento" ou --parado.
+     O nome do link começa pelo texto visível (regra 2.5.3 da WCAG); o destino vai no .ds-so-leitor.
      Fechar: atributo hidden (no HTML puro, o script da página põe o hidden e guarda na sessão). */
   .ds-aviso-whatsapp {
     position: fixed;
