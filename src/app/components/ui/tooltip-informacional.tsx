@@ -18,7 +18,8 @@ import { cn } from "./utils";
  * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
  * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`). A âncora também pode ser um
  * retângulo calculado (`{ getBoundingClientRect }`): no computador, a faixa que vai do bairro até a borda direita do
- * mapa, com `lado="right"`, abre o cartão ao lado do mapa, sem cobrir o mapa, com a seta na altura do bairro.
+ * mapa, com `lado="right"`, abre o cartão ao lado do mapa, sem cobrir o mapa, com a seta na altura do bairro; com
+ * `limite` (o bloco do mapa), o cartão desliza só dentro dele e não sobe sobre o título nem sobre os controles.
  * Um balão por vez: enquanto o cartão está aberto, as dicas curtas do mesmo lugar ficam desligadas.
  * Acessibilidade: é uma janela não modal (role="dialog") com o nome do título; ao abrir, o foco vai para o cartão; ao
  * fechar, volta ao gatilho. A informação também precisa existir fora do balão (por exemplo, a vista em lista do mapa).
@@ -55,6 +56,8 @@ type TooltipInformacionalProps = {
   abertoInicial?: boolean;
   onAbertoChange?: (aberto: boolean) => void;
   lado?: "top" | "right" | "bottom" | "left";
+  /** O cartão fica dentro deste elemento (e da tela) quando precisa deslizar para caber. Padrão: só a tela. */
+  limite?: Element | null;
   alinhar?: "start" | "center" | "end";
   textoFechar?: string;
   className?: string;
@@ -62,7 +65,7 @@ type TooltipInformacionalProps = {
 
 function TooltipInformacional({
   rotulo, titulo, descricao, numeros, acoes, children, gatilho, ancora, aberto, abertoInicial, onAbertoChange,
-  lado = "top", alinhar = "center", textoFechar = "Fechar", className,
+  lado = "top", alinhar = "center", limite, textoFechar = "Fechar", className,
 }: TooltipInformacionalProps) {
   const idDoTitulo = React.useId();
   const conteudo = React.useRef<HTMLDivElement>(null);
@@ -82,6 +85,7 @@ function TooltipInformacional({
           align={alinhar}
           sideOffset={4}
           collisionPadding={8}
+          collisionBoundary={limite ?? []}
           aria-labelledby={idDoTitulo}
           tabIndex={-1}
           onOpenAutoFocus={(e) => { e.preventDefault(); conteudo.current?.focus({ preventScroll: true }); }}

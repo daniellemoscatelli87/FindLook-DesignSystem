@@ -22,7 +22,7 @@ FindLook: cabeçalho da área administrativa e do painel do lojista (menu do ava
 - `MenuDaConta`: a mesma API. Muda o desenho: balão do DS (`classeDoBalao`), seta com borda (`SetaDoBalao`, no cinza do cabeçalho), cabeçalho `CabecalhoDaConta` em `--muted`, lista das ações em `p-2` sem divisor, `ItemDaConta` com 40 px (44 px no toque, variante `toque`) e anel de foco só pelo teclado. `SeparadorDaConta` separa grupos por 8 px de espaço, sem linha.
 - `BotaoDeAcoes`: `rotulo` passa a ter o padrão "Mais ações" com `soIcone` ("Ações" sem); prop nova `contexto?: string`, que entra só no nome lido (`aria-label="Mais ações: Loja Aurora"`); a dica mostra só o rótulo.
 - `IconeComBase`: tom novo `vidro` (informativo dentro de card de vidro): `border-white/70 bg-white/50` no claro e `border-white/15 bg-white/10` no escuro, com desfoque e fio de luz por dentro; sem desfoque com menos transparência.
-- `TooltipInformacional`: `ancora` aceita também `{ getBoundingClientRect }` (tipo `RetanguloDaAncora`).
+- `TooltipInformacional`: `ancora` aceita também `{ getBoundingClientRect }` (tipo `RetanguloDaAncora`); prop nova `limite?: Element | null`, o bloco dentro do qual o cartão desliza para caber (com a tela).
 
 ```tsx
 <MenuDaConta nome="Ana Oliveira" email="ana@exemplo.com" papel="Administração">
@@ -34,7 +34,7 @@ FindLook: cabeçalho da área administrativa e do painel do lojista (menu do ava
 
 <GlassCard finish="painel" tone="escura"><IconeComBase tom="vidro" tamanho="lg"><Icone /></IconeComBase>…</GlassCard>
 
-<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" aberto … />
+<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" alinhar="start" limite={blocoDoMapa} aberto … />
 ```
 
 ## Variações e estados

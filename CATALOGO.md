@@ -1754,7 +1754,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/tooltip-informacional.tsx](src/app/components/ui/tooltip-informacional.tsx)
 - **Quando usar:** TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer").
 - **Componentes:**
-  - `TooltipInformacional` (props: `rotulo`, `titulo`, `descricao`, `numeros`, `acoes`, `children`, `gatilho`, `ancora`, `aberto`, `abertoInicial`, `onAbertoChange`, `lado`, `alinhar`, `textoFechar`, `className`)
+  - `TooltipInformacional` (props: `rotulo`, `titulo`, `descricao`, `numeros`, `acoes`, `children`, `gatilho`, `ancora`, `aberto`, `abertoInicial`, `onAbertoChange`, `lado`, `alinhar`, `limite`, `textoFechar`, `className`)
 - **Onde ver:** Sobreposições (overlays) › 3. Tooltip informacional (`overlays#tooltip-informacional`) · Sobreposições (overlays) › Dica de contexto (tooltip) (`overlays#tooltips`)
 
 ### upload

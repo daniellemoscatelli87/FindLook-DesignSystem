@@ -19940,7 +19940,7 @@
         {
           "nome": "TooltipInformacional",
           "tipo": "componente",
-          "linha": 63,
+          "linha": 66,
           "descricao": "",
           "props": [
             "rotulo",
@@ -19956,6 +19956,7 @@
             "onAbertoChange",
             "lado",
             "alinhar",
+            "limite",
             "textoFechar",
             "className"
           ],
