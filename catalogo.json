@@ -6,13 +6,13 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 166,
-    "componentesExportados": 538,
+    "componentesExportados": 539,
     "templatesEPadroesSoEmDemonstracao": 103,
     "secoesComMarcacaoAMao": 55,
     "tokens": 194,
     "paginas": 38,
     "ancoras": 327,
-    "propostas": 66
+    "propostas": 67
   },
   "componentes": [
     {
@@ -1220,7 +1220,7 @@
         {
           "nome": "VERDE_WHATSAPP",
           "tipo": "utilitário",
-          "linha": 37,
+          "linha": 44,
           "descricao": "@deprecated use var(--marca-whatsapp); mantido para quem já importava.",
           "props": [],
           "reexportaDe": null
@@ -1228,7 +1228,7 @@
         {
           "nome": "linkWhatsApp",
           "tipo": "utilitário",
-          "linha": 39,
+          "linha": 46,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1236,7 +1236,7 @@
         {
           "nome": "IconeWhatsApp",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 61,
           "descricao": "O ícone do WhatsApp (o mesmo do LinkDeRedeSocial).",
           "props": [
             "className"
@@ -1246,7 +1246,7 @@
         {
           "nome": "BotaoWhatsApp",
           "tipo": "componente",
-          "linha": 58,
+          "linha": 65,
           "descricao": "",
           "props": [
             "numero",
@@ -1259,15 +1259,57 @@
           "reexportaDe": null
         },
         {
+          "nome": "CHAVE_DO_AVISO_DO_WHATSAPP",
+          "tipo": "utilitário",
+          "linha": 99,
+          "descricao": "Chave padrão da sessão em que o aviso fica fechado.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AvisoDoWhatsApp",
+          "tipo": "componente",
+          "linha": 138,
+          "descricao": "Aviso ao lado do botão do WhatsApp: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na altura dele.",
+          "props": [
+            "titulo",
+            "texto",
+            "destino",
+            "rotuloFechar",
+            "href",
+            "numero",
+            "mensagem",
+            "icone",
+            "onAcao",
+            "onFechar",
+            "fixo",
+            "compacto",
+            "lembrarFechado",
+            "chaveDaSessao",
+            "animar",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "htmlDoBotaoWhatsApp",
           "tipo": "utilitário",
-          "linha": 88,
+          "linha": 202,
           "descricao": "O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "htmlDoAvisoDoWhatsApp",
+          "tipo": "utilitário",
+          "linha": 211,
+          "descricao": "O mesmo aviso em HTML puro (páginas sem React): mesmas classes e mesmos ícones. Nessas páginas, quem fecha é o script da página: no clique do X (.ds-aviso-whatsapp__fechar) e no da ação, põe o atributo hidden no aviso e guarda na sessão.",
           "props": [],
           "reexportaDe": null
         }
       ],
       "tipos": [
+        "AvisoDoWhatsAppProps",
         "BotaoWhatsAppProps"
       ],
       "variantes": {},
@@ -1278,11 +1320,13 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 201,
+          "linha": 212,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
-            "htmlDoBotaoWhatsApp"
+            "AvisoDoWhatsApp",
+            "htmlDoBotaoWhatsApp",
+            "htmlDoAvisoDoWhatsApp"
           ]
         }
       ]
@@ -1891,6 +1935,30 @@
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
           "linha": 110,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-redes-sociais",
+          "titulo": "Links de redes sociais",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 36,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-botao-whatsapp",
+          "titulo": "Botão do WhatsApp",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 212,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4187,7 +4255,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 158,
+          "linha": 160,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -8381,7 +8449,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 34,
+          "linha": 36,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8394,7 +8462,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 158,
+          "linha": 160,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9184,7 +9252,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 115,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9196,7 +9264,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 201,
+          "linha": 212,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12219,7 +12287,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 34,
+          "linha": 36,
           "uso": "direto",
           "exports": [
             "redesSociais",
@@ -15561,7 +15629,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 115,
+          "linha": 117,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -23717,10 +23785,12 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 201,
-      "elementosFeitosAMao": 4,
+      "linha": 212,
+      "elementosFeitosAMao": 10,
       "usaComponentes": [
-        "BotaoWhatsApp"
+        "AvisoDoWhatsApp",
+        "BotaoWhatsApp",
+        "Button"
       ]
     },
     {
@@ -25865,6 +25935,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-aviso-whatsapp.md",
+      "titulo": "Aviso do WhatsApp no modelo dos balões do DS",
+      "status": "aprovada (dona do produto, 30/11/2026)",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
@@ -27795,25 +27871,25 @@
           "id": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 34
+          "linha": 36
         },
         {
           "id": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 115
+          "linha": 117
         },
         {
           "id": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 158
+          "linha": 160
         },
         {
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 201
+          "linha": 212
         }
       ]
     },
