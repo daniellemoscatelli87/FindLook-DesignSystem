@@ -37,6 +37,11 @@ export const changelog: ChangeEntry[] = [
     page: "campos", anchor: "campo-com-botao",
   },
   {
+    date: "Nov 2026", kind: "Updated", title: pt("Descrição da lista: 2 linhas e reticências"),
+    desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: nas listas, a descrição mostra no máximo 2 linhas e termina em reticências quando é mais longa. Na LinhaDeLista (ui/linha-de-lista.tsx) é o padrão (linhasDaDescricao={2}); 1, 3 ou \"todas\" mudam o limite. O texto inteiro continua na página e os leitores de tela leem tudo. Documentado em Dados > Linhas com tags e ações (regra 4, exemplo e código)."),
+    page: "data", anchor: "linhas-colunas",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Contorno e secundário viram um botão só"),
     desc: pt("Decisão da dona do produto (28/11/2026), nos dois DS: \"Acho que o botão contorno e o secundário podem virar um único botão.\" O Button tem um botão secundário só, o Secundário (contorno): use variant=\"secondary\"; variant=\"outline\" continua funcionando como apelido do mesmo desenho (borda --input, fundo transparente, hover cinza), para nada quebrar nos produtos. Hierarquia: principal preenchido em pink para a única ação principal; secundário de contorno para as outras; ghost para ações terciárias; link para navegação de baixa ênfase; o contorno pink fica para uma ação secundária que pede destaque da marca. A página Botões mostra o secundário uma vez só (sem \"Contorno\" e \"Secundário\" separados), e a tabela de hierarquia de ações (Usabilidade) e o catálogo foram atualizados."),
     page: "buttons",
