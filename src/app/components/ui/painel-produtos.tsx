@@ -107,7 +107,7 @@ function AbasComContador({ abas, valor, onChange, estilo = "pilula", rotulo = "F
             >
               {a.icone && <span aria-hidden className="[&>svg]:size-4">{a.icone}</span>}
               {a.rotulo}
-              {a.quantidade !== undefined && <span className={cn("rounded-full px-2 text-caption font-semibold tabular-nums", ativa ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]" : "bg-muted-foreground/10 text-muted-foreground")}>{formatarNumero(a.quantidade)}</span>}
+              {a.quantidade !== undefined && <span className={cn("rounded-full px-2 text-caption font-semibold tabular-nums", ativa ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]" : "bg-muted-foreground/10 text-foreground")}>{formatarNumero(a.quantidade)}</span>}
             </button>
           );
         })}

@@ -22,7 +22,7 @@ import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { ChipFiltravel, GrupoDeChips } from "../ui/chip-filtravel";
 import { EstadoVazio } from "../ui/estado-vazio";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
+import { SecaoAbas } from "./shared/AbasDocs";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoConfete, SecaoAvatarDecorativo } from "./shared/LacunasDocs";
 
@@ -119,14 +119,6 @@ const progressItems = [
   { label: { en: "Bandwidth", pt: "Largura de banda" },  value: 32, color: "var(--chart-2)" },
   { label: { en: "API Calls", pt: "Chamadas de API" },  value: 88, color: "var(--warning)" },
   { label: { en: "Seats", pt: "Assentos" },      value: 20, color: "var(--success)" },
-];
-
-/* ── Tabs ── */
-const tabItems = [
-  { id: "overview",  label: { en: "Overview", pt: "Visão geral" } },
-  { id: "analytics", label: { en: "Analytics", pt: "Análises" } },
-  { id: "reports",   label: { en: "Reports", pt: "Relatórios" } },
-  { id: "settings",  label: { en: "Settings", pt: "Configurações" } },
 ];
 
 /* ── Abas com contador ── */
@@ -258,8 +250,6 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       estado: "Contraste medido (sobre o card): novo 4,62:1, sucesso 4,9:1, aviso 6,3:1, erro 5,5:1, info 4,9:1, neutro 19,4:1; no escuro: novo 4,62:1, sucesso 5,8:1, aviso 8,2:1, erro 7,3:1, info 5,7:1, neutro 14,7:1.",
     },
   };
-  const [defaultTab,   setDefaultTab]   = useState("overview");
-  const [underlineTab, setUnderlineTab] = useState("overview");
   const [chipActive, setChipActive] = useState<string[]>(["Design", "Finance"]);
 
   return (
@@ -267,47 +257,12 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
 
       {/* ── TABS ── */}
       {parte === "feedback" && (
-      <section id="tabs">
-        <SectionHeader title={t("Tabs", "Abas")} description={t("Clean tab navigation for switching between content panels.", "Navegação limpa por abas para alternar entre painéis de conteúdo.")} />
-        <SubSection title={t("Default Tabs", "Abas padrão")}>
-          <ShowcaseCard>
-            <Tabs value={defaultTab} onValueChange={setDefaultTab}>
-              <TabsList className="mb-5">
-                {tabItems.map(tab => (
-                  <TabsTrigger key={tab.id} value={tab.id}>{bi(tab.label)}</TabsTrigger>
-                ))}
-              </TabsList>
-              <TabsContent value={defaultTab}>
-                <div className="rounded-md bg-muted/30 border border-border p-4 text-body-sm text-muted-foreground">
-                  {t("Content for", "Conteúdo da aba")} <strong className="text-foreground">{bi(tabItems.find(x => x.id === defaultTab)!.label)}</strong>{lang === "en" ? " tab." : "."}
-                </div>
-              </TabsContent>
-            </Tabs>
-          </ShowcaseCard>
-        </SubSection>
-
-        <SubSection title={t("Underline Tabs", "Abas sublinhadas")}>
-          <ShowcaseCard>
-            <div className="flex flex-wrap items-center border-b border-border gap-1 mb-5 max-w-full">
-              {tabItems.map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setUnderlineTab(tab.id)}
-                  className={`whitespace-nowrap px-4 py-2 text-body-sm font-medium transition-all duration-150 border-b-2 -mb-px outline-none
-                    ${underlineTab === tab.id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"}`}
-                >
-                  {bi(tab.label)}
-                </button>
-              ))}
-            </div>
-            <div className="text-body-sm text-muted-foreground">
-              {t("Viewing:", "Visualizando:")} <strong className="text-foreground">{bi(tabItems.find(x => x.id === underlineTab)!.label)}</strong>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-
+      <SecaoAbas fundo="bg-muted">
         <div id="abas-contador" className="scroll-mt-32" />
         <SubSection title="Abas com contador">
+          <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            Filtro por status com a quantidade de cada um. Segue a mesma regra das abas: estilo="pilula" dentro de um card; direto no fundo da página, logo abaixo do título, estilo="pagina" (só a aba ativa sublinhada), como nos templates do painel.
+          </p>
           <ShowcaseCard>
             <div className="space-y-6">
               <DemoAbasComContador estilo="pilula" />
@@ -315,7 +270,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             </div>
           </ShowcaseCard>
         </SubSection>
-      </section>
+      </SecaoAbas>
       )}
 
       {/* ── ALERTS ── */}
