@@ -14035,7 +14035,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 175,
+          "linha": 290,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14061,7 +14061,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 416,
+          "linha": 544,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página. Aba ativa com o texto e o indicador na cor da marca (o indicador desliza até a aba escolhida); as outras em cinza, ficando escuras no hover; linha divisória sutil na largura toda.",
           "props": [
             "abas",
@@ -14077,7 +14077,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 569,
+          "linha": 699,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14085,7 +14085,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 576,
+          "linha": 706,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14093,7 +14093,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 583,
+          "linha": 713,
           "descricao": "",
           "props": [
             "valor",
@@ -14106,7 +14106,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 612,
+          "linha": 742,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14121,7 +14121,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 650,
+          "linha": 780,
           "descricao": "",
           "props": [
             "titulo",
