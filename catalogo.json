@@ -12116,7 +12116,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 605,
+          "linha": 606,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -12135,7 +12135,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 655,
+          "linha": 656,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -12149,7 +12149,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 679,
+          "linha": 680,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -12161,7 +12161,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 696,
+          "linha": 697,
           "descricao": "Uma informação só, em destaque, com o ícone redondo à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\").",
           "props": [
             "icone",
@@ -12176,7 +12176,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 710,
+          "linha": 711,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -12193,7 +12193,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 734,
+          "linha": 735,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa (pedido da dona do produto, 23/11/2026).",
           "props": [
             "className"
@@ -12203,7 +12203,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 760,
+          "linha": 761,
           "descricao": "fundo \"marca\": card com degradê rosa claro e o conteúdo num painel branco (para a lista de ações em destaque da página). iconeGrande: base do ícone de 44 px (itens de destaque), para cards de abertura de página.",
           "props": [
             "icone",
@@ -12227,7 +12227,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 795,
+          "linha": 796,
           "descricao": "Conteúdo de card sem rolagem própria (pedido da dona do produto, 21/11/2026: cards com rolagem por dentro prendiam a roda do mouse e dificultavam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -12246,7 +12246,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 875,
+          "linha": 876,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" (padrão) para o principal; tom=\"neutro\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro. Sem href, vira botão (abre painel lateral, por exemplo).",
           "props": [
             "children",
@@ -12262,7 +12262,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 901,
+          "linha": 902,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -12277,7 +12277,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 920,
+          "linha": 921,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -12290,7 +12290,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 940,
+          "linha": 941,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone em base cinza (só identifica), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro. Para números soltos dentro de um card;",
           "props": [
             "itens",
@@ -12301,7 +12301,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 988,
+          "linha": 989,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone de marca (base rosa, é o foco da página), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -12319,7 +12319,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1036,
+          "linha": 1037,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone em base cinza; embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
