@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 136,
-    "componentesExportados": 482,
-    "templatesEPadroesSoEmDemonstracao": 91,
+    "arquivosDeComponentes": 137,
+    "componentesExportados": 483,
+    "templatesEPadroesSoEmDemonstracao": 93,
     "secoesComMarcacaoAMao": 51,
     "tokens": 189,
     "paginas": 37,
-    "ancoras": 286,
-    "propostas": 48
+    "ancoras": 287,
+    "propostas": 50
   },
   "componentes": [
     {
@@ -276,7 +276,7 @@
           "ancora": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 123,
+          "linha": 124,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -304,7 +304,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -537,7 +537,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -664,7 +664,7 @@
           "ancora": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "direto",
           "exports": [
             "Avaliacao"
@@ -960,7 +960,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1030,6 +1030,47 @@
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/beneficios-dos-dois-lados.tsx",
+      "nome": "beneficios-dos-dois-lados",
+      "quandoUsar": "BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, \"Para sua empresa\" e \"Para o Studio\"), num card só. Prévia aprovada pela dona do produto em 28/11/2026. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "BeneficiosDosDoisLados",
+          "tipo": "componente",
+          "linha": 54,
+          "descricao": "",
+          "props": [
+            "lados",
+            "ladoInicial",
+            "rotulo",
+            "nivel",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "BeneficiosDosDoisLadosProps",
+        "LadoDosBeneficios"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-beneficios",
+          "titulo": "Benefícios dos dois lados",
+          "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
+          "linha": 177,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "BeneficiosDosDoisLados"
           ]
         }
       ]
@@ -1786,7 +1827,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1846,7 +1887,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 134,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2086,7 +2127,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2182,7 +2223,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 44,
+          "linha": 45,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -2206,7 +2247,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDoSite"
@@ -2811,7 +2852,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3076,18 +3117,19 @@
         {
           "nome": "CardMidia",
           "tipo": "componente",
-          "linha": 60,
-          "descricao": "Mídia do card: foto (tipo=\"imagem\", de ponta a ponta) ou ícone (tipo=\"icone\", com o respiro do card; um ícone svg direto ganha a base rosa clara com o ícone na cor de texto da primária, o padrão dos templates do painel). Vertical: no topo.",
+          "linha": 69,
+          "descricao": "",
           "props": [
             "className",
-            "tipo"
+            "tipo",
+            "tom"
           ],
           "reexportaDe": null
         },
         {
           "nome": "CardHeader",
           "tipo": "componente",
-          "linha": 77,
+          "linha": 87,
           "descricao": "",
           "props": [
             "className"
@@ -3097,7 +3139,7 @@
         {
           "nome": "CardTitle",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 100,
           "descricao": "",
           "props": [
             "className"
@@ -3107,7 +3149,7 @@
         {
           "nome": "CardDescription",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 110,
           "descricao": "",
           "props": [
             "className"
@@ -3117,7 +3159,7 @@
         {
           "nome": "CardAction",
           "tipo": "componente",
-          "linha": 110,
+          "linha": 120,
           "descricao": "",
           "props": [
             "className"
@@ -3127,7 +3169,7 @@
         {
           "nome": "CardContent",
           "tipo": "componente",
-          "linha": 123,
+          "linha": 133,
           "descricao": "",
           "props": [
             "className"
@@ -3137,7 +3179,7 @@
         {
           "nome": "CardFooter",
           "tipo": "componente",
-          "linha": 139,
+          "linha": 149,
           "descricao": "Rodapé do card: a linha da ação (regra da dona do produto, 28/11/2026). As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da …",
           "props": [
             "className",
@@ -3621,6 +3663,18 @@
           ]
         },
         {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-base",
+          "titulo": "Base do ícone",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 245,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
           "pagina": "upload",
           "paginaRotulo": "Upload",
           "ancora": "upload-dropzone",
@@ -3689,8 +3743,8 @@
         {
           "nome": "ListaDeRecursos",
           "tipo": "componente",
-          "linha": 64,
-          "descricao": "ListaDeRecursos: a lista de recursos de um plano (incluído com check na base rosa de destaque; não incluído com traço na base cinza e o texto em cinza), a mesma do CardDePreco.",
+          "linha": 65,
+          "descricao": "ListaDeRecursos: a lista de recursos de um plano (incluído: check colorido na base cinza, o tom informativo; não incluído: traço cinza na base cinza, o tom desabilitado, e o texto em cinza), a mesma do CardDePreco.",
           "props": [
             "recursos",
             "textos",
@@ -3701,7 +3755,7 @@
         {
           "nome": "CardDePreco",
           "tipo": "componente",
-          "linha": 122,
+          "linha": 123,
           "descricao": "",
           "props": [
             "valor",
@@ -4020,7 +4074,7 @@
         {
           "nome": "GrupoDeCartoesDeEscolha",
           "tipo": "componente",
-          "linha": 45,
+          "linha": 46,
           "descricao": "",
           "props": [
             "value",
@@ -4034,7 +4088,7 @@
         {
           "nome": "CartaoDeEscolha",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 85,
           "descricao": "",
           "props": [
             "valor",
@@ -4372,7 +4426,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -4522,7 +4576,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel",
@@ -4745,7 +4799,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -5947,7 +6001,7 @@
         {
           "nome": "EstadoVazio",
           "tipo": "componente",
-          "linha": 74,
+          "linha": 76,
           "descricao": "",
           "props": [
             "icone",
@@ -5967,7 +6021,7 @@
         {
           "nome": "EstadoFinal",
           "tipo": "componente",
-          "linha": 136,
+          "linha": 138,
           "descricao": "",
           "props": [
             "tom",
@@ -5986,7 +6040,7 @@
         {
           "nome": "PaginaDeErro",
           "tipo": "componente",
-          "linha": 183,
+          "linha": 185,
           "descricao": "",
           "props": [
             "codigo",
@@ -6017,7 +6071,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PaginaDeErro"
@@ -6029,7 +6083,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 134,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
@@ -6275,7 +6329,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -6391,7 +6445,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 659,
+          "linha": 658,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -7226,7 +7280,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 659,
+          "linha": 658,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7376,7 +7430,7 @@
           "ancora": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 123,
+          "linha": 124,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7388,7 +7442,7 @@
           "ancora": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 134,
+          "linha": 135,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -7822,6 +7876,18 @@
           ]
         },
         {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-base",
+          "titulo": "Base do ícone",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 245,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
           "pagina": "header",
           "paginaRotulo": "Header e menus",
           "ancora": "header-mobile",
@@ -7899,7 +7965,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 44,
+          "linha": 45,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7911,7 +7977,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 88,
+          "linha": 89,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7923,7 +7989,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -7935,7 +8001,19 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 154,
+          "linha": 155,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-beneficios",
+          "titulo": "Benefícios dos dois lados",
+          "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
+          "linha": 177,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9635,7 +9713,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 44,
+          "linha": 45,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -10372,7 +10450,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 154,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -10436,7 +10514,7 @@
           "ancora": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 185,
+          "linha": 239,
           "uso": "direto",
           "exports": [
             "LinkDeTexto",
@@ -10450,7 +10528,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "LinkDeTexto"
@@ -10501,7 +10579,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -10513,7 +10591,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 154,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -10567,7 +10645,7 @@
           "ancora": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 175,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -10579,7 +10657,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 44,
+          "linha": 45,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -10633,7 +10711,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 303,
+          "linha": 252,
           "uso": "direto",
           "exports": [
             "versaoLucide"
@@ -11171,7 +11249,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "MolduraDeConta"
@@ -11685,7 +11763,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BannerPromocional"
@@ -11700,9 +11778,25 @@
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "resolverTomDoIcone",
+          "tipo": "utilitário",
+          "linha": 53,
+          "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "tomSemClique",
+          "tipo": "utilitário",
+          "linha": 58,
+          "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 64,
           "descricao": "",
           "props": [
             "tom",
@@ -11716,7 +11810,7 @@
         {
           "nome": "superficieDoCard",
           "tipo": "utilitário",
-          "linha": 70,
+          "linha": 87,
           "descricao": "Superfície dos cards Padrão \"Só borda\" do DS (card parado): borda de 1 px (border-border), fundo branco e nenhuma sombra em repouso. A dona do produto voltou a este padrão em 23/11/2026; sombra fica só no que abre por cima da tela.",
           "props": [],
           "reexportaDe": null
@@ -11724,7 +11818,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 75,
+          "linha": 92,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -11732,7 +11826,7 @@
         {
           "nome": "formatarPreco",
           "tipo": "utilitário",
-          "linha": 76,
+          "linha": 93,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -11740,7 +11834,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 78,
+          "linha": 95,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -11748,7 +11842,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 101,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -11760,7 +11854,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 117,
           "descricao": "Explicação acessível (toque, teclado e mouse)",
           "props": [
             "termo",
@@ -11771,8 +11865,8 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 151,
-          "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone em quadrado neutro à direita e variação embaixo. Diagramação (21/11/2026 e 27/11/2026, pedidos da dona do produto): o ícone de explicação fica sempre colado à última palavra do …",
+          "linha": 170,
+          "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone com base à direita e variação embaixo. Ícone pela regra dos três estados (28/11/2026): card parado, informativo (colorido na base cinza);",
           "props": [
             "icone",
             "valor",
@@ -11794,7 +11888,7 @@
         {
           "nome": "GraficoDeDesempenho",
           "tipo": "componente",
-          "linha": 208,
+          "linha": 227,
           "descricao": "",
           "props": [
             "dados",
@@ -11810,7 +11904,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 282,
+          "linha": 301,
           "descricao": "Até duas iniciais do nome, sem palavras de ligação (\"Loja da Ana\" → \"LA\"; \"Brechó\" → \"BR\").",
           "props": [],
           "reexportaDe": null
@@ -11818,7 +11912,7 @@
         {
           "nome": "ItemDeAtividade",
           "tipo": "componente",
-          "linha": 294,
+          "linha": 314,
           "descricao": "Item de atividade. icone: o ícone do tipo de evento; ou iniciais (o nome de quem aparece na lista), quando o título do card já diz o tipo e o ícone repetido não ajuda a diferenciar os itens (pedido da dona do produto, 20/11/2026).",
           "props": [
             "icone",
@@ -11833,8 +11927,8 @@
         {
           "nome": "ItemDeAcao",
           "tipo": "componente",
-          "linha": 313,
-          "descricao": "tom: \"marca\" (padrão) para o que convida a agir ou está ativo; \"neutro\" para o que está pausado, encerrado ou é só registro.",
+          "linha": 334,
+          "descricao": "O item é um link: ícone clicável, colorido na base colorida (regra de 28/11/2026). tom=\"desabilitado\" para um item indisponível;",
           "props": [
             "midia",
             "titulo",
@@ -11849,7 +11943,7 @@
         {
           "nome": "ListaDeTendencias",
           "tipo": "componente",
-          "linha": 332,
+          "linha": 353,
           "descricao": "Lista de tendências",
           "props": [
             "itens",
@@ -11860,7 +11954,7 @@
         {
           "nome": "ItemDeChecklist",
           "tipo": "componente",
-          "linha": 347,
+          "linha": 368,
           "descricao": "Item de checklist",
           "props": [
             "estado",
@@ -11873,7 +11967,7 @@
         {
           "nome": "faixaDaPontuacao",
           "tipo": "utilitário",
-          "linha": 362,
+          "linha": 383,
           "descricao": "Anel de pontuação",
           "props": [],
           "reexportaDe": null
@@ -11881,7 +11975,7 @@
         {
           "nome": "AnelDePontuacao",
           "tipo": "componente",
-          "linha": 368,
+          "linha": 389,
           "descricao": "",
           "props": [
             "valor",
@@ -11894,7 +11988,7 @@
         {
           "nome": "CarrosselDeDicas",
           "tipo": "componente",
-          "linha": 403,
+          "linha": 424,
           "descricao": "Carrossel de dicas (27/11/2026): a dica num card; embaixo dela, alinhados à esquerda com a borda do card da dica, os controles (anterior, \"1 de 3\", próxima).",
           "props": [
             "dicas",
@@ -11906,7 +12000,7 @@
         {
           "nome": "FaixaDeBeneficios",
           "tipo": "componente",
-          "linha": 430,
+          "linha": 451,
           "descricao": "Faixa de benefícios",
           "props": [
             "icone",
@@ -11920,7 +12014,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 453,
+          "linha": 474,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -11937,7 +12031,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 477,
+          "linha": 498,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa (pedido da dona do produto, 23/11/2026).",
           "props": [
             "className"
@@ -11947,7 +12041,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 498,
+          "linha": 520,
           "descricao": "",
           "props": [
             "icone",
@@ -11968,7 +12062,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 533,
+          "linha": 555,
           "descricao": "Conteúdo de card sem rolagem própria (pedido da dona do produto, 21/11/2026: cards com rolagem por dentro prendiam a roda do mouse e dificultavam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -11987,8 +12081,8 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 613,
-          "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" (padrão) para o principal; tom=\"neutro\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro. Sem href, vira botão (abre painel lateral, por exemplo).",
+          "linha": 635,
+          "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
             "href",
@@ -12003,7 +12097,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 639,
+          "linha": 661,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -12018,7 +12112,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 658,
+          "linha": 680,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -12031,8 +12125,8 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 678,
-          "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone em base cinza (só identifica), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro. Para números soltos dentro de um card;",
+          "linha": 700,
+          "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
             "className"
@@ -12042,8 +12136,8 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 726,
-          "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone de marca (base rosa, é o foco da página), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
+          "linha": 748,
+          "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
             "sobretitulo",
@@ -12060,8 +12154,8 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 774,
-          "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone em base cinza; embaixo, a barra e a porcentagem do limite.",
+          "linha": 796,
+          "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
             "rotulo",
@@ -12162,24 +12256,12 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 659,
+          "linha": 658,
           "uso": "direto",
           "exports": [
             "ItemDeAtividade",
             "ItemDeAcao",
             "ListaDeTendencias"
-          ]
-        },
-        {
-          "pagina": "icons",
-          "paginaRotulo": "Ícones",
-          "ancora": "icon-base",
-          "titulo": "Base do ícone",
-          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 245,
-          "uso": "direto",
-          "exports": [
-            "IconeComBase"
           ]
         },
         {
@@ -12287,6 +12369,18 @@
           ]
         },
         {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-base",
+          "titulo": "Base do ícone",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 245,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "IconeComBase"
+          ]
+        },
+        {
           "pagina": "overlays",
           "paginaRotulo": "Sobreposições (overlays)",
           "ancora": "cabecalho-pagina",
@@ -12304,7 +12398,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ItemDeAtividade",
@@ -12510,7 +12604,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -12879,7 +12973,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -13136,7 +13230,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -13312,7 +13406,7 @@
           "ancora": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 201,
+          "linha": 255,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -13353,7 +13447,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 154,
+          "linha": 155,
           "uso": "direto",
           "exports": [
             "ProvaSocial"
@@ -13599,7 +13693,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 88,
+          "linha": 89,
           "uso": "direto",
           "exports": [
             "RodapeDoSite"
@@ -13828,7 +13922,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130,
+          "linha": 131,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -14768,7 +14862,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -15364,7 +15458,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 802,
+          "linha": 801,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -15561,7 +15655,7 @@
           "ancora": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "direto",
           "exports": [
             "TituloDeGrupo"
@@ -16345,7 +16439,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130
+          "linha": 131
         }
       ],
       "usaComponentes": [
@@ -18325,6 +18419,31 @@
       "elementosFeitosAMao": 1
     },
     {
+      "nome": "RegraDoIconeComBase",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/RegraDoIconeComBase.tsx",
+      "linha": 26,
+      "descricao": "",
+      "pagina": "icons",
+      "paginaRotulo": "Ícones",
+      "onde": [
+        {
+          "pagina": "icons",
+          "paginaRotulo": "Ícones",
+          "ancora": "icon-base",
+          "titulo": "Base do ícone",
+          "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
+          "linha": 245
+        }
+      ],
+      "usaComponentes": [
+        "Card",
+        "GradeDeCards",
+        "IconeComBase"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "DrawerDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
@@ -18552,6 +18671,30 @@
         "SidePanelTrigger"
       ],
       "elementosFeitosAMao": 6
+    },
+    {
+      "nome": "SecaoBeneficiosDosDoisLados",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx",
+      "linha": 22,
+      "descricao": "",
+      "pagina": "site",
+      "paginaRotulo": "Moldura do site",
+      "onde": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-beneficios",
+          "titulo": "Benefícios dos dois lados",
+          "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
+          "linha": 177
+        }
+      ],
+      "usaComponentes": [
+        "BeneficiosDosDoisLados",
+        "GradeDeCards"
+      ],
+      "elementosFeitosAMao": 2
     },
     {
       "nome": "Palco",
@@ -21095,6 +21238,12 @@
       "componente": "AlternadorCompacto em src/app/components/ui/alternador-compacto.tsx (o mesmo arquivo nos dois DS)"
     },
     {
+      "arquivo": "propostas/2026-11-28-beneficios-dos-dois-lados.md",
+      "titulo": "Benefícios dos dois lados",
+      "status": "proposta (prévia aprovada pela dona do produto em 28/11/2026; publicação com o \"sim\" dela)",
+      "componente": "BeneficiosDosDoisLados em src/app/components/ui/beneficios-dos-dois-lados.tsx (o mesmo arquivo nos dois DS); classes .ds-beneficios-lados em src/styles/theme.css (bloco @ds-css-puro:beneficios-dos-dois-lados, igual nos dois DS)"
+    },
+    {
       "arquivo": "propostas/2026-11-28-botao-whatsapp.md",
       "titulo": "Botão do WhatsApp nos dois DS",
       "status": "pedido da dona do produto (28/11/2026): \"O botão do WhatsApp também já está nos botões das redes sociais no design system; precisa estar em ambos os DS.\"",
@@ -21141,6 +21290,12 @@
       "titulo": "Etiquetas \"Online\" e \"Offline\" com bolinha",
       "status": "aprovada (decisões da dona do produto, 28 e 29/11/2026)",
       "componente": "ChipDeEstado, nova prop ponto em src/app/components/ui/chip-de-estado.tsx (mesma API no DS Dani Moscatelli)"
+    },
+    {
+      "arquivo": "propostas/2026-11-28-icone-com-base-tres-estados.md",
+      "titulo": "Ícone com base: três estados (desabilitado, informativo, clicável)",
+      "status": "decisão da dona do produto (28/11/2026)",
+      "componente": "IconeComBase em src/app/components/ui/painel-dados.tsx (bloco igual nos dois DS; só os tamanhos mudam de um DS para o outro)"
     },
     {
       "arquivo": "propostas/2026-11-28-link-de-rede-social.md",
@@ -22482,7 +22637,7 @@
           "id": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 709
+          "linha": 708
         },
         {
           "id": "confete",
@@ -22543,13 +22698,13 @@
           "id": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 659
+          "linha": 658
         },
         {
           "id": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 720
+          "linha": 719
         },
         {
           "id": "etiquetas",
@@ -22616,13 +22771,13 @@
           "id": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 303
+          "linha": 252
         },
         {
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 375
+          "linha": 324
         }
       ]
     },
@@ -22893,49 +23048,55 @@
           "id": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 44
+          "linha": 45
         },
         {
           "id": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 88
+          "linha": 89
         },
         {
           "id": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 109
+          "linha": 110
         },
         {
           "id": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 130
+          "linha": 131
         },
         {
           "id": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 154
+          "linha": 155
+        },
+        {
+          "id": "site-beneficios",
+          "titulo": "Benefícios dos dois lados",
+          "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
+          "linha": 177
         },
         {
           "id": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 175
+          "linha": 229
         },
         {
           "id": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 185
+          "linha": 239
         },
         {
           "id": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 201
+          "linha": 255
         },
         {
           "id": "site-redes-sociais",
@@ -23081,19 +23242,19 @@
           "id": "alerta-tom",
           "titulo": "Alerta com tom",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 123
+          "linha": 124
         },
         {
           "id": "estado-vazio",
           "titulo": "Estado vazio",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 134
+          "linha": 135
         },
         {
           "id": "avaliacao-e-grupos",
           "titulo": "Avaliação e título de grupo",
           "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
-          "linha": 148
+          "linha": 149
         }
       ]
     },
