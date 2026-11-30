@@ -261,7 +261,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
         <div id="abas-contador" className="scroll-mt-32" />
         <SubSection title="Abas com contador">
           <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-            Filtro por status com a quantidade de cada um. Segue a mesma regra das abas: estilo="pilula" dentro de um card; direto no fundo da página, logo abaixo do título, estilo="pagina" (só a aba ativa sublinhada), como nos templates do painel.
+            Filtro por status com a quantidade de cada um. Segue a mesma regra das abas: estilo="pilula" dentro de um card; direto no fundo da página, estilo="pagina" ou "sublinhado", que têm o mesmo desenho sublinhado das abas (linha divisória sutil e indicador na cor da marca).
           </p>
           <ShowcaseCard>
             <div className="space-y-6">

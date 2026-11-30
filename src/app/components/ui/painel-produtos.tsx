@@ -9,6 +9,7 @@ import { formatarNumero, formatarPreco, superficieDoCard } from "./painel-dados"
 import { Checkbox } from "./checkbox";
 import { LinhaDeLista } from "./linha-de-lista";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
+import { abasSublinhadas } from "./tabs";
 
 
 // No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
@@ -28,8 +29,10 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
 type Aba = { valor: string; rotulo: string; quantidade?: number; /** Ícone opcional antes do rótulo (decorativo). */ icone?: React.ReactNode };
 
 /**
- * estilo "pagina": abas da página, logo abaixo do título, sem linha de base de ponta a ponta;
- * só a aba ativa tem o sublinhado. "sublinhado" mantém a linha de base (abas dentro de um card, como na tabela).
+ * estilo "pilula" (padrão): só dentro de um card. "pagina" e "sublinhado": as abas sublinhadas do DS, com o mesmo
+ * desenho da TabsList estilo="sublinhado" e das AbasDaPagina (classes abasSublinhadas de tabs.tsx): linha divisória
+ * sutil na largura toda e a aba ativa com o indicador de 2 px e o texto na cor da marca. "pagina" é o nome antigo, com
+ * o mesmo desenho; dentro de uma tabela, className="border-b-0" tira a divisória (a tabela já tem a linha dela).
  * idBase (opcional): liga cada aba ao seu painel (id = `${idBase}-aba-${valor}`, aria-controls = `${idBase}-painel`).
  * O painel usa id `${idBase}-painel`, role="tabpanel" e aria-labelledby da aba ativa. Uso nas abas da página.
  *
@@ -75,7 +78,7 @@ function AbasComContador({ abas, valor, onChange, estilo = "pilula", rotulo = "F
           "flex w-max flex-nowrap",
           // Em modo lista, as abas continuam no documento só para medir (largura zero, sem ocupar espaço nem rolar).
           emLista && "pointer-events-none invisible absolute left-0 top-0 h-0 w-0 overflow-hidden",
-          estilo === "pilula" ? "min-h-9 items-center rounded-xl bg-muted p-1 text-muted-foreground" : estilo === "pagina" ? "-ml-3 gap-x-1" : "min-w-full gap-1 border-b border-border",
+          estilo === "pilula" ? "min-h-9 items-center rounded-xl bg-muted p-1 text-muted-foreground" : "min-w-full border-b border-border",
           className,
         )}
       >
@@ -94,15 +97,10 @@ function AbasComContador({ abas, valor, onChange, estilo = "pilula", rotulo = "F
               onClick={() => onChange(a.valor)}
               onKeyDown={e => mover(e, i)}
               className={cn(
-                "inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium transition-[color,box-shadow]",
-                foco,
                 estilo === "pilula"
-                  ? cn("h-8 rounded-lg border border-transparent px-3 text-body-sm toque:h-10", ativa ? "bg-card text-foreground shadow-sm dark:border-input dark:bg-input-fundo/30" : "text-foreground dark:text-muted-foreground")
-                  : estilo === "pagina"
-                    // Aba ativa: só o sublinhado e a cor do texto, sem caixa. Foco só pelo teclado (:focus-visible), com o anel
-                    // sutil do DS colado ao rótulo (sem afastamento), nunca depois de um clique (pedido).
-                    ? cn("min-h-10 border-b-2 px-3 py-2 text-body focus-visible:rounded-sm focus-visible:ring-offset-0 toque:min-h-11", ativa ? "border-primary font-semibold text-[var(--primary-text,var(--primary))]" : "border-transparent text-muted-foreground hover:text-foreground")
-                    : cn("-mb-px min-h-10 border-b-2 px-4 py-2 text-body-sm toque:min-h-11", ativa ? "border-primary text-[var(--primary-text,var(--primary))]" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"),
+                  ? cn("inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-transparent px-3 text-body-sm font-medium transition-[color,box-shadow] toque:h-10", foco, ativa ? "bg-card text-foreground shadow-sm dark:border-input dark:bg-input-fundo/30" : "text-foreground dark:text-muted-foreground")
+                  // Sublinhadas (o desenho único do DS): a aba ativa em seminegrito, com o indicador de 2 px por cima da divisória.
+                  : cn(abasSublinhadas.aba, "-mb-px border-b-2", ativa ? cn("border-primary font-semibold", abasSublinhadas.ativa) : cn("border-transparent", abasSublinhadas.inativa)),
               )}
             >
               {a.icone && <span aria-hidden className="[&>svg]:size-4">{a.icone}</span>}
