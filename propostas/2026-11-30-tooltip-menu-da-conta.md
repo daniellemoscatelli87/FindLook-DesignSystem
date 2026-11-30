@@ -34,7 +34,7 @@ FindLook: cabeçalho da área administrativa e do painel do lojista (menu do ava
 
 <GlassCard finish="painel" tone="escura"><IconeComBase tom="vidro" tamanho="lg"><Icone /></IconeComBase>…</GlassCard>
 
-<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" alinhar="start" limite={blocoDoMapa} aberto … />
+<TooltipInformacional ancora={{ getBoundingClientRect: () => faixaDoBairroAteABordaDoMapa() }} lado="right" alinhar="start" aberto … />
 ```
 
 ## Variações e estados

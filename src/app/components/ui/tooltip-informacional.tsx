@@ -18,8 +18,8 @@ import { cn } from "./utils";
  * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
  * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`). A âncora também pode ser um
  * retângulo calculado (`{ getBoundingClientRect }`): no computador, a faixa que vai do bairro até a borda direita do
- * mapa, com `lado="right"`, abre o cartão ao lado do mapa, sem cobrir o mapa, com a seta na altura do bairro; com
- * `limite` (o bloco do mapa), o cartão desliza só dentro dele e não sobe sobre o título nem sobre os controles.
+ * mapa, com `lado="right"` e `alinhar="start"`, abre o cartão ao lado do mapa, sem cobrir o mapa, com a seta na altura
+ * do bairro. Com `limite`, o cartão desliza só dentro de um bloco (e da tela) quando precisa se mover para caber.
  * Um balão por vez: enquanto o cartão está aberto, as dicas curtas do mesmo lugar ficam desligadas.
  * Acessibilidade: é uma janela não modal (role="dialog") com o nome do título; ao abrir, o foco vai para o cartão; ao
  * fechar, volta ao gatilho. A informação também precisa existir fora do balão (por exemplo, a vista em lista do mapa).

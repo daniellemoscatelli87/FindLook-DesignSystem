@@ -416,7 +416,7 @@ export function TooltipsDocs() {
         faca={[
           t("Point the arrow at the chosen element (gatilho, or ancora for an SVG area of a map).", "Aponte a seta para o elemento escolhido (gatilho, ou ancora para uma área em SVG de um mapa)."),
           t("Keep one main action; a second one as a link.", "Mantenha uma ação principal; uma segunda, como link."),
-          t("On a map: on the computer, open the card beside the map (ancora = the band from the area to the map's right edge, lado=\"right\", alinhar=\"start\", limite = the map block); on phones and tablets, over the map, on the area.", "Num mapa: no computador, abra o cartão ao lado do mapa (ancora = a faixa da área até a borda direita do mapa, lado=\"right\", alinhar=\"start\", limite = o bloco do mapa); no celular e no tablet, por cima do mapa, na área."),
+          t("On a map: on the computer, open the card beside the map (ancora = the band from the area to the map's right edge, lado=\"right\", alinhar=\"start\"); on phones and tablets, over the map, on the area.", "Num mapa: no computador, abra o cartão ao lado do mapa (ancora = a faixa da área até a borda direita do mapa, lado=\"right\", alinhar=\"start\"); no celular e no tablet, por cima do mapa, na área."),
           t("While it is open, turn off the short hints of the same chart or map (one balloon at a time).", "Enquanto ele está aberto, desligue as dicas curtas do mesmo gráfico ou mapa (um balão por vez)."),
         ]}
         naoFaca={[
