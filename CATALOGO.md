@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 166 arquivos de componentes em `src/app/components/ui/` com 538 componentes exportados · 103 templates e padrões ainda só em demonstração · 55 seções com marcação feita à mão · 194 tokens · 38 páginas e 327 âncoras no site (https://designsystem.findlook.com.br) · 66 propostas de componente.
+**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 541 componentes exportados · 104 templates e padrões ainda só em demonstração · 55 seções com marcação feita à mão · 194 tokens · 38 páginas e 328 âncoras no site (https://designsystem.findlook.com.br) · 67 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -336,7 +336,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardAction` (props: `className`)
   - `CardContent` (props: `className`)
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação (regra da dona do produto, 28/11/2026). As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da …
-- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 44 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 45 seções (ver `catalogo.json`)
 
 ### card-de-depoimento
 
@@ -380,6 +380,16 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `ResumoDeResultado` (props: `rotulo`, `valor`, `formato`, `formatar`, `apoio`, `icone`, `className`): Resumo de resultado: o CardIndicador do DS com o recheio do "resumo" (rótulo do que se mede, o número grande e a resposta).
   - `CardDeResultado` (props: `rotulo`, `titulo`, `respostas`, `contexto`, `resumo`, `itens`, `formatar`, `ordenar`, `destaque`, `children`, `notas`, `extra`, `dados`, `recolherNoCelular`, `expandido`, `vazio`, `carregando`, `nivel`, `rotulos`, `className`, `id`): Card de resultado: cabeçalho (rótulo, título, quantos responderam), o resumo em destaque (ResumoDeResultado), o gráfico (barras ou children), notas e "Ver números". Card do DS só de borda; o resumo é um CardIndicador dentro dele.
 - **Onde ver:** Gráficos › Card de resultado (`graficos#card-de-resultado`) · Gráficos › Resumo de resultado (`graficos#resumo-de-resultado`)
+
+### card-frente
+
+- **Arquivo:** [src/app/components/ui/card-frente.tsx](src/app/components/ui/card-frente.tsx)
+- **Quando usar:** CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
+- **Componentes:**
+  - `CardDeFrente` (props: `numero`, `icone`, `titulo`, `subtitulo`, `descricao`, `temas`, `rotuloTemas`, `tom`, `mostrarNumero`, `barra`, `nivelTitulo`, `className`, `onPointerMove`)
+  - `GradeDeFrentes` (props: `rotulo`, `className`, `children`): Grade de 3/2 colunas; no celular, um card por linha. Para a entrada em cascata do site: <SurgirAoRolar as={GradeDeFrentes} escalonar>…cards…</SurgirAoRolar>.
+- **Funções e constantes:** `htmlDoCardDeFrente`
+- **Onde ver:** Moldura do site › Card com luz (`site#site-card-com-luz`)
 
 ### card-loja
 
@@ -747,7 +757,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 137 seções (ver `catalogo.json`)
+- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 138 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -934,6 +944,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Label` (props: `className`, `obrigatorio`, `children`)
 - **Onde ver:** Campos e formulários › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) · Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) · e mais 1 seções (ver `catalogo.json`)
 
+### ligar-luz-do-cursor
+
+- **Arquivo:** [src/app/components/ui/ligar-luz-do-cursor.ts](src/app/components/ui/ligar-luz-do-cursor.ts)
+- **Quando usar:** ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco "@ds-css-puro:card-com-luz": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.
+- **Funções e constantes:** `podeSeguirOCursor`, `moverLuzDoCursor`, `aoMoverOCursor`, `ligarLuzDoCursor`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
 ### linha-com-interruptor
 
 - **Arquivo:** [src/app/components/ui/linha-com-interruptor.tsx](src/app/components/ui/linha-com-interruptor.tsx)
@@ -1027,6 +1044,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Catálogo da biblioteca Lucide (lucide-react 1.70.0): 2029 ícones nas categorias oficiais da Lucide (lucide.dev). Cada ícone aparece na sua primeira categoria. Gerado a partir de lucide.dev/api/categories.
 - **Funções e constantes:** `versaoLucide`, `categoriasLucide`
 - **Onde ver:** Ícones › Biblioteca (`icons#icon-library`)
+
+### luz-do-cursor
+
+- **Arquivo:** [src/app/components/ui/luz-do-cursor.tsx](src/app/components/ui/luz-do-cursor.tsx)
+- **Quando usar:** LuzDoCursor (a luz suave que segue o cursor dentro de um card): Decisão da dona do produto, 30/11/2026 ("Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em ambos os DS"): no hover, um brilho suave na cor da marca acompanha o mouse por dentro do card e o contorno acende de leve. Tema claro: --primary a 8% sobre o card branco; tema escuro: --primary a 22%.
+- **Componentes:**
+  - `LuzDoCursor` (props: `className`)
+- **Funções e constantes:** `useLuzDoCursor`
+- **Onde ver:** Moldura do site › Card com luz (`site#site-card-com-luz`)
 
 ### luzes-difusas
 
@@ -1794,7 +1820,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1019](src/app/components/showcase/TemplatesShowcase.tsx#L1019) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
 | `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1411](src/app/components/showcase/TemplatesShowcase.tsx#L1411) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
-### 2.2 Padrões nas páginas de componentes (61)
+### 2.2 Padrões nas páginas de componentes (62)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1855,6 +1881,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoHeader`<br>Demonstração: janela com rolagem própria | Header e menus › Demonstração (`header#header-demo`) | [src/app/components/showcase/HeaderShowcase.tsx:175](src/app/components/showcase/HeaderShowcase.tsx#L175) |  | 39 |
 | `CardOpcao`<br>Cards de explicação, com atalho para a demonstração | Header e menus › Modelos (`header#header-models`) (+3) | [src/app/components/showcase/HeaderShowcase.tsx:562](src/app/components/showcase/HeaderShowcase.tsx#L562) | `AcoesDoCard` | 3 |
 | `StorePanelDemo`<br>Variante: formulário "Cadastrar minha loja" (demonstração) | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:37](src/app/components/showcase/SidePanelShowcase.tsx#L37) | `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader`, `SidePanelTrigger` | 6 |
+| `CardComLuzDocs` | Moldura do site › Card com luz (`site#site-card-com-luz`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
 | `SecaoBeneficiosDosDoisLados` | Moldura do site › Benefícios dos dois lados (`site#site-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
 | `FundoDeExemplo`<br>Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda. | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:23](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L23) | `DoodleTexture`, `Parallax` | 1 |
 | `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+6) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:47](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L47) |  | 2 |
@@ -1936,7 +1963,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:1039](src/app/components/showcase/MotionShowcase.tsx#L1039) |  | 6 |
 | Movimento › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1323](src/app/components/showcase/MotionShowcase.tsx#L1323) |  | 7 |
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1669](src/app/components/showcase/MotionShowcase.tsx#L1669) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:150](src/app/components/showcase/CatalogoShowcase.tsx#L150) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:153](src/app/components/showcase/CatalogoShowcase.tsx#L153) | `Input` | 5 |
 | Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:332](src/app/components/showcase/ProdutoShowcase.tsx#L332) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
 | Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:168](src/app/components/showcase/FormShowcase.tsx#L168) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
@@ -2315,6 +2342,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Linha atual na tabela adaptável](propostas/2026-11-28-tabela-linha-atual.md) | `TabelaAdaptavel (linhaAtual) em src/app/components/ui/tabela-adaptavel.tsx` | proposta |
 | [Campo com botão (inscrição por e-mail) e botão suave](propostas/2026-11-29-campo-com-botao.md) | — | aprovada (dona do produto, 29/11/2026: "Opção B" do modelo `notificar/campo-com-botao.png`) |
 | [Tipos de etiqueta](propostas/2026-11-29-tipos-de-etiqueta.md) | — | decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-fl.png` da pasta de trabalho |
+| [Card com luz](propostas/2026-11-30-card-com-luz.md) | — | proposta (decisão da dona do produto em 30/11/2026; publicação com o "sim" dela) |
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 
@@ -2352,7 +2380,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Linha do tempo** (`timeline`): `timeline-demo` Demonstração · `timeline-anatomy` Anatomia · `timeline-motion` Movimento: indicador de etapas · `timeline-usage` Uso · `lista-de-passos` Lista de passos · `seletor-de-etapa` Seletor de etapa
 - **Etapas (Stepper)** (`stepper`): `stepper-demo` Demonstração · `stepper-anatomy` Anatomia e estados · `stepper-a11y` Acessibilidade · `stepper-usage` Uso
 - **Upload** (`upload`): `upload-dropzone` Área de soltar · `recorte-de-foto` Recorte de foto · `imagem-enviando` Imagem enviando e iniciais
-- **Moldura do site** (`site`): `site-cabecalho` Cabeçalho e menu do celular · `site-rodape` Rodapé do site · `site-conta` Moldura das telas de conta · `site-erro` Página de erro (404) · `site-hero` Vantagens e prova social · `site-beneficios` Benefícios dos dois lados · `site-logo` Logo · `site-links` Links de texto · `site-prosa` Prosa (textos longos) · `site-redes-sociais` Links de redes sociais · `site-pilulas-destaque` Pílulas de destaque · `site-depoimentos` Card de depoimento · `site-botao-whatsapp` Botão do WhatsApp
+- **Moldura do site** (`site`): `site-cabecalho` Cabeçalho e menu do celular · `site-rodape` Rodapé do site · `site-conta` Moldura das telas de conta · `site-erro` Página de erro (404) · `site-hero` Vantagens e prova social · `site-beneficios` Benefícios dos dois lados · `site-card-com-luz` Card com luz · `site-logo` Logo · `site-links` Links de texto · `site-prosa` Prosa (textos longos) · `site-redes-sociais` Links de redes sociais · `site-pilulas-destaque` Pílulas de destaque · `site-depoimentos` Card de depoimento · `site-botao-whatsapp` Botão do WhatsApp
 - **Navegação de landing page** (`navegacao-landing`): `nav-exemplo` Página de exemplo · `nav-hero-aba` Hero com a aba Saiba mais · `nav-curva` Curva entre seções · `nav-parallax` Parallax · `nav-menu-ancoras` Menu de âncoras · `nav-progresso` Progresso de leitura · `nav-secao-fixa` Seção fixa · `nav-surgir` Surgir ao rolar e voltar ao topo · `nav-classes` Classes de CSS puro
 - **Campos e formulários** (`campos`): `campo-padrao` Campo (o campo padrão) · `campo-de-busca` Campo de busca · `campo-texto-longo` Texto longo com contador · `grupo-de-opcoes` Grupo de opções e interruptor · `seletor-de-quantidade` Seletor de quantidade · `caixa-de-codigo` Caixa de código · `botao-de-envio` Botão de envio · `calendario` Seletor de data (Calendar) · `campo-de-endereco` Endereço com sugestões (CampoDeEndereco) · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `caixa-de-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
 - **Chips e estados** (`chips-e-estados`): `chip-de-estado` Chip de estado · `chips-filtro` Chips de filtro · `etiquetas-tons` Etiquetas e bases por tom · `alerta-tom` Alerta com tom · `estado-vazio` Estado vazio · `avaliacao-e-grupos` Avaliação e título de grupo

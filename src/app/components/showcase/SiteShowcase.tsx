@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { AtSign, LogIn, ShieldCheck, ShoppingBag, Store } from "lucide-react";
+import { AtSign, LogIn, MessageCircle, Search, ShieldCheck, ShoppingBag, Sparkles, Store } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { Callout, DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
@@ -17,6 +17,7 @@ import { Campo } from "../ui/campo";
 import { Button } from "../ui/button";
 import { Heading } from "../ui/heading";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
+import { CardComLuzDocs, type ContrasteMedido, type ExemploDeFrente } from "./shared/CardComLuzDocs";
 
 /* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes (27/11/2026). */
 
@@ -37,6 +38,22 @@ function Exemplo({ titulo, children }: { titulo: string; children: React.ReactNo
     </div>
   );
 }
+
+/* Card com luz: exemplo com os textos da demonstração "Do outro lado da busca" da página do lojista (etapas Procura,
+   Descoberta e Contato). É exemplo de uso do componente, identificado como tal na página. */
+const EXEMPLO_CARD_COM_LUZ: ExemploDeFrente[] = [
+  { numero: "01", icone: <Search />, titulo: "Procura", subtitulo: "Seu próximo cliente já sabe o que procura.",
+    descricao: "O consumidor descreve a peça que deseja encontrar e pode incluir uma foto de referência. A FindLook interpreta as características da busca para localizar opções compatíveis.",
+    temas: ["Descrição", "Foto de referência"] },
+  { numero: "02", icone: <Sparkles />, titulo: "Descoberta", subtitulo: "Sua vitrine entra no radar de quem procura.",
+    descricao: "As peças compatíveis aparecem nos resultados, conectando o consumidor a lojas da região e permitindo descobrir marcas que talvez ainda não conheça.",
+    temas: ["Resultados", "Lojas da região"] },
+  { numero: "03", icone: <MessageCircle />, titulo: "Contato", subtitulo: "O interesse pode começar por uma peça e ir além dela.",
+    descricao: "O consumidor pode explorar sua vitrine, conhecer outras peças, favoritar produtos, seguir sua loja, consultar disponibilidade ou solicitar uma reserva.",
+    temas: ["Vitrine", "Favoritos", "Reserva"] },
+];
+/** Contraste do texto corrido com a luz no ponto mais forte, medido neste DS (30/11/2026). */
+const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "8,2:1" };
 
 export function SiteShowcase() {
   const palco = useRef<HTMLDivElement>(null);
@@ -225,6 +242,9 @@ export function SiteShowcase() {
   </div>
 </div>`}
       />
+
+      {/* Exemplo com os textos da página do lojista (não é uma seção nova do produto). */}
+      <CardComLuzDocs id="site-card-com-luz" exemplos={EXEMPLO_CARD_COM_LUZ} ficticio contraste={CONTRASTE_CARD_COM_LUZ} />
 
       <section id="site-logo" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Logo" description="A assinatura oficial desenhada no próprio componente: Find na cor do fundo e Look e o símbolo no rosa da marca. Com href, vira o link para a página inicial (44 px de toque)." />
