@@ -1,0 +1,129 @@
+import React from "react";
+import { useI18n } from "../../../i18n";
+import { SectionBlock, ShowcaseCard } from "./SectionBlock";
+import { Callout, DataTable } from "./Guidance";
+import { Button } from "../../ui/button";
+import { Campo, GradeDeCampos } from "../../ui/campo";
+import { EtiquetaComMarcador } from "../../ui/etiqueta";
+import { ArrowRight } from "lucide-react";
+
+/*
+ * Documentação das faixas do painel lateral (cabeçalho e barra de ação em degradê, classes .ds-painel-lateral__… do
+ * theme.css) e da escolha entre SidePanel, Sheet e Drawer. Só em português (o en repete o português). Padrão de documentação de componente do DS (SectionBlock).
+ */
+
+const HTML = `<aside role="dialog" aria-modal="true" aria-labelledby="titulo" class="… flex flex-col overflow-hidden">
+  <div class="ds-painel-lateral__topo px-6 pt-5">…etiqueta, título e texto…</div>
+  <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
+  <div class="ds-painel-lateral__acoes px-6"><button type="submit">Enviar</button></div>
+  <!-- rodapé opcional: a nota fica separada por uma linha fina -->
+</aside>
+
+<!-- Em React, o SidePanel já aplica as três classes: -->
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>`;
+
+/** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
+function PainelDeExemplo({ rotulo }: { rotulo: string }) {
+  const { t } = useI18n();
+  return (
+    <div
+      role="group"
+      aria-label={rotulo}
+      className="mx-auto flex h-[440px] w-full max-w-[400px] flex-col overflow-hidden rounded-xl border border-border bg-card"
+    >
+      <div className="ds-painel-lateral__topo px-6 pt-5">
+        <EtiquetaComMarcador tamanho="pequena">{t("Cadastro", "Cadastro")}</EtiquetaComMarcador>
+        <p className="mt-2 text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Cadastre sua loja", "Cadastre sua loja")}</p>
+        <p className="mt-1 text-label leading-snug text-muted-foreground">{t("Role os campos: eles somem aos poucos antes do botão.", "Role os campos: eles somem aos poucos antes do botão.")}</p>
+      </div>
+      <div className="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4" tabIndex={0} aria-label={t("Campos de exemplo", "Campos de exemplo")}>
+        <GradeDeCampos>
+          <Campo rotulo={t("Nome da loja", "Nome da loja")} obrigatorio autoComplete="off" />
+          <Campo rotulo={t("E-mail", "E-mail")} obrigatorio type="email" autoComplete="off" />
+          <Campo rotulo={t("Bairro", "Bairro")} autoComplete="off" />
+          <Campo rotulo={t("Instagram", "Instagram")} autoComplete="off" />
+          <Campo rotulo={t("Cidade", "Cidade")} inteiro autoComplete="off" />
+        </GradeDeCampos>
+      </div>
+      <div className="ds-painel-lateral__acoes px-6">
+        <Button className="w-full" type="button">{t("Continuar", "Continuar")}<ArrowRight aria-hidden /></Button>
+      </div>
+    </div>
+  );
+}
+
+export function SecaoFaixasDoPainel({ id }: { id: string }) {
+  const { t } = useI18n();
+  return (
+    <SectionBlock
+      id={id}
+      titulo={t("Faixas do cabeçalho e da ação", "Faixas do cabeçalho e da ação")}
+      quando={t("O cabeçalho e a barra de ação do painel lateral ficam numa faixa clara que se dissolve no conteúdo em degradê, sem linha divisória. A faixa de baixo espelha a de cima: começa transparente e chega à cor cheia na base do painel. O conteúdo rola por baixo desse degradê e some aos poucos antes do botão, sem corte seco. Vem pronto no SidePanel; em HTML puro e no Sheet, use as classes.", "O cabeçalho e a barra de ação do painel lateral ficam numa faixa clara que se dissolve no conteúdo em degradê, sem linha divisória. A faixa de baixo espelha a de cima: começa transparente e chega à cor cheia na base do painel. O conteúdo rola por baixo desse degradê e some aos poucos antes do botão, sem corte seco. Vem pronto no SidePanel; em HTML puro e no Sheet, use as classes.")}
+      arquivo="ui/side-panel.tsx · styles/theme.css (.ds-painel-lateral__topo, __corpo, __acoes)"
+      nomes={["SidePanelHeader", "SidePanelBody", "SidePanelActions"]}
+      api={HTML}
+      faca={[
+        t("Use o SidePanel completo: as faixas vêm prontas.", "Use o SidePanel completo: as faixas vêm prontas."),
+        t("Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
+        t("Deixe só o botão principal na barra de ação; uma nota (segurança, assinatura) vai no rodapé, embaixo dela.", "Deixe só o botão principal na barra de ação; uma nota (segurança, assinatura) vai no rodapé, embaixo dela."),
+      ]}
+      naoFaca={[
+        t("Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
+        t("Não dê fundo próprio à barra de ação (bg-card, bg-white): ele cobre o degradê.", "Não dê fundo próprio à barra de ação (bg-card, bg-white): ele cobre o degradê."),
+        t("Não use espaçamento vertical utilitário (py-…, pb-…) no corpo ou na barra: ele anula o respiro do degradê.", "Não use espaçamento vertical utilitário (py-…, pb-…) no corpo ou na barra: ele anula o respiro do degradê."),
+      ]}
+    >
+      <ShowcaseCard rotulo={t("Exemplo ao vivo · role os campos", "Exemplo ao vivo · role os campos")}>
+        <PainelDeExemplo rotulo={t("Exemplo das faixas do painel lateral", "Exemplo das faixas do painel lateral")} />
+      </ShowcaseCard>
+      <DataTable
+        head={[t("Parte", "Parte"), t("Como é", "Como é")]}
+        rows={[
+          [t("Cor da faixa", "Cor da faixa"), t("--painel-lateral-faixa: --graphite-50 no claro, --graphite-800 no escuro.", "--painel-lateral-faixa: --graphite-50 no claro, --graphite-800 no escuro.")],
+          [t("Cabeçalho", "Cabeçalho"), t("Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.", "Faixa cheia desde a borda de cima; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.")],
+          [t("Barra de ação", "Barra de ação"), t("O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.", "O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta do botão sobre a faixa cheia.")],
+          [t("Corpo", "Corpo"), t("Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
+          [t("Clique e rolagem", "Clique e rolagem"), t("Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
+          [t("Rodapé (opcional)", "Rodapé (opcional)"), t("Embaixo da barra de ação, separado por uma linha fina (--border), fundo --muted a 60%: é uma nota, não faz parte da ação.", "Embaixo da barra de ação, separado por uma linha fina (--border), fundo --muted a 60%: é uma nota, não faz parte da ação.")],
+        ]}
+      />
+    </SectionBlock>
+  );
+}
+
+export function SecaoQualPainelUsar({ id }: { id: string }) {
+  const { t } = useI18n();
+  return (
+    <SectionBlock
+      id={id}
+      titulo={t("Painel lateral, Sheet ou Drawer: qual usar", "Painel lateral, Sheet ou Drawer: qual usar")}
+      quando={t("Três peças do sistema deslizam por cima da página. Escolha pela tarefa: o Painel lateral guarda uma tarefa com cabeçalho, conteúdo e uma ação; o Sheet é a base simples, sem desenho próprio, de qualquer lado; o Drawer sobe da base da tela do celular para escolhas rápidas.", "Três peças do sistema deslizam por cima da página. Escolha pela tarefa: o Painel lateral guarda uma tarefa com cabeçalho, conteúdo e uma ação; o Sheet é a base simples, sem desenho próprio, de qualquer lado; o Drawer sobe da base da tela do celular para escolhas rápidas.")}
+      arquivo="ui/side-panel.tsx · ui/sheet.tsx · ui/drawer.tsx"
+      nomes={["SidePanel", "Sheet", "Drawer"]}
+    >
+      <DataTable
+        head={[t("Peça", "Peça"), t("Use para", "Use para"), t("Como é", "Como é")]}
+        rows={[
+          [
+            t("Painel lateral (SidePanel)", "Painel lateral (SidePanel)"),
+            t("Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações."),
+            t("Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e rodapé; faixas do cabeçalho e da ação em degradê.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e rodapé; faixas do cabeçalho e da ação em degradê."),
+          ],
+          [
+            t("Sheet", "Sheet"),
+            t("Um painel simples por cima da página quando nenhuma peça pronta serve; também é a base de outras peças (a Sidebar no celular).", "Um painel simples por cima da página quando nenhuma peça pronta serve; também é a base de outras peças (a Sidebar no celular)."),
+            t("De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Overlays › Diálogos).", "De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Overlays › Diálogos)."),
+          ],
+          [
+            t("Drawer", "Drawer"),
+            t("Escolhas rápidas no celular: filtros, ações de um item, um menu curto.", "Escolhas rápidas no celular: filtros, ações de um item, um menu curto."),
+            t("Sobe da base da tela, com uma alça para arrastar para baixo; a altura segue o conteúdo.", "Sobe da base da tela, com uma alça para arrastar para baixo; a altura segue o conteúdo."),
+          ],
+        ]}
+      />
+      <Callout title={t("Na dúvida", "Na dúvida")}>
+        {t("Se a tarefa cabe num painel com cabeçalho, conteúdo e botão, use o Painel lateral: ele já traz largura, cantos, faixas e comportamento (foco, Esc, rolagem travada). Deixe o Sheet para painéis que fogem desse desenho, e o Drawer para o celular.", "Se a tarefa cabe num painel com cabeçalho, conteúdo e botão, use o Painel lateral: ele já traz largura, cantos, faixas e comportamento (foco, Esc, rolagem travada). Deixe o Sheet para painéis que fogem desse desenho, e o Drawer para o celular.")}
+      </Callout>
+    </SectionBlock>
+  );
+}

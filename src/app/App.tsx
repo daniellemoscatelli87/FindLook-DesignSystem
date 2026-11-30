@@ -579,6 +579,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "sidepanel-anatomy",  label: "Anatomia",                   sectionId: "sidepanel" },
           { id: "sidepanel-behavior", label: "Comportamento",              sectionId: "sidepanel" },
           { id: "sidepanel-store",    label: "Formulário em painel",       sectionId: "sidepanel" },
+          { id: "sidepanel-faixas",   label: "Faixas do cabeçalho e da ação", sectionId: "sidepanel" },
+          { id: "sidepanel-qual-usar", label: "Qual painel usar",         sectionId: "sidepanel" },
           { id: "sidepanel-a11y",     label: "Checklist de acessibilidade", sectionId: "sidepanel" },
           { id: "sidepanel-usage",    label: "Uso",                        sectionId: "sidepanel" },
           { id: "sidepanel-tokens",   label: "Tokens",                     sectionId: "sidepanel" },
