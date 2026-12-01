@@ -6,6 +6,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { GrupoDeRedesSociais, LinkDeRedeSocial, htmlDoLinkDeRedeSocial, nomeDaRede, redesSociais } from "../../ui/link-de-rede-social";
 import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "../../ui/pilula-de-destaque";
 import { CardDeDepoimento } from "../../ui/card-de-depoimento";
+import { GlassScene } from "../../ui/glass-card";
 import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
 import { Button } from "../../ui/button";
 import { CodeBlock, SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -172,9 +173,9 @@ export function SecaoCardDeDepoimento() {
       faca={[
         "Só feedback real, com autorização de quem escreveu.",
         "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
-        "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
+        "Ponha os cards direto numa grade ou no CarrosselDeDepoimentos: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
         "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno, com <span class=\"ds-luz-cursor\" aria-hidden=\"true\"> como primeiro filho) e ligue a luz com ligarLuzDoCursor().",
-        "Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos controles, para a subida e a sombra não serem cortadas.",
+        "Com setas, use o CarrosselDeDepoimentos: ele já deixa o respiro da subida e da sombra, nos dois temas.",
         "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
       ]}
       naoFaca={[
@@ -199,6 +200,18 @@ export function SecaoCardDeDepoimento() {
             </CardDeDepoimento>
           </ItemDaGrade>
         </GradeDeCards>
+      </div>
+      <div className="space-y-2" data-demo="depoimentos-fl-escuro">
+        <SubTitle>No tema escuro: vidro</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">No tema escuro, o card é o vidro do card com luz (o mesmo do card de frente), com a luz do tema escuro no hover. O tema claro não muda.</p>
+        <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
+          <CardDeDepoimento nome="Pessoa de exemplo" cargo="Cliente em Curitiba" foto={AVATAR} perfil="consumidor" nota={5}>
+            “Depoimento de exemplo: no produto, este texto vem do feedback real de quem usou a plataforma, com autorização. <strong>O trecho principal fica em destaque.</strong>”
+          </CardDeDepoimento>
+          <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line" loja="Loja de exemplo" perfil="lojista" nota={4}>
+            “Depoimento de exemplo de uma loja parceira. <strong>Só com autorização de quem escreveu.</strong>”
+          </CardDeDepoimento>
+        </GlassScene>
       </div>
       <DataTable
         head={["Prop", "O que faz"]}
