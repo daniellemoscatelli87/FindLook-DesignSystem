@@ -6,6 +6,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { GrupoDeRedesSociais, LinkDeRedeSocial, htmlDoLinkDeRedeSocial, nomeDaRede, redesSociais } from "../../ui/link-de-rede-social";
 import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "../../ui/pilula-de-destaque";
 import { CardDeDepoimento } from "../../ui/card-de-depoimento";
+import { GlassScene } from "../../ui/glass-card";
 import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
 import { Button } from "../../ui/button";
 import { CodeBlock, SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -160,7 +161,7 @@ export function SecaoCardDeDepoimento() {
     <SectionBlock
       id="site-depoimentos"
       titulo="Card de depoimento"
-      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
+      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o card de frente): uma luz suave na cor da marca segue o cursor por dentro do card e o card sobe 6 px com sombra, sem contorno aceso (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
       arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
       nomes={["CardDeDepoimento"]}
       api={`<CardDeDepoimento nome="…" cargo="Proprietária" loja="…" perfil="lojista" nota={5}>
@@ -172,13 +173,15 @@ export function SecaoCardDeDepoimento() {
       faca={[
         "Só feedback real, com autorização de quem escreveu.",
         "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
-        "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
-        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).",
+        "Ponha os cards direto numa grade ou no CarrosselDeDepoimentos: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
+        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno, com <span class=\"ds-luz-cursor\" aria-hidden=\"true\"> como primeiro filho) e ligue a luz com ligarLuzDoCursor().",
+        "Com setas, use o CarrosselDeDepoimentos: ele já deixa o respiro da subida e da sombra, nos dois temas.",
         "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
       ]}
       naoFaca={[
         "Inventar depoimentos, nomes, lojas ou números.",
         "Pôr sombra parada no card: só borda.",
+        "Acender a borda no hover: só a luz e a subida.",
         "Fixar a altura ou alinhar os cards pelo topo: o maior depoimento define a altura de todos.",
         "Mostrar o cargo inteiro no balão do navegador (title) ou numa dica: duas linhas bastam.",
         "Usar o selo do perfil para outra coisa que não seja quem escreveu.",
@@ -197,6 +200,18 @@ export function SecaoCardDeDepoimento() {
             </CardDeDepoimento>
           </ItemDaGrade>
         </GradeDeCards>
+      </div>
+      <div className="space-y-2" data-demo="depoimentos-fl-escuro">
+        <SubTitle>No tema escuro: vidro</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">No tema escuro, o card é o vidro do card com luz (o mesmo do card de frente), com a luz do tema escuro no hover. O tema claro não muda.</p>
+        <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
+          <CardDeDepoimento nome="Pessoa de exemplo" cargo="Cliente em Curitiba" foto={AVATAR} perfil="consumidor" nota={5}>
+            “Depoimento de exemplo: no produto, este texto vem do feedback real de quem usou a plataforma, com autorização. <strong>O trecho principal fica em destaque.</strong>”
+          </CardDeDepoimento>
+          <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line" loja="Loja de exemplo" perfil="lojista" nota={4}>
+            “Depoimento de exemplo de uma loja parceira. <strong>Só com autorização de quem escreveu.</strong>”
+          </CardDeDepoimento>
+        </GlassScene>
       </div>
       <DataTable
         head={["Prop", "O que faz"]}

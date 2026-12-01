@@ -1,4 +1,6 @@
 import React from "react";
+import { EtiquetaComMarcador } from "../ui/etiqueta";
+import { Heading } from "../ui/heading";
 import {
   ArrowRight, BookOpen, Compass, Palette, Code2, Fingerprint, Layers, Coins,
   Component, Type, PenTool, SunMoon, Braces, ArrowLeftRight, FileCode2,
@@ -73,8 +75,9 @@ export function PageHeader({
 }: { eyebrow: string; title: string; description: string }) {
   return (
     <header>
-      <p className="text-label font-semibold uppercase tracking-[0.12em] text-primary-text mb-3">{eyebrow}</p>
-      <h1 className={`${display} text-h2 sm:text-h1 font-bold tracking-[-0.035em] leading-none text-foreground mb-4 [text-wrap:pretty]`}>{withHighlight(title)}</h1>
+      {/* Peças do DS: a etiqueta do topo (EtiquetaComMarcador) e o título da página (Heading, com o destaque entre **). */}
+      <EtiquetaComMarcador className="mb-4">{eyebrow}</EtiquetaComMarcador>
+      <Heading level={1} size="page" className="mb-4">{title}</Heading>
       <p className="text-body-lg text-muted-foreground max-w-2xl leading-relaxed">{description}</p>
     </header>
   );

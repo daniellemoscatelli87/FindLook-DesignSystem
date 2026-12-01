@@ -456,8 +456,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("Actions button", "Botão de ações")}
         description={t(
-          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of the restricted area.",
-          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações da área restrita.",
+          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of the restricted area. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações da área restrita. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
         )}
       />
       <div className="grid gap-5 md:grid-cols-2">
@@ -498,6 +498,7 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           t("Hide the main action inside the menu.", "Esconder a ação principal dentro do menu."),
           t("A different icon for \"more actions\" in each screen.", "Um ícone diferente para \"mais ações\" em cada tela."),
           t("Put the row's name in the hint (\"Actions of Aurora Store\"): the hint says \"More actions\"; the name goes in contexto.", "Pôr o nome da linha na dica (\"Ações de Loja Aurora\"): a dica diz \"Mais ações\"; o nome vai em contexto."),
+          t("Use it for the actions of the whole page: that is the More actions button (BotaoMaisAcoes).", "Usar para as ações da página toda: isso é o botão Mais ações (BotaoMaisAcoes)."),
         ]}
       />
       <CodeBlockSimples>{`import { BotaoDeAcoes } from "@/app/components/ui/botao-de-acoes";
