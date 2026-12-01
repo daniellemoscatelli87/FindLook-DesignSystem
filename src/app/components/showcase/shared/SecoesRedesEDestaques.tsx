@@ -6,6 +6,7 @@ import { GradeDeCards, ItemDaGrade } from "../../ui/grade-de-cards";
 import { GrupoDeRedesSociais, LinkDeRedeSocial, htmlDoLinkDeRedeSocial, nomeDaRede, redesSociais } from "../../ui/link-de-rede-social";
 import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "../../ui/pilula-de-destaque";
 import { CardDeDepoimento } from "../../ui/card-de-depoimento";
+import { GlassScene } from "../../ui/glass-card";
 import { AvisoDoWhatsApp, BotaoWhatsApp, htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "../../ui/botao-whatsapp";
 import { Button } from "../../ui/button";
 import { CodeBlock, SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -199,6 +200,18 @@ export function SecaoCardDeDepoimento() {
             </CardDeDepoimento>
           </ItemDaGrade>
         </GradeDeCards>
+      </div>
+      <div className="space-y-2" data-demo="depoimentos-fl-escuro">
+        <SubTitle>No tema escuro: vidro</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">No tema escuro, o card é o vidro do card com luz (o mesmo do card de frente), com a luz do tema escuro no hover. O tema claro não muda.</p>
+        <GlassScene dark className="grid gap-6 pt-8 pb-16 sm:grid-cols-2">
+          <CardDeDepoimento nome="Pessoa de exemplo" cargo="Cliente em Curitiba" foto={AVATAR} perfil="consumidor" nota={5}>
+            “Depoimento de exemplo: no produto, este texto vem do feedback real de quem usou a plataforma, com autorização. <strong>O trecho principal fica em destaque.</strong>”
+          </CardDeDepoimento>
+          <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line" loja="Loja de exemplo" perfil="lojista" nota={4}>
+            “Depoimento de exemplo de uma loja parceira. <strong>Só com autorização de quem escreveu.</strong>”
+          </CardDeDepoimento>
+        </GlassScene>
       </div>
       <DataTable
         head={["Prop", "O que faz"]}

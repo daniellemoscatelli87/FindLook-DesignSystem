@@ -25,6 +25,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de depoimento: vidro no tema escuro"),
+    desc: pt("No tema escuro, o card de depoimento é o vidro do card com luz, com a luz do tema escuro no hover; o tema claro não muda."),
+    page: "site", anchor: "site-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Lista de opções: rádio com título e descrição", pt: "Lista de opções: rádio com título e descrição" },
     desc: { en: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão.", pt: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão." },
     detalhes: { en: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos.", pt: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos." },

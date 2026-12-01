@@ -1753,7 +1753,9 @@
      parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
      controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
      não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
-     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga. */
+     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga.
+     Tema escuro: o card vira o vidro do card com luz (o mesmo do card do "Escopo de atuação": vidro claro, borda clara e
+     o filete de luz no topo), com a luz do tema escuro; o tema claro não muda. */
   .ds-card-depoimento {
     box-sizing: border-box;
     position: relative;
@@ -1784,6 +1786,12 @@
   @media (prefers-reduced-motion: reduce) {
     .ds-card-depoimento { transition: none; }
   }
+  /* Tema escuro: o vidro do card com luz (o mesmo do card de frente, bloco "@ds-css-puro:card-com-luz"), com a luz do
+     tema escuro (--primary a 22%). No vidro, o divisor é o branco do vidro e o texto corrido fica um pouco mais claro,
+     para continuar com 4,5:1 ou mais com a luz por cima. */
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__pessoa { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__texto,
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__cargo { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   .ds-card-depoimento__texto {
     position: relative;
     flex: 1 1 auto;
@@ -2514,14 +2522,15 @@
   }
 
   /* Tema escuro: vidro claro sobre o fundo escuro (o GlassCard translúcido do DS), com o filete de luz no topo. O
-     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). */
-  :is(.dark .ds-card-frente, .ds-card-frente.dark) {
+     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). O mesmo vidro vale para o card de
+     depoimento (.ds-card-depoimento) no tema escuro. */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) {
     border-color: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
     background-color: color-mix(in srgb, var(--primary-foreground) 4%, transparent);
     -webkit-backdrop-filter: blur(10px) saturate(150%);
     backdrop-filter: blur(10px) saturate(150%);
   }
-  :is(.dark .ds-card-frente, .ds-card-frente.dark)::before {
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark)::before {
     content: "";
     position: absolute;
     top: 0;
@@ -2544,7 +2553,7 @@
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   @media (prefers-reduced-transparency: reduce) {
-    :is(.dark .ds-card-frente, .ds-card-frente.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
+    :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
   }
 
   /* Hover (só com mouse). */

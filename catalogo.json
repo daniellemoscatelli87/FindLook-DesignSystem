@@ -1320,7 +1320,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1946,7 +1946,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1958,7 +1958,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4333,7 +4333,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -7911,6 +7911,18 @@
           ]
         },
         {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-depoimentos",
+          "titulo": "Card de depoimento",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 161,
+          "uso": "direto",
+          "exports": [
+            "GlassScene"
+          ]
+        },
+        {
           "pagina": "cards",
           "paginaRotulo": "Cards",
           "ancora": "card-glass",
@@ -8622,7 +8634,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8635,7 +8647,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9461,7 +9473,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9473,7 +9485,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12577,7 +12589,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "redesSociais",
@@ -15965,7 +15977,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -24247,7 +24259,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 229,
+      "linha": 242,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -28402,25 +28414,25 @@
           "id": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36
+          "linha": 37
         },
         {
           "id": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117
+          "linha": 118
         },
         {
           "id": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160
+          "linha": 161
         },
         {
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229
+          "linha": 242
         }
       ]
     },
