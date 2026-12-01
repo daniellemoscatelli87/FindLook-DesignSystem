@@ -1,7 +1,7 @@
 # Tabela mestre (datagrid)
 
-- **Status:** proposta
-- **Componente:** `TabelaMestre` em `src/app/components/ui/tabela-mestre.tsx` (e opções novas da `TabelaAdaptavel` em `src/app/components/ui/tabela-adaptavel.tsx`)
+- **Status:** em revisão
+- **Componente:** `TabelaMestre` e `CelulaCopiavel` em `src/app/components/ui/tabela-mestre.tsx`, `BalaoDeAcoesEmLote` em `src/app/components/ui/balao-de-acoes-em-lote.tsx` (e opções novas da `TabelaAdaptavel` em `src/app/components/ui/tabela-adaptavel.tsx`)
 - **Data:** 2026-12-01
 - **Branch:** `componente/tabela-mestre`
 - **Documentação:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
@@ -44,7 +44,7 @@ Seis capturas enviadas e o código dos dois DS e dos produtos.
 Na `TabelaAdaptavel`, opções novas que só valem quando passadas (as tabelas que já existem ficam iguais): `distribuir`, `truncar` e `peso`/`larguraMaxima` na coluna, `expandir`/`expandidas`/`onExpandidasChange` e `densidade`.
 
 ## Peças do DS usadas
-Card do DS (borda, raio, fundo) · `Tabs` (pílula, dentro do card) + `Badge` (contador) · `BarraDeFerramentasDaTabela` · `CampoDeBusca` · `DropdownMenu` (Filtros, Colunas e o menu da linha) · `ChipFiltravel` (filtros aplicados) · `Button` (link "Limpar filtros", ações) · `BarraDeAcoesEmLote` · `TabelaAdaptavel` (colunas, lista no celular, seleção, ordem, acordeão) · `Dica` (texto cortado e nome do menu) · `AlertDialog` (confirmar exclusão) · `toast` do `Toaster` (Desfazer, Alterações salvas) · `SidePanel` (editar) · `Campo` e `Select` (formulário da demonstração) · `Select` (Por página) · `Pagination` · `AcoesDoCard` (rodapé) · `EstadoVazio` · `Skeleton` · `ChipDeEstado` e `.ds-etiqueta-tema` (células da demonstração) · `LinkVerTudo` (prévia).
+Card do DS (borda, raio, fundo) · `Tabs` (pílula, dentro do card) + `Badge` (contador) · `BarraDeFerramentasDaTabela` · `CampoDeBusca` · `DropdownMenu` (Filtros, Colunas e o menu da linha) · `ChipFiltravel` (filtros aplicados) · `Button` (link "Limpar filtros", ações) · `BalaoDeAcoesEmLote` (com a `SetaDoBalao`) · `TabelaAdaptavel` (colunas, lista no celular, seleção, ordem, acordeão) · `Dica` (texto cortado e nome do menu) · `AlertDialog` (confirmar exclusão) · `toast` do `Toaster` (Desfazer, Alterações salvas) · `SidePanel` (editar) · `Campo` e `Select` (formulário da demonstração) · `Select` (Por página) · `Pagination` · `AcoesDoCard` (rodapé) · `EstadoVazio` · `Skeleton` · `ChipDeEstado` e `.ds-etiqueta-tema` (células da demonstração) · `LinkVerTudo` (prévia).
 
 ## Variações e estados
 Modelos na documentação: lista administrativa, relatório somente leitura com botões no rodapé, lista simples, prévia no painel com Ver todos e lista com linhas que abrem. Estados: carregando, sem registros, sem resultado (com Limpar filtros), linha selecionada, linha aberta, painel de edição com erro de validação, confirmação de exclusão, aviso com Desfazer. Tema claro e escuro.
@@ -61,3 +61,15 @@ Tabela de verdade (caption, `th scope="col"`, `aria-sort`); total em região `ar
 
 ## Capturas
 Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das interações (filtro e total, seleção em lote, excluir com confirmação, editar, acordeão, por página e paginação).
+
+## Segunda rodada (revisão com print anotado)
+- **Abas:** sublinhadas na tabela, mesmo dentro do card (exceção registrada em Feedback › Abas e nas Guidelines).
+- **Busca e filtros:** o total em destaque à esquerda; busca, Filtros e Colunas à direita, todos com a mesma altura (40 px; 44 px no toque) e a borda atual dos campos (`BarraDeFerramentasDaTabela` com `inicio`).
+- **Ações em lote:** `BalaoDeAcoesEmLote` (novo, `src/app/components/ui/balao-de-acoes-em-lote.tsx`): balão com seta (a `SetaDoBalao` do DS) que aponta para a caixa de selecionar todas, botões de contorno (`Button variant="outline"`), em duas cores para escolher: cinza claro e rosa mais claro que a linha selecionada (`tomDasAcoesEmLote`).
+- **Linha aberta:** base cinza alinhada à primeira coluna de dados; `DetalhesDaLinha` com rótulos e valores alinhados; `expandir` recebe as colunas que não aparecem (`ocultas`), para nunca repetir o que já está na linha.
+- **Copiar:** `CelulaCopiavel` (ícone de copiar com dica; o texto cortado mostra o valor inteiro na dica).
+- **Uma linha por célula:** `umaLinha` (padrão na tabela mestre): reticências e dica, nunca duas linhas.
+- **Tocar na linha:** abre os detalhes (`expandir`) OU leva à página do item (`abrirLinha`, com a seta no fim da linha para o teclado). Nunca os dois.
+- **Novas peças da TabelaAdaptavel:** `linhaDeTotal`, `ultimaLinha`, `destaque` e `alinhar: "centro"` na coluna, `onLinhaClick`. Na tabela mestre: `paginar="mais"`, `mostrarTotal`.
+- **Novos modelos:** visualização de dados (números, barra de participação com `Progress`, tendência com `Variacao` e linha de total), comparação (coluna em destaque e botões na última linha), botão na última linha (Mostrar mais e Adicionar), lista administrativa em que tocar na linha leva à página do item.
+- **Testes:** `pnpm build`, catálogo em dia, tipos sem erro, roteiro no navegador em 1280 e 390 px (busca e filtro mudam o total, aba, copiar, seleção nos dois balões, excluir em lote com confirmação e Desfazer, editar com validação, tocar na linha nos dois modos, por página, páginas, Mostrar mais, Adicionar, ordenar a tendência) e axe sem violações.

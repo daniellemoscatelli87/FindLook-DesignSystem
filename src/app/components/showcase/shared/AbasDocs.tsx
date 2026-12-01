@@ -151,6 +151,7 @@ export function SecaoAbas({ fundo = "bg-background", children }: { fundo?: strin
         t("Inside a card, use pill tabs (the default TabsList).", "Dentro de um card, use as abas em pílula (a TabsList padrão)."),
         t("Inside a card with 3 tabs or more, use AbasOuAcordeao: on phones (below 640 px) they become an accordion, with the chosen item open.", "Dentro de um card com 3 abas ou mais, use o AbasOuAcordeao: no celular (abaixo de 640 px) elas viram sanfona, com o item escolhido aberto."),
         t("Right below the page title, use AbasDaPagina in the page header; other tabs right on the page background use TabsList estilo=\"sublinhado\". Both have the same underlined design.", "Logo abaixo do título da página, use as AbasDaPagina no cabeçalho da página; outras abas direto no fundo da página usam a TabsList estilo=\"sublinhado\". As duas têm o mesmo desenho sublinhado."),
+        t("Exception: in the master table (data display), the tabs are underlined even inside the card; their line closes the top of the table.", "Exceção: na tabela mestre (exibição de dados), as abas são sublinhadas mesmo dentro do card; a linha delas fecha o topo da tabela."),
         t("To pick a value in a form or a filter, use the Segmented control: it keeps a choice, it does not switch the content.", "Para escolher um valor num formulário ou num filtro, use o Controle segmentado: ele guarda uma escolha, não troca o conteúdo."),
       ]}
       naoFaca={[

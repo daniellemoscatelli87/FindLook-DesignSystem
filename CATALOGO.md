@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 174 arquivos de componentes em `src/app/components/ui/` com 550 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 341 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
+**Resumo:** 175 arquivos de componentes em `src/app/components/ui/` com 554 componentes exportados · 108 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 345 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -141,6 +141,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Variantes:** `variant` = `default` · `secondary` · `destructive` · `outline` · `marca` · `neutro` · `sucesso` · `aviso` · `erro` · `info`
 - **Onde ver:** Rótulos › (`badges#badges`) · Rótulos › Contadores (Badge) (`badges#badge-contador`) · Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · e mais 8 seções (ver `catalogo.json`)
 
+### balao-de-acoes-em-lote
+
+- **Arquivo:** [src/app/components/ui/balao-de-acoes-em-lote.tsx](src/app/components/ui/balao-de-acoes-em-lote.tsx)
+- **Quando usar:** BalaoDeAcoesEmLote (as ações para os itens selecionados, num balão): igual nos dois DS (Dani Moscatelli e FindLook).
+- **Componentes:**
+  - `BalaoDeAcoesEmLote` (props: `selecionados`, `onLimpar`, `acoes`, `tom`, `seta`, `itemNoSingular`, `itemNoPlural`, `selecionadaNoFeminino`, `textoDaContagem`, `rotuloDaRegiao`, `rotuloLimpar`, `children`, `className`)
+- **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
+
 ### barra-fixa-celular
 
 - **Arquivo:** [src/app/components/ui/barra-fixa-celular.tsx](src/app/components/ui/barra-fixa-celular.tsx)
@@ -219,7 +227,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 68 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 69 seções (ver `catalogo.json`)
 
 ### cabecalho-com-ilustracao
 
@@ -296,7 +304,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`): Telefone com DDD; teclado numérico no celular.
   - `CampoDeCnpj` (props: `valor`, `onValorChange`, `placeholder`): CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.
 - **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`
-- **Onde ver:** Campos e formulários › Campo (o campo padrão) (`campos#campo-padrao`) · Campos e formulários › Campo de busca (`campos#campo-de-busca`) · Campos e formulários › Texto longo com contador (`campos#campo-texto-longo`) · e mais 12 seções (ver `catalogo.json`)
+- **Onde ver:** Campos e formulários › Campo (o campo padrão) (`campos#campo-padrao`) · Campos e formulários › Campo de busca (`campos#campo-de-busca`) · Campos e formulários › Texto longo com contador (`campos#campo-texto-longo`) · e mais 13 seções (ver `catalogo.json`)
 
 ### campo-com-botao
 
@@ -1269,7 +1277,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `PainelDeUso` (props: `icone`, `sobretitulo`, `titulo`, `descricao`, `usado`, `limite`, `unidade`, `selo`, `className`): Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.
   - `CardDeUso` (props: `icone`, `rotulo`, `usado`, `limite`, `semLimite`, `className`): Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.
 - **Funções e constantes:** `resolverTomDoIcone`, `tomSemClique`, `superficieDoCard`, `formatarNumero`, `formatarPreco`, `formatarVariacao`, `iniciais`, `faixaDaPontuacao`
-- **Onde ver:** Cards › Faixa de benefícios (`cards#faixa-beneficios`) · Exibição de dados › Gráfico de desempenho (`data#grafico-desempenho`) · Quadro, conversa e tabela › Card de indicador clicável (`painel-e-admin#card-indicador-link`) · e mais 21 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Faixa de benefícios (`cards#faixa-beneficios`) · Exibição de dados › Gráfico de desempenho (`data#grafico-desempenho`) · Quadro, conversa e tabela › Card de indicador clicável (`painel-e-admin#card-indicador-link`) · e mais 22 seções (ver `catalogo.json`)
 
 ### painel-produtos
 
@@ -1370,7 +1378,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Barra de progresso.
 - **Componentes:**
   - `Progress` (props: `className`, `value`)
-- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+- **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
 
 ### progresso-de-leitura
 
@@ -1473,7 +1481,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
-- **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · e mais 15 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · e mais 19 seções (ver `catalogo.json`)
 
 ### selecao-em-grupos
 
@@ -1498,7 +1506,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SelectSeparator` (props: `className`)
   - `SelectScrollUpButton` (props: `className`)
   - `SelectScrollDownButton` (props: `className`)
-- **Onde ver:** Botões › Senha (`buttons#password`) · Cards › Estados (`cards#card-states`) · Cards › Testar o vidro (`cards#card-glass-teste`) · e mais 3 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Senha (`buttons#password`) · Cards › Estados (`cards#card-states`) · Cards › Testar o vidro (`cards#card-glass-teste`) · e mais 4 seções (ver `catalogo.json`)
 
 ### seletor-de-etapa
 
@@ -1684,16 +1692,19 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/tabela-adaptavel.tsx](src/app/components/ui/tabela-adaptavel.tsx)
 - **Quando usar:** Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`). A tabela das listas do painel (lojas, peças, agendamentos) que nunca rola para o lado.
 - **Componentes:**
-  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `className`)
-  - `BarraDeFerramentasDaTabela` (props: `busca`, `children`, `filtrosAtivos`, `className`): Barra de ferramentas
-- **Onde ver:** Quadro, conversa e tabela › Tabela adaptável (`painel-e-admin#tabela-adaptavel`) · Quadro, conversa e tabela › Tabela com linha atual (`painel-e-admin#tabela-linha-atual`) · Gráficos › Como escolher (`graficos#graficos-escolher`) · e mais 1 seções (ver `catalogo.json`)
+  - `TextoCortado` (props: `children`): Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).
+  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `umaLinha`, `onLinhaClick`, `linhaDeTotal`, `ultimaLinha`, `className`)
+  - `BarraDeFerramentasDaTabela` (props: `busca`, `children`, `filtrosAtivos`, `inicio`, `className`): `inicio` (opcional): o que fica à esquerda (por exemplo, o total "48 registros"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.
+  - `DetalhesDaLinha` (props: `itens`, `className`): DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta, em pares rótulo e valor alinhados (os rótulos numa coluna, os valores na outra). Vai dentro da base cinza que a tabela desenha.
+- **Onde ver:** Quadro, conversa e tabela › Tabela adaptável (`painel-e-admin#tabela-adaptavel`) · Exibição de dados › Tabela mestre (`data#tabela-mestre`) · Quadro, conversa e tabela › Tabela com linha atual (`painel-e-admin#tabela-linha-atual`) · e mais 3 seções (ver `catalogo.json`)
 
 ### tabela-mestre
 
 - **Arquivo:** [src/app/components/ui/tabela-mestre.tsx](src/app/components/ui/tabela-mestre.tsx)
 - **Quando usar:** Tabela mestre (datagrid): a tabela de onde partem todas as outras, num card só: título, abas com a busca e os filtros dentro, o total antes e depois dos filtros, seleção com ações em lote, editar e excluir pela linha, linhas que abrem, somente leitura com botões no rodapé, por página e paginação. Mesma API nos dois DS (Dani Moscatelli e FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:
 - **Componentes:**
-  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
+  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `abrirLinha`, `linhaDeTotal`, `ultimaLinha`, `tomDasAcoesEmLote`, `umaLinha`, `mostrarTotal`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
+  - `CelulaCopiavel` (props: `valor`, `rotulo`, `copiado`, `className`): CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.
 - **Funções e constantes:** `TEXTOS_DA_TABELA_MESTRE`
 - **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
 
@@ -1866,7 +1877,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1005](src/app/components/showcase/TemplatesShowcase.tsx#L1005) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
 | `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1397](src/app/components/showcase/TemplatesShowcase.tsx#L1397) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
-### 2.2 Padrões nas páginas de componentes (68)
+### 2.2 Padrões nas páginas de componentes (67)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1906,7 +1917,6 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
-| `DemoInterativa` | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:211](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L211) | `Button`, `Campo`, `Label`, `LinkVerTudo`, `SegmentedControl`, `Select`, `SelectContent`, `SelectItem` +3 | 1 |
 | `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:65](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L65) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
 | `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:125](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L125) | `AlertaComAcao`, `BotaoDoAlerta`, `GradeDeCards`, `LinkDoAlerta` | 1 |
 | `Alert` | Feedback › Alertas (`feedback#alerts`) | [src/app/components/showcase/FeedbackShowcase.tsx:85](src/app/components/showcase/FeedbackShowcase.tsx#L85) | `Alert`, `AlertDescription`, `AlertTitle` | 1 |
@@ -2403,7 +2413,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Comparação com referência](propostas/2026-11-30-comparacao-com-referencia.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 | [Mais ações (BotaoMaisAcoes e JanelaDeAcoes)](propostas/2026-12-01-mais-acoes.md) | — | proposta |
-| [Tabela mestre (datagrid)](propostas/2026-12-01-tabela-mestre.md) | `TabelaMestre em src/app/components/ui/tabela-mestre.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx)` | proposta |
+| [Tabela mestre (datagrid)](propostas/2026-12-01-tabela-mestre.md) | `TabelaMestre e CelulaCopiavel em src/app/components/ui/tabela-mestre.tsx, BalaoDeAcoesEmLote em src/app/components/ui/balao-de-acoes-em-lote.tsx (e opções novas da TabelaAdaptavel em src/app/components/ui/tabela-adaptavel.tsx)` | em revisão |
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 
 ## 6. Páginas e âncoras do site
@@ -2430,7 +2440,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Botões** (`buttons`): `linha-interruptor` Linha com interruptor · `grade-semanal` Grade semanal · `selecao-em-grupos` Seleção em grupos · `lista-de-etapas` Lista de etapas · `campo-de-valor` Campo de valor · `buttons` Variantes de botão · `botao-suave` Botão suave · `inputs` Controles de formulário · `password` Senha · `cartoes-de-escolha` Cartões de escolha · `botao-dividido` Botão dividido · `seletor-periodo` Seletor de período · `alternador-compacto` Alternador compacto · `buttons-tokens` Tokens · `botao-quebra` Texto longo no botão
 - **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-uso` Uso com limite · `card-andamento` Andamento de tarefa · `card-states` Estados · `card-animacao` Animação · `card-shine` Borda brilhante (shine border) · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-produto` Card de peça · `card-plano` Card de plano · `card-dica` Card de dica · `card-mostrar-mais` Card com Mostrar mais · `faixa-beneficios` Faixa de benefícios · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-glass-escuro` Vidro no tema escuro · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card · `card-acao` A ação no card · `card-publicacao` Card de publicação
 - **Gráficos** (`graficos`): `graficos-cores` Cores dos gráficos · `graficos-catalogo` Catálogo completo · `graficos-catalogo-comparacao` · `graficos-catalogo-tempo` · `graficos-catalogo-composicao` · `graficos-catalogo-relacoes` · `graficos-catalogo-distribuicao` · `graficos-catalogo-geografia` · `graficos-escolher` Como escolher · `graficos-rosca` Rosca · `graficos-insight` Insight card · `graficos-recomendados` Gráficos recomendados · `graficos-comparacao` Comparison with reference · `graficos-inteligencia` Design de inteligência · `graficos-componentes` Componentes e props · `graficos-acessibilidade` Acessibilidade dos gráficos · `card-de-resultado` Card de resultado · `resumo-de-resultado` Resumo de resultado · `barras-destaque-e-funil` Escala em ordem e funil · `barras-com-link` Barras ordenadas com link
-- **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `kpi-painel` Indicador do painel · `charts` Gráficos · `grafico-desempenho` Gráfico de desempenho · `grafico-participacao` Rosca, barras e mapa · `grafico-anel` Gráfico de anel · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `tabela-produtos` Tabela de produtos · `data-tokens` Tokens · `mapa-com-faixas` Mapa com faixas e números · `grade-de-miniaturas` Grade de miniaturas · `tabela-mestre` Tabela mestre
+- **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `kpi-painel` Indicador do painel · `charts` Gráficos · `grafico-desempenho` Gráfico de desempenho · `grafico-participacao` Rosca, barras e mapa · `grafico-anel` Gráfico de anel · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `tabela-produtos` Tabela de produtos · `data-tokens` Tokens · `mapa-com-faixas` Mapa com faixas e números · `grade-de-miniaturas` Grade de miniaturas · `tm-toque` Ao tocar na linha · `tm-lote` Balão das ações em lote · `tm-estado` Estado · `tm-largura` Largura da tabela · `tabela-mestre` Tabela mestre
 - **Feedback** (`feedback`): `abas-contador` Abas com contador · `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `banner-promocional` Banner promocional · `toasts` Notificações (toast) · `progress` Progresso · `skeleton` Carregamento (skeleton) · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips filtráveis · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Círculos de avatares · `empty-states` Estados vazios · `listas-painel` Listas de atividade e ações · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-base` Base do ícone · `icon-library` Biblioteca · `icons-tokens` Tokens

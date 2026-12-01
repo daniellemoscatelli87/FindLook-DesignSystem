@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Columns3, Inbox, MoreHorizontal, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Columns3, Copy, Inbox, MoreHorizontal, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
 import { cn } from "./utils";
-import { TabelaAdaptavel, BarraDeFerramentasDaTabela, type ColunaDaTabela, type OrdemDaTabela } from "./tabela-adaptavel";
+import { TabelaAdaptavel, BarraDeFerramentasDaTabela, TextoCortado, type ColunaDaTabela, type OrdemDaTabela } from "./tabela-adaptavel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Badge } from "./badge";
 import { Button } from "./button";
@@ -12,7 +12,7 @@ import { CampoDeBusca } from "./campo-de-busca";
 import { ChipFiltravel } from "./chip-filtravel";
 import type { OpcaoDeAcao } from "./botao-de-acoes";
 import { Dica } from "./tooltip";
-import { BarraDeAcoesEmLote } from "./painel-produtos";
+import { BalaoDeAcoesEmLote } from "./balao-de-acoes-em-lote";
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
@@ -35,17 +35,22 @@ import { AcoesDoCard } from "./acoes-do-card";
  * FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:
  *
  * - título e descrição no topo, com uma ação do cabeçalho opcional (por exemplo, "Novo registro");
- * - abas (Tabs, em pílula, porque ficam dentro do card) com a quantidade de cada uma; a busca e os filtros ficam
- *   DENTRO da aba, e cada aba guarda a própria busca e os próprios filtros;
+ * - abas sublinhadas (Tabs estilo="sublinhado": a exceção da regra das abas, porque na tabela a aba sublinhada fica mais
+ *   harmoniosa) com a quantidade de cada uma; a busca e os filtros ficam DENTRO da aba, e cada aba guarda a própria
+ *   busca e os próprios filtros;
  * - busca (CampoDeBusca), filtros num menu (DropdownMenu) com os filtros aplicados em chips (ChipFiltravel) e
  *   "Limpar filtros", e o menu "Colunas" para mostrar ou esconder colunas (BarraDeFerramentasDaTabela);
- * - o total antes e depois dos filtros ("12 de 48 registros"), anunciado aos leitores de tela;
- * - seleção com a barra de ações em lote (BarraDeAcoesEmLote), com "Selecionar os 48 registros" quando a página
- *   inteira está marcada;
+ * - o total antes e depois dos filtros ("12 de 48 registros") à esquerda da busca, anunciado aos leitores de tela;
+ *   busca, Filtros e Colunas com a mesma altura;
+ * - seleção com o balão de ações em lote (BalaoDeAcoesEmLote, cinza ou rosa claro), com "Selecionar os 48 registros"
+ *   quando a página inteira está marcada;
  * - ações de cada linha no botão de 3 pontinhos (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
- * - linhas que abrem (acordeão), colunas que dividem o espaço sem se sobrepor, texto cortado com dica, colunas que
- *   saem por importância com aviso e lista no celular (TabelaAdaptavel);
+ * - tocar na linha faz UMA de duas coisas, nunca as duas: abre os detalhes (acordeão, `expandir`) ou leva à página do
+ *   item (`abrirLinha`). Os detalhes ficam numa base cinza e mostram só o que ainda não está na linha;
+ * - uma linha só por célula, com reticências e dica; colunas que dividem o espaço sem se sobrepor, colunas que saem
+ *   por importância com aviso e lista no celular (TabelaAdaptavel); CelulaCopiavel para e-mail, link ou código;
+ * - linha de totais e uma linha com botão no fim ("Mostrar mais" com paginar="mais", ou "Adicionar");
  * - modo somente leitura, com botões no rodapé (AcoesDoCard);
  * - "Por página" (Select) e paginação (Pagination); ou uma prévia com "Ver todos" no rodapé;
  * - estados: carregando (Skeleton), sem registros e sem resultado (EstadoVazio).
@@ -115,9 +120,13 @@ export type TextosDaTabelaMestre = {
   selecionar: string;
   verDetalhes: string;
   esconderDetalhes: string;
+  abrir: string;
+  mostrarMais: (proximos: number, restantes: number, plural: string) => string;
+  mostrando: (mostrados: number, total: number) => string;
   detalhes: string;
   foraDaTela: string;
   limparSelecao: string;
+  acoesEmLote: string;
 };
 
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -157,9 +166,13 @@ export const TEXTOS_DA_TABELA_MESTRE: TextosDaTabelaMestre = {
   selecionar: "Selecionar",
   verDetalhes: "Ver detalhes",
   esconderDetalhes: "Esconder detalhes",
+  abrir: "Abrir",
+  mostrarMais: (n, r, p) => `Mostrar mais ${fmt(n)} (${fmt(r)} ${p} restantes)`,
+  mostrando: (m, t) => `Mostrando ${fmt(m)} de ${fmt(t)}`,
   detalhes: "Detalhes",
   foraDaTela: "Nesta largura ficam de fora:",
   limparSelecao: "Limpar seleção",
+  acoesEmLote: "Ações para os selecionados",
 };
 
 export type TabelaMestreProps<T> = {
@@ -216,8 +229,23 @@ export type TabelaMestreProps<T> = {
     /** Pede confirmação antes de excluir (padrão: sim). */
     confirmar?: boolean;
   };
-  /** Linhas que abrem (acordeão): o conteúdo dos detalhes (null = a linha não abre). */
-  expandir?: (linha: T) => React.ReactNode;
+  /**
+   * Linhas que abrem (acordeão): o conteúdo dos detalhes (null = a linha não abre). Tocar na linha também abre. Recebe
+   * as colunas que não aparecem (`ocultas`): mostre só elas e o que for a mais, nunca o que já está na linha.
+   */
+  expandir?: (linha: T, contexto: { ocultas: ColunaDaTabelaMestre<T>[] }) => React.ReactNode;
+  /** Tocar na linha leva à página do item (com a seta no fim da linha para o teclado). Nunca junto com `expandir`. */
+  abrirLinha?: (linha: T) => void;
+  /** Linha de totais no fim (rótulo na coluna principal; células pelo id da coluna). */
+  linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
+  /** Uma linha com botão no fim da tabela, na largura toda (por exemplo, "Adicionar registro"). */
+  ultimaLinha?: React.ReactNode;
+  /** Cor do balão de ações em lote: "cinza" (padrão) ou "rosa" (mais claro que a linha selecionada). */
+  tomDasAcoesEmLote?: "cinza" | "rosa";
+  /** Mostra o total de registros em cima (padrão: sim). Desligue só em tabelas de leitura de números (resumos). */
+  mostrarTotal?: boolean;
+  /** Uma linha só em cada célula, com reticências e dica (padrão: sim). Uma coluna pode pedir truncar: false. */
+  umaLinha?: boolean;
 
   /* Modo e rodapé */
   /** Só leitura: sem seleção, sem ações de linha, sem editar e excluir. */
@@ -226,8 +254,11 @@ export type TabelaMestreProps<T> = {
   rodape?: React.ReactNode;
 
   /* Paginação */
-  /** Paginação com "Por página" (padrão: sim). Sem ela, mostra as primeiras `porPagina` linhas (prévia). */
-  paginar?: boolean;
+  /**
+   * true (padrão): páginas e "Por página". false: só as primeiras `porPagina` linhas (prévia, com Ver todos no rodapé).
+   * "mais": as primeiras linhas e o botão "Mostrar mais" na última linha da tabela.
+   */
+  paginar?: boolean | "mais";
   porPagina?: number;
   /** Opções do "Por página" (padrão 10, 25 e 50); vazio esconde o seletor. */
   opcoesPorPagina?: number[];
@@ -324,6 +355,12 @@ export function TabelaMestre<T>({
   edicao,
   exclusao,
   expandir,
+  abrirLinha,
+  linhaDeTotal,
+  ultimaLinha,
+  tomDasAcoesEmLote = "cinza",
+  umaLinha = true,
+  mostrarTotal = true,
   somenteLeitura = false,
   rodape,
   paginar = true,
@@ -396,10 +433,17 @@ export function TabelaMestre<T>({
   }, [filtradas, ordem, colunas]);
 
   const filtrado = termo.length > 0 || filtrosAtivos.length > 0;
+  const maisNoFim = paginar === "mais";
   const totalDePaginas = paginar ? Math.max(1, Math.ceil(ordenadas.length / porPagina)) : 1;
   const pagina = Math.min(estado.pagina, totalDePaginas);
-  const inicio = (pagina - 1) * porPagina;
-  const daPagina = ordenadas.slice(inicio, inicio + porPagina);
+  // "Mostrar mais": a página vira quantos blocos já apareceram (a lista cresce, não troca).
+  const inicio = maisNoFim ? 0 : (pagina - 1) * porPagina;
+  const daPagina = ordenadas.slice(inicio, maisNoFim ? pagina * porPagina : inicio + porPagina);
+
+  // Tocar na linha: abre os detalhes OU leva à página do item (nunca os dois; com `expandir`, vale o acordeão).
+  const [expandidas, setExpandidas] = React.useState<Set<string>>(() => new Set());
+  const alternarLinha = (l: T) => setExpandidas((s) => { const n = new Set(s); const id = chave(l); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const aoTocar = expandir ? alternarLinha : abrirLinha;
 
   // A seleção da página é somada à das outras páginas (a caixa "selecionar todas" do cabeçalho marca só a página).
   const mudarSelecaoDaPagina = (nova: Set<string>) => {
@@ -472,12 +516,13 @@ export function TabelaMestre<T>({
   const quantosFiltros = filtrosAtivos.reduce((a, [, v]) => a + v.length, 0);
 
   const ferramentasLigadas = !!(buscarEm || (filtros && filtros.length > 0) || escolherColunas);
+  const comAbrir = !!abrirLinha && !expandir;
   const ferramentas = ferramentasLigadas && !carregando && linhas.length > 0;
 
   const botaoFiltros = filtros && filtros.length > 0 && (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="sm">
+        <Button type="button" variant="outline">
           <SlidersHorizontal aria-hidden /> {tx.filtros}
           {quantosFiltros > 0 && <Badge className="tabular-nums">{quantosFiltros}<span className="sr-only"> {tx.filtrosAtivos}</span></Badge>}
         </Button>
@@ -513,7 +558,7 @@ export function TabelaMestre<T>({
   const botaoColunas = escolherColunas && (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="sm"><Columns3 aria-hidden /> {tx.colunas}</Button>
+        <Button type="button" variant="outline"><Columns3 aria-hidden /> {tx.colunas}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel>{tx.colunasQueAparecem}</DropdownMenuLabel>
@@ -555,42 +600,54 @@ export function TabelaMestre<T>({
     </div>
   );
 
-  // Contagem (antes e depois dos filtros) e, com seleção, a barra de ações em lote.
+  // Contagem (antes e depois dos filtros): à esquerda da busca, em destaque.
   // Na prévia sem ferramentas (paginar={false}), o total fica só no rodapé ("1–4 de 48"), sem repetir em cima.
   const previa = !paginar && !ferramentasLigadas;
-  const contagem = !carregando && linhas.length > 0 && !(previa && ordenadas.length > daPagina.length) && (
-    <div className="space-y-3">
-      <p
-        ref={statusRef}
-        tabIndex={-1}
-        aria-live="polite"
-        data-slot="tabela-mestre-contagem"
-        className="m-0 rounded-sm text-body-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  const contagem = mostrarTotal && !carregando && linhas.length > 0 && !(previa && ordenadas.length > daPagina.length) && (
+    <p
+      ref={statusRef}
+      tabIndex={-1}
+      aria-live="polite"
+      data-slot="tabela-mestre-contagem"
+      className="m-0 rounded-sm text-body font-semibold tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {tx.contagem(ordenadas.length, daAba.length, filtrado, item.singular, item.plural)}
+    </p>
+  );
+  // Com seleção: o balão das ações em lote, com a seta apontando para a caixa "selecionar todas".
+  const balao = podeSelecionar && selecionadas.size > 0 && (
+    <div className="px-2 pb-3 pt-3" data-slot="tabela-mestre-lote">
+      <BalaoDeAcoesEmLote
+        tom={tomDasAcoesEmLote}
+        seta={18}
+        selecionados={selecionadas.size}
+        onLimpar={limparSelecao}
+        itemNoSingular={item.singular}
+        itemNoPlural={item.plural}
+        selecionadaNoFeminino={item.feminino}
+        rotuloLimpar={tx.limparSelecao}
+        rotuloDaRegiao={`${tx.acoesEmLote}${titulo ? `: ${titulo}` : ""}`}
+        acoes={[
+          ...(acoesEmLote ?? []).map((a) => ({ rotulo: a.rotulo, icone: a.icone ?? null, onClick: () => a.onAcionar(linhasSelecionadas) })),
+          ...(comExclusao ? [{ rotulo: tx.excluir, icone: <Trash2 aria-hidden />, destrutiva: true, onClick: () => pedirExclusao(linhasSelecionadas) }] : []),
+        ]}
       >
-        <span className={cn("tabular-nums", filtrado && "font-semibold text-foreground")}>
-          {tx.contagem(ordenadas.length, daAba.length, filtrado, item.singular, item.plural)}
-        </span>
-      </p>
-      {podeSelecionar && selecionadas.size > 0 && (
-        <BarraDeAcoesEmLote
-          selecionados={selecionadas.size}
-          onLimpar={limparSelecao}
-          itemNoSingular={item.singular}
-          itemNoPlural={item.plural}
-          selecionadaNoFeminino={item.feminino}
-          rotuloLimpar={tx.limparSelecao}
-          acoes={[
-            ...(acoesEmLote ?? []).map((a) => ({ rotulo: a.rotulo, icone: a.icone ?? null, onClick: () => a.onAcionar(linhasSelecionadas) })),
-            ...(comExclusao ? [{ rotulo: tx.excluir, icone: <Trash2 aria-hidden />, destrutiva: true, onClick: () => pedirExclusao(linhasSelecionadas) }] : []),
-          ]}
-        >
-          {paginaInteiraMarcada && selecionadas.size < ordenadas.length && (
-            <Button type="button" variant="link" size="sm" className="px-1" onClick={() => setSelecionadas(new Set(ordenadas.map(chave)))}>
-              {tx.selecionarTodosOs(ordenadas.length, item.plural)}
-            </Button>
-          )}
-        </BarraDeAcoesEmLote>
-      )}
+        {paginaInteiraMarcada && selecionadas.size < ordenadas.length && (
+          <Button type="button" variant="link" size="sm" className="h-auto px-0 font-semibold" onClick={() => setSelecionadas(new Set(ordenadas.map(chave)))}>
+            {tx.selecionarTodosOs(ordenadas.length, item.plural)}
+          </Button>
+        )}
+      </BalaoDeAcoesEmLote>
+    </div>
+  );
+  // "Mostrar mais": o botão na última linha da tabela.
+  const restantes = ordenadas.length - daPagina.length;
+  const linhaDoMais = maisNoFim && restantes > 0 && (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <span className="text-body-sm tabular-nums text-muted-foreground">{tx.mostrando(daPagina.length, ordenadas.length)}</span>
+      <Button type="button" variant="ghost" size="sm" onClick={() => mudarEstado({ pagina: pagina + 1 })}>
+        {tx.mostrarMais(Math.min(porPagina, restantes), restantes, item.plural)} <ChevronDown aria-hidden />
+      </Button>
     </div>
   );
 
@@ -613,7 +670,8 @@ export function TabelaMestre<T>({
     <>
       {ferramentas ? (
         <BarraDeFerramentasDaTabela
-          className="border-t"
+          className={abas && abas.length > 0 ? "border-t-0" : "border-t"}
+          inicio={contagem || undefined}
           busca={buscarEm && (
             <CampoDeBusca
               id={`${idBase}-busca-${aba}`}
@@ -623,16 +681,17 @@ export function TabelaMestre<T>({
               onValorChange={(v) => { mudarEstado({ busca: v, pagina: 1 }); limparSelecao(); }}
             />
           )}
-          filtrosAtivos={<div className="space-y-3">{chipsDosFiltros}{contagem}</div>}
+          filtrosAtivos={chipsDosFiltros || undefined}
         >
           {botaoFiltros}
           {botaoColunas}
         </BarraDeFerramentasDaTabela>
       ) : contagem ? (
-        <div className="border-y border-border px-4 py-3">{contagem}</div>
+        <div className={cn("border-b border-border px-4 py-3", !(abas && abas.length > 0) && "border-t")}>{contagem}</div>
       ) : (
         <div className="border-t border-border" />
       )}
+      {!carregando && ordenadas.length > 0 && balao}
 
       {carregando ? (
         <div role="status" aria-busy="true" data-slot="tabela-mestre-carregando" className="divide-y divide-border">
@@ -674,9 +733,24 @@ export function TabelaMestre<T>({
           onSelecionadasChange={podeSelecionar ? mudarSelecaoDaPagina : undefined}
           ordem={ordem}
           onOrdenar={(o) => { setOrdem(o); mudarEstado({ pagina: 1 }); }}
-          acoes={temAcoesDaLinha ? (l) => <MenuDaLinha rotulo={`${tx.acoesDe} ${rotuloDaLinha(l)}`} opcoes={opcoesDaLinha(l)} /> : undefined}
-          larguraDasAcoes={60}
-          expandir={expandir}
+          acoes={temAcoesDaLinha || comAbrir ? (l) => (
+            <span className="inline-flex items-center justify-end gap-1">
+              {temAcoesDaLinha && <MenuDaLinha rotulo={`${tx.acoesDe} ${rotuloDaLinha(l)}`} opcoes={opcoesDaLinha(l)} />}
+              {comAbrir && (
+                <Button type="button" variant="ghost" size="icon" aria-label={`${tx.abrir} ${rotuloDaLinha(l)}`} onClick={() => abrirLinha?.(l)} className="text-muted-foreground hover:text-foreground">
+                  <ChevronRight aria-hidden />
+                </Button>
+              )}
+            </span>
+          ) : undefined}
+          larguraDasAcoes={(temAcoesDaLinha ? 60 : 16) + (comAbrir ? 44 : 0)}
+          expandir={expandir ? (l, ctx) => expandir(l, { ocultas: [...colunas.filter((c) => !c.principal && ocultas.has(c.id)), ...ctx.ocultas] }) : undefined}
+          expandidas={expandidas}
+          onExpandidasChange={setExpandidas}
+          onLinhaClick={aoTocar}
+          umaLinha={umaLinha}
+          linhaDeTotal={linhaDeTotal}
+          ultimaLinha={linhaDoMais || ultimaLinha || undefined}
           densidade={densidade}
           larguraDaLista={larguraDaLista}
           textos={{ selecionarTodas: tx.selecionarTodas, selecionar: tx.selecionar, verDetalhes: tx.verDetalhes, esconderDetalhes: tx.esconderDetalhes, detalhes: tx.detalhes, foraDaTela: tx.foraDaTela }}
@@ -684,7 +758,7 @@ export function TabelaMestre<T>({
       )}
 
       {/* Rodapé: intervalo, "Por página" e páginas; ou a prévia com o rodapé (por exemplo, "Ver todos"). */}
-      {!carregando && ordenadas.length > 0 && paginar && (ordenadas.length > Math.min(...(opcoesPorPagina.length ? opcoesPorPagina : [porPagina])) || totalDePaginas > 1) && (
+      {!carregando && ordenadas.length > 0 && paginar === true && (ordenadas.length > Math.min(...(opcoesPorPagina.length ? opcoesPorPagina : [porPagina])) || totalDePaginas > 1) && (
         <div data-slot="tabela-mestre-paginacao" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border px-4 py-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="m-0 text-body-sm tabular-nums text-muted-foreground">{tx.intervalo(inicio + 1, inicio + daPagina.length, ordenadas.length)}</p>
@@ -692,7 +766,7 @@ export function TabelaMestre<T>({
               <div className="flex items-center gap-2">
                 <span id={`${idBase}-por-pagina`} className="text-body-sm text-muted-foreground">{tx.porPagina}</span>
                 <Select value={String(porPagina)} onValueChange={(v) => { setPorPagina(Number(v)); setEstados((e) => Object.fromEntries(Object.entries(e).map(([k, x]) => [k, { ...x, pagina: 1 }]))); }}>
-                  <SelectTrigger size="sm" aria-labelledby={`${idBase}-por-pagina`} className="w-20 tabular-nums"><SelectValue /></SelectTrigger>
+                  <SelectTrigger aria-labelledby={`${idBase}-por-pagina`} className="w-20 tabular-nums"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {opcoesPorPagina.map((n) => <SelectItem key={n} value={String(n)}>{n}</SelectItem>)}
                   </SelectContent>
@@ -753,14 +827,15 @@ export function TabelaMestre<T>({
 
       {abas && abas.length > 0 ? (
         <Tabs value={aba} onValueChange={(v) => { setAba(v); limparSelecao(); }}>
-          <div className={cn("px-4 pb-4", !(titulo || descricao || acaoDoCabecalho) && "pt-4")}>
-            <TabsList aria-label={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : undefined}>
+          {/* Na tabela, as abas são sublinhadas (exceção da regra das abas): a linha delas fecha o topo da tabela. */}
+          <div className={cn("px-4", !(titulo || descricao || acaoDoCabecalho) && "pt-2")}>
+            <TabsList estilo="sublinhado" aria-label={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : undefined}>
               {abas.map((a) => {
                 const n = a.filtro ? linhas.filter(a.filtro).length : linhas.length;
                 return (
-                  <TabsTrigger key={a.valor} value={a.valor} className="gap-2">
+                  <TabsTrigger key={a.valor} value={a.valor}>
                     {a.rotulo}
-                    <Badge variant="secondary" className="tabular-nums">{fmt(n)}</Badge>
+                    <Badge variant="secondary" className="ml-2 tabular-nums">{fmt(n)}</Badge>
                   </TabsTrigger>
                 );
               })}
@@ -819,5 +894,44 @@ export function TabelaMestre<T>({
         </SidePanel>
       )}
     </section>
+  );
+}
+
+/**
+ * CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o
+ * valor inteiro numa dica; a dica do botão diz o que ele copia. Depois de copiar, o ícone vira um visto por 2 segundos e
+ * o aviso "Copiado" é lido pelos leitores de tela. O botão é pequeno (28 px) e ganha 44 px de área no toque.
+ */
+export function CelulaCopiavel({ valor, rotulo = "Copiar", copiado = "Copiado", className }: { valor: string; rotulo?: string; copiado?: string; className?: string }) {
+  const [ok, setOk] = React.useState(false);
+  React.useEffect(() => {
+    if (!ok) return;
+    const t = window.setTimeout(() => setOk(false), 2000);
+    return () => window.clearTimeout(t);
+  }, [ok]);
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(valor);
+      setOk(true);
+    } catch {
+      setOk(false);
+    }
+  };
+  return (
+    <span data-slot="celula-copiavel" className={cn("flex min-w-0 items-center gap-1", className)}>
+      <span className="min-w-0 flex-1"><TextoCortado>{valor}</TextoCortado></span>
+      <Dica texto={ok ? copiado : `${rotulo}: ${valor}`} abrirNoToque={false}>
+        <button
+          type="button"
+          data-alvo-compacto
+          onClick={(e) => { e.stopPropagation(); void copiar(); }}
+          aria-label={`${rotulo}: ${valor}`}
+          className="relative inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-2 after:content-[''] toque:after:-inset-2"
+        >
+          {ok ? <Check aria-hidden className="size-4 text-success-text" /> : <Copy aria-hidden className="size-4" />}
+        </button>
+      </Dica>
+      <span className="sr-only" aria-live="polite">{ok ? copiado : ""}</span>
+    </span>
   );
 }

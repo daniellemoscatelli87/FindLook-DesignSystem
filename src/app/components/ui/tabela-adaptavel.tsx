@@ -32,6 +32,11 @@ import { Dica } from "./tooltip";
  * - `expandir`: linhas que abrem (acordeão). Um botão com a seta no início da linha mostra os detalhes logo abaixo,
  *   na largura toda; na lista do celular, o botão "Ver detalhes" fica embaixo do texto.
  * - `densidade`: "confortavel" (padrão, 12 px em cima e embaixo) ou "compacta" (8 px).
+ * - `umaLinha`: toda célula fica numa linha só, com reticências e a dica (menos as colunas com `truncar: false`).
+ * - `onLinhaClick`: a linha inteira se toca (abrir a página do item OU abrir os detalhes; nunca os dois).
+ * - `linhaDeTotal`: a última linha com os totais (rodapé da tabela). `ultimaLinha`: uma linha na largura toda depois
+ *   da última (por exemplo, "Mostrar mais" ou "Adicionar"). `destaque` na coluna: a coluna em destaque (comparação).
+ * Os detalhes da linha aberta ficam numa base cinza, alinhada à primeira coluna de dados; use DetalhesDaLinha dentro.
  */
 
 export type ColunaDaTabela<T> = {
@@ -40,7 +45,7 @@ export type ColunaDaTabela<T> = {
   celula: (linha: T) => React.ReactNode;
   /** 1 = mais importante; qualquer número: a tabela mede a largura e põe as que cabem, por ordem. */
   prioridade?: number;
-  alinhar?: "inicio" | "fim";
+  alinhar?: "inicio" | "centro" | "fim";
   /** A coluna principal (o nome): aparece sempre e vira o título de cada item na lista. */
   principal?: boolean;
   ordenavel?: boolean;
@@ -54,6 +59,8 @@ export type ColunaDaTabela<T> = {
   peso?: number;
   /** Com `distribuir`: a coluna não passa desta largura, em px; o resto vai para as outras. */
   larguraMaxima?: number;
+  /** Coluna em destaque (por exemplo, a opção recomendada numa comparação). Não use com seleção de linhas. */
+  destaque?: boolean;
 };
 /** Nome antigo (FindLook), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
@@ -89,13 +96,24 @@ export type TabelaAdaptavelProps<T> = {
   vazio?: React.ReactNode;
   /** Divide o espaço que sobra entre as colunas (pelo `peso`, até a `larguraMaxima`). */
   distribuir?: boolean;
-  /** Linhas que abrem (acordeão): o conteúdo dos detalhes de cada linha (null = a linha não abre). */
-  expandir?: (linha: T) => React.ReactNode;
+  /**
+   * Linhas que abrem (acordeão): o conteúdo dos detalhes de cada linha (null = a linha não abre). Recebe as colunas
+   * que não aparecem nesta largura (`ocultas`), para os detalhes mostrarem só o que não está na linha.
+   */
+  expandir?: (linha: T, contexto: { ocultas: ColunaDaTabela<T>[] }) => React.ReactNode;
   /** Linhas abertas, pela chave (controlado); sem isto, a própria tabela guarda quais estão abertas. */
   expandidas?: Set<string>;
   onExpandidasChange?: (s: Set<string>) => void;
   /** "confortavel" (padrão) ou "compacta". */
   densidade?: "confortavel" | "compacta";
+  /** Toda célula numa linha só, com reticências e dica (menos as colunas com truncar: false). */
+  umaLinha?: boolean;
+  /** A linha inteira se toca: abre a página do item ou abre os detalhes (escolha um dos dois). */
+  onLinhaClick?: (linha: T) => void;
+  /** Linha de totais no fim da tabela: o rótulo vai na coluna principal; `celulas` pelo id da coluna. */
+  linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
+  /** Uma linha na largura toda depois da última (botão "Mostrar mais", "Adicionar"…). */
+  ultimaLinha?: React.ReactNode;
   /**
    * "card": a tabela no próprio card (borda, cantos de 12 px e fundo branco); "nenhuma": sem moldura, para ficar dentro
    * de um card que já existe. Padrão: "nenhuma".
@@ -144,7 +162,7 @@ const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.
  * Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do
  * teclado e a dica do DS com o texto inteiro (mouse, foco e toque).
  */
-function TextoCortado({ children }: { children: React.ReactNode }) {
+export function TextoCortado({ children }: { children: React.ReactNode }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const [cortado, setCortado] = React.useState(false);
   const [texto, setTexto] = React.useState("");
@@ -223,6 +241,10 @@ export function TabelaAdaptavel<T>({
   expandidas,
   onExpandidasChange,
   densidade = "confortavel",
+  umaLinha = false,
+  onLinhaClick,
+  linhaDeTotal,
+  ultimaLinha,
   className,
 }: TabelaAdaptavelProps<T>) {
   const tx = { foraDaTela: "Nesta largura ficam de fora:", acoes: "Ações", ordenar: "Ordenar por", selecionarTodas: "Selecionar todas", selecionar: "Selecionar", verDetalhes: "Ver detalhes", esconderDetalhes: "Esconder detalhes", detalhes: "Detalhes", ...textos };
@@ -298,7 +320,16 @@ export function TabelaAdaptavel<T>({
     if (sobra > 0.5 && principal) mapa.set(principal.id, mapa.get(principal.id)! + sobra);
     return mapa;
   }, [distribuir, largura, lista, colunas, visiveis, selecionavel, acoes, larguraDasAcoes, expandir]);
-  const conteudoDaCelula = (c: ColunaDaTabela<T>, l: T) => (c.truncar && !lista ? <TextoCortado>{c.celula(l)}</TextoCortado> : c.celula(l));
+  const conteudoDaCelula = (c: ColunaDaTabela<T>, l: T) => ((c.truncar ?? umaLinha) && !lista ? <TextoCortado>{c.celula(l)}</TextoCortado> : c.celula(l));
+  const ocultas = lista ? [] : colunas.filter((c) => !visiveis.has(c.id));
+  // Linha que se toca: o clique em botões, links e caixas de dentro da linha continua sendo deles.
+  const tocarNaLinha = (l: T) => (e: React.MouseEvent) => {
+    if (!onLinhaClick) return;
+    if ((e.target as HTMLElement).closest("button, a, input, label, [role=checkbox], [role=menuitem]")) return;
+    if (window.getSelection()?.toString()) return;
+    onLinhaClick(l);
+  };
+  const classeDoToque = onLinhaClick ? "cursor-pointer" : "";
   const fora = lista ? [] : colunas.filter((c) => !visiveis.has(c.id)).map((c) => c.titulo);
   const todas = linhas.length > 0 && linhas.every((l) => selecionadas?.has(chave(l)));
   const algumas = !todas && linhas.some((l) => selecionadas?.has(chave(l)));
@@ -309,7 +340,7 @@ export function TabelaAdaptavel<T>({
   };
   const marcarTodas = (v: boolean) => onSelecionadasChange?.(v ? new Set(linhas.map(chave)) : new Set());
   const nome = (l: T) => rotuloDaLinha?.(l) ?? chave(l);
-  const detalhesDe = (l: T) => (expandir ? expandir(l) : null);
+  const detalhesDe = (l: T) => (expandir ? expandir(l, { ocultas }) : null);
   const totalDeColunas = mostradas.length + (selecionavel ? 1 : 0) + (acoes ? 1 : 0) + (expandir ? 1 : 0);
 
   const cabecalhoDaColuna = (c: ColunaAdaptavel<T>) => {
@@ -354,7 +385,8 @@ export function TabelaAdaptavel<T>({
                   data-selecionada={marcada || undefined}
                   data-atual={atual || undefined}
                   aria-current={atual ? "true" : undefined}
-                  className={cn("flex gap-3 border-b border-border px-4 transition-colors last:border-b-0", py, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
+                  onClick={tocarNaLinha(l)}
+                  className={cn("flex gap-3 border-b border-border px-4 transition-colors last:border-b-0", py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
                 >
                   {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
@@ -389,7 +421,7 @@ export function TabelaAdaptavel<T>({
                       </div>
                     )}
                     {detalhesDe(l) != null && abertas.has(id) && (
-                      <div id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="mt-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                      <div id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} data-slot="detalhes-da-linha-base" className="mt-3 rounded-lg bg-muted p-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                         {detalhesDe(l)}
                       </div>
                     )}
@@ -397,6 +429,20 @@ export function TabelaAdaptavel<T>({
                 </li>
               );
             })}
+            {linhaDeTotal && (
+              <li data-linha-de-total className="border-t border-border bg-muted px-4 py-3">
+                <p className="m-0 text-body-sm font-semibold text-foreground">{linhaDeTotal.rotulo}</p>
+                <dl className="m-0 mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-body-sm">
+                  {colunas.filter((c) => !c.principal && linhaDeTotal.celulas[c.id] != null).map((c) => (
+                    <React.Fragment key={c.id}>
+                      <dt className="text-muted-foreground">{c.titulo}</dt>
+                      <dd className="m-0 min-w-0 font-semibold text-foreground">{linhaDeTotal.celulas[c.id]}</dd>
+                    </React.Fragment>
+                  ))}
+                </dl>
+              </li>
+            )}
+            {ultimaLinha && <li data-ultima-linha className="border-t border-border px-4 py-2">{ultimaLinha}</li>}
           </ul>
         </>
       ) : (
@@ -422,7 +468,7 @@ export function TabelaAdaptavel<T>({
                     key={c.id}
                     scope="col"
                     aria-sort={ordemAtual?.coluna === c.id ? (ordemAtual.direcao === "asc" ? "ascending" : "descending") : undefined}
-                    className={cn("px-4 py-2 text-label font-semibold uppercase tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : "text-left")}
+                    className={cn("px-4 py-2 text-label font-semibold uppercase tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
                   >
                     {cabecalhoDaColuna(c)}
                   </th>
@@ -440,7 +486,7 @@ export function TabelaAdaptavel<T>({
                 const idDosDetalhes = `${idBase}-detalhes-${id}`;
                 return (
                   <React.Fragment key={id}>
-                  <tr data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b border-border transition-colors last:border-b-0", aberta && "border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
+                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b border-border transition-colors last:border-b-0", aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
                     {selecionavel && (
                       <td className={cn("px-4 align-middle", py)}>
                         <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} />
@@ -452,16 +498,18 @@ export function TabelaAdaptavel<T>({
                       </td>
                     )}
                     {mostradas.map((c) => (
-                      <td key={c.id} className={cn("px-4 align-middle text-foreground", py, distribuir ? "overflow-hidden [overflow-wrap:break-word]" : "[overflow-wrap:anywhere]", c.alinhar === "fim" && "text-right", c.principal && "font-semibold")}>
+                      <td key={c.id} className={cn("px-4 align-middle text-foreground", py, distribuir ? "overflow-hidden [overflow-wrap:break-word]" : "[overflow-wrap:anywhere]", c.alinhar === "fim" && "text-right", c.alinhar === "centro" && "text-center", c.principal && "font-semibold", c.destaque && !(marcada || atual) && "bg-[var(--primary-suave)]")}>
                         {conteudoDaCelula(c, l)}
                       </td>
                     ))}
                     {acoes && <td className={cn("px-2 text-right align-middle", py)}>{acoes(l)}</td>}
                   </tr>
                   {aberta && (
-                    <tr data-detalhes className={cn("border-b border-border last:border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "bg-muted/30")}>
-                      <td colSpan={totalDeColunas} className="px-4 pb-4 pt-1" style={{ paddingLeft: 16 + (selecionavel ? LARGURA_DA_SELECAO : 0) + LARGURA_DA_EXPANSAO }}>
-                        <div id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                    <tr data-detalhes className={cn("border-b border-border last:border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "")}>
+                      {/* A base cinza começa na borda da primeira coluna de dados; com o respiro de 16 px, o texto de dentro
+                          fica alinhado ao texto das colunas. */}
+                      <td colSpan={totalDeColunas} className="pb-4 pr-4 pt-0" style={{ paddingLeft: (selecionavel ? LARGURA_DA_SELECAO : 0) + LARGURA_DA_EXPANSAO }}>
+                        <div id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} data-slot="detalhes-da-linha-base" className="rounded-lg bg-muted p-4 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                           {detalhes}
                         </div>
                       </td>
@@ -470,7 +518,26 @@ export function TabelaAdaptavel<T>({
                   </React.Fragment>
                 );
               })}
+              {ultimaLinha && (
+                <tr data-ultima-linha className="border-t border-border">
+                  <td colSpan={totalDeColunas} className="px-4 py-2">{ultimaLinha}</td>
+                </tr>
+              )}
             </tbody>
+            {linhaDeTotal && (
+              <tfoot>
+                <tr data-linha-de-total className="border-t border-border bg-muted">
+                  {selecionavel && <td />}
+                  {expandir && <td />}
+                  {mostradas.map((c) => (
+                    c.principal && linhaDeTotal.rotulo
+                      ? <th key={c.id} scope="row" className={cn("px-4 text-left font-semibold text-foreground", py)}>{linhaDeTotal.rotulo}</th>
+                      : <td key={c.id} className={cn("px-4 font-semibold text-foreground tabular-nums", py, c.alinhar === "fim" && "text-right", c.alinhar === "centro" && "text-center")}>{linhaDeTotal.celulas[c.id] ?? null}</td>
+                  ))}
+                  {acoes && <td />}
+                </tr>
+              </tfoot>
+            )}
           </table>
           {fora.length > 0 && (
             <p className="m-0 flex items-start gap-1.5 border-t border-border px-4 py-3 text-label text-muted-foreground" data-colunas-fora>
@@ -484,14 +551,48 @@ export function TabelaAdaptavel<T>({
 }
 
 /* ── Barra de ferramentas ── */
-export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, className }: { busca?: React.ReactNode; children?: React.ReactNode; filtrosAtivos?: React.ReactNode; className?: string }) {
+/**
+ * `inicio` (opcional): o que fica à esquerda (por exemplo, o total "48 registros"); com ele, a busca e os botões ficam
+ * juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.
+ */
+export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, inicio, className }: { busca?: React.ReactNode; children?: React.ReactNode; filtrosAtivos?: React.ReactNode; inicio?: React.ReactNode; className?: string }) {
+  const botoes = children && <div className="grid auto-cols-fr grid-flow-col gap-2 @3xl:flex @3xl:flex-wrap @3xl:items-center">{children}</div>;
   return (
     <div data-slot="barra-de-ferramentas-da-tabela" className={cn("@container border-b border-border", className)}>
+      {inicio ? (
+        <div className="flex flex-col gap-3 px-4 py-4 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:gap-6">
+          <div className="min-w-0 @3xl:flex-1">{inicio}</div>
+          <div className="flex min-w-0 flex-col gap-3 @3xl:flex-row @3xl:items-center @3xl:gap-2">
+            {busca && <div className="min-w-0 @3xl:w-72">{busca}</div>}
+            {botoes}
+          </div>
+        </div>
+      ) : (
       <div className="flex flex-col gap-3 px-4 py-4 @3xl:flex-row @3xl:items-center @3xl:justify-between">
         {busca && <div className="min-w-0 flex-1 @3xl:max-w-sm">{busca}</div>}
-        {children && <div className="grid auto-cols-fr grid-flow-col gap-2 @3xl:flex @3xl:flex-wrap @3xl:items-center">{children}</div>}
+        {botoes}
       </div>
+      )}
       {filtrosAtivos && <div className="px-4 pb-3">{filtrosAtivos}</div>}
     </div>
+  );
+}
+
+/* ── Detalhes da linha ── */
+/**
+ * DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta, em pares rótulo e valor alinhados (os rótulos numa
+ * coluna, os valores na outra). Vai dentro da base cinza que a tabela desenha. Mostre só o que ainda não está na linha
+ * (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).
+ */
+export function DetalhesDaLinha({ itens, className }: { itens: { rotulo: string; valor: React.ReactNode }[]; className?: string }) {
+  return (
+    <dl data-slot="detalhes-da-linha" className={cn("m-0 grid grid-cols-[minmax(0,max-content)_minmax(0,1fr)] gap-x-6 gap-y-2 text-body-sm", className)}>
+      {itens.map((i) => (
+        <React.Fragment key={i.rotulo}>
+          <dt className="text-muted-foreground">{i.rotulo}</dt>
+          <dd className="m-0 min-w-0 text-foreground [overflow-wrap:break-word]">{i.valor}</dd>
+        </React.Fragment>
+      ))}
+    </dl>
   );
 }
