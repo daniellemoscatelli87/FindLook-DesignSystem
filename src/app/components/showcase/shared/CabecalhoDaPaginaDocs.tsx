@@ -17,8 +17,8 @@ type Tr = (en: string, pt: string) => string;
 function useExemplo(marca: Marca, t: Tr) {
   if (marca === "fl") {
     return {
-      trilha: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças", onClick: () => {} }],
-      trilhaCurta: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças" }],
+      trilha: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças da loja" }],
+      trilhaCurta: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças da loja" }],
       pre: "Olá, Ana! 👋",
       titulo: "Peças da loja",
       descricao: "Todas as peças cadastradas na sua loja. Busque, filtre e abra uma peça para editar as fotos, o preço e a disponibilidade.",
@@ -38,8 +38,8 @@ function useExemplo(marca: Marca, t: Tr) {
     };
   }
   return {
-    trilha: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros"), onClick: () => {} }, { rotulo: t("Applications", "Candidaturas"), onClick: () => {} }],
-    trilhaCurta: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Applications", "Candidaturas") }],
+    trilha: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros"), onClick: () => {} }, { rotulo: t("Partner applications", "Candidaturas de parceiros") }],
+    trilhaCurta: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner applications", "Candidaturas de parceiros") }],
     pre: t("Hello, Ana! 👋", "Olá, Ana! 👋"),
     titulo: t("Partner **applications**", "Candidaturas de **parceiros**"),
     descricao: t("Everyone who applied to the Partner network. Search, filter and open an application to review the profile and answer.", "Todas as pessoas que se candidataram à Rede de parceiros. Busque, filtre e abra uma candidatura para ver o perfil e responder."),
@@ -136,7 +136,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       api={`import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
 
 <CabecalhoDaPagina
-  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Peças" }]}   // a última é a página atual
+  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Peças da loja" }]}   // a última é a página atual (mostra o título)
   preTitulo="Olá, Ana! 👋"                                                // opcional, na cor da marca
   titulo="Peças da **loja**"                                              // o único obrigatório; ** ** = destaque
   descricao="Todas as peças cadastradas na sua loja."
@@ -156,6 +156,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
 <AbasDaPagina abas={[{ valor: "todas", rotulo: "Todas", href: "/pecas" }, …]} valor="todas" componenteDeLink={Link} />`}
       faca={[
         t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Pieces\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Peças\". Deixe de fora as outras partes que a página não precisa."),
+        t("The last level of the trail always has the same name as the page title (\"Pieces of the store\" in the trail when the title is \"Pieces of the store\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Peças da loja\" na trilha quando o título é \"Peças da loja\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
         t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
         t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
         t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
@@ -186,7 +187,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         <div>
           <Rotulo>{t("The minimum: trail and title (first-level page: area and page)", "O mínimo: trilha e título (página de primeiro nível: área e página)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo">
-            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} titulo={marca === "fl" ? "Peças" : t("Applications", "Candidaturas")} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
+            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} titulo={x.titulo} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
           </FundoDaPagina>
         </div>
         <div>

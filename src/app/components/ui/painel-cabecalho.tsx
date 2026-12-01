@@ -17,7 +17,9 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * Partes, nesta ordem, no computador (a partir de 1280 px de tela):
  *  1. linha de navegação e ações: trilha (Trilha do DS) à esquerda e ações da página à direita, centralizadas na
  *     altura. A trilha aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual
- *     ("Painel › Peças"). Sem a prop trilha, mostra só a página atual (o título), para a linha nunca ficar vazia;
+ *     ("Painel › Peças"). O último nível tem sempre o mesmo nome do título da página: o componente usa o título
+ *     (sem o destaque) no lugar do rótulo do último item. Sem a prop trilha, mostra só a página atual (o título),
+ *     para a linha nunca ficar vazia;
  *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca;
  *  3. título (Heading tamanho "page", h1): quebra de linha natural, nunca reticências; o trecho entre ** ** fica na cor
  *     da marca. Usa a largura toda, porque as ações ficam na linha de cima;
@@ -80,8 +82,8 @@ type CabecalhoDaPaginaProps = {
   descricao?: React.ReactNode;
   /**
    * Trilha: da página mais alta até a atual (a última é a página atual). Passe sempre: numa página de primeiro nível,
-   * a área (ou o início) e a página ("Painel › Peças"). Sem ela, a trilha mostra só o título. No celular e no tablet,
-   * vira "voltar".
+   * a área (ou o início) e a página ("Painel › Peças"). O último nível mostra sempre o título da página (sem o
+   * destaque), igual ao nome da tela. Sem ela, a trilha mostra só o título. No celular e no tablet, vira "voltar".
    */
   trilha?: ItemDaTrilha[];
   acaoPrincipal?: AcaoDaPagina;
@@ -212,13 +214,17 @@ function CabecalhoDaPagina({
   };
 
   const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modo] : SO_COMPACTO[modo]);
-  // A trilha aparece sempre; sem a prop, só a página atual (o título sem o destaque).
-  const itensDaTrilha: ItemDaTrilha[] = trilha?.length ? trilha : [{ rotulo: titulo.replace(/\*\*/g, "") }];
+  // A trilha aparece sempre, e o último nível é a página atual com o mesmo nome do título (sem o destaque).
+  // Sem a prop, só a página atual.
+  const nomeDaPagina = titulo.replace(/\*\*/g, "");
+  const itensDaTrilha: ItemDaTrilha[] = trilha?.length
+    ? [...trilha.slice(0, -1), { ...trilha[trilha.length - 1]!, rotulo: nomeDaPagina }]
+    : [{ rotulo: nomeDaPagina }];
   // "Mais ações": o BotaoMaisAcoes do DS (ui/mais-acoes.tsx), com a janela no estilo da busca.
   const propsDoMais = {
     acoes: itensDoMenu,
     rotulo: tx.maisAcoes,
-    descricao: `${tx.acoesDaPagina}: ${titulo.replace(/\*\*/g, "")}`,
+    descricao: `${tx.acoesDaPagina}: ${nomeDaPagina}`,
     componenteDeLink,
     textos: { dica: tx.dicaDaJanela, cancelar: tx.cancelar },
   };
