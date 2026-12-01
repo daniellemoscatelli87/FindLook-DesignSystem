@@ -11655,7 +11655,7 @@
         {
           "nome": "AbaSaibaMais",
           "tipo": "componente",
-          "linha": 53,
+          "linha": 54,
           "descricao": "",
           "props": [
             "rotulo",
@@ -11671,7 +11671,7 @@
         {
           "nome": "HeroComAba",
           "tipo": "componente",
-          "linha": 101,
+          "linha": 102,
           "descricao": "",
           "props": [
             "rotulo",

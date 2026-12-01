@@ -23,14 +23,15 @@ const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : 
  * - alvo: id da seção seguinte ("#sobre"); sem ele, a aba leva ao elemento logo depois do hero.
  * - corDaAba: cor da seção seguinte, por token (padrão: var(--card), o branco). fundo: cor do painel (padrão: o cinza
  *   do fundo da página).
- * - telaCheia (padrão): o painel ocupa a primeira tela e a aba fica na dobra (a borda de baixo da primeira tela),
- *   nunca no meio. No celular e no tablet, a altura é a da tela visível (100svh, com 100vh de reserva) menos o que
- *   fica acima do hero (o cabeçalho do site); numa caixa com rolagem própria (raiz), a altura da caixa. No
- *   computador, a primeira tela menos o respiro, como antes.
+ * - telaCheia (padrão): o painel ocupa a primeira tela e, na dobra (a borda de baixo da primeira tela), aparecem a
+ *   aba e o começo da seção seguinte (o título); a aba nunca fica no meio. No celular e no tablet, a altura é a da
+ *   tela visível (100svh, com 100vh de reserva) menos o que fica acima do hero (o cabeçalho do site) e menos a
+ *   espiada da seção seguinte (--hero-espiada, 96 px); numa caixa com rolagem própria (raiz), a altura da caixa
+ *   nessa conta. No computador, a primeira tela menos o respiro, como antes.
  * - sobePorCima (padrão): no celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele ao
- *   rolar, começando pelos cantos arredondados com a aba no centro (como nas páginas do site). A aba some assim que a
- *   pessoa começa a rolar. As seções depois do hero precisam estar no mesmo contêiner e ter fundo (por padrão, o
- *   branco do card). No computador, o hero rola junto com a página, como antes.
+ *   rolar, começando pelos cantos arredondados com a aba no centro (como nas páginas do site), e segue rolando até
+ *   cobrir o hero inteiro, sem parar no topo. A aba some assim que a pessoa começa a rolar. As seções depois do hero
+ *   precisam estar no mesmo contêiner, ter fundo (por padrão, o branco do card) e somar pelo menos uma tela. No computador, o hero rola junto com a página, como antes.
  * - topo: altura do que fica acima do hero na primeira tela. "auto" (padrão) mede a distância do hero ao começo da
  *   página (0 quando o cabeçalho flutua por cima do hero); em CSS puro, a variável --altura-cabecalho.
  * - deslocamento: altura do cabeçalho fixo, para a seção parar logo abaixo dele ("auto" lê a do cabeçalho do site).
@@ -91,7 +92,7 @@ export type HeroComAbaProps = React.ComponentProps<"section"> & {
   deslocamento?: number | "auto";
   /** No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele (padrão: sim). */
   sobePorCima?: boolean;
-  /** Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. "auto"
+  /** Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba e a espiada caírem na dobra. "auto"
    *  (padrão) mede a distância do hero ao começo da página ou da caixa com rolagem própria. */
   topo?: number | "auto";
   /** Classes do painel arredondado (o fundo, o respiro interno do conteúdo). */
@@ -123,7 +124,7 @@ function HeroComAba({
   const refTampa = React.useRef<HTMLDivElement>(null);
   const tamp = tela === "auto" ? undefined : tela;
 
-  /* Tela cheia: a aba na dobra. A altura da tela visível vem do CSS (100svh); aqui entram só a altura do que fica
+  /* Tela cheia: a aba e a espiada na dobra. A altura da tela visível vem do CSS (100svh); aqui entram só a altura do que fica
      acima do hero (--hero-topo) e, numa caixa com rolagem própria, a altura da caixa (--hero-tela). */
   useLayoutSeguro(() => {
     const hero = refHero.current;

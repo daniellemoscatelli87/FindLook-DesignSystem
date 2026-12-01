@@ -710,19 +710,23 @@
     background: var(--hero-aba-cor);
   }
   .dark .ds-hero-com-aba { --aba-seta-borda: var(--border-strong); }
-  /* Tela cheia (data-tela-cheia, o padrão): a aba "Saiba mais" fica na dobra, a borda de baixo da primeira tela, e
-     nunca no meio dela. No celular e no tablet, o painel tem a altura da tela visível (--hero-tela: 100svh, que não
-     pula quando a barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero
-     (--hero-topo: o cabeçalho do site, --altura-cabecalho; o componente React mede sozinho). Numa caixa com rolagem
-     própria, --hero-tela é a altura da caixa. Se o conteúdo for maior que a tela, o hero cresce e a aba vai junto. */
+  /* Tela cheia (data-tela-cheia, o padrão): na dobra, a borda de baixo da primeira tela, aparecem a aba "Saiba mais"
+     e o começo da seção seguinte (o título), para a pessoa ver que a página continua; a aba nunca fica no meio da
+     tela. No celular e no tablet, o painel tem a altura da tela visível (--hero-tela: 100svh, que não pula quando a
+     barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero (--hero-topo: o cabeçalho
+     do site, --altura-cabecalho; o componente React mede sozinho) e menos a espiada (--hero-espiada: 96 px da seção
+     seguinte abaixo dos cantos arredondados, o bastante para o respiro de cima e a primeira linha do título). Numa
+     caixa com rolagem própria, --hero-tela é a altura da caixa. Se o conteúdo for maior, o hero cresce e a aba vai
+     junto. */
   .ds-hero-com-aba {
     --hero-tela: 100vh;
     --hero-topo: var(--altura-cabecalho, 0px);
+    --hero-espiada: var(--space-24);
   }
   @supports (height: 100svh) {
     .ds-hero-com-aba { --hero-tela: 100svh; }
   }
-  .ds-hero-com-aba[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: max(0px, calc(var(--hero-tela) - var(--hero-topo))); }
+  .ds-hero-com-aba[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: max(0px, calc(var(--hero-tela) - var(--hero-topo) - var(--hero-espiada))); }
   .ds-hero-com-aba-painel {
     position: relative;
     isolation: isolate;
@@ -830,10 +834,12 @@
   }
   /* A seção seguinte sobe por cima do hero (data-sobe, o padrão), como nas páginas do site: no celular e no tablet, o
      hero fica parado atrás (sticky, logo abaixo do que fica acima dele, --hero-topo) e a seção seguinte sobe por cima
-     ao rolar. Ela começa pela tampa (.ds-hero-com-aba-tampa, logo depois do hero): os cantos arredondados na cor da
-     aba, com a aba no centro, que some quando a pessoa começa a rolar (data-rolou) e volta no topo. O que vem depois
+     ao rolar e segue rolando até cobrir o hero inteiro, sem parar no topo da tela. Ela começa pela tampa
+     (.ds-hero-com-aba-tampa, logo depois do hero): os cantos arredondados na cor da aba, com a aba no centro, que
+     some quando a pessoa começa a rolar (data-rolou) e volta no topo. O que vem depois
      do hero ganha uma camada acima dele e, sem fundo próprio, o do card; por isso o hero e as seções seguintes ficam
-     no mesmo contêiner, e botões flutuantes ficam fora dele. No computador, nada muda: o hero rola com a página. */
+     no mesmo contêiner, e botões flutuantes ficam fora dele. Depois do hero, o contêiner precisa de pelo menos uma
+     tela de conteúdo, para a seção cobrir o hero inteiro e a página continuar. No computador, nada muda: o hero rola com a página. */
   .ds-hero-com-aba-tampa {
     --hero-aba-cor: var(--card);
     --hero-tampa: 28px;
