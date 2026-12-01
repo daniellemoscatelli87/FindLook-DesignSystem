@@ -160,9 +160,9 @@ export function SecaoCardDeDepoimento() {
     <SectionBlock
       id="site-depoimentos"
       titulo="Card de depoimento"
-      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo uma linha, com reticências, e quando é cortado o texto inteiro aparece na dica curta do DS (mouse, teclado e toque). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
-      arquivo="ui/card-de-depoimento.tsx · ui/ligar-cargo-do-depoimento.ts · styles/theme.css (.ds-card-depoimento)"
-      nomes={["CardDeDepoimento", "ligarCargoDoDepoimento"]}
+      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
+      arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
+      nomes={["CardDeDepoimento"]}
       api={`<CardDeDepoimento nome="…" cargo="Proprietária" loja="…" perfil="lojista" nota={5}>
   “Texto do feedback com <strong>o trecho principal</strong>.”
 </CardDeDepoimento>
@@ -173,14 +173,14 @@ export function SecaoCardDeDepoimento() {
         "Só feedback real, com autorização de quem escreveu.",
         "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
         "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
-        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes) e chame ligarCargoDoDepoimento().",
+        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).",
         "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
       ]}
       naoFaca={[
         "Inventar depoimentos, nomes, lojas ou números.",
         "Pôr sombra parada no card: só borda.",
         "Fixar a altura ou alinhar os cards pelo topo: o maior depoimento define a altura de todos.",
-        "Mostrar o cargo inteiro no balão do navegador (title): ele não abre no toque nem no teclado.",
+        "Mostrar o cargo inteiro no balão do navegador (title) ou numa dica: duas linhas bastam.",
         "Usar o selo do perfil para outra coisa que não seja quem escreveu.",
       ]}
     >
@@ -192,7 +192,7 @@ export function SecaoCardDeDepoimento() {
             </CardDeDepoimento>
           </ItemDaGrade>
           <ItemDaGrade>
-            <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line" loja="Loja de exemplo com nome comprido" perfil="lojista" nota={4}>
+            <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line, pelo atendimento e pela vitrine" loja="Loja de exemplo com nome comprido" perfil="lojista" nota={4}>
               “Depoimento de exemplo de uma loja parceira. <strong>Só com autorização de quem escreveu.</strong>”
             </CardDeDepoimento>
           </ItemDaGrade>
@@ -201,12 +201,12 @@ export function SecaoCardDeDepoimento() {
       <DataTable
         head={["Prop", "O que faz"]}
         rows={[
-          [<Mono>nome · cargo · foto</Mono>, "Quem escreveu. Sem foto, aparecem as iniciais na base rosa clara. O cargo ocupa uma linha; cortado, mostra o texto inteiro na dica."],
+          [<Mono>nome · cargo · foto</Mono>, "Quem escreveu. Sem foto, aparecem as iniciais na base rosa clara. O cargo ocupa no máximo duas linhas, com reticências."],
           [<Mono>perfil</Mono>, "\"consumidor\" (selo Cliente) ou \"lojista\" (selo Loja parceira), na etiqueta de tema (.ds-etiqueta-tema), embaixo do nome."],
           [<Mono>loja</Mono>, "O nome da loja, na linha do cargo (\"Proprietária · Loja de exemplo\")."],
           [<Mono>nota</Mono>, "A nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e número), no alto à direita. Sem nota, nada aparece."],
           [<Mono>origem</Mono>, "De onde veio o depoimento (opcional; usado no DS Dani Moscatelli: \"Recomendação no LinkedIn\")."],
-          [<Mono>.ds-card-depoimento e partes</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"): __texto, __topo, __aspas, __pessoa, __foto, __iniciais, __quem, __nome, __cargo, __origem, __perfil. O ligarCargoDoDepoimento() põe a dica nos cargos cortados."],
+          [<Mono>.ds-card-depoimento e partes</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"): __texto, __topo, __aspas, __pessoa, __foto, __iniciais, __quem, __nome, __cargo, __origem, __perfil."],
         ]}
       />
     </SectionBlock>

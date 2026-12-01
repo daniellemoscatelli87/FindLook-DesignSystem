@@ -6,6 +6,7 @@ import {
 } from "@/app/components/ui/side-panel";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
+import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
@@ -119,8 +120,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
               </button>
             </SidePanelActions>
             <SidePanelFooter>
-              <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" aria-hidden /> Ambiente seguro.</span>
-              <span className="font-medium text-foreground">FindLook</span>
+              <Lock aria-hidden /> Ambiente seguro.
             </SidePanelFooter>
           </>
         )}
@@ -134,9 +134,9 @@ const tokenGroups: TokenGroup[] = [
     group: "Painel lateral — superfície",
     tokens: [
       { name: "--card", description: "Fundo do painel", light: "#FFFFFF", dark: "rgba(25,25,28,.80)", isColor: true },
-      { name: "--border", description: "Divisórias entre as zonas", light: "rgba(0,0,0,.10)", dark: "rgba(255,255,255,.07)", isColor: true },
+      { name: "--painel-lateral-faixa", description: "Faixa do cabeçalho e da barra de ação (degradê no conteúdo)", light: "#F6F6F7", dark: "#2C2C33", isColor: true },
       { name: "--shadow-xl", description: "Elevação do painel", light: "0 16px 48px …" },
-      { name: "overlay", description: "Fundo escurecido: foreground a 40% + blur-sm", light: "bg-foreground/40" },
+      { name: "--sobreposicao", description: "Fundo escurecido atrás do painel", light: "sobreposição do DS" },
       { name: "radius", description: "Cantos esquerdos a partir do tablet", light: "24px (rounded-l-3xl)" },
     ],
   },
@@ -165,12 +165,13 @@ export function SidePanelShowcase() {
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-lg border border-border bg-card" style={{ boxShadow: "var(--shadow-lg)" }}>
               {[
-                ["1", "Cabeçalho", "Rótulo pequeno, título, texto de apoio e botão fechar. Fixo.", "bg-card"],
+                ["1", "Cabeçalho", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo.", "faixa-topo"],
                 ["2", "Corpo", "Rola sozinho. Guarda o formulário ou o conteúdo.", "bg-muted/30 min-h-[120px]"],
-                ["3", "Barra de ação", "Um botão principal, largura total. Fixo.", "bg-card"],
-                ["4", "Rodapé", "Nota opcional: segurança, assinatura.", "bg-muted/60"],
-              ].map(([n, title, desc, bg], i) => (
-                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${i > 0 ? "border-t border-border" : ""} ${bg}`}>
+                ["3", "Barra de ação", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo.", "faixa-base"],
+                ["4", "Nota de segurança", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca.", "faixa-cheia"],
+              ].map(([n, title, desc, bg]) => (
+                // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
+                <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground">{n}</span>
                   <div><p className="text-body-sm font-semibold text-foreground">{title}</p><p className="text-label text-muted-foreground">{desc}</p></div>
                 </div>
@@ -242,6 +243,10 @@ export function SidePanelShowcase() {
         </ShowcaseCard>
       </section>
 
+      <SecaoFaixasDoPainel id="sidepanel-faixas" />
+
+      <SecaoQualPainelUsar id="sidepanel-qual-usar" />
+
       <section id="sidepanel-a11y">
         <SectionHeader title="Checklist de acessibilidade" />
         <ShowcaseCard>
@@ -273,7 +278,7 @@ export function SidePanelShowcase() {
     <SidePanelHeader eyebrow="Para quem vende" title="Cadastrar minha loja" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
     <SidePanelActions><button type="submit" form="loja">Criar perfil da loja</button></SidePanelActions>
-    <SidePanelFooter><span>🔒 Ambiente seguro.</span><span>FindLook</span></SidePanelFooter>
+    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>
