@@ -251,7 +251,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 70,
+          "linha": 67,
           "descricao": "",
           "props": [
             "className",
@@ -265,7 +265,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 96,
+          "linha": 93,
           "descricao": "",
           "props": [
             "className"
@@ -275,7 +275,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 109,
+          "linha": 106,
           "descricao": "",
           "props": [
             "className"
