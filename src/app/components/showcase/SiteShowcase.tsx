@@ -3,6 +3,7 @@ import { AtSign, LogIn, MessageCircle, Search, ShieldCheck, ShoppingBag, Sparkle
 import { SectionHeader } from "./shared/SectionHeader";
 import { Callout, DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
+import { SecaoCarrosselDeDepoimentos } from "./shared/SecaoCarrosselDeDepoimentos";
 import { SecaoBotaoWhatsApp, SecaoCardDeDepoimento, SecaoLinkDeRedeSocial, SecaoPilulaDeDestaque } from "./shared/SecoesRedesEDestaques";
 import { CabecalhoDoSite, type ItemDoCabecalho } from "../ui/cabecalho-do-site";
 import { RodapeDoSite } from "../ui/rodape-do-site";
@@ -287,6 +288,7 @@ export function SiteShowcase() {
       </section>
 
       <SecaoCardDeDepoimento />
+      <SecaoCarrosselDeDepoimentos />
 
       <SecaoLinkDeRedeSocial />
 

@@ -5,13 +5,13 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 171,
-    "componentesExportados": 548,
+    "arquivosDeComponentes": 173,
+    "componentesExportados": 549,
     "templatesEPadroesSoEmDemonstracao": 108,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 339,
+    "ancoras": 340,
     "propostas": 74
   },
   "componentes": [
@@ -1137,7 +1137,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194,
+          "linha": 195,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -1375,7 +1375,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -2003,7 +2003,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2015,7 +2015,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2027,7 +2027,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2423,7 +2423,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2608,7 +2608,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -2644,7 +2644,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDoSite"
@@ -3284,7 +3284,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -4046,7 +4046,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -4442,7 +4442,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -4778,7 +4778,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
@@ -4979,6 +4979,45 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Carregando"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/carrossel-de-depoimentos.tsx",
+      "nome": "carrossel-de-depoimentos",
+      "quandoUsar": "CarrosselDeDepoimentos (os cards de depoimento lado a lado, com as setas embaixo)",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CarrosselDeDepoimentos",
+          "tipo": "componente",
+          "linha": 33,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "textos",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CarrosselDeDepoimentosProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21,
+          "uso": "direto",
+          "exports": [
+            "CarrosselDeDepoimentos"
           ]
         }
       ]
@@ -7347,7 +7386,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PaginaDeErro"
@@ -8140,6 +8179,18 @@
           ]
         },
         {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-depoimentos",
+          "titulo": "Card de depoimento",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 161,
+          "uso": "direto",
+          "exports": [
+            "GlassScene"
+          ]
+        },
+        {
           "pagina": "cards",
           "paginaRotulo": "Cards",
           "ancora": "card-glass",
@@ -8851,7 +8902,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8864,7 +8915,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9666,7 +9717,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9678,7 +9729,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106,
+          "linha": 107,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9690,7 +9741,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9702,7 +9753,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9714,7 +9765,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194,
+          "linha": 195,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9726,7 +9777,19 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9738,7 +9801,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9750,7 +9813,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11844,7 +11907,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -12606,6 +12669,25 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/ligar-carrossel-de-depoimentos.ts",
+      "nome": "ligar-carrossel-de-depoimentos",
+      "quandoUsar": "ligarCarrosselDeDepoimentos: liga as setas do carrossel de depoimentos (classes .ds-carrossel-depoimentos do theme.css). Para páginas de HTML puro; o componente CarrosselDeDepoimentos (React) usa a mesma função. Cada seta anda um card (rolagem suave; na hora com \"menos movimento\") e fica desabilitada no começo ou no fim. Recebe a raiz onde procurar (padrão: o documento) ou o próprio carrossel;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ligarCarrosselDeDepoimentos",
+          "tipo": "utilitário",
+          "linha": 7,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
+    },
+    {
       "arquivo": "src/app/components/ui/ligar-luz-do-cursor.ts",
       "nome": "ligar-luz-do-cursor",
       "quandoUsar": "ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco \"@ds-css-puro:card-com-luz\": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.",
@@ -12854,7 +12936,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "redesSociais",
@@ -12898,7 +12980,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -12962,7 +13044,7 @@
           "ancora": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 259,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "LinkDeTexto",
@@ -12976,7 +13058,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "LinkDeTexto"
@@ -13187,7 +13269,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -13199,7 +13281,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -13253,7 +13335,7 @@
           "ancora": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 249,
+          "linha": 250,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13265,7 +13347,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13364,7 +13446,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LuzDoCursor",
@@ -14121,7 +14203,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "MolduraDeConta"
@@ -16414,7 +16496,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -16748,7 +16830,7 @@
           "ancora": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -16801,7 +16883,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "ProvaSocial"
@@ -17089,7 +17171,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106,
+          "linha": 107,
           "uso": "direto",
           "exports": [
             "RodapeDoSite"
@@ -17431,7 +17513,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -21411,7 +21493,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148
+          "linha": 149
         }
       ],
       "usaComponentes": [
@@ -24073,7 +24155,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247
+          "linha": 248
         }
       ],
       "usaComponentes": [
@@ -24104,7 +24186,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194
+          "linha": 195
         }
       ],
       "usaComponentes": [
@@ -24909,7 +24991,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 229,
+      "linha": 242,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -29086,85 +29168,91 @@
           "id": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62
+          "linha": 63
         },
         {
           "id": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106
+          "linha": 107
         },
         {
           "id": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127
+          "linha": 128
         },
         {
           "id": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148
+          "linha": 149
         },
         {
           "id": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172
+          "linha": 173
         },
         {
           "id": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194
+          "linha": 195
         },
         {
           "id": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247
+          "linha": 248
         },
         {
           "id": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 249
+          "linha": 250
         },
         {
           "id": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 259
+          "linha": 260
         },
         {
           "id": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 275
+          "linha": 276
+        },
+        {
+          "id": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21
         },
         {
           "id": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36
+          "linha": 37
         },
         {
           "id": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117
+          "linha": 118
         },
         {
           "id": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160
+          "linha": 161
         },
         {
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229
+          "linha": 242
         }
       ]
     },
