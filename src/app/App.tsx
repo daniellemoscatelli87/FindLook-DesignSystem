@@ -659,6 +659,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "campo-de-busca",        label: "Campo de busca",              sectionId: "campos" },
           { id: "campo-texto-longo",     label: "Texto longo com contador",    sectionId: "campos" },
           { id: "grupo-de-opcoes",       label: "Grupo de opções e interruptor", sectionId: "campos" },
+          { id: "lista-de-opcoes",       label: "Lista de opções",             sectionId: "campos" },
           { id: "caixa-de-consentimento", label: "Caixa de consentimento",    sectionId: "campos" },
           { id: "campo-com-botao", label: "Campo com botão",          sectionId: "campos" },
           { id: "seletor-de-quantidade", label: "Seletor de quantidade",       sectionId: "campos" },
