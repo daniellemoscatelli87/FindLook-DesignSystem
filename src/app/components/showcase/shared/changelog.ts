@@ -1,4 +1,5 @@
 import type { Bi } from "../../../i18n";
+import type { IconeDaNovidade } from "./Novidades";
 
 export type ChangeKind = "New" | "Updated" | "Removed";
 
@@ -12,6 +13,9 @@ export type ChangeEntry = {
   detalhes?: Bi;
   page?: string;
   anchor?: string;
+  /** O assunto da mudança, para o ícone da linha do tempo em Novidades. Opcional: sem ele, o ícone vem do título, da
+   *  seção ou da página (ver iconeDaNovidade em Novidades.tsx). */
+  icone?: IconeDaNovidade;
 };
 
 // Mais recente primeiro. O design system é só em português: `en` repete o texto em português.
@@ -20,6 +24,12 @@ export type ChangeEntry = {
 const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Novidades: o ícone mostra o assunto"), icone: "novidades",
+    desc: pt("Cada item da linha do tempo mostra o ícone do que mudou (abas, campo, busca, depoimento…); o tipo fica na etiqueta."),
+    detalhes: pt("Correção da dona do produto (01/12/2026): \"O ícone do timeline poderia ser de acordo com o assunto do ajuste.\" iconeDaNovidade (Novidades.tsx): o campo icone da entrada, depois as palavras do título, a seção (anchor), a página (o mesmo ícone do menu) e, por fim, o ícone do tipo."),
+    page: "overview", anchor: "whats-new",
+  },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Trilha do topo: agora dá para tocar"),
     desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
@@ -30,7 +40,7 @@ export const changelog: ChangeEntry[] = [
     page: "catalogo",
   },
   {
-    date: "Dec 2026", kind: "Updated", title: pt("Faixa da trilha: fundo sólido"),
+    date: "Dec 2026", kind: "Updated", title: pt("Faixa da trilha: fundo sólido"), icone: "barra",
     desc: pt("A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela."),
   },
   {
