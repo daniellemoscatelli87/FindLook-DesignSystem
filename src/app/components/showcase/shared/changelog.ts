@@ -35,6 +35,16 @@ export const changelog: ChangeEntry[] = [
     page: "site", anchor: "site-depoimentos",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Timeline: círculos sem transparência"),
+    desc: pt("Os círculos da linha do tempo ficam opacos em todos os estados e temas: a linha nunca aparece através deles."),
+    page: "timeline", anchor: "timeline-demo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Princípios de design: só peças do DS"),
+    desc: pt("A página usa a etiqueta, o título, a Timeline, o bloco de texto e o botão de link do DS; a etiqueta do topo virou a do DS em todas as páginas de início. A Timeline ganha o nível do título e blocos na descrição, e o marcador usa --muted-foreground (etapa ainda não alcançada) e --primary-text (parado), com números legíveis."),
+    page: "principles",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
     desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
   },
