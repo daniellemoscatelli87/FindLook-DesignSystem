@@ -173,9 +173,9 @@ export function SecaoCardDeDepoimento() {
       faca={[
         "Só feedback real, com autorização de quem escreveu.",
         "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
-        "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
+        "Ponha os cards direto numa grade ou no CarrosselDeDepoimentos: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
         "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno, com <span class=\"ds-luz-cursor\" aria-hidden=\"true\"> como primeiro filho) e ligue a luz com ligarLuzDoCursor().",
-        "Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos controles, para a subida e a sombra não serem cortadas.",
+        "Com setas, use o CarrosselDeDepoimentos: ele já deixa o respiro da subida e da sombra, nos dois temas.",
         "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
       ]}
       naoFaca={[
