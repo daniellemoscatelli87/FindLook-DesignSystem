@@ -21,7 +21,8 @@ Etapas (Stepper) › Demonstração (imagem enviada com Voltar à esquerda e Con
 
 ## Variações e estados
 - Modelos: abas numeradas (padrão), trilha com ícones, barra de progresso, lista lateral com resumo e acordeão.
-- Estados, iguais em todos: feita (marcador cheio na cor do texto; botão com hover cinza e anel de foco quando reabre), atual (marcador na primária e o destaque do modelo), precisa de atenção (marcador âmbar com "!", o sinal do Alerta de aviso), próxima/bloqueada (cinza claro), todas feitas e compacto ("Etapa X de N · nome").
+- Estados, iguais em todos e só com a paleta da marca e os cinzas do DS: próxima/bloqueada (contorno cinza, o da Timeline), atual (cheia na primária), feita (contorno na primária com check ou número na cor de texto da primária; hover com halo rosa claro e nome na cor de texto da primária, sem fundo), precisa de atenção (rosa claro de erro, contorno tracejado e "!"), todas feitas e compacto ("Etapa X de N · nome").
+- Movimento da Timeline nos modelos ícones e vertical: a linha vai até a próxima etapa e só então o marcador dela acende e cresce. Abas com sublinhado que desliza; barra com a parte atual pela metade.
 - Movimento com os tokens do DS (`--duration-normal`, `--duration-slow`, `--ease-snappy`, `--ease-back`): linhas que se preenchem, check que entra com um pequeno salto, sublinhado e etapa aberta que entram suavemente. Tudo parado com "menos movimento".
 
 ## Acessibilidade
@@ -32,3 +33,6 @@ Navegação com nome e lista ordenada; cada etapa diz posição e estado em text
 
 ## Capturas
 Vídeos e capturas da entrega na pasta de trabalho (`stepper/videos/` e `stepper/cap/`), em celular e computador.
+
+## Revisão (rodada 2, 2026-12-01)
+Pedido: cores dos estados dentro da paleta, etapas feitas mais leves, um modelo com a animação da Timeline, hover sem bloco de fundo e documentação mais organizada. Feito: estados refeitos (ver Variações e estados); hover só muda a cor dos elementos; movimento da Timeline nos modelos ícones e vertical; página reorganizada em visão geral, estados, modelos (cada um com experimente, estados e largura juntos), controles, conteúdo, acessibilidade e uso. Mesmos testes da primeira entrega, de novo.

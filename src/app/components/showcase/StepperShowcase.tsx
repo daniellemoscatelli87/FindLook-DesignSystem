@@ -10,6 +10,7 @@ import { GrupoDeCartoesDeEscolha, CartaoDeEscolha } from "../ui/cartao-de-escolh
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
 import { Slider } from "../ui/slider";
+import { GradeDeCards } from "../ui/grade-de-cards";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { Callout, DataTable, DoDont, PrincipleGrid } from "./shared/Guidance";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -204,32 +205,38 @@ function BarraDeExemplo({ rotulo, children }: { rotulo: string; children: React.
   );
 }
 
-/* ── Responsividade: largura ao vivo ──────────────────────────────── */
-function LarguraAoVivo() {
+/* ── Estados e largura de um modelo ───────────────────────────────── */
+/** Um modelo com todos os estados ao mesmo tempo, dentro de um espaço cuja largura a pessoa arrasta. */
+function EstadosELargura({ modelo, id, nome }: { modelo: Modelo; id: string; nome: string }) {
   const { t } = useI18n();
   const etapas = etapasDeExemplo(t);
   const [largura, setLargura] = useState(100);
+  const [atual, setAtual] = useState(2);
+  const concluidas = [0, 1, 2].filter((i) => i !== atual);
+  const comAtencao = atual === 1 ? [] : [1];
+  const rotulo = `${t("Every state", "Todos os estados")} · ${nome}`;
   const faixa = largura < 45 ? t("phone", "celular") : largura < 75 ? t("tablet", "tablet") : t("desktop", "computador");
+  const rotuloId = `${id}-largura`;
+  const conteudo = <p className="px-4 py-6 text-body-sm text-muted-foreground @min-[40rem]/etapa:px-6">{t("Content of the current step.", "Conteúdo da etapa atual.")}</p>;
   return (
     <ShowcaseCard>
       <div className="flex flex-wrap items-center gap-4">
-        <p id="largura-stepper-rotulo" className="text-body-sm font-semibold text-foreground">{t("Width of the space", "Largura do espaço")}</p>
-        <Slider className="min-w-48 flex-1" min={30} max={100} step={1} value={[largura]} onValueChange={(v) => setLargura(v[0] ?? 100)} aria-label={t("Width of the space", "Largura do espaço")} />
+        <p id={rotuloId} className="text-body-sm font-semibold text-foreground">{t("Drag to change the width", "Arraste para mudar a largura")}</p>
+        <Slider className="min-w-40 flex-1" min={30} max={100} step={1} value={[largura]} onValueChange={(v) => setLargura(v[0] ?? 100)} aria-labelledby={rotuloId} />
         <p className="shrink-0 whitespace-nowrap text-right text-body-sm tabular-nums text-muted-foreground" aria-live="polite">{largura}% · {faixa}</p>
       </div>
-      <div className="mt-6 space-y-8 transition-[width] duration-[var(--duration-fast)] motion-reduce:transition-none" style={{ width: `${largura}%` }}>
-        <div>
-          <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Numbered tabs", "Abas numeradas")}</p>
-          <Stepper etapas={etapas} atual={2} rotulo={t("Steps, numbered tabs", "Etapas, abas numeradas")} />
-        </div>
-        <div>
-          <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Icon trail", "Trilha com ícones")}</p>
-          <Stepper variante="icones" etapas={etapas} atual={2} rotulo={t("Steps, icon trail", "Etapas, trilha com ícones")} />
-        </div>
-        <div>
-          <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Progress bar", "Barra de progresso")}</p>
-          <Stepper variante="barra" etapas={etapas} atual={2} rotulo={t("Steps, progress bar", "Etapas, barra de progresso")} />
-        </div>
+      <div className="mt-6 transition-[width] duration-[var(--duration-fast)] motion-reduce:transition-none" style={{ width: `${largura}%` }}>
+        {modelo === "acordeao" ? (
+          <StepperAcordeao etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={setAtual} rotulo={rotulo}>{conteudo}</StepperAcordeao>
+        ) : modelo === "vertical" ? (
+          <MolduraDoCadastro variante="vertical" etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={setAtual} rotulo={rotulo} tituloDaLista={t("Sign-up", "Cadastro")}>
+            <EtapaDoCadastro titulo={perguntas(t)[atual]?.titulo ?? ""} explicacao={perguntas(t)[atual]?.explicacao}>
+              <CamposDaEtapa indice={0} />
+            </EtapaDoCadastro>
+          </MolduraDoCadastro>
+        ) : (
+          <Stepper variante={modelo} etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={modelo === "barra" ? undefined : setAtual} rotulo={rotulo} />
+        )}
       </div>
     </ShowcaseCard>
   );
@@ -292,42 +299,119 @@ function CombinacoesDeConteudo() {
 }
 
 /* ── Página ───────────────────────────────────────────────────────── */
+type FichaDoModelo = {
+  id: string;
+  modelo: Modelo;
+  selo: string;
+  titulo: string;
+  ideia: string;
+  estados: [string, string][];
+  larguras: [string, string, string];
+  melhor: string[];
+  evite: string[];
+  movimento: string;
+  inicio?: number;
+};
+
 export function StepperShowcase() {
   const { t } = useI18n();
   const etapas = etapasDeExemplo(t);
-  const [estadosAtual, setEstadosAtual] = useState(2);
 
-  const modelos: { id: string; modelo: Modelo; titulo: string; ideia: string; melhor: string[]; evite: string[]; movimento: string; inicio?: number }[] = [
+  const modelos: FichaDoModelo[] = [
     {
-      id: "stepper-modelo-icones", modelo: "icones",
-      titulo: t("1. Icon trail", "1. Trilha com ícones"),
-      ideia: t("One icon per step, linked by a line that fills as the person moves forward. The icon says the subject of the step before the name is read.", "Um ícone por etapa, ligados por uma linha que se preenche conforme a pessoa avança. O ícone diz o assunto da etapa antes de o nome ser lido."),
-      melhor: [t("Flows for the general public, with 3 to 5 steps of clearly different subjects.", "Fluxos para o público em geral, com 3 a 5 etapas de assuntos bem diferentes."), t("When the page has room on top (full page, wide card).", "Quando a página tem espaço no topo (página inteira, card largo).")],
-      evite: [t("Steps without a clear icon (do not force a symbol).", "Etapas sem um ícone claro (não force um símbolo)."), t("More than 5 steps.", "Mais de 5 etapas.")],
-      movimento: t("The line fills from left to right; the check enters with a small bounce; the current step has a halo.", "A linha se preenche da esquerda para a direita; o check entra com um pequeno salto; a etapa atual tem um halo."),
+      id: "stepper-modelo-abas", modelo: "abas", selo: t("Standard", "Padrão"),
+      titulo: t("Numbered tabs", "Abas numeradas"),
+      ideia: t("Numbered tabs side by side over a line, all with the same width. The underline of the current step slides from one tab to the next.", "Abas numeradas lado a lado sobre uma linha, todas com a mesma largura. O sublinhado da etapa atual desliza de uma aba para a outra."),
+      estados: [
+        [t("Next", "Próxima"), t("Gray outline and gray number; gray name.", "Contorno cinza e número cinza; nome cinza.")],
+        [t("Current", "Atual"), t("Number in a red circle, dark bold name and the red underline.", "Número em círculo vermelho, nome em negrito escuro e o sublinhado vermelho.")],
+        [t("Done", "Feita"), t("Red outline with a red number; with the mouse over, a light pink halo and the name turns red.", "Contorno vermelho com o número vermelho; com o mouse em cima, um halo rosa claro e o nome fica vermelho.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed outline and “!”.", "Círculo rosa claro com contorno tracejado e “!”.")],
+      ],
+      larguras: [
+        t("“Step X of N · name” above and only the 32 px numbers.", "“Etapa X de N · nome” em cima e só os números de 32 px."),
+        t("Names when all fit with equal widths; otherwise, the same as the phone.", "Nomes quando todos cabem com a mesma largura; senão, igual ao celular."),
+        t("Names and 40 px markers; larger names from 960 px.", "Nomes e marcadores de 40 px; nomes maiores a partir de 960 px."),
+      ],
+      melhor: [t("Most forms of 3 to 6 steps.", "A maioria dos formulários de 3 a 6 etapas."), t("When the step names say enough on their own.", "Quando os nomes das etapas já dizem o bastante.")],
+      evite: [t("Long names: the tabs go compact sooner.", "Nomes longos: as abas ficam compactas mais cedo.")],
+      movimento: t("The underline slides to the next tab; the colors change smoothly.", "O sublinhado desliza para a próxima aba; as cores mudam suavemente."),
+      inicio: 1,
     },
     {
-      id: "stepper-modelo-barra", modelo: "barra",
-      titulo: t("2. Progress bar", "2. Barra de progresso"),
-      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts. Takes one line of height.", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais. Ocupa uma linha de altura."),
-      melhor: [t("Phones, drawers, dialogs and side panels.", "Celular, gavetas, janelas e painéis laterais."), t("Short flows where going back is done with the Back button.", "Fluxos curtos, em que voltar é pelo botão Voltar.")],
-      evite: [t("When the person needs to jump to a done step (the parts are not buttons).", "Quando a pessoa precisa pular para uma etapa feita (as partes não são botões)."), t("More than 7 steps: the parts get too thin.", "Mais de 7 etapas: as partes ficam finas demais.")],
-      movimento: t("The part of the current step fills on entry; the name of the step rises a little when it changes.", "A parte da etapa atual se preenche ao entrar; o nome da etapa sobe um pouco quando muda."),
+      id: "stepper-modelo-icones", modelo: "icones", selo: t("Model 1", "Modelo 1"),
+      titulo: t("Icon trail", "Trilha com ícones"),
+      ideia: t("One icon per step, joined by a line. It moves like the Timeline: the line fills up to the next step and only then its marker lights up and grows.", "Um ícone por etapa, ligados por uma linha. Anda como a Timeline: a linha se preenche até a próxima etapa e só então o marcador dela acende e cresce."),
+      estados: [
+        [t("Next", "Próxima"), t("Gray outline with the gray icon; gray line.", "Contorno cinza com o ícone cinza; linha cinza.")],
+        [t("Current", "Atual"), t("Red circle with the white icon, a little bigger and with a shadow.", "Círculo vermelho com o ícone branco, um pouco maior e com sombra.")],
+        [t("Done", "Feita"), t("Red outline with a red check; red line up to the next step.", "Contorno vermelho com check vermelho; linha vermelha até a próxima etapa.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed outline and “!”.", "Círculo rosa claro com contorno tracejado e “!”.")],
+      ],
+      larguras: [
+        t("Only the 32 px icons and “Step X of N · name” above.", "Só os ícones de 32 px e “Etapa X de N · nome” em cima."),
+        t("Names under the icons when all fit.", "Nomes embaixo dos ícones quando todos cabem."),
+        t("48 px icons with names.", "Ícones de 48 px com nomes."),
+      ],
+      melhor: [t("Flows for the general public, with 3 to 5 steps of clearly different subjects.", "Fluxos para o público em geral, com 3 a 5 etapas de assuntos bem diferentes.")],
+      evite: [t("Steps without a clear icon (do not force a symbol). More than 5 steps.", "Etapas sem um ícone claro (não force um símbolo). Mais de 5 etapas.")],
+      movimento: t("The line travels to the next step, the marker lights up afterwards with a small spring and the check enters with a small bounce: the same motion as the Timeline.", "A linha vai até a próxima etapa, o marcador acende depois, com uma pequena mola, e o check entra com um pequeno salto: o mesmo movimento da Timeline."),
     },
     {
-      id: "stepper-modelo-lateral", modelo: "vertical",
-      titulo: t("3. Side list with summary", "3. Lista lateral com resumo"),
-      ideia: t("The steps in a column on the left, with a description; done steps show what was filled in. The form takes the right.", "As etapas numa coluna à esquerda, com descrição; as feitas mostram o que foi preenchido. O formulário fica à direita."),
-      melhor: [t("Long forms on a computer (5 to 8 steps), filled in more than one sitting.", "Formulários longos no computador (5 a 8 etapas), preenchidos em mais de uma vez."), t("When seeing what was already filled in avoids going back.", "Quando ver o que já foi preenchido evita voltar.")],
-      evite: [t("Narrow spaces: below 896 px it becomes the progress bar on top.", "Espaços estreitos: abaixo de 896 px ele vira a barra de progresso no topo.")],
-      movimento: t("The line between steps fills from top to bottom; the check enters with a small bounce; the column stays put while the form scrolls.", "A linha entre as etapas se preenche de cima para baixo; o check entra com um pequeno salto; a coluna fica parada enquanto o formulário rola."),
+      id: "stepper-modelo-barra", modelo: "barra", selo: t("Model 2", "Modelo 2"),
+      titulo: t("Progress bar", "Barra de progresso"),
+      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts. One line tall.", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais. Uma linha de altura."),
+      estados: [
+        [t("Next", "Próxima"), t("Empty gray part.", "Parte cinza vazia.")],
+        [t("Current", "Atual"), t("Part half filled in red (in progress) and the name above.", "Parte cheia de vermelho até a metade (em andamento) e o nome em cima.")],
+        [t("Done", "Feita"), t("Part filled in red.", "Parte cheia de vermelho.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink part with a red outline and the sentence “Step 2 needs attention” below.", "Parte rosa clara com contorno vermelho e a frase “Etapa 2 precisa de atenção” embaixo.")],
+      ],
+      larguras: [
+        t("The same; “Next” hides below 384 px.", "Igual; “Próxima” some abaixo de 384 px."),
+        t("The same.", "Igual."),
+        t("The same.", "Igual."),
+      ],
+      melhor: [t("Phones, drawers, dialogs and side panels.", "Celular, gavetas, janelas e painéis laterais.")],
+      evite: [t("When the person needs to jump to a done step (the parts are not buttons). More than 7 steps.", "Quando a pessoa precisa pular para uma etapa feita (as partes não são botões). Mais de 7 etapas.")],
+      movimento: t("The part of the step that ends fills up, then the next one fills to the middle; the name rises a little when it changes.", "A parte da etapa que termina se completa, depois a próxima enche até a metade; o nome sobe um pouco quando muda."),
+    },
+    {
+      id: "stepper-modelo-lateral", modelo: "vertical", selo: t("Model 3", "Modelo 3"),
+      titulo: t("Side list with summary", "Lista lateral com resumo"),
+      ideia: t("The steps in a column on the left, with a description; done steps show what was filled in. It moves like the Timeline, from top to bottom.", "As etapas numa coluna à esquerda, com descrição; as feitas mostram o que foi preenchido. Anda como a Timeline, de cima para baixo."),
+      estados: [
+        [t("Next", "Próxima"), t("Gray outline with the gray icon; gray name and description.", "Contorno cinza com o ícone cinza; nome e descrição em cinza.")],
+        [t("Current", "Atual"), t("Red circle, a little bigger, and the name in bold.", "Círculo vermelho, um pouco maior, e o nome em negrito.")],
+        [t("Done", "Feita"), t("Red outline with a red check and the summary of what was filled in; with the mouse over, the name turns red.", "Contorno vermelho com check vermelho e o resumo do que foi preenchido; com o mouse em cima, o nome fica vermelho.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with “!” and the text “Needs attention”.", "Círculo rosa claro com “!” e o texto “Precisa de atenção”.")],
+      ],
+      larguras: [
+        t("Becomes the progress bar on top.", "Vira a barra de progresso no topo."),
+        t("Progress bar on top (below 896 px of space).", "Barra de progresso no topo (abaixo de 896 px de espaço)."),
+        t("Column of 288 px on the left, fixed while the form scrolls.", "Coluna de 288 px à esquerda, parada enquanto o formulário rola."),
+      ],
+      melhor: [t("Long forms on a computer (5 to 8 steps), filled in more than one sitting.", "Formulários longos no computador (5 a 8 etapas), preenchidos em mais de uma vez.")],
+      evite: [t("Narrow spaces as the main layout: there it is the progress bar.", "Espaços estreitos como desenho principal: ali ele é a barra de progresso.")],
+      movimento: t("The line travels from one step to the next, top to bottom, and the next marker lights up afterwards: the same motion as the Timeline.", "A linha vai de uma etapa para a próxima, de cima para baixo, e o marcador seguinte acende depois: o mesmo movimento da Timeline."),
       inicio: 2,
     },
     {
-      id: "stepper-modelo-acordeao", modelo: "acordeao",
-      titulo: t("4. Accordion", "4. Acordeão"),
+      id: "stepper-modelo-acordeao", modelo: "acordeao", selo: t("Model 4", "Modelo 4"),
+      titulo: t("Accordion", "Acordeão"),
       ideia: t("All steps on one page, one under the other. The current one opens with its fields; done ones close with a summary and Edit.", "Todas as etapas numa página só, uma embaixo da outra. A atual abre com os campos; as feitas fecham com um resumo e Editar."),
-      melhor: [t("Checkout-like flows with 3 to 5 short steps.", "Fluxos como um checkout, com 3 a 5 etapas curtas."), t("Phones: the page grows down, as people expect.", "Celular: a página cresce para baixo, como a pessoa espera.")],
+      estados: [
+        [t("Next", "Próxima"), t("Closed card, gray outline marker and gray title.", "Card fechado, marcador de contorno cinza e título cinza.")],
+        [t("Current", "Atual"), t("Open card with a slightly stronger border, red marker and the fields.", "Card aberto com borda um pouco mais forte, marcador vermelho e os campos.")],
+        [t("Done", "Feita"), t("Closed card, red outline with check, the summary and Edit.", "Card fechado, contorno vermelho com check, o resumo e Editar.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink marker with “!”, the text “Needs attention” and Edit.", "Marcador rosa claro com “!”, o texto “Precisa de atenção” e Editar.")],
+      ],
+      larguras: [
+        t("Full width, one step under the other.", "Largura toda, uma etapa embaixo da outra."),
+        t("The same.", "Igual."),
+        t("The same; use a maximum width of about 768 px.", "Igual; use largura máxima de uns 768 px."),
+      ],
+      melhor: [t("Checkout-like flows with 3 to 5 short steps. Phones: the page grows down.", "Fluxos como um checkout, com 3 a 5 etapas curtas. Celular: a página cresce para baixo.")],
       evite: [t("Steps with many fields (the page gets too long).", "Etapas com muitos campos (a página fica comprida demais).")],
       movimento: t("The open step enters with a short fade and slide; the focus goes to its title.", "A etapa aberta entra com um esmaecer e um deslizar curtos; o foco vai para o título dela."),
       inicio: 1,
@@ -336,58 +420,112 @@ export function StepperShowcase() {
 
   return (
     <div className="space-y-20 pb-16">
-      {/* 1. Demonstração */}
-      <section id="stepper-demo" className="scroll-mt-32 space-y-4">
+      {/* 1. Visão geral */}
+      <section id="stepper-demo" className="scroll-mt-32 space-y-6">
         <SectionHeader
           title={t("Steps (Stepper)", "Etapas (Stepper)")}
           description={t(
-            "Shows where the person is in a form split into screens: which steps are done, the current one and what comes next. All steps have the same width, whatever the name. Back and Continue sit together in the bottom-right corner.",
-            "Mostra onde a pessoa está num formulário dividido em telas: quais etapas já foram feitas, a atual e o que vem depois. Todas as etapas têm a mesma largura, seja qual for o nome. Voltar e Continuar ficam juntos no canto inferior direito.",
+            "Shows where the person is in a form split into screens: which steps are done, the current one and what comes next. Back and Continue sit together in the bottom-right corner.",
+            "Mostra onde a pessoa está num formulário dividido em telas: quais etapas já foram feitas, a atual e o que vem depois. Voltar e Continuar ficam juntos no canto inferior direito.",
           )}
+        />
+        <DataTable
+          head={[t("Word", "Palavra"), t("What it means on this page", "O que quer dizer nesta página")]}
+          rows={[
+            [t("Model", "Modelo"), t("The design of the Stepper. There are five: the standard (numbered tabs) and four options. In the code, the prop variante.", "O desenho do Stepper. São cinco: o padrão (abas numeradas) e quatro opções. No código, a prop variante.")],
+            [t("State", "Estado"), t("The situation of each step: next, current, done or needs attention. The same four in every model.", "A situação de cada etapa: próxima, atual, feita ou precisa de atenção. Os mesmos quatro em todos os modelos.")],
+            [t("Responsiveness", "Responsividade"), t("How each model changes with the width of its space (phone, tablet, computer). Shown inside each model.", "Como cada modelo muda com a largura do espaço (celular, tablet, computador). Aparece dentro de cada modelo.")],
+            [t("Controls", "Controles"), t("Back and Continue, the same bar in every model.", "Voltar e Continuar, a mesma barra em todos os modelos.")],
+          ]}
         />
         <FluxoDeExemplo modelo="abas" rotulo={t("Steps of the sign-up", "Etapas do cadastro")} inicio={1} />
         <p className="text-body-sm text-muted-foreground">
           {t(
-            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost). When the names do not fit with equal widths, the Stepper shows “Step X of N”, the current name and only the numbers.",
-            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde). Quando os nomes não cabem com a mesma largura, o Stepper mostra “Etapa X de N”, o nome da atual e só os números.",
+            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost).",
+            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde).",
           )}
         </p>
       </section>
 
-      {/* 2. Estados */}
+      {/* 2. Estados: o que cada um significa */}
       <section id="stepper-estados" className="scroll-mt-32 space-y-6">
         <SectionHeader
-          title={t("States", "Estados")}
+          title={t("States: what each one means", "Estados: o que cada um significa")}
           description={t(
-            "Every step is in one of these states. The marker always means the same thing in every model: filled in the text color (dark in the light theme) is done, red is where you are, amber needs attention, light gray is still ahead. The state never depends on color alone.",
-            "Cada etapa está num destes estados. O marcador significa sempre a mesma coisa em todos os modelos: cheio na cor do texto (escuro no tema claro) é feita, vermelho é onde a pessoa está, âmbar precisa de atenção, cinza claro ainda vem. O estado nunca depende só da cor.",
+            "The four states are the same in every model and use only the brand colors and the grays of the DS. Red means progress: the current step is filled, the done ones only outlined, so the component stays light. The state never depends on color alone.",
+            "Os quatro estados são os mesmos em todos os modelos e usam só as cores da marca e os cinzas do DS. Vermelho quer dizer avanço: a etapa atual é cheia, as feitas só têm contorno, e o componente fica leve. O estado nunca depende só da cor.",
           )}
         />
-        <ShowcaseCard rotulo={t("All states at once (click the done steps)", "Todos os estados de uma vez (clique nas etapas feitas)")}>
-          <Stepper etapas={etapas} atual={estadosAtual} concluidas={[0, 1, 2].filter((i) => i !== estadosAtual)} comAtencao={estadosAtual === 1 ? [] : [1]} onIrPara={setEstadosAtual} rotulo={t("Steps showing every state", "Etapas com todos os estados")} />
-          <div className="mt-12 grid items-center gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-            <Stepper variante="vertical" etapas={etapas} atual={estadosAtual} concluidas={[0, 1, 2].filter((i) => i !== estadosAtual)} comAtencao={estadosAtual === 1 ? [] : [1]} onIrPara={setEstadosAtual} rotulo={t("Same states, side list", "Os mesmos estados, lista lateral")} />
-            <div className="flex min-w-0 flex-col gap-12">
-              <Stepper variante="icones" etapas={etapas} atual={estadosAtual} concluidas={[0, 1, 2].filter((i) => i !== estadosAtual)} comAtencao={estadosAtual === 1 ? [] : [1]} onIrPara={setEstadosAtual} rotulo={t("Same states, icon trail", "Os mesmos estados, trilha com ícones")} />
-              <Stepper variante="barra" etapas={etapas} atual={estadosAtual} concluidas={[0, 1, 2].filter((i) => i !== estadosAtual)} comAtencao={estadosAtual === 1 ? [] : [1]} rotulo={t("Same states, progress bar", "Os mesmos estados, barra de progresso")} />
-            </div>
-          </div>
+        <ShowcaseCard rotulo={t("The four states in the standard model", "Os quatro estados no modelo padrão")}>
+          <Stepper etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps showing the four states", "Etapas com os quatro estados")} />
         </ShowcaseCard>
         <DataTable
-          head={[t("State", "Estado"), t("How it looks", "Como aparece"), t("What it means", "O que significa"), t("What the person can do", "O que a pessoa pode fazer")]}
+          head={[t("State", "Estado"), t("What it means", "O que significa"), t("What the person can do", "O que a pessoa pode fazer"), t("DS color", "Cor do DS")]}
           rows={[
-            [t("Done", "Feita"), t("Marker filled in the text color (number, or a check in the models with icons)", "Marcador cheio na cor do texto (número, ou check nos modelos com ícone)"), t("The step was completed.", "A etapa foi preenchida."), t("Open it again to review or change, without losing anything.", "Abrir de novo para conferir ou mudar, sem perder nada.")],
-            [t("Done, mouse over or keyboard focus", "Feita, com o mouse em cima ou o foco do teclado"), t("Light gray background (hover) or a focus ring", "Fundo cinza claro (hover) ou anel de foco"), t("It is clickable.", "Ela é clicável."), t("Click, Enter or Space opens the step.", "Clique, Enter ou Espaço abre a etapa.")],
-            [t("Current", "Atual"), t("Red filled marker, dark bold name and the step highlight (underline, halo or selected background)", "Marcador cheio vermelho, nome em negrito escuro e o destaque da etapa (sublinhado, halo ou fundo de selecionado)"), t("Where the person is now.", "Onde a pessoa está agora."), t("Fill in the fields and press Continue.", "Preencher os campos e apertar Continuar.")],
-            [t("Needs attention", "Precisa de atenção"), t("Amber marker with “!” and the text “Needs attention” where there is room", "Marcador âmbar com “!” e o texto “Precisa de atenção” onde há espaço"), t("A done step with something to fix (for example, the review found a missing field).", "Uma etapa feita com algo a corrigir (por exemplo, a revisão encontrou um campo faltando)."), t("Open it and fix it.", "Abrir e corrigir.")],
-            [t("Next (blocked)", "Próxima (bloqueada)"), t("Light gray marker and gray name", "Marcador cinza claro e nome cinza"), t("Still ahead; this is the disabled state of the Stepper.", "Ainda vem; é o estado desabilitado do Stepper."), t("Nothing yet: it opens after the previous steps.", "Nada ainda: ela abre depois das anteriores.")],
-            [t("All done", "Todas feitas"), t("Every marker filled in the text color; “All steps completed” in the compact header", "Todos os marcadores na cor do texto; “Todas as etapas concluídas” no cabeçalho compacto"), t("The flow ended.", "O fluxo terminou."), t("Read the completion message.", "Ler a mensagem de conclusão.")],
-            [t("Compact", "Compacto"), t("“Step X of N · name” above, only the markers below", "“Etapa X de N · nome” em cima, só os marcadores embaixo"), t("The names do not fit with equal widths.", "Os nomes não cabem com a mesma largura."), t("The same as above; the other names stay for screen readers.", "O mesmo de cima; os outros nomes continuam para leitores de tela.")],
+            [t("Next", "Próxima"), t("Still ahead. It is the disabled state: it opens after the previous ones.", "Ainda vem. É o estado desabilitado: abre depois das anteriores."), t("Nothing yet.", "Nada ainda."), t("Gray of the Timeline border and the muted text", "Cinza da borda da Timeline e o texto apagado")],
+            [t("Current", "Atual"), t("Where the person is now.", "Onde a pessoa está agora."), t("Fill in and press Continue.", "Preencher e apertar Continuar."), t("Primary (filled)", "Primária (cheia)")],
+            [t("Done", "Feita"), t("Completed.", "Preenchida.")
+              , t("Open it again (click, Enter or Space); with the mouse over, a light pink halo and the name in red.", "Abrir de novo (clique, Enter ou Espaço); com o mouse em cima, halo rosa claro e o nome em vermelho."), t("Outline in the primary, check or number in the primary text color", "Contorno na primária, check ou número na cor de texto da primária")],
+            [t("Needs attention", "Precisa de atenção"), t("Done, but something must be fixed (for example, the review found a missing field).", "Feita, mas algo precisa ser corrigido (por exemplo, a revisão encontrou um campo faltando)."), t("Open it and fix it.", "Abrir e corrigir."), t("Light pink of the error state, dashed outline and “!”", "Rosa claro do estado de erro, contorno tracejado e “!”")],
           ]}
         />
       </section>
 
-      {/* 3. Controles */}
+      {/* 3. Modelos */}
+      <section id="stepper-modelos" className="scroll-mt-32 space-y-6">
+        <SectionHeader
+          title={t("Models", "Modelos")}
+          description={t(
+            "Five designs with the same states, the same controls and the same way to use. Choose by the space and by how long the form is; then keep the same model in every flow of the product.",
+            "Cinco desenhos com os mesmos estados, os mesmos controles e o mesmo jeito de usar. Escolha pelo espaço e pelo tamanho do formulário; depois, mantenha o mesmo modelo em todos os fluxos do produto.",
+          )}
+        />
+        <DataTable
+          head={[t("Model", "Modelo"), t("Space", "Espaço"), t("Steps", "Etapas"), t("Go back to a done step", "Voltar a uma etapa feita"), t("Best for", "Melhor para")]}
+          rows={modelos.map((m, i) => [
+            `${m.selo} · ${m.titulo}`,
+            [t("Top, full width", "Topo, largura toda"), t("Top, full width", "Topo, largura toda"), t("One line", "Uma linha"), t("Column of 288 px", "Coluna de 288 px"), t("The whole page", "A página toda")][i]!,
+            ["3–6", "3–5", "3–7", "4–8", "3–5"][i]!,
+            [t("Click the step", "Clique na etapa"), t("Click the icon", "Clique no ícone"), t("Back button", "Botão Voltar"), t("Click the step", "Clique na etapa"), t("Edit", "Editar")][i]!,
+            m.melhor[0]!,
+          ])}
+        />
+        {modelos.map((m) => (
+          <article key={m.id} id={m.id} className="scroll-mt-32 space-y-6 border-t border-border pt-10">
+            <header className="space-y-2">
+              <p className="text-label font-semibold uppercase tracking-[0.08em] text-primary-text">{m.selo}</p>
+              <h3 className="text-h3 font-bold tracking-[-0.02em] text-foreground">{m.titulo}</h3>
+              <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">{m.ideia}</p>
+            </header>
+            <div className="space-y-3">
+              <p className="text-subtitle font-bold text-foreground">{t("Try it", "Experimente")}</p>
+              <FluxoDeExemplo modelo={m.modelo} rotulo={m.titulo} inicio={m.inicio ?? 0} />
+            </div>
+            <div className="space-y-3">
+              <p className="text-subtitle font-bold text-foreground">{t("States and width in this model", "Estados e largura neste modelo")}</p>
+              <p className="text-body-sm text-muted-foreground">{m.modelo === "barra" ? t("All states at once; drag to see the phone, tablet and computer.", "Todos os estados de uma vez; arraste para ver o celular, o tablet e o computador.") : t("All states at once. Click a done step; drag to see the phone, tablet and computer.", "Todos os estados de uma vez. Clique numa etapa feita; arraste para ver o celular, o tablet e o computador.")}</p>
+              <EstadosELargura modelo={m.modelo} id={m.id} nome={m.titulo} />
+            </div>
+            <GradeDeCards colunas={{ base: 1, lg: 2 }} className="gap-6">
+              <DataTable head={[t("State", "Estado"), t("How it looks in this model", "Como aparece neste modelo")]} rows={m.estados} />
+              <DataTable
+                head={[t("Width", "Largura"), t("How it looks", "Como fica")]}
+                rows={[
+                  [t("Phone (up to 639 px)", "Celular (até 639 px)"), m.larguras[0]],
+                  [t("Tablet (640 to 1023 px)", "Tablet (640 a 1023 px)"), m.larguras[1]],
+                  [t("Computer (1024 px or more)", "Computador (a partir de 1024 px)"), m.larguras[2]],
+                ]}
+              />
+            </GradeDeCards>
+            <DoDont dos={m.melhor} donts={m.evite} />
+            <Callout title={t("Motion", "Movimento")}>
+              <p>{m.movimento} {t("With “reduce motion”, everything changes without animation.", "Com “menos movimento”, tudo muda sem animação.")}</p>
+            </Callout>
+          </article>
+        ))}
+      </section>
+
+      {/* 4. Controles */}
       <section id="stepper-controles" className="scroll-mt-32 space-y-6">
         <SectionHeader
           title={t("Controls: Back and Continue", "Controles: Voltar e Continuar")}
@@ -441,65 +579,7 @@ export function StepperShowcase() {
         />
       </section>
 
-      {/* 4. Responsividade */}
-      <section id="stepper-responsivo" className="scroll-mt-32 space-y-6">
-        <SectionHeader
-          title={t("Responsiveness", "Responsividade")}
-          description={t(
-            "The Stepper adapts to the width of its own space, not of the screen: the same component works on a full page, in a narrow card, in a drawer or beside another column. Drag to see it change.",
-            "O Stepper se adapta à largura do próprio espaço, não da tela: o mesmo componente funciona na página inteira, num card estreito, numa gaveta ou ao lado de outra coluna. Arraste para ver a mudança.",
-          )}
-        />
-        <LarguraAoVivo />
-        <DataTable
-          head={[t("Piece", "Peça"), t("Phone (up to 639 px)", "Celular (até 639 px)"), t("Tablet (640 to 1023 px)", "Tablet (640 a 1023 px)"), t("Computer (1024 px or more)", "Computador (a partir de 1024 px)")]}
-          rows={[
-            [t("Numbered tabs", "Abas numeradas"), t("“Step X of N · name” and 32 px numbers", "“Etapa X de N · nome” e números de 32 px"), t("Names when all fit with equal widths; otherwise compact", "Nomes quando todos cabem com a mesma largura; senão, compacto"), t("Names, 40 px markers, larger names from 960 px", "Nomes, marcadores de 40 px, nomes maiores a partir de 960 px")],
-            [t("Icon trail", "Trilha com ícones"), t("Icons only (32 px) and the compact header", "Só os ícones (32 px) e o cabeçalho compacto"), t("Names under the icons when they fit", "Nomes embaixo dos ícones quando cabem"), t("48 px icons with names", "Ícones de 48 px com nomes")],
-            [t("Progress bar", "Barra de progresso"), t("Same; “Next” hides below 384 px", "Igual; “Próxima” some abaixo de 384 px"), t("Same", "Igual"), t("Same", "Igual")],
-            [t("Side list", "Lista lateral"), t("Becomes the progress bar on top", "Vira a barra de progresso no topo"), t("Progress bar on top (below 896 px)", "Barra de progresso no topo (abaixo de 896 px)"), t("Column of 288 px on the left, fixed while scrolling", "Coluna de 288 px à esquerda, parada ao rolar")],
-            [t("Accordion", "Acordeão"), t("Full width, one step under the other", "Largura toda, uma etapa embaixo da outra"), t("Same", "Igual"), t("Same; use a max width of about 768 px", "Igual; use largura máxima de uns 768 px")],
-            [t("Side card of the step", "Card lateral da etapa"), t("Below the form", "Embaixo do formulário"), t("Below the form", "Embaixo do formulário"), t("Beside the form from 896 px", "Ao lado do formulário a partir de 896 px")],
-            [t("Back and Continue", "Voltar e Continuar"), t("Share the line (44 px tall); fixed at the foot when the form is long", "Dividem a linha (44 px de altura); presos ao pé quando o formulário é longo"), t("Bottom-right corner, at least 160 px each", "Canto inferior direito, cada um com pelo menos 160 px"), t("Bottom-right corner", "Canto inferior direito")],
-          ]}
-        />
-      </section>
-
-      {/* 5. Modelos */}
-      <section id="stepper-modelos" className="scroll-mt-32 space-y-6">
-        <SectionHeader
-          title={t("Four models", "Quatro modelos")}
-          description={t(
-            "Besides the numbered tabs, four other ways to show the steps. Same states, same controls and the same way to use; what changes is the shape and where the steps sit. Choose by the space and by how long the form is.",
-            "Além das abas numeradas, quatro outros jeitos de mostrar as etapas. Os mesmos estados, os mesmos controles e o mesmo jeito de usar; muda o desenho e onde as etapas ficam. Escolha pelo espaço e pelo tamanho do formulário.",
-          )}
-        />
-        <DataTable
-          head={[t("Model", "Modelo"), t("Space", "Espaço"), t("Steps", "Etapas"), t("Go back to a done step", "Voltar a uma etapa feita"), t("Best for", "Melhor para")]}
-          rows={[
-            [t("Numbered tabs (standard)", "Abas numeradas (padrão)"), t("Top, full width", "Topo, largura toda"), "3–6", t("Click the step", "Clique na etapa"), t("Most forms", "A maioria dos formulários")],
-            [t("Icon trail", "Trilha com ícones"), t("Top, full width", "Topo, largura toda"), "3–5", t("Click the icon", "Clique no ícone"), t("Public flows with distinct subjects", "Fluxos do público com assuntos distintos")],
-            [t("Progress bar", "Barra de progresso"), t("One line", "Uma linha"), "3–7", t("Back button", "Botão Voltar"), t("Phone, drawer, dialog", "Celular, gaveta, janela")],
-            [t("Side list with summary", "Lista lateral com resumo"), t("Column of 288 px", "Coluna de 288 px"), "4–8", t("Click the step", "Clique na etapa"), t("Long forms on a computer", "Formulários longos no computador")],
-            [t("Accordion", "Acordeão"), t("The whole page", "A página toda"), "3–5", t("Edit", "Editar"), t("Checkout-like flows", "Fluxos como um checkout")],
-          ]}
-        />
-        {modelos.map((m) => (
-          <div key={m.id} id={m.id} className="scroll-mt-32 space-y-4 pt-6">
-            <div className="space-y-2">
-              <h3 className="text-h4 font-bold tracking-[-0.01em] text-foreground">{m.titulo}</h3>
-              <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">{m.ideia}</p>
-            </div>
-            <FluxoDeExemplo modelo={m.modelo} rotulo={m.titulo.replace(/^\d\.\s/, "")} inicio={m.inicio ?? 0} />
-            <DoDont dos={m.melhor} donts={m.evite} />
-            <Callout title={t("Motion", "Movimento")}>
-              <p>{m.movimento} {t("With “reduce motion”, everything changes without animation.", "Com “menos movimento”, tudo muda sem animação.")}</p>
-            </Callout>
-          </div>
-        ))}
-      </section>
-
-      {/* 6. Área de conteúdo */}
+      {/* 5. Área de conteúdo */}
       <section id="stepper-conteudo" className="scroll-mt-32 space-y-6">
         <SectionHeader
           title={t("Content area", "Área de conteúdo")}
@@ -533,14 +613,14 @@ export function StepperShowcase() {
         />
       </section>
 
-      {/* 7. Acessibilidade */}
+      {/* 6. Acessibilidade */}
       <section id="stepper-a11y" className="scroll-mt-32">
         <SectionHeader title={t("Accessibility", "Acessibilidade")} description={t("The state never depends on color alone.", "O estado nunca depende só da cor.")} />
         <Callout title={t("Checklist", "Checklist")}>
           <ul className="list-disc space-y-1 pl-5">
             <li>{t("A nav with a name (rotulo) and an ordered list: the order is the reading order.", "Uma navegação com nome (rotulo) e uma lista ordenada: a ordem é a da leitura.")}</li>
             <li>{t("Each step says its position and state in text for screen readers (“Step 2 of 5, Company (current step)”).", "Cada etapa diz a posição e o estado em texto para leitores de tela (“Etapa 2 de 5, Empresa (etapa atual)”).")}</li>
-            <li>{t("States differ by shape and text too: fill, check, “!”, underline or halo.", "Os estados também se diferenciam por forma e texto: preenchimento, check, “!”, sublinhado ou halo.")}</li>
+            <li>{t("States differ by shape and text too: filled or outlined, check, dashed outline with “!”, underline.", "Os estados também se diferenciam por forma e texto: cheio ou só contorno, check, contorno tracejado com “!”, sublinhado.")}</li>
             <li>{t("Done steps are buttons, reached with Tab, with a visible focus ring; future steps are not focusable.", "Etapas feitas são botões, alcançados com Tab, com anel de foco visível; as futuras não recebem foco.")}</li>
             <li>{t("On each change, the focus goes to the title of the step (the screen reader announces it).", "A cada troca, o foco vai para o título da etapa (o leitor de tela anuncia).")}</li>
             <li>{t("Touch targets of at least 44 px; the bar never covers a field (it has its own background) and respects the safe area.", "Alvos de toque de pelo menos 44 px; a barra nunca cobre um campo (tem fundo próprio) e respeita a área segura.")}</li>
@@ -549,7 +629,7 @@ export function StepperShowcase() {
         </Callout>
       </section>
 
-      {/* 8. Uso */}
+      {/* 7. Uso */}
       <section id="stepper-usage" className="scroll-mt-32 space-y-6">
         <SectionHeader title={t("Usage", "Uso")} description={t("For forms split into three to eight screens.", "Para formulários divididos em três a oito telas.")} />
         <DoDont
@@ -586,13 +666,13 @@ export function StepperShowcase() {
         <DataTable
           head={[t("Token", "Token"), t("Use", "Uso")]}
           rows={[
-            ["--primary · --primary-foreground", t("Current marker, underline and the current part of the bar", "Marcador da atual, sublinhado e a parte atual da barra")],
-            ["--primary-muted · --primary-suave", t("Halo of the current icon · background of the current step in the side list", "Halo do ícone atual · fundo da etapa atual na lista lateral")],
-            ["--foreground · --background", t("Done marker and filled line", "Marcador feito e linha preenchida")],
-            ["--warning · --warning-foreground · --warning-text", t("Needs attention", "Precisa de atenção")],
-            ["--secondary · --border", t("Next marker · empty line and base line", "Marcador da próxima · linha vazia e linha de base")],
-            ["--accent · --ring", t("Hover · focus ring", "Hover · anel de foco")],
-            ["--duration-normal · --duration-slow · --ease-snappy · --ease-back", t("Color changes · lines filling · check entering", "Troca de cor · linhas se preenchendo · check entrando")],
+            ["--primary · --primary-foreground", t("Current marker (filled), outline of done markers, filled lines and parts, the underline", "Marcador da atual (cheio), contorno das feitas, linhas e partes preenchidas, o sublinhado")],
+            ["--primary-text", t("Check or number of done steps · name on hover", "Check ou número das feitas · nome no hover")],
+            ["--primary-muted", t("Halo on hover around a done marker", "Halo do hover em volta de um marcador feito")],
+            ["--error-muted · --error-text", t("Needs attention (marker, part of the bar and text)", "Precisa de atenção (marcador, parte da barra e texto)")],
+            ["--graphite-200 · --graphite-700 (dark) · --muted-foreground", t("Next step: outline and number or icon (the same gray as the Timeline)", "Próxima etapa: contorno e número ou ícone (o mesmo cinza da Timeline)")],
+            ["--border · --secondary · --ring", t("Empty line and base line · empty part of the bar · focus ring", "Linha vazia e linha de base · parte vazia da barra · anel de foco")],
+            ["--duration-normal · --duration-slow · --ease-snappy · --ease-back", t("Color changes · lines traveling to the next step and the underline sliding · marker growing and check entering", "Troca de cor · linha indo até a próxima etapa e sublinhado deslizando · marcador crescendo e check entrando")],
             ["--shadow-lg · env(safe-area-inset-bottom)", t("Shadow of the fixed bar · safe area of the phone", "Sombra da barra presa · área segura do celular")],
           ]}
         />

@@ -11,23 +11,25 @@ import { cn } from "./utils";
  * (abas numeradas, trilha com ícones, barra de progresso e lista vertical) e no StepperAcordeao. O mesmo arquivo nos
  * dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.
  *
- * Quatro desenhos (`variante`), com a mesma API e os mesmos estados:
- * - "abas" (padrão): abas numeradas ("01", "02"…) lado a lado sobre uma linha, todas com a mesma largura.
- * - "icones": trilha com um ícone por etapa, ligados por uma linha que se preenche conforme a pessoa avança.
+ * Cinco modelos com a mesma API e os mesmos estados (`variante`, e o StepperAcordeao):
+ * - "abas" (padrão): abas numeradas ("01", "02"…) lado a lado sobre uma linha, todas com a mesma largura; o sublinhado
+ *   da etapa atual desliza de uma aba para a outra.
+ * - "icones": trilha com um ícone por etapa, ligados por uma linha. Movimento da Timeline: a linha se preenche até a
+ *   próxima etapa e só então o marcador dela acende e cresce.
  * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e a próxima. Para celular, gaveta,
- *   janela e qualquer espaço estreito.
- * - "vertical": lista vertical com descrição e resumo do que já foi preenchido. Vai numa coluna ao lado do
- *   formulário (ver MolduraDoCadastro variante="vertical").
- * E o StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
+ *   janela e qualquer espaço estreito. A parte da etapa atual fica pela metade (em andamento).
+ * - "vertical": lista vertical com descrição e resumo do que já foi preenchido, com o mesmo movimento da Timeline. Vai
+ *   numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
+ * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
  *
- * Estados (iguais nos quatro desenhos; o estado nunca depende só da cor):
- * - Feita: marcador cheio no grafite escuro (--foreground). Com `onIrPara`, vira botão e reabre a etapa (cinza no
- *   hover, anel de foco no teclado).
- * - Atual: marcador cheio na primária, nome em negrito escuro e destaque da etapa (sublinhado, halo ou fundo
- *   selecionado); aria-current="step".
- * - Precisa de atenção (`comAtencao`): marcador âmbar com "!" (o sinal do Alerta de aviso), para uma etapa feita que ficou com
- *   algo a corrigir (por exemplo, a revisão encontrou um dado faltando). Também reabre com `onIrPara`.
- * - Próxima (pendente): marcador cinza claro, nome cinza; bloqueada (não abre antes da hora).
+ * Estados (iguais em todos os modelos, só com a paleta da marca e os cinzas do DS; o estado nunca depende só da cor):
+ * - Próxima (pendente): contorno cinza, número ou ícone cinza; bloqueada (não abre antes da hora).
+ * - Atual: marcador cheio na primária, nome em negrito; aria-current="step".
+ * - Feita: contorno na primária com check (ou o número, nas abas) na cor de texto da primária: leve, sem preenchimento.
+ *   Com `onIrPara`, vira botão e reabre a etapa. Hover muda a cor dos elementos (halo rosa claro em volta do marcador e
+ *   nome na cor de texto da primária), nunca um bloco de fundo; anel de foco no teclado.
+ * - Precisa de atenção (`comAtencao`): marcador rosa claro de erro (--error-muted) com "!" e o texto "Precisa de
+ *   atenção" onde há espaço, para uma etapa feita que ficou com algo a corrigir. Também reabre com `onIrPara`.
  * - Todas feitas: `atual` igual ao número de etapas.
  *
  * Responsivo pela largura do próprio Stepper (não da tela). Abas e ícones mostram os nomes quando todas as etapas
@@ -71,7 +73,7 @@ export type StepperProps = {
   atual: number;
   /** Índices das etapas concluídas. Padrão: todas as anteriores à atual. */
   concluidas?: number[];
-  /** Etapas feitas que precisam de atenção (algo a corrigir): marcador âmbar com aviso. */
+  /** Etapas feitas que precisam de atenção (algo a corrigir): marcador rosa claro de erro com "!". */
   comAtencao?: number[];
   /** Abre uma etapa feita (voltar sem perder dados). Sem esta função, as etapas não são clicáveis. */
   onIrPara?: (indice: number) => void;
@@ -122,28 +124,47 @@ function useEstados({ etapas, atual, concluidas, comAtencao, onIrPara, textos }:
   return { tx, estado, clicavel, falado, total };
 }
 
-/* Cores do marcador por estado: as mesmas em todos os desenhos (semiótica: o mesmo sinal, o mesmo significado). */
+/* Cores do marcador por estado, as mesmas em todos os modelos (semiótica: o mesmo sinal, o mesmo significado). Só a
+   paleta da marca (primária, cor de texto da primária e o rosa claro de erro) e os cinzas do DS (a borda da Timeline). */
 const corDoMarcador: Record<Estado, string> = {
-  feita: "bg-foreground text-background",
-  atual: "bg-primary text-primary-foreground",
-  atencao: "bg-warning text-warning-foreground",
-  pendente: "bg-secondary text-[var(--graphite-600)] dark:text-muted-foreground",
+  pendente: "border-[var(--graphite-200)] text-muted-foreground dark:border-[var(--graphite-700)]",
+  feita: "border-primary text-primary-text",
+  atual: "border-primary bg-primary text-primary-foreground",
+  atencao: "border-dashed border-[var(--error-text)] bg-error-muted text-error-text",
 };
-/* Cor da linha que liga as etapas (ícones e vertical): preenchida até a etapa feita. */
-const corDaLinha: Record<Estado, string> = { feita: "bg-foreground", atencao: "bg-warning", atual: "bg-primary", pendente: "bg-transparent" };
+/* Linha entre etapas: preenchida na primária até a etapa feita (como a Timeline). */
+const linhaCheia = (e: Estado) => e === "feita" || e === "atencao";
 
-const transicao = "transition-[background-color,color,box-shadow,transform] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none";
 const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+/* Movimento das linhas: o mesmo da Timeline (escala a partir da origem, curva rápida no começo). */
+const linhaAnimada = "transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none";
+/* Nome de uma etapa clicável: muda de cor no hover, sem bloco de fundo. */
+const nomeClicavel = "transition-colors duration-[var(--duration-fast)] group-hover:text-primary-text motion-reduce:transition-none";
 
-/** Marcador redondo: número, ícone, check (feita, nos desenhos com ícone) ou aviso (atenção). */
-function Marcador({ estado, indice, icone, comCheck, tamanho }: { estado: Estado; indice: number; icone?: React.ReactNode; comCheck?: boolean; tamanho: string }) {
+/**
+ * Marcador redondo: número, ícone, check (feita, nos modelos com ícone) ou "!" (atenção).
+ * `timeline`: a etapa atual cresce e ganha sombra com curva de mola, depois que a linha chega até ela (o atraso é a
+ * duração da linha), como o Step Indicator da Timeline.
+ */
+function Marcador({ estado, indice, icone, comCheck, tamanho, clicavel, timeline }: { estado: Estado; indice: number; icone?: React.ReactNode; comCheck?: boolean; tamanho: string; clicavel?: boolean; timeline?: boolean }) {
   const conteudo =
     estado === "atencao" ? "!" :
     estado === "feita" && comCheck ? <Check key="check" className="size-[45%] animate-in zoom-in-50 fade-in duration-[var(--duration-slow)] ease-[var(--ease-back)] motion-reduce:animate-none" strokeWidth={3} /> :
     icone ? <span className="flex size-[45%] items-center justify-center [&_svg]:size-full">{icone}</span> :
     numero(indice);
   return (
-    <span aria-hidden data-estado={estado} className={cn("relative z-10 flex shrink-0 items-center justify-center rounded-full font-extrabold tabular-nums", transicao, corDoMarcador[estado], tamanho)}>
+    <span
+      aria-hidden
+      data-estado={estado}
+      className={cn(
+        "relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 font-extrabold tabular-nums",
+        "transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+        corDoMarcador[estado],
+        tamanho,
+        clicavel && "group-hover:ring-4 group-hover:ring-primary-muted",
+        timeline && estado === "atual" && "scale-110 shadow-[var(--shadow-md)] delay-[var(--duration-slow)] duration-[var(--duration-slow)] ease-[var(--ease-back)] motion-reduce:scale-100",
+      )}
+    >
       {conteudo}
     </span>
   );
@@ -199,8 +220,10 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
   const horizontal = variante === "abas" || variante === "icones";
   const chaveDosNomes = variante + etapas.map((e) => `${e.titulo}~${e.detalhe ?? ""}`).join("|");
   const modo = useModo(navRef, medidaRef, chaveDosNomes, horizontal);
+  const primeiraAtencao = etapas.findIndex((_, i) => estado(i) === "atencao");
+  const comMaiuscula = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 
-  /* "Etapa X de N · nome da etapa atual": o cabeçalho do modo compacto e da barra. */
+  /* "Etapa X de N · nome da etapa atual": o cabeçalho do modo compacto. */
   const cabecalho = corrente ? (
     <>
       {tx.etapa} {atual + 1} {tx.de} {total} · <span className="font-semibold text-foreground">{corrente.titulo}</span>
@@ -209,10 +232,10 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
     <span className="font-semibold text-foreground">{tx.todasConcluidas}</span>
   );
 
-  /* Cada etapa: botão quando reabre, texto quando não. */
+  /* Cada etapa: botão quando reabre (hover muda a cor dos elementos, nunca o fundo), texto quando não. */
   const embrulho = (i: number, classe: string, filhos: React.ReactNode) =>
     clicavel(i) ? (
-      <button type="button" onClick={() => onIrPara!(i)} className={cn(classe, foco, "cursor-pointer transition-colors duration-[var(--duration-fast)] hover:bg-accent motion-reduce:transition-none")}>
+      <button type="button" onClick={() => onIrPara!(i)} className={cn(classe, foco, "group cursor-pointer")}>
         {filhos}
       </button>
     ) : (
@@ -241,13 +264,16 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
             const e = estado(i);
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} className="relative h-2 overflow-hidden rounded-full bg-secondary">
+                {/* Feita: parte cheia. Atual: pela metade (em andamento), depois que a anterior termina de encher.
+                    Atenção: rosa claro de erro com contorno. */}
                 <span
                   aria-hidden
                   data-estado={e}
                   className={cn(
-                    "absolute inset-0 origin-left rounded-full transition-[transform,background-color] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
-                    corDaLinha[e],
-                    e === "pendente" ? "scale-x-0" : "scale-x-100",
+                    "absolute inset-0 origin-left rounded-full",
+                    linhaAnimada,
+                    e === "atencao" ? "bg-error-muted ring-1 ring-inset ring-[var(--error-text)]" : "bg-primary",
+                    e === "pendente" ? "scale-x-0" : e === "atual" ? "scale-x-50 delay-[var(--duration-slow)]" : "scale-x-100",
                   )}
                 />
                 <span className="sr-only">{falado(i)}</span>
@@ -255,6 +281,11 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
             );
           })}
         </ol>
+        {primeiraAtencao >= 0 && (
+          <p aria-hidden className="mt-2 text-body-sm font-semibold text-error-text">
+            {tx.etapa} {primeiraAtencao + 1} ({etapas[primeiraAtencao]!.titulo}) {tx.atencao}
+          </p>
+        )}
       </nav>
     );
   }
@@ -268,25 +299,25 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
             const ultima = i === total - 1;
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} className="relative pb-2 last:pb-0">
-                {/* Linha até a próxima etapa: cinza, preenchida de cima para baixo quando a etapa está feita. */}
+                {/* Linha até a próxima etapa: cinza; preenche de cima para baixo na primária quando a etapa está feita. */}
                 {!ultima && (
-                  <span aria-hidden className="absolute -bottom-2 left-8 top-14 z-10 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border">
-                    <span className={cn("absolute inset-0 origin-top transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none", corDaLinha[e], e === "feita" || e === "atencao" ? "scale-y-100" : "scale-y-0")} />
+                  <span aria-hidden className="absolute -bottom-2 left-8 top-14 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border">
+                    <span className={cn("absolute inset-0 origin-top bg-primary", linhaAnimada, linhaCheia(e) ? "scale-y-100" : "scale-y-0")} />
                   </span>
                 )}
                 {embrulho(
                   i,
-                  cn("relative flex w-full items-start gap-4 rounded-lg p-3 text-left", e === "atual" && "bg-primary-suave"),
+                  "relative flex w-full items-start gap-4 rounded-lg p-3 text-left",
                   <>
-                    <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
+                    <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" clicavel={clicavel(i)} timeline />
                     <span aria-hidden className="flex min-w-0 flex-col pt-2">
-                      <span className={cn("text-body font-bold leading-tight", e === "pendente" ? "text-muted-foreground" : "text-foreground")}>{et.titulo}</span>
+                      <span className={cn("text-body leading-tight", e === "atual" ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : "font-semibold text-foreground", clicavel(i) && nomeClicavel)}>{et.titulo}</span>
                       {(e === "feita" || e === "atencao") && et.resumo ? (
                         <span className="mt-1 text-body-sm leading-snug text-muted-foreground [overflow-wrap:anywhere]">{et.resumo}</span>
                       ) : et.descricao ? (
                         <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>
                       ) : null}
-                      {e === "atencao" && <span className="mt-1 text-body-sm font-semibold text-warning-text">{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</span>}
+                      {e === "atencao" && <span className="mt-1 text-body-sm font-semibold text-error-text">{comMaiuscula(tx.atencao)}</span>}
                     </span>
                     <span className="sr-only">{falado(i)}</span>
                   </>,
@@ -337,7 +368,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
                 {/* Linha até a próxima etapa, do centro deste marcador ao centro do próximo, com folga em volta. */}
                 {!ultima && (
                   <span aria-hidden className={cn("absolute -right-1/2 left-1/2 h-0.5 overflow-hidden rounded-full bg-border", modo === "compacto" ? "top-4 mx-6" : modo === "completo" ? "top-6 mx-8" : "top-4 mx-6 @min-[40rem]/stepper:top-6 @min-[40rem]/stepper:mx-8")}>
-                    <span className={cn("absolute inset-0 origin-left transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none", corDaLinha[e], e === "feita" || e === "atencao" ? "scale-x-100" : "scale-x-0")} />
+                    <span className={cn("absolute inset-0 origin-left bg-primary", linhaAnimada, linhaCheia(e) ? "scale-x-100" : "scale-x-0")} />
                   </span>
                 )}
                 {embrulho(
@@ -349,13 +380,12 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
                       indice={i}
                       icone={et.icone}
                       comCheck
-                      tamanho={cn(
-                        modo === "compacto" ? "size-8" : modo === "completo" ? "size-12" : "size-8 @min-[40rem]/stepper:size-12",
-                        e === "atual" && "ring-4 ring-primary-muted",
-                      )}
+                      clicavel={clicavel(i)}
+                      timeline
+                      tamanho={modo === "compacto" ? "size-8" : modo === "completo" ? "size-12" : "size-8 @min-[40rem]/stepper:size-12"}
                     />
                     <span aria-hidden className={cn("mt-3 min-w-0 flex-col items-center text-center", porModo.nome[modo])}>
-                      <span className={cn("text-body-sm font-semibold leading-tight", e === "pendente" ? "text-muted-foreground" : "text-foreground", e === "atual" && "font-bold")}>{et.titulo}</span>
+                      <span className={cn("text-body-sm leading-tight", e === "atual" ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : "font-semibold text-foreground", clicavel(i) && nomeClicavel)}>{et.titulo}</span>
                       {et.detalhe && <span className="mt-1 text-label text-muted-foreground">{et.detalhe}</span>}
                     </span>
                     <span className="sr-only">{falado(i)}</span>
@@ -366,7 +396,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
           })}
         </ol>
       ) : (
-        <ol className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+        <ol className="relative grid border-b border-border" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((et, i) => {
             const e = estado(i);
             return (
@@ -375,19 +405,21 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, varia
                   i,
                   cn("relative flex min-h-11 w-full min-w-0 items-center justify-center gap-3 rounded-t-md px-2", porModo.item[modo]),
                   <>
-                    <Marcador estado={e} indice={i} tamanho={porModo.marcador[modo]} />
+                    <Marcador estado={e} indice={i} tamanho={porModo.marcador[modo]} clicavel={clicavel(i)} />
                     <span aria-hidden data-slot="stepper-nome" className={cn("min-w-0 flex-col text-left", porModo.nome[modo])}>
-                      <span className={cn("whitespace-nowrap", nomeTexto, e === "atual" ? "text-foreground" : "text-muted-foreground")}>{et.titulo}</span>
+                      <span className={cn("whitespace-nowrap", nomeTexto, e === "atual" ? "text-foreground" : "text-muted-foreground", clicavel(i) && nomeClicavel)}>{et.titulo}</span>
                       {et.detalhe && <span className="whitespace-nowrap text-label font-medium text-muted-foreground">{et.detalhe}</span>}
                     </span>
-                    {/* Sublinhado da etapa atual: entra crescendo do centro. */}
-                    {e === "atual" && <span aria-hidden className="absolute inset-x-0 -bottom-px h-1 rounded-full bg-primary animate-in fade-in zoom-in-50 duration-[var(--duration-normal)] motion-reduce:animate-none" />}
                     <span className="sr-only">{falado(i)}</span>
                   </>,
                 )}
               </li>
             );
           })}
+          {/* Sublinhado da etapa atual: um só, que desliza de uma aba para a outra (as abas têm a mesma largura). */}
+          {atual >= 0 && atual < total && (
+            <li aria-hidden className="pointer-events-none absolute -bottom-px h-1 rounded-full bg-primary transition-[left] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none" style={{ left: `${(atual * 100) / total}%`, width: `${100 / total}%` }} />
+          )}
         </ol>
       )}
     </nav>
@@ -438,7 +470,7 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, onIrPar
               <div className="flex items-center gap-4 p-4 @min-[40rem]/etapa:px-6">
                 <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
                 <div className="min-w-0 flex-1">
-                  <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body font-bold leading-tight outline-none", e === "pendente" ? "text-muted-foreground" : "text-foreground")}>
+                  <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body leading-tight outline-none", aberta ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : "font-semibold text-foreground")}>
                     <span className="sr-only">{falado(i, true)}</span>
                     <span aria-hidden>{et.titulo}</span>
                   </Titulo>
@@ -447,10 +479,10 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, onIrPar
                   ) : et.descricao && e !== "feita" ? (
                     <p aria-hidden className="mt-1 text-body-sm text-muted-foreground">{et.descricao}</p>
                   ) : null}
-                  {e === "atencao" && <p aria-hidden className="mt-1 text-body-sm font-semibold text-warning-text">{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</p>}
+                  {e === "atencao" && <p aria-hidden className="mt-1 text-body-sm font-semibold text-error-text">{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</p>}
                 </div>
                 {clicavel(i) && (
-                  <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm toque:min-h-11 font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current", foco)}>
+                  <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current toque:min-h-11", foco)}>
                     {tx.editar}
                     <span className="sr-only"> {et.titulo.toLowerCase()}</span>
                   </button>

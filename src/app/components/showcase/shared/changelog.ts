@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): cores da marca, feitas leves e o movimento da Timeline"),
+    desc: pt("Etapas feitas só com contorno, estados só com a paleta da marca, hover que muda a cor dos elementos e dois modelos que andam como a Timeline."),
+    detalhes: pt('Pedido de revisão (01/12/2026): "Nos estados tem cores que fogem muito da paleta dos DSs"; "cores muito escuras para sinalizar uma etapa já concluída, o que deixa o componente pesado"; "algum stepper pudesse ter o mesmo estilo de animação da timeline"; "Não gostei do hover ... é melhor alterar a cor dos elementos no hover e não do fundo"; documentação organizada. Stepper: próxima = contorno cinza (--graphite-200, como a Timeline); atual = cheia na primária; feita = contorno na primária com check ou número em --primary-text (antes cheia em --foreground); atenção = --error-muted com contorno tracejado em --error-text e "!" (antes --warning). Hover de etapa feita: halo --primary-muted em volta do marcador e nome em --primary-text, sem fundo. Linhas e partes da barra preenchidas na primária. Movimento da Timeline nos modelos ícones e vertical (linha vai até a próxima etapa em --duration-slow com --ease-snappy; o marcador atual acende depois, cresce 10% com sombra e curva --ease-back); abas com sublinhado que desliza; barra com a parte atual pela metade, que enche depois da anterior. Página reorganizada: visão geral com as palavras (modelo, estado, responsividade, controles), estados, modelos (cada um com experimente, estados e largura juntos, quando usar e movimento), controles, conteúdo, acessibilidade e uso.'),
+    page: "stepper", anchor: "stepper-estados",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Carrossel de depoimentos"),
     desc: pt("Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas."),
     page: "site", anchor: "site-carrossel-depoimentos",
