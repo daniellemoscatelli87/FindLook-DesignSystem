@@ -79,6 +79,16 @@ function TooltipInformacional({
 }: TooltipInformacionalProps) {
   const idDoTitulo = React.useId();
   const conteudo = React.useRef<HTMLDivElement>(null);
+  // Na prévia, nem o cartão nem a moldura de posição do Radix em volta dele recebem o ponteiro: o mouse continua
+  // passando pelo que está embaixo (sem isso, a moldura “rouba” o mouse e a prévia pisca).
+  const previaRef = React.useRef(previa);
+  previaRef.current = previa;
+  const ajustarMoldura = React.useCallback(() => {
+    const moldura = conteudo.current?.parentElement;
+    if (moldura?.hasAttribute("data-radix-popper-content-wrapper")) moldura.style.pointerEvents = previaRef.current ? "none" : "";
+  }, []);
+  React.useLayoutEffect(ajustarMoldura, [previa, ajustarMoldura]);
+  const refDoConteudo = React.useCallback((el: HTMLDivElement | null) => { conteudo.current = el; ajustarMoldura(); }, [ajustarMoldura]);
   const referenciaVirtual = React.useMemo(() => {
     if (!ancora) return null;
     return { current: { getBoundingClientRect: () => ("current" in ancora ? ancora.current : ancora)?.getBoundingClientRect() ?? new DOMRect() } };
@@ -89,7 +99,7 @@ function TooltipInformacional({
       {!gatilho && referenciaVirtual && <PopoverPrimitive.Anchor virtualRef={referenciaVirtual} />}
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
-          ref={conteudo}
+          ref={refDoConteudo}
           data-slot="tooltip-informacional"
           side={lado}
           align={alinhar}
