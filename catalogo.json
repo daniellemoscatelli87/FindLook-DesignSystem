@@ -50,7 +50,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "AbasOuAcordeao"
@@ -1030,7 +1030,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -4070,7 +4070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "Card",
@@ -9070,7 +9070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14384,7 +14384,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -18886,7 +18886,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111,
+          "linha": 110,
           "uso": "direto",
           "exports": [
             "Tabs",
@@ -28099,7 +28099,7 @@
           "id": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 111
+          "linha": 110
         },
         {
           "id": "confete",

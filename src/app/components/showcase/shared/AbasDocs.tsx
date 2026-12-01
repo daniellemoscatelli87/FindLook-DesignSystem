@@ -61,7 +61,6 @@ function PaginaDeExemplo({ fundo }: { fundo: string }) {
   const periodos = [
     { valor: "semana", rotulo: t("Week", "Semana"), texto: t("Visits in the last 7 days.", "Visitas dos últimos 7 dias.") },
     { valor: "mes", rotulo: t("Month", "Mês"), texto: t("Visits in the last 30 days.", "Visitas dos últimos 30 dias.") },
-    { valor: "ano", rotulo: t("Year", "Ano"), texto: t("Visits in the last 12 months.", "Visitas dos últimos 12 meses.") },
   ];
   return (
     <Moldura>
@@ -181,16 +180,16 @@ export function SecaoAbas({ fundo = "bg-background", children }: { fundo?: strin
           </Moldura>
         </div>
         <div className="min-w-0">
-          <Rotulo>{t("Pills: inside a card", "Em pílula: dentro de um card")}</Rotulo>
+          <Rotulo>{t("Pills: inside a card (up to 2 on phones)", "Em pílula: dentro de um card (até 2 no celular)")}</Rotulo>
           <Moldura>
             <div className={`${fundo} p-4 sm:p-6`}>
               <Card orientacao="vertical">
                 <CardContent className="pt-6">
                   <Tabs value={pilula} onValueChange={setPilula}>
                     <TabsList aria-label={t("Pill tabs (example)", "Abas em pílula (exemplo)")}>
-                      {opcoes.map(o => <TabsTrigger key={o.valor} value={o.valor}>{o.rotulo}</TabsTrigger>)}
+                      {opcoes.slice(0, 2).map(o => <TabsTrigger key={o.valor} value={o.valor}>{o.rotulo}</TabsTrigger>)}
                     </TabsList>
-                    {opcoes.map(o => <TabsContent key={o.valor} value={o.valor} className="pt-2 text-body-sm text-muted-foreground">{t("Content of", "Conteúdo de")} {o.rotulo}.</TabsContent>)}
+                    {opcoes.slice(0, 2).map(o => <TabsContent key={o.valor} value={o.valor} className="pt-2 text-body-sm text-muted-foreground">{t("Content of", "Conteúdo de")} {o.rotulo}.</TabsContent>)}
                   </Tabs>
                 </CardContent>
               </Card>
