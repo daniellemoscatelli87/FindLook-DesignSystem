@@ -3,18 +3,12 @@ import { Mouse } from "lucide-react";
 import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, MessageCircle, BadgeCheck, Search, Store, AppWindow } from "lucide-react";
 import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionLabel, CardGrid, useGo, type Navigate, type CardItem } from "./GetStartedShowcase";
-import { changelog, type ChangeKind } from "./shared/changelog";
+import { Novidades } from "./shared/Novidades";
 import { withHighlight } from "@/app/components/ui/heading";
 import { EtiquetaComMarcador } from "@/app/components/ui/etiqueta";
 
 const display = "font-[family-name:var(--font-display)]";
 
-const kindStyle: Record<ChangeKind, string> = {
-  New: "bg-primary/12 text-primary-text border-primary/25",
-  Updated: "bg-muted text-foreground border-border",
-  Removed: "bg-transparent text-muted-foreground border-border border-dashed",
-};
-const kindPt: Record<ChangeKind, string> = { New: "Novo", Updated: "Atualizado", Removed: "Removido" };
 
 const explore: { label: string; items: CardItem[] }[] = [
   {
@@ -61,7 +55,6 @@ const pink = ["#FFF2F5","#FEDFE6","#FBBACB","#F78BA7","#F34E7C","#FC0256","#BC0A
 
 export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
   const go = useGo(onNavigate);
-  const latest = changelog[0];
 
   return (
     <div className="space-y-14">
@@ -127,38 +120,13 @@ export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
 
       <section id="whats-new" className="scroll-mt-32">
         <SectionLabel>Histórico de mudanças</SectionLabel>
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+        <div className="mb-2">
           <h2 className={`${display} text-h3 font-extrabold tracking-[-0.02em] text-foreground`}>Novidades</h2>
-          <p className="text-body-sm text-muted-foreground">Mais recente: {latest.title.pt} · {latest.date}</p>
         </div>
         <p className="max-w-2xl mb-6 text-body leading-relaxed text-muted-foreground">
           Toda adição, mudança e remoção no design system, da mais recente para a mais antiga.
         </p>
-        <ol className="relative border-l border-border ml-1 space-y-3">
-          {changelog.map((e, i) => {
-            const Tag = e.page ? "button" : "div";
-            return (
-              <li key={e.title.pt} className="relative pl-6">
-                <span aria-hidden className={`absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full border-2 border-graphite-50 dark:border-background ${i === 0 ? "bg-primary" : "bg-border"}`} />
-                <Tag
-                  {...(e.page ? { type: "button" as const, onClick: () => onNavigate(e.page!, e.anchor) } : {})}
-                  className={`group w-full text-left flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-4 rounded-[var(--radius)] bg-card border border-border shadow-[var(--shadow-xs)] ${
-                    e.page ? "transition-all hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" : ""
-                  }`}
-                >
-                  <span className={`shrink-0 self-start inline-flex items-center px-2 py-1 rounded-full border text-caption font-semibold uppercase tracking-[0.06em] sm:mt-1 ${kindStyle[e.kind]}`}>
-                    {kindPt[e.kind]}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className={`${display} block text-body font-semibold tracking-[-0.01em] text-foreground mb-1`}>{e.title.pt}</span>
-                    <span className="block text-body-sm leading-relaxed text-muted-foreground">{e.desc.pt}</span>
-                  </span>
-                  <span className="shrink-0 text-label text-muted-foreground sm:mt-1">{e.date}</span>
-                </Tag>
-              </li>
-            );
-          })}
-        </ol>
+        <Novidades onNavigate={onNavigate} />
       </section>
 
       <section id="home-explore" className="scroll-mt-32 space-y-8">
