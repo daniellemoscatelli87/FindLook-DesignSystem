@@ -11,6 +11,7 @@ import {
 import { Search, Heart, CalendarCheck, MessageCircle, Camera, Ruler, TrendingUp } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
+import { DoDont } from "./shared/Guidance";
 import { AbasComContador } from "@/app/components/ui/painel-produtos";
 import { BannerPromocional } from "@/app/components/ui/painel-cabecalho";
 import { ItemDeAtividade, ItemDeAcao, ListaDeTendencias } from "@/app/components/ui/painel-dados";
@@ -346,7 +347,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor do texto principal, centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.
+              Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor da mensagem principal (o vermelho de erro no alerta de erro), centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.
             </p>
             <div className="space-y-3">
               <UiAlert variant="error"><XCircle aria-hidden /><AlertDescription>E-mail ou senha incorretos. Confira e tente de novo.</AlertDescription></UiAlert>
@@ -354,6 +355,25 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               <UiAlert variant="info"><Info aria-hidden /><AlertDescription>A disponibilidade das peças deve ser confirmada com a loja.</AlertDescription></UiAlert>
             </div>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title="Erro no formulário">
+          <div id="erro-no-formulario" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom="erro": o X no círculo) perto do botão de envio. No erro, a mensagem principal fica em --error-text, o mesmo rosa de erro da MensagemDeErro do campo, para o erro ter sempre o texto na cor de erro. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.
+            </p>
+            <div className="space-y-3">
+              <UiAlert tom="erro"><AlertDescription>Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.</AlertDescription></UiAlert>
+            </div>
+            <p className="mt-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Contraste do texto de erro no fundo do alerta de erro: cerca de 5,7:1 no tema claro e 7,5:1 no escuro (o AA pede 4,5:1).
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Use o Alert de erro (tom=\"erro\") para a mensagem do formulário, com o texto na cor de erro.", "Diga o que fazer (\"Preencha os campos obrigatórios (*)\")."]}
+            donts={["Escrever a mensagem de erro em preto ou numa caixa feita à mão.", "Usar o Alert de aviso (amarelo, \"!\" no círculo) para um erro."]}
+          />
         </SubSection>
 
         <div id="alerta-com-acao" className="scroll-mt-32 mb-12">

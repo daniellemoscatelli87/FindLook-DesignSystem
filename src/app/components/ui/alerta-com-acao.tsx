@@ -15,7 +15,7 @@ import { cn } from "./utils";
  * Regras:
  *  - as ações ficam sempre embaixo do texto, nunca ao lado;
  *  - uma só ação principal, de contorno (sem preenchimento);
- *  - dentro do card só o título muda de tamanho (15 px); todo o resto tem 14 px;
+ *  - dentro do card só o título muda de tamanho (15 px); todo o resto tem 14 px; no erro, o título fica em --error-text;
  *  - role="alert" para aviso e erro; role="status" para info e sucesso.
  * Tudo vem dos tokens: cor do estado (--info, --success, --warning, --error), cor de texto do estado
  * (--info-text, --success-text, --warning-text, --error-text), --card, --foreground, --muted-foreground, --ring,
@@ -41,7 +41,7 @@ const variaveisDoTom = cva("", {
       info: "[--alerta-cor:var(--info)] [--alerta-texto:var(--info-text)] [--alerta-icone:var(--info)] [--alerta-fundo:7%] [--alerta-base:18%]",
       sucesso: "[--alerta-cor:var(--success)] [--alerta-texto:var(--success-text)] [--alerta-icone:var(--success)] [--alerta-fundo:7%] [--alerta-base:18%]",
       aviso: "[--alerta-cor:var(--warning)] [--alerta-texto:var(--warning-text)] [--alerta-icone:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
-      erro: "[--alerta-cor:var(--error)] [--alerta-texto:var(--error-text)] [--alerta-icone:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
+      erro: "[--alerta-cor:var(--error)] [--alerta-texto:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-icone:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
     },
   },
   defaultVariants: { tom: "info" },
@@ -118,7 +118,7 @@ function AlertaComAcao({
         </span>
         {/* Celular: título ao lado do ícone, centralizado com ele. Computador: título no alto da coluna do texto.
             Destaque: título maior e um divisor entre o ícone e o texto (do computador em diante). */}
-        <div data-slot="alerta-com-acao-titulo" className={cn("col-start-2 row-start-1 min-w-0 self-center font-bold text-foreground sm:self-start", destaque ? "font-[family-name:var(--font-display)] text-h4 leading-tight tracking-[-0.01em] sm:border-l sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_30%,transparent)] sm:pl-4 sm:pt-0.5" : "text-body leading-[1.35] sm:pt-1")}>
+        <div data-slot="alerta-com-acao-titulo" className={cn("col-start-2 row-start-1 min-w-0 self-center font-bold text-[color:var(--alerta-texto-principal,var(--foreground))] sm:self-start", destaque ? "font-[family-name:var(--font-display)] text-h4 leading-tight tracking-[-0.01em] sm:border-l sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_30%,transparent)] sm:pl-4 sm:pt-0.5" : "text-body leading-[1.35] sm:pt-1")}>
           {titulo}
         </div>
         {/* Celular: descrição na largura toda, a partir da borda do respiro (alinhada com a base do ícone). */}
