@@ -7,9 +7,9 @@
   "resumo": {
     "arquivosDeComponentes": 169,
     "componentesExportados": 542,
-    "templatesEPadroesSoEmDemonstracao": 105,
+    "templatesEPadroesSoEmDemonstracao": 106,
     "secoesComMarcacaoAMao": 54,
-    "tokens": 195,
+    "tokens": 197,
     "paginas": 38,
     "ancoras": 331,
     "propostas": 71
@@ -1191,7 +1191,7 @@
           "ancora": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 171,
+          "linha": 185,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -1970,7 +1970,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2828,7 +2828,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "CaixaDeCodigo"
@@ -2909,7 +2909,7 @@
           "ancora": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 183,
+          "linha": 197,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3093,7 +3093,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105,
+          "linha": 119,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3105,7 +3105,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3117,7 +3117,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192,
+          "linha": 206,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3341,7 +3341,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105,
+          "linha": 119,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3428,7 +3428,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192,
+          "linha": 206,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -5396,7 +5396,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "direto",
           "exports": [
             "ChipFiltravel"
@@ -9532,7 +9532,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11434,7 +11434,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "direto",
           "exports": [
             "GrupoDeOpcoes",
@@ -17197,7 +17197,7 @@
           "ancora": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 144,
+          "linha": 158,
           "uso": "direto",
           "exports": [
             "SeletorDeQuantidade"
@@ -18805,7 +18805,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -22885,6 +22885,38 @@
       "elementosFeitosAMao": 1
     },
     {
+      "nome": "DataNaJanela",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+      "linha": 324,
+      "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
+      "pagina": "overlays",
+      "paginaRotulo": "Sobreposições (overlays)",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "dialogs",
+          "titulo": "Diálogos",
+          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+          "linha": 592
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Calendar",
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogTitle",
+        "Popover",
+        "PopoverContent",
+        "PopoverTrigger"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "Ficha",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
@@ -25354,6 +25386,20 @@
         "nome": "--input-fundo",
         "claro": "#FFFFFF",
         "escuro": "rgba(25, 25, 28, 0.6)",
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--input-borda",
+        "claro": "var(--graphite-100)",
+        "escuro": "var(--graphite-800)",
+        "papel": "borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--input-borda-largura",
+        "claro": "2px",
+        "escuro": null,
         "papel": "",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
@@ -28350,49 +28396,49 @@
           "id": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105
+          "linha": 119
         },
         {
           "id": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113
+          "linha": 127
         },
         {
           "id": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123
+          "linha": 137
         },
         {
           "id": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 144
+          "linha": 158
         },
         {
           "id": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158
+          "linha": 172
         },
         {
           "id": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 171
+          "linha": 185
         },
         {
           "id": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 183
+          "linha": 197
         },
         {
           "id": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192
+          "linha": 206
         },
         {
           "id": "campo-com-prefixo",
