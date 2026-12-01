@@ -1182,7 +1182,7 @@ function AppShell() {
         {/* O conteúdo acompanha a largura do menu: expandido, o menu empurra o conteúdo (nunca o cobre). */}
         <main className={`flex-1 ${collapsed ? "lg:ml-16" : "lg:ml-60"} min-w-0 flex flex-col transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-snappy)] motion-reduce:transition-none`}>
           {/* Section header bar */}
-          <div className="sticky top-16 z-20 bg-graphite-50/80 dark:bg-background/80 backdrop-blur-xl border-b border-border px-6 md:px-10 py-3">
+          <div className="sticky top-16 z-20 bg-graphite-50 dark:bg-background border-b border-border px-6 md:px-10 py-3">
             <nav className="max-w-5xl mx-auto w-full flex items-center gap-1 text-body-sm">
               <img src={logoSimbolo} alt="" className="h-4 w-auto object-contain" />
               <span className="text-muted-foreground">FindLook</span>
