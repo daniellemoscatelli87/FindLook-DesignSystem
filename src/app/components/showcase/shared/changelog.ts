@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Abas ou sanfona: pílulas dentro do card viram sanfona no celular com 3 ou mais"),
+    desc: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Dentro do card você manteve a pílula como eu solicitei, porém no mobile a pílula só faz sentido se for até 2 itens; se forem mais itens, é melhor transformar em accordion.\" Componente novo AbasOuAcordeao (ui/abas-ou-acordeao.tsx, igual nos dois DS): abas em pílula dentro de um card; no celular (abaixo de 640 px, o corte de celular do DS), com 3 itens ou mais, vira a sanfona (Accordion) do DS, um aberto por vez, mantendo o item escolhido; no tablet e no computador, sempre pílula. A seção Abas documenta e diz que filtros (chips de filtro, controle segmentado ou pílulas de filtro, como \"Comparar por\") não são abas e ficam no lugar e no desenho deles."),
+    page: "feedback", anchor: "tabs",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Abas: pílula dentro de cards, sublinhadas no fundo da página"),
     desc: pt("Regra da dona do produto (30/11/2026), nos dois DS: \"Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas.\" O estilo sublinhado vira variante do componente Tabs: TabsList estilo=\"sublinhado\" (as TabsTrigger seguem), um desenho sublinhado só, igual ao das abas do cabeçalho da página (AbasDaPagina, com as mesmas classes, abasSublinhadas em tabs.tsx): linha divisória sutil na largura toda, a aba escolhida em --primary-text e seminegrito e um indicador de 2 px na cor da marca que desliza até ela. O AbasComContador estilo=\"pagina\" e \"sublinhado\" passa ao mesmo desenho (com a divisória). A seção Abas foi reescrita com a regra (quando usar cada estilo, a diferença para o Controle segmentado, que é campo e não aba), uma página de exemplo com os dois estilos e faça / não faça; Abas com contador explica a mesma regra. A quantidade das abas não escolhidas do AbasComContador passa a usar --foreground (o cinza ficava em 4,41:1 dentro do trilho da pílula)."),
     page: "feedback", anchor: "tabs",
