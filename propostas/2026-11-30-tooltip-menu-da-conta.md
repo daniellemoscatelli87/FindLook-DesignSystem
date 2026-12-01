@@ -58,3 +58,6 @@ Na conversa da revisão (computador e celular): menu da conta aberto pelo toque 
 
 ## Revisão (01/12/2026)
 A pedido da dona do produto, no mapa da FindLook o cartão do bairro volta a abrir por cima do mapa em todas as larguras, preso ao bairro; o TooltipInformacional ganhou `acompanhar` e `manterAbertoEm` para o mapa com zoom (ver `2026-12-01-mapa-com-zoom.md` no DS FindLook).
+
+## Revisão (01/12/2026): seta no centro do avatar
+Regra da dona do produto: "A seta tem que estar alinhada ao centro do avatar, ou ao centro do elemento que ela aponta; isso é uma regra do DS." A seta do MenuDaConta deixa de usar a posição do Radix (centro do botão inteiro: avatar, nome e seta para baixo) e passa a ser medida a partir do avatar (`data-avatar`, ou o primeiro elemento do gatilho), enquanto o menu está aberto. Medido no navegador a 390 e 1280 px: diferença de até 1 px entre o centro da seta e o centro do avatar. Regra escrita em Sobreposições › Tooltips.

@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Seta do balão no centro do elemento (menu da conta: centro do avatar)"),
+    desc: pt("Regra da dona do produto (01/12/2026), nos dois DS: \"A seta tem que estar alinhada ao centro do avatar, ou ao centro do elemento que ela aponta; isso é uma regra do DS.\" No MenuDaConta, a seta passa a apontar para o centro do avatar, e não para o centro do botão inteiro (avatar, nome e a seta para baixo); um gatilho próprio marca o avatar com data-avatar. Nos outros balões (Dica, TooltipInformacional, dicas de gráfico), a seta já fica no centro do elemento; a regra entrou em Sobreposições › Tooltips e no Menu da conta."),
+    page: "overlays", anchor: "tooltips",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Cartão sobre o mapa e legenda contínua"),
     desc: pt("Correções da dona do produto no mapa de bairros da FindLook (01/12/2026): \"'Para conferir': como card separado fora do mapa, parece clicável. Transformar num card sobre o mapa, como um pequeno modal em cima do mapa, com os mesmos dados de antes e um botão 'Conferir'; ao tocar em 'Conferir', o mapa fica preenchido com as X lojas novas.\" Novo CartaoSobreOMapa (ui/cartao-sobre-o-mapa.tsx): cartão pequeno fixo no canto de cima do mapa, com título, o número na pílula vermelha \"+N\" (o mesmo sinal das regiões), texto curto e até duas ações; estado ativo (fundo e borda da marca, bem leves) quando o mapa está no modo da ação. MapaCoropletico ganha cartao e cantoDoCartao (superior ou inferior, à esquerda, longe dos botões de zoom) e a etiqueta com texto vazio (só o \"+N\"); LegendaDoMapa sem faixas mostra a escala contínua entre duas pontas (pontas, padrão Menos e Mais). Documentado em Exibição de dados › Cartão sobre o mapa, com o exemplo do modo Conferir."),
     page: "data", anchor: "cartao-sobre-o-mapa",
