@@ -18,6 +18,7 @@ import { SecaoCamposComAfixo, SecaoEscolhaOrdenada, SecaoEscalaDeNotas } from ".
 import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
 import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 import { SecaoItemMarcavel } from "./shared/PecasDoProdutoDocs";
+import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
 
 /* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão. */
 
@@ -140,6 +141,8 @@ function CamposShowcaseBase() {
       <SecaoCaixaDeConsentimento />
 
       <SecaoCampoComBotao />
+
+      <SecaoListaDeOpcoes id="lista-de-opcoes" />
 
       <section id="seletor-de-quantidade" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Seletor de quantidade" description="Menos, o número e mais: estoque por tamanho. O menos para no mínimo e o mais no máximo; o número pulsa de leve a cada mudança e é anunciado." />
