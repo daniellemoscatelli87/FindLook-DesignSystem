@@ -7,12 +7,12 @@
   "resumo": {
     "arquivosDeComponentes": 169,
     "componentesExportados": 543,
-    "templatesEPadroesSoEmDemonstracao": 105,
+    "templatesEPadroesSoEmDemonstracao": 106,
     "secoesComMarcacaoAMao": 54,
-    "tokens": 195,
+    "tokens": 197,
     "paginas": 38,
     "ancoras": 332,
-    "propostas": 69
+    "propostas": 71
   },
   "componentes": [
     {
@@ -1191,7 +1191,7 @@
           "ancora": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 174,
+          "linha": 188,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -1320,7 +1320,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1958,7 +1958,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1970,7 +1970,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 161,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2378,7 +2378,7 @@
           "ancora": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145,
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2840,7 +2840,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 161,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "CaixaDeCodigo"
@@ -2921,7 +2921,7 @@
           "ancora": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 186,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3105,7 +3105,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 106,
+          "linha": 120,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3117,7 +3117,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 114,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3129,7 +3129,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 195,
+          "linha": 209,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3252,7 +3252,7 @@
           "ancora": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145,
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -3365,7 +3365,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 106,
+          "linha": 120,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3452,7 +3452,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 195,
+          "linha": 209,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -4292,7 +4292,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 56,
           "descricao": "",
           "props": [
             "nome",
@@ -5420,7 +5420,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 124,
+          "linha": 138,
           "uso": "direto",
           "exports": [
             "ChipFiltravel"
@@ -9448,7 +9448,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9556,7 +9556,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 124,
+          "linha": 138,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9568,7 +9568,7 @@
           "ancora": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145,
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11470,7 +11470,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 124,
+          "linha": 138,
           "uso": "direto",
           "exports": [
             "GrupoDeOpcoes",
@@ -12295,7 +12295,7 @@
           "ancora": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145,
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -16454,7 +16454,7 @@
           "ancora": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145,
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup",
@@ -17273,7 +17273,7 @@
           "ancora": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 147,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "SeletorDeQuantidade"
@@ -18881,7 +18881,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 114,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -22961,6 +22961,38 @@
       "elementosFeitosAMao": 1
     },
     {
+      "nome": "DataNaJanela",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+      "linha": 324,
+      "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
+      "pagina": "overlays",
+      "paginaRotulo": "Sobreposições (overlays)",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "dialogs",
+          "titulo": "Diálogos",
+          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+          "linha": 592
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Calendar",
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogTitle",
+        "Popover",
+        "PopoverContent",
+        "PopoverTrigger"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "Ficha",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
@@ -24187,7 +24219,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 212,
+      "linha": 227,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -25434,6 +25466,20 @@
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
+        "nome": "--input-borda",
+        "claro": "var(--graphite-100)",
+        "escuro": "var(--graphite-800)",
+        "papel": "borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--input-borda-largura",
+        "claro": "2px",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
         "nome": "--switch-background",
         "claro": "var(--graphite-400)",
         "escuro": "var(--graphite-500)",
@@ -26350,10 +26396,22 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-busca-do-site.md",
+      "titulo": "Busca do site do design system: a correspondência exata primeiro",
+      "status": "implementada no branch, aguardando o \"sim\" da dona do produto",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-com-luz.md",
       "titulo": "Card com luz",
       "status": "proposta (decisão da dona do produto em 30/11/2026; publicação com o \"sim\" dela)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-card-de-depoimento-borda-e-altura.md",
+      "titulo": "Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas",
+      "status": "decisão da dona do produto (30/11/2026): \"Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar.\" Depois, ela confirmou a posição das aspas: \"É canto superior esquerdo\". Correção de 01/12/2026: \"Vamos deixar o cargo da pessoa em 2 linhas com reticências aplicado, porém não tem necessidade de mostrar um tooltip com o cargo completo.\"",
+      "componente": "CardDeDepoimento em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento no bloco @ds-css-puro do theme.css (igual nos dois DS)."
     },
     {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
@@ -28334,7 +28392,7 @@
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212
+          "linha": 227
         }
       ]
     },
@@ -28414,55 +28472,55 @@
           "id": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 106
+          "linha": 120
         },
         {
           "id": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 114
+          "linha": 128
         },
         {
           "id": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 124
+          "linha": 138
         },
         {
           "id": "lista-de-opcoes",
           "titulo": "Lista de opções",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 145
+          "linha": 159
         },
         {
           "id": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 147
+          "linha": 161
         },
         {
           "id": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 161
+          "linha": 175
         },
         {
           "id": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 174
+          "linha": 188
         },
         {
           "id": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 186
+          "linha": 200
         },
         {
           "id": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 195
+          "linha": 209
         },
         {
           "id": "campo-com-prefixo",

@@ -24,7 +24,7 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
 }
 
 const field =
-  "w-full rounded-md border border-border bg-muted/40 px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
+  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
 
 function maskPhone(v: string) {
   const d = v.replace(/\D/g, "").slice(0, 11);
@@ -96,7 +96,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
               <input className={field} aria-invalid={!!invalid.loja} placeholder="Nome da loja ou brechó *" aria-label="Nome da loja ou brechó" autoComplete="organization" value={values.loja} onChange={set("loja")} />
               <input className={field} aria-invalid={!!invalid.whatsapp} type="tel" placeholder="WhatsApp da loja *" aria-label="WhatsApp da loja" autoComplete="tel" value={values.whatsapp} onChange={set("whatsapp")} />
               <input className={field} aria-invalid={!!invalid.bairro} placeholder="Bairro e cidade *" aria-label="Bairro e cidade" autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} />
-              <fieldset className={`rounded-md border bg-muted/40 p-3 ${invalid.tipo ? "border-error" : "border-border"}`}>
+              <fieldset className={`rounded-md border-(length:--input-borda-largura) bg-input-background p-3 ${invalid.tipo ? "border-error" : "border-input-borda"}`}>
                 <legend className="px-1 text-label font-semibold text-foreground">Tipo *</legend>
                 <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
                   {["Loja", "Brechó", "Loja e brechó"].map(op => (

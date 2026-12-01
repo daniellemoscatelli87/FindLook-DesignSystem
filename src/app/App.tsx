@@ -11,6 +11,9 @@ import {
   AppWindow, TextCursorInput, Tags, SquareKanban, Sparkles,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
+import { BuscaDoSite } from "./BuscaDoSite";
+import { Button } from "./components/ui/button";
 import { FoundationShowcase } from "./components/showcase/FoundationShowcase";
 import { IllustrationsShowcase } from "./components/showcase/IllustrationsShowcase";
 import { FormShowcase } from "./components/showcase/FormShowcase";
@@ -819,7 +822,6 @@ function AppShell() {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   // Menu lateral do site: o botão "≡ Menu" recolhe e expande; expandido, o
   // menu empurra o conteúdo (nunca fica por cima dele). A escolha fica guardada neste navegador.
   const [menuRecolhido, setMenuRecolhidoState] = useState<boolean>(() => {
@@ -829,7 +831,6 @@ function AppShell() {
     setMenuRecolhidoState(v);
     try { window.localStorage.setItem("findlook-ds:site:menu-recolhido", v ? "1" : "0"); } catch { /* sem armazenamento: vale só nesta visita */ }
   };
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const collapsed = menuRecolhido;
   // Anchor to scroll to after a section switch
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
@@ -851,13 +852,6 @@ function AppShell() {
     document.addEventListener("keydown", handleSearchShortcut);
     return () => document.removeEventListener("keydown", handleSearchShortcut);
   }, []);
-
-  useEffect(() => {
-    if (!searchOpen) return;
-    setSearchQuery("");
-    const timer = window.setTimeout(() => searchInputRef.current?.focus(), 0);
-    return () => window.clearTimeout(timer);
-  }, [searchOpen]);
 
   // After activeSection changes and the new content renders, scroll to the pending anchor
   useEffect(() => {
@@ -909,6 +903,23 @@ function AppShell() {
     if (!anchor) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Trilha do topo. A marca: a página inicial do DS (Ctrl/Cmd + clique abre em outra aba, como um link comum).
+  // A página atual: volta ao topo dela. Nos dois casos o foco vai para o começo do conteúdo, para o teclado e o
+  // leitor de tela continuarem dali.
+  const conteudoRef = useRef<HTMLDivElement>(null);
+  const focarConteudo = () => setTimeout(() => conteudoRef.current?.focus({ preventScroll: true }), 0);
+  const irParaInicio = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigateTo("overview");
+    focarConteudo();
+  };
+  const irAoTopo = () => {
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
+    focarConteudo();
+  };
+
   // Links entre páginas (ex.: "Ver em Cards"): os showcases pedem a navegação por evento
   useEffect(() => {
     const ouvir = (e: Event) => {
@@ -918,42 +929,6 @@ function AppShell() {
     window.addEventListener("ds:navegar", ouvir);
     return () => window.removeEventListener("ds:navegar", ouvir);
   });
-
-  const selectSearchResult = (sectionId: string, anchor?: string) => {
-    navigateTo(sectionId, anchor);
-    setSearchOpen(false);
-  };
-
-  const normalizeSearch = (value: string) =>
-    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const normalizedQuery = normalizeSearch(searchQuery.trim());
-  const searchResults = navGroups.flatMap(group =>
-    group.items.flatMap(item => {
-      const itemKeywords = [group.group, ptLabels[group.group], item.label, ptLabels[item.label]]
-        .filter(Boolean)
-        .join(" ");
-      return [
-        {
-          key: item.id,
-          label: tl(item.label),
-          group: tl(group.group),
-          icon: item.icon,
-          sectionId: item.id,
-          anchor: undefined as string | undefined,
-          keywords: `${item.id} ${itemKeywords}`,
-        },
-        ...(item.items ?? []).map(sub => ({
-          key: sub.id,
-          label: tl(sub.label),
-          group: tl(item.label),
-          icon: item.icon,
-          sectionId: sub.sectionId,
-          anchor: sub.id,
-          keywords: `${sub.id} ${sub.label} ${ptLabels[sub.label] ?? ""} ${itemKeywords}`,
-        })),
-      ];
-    }),
-  ).filter(result => !normalizedQuery || normalizeSearch(result.keywords).includes(normalizedQuery));
 
   const currentContent =
     activeSection === "get-started"
@@ -1017,6 +992,8 @@ function AppShell() {
             background-image: linear-gradient(90deg, #696977 0%, #696977 30%, var(--primary) 50%, #696977 70%, #696977 100%);
           }
           @media (prefers-reduced-motion: reduce) { .ds-shimmer { animation: none; } }
+          /* Busca e menu (30/11/2026): a seção aberta por âncora para abaixo do cabeçalho e da trilha fixos (como o scroll-mt-32 das seções novas) */
+          main section[id] { scroll-margin-top: 8rem; }
         `}</style>
         <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 text-left">
           <img src={logoSimbolo} alt="" className="h-[34px] w-auto object-contain shrink-0" />
@@ -1106,6 +1083,18 @@ function AppShell() {
                 </span>
                 <span aria-hidden className={`text-label leading-4 font-medium uppercase tracking-wider whitespace-nowrap ${collapsed ? "lg:hidden" : ""}`}>{t("Menu", "Menu")}</span>
               </button>
+            </div>
+            {/* Celular (30/11/2026): abaixo de 768 px o cabeçalho não tem espaço para a busca; ela abre do topo do menu */}
+            <div className="md:hidden shrink-0 px-3 pt-4">
+              <Button
+                variant="secondary"
+                aria-label={t("Search the design system", "Buscar no design system")}
+                className="w-full justify-start font-medium text-muted-foreground"
+                onClick={() => { setMobileSidebarOpen(false); setSearchOpen(true); }}
+              >
+                <Search aria-hidden />
+                {t("Search", "Buscar")}
+              </Button>
             </div>
             <div className={`flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 ${collapsed ? "lg:px-2" : ""}`}>
               {navGroups.map(group => {
@@ -1211,17 +1200,33 @@ function AppShell() {
         {/* O conteúdo acompanha a largura do menu: expandido, o menu empurra o conteúdo (nunca o cobre). */}
         <main className={`flex-1 ${collapsed ? "lg:ml-16" : "lg:ml-60"} min-w-0 flex flex-col transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-snappy)] motion-reduce:transition-none`}>
           {/* Section header bar */}
-          <div className="sticky top-16 z-20 bg-graphite-50/80 dark:bg-background/80 backdrop-blur-xl border-b border-border px-6 md:px-10 py-3">
-            <nav className="max-w-5xl mx-auto w-full flex items-center gap-1 text-body-sm">
-              <img src={logoSimbolo} alt="" className="h-4 w-auto object-contain" />
-              <span className="text-muted-foreground">FindLook</span>
-              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/50" />
-              <span className="font-medium text-foreground">{currentLabel}</span>
-            </nav>
+          <div className="sticky top-16 z-20 bg-graphite-50 dark:bg-background border-b border-border px-6 md:px-10 py-3 toque:py-0">
+            {/* Trilha do topo: a marca leva à página inicial do DS e a página atual volta ao topo dela. Peças do
+                Breadcrumb do DS; no toque, cada item tem 44 px de altura e a faixa mantém a mesma altura. */}
+            <Breadcrumb className="max-w-5xl mx-auto w-full">
+              <BreadcrumbList className="flex-nowrap">
+                <BreadcrumbItem className="shrink-0">
+                  <BreadcrumbLink asChild>
+                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                      <img src={logoSimbolo} alt="" className="h-4 w-auto object-contain" />
+                      FindLook
+                    </a>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem className="min-w-0">
+                  <BreadcrumbLink asChild>
+                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Voltar ao topo desta página", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                      <span className="block truncate">{currentLabel}</span>
+                    </button>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </div>
 
           <div className="px-6 md:px-10 py-10 w-full flex-1">
-            <div className="max-w-5xl mx-auto w-full">
+            <div ref={conteudoRef} tabIndex={-1} className="max-w-5xl mx-auto w-full outline-none">
               {currentContent}
             </div>
           </div>
@@ -1245,85 +1250,15 @@ function AppShell() {
         </main>
       </div>
 
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-foreground/35 px-4 pt-[12vh] backdrop-blur-sm"
-          onMouseDown={event => {
-            if (event.target === event.currentTarget) setSearchOpen(false);
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="global-search-title"
-            aria-describedby="global-search-description"
-            className="w-full max-w-xl overflow-hidden rounded-[var(--radius)] border border-border bg-popover text-popover-foreground shadow-[var(--shadow-xl)]"
-          >
-            <div className="sr-only">
-              <h2 id="global-search-title">{t("Search the design system", "Buscar no design system")}</h2>
-              <p id="global-search-description">
-                {t(
-                  "Search pages and sections, then choose a result to navigate.",
-                  "Busque páginas e seções e escolha um resultado para navegar.",
-                )}
-              </p>
-            </div>
-            <div className="flex h-12 items-center gap-3 border-b border-border px-4">
-              <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-              <input
-                ref={searchInputRef}
-                value={searchQuery}
-                onChange={event => setSearchQuery(event.target.value)}
-                placeholder={t("Search pages and sections...", "Buscar páginas e seções...")}
-                aria-label={t("Search pages and sections", "Buscar páginas e seções")}
-                className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-foreground outline-none placeholder:text-muted-foreground"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                aria-label={t("Close search", "Fechar busca")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="max-h-[min(60vh,28rem)] overflow-y-auto p-2">
-              {searchResults.length === 0 ? (
-                <div className="px-4 py-10 text-center">
-                  <Search className="mx-auto mb-3 h-6 w-6 text-muted-foreground/50" aria-hidden />
-                  <p className="text-body-sm font-medium text-foreground">{t("No results found", "Nenhum resultado encontrado")}</p>
-                  <p className="mt-1 text-label text-muted-foreground">{t("Try another page or section name.", "Tente outro nome de página ou seção.")}</p>
-                </div>
-              ) : (
-                searchResults.map(result => {
-                  const ResultIcon = result.icon;
-                  return (
-                    <button
-                      key={`${result.sectionId}-${result.key}`}
-                      type="button"
-                      onClick={() => selectSearchResult(result.sectionId, result.anchor)}
-                      className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]">
-                        <ResultIcon className="h-4 w-4" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body-sm font-medium text-foreground">{result.label}</span>
-                        <span className="block truncate text-caption text-muted-foreground">{result.group}</span>
-                      </span>
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden />
-                    </button>
-                  );
-                })
-              )}
-            </div>
-            <div className="flex items-center justify-between border-t border-border bg-muted/40 px-4 py-2 text-caption text-muted-foreground">
-              <span>{t(`${searchResults.length} results`, `${searchResults.length} resultados`)}</span>
-              <span>{t("Esc to close", "Esc para fechar")}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Busca do site (30/11/2026): mesma busca nos dois DS, em BuscaDoSite.tsx (janela e paleta de comandos do DS) */}
+      <BuscaDoSite
+        aberta={searchOpen}
+        aoMudar={setSearchOpen}
+        menu={navGroups}
+        tl={tl}
+        ptLabels={ptLabels}
+        aoEscolher={(secao, ancora) => navigateTo(secao, ancora)}
+      />
 
       {/* ── DARK MODE BG EFFECT ── */}
       {dark && (
