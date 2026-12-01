@@ -25,6 +25,16 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Carrossel de depoimentos"),
+    desc: pt("Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas."),
+    page: "site", anchor: "site-carrossel-depoimentos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de depoimento: vidro no tema escuro"),
+    desc: pt("No tema escuro, o card de depoimento é o vidro do card com luz, com a luz do tema escuro no hover; o tema claro não muda."),
+    page: "site", anchor: "site-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
     desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
   },
