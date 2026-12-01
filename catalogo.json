@@ -4268,7 +4268,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 58,
           "descricao": "",
           "props": [
             "nome",
@@ -4279,7 +4279,8 @@
             "loja",
             "nota",
             "children",
-            "className"
+            "className",
+            "onPointerMove"
           ],
           "reexportaDe": null
         }

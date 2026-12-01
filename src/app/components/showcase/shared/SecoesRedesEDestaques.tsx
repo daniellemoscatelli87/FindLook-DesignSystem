@@ -160,7 +160,7 @@ export function SecaoCardDeDepoimento() {
     <SectionBlock
       id="site-depoimentos"
       titulo="Card de depoimento"
-      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
+      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Hover: a mesma animação do card com luz (o card de frente): uma luz suave na cor da marca segue o cursor por dentro do card, o contorno acende e o card sobe 6 px com sombra (só com mouse; no toque, nada; foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
       arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
       nomes={["CardDeDepoimento"]}
       api={`<CardDeDepoimento nome="…" cargo="Proprietária" loja="…" perfil="lojista" nota={5}>
@@ -173,7 +173,7 @@ export function SecaoCardDeDepoimento() {
         "Só feedback real, com autorização de quem escreveu.",
         "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
         "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
-        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).",
+        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento ds-com-luz, com <span class=\"ds-luz-cursor\" aria-hidden=\"true\"> como primeiro filho) e ligue a luz com ligarLuzDoCursor().",
         "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
       ]}
       naoFaca={[
