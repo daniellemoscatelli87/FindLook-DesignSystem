@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 542 componentes exportados · 105 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 195 tokens · 38 páginas e 331 âncoras no site (https://designsystem.findlook.com.br) · 71 propostas de componente.
+**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 542 componentes exportados · 106 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 331 âncoras no site (https://designsystem.findlook.com.br) · 71 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1821,7 +1821,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1019](src/app/components/showcase/TemplatesShowcase.tsx#L1019) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
 | `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1411](src/app/components/showcase/TemplatesShowcase.tsx#L1411) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
-### 2.2 Padrões nas páginas de componentes (63)
+### 2.2 Padrões nas páginas de componentes (64)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1872,6 +1872,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DrawerDemo`<br>Drawer | Sobreposições (overlays) | [src/app/components/showcase/OverlaysShowcase.tsx:140](src/app/components/showcase/OverlaysShowcase.tsx#L140) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 2 |
 | `ExemploMenuRecolhivel`<br>Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão "≡ Menu" no topo, que recolhe e expande. | Sobreposições (overlays) › Menu do painel (`overlays#menu-painel`) | [src/app/components/showcase/OverlaysShowcase.tsx:200](src/app/components/showcase/OverlaysShowcase.tsx#L200) | `BarraSuperiorDoPainel`, `GatilhoDaConta`, `GrupoDoMenu`, `ItemDoMenu`, `MenuLateral`, `MenuLateralProvider`, `NavDoMenu`, `TopoDoMenu` | 4 |
 | `ExemploOpcaoA`<br>Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/OverlaysShowcase.tsx:249](src/app/components/showcase/OverlaysShowcase.tsx#L249) | `AbasComContador`, `CabecalhoDaPagina`, `CardComCabecalho`, `Switch` | 1 |
+| `DataNaJanela`<br>Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. | Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:324](src/app/components/showcase/OverlaysShowcase.tsx#L324) | `Button`, `Calendar`, `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogTitle`, `Popover` +2 | 1 |
 | `Ficha`<br>Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição. | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) (+6) | [src/app/components/showcase/shared/TooltipsDocs.tsx:27](src/app/components/showcase/shared/TooltipsDocs.tsx#L27) |  | 1 |
 | `Palco` | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) (+3) | [src/app/components/showcase/shared/TooltipsDocs.tsx:40](src/app/components/showcase/shared/TooltipsDocs.tsx#L40) |  | 1 |
 | `DemoCurta`<br>1. Dica curta | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
@@ -2080,6 +2081,8 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--input` | `--graphite-400 (#888896)` | `--graphite-500 (#696977)` |  |
 | `--input-background` | `#FFFFFF` | `rgba(25, 25, 28, 0.6)` |  |
 | `--input-fundo` | `#FFFFFF` | `rgba(25, 25, 28, 0.6)` |  |
+| `--input-borda` | `--graphite-100 (#E9E9EC)` | `--graphite-800 (#2C2C33)` | borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card |
+| `--input-borda-largura` | `2px` | igual |  |
 | `--switch-background` | `--graphite-400 (#888896)` | `--graphite-500 (#696977)` | interruptor desligado: trilho 3,49:1 no branco; bolinha branca 3,49:1 no trilho |
 | `--ring` | `rgba(252, 2, 86, 0.40)` | `rgba(252, 2, 86, 0.45)` |  |
 | `--termometro-1` | `--pink-500 (#FC0256)` | igual |  |

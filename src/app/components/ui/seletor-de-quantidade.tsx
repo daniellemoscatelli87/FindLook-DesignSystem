@@ -27,7 +27,7 @@ export function SeletorDeQuantidade({ valor, onValorChange, rotulo, min = 0, max
   // Botões dentro de um campo: a exceção forma="quadrado" do Button (a pílula é o padrão).
   const botao = "size-10 toque:size-11";
   return (
-    <div role="group" aria-label={rotulo} data-slot="seletor-de-quantidade" className={cn("inline-flex items-center rounded-md border border-input bg-card", desabilitado && "opacity-50", className)}>
+    <div role="group" aria-label={rotulo} data-slot="seletor-de-quantidade" className={cn("inline-flex items-center rounded-md border-(length:--input-borda-largura) border-input-borda bg-card", desabilitado && "opacity-50", className)}>
       <Button type="button" variant="ghost" size="icon" forma="quadrado" className={botao} aria-label={`Diminuir a ${nome}`} disabled={desabilitado || valor - passo < min} onClick={() => onValorChange(Math.max(min, valor - passo))}>
         <Minus aria-hidden />
       </Button>
