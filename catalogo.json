@@ -50,7 +50,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "direto",
           "exports": [
             "AbasOuAcordeao"
@@ -1030,7 +1030,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1465,7 +1465,7 @@
         {
           "nome": "Trilha",
           "tipo": "componente",
-          "linha": 155,
+          "linha": 157,
           "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
           "props": [
             "itens",
@@ -4070,7 +4070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4308,7 +4308,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125,
+          "linha": 127,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -9070,7 +9070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9195,7 +9195,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125,
+          "linha": 127,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14218,7 +14218,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 151,
+          "linha": 157,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14244,7 +14244,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 322,
+          "linha": 325,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14260,7 +14260,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 470,
+          "linha": 473,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14268,7 +14268,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 477,
+          "linha": 480,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14276,7 +14276,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 484,
+          "linha": 487,
           "descricao": "",
           "props": [
             "valor",
@@ -14289,7 +14289,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 513,
+          "linha": 516,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14304,7 +14304,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 551,
+          "linha": 554,
           "descricao": "",
           "props": [
             "titulo",
@@ -14371,7 +14371,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14384,7 +14384,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14397,7 +14397,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 186,
+          "linha": 188,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14409,7 +14409,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 192,
+          "linha": 194,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14421,7 +14421,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 198,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14433,7 +14433,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 207,
+          "linha": 209,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14445,7 +14445,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 213,
+          "linha": 215,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -18886,7 +18886,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110,
+          "linha": 112,
           "uso": "direto",
           "exports": [
             "Tabs",
@@ -20638,7 +20638,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125,
+          "linha": 127,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20650,7 +20650,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 186,
+          "linha": 188,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20662,7 +20662,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 192,
+          "linha": 194,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20674,7 +20674,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 198,
+          "linha": 200,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20686,7 +20686,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 207,
+          "linha": 209,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20698,7 +20698,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 213,
+          "linha": 215,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21828,7 +21828,7 @@
       "nome": "PaginaEmBreve",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/PainelTemplates.tsx",
-      "linha": 580,
+      "linha": 582,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -23204,7 +23204,7 @@
       "nome": "FundoDaPagina",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 66,
+      "linha": 68,
       "descricao": "Fundo da página do painel, onde o cabeçalho fica (sem card em volta).",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23215,7 +23215,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 186
+          "linha": 188
         },
         {
           "pagina": "overlays",
@@ -23223,7 +23223,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 192
+          "linha": 194
         },
         {
           "pagina": "overlays",
@@ -23231,7 +23231,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 198
+          "linha": 200
         },
         {
           "pagina": "overlays",
@@ -23239,7 +23239,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 207
+          "linha": 209
         },
         {
           "pagina": "overlays",
@@ -23247,7 +23247,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 213
+          "linha": 215
         }
       ],
       "usaComponentes": [],
@@ -23257,7 +23257,7 @@
       "nome": "ConteudoDaAba",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 71,
+      "linha": 73,
       "descricao": "Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa).",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23268,7 +23268,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125
+          "linha": 127
         }
       ],
       "usaComponentes": [
@@ -23281,7 +23281,7 @@
       "nome": "TelaDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 91,
+      "linha": 93,
       "descricao": "Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23292,7 +23292,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125
+          "linha": 127
         }
       ],
       "usaComponentes": [
@@ -28099,7 +28099,7 @@
           "id": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 110
+          "linha": 112
         },
         {
           "id": "confete",
@@ -28300,37 +28300,37 @@
           "id": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 125
+          "linha": 127
         },
         {
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 186
+          "linha": 188
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 192
+          "linha": 194
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 198
+          "linha": 200
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 207
+          "linha": 209
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 213
+          "linha": 215
         },
         {
           "id": "mais-acoes",

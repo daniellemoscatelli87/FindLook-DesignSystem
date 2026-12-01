@@ -228,7 +228,7 @@ function ExemploOpcaoA() {
   return (
     <div className="space-y-3">
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
-      <CabecalhoDaPagina
+      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações da loja" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
         nivel={3}
         modo="computador"
         titulo="Configurações da loja"

@@ -15,8 +15,9 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * falta sai sem deixar espaço vazio. Fica fora de qualquer card, direto no fundo da página; o conteúdo vem embaixo.
  *
  * Partes, nesta ordem, no computador (a partir de 1280 px de tela):
- *  1. linha de navegação e ações: trilha (Breadcrumb do DS) à esquerda e ações da página à direita, centralizadas na
- *     altura. Sem trilha e sem ações, a linha some;
+ *  1. linha de navegação e ações: trilha (Trilha do DS) à esquerda e ações da página à direita, centralizadas na
+ *     altura. A trilha aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual
+ *     ("Painel › Peças"). Sem a prop trilha, mostra só a página atual (o título), para a linha nunca ficar vazia;
  *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca;
  *  3. título (Heading tamanho "page", h1): quebra de linha natural, nunca reticências; o trecho entre ** ** fica na cor
  *     da marca. Usa a largura toda, porque as ações ficam na linha de cima;
@@ -30,6 +31,7 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * não aparece. A trilha é a Trilha do DS (ui/breadcrumb.tsx).
  *
  * Celular e tablet (abaixo de 1280 px de tela): a trilha vira "voltar" (seta para a página de cima e o nome da página
+ * atual; numa página sem página de cima, só o nome da página
  * atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para uma barra
  * flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No tablet (768 a 1279 px), os
  * dois à direita; no celular (abaixo de 768 px), a barra ocupa a largura toda: o botão redondo à esquerda e a pílula
@@ -76,7 +78,11 @@ type CabecalhoDaPaginaProps = {
   /** Nome antigo de preTitulo (continua funcionando). */
   saudacao?: React.ReactNode;
   descricao?: React.ReactNode;
-  /** Trilha: da página mais alta até a atual (a última é a página atual). No celular e no tablet, vira "voltar". */
+  /**
+   * Trilha: da página mais alta até a atual (a última é a página atual). Passe sempre: numa página de primeiro nível,
+   * a área (ou o início) e a página ("Painel › Peças"). Sem ela, a trilha mostra só o título. No celular e no tablet,
+   * vira "voltar".
+   */
   trilha?: ItemDaTrilha[];
   acaoPrincipal?: AcaoDaPagina;
   acaoSecundaria?: AcaoDaPagina;
@@ -206,7 +212,8 @@ function CabecalhoDaPagina({
   };
 
   const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modo] : SO_COMPACTO[modo]);
-  const pai = trilha && trilha.length > 1 ? trilha[trilha.length - 2] : undefined;
+  // A trilha aparece sempre; sem a prop, só a página atual (o título sem o destaque).
+  const itensDaTrilha: ItemDaTrilha[] = trilha?.length ? trilha : [{ rotulo: titulo.replace(/\*\*/g, "") }];
   // "Mais ações": o BotaoMaisAcoes do DS (ui/mais-acoes.tsx), com a janela no estilo da busca.
   const propsDoMais = {
     acoes: itensDoMenu,
@@ -229,15 +236,13 @@ function CabecalhoDaPagina({
       ) : acoes}
     </div>
   );
-  const linhaComputador = (trilha?.length || temAcoes) ? (
+  const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
     <div data-slot="cabecalho-da-pagina-topo" className={cn("mb-6 flex min-h-10 flex-wrap items-center gap-x-6 gap-y-3", !(temAcoes && !naBarra) && so("computador"))}>
-      {trilha && trilha.length > 0 && (
-        <Trilha modo="trilha" itens={trilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} className={so("computador")} />
-      )}
+      <Trilha modo="trilha" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} className={so("computador")} />
       {acoesComputador}
     </div>
-  ) : null;
+  );
 
   return (
     <header
@@ -246,10 +251,8 @@ function CabecalhoDaPagina({
       data-modo={modo}
       className={cn("min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]", className)}
     >
-      {/* Celular e tablet: voltar para a página de cima + nome da página atual. */}
-      {pai && trilha && (
-        <Trilha modo="voltar" itens={trilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara }} className={cn("mb-6", so("compacto"))} />
-      )}
+      {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
+      <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara }} className={cn("mb-6", so("compacto"))} />
 
       {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
       {linhaComputador}

@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha aparece sempre"),
+    desc: pt("Para o cabeçalho nunca ficar com a primeira linha vazia, o CabecalhoDaPagina mostra sempre a trilha no computador: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Peças\"; sem a prop trilha, só a página atual. No celular e no tablet, continuam a seta de voltar e o nome da página; numa página sem página de cima, só o nome dela (Trilha modo \"voltar\" com um item só). Todos os templates e exemplos passam a ter trilha. Regras atualizadas em Sobreposições › Trilha (breadcrumb) e › Cabeçalho da página."),
+    page: "overlays", anchor: "breadcrumb",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Abas ou sanfona: pílulas dentro do card viram sanfona no celular com 3 ou mais"),
     desc: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Dentro do card você manteve a pílula como eu solicitei, porém no mobile a pílula só faz sentido se for até 2 itens; se forem mais itens, é melhor transformar em accordion.\" Componente novo AbasOuAcordeao (ui/abas-ou-acordeao.tsx, igual nos dois DS): abas em pílula dentro de um card; no celular (abaixo de 640 px, o corte de celular do DS), com 3 itens ou mais, vira a sanfona (Accordion) do DS, um aberto por vez, mantendo o item escolhido; no tablet e no computador, sempre pílula. A seção Abas documenta e diz que filtros (chips de filtro, controle segmentado ou pílulas de filtro, como \"Comparar por\") não são abas e ficam no lugar e no desenho deles."),
     page: "feedback", anchor: "tabs",

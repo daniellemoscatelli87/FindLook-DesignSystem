@@ -68,6 +68,8 @@ function PaginaDeExemplo({ fundo }: { fundo: string }) {
         <div className="space-y-6">
           <CabecalhoDaPagina
             nivel={3}
+            trilha={[{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Report (example)", "Relatório (exemplo)") }]}
+            textos={{ trilha: t("Trail (tabs example)", "Trilha (exemplo de abas)"), voltarPara: t("Back to", "Voltar para") }}
             titulo={t("Report (example)", "Relatório (exemplo)")}
             descricao={t("The page tabs sit on the background, right below the title: underlined.", "As abas da página ficam no fundo, logo abaixo do título: sublinhadas.")}
             abas={<AbasDaPagina idBase="abas-exemplo" rotulo={t("Report sections (example)", "Seções do relatório (exemplo)")} valor={secao} onChange={setSecao} abas={secoes} />}
@@ -135,7 +137,7 @@ export function SecaoAbas({ fundo = "bg-background", children }: { fundo?: strin
 </Card>
 
 /* Abas da página, no cabeçalho: AbasDaPagina (mesmo desenho sublinhado) */
-<CabecalhoDaPagina titulo="Relatório" abas={<AbasDaPagina abas={secoes} valor={secao} onChange={setSecao} idBase="relatorio" />} />
+<CabecalhoDaPagina trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Relatório" }]} titulo="Relatório" abas={<AbasDaPagina abas={secoes} valor={secao} onChange={setSecao} idBase="relatorio" />} />
 
 /* Dentro de um card, com 3 abas ou mais: pílula no tablet e no computador, sanfona no celular */
 <AbasOuAcordeao rotulo="Análise da rede" itens={[

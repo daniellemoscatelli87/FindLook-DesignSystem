@@ -148,8 +148,10 @@ const DestinoDaTrilha = React.forwardRef<HTMLElement, { href?: string; onClick?:
  * - a última é a página atual: sem link, em --foreground, com aria-current="page";
  * - os itens do meio longos são cortados com reticências (até 12rem) e mostram o nome inteiro no balão do navegador; o
  *   primeiro e o último nunca são cortados;
+ * - aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual ("Painel › Peças");
  * - celular e tablet (abaixo de 1280 px, no modo "auto"): a trilha vira "voltar": seta para a página de cima (nome
- *   "Voltar para …") e o nome da página atual ao lado (escondido dos leitores de tela, que já leem o título);
+ *   "Voltar para …") e o nome da página atual ao lado (escondido dos leitores de tela, que já leem o título); sem
+ *   página de cima, só o nome da página;
  * - é o que o CabecalhoDaPagina usa na primeira linha.
  */
 function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, textos, className }: TrilhaProps) {
@@ -195,7 +197,12 @@ function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, textos, classN
       </Button>
       <span aria-hidden className="min-w-0 truncate text-body-lg font-semibold text-foreground">{atual.rotulo}</span>
     </Breadcrumb>
-  ) : null;
+  ) : (
+    // Sem página de cima (página de primeiro nível sem área): só o nome da página, na mesma altura, sem seta.
+    <div data-slot="trilha-voltar" className={cn("flex min-h-11 items-center", modo === "auto" && "xl:hidden", modo !== "auto" && className)}>
+      <span aria-hidden className="min-w-0 truncate text-body-lg font-semibold text-foreground">{atual.rotulo}</span>
+    </div>
+  );
 
   if (modo === "trilha") return inteira;
   if (modo === "voltar") return voltar;

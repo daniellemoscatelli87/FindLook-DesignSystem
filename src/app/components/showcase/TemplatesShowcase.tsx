@@ -178,7 +178,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
   return (
     <TemplateFrame url="Painel da loja · Configurações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (template Configurações)" }}
           nivel={2}
           titulo="Configurações da loja"
           descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
@@ -501,14 +501,14 @@ function TeamTemplate() {
   return (
     <TemplateFrame url="Painel da loja · Equipe">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Equipe" }]}
           nivel={2}
           titulo="Equipe da loja"
           descricao={`${pessoas.length} pessoas com acesso ao painel do Ateliê Aurora.`}
           // Um botão principal por área visível: com o convite aberto, o principal é "Enviar convite" (no card do
           // convite) e a ação some do cabeçalho; o foco vai para o campo de e-mail. Cancelar fecha o convite.
           acaoPrincipal={convidando ? undefined : { rotulo: "Convidar pessoa", icone: <UserPlus />, onClick: () => setConvidando(true) }}
-          textos={{ acoesDaPagina: "Ações da página (template Equipe)" }}
+          textos={{ trilha: "Trilha (template Equipe)", acoesDaPagina: "Ações da página (template Equipe)" }}
         />
 
         {convidando && (
@@ -743,7 +743,7 @@ function InboxTemplate() {
   return (
     <TemplateFrame url="Painel da loja · Notificações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 @xl:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Notificações" }]} textos={{ trilha: "Trilha (template Notificações)" }}
           nivel={2}
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
@@ -917,7 +917,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
     <TemplateFrame>
       {/* Título, descrição e a escolha mensal/anual fora de card; os planos são os cards. */}
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e assinatura") }]} textos={{ trilha: "Trilha (template Planos e assinatura)" }}
           nivel={2}
           titulo={t("Plans & Pricing", "Planos e assinatura")}
           descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
@@ -1018,7 +1018,7 @@ function ContactTemplate() {
   return (
     <TemplateFrame url="Painel da loja · Suporte">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Ajuda e suporte" }]} textos={{ trilha: "Trilha (template Ajuda e suporte)" }}
           nivel={2}
           titulo="Ajuda e suporte"
           descricao="Ajuda para lojas parceiras: cadastro de peças, planilhas, fotos, equipe, plano e pagamento."

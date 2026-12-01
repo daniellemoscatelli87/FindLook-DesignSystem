@@ -18,6 +18,7 @@ function useExemplo(marca: Marca, t: Tr) {
   if (marca === "fl") {
     return {
       trilha: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças", onClick: () => {} }],
+      trilhaCurta: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças" }],
       pre: "Olá, Ana! 👋",
       titulo: "Peças da loja",
       descricao: "Todas as peças cadastradas na sua loja. Busque, filtre e abra uma peça para editar as fotos, o preço e a disponibilidade.",
@@ -38,6 +39,7 @@ function useExemplo(marca: Marca, t: Tr) {
   }
   return {
     trilha: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros"), onClick: () => {} }, { rotulo: t("Applications", "Candidaturas"), onClick: () => {} }],
+    trilhaCurta: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Applications", "Candidaturas") }],
     pre: t("Hello, Ana! 👋", "Olá, Ana! 👋"),
     titulo: t("Partner **applications**", "Candidaturas de **parceiros**"),
     descricao: t("Everyone who applied to the Partner network. Search, filter and open an application to review the profile and answer.", "Todas as pessoas que se candidataram à Rede de parceiros. Busque, filtre e abra uma candidatura para ver o perfil e responder."),
@@ -126,8 +128,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       id="cabecalho-pagina"
       titulo={t("Page header", "Cabeçalho da página")}
       quando={t(
-        "The opening of every screen of the panel and of the restricted area: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required, and every part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
-        "A abertura de toda tela do painel e da área restrita: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório, e cada parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
+        "The opening of every screen of the panel and of the restricted area: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
+        "A abertura de toda tela do painel e da área restrita: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
       nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}
@@ -153,7 +155,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
 // Abas que trocam de página (uma rota por aba): dê href a cada uma; viram links numa <nav>, com aria-current.
 <AbasDaPagina abas={[{ valor: "todas", rotulo: "Todas", href: "/pecas" }, …]} valor="todas" componenteDeLink={Link} />`}
       faca={[
-        t("Only the title is required: leave out what the page does not need.", "Só o título é obrigatório: deixe de fora o que a página não precisa."),
+        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Pieces\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Peças\". Deixe de fora as outras partes que a página não precisa."),
         t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
         t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
         t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
@@ -182,15 +184,15 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       <div className="space-y-6">
         <h3 className="text-body font-semibold text-foreground">{t("Variations", "Variações")}</h3>
         <div>
-          <Rotulo>{t("Title only", "Só o título")}</Rotulo>
+          <Rotulo>{t("The minimum: trail and title (first-level page: area and page)", "O mínimo: trilha e título (página de primeiro nível: área e página)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo">
-            <CabecalhoDaPagina modo="computador" nivel={3} titulo={marca === "fl" ? "Peças" : t("Applications", "Candidaturas")} textos={textos} />
+            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} titulo={marca === "fl" ? "Peças" : t("Applications", "Candidaturas")} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
           </FundoDaPagina>
         </div>
         <div>
           <Rotulo>{t("Pre-title, description and one action (it stays on the right)", "Pré-título, descrição e uma ação (fica à direita)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-uma-acao">
-            <CabecalhoDaPagina modo="computador" nivel={3} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} textos={textos} />
+            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} textos={{ ...textos, trilha: t("Trail (one action)", "Trilha (uma ação)") }} />
           </FundoDaPagina>
         </div>
         <div>
@@ -239,7 +241,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       <DataTable
         head={[t("Part", "Parte"), t("Computer (from 1280 px)", "Computador (a partir de 1280 px)"), t("Tablet and phone", "Tablet e celular")]}
         rows={[
-          [t("Trail", "Trilha"), t("Breadcrumb on the left of the first line; the last item is the current page.", "Breadcrumb à esquerda da primeira linha; o último item é a página atual."), t("Back arrow to the page above and the name of the current page.", "Seta de voltar para a página de cima e o nome da página atual.")],
+          [t("Trail", "Trilha"), t("Always on the left of the first line; the last item is the current page. On a first-level page, the area (or home) and the page; without the trilha prop, only the current page.", "Sempre à esquerda da primeira linha; o último item é a página atual. Numa página de primeiro nível, a área (ou o início) e a página; sem a prop trilha, só a página atual."), t("Back arrow to the page above and the name of the current page; on a page without a page above, only its name.", "Seta de voltar para a página de cima e o nome da página atual; numa página sem página de cima, só o nome dela.")],
           [t("Pre-title", "Pré-título"), t("Greeting, module or category, in the brand colour, above the title.", "Saudação, módulo ou categoria, na cor da marca, acima do título."), t("The same.", "O mesmo.")],
           [t("Title", "Título"), t("Page title token (h1), the whole width, wraps naturally.", "Token de título da página (h1), na largura toda, quebra a linha natural."), t("The same, smaller on the phone.", "O mesmo, menor no celular.")],
           [t("Description", "Descrição"), t("Secondary text, up to about 65 characters per line.", "Texto secundário, até cerca de 65 caracteres por linha."), t("The same.", "O mesmo.")],
