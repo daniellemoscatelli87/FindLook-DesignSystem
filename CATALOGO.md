@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 171 arquivos de componentes em `src/app/components/ui/` com 549 componentes exportados · 111 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 343 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
+**Resumo:** 173 arquivos de componentes em `src/app/components/ui/` com 550 componentes exportados · 110 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 344 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -219,7 +219,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 68 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 69 seções (ver `catalogo.json`)
 
 ### cabecalho-com-ilustracao
 
@@ -237,7 +237,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `MenuDoCelular` (props: `aberto`, `onAbertoChange`, `itens`, `atual`, `acao`, `acaoSecundaria`, `comoLink`, `textos`, `container`, `retornarFocoPara`): Menu do celular em folha inferior: os itens um por linha (48 px, seta à direita; o atual no rosa do selecionado) e as ações lado a lado embaixo. Fecha com Esc, com o fundo, arrastando para baixo e ao escolher um item.
   - `CabecalhoDoSite` (props: `itens`, `atual`, `acao`, `superficie`, `esconderAoRolar`, `inicioHref`, `rotuloInicio`, `logo`, `raiz`, `posicao`, `tela`, `textos`, `className`, `acaoSecundaria`, `transparenteNoTopo`, `iconeAoRolar`, `telaLarga`, `comoLink`, `containerDoMenu`)
 - **Funções e constantes:** `useRolagemDoCabecalho`
-- **Onde ver:** Moldura do site › Cabeçalho e menu do celular (`site#site-cabecalho`) · Sobreposições (overlays) › Janela, busca e cabeçalho sem itens (`overlays#janelas-e-cabecalho`) · Grid e espaçamento › Espaço abaixo do cabeçalho (`grid#grid-cabecalho`) · e mais 1 seções (ver `catalogo.json`)
+- **Onde ver:** Moldura do site › Cabeçalho e menu do celular (`site#site-cabecalho`) · Sobreposições (overlays) › Janela, busca e cabeçalho sem itens (`overlays#janelas-e-cabecalho`) · Navegação de landing page › Hero com a aba Saiba mais (`navegacao-landing#nav-hero-aba`) · e mais 3 seções (ver `catalogo.json`)
 
 ### cadastro-lojista
 
@@ -430,6 +430,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SimboloFindLook` (props: `className`)
   - `Carregando` (props: `mensagem`, `detalhe`, `variante`, `demoraMs`, `onTentarDeNovo`, `className`)
 - **Onde ver:** Quadro, conversa e tabela › Conversa e celular (`painel-e-admin#conversa`) · Movimento › Loaders e progresso (`motion#loaders`)
+
+### carrossel-de-depoimentos
+
+- **Arquivo:** [src/app/components/ui/carrossel-de-depoimentos.tsx](src/app/components/ui/carrossel-de-depoimentos.tsx)
+- **Quando usar:** CarrosselDeDepoimentos (os cards de depoimento lado a lado, com as setas embaixo)
+- **Componentes:**
+  - `CarrosselDeDepoimentos` (props: `rotulo`, `textos`, `className`, `children`)
+- **Onde ver:** Moldura do site › Carrossel de depoimentos (`site#site-carrossel-depoimentos`)
 
 ### cartao-de-escolha
 
@@ -707,7 +715,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `EtiquetaDeTema` (props: `className`): Um tema (área, segmento, assunto). É um item de lista (<li>): use dentro do GrupoDeEtiquetasDeTema. Para um tema sozinho no meio de um texto, use a classe .ds-etiqueta-tema num <span>.
   - `GrupoDeEtiquetasDeTema` (props: `className`): A lista dos temas de um item (<ul>), quebrando de linha com 8 px entre eles. Dê um aria-label ("Temas", "Áreas").
 - **Funções e constantes:** `htmlDaEtiquetaComMarcador`, `htmlDaEtiquetaDeSecao`, `htmlDasEtiquetasDeTema`
-- **Onde ver:** Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · Rótulos › Etiqueta de seção (`badges#etiqueta-de-secao`) · Rótulos › Etiqueta de tema (`badges#etiqueta-de-tema`) · e mais 4 seções (ver `catalogo.json`)
+- **Onde ver:** Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · Rótulos › Etiqueta de seção (`badges#etiqueta-de-secao`) · Rótulos › Etiqueta de tema (`badges#etiqueta-de-tema`) · e mais 14 seções (ver `catalogo.json`)
 
 ### faixa-parceiros
 
@@ -756,7 +764,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GlassCard` (props: `finish`, `intensity`, `tone`, `tint`, `interactive`, `opacity`, `blur`, `className`, `style`, `children`)
   - `GlassScene` (props: `dark`, `className`, `children`)
 - **Funções e constantes:** `glassSceneTexture`, `glassOpacityTable`, `glassTextContrast`
-- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Cards › Vidro no tema escuro (`cards#card-glass-escuro`) · Cards › O que evitar (`cards#card-guidelines`) · e mais 3 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Vidro com conteúdo (`cards#card-glass-conteudo`) · Cards › Vidro no tema escuro (`cards#card-glass-escuro`) · Cards › O que evitar (`cards#card-guidelines`) · e mais 4 seções (ver `catalogo.json`)
 
 ### grade-de-cards
 
@@ -767,7 +775,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 147 seções (ver `catalogo.json`)
+- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 148 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -886,10 +894,10 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### hero-com-aba
 
 - **Arquivo:** [src/app/components/ui/hero-com-aba.tsx](src/app/components/ui/hero-com-aba.tsx)
-- **Quando usar:** HeroComAba e AbaSaibaMais (hero com a aba "Saiba mais"): O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto e Rede de Parceiros), trazido como está para as landings da FindLook: um painel grande e arredondado com uma aba branca recortada no centro da base, com "Saiba mais" e a seta numa cápsula. A aba tem a cor da seção seguinte, então ela e a seção viram uma peça só.
+- **Quando usar:** No servidor não existe layout: useEffect lá, useLayoutEffect no navegador (a medida entra antes da pintura).
 - **Componentes:**
-  - `AbaSaibaMais` (props: `rotulo`, `alvo`, `raiz`, `deslocamento`, `href`, `onClick`, `className`)
-  - `HeroComAba` (props: `rotulo`, `alvo`, `corDaAba`, `fundo`, `telaCheia`, `tela`, `raiz`, `deslocamento`, `classNamePainel`, `className`, `style`, `children`)
+  - `AbaSaibaMais` (props: `rotulo`, `alvo`, `raiz`, `deslocamento`, `href`, `onClick`, `className`): A aba como link (a do painel: computador, ou celular sem sobePorCima): rolagem suave até a seção, que recebe o foco.
+  - `HeroComAba` (props: `rotulo`, `alvo`, `corDaAba`, `fundo`, `telaCheia`, `espiada`, `tela`, `raiz`, `deslocamento`, `topo`, `sobePorCima`, `classNamePainel`, `className`, `style`, `children`)
 - **Onde ver:** Navegação de landing page › Hero com a aba Saiba mais (`navegacao-landing#nav-hero-aba`) · Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) · Navegação de landing page › Classes de CSS puro (`navegacao-landing#nav-classes`)
 
 ### hover-card
@@ -953,6 +961,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `Label` (props: `className`, `obrigatorio`, `children`)
 - **Onde ver:** Campos e formulários › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) · Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) · e mais 2 seções (ver `catalogo.json`)
+
+### ligar-carrossel-de-depoimentos
+
+- **Arquivo:** [src/app/components/ui/ligar-carrossel-de-depoimentos.ts](src/app/components/ui/ligar-carrossel-de-depoimentos.ts)
+- **Quando usar:** ligarCarrosselDeDepoimentos: liga as setas do carrossel de depoimentos (classes .ds-carrossel-depoimentos do theme.css). Para páginas de HTML puro; o componente CarrosselDeDepoimentos (React) usa a mesma função. Cada seta anda um card (rolagem suave; na hora com "menos movimento") e fica desabilitada no começo ou no fim. Recebe a raiz onde procurar (padrão: o documento) ou o próprio carrossel;
+- **Funções e constantes:** `ligarCarrosselDeDepoimentos`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
 ### ligar-luz-do-cursor
 
@@ -1380,7 +1395,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Prosa (texto longo: Termos de uso, Política de privacidade, páginas de ajuda): mesma API nos dois DS (FindLook e Dani Moscatelli). Aplica a tipografia do DS a um texto corrido em HTML simples (h1, h2, h3, p, ul, ol, a, strong, blockquote, table, hr), sem classes em cada elemento.
 - **Componentes:**
   - `Prosa` (props: `tamanho`, `html`, `className`, `children`)
-- **Onde ver:** Moldura do site › Prosa (textos longos) (`site#site-prosa`)
+- **Onde ver:** Moldura do site › Prosa (textos longos) (`site#site-prosa`) · Princípios de design (`principles`, fora das seções)
 
 ### prova-social
 
@@ -1725,8 +1740,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/timeline.tsx](src/app/components/ui/timeline.tsx)
 - **Quando usar:** Timeline (linha do tempo) — portada da seção "Como funciona" do site do estúdio.
 - **Componentes:**
-  - `Timeline` (props: `etapas`, `alternar`, `limite`, `checkNasFeitas`, `animar`, `className`)
-- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Início › Novidades (`overview#whats-new`) · e mais 1 seções (ver `catalogo.json`)
+  - `Timeline` (props: `etapas`, `alternar`, `limite`, `checkNasFeitas`, `animar`, `nivel`, `className`)
+- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Início › Novidades (`overview#whats-new`) · e mais 2 seções (ver `catalogo.json`)
 
 ### titulo-de-grupo
 
@@ -1913,19 +1928,18 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:196](src/app/components/showcase/StepperShowcase.tsx#L196) |  | 1 |
 | `CardComLuzDocs` | Moldura do site › Card com luz (`site#site-card-com-luz`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
 | `SecaoBeneficiosDosDoisLados` | Moldura do site › Benefícios dos dois lados (`site#site-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
-| `FundoDeExemplo`<br>Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda. | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:23](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L23) | `DoodleTexture`, `Parallax` | 1 |
-| `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+6) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:47](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L47) |  | 2 |
-| `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Hero com a aba Saiba mais (`navegacao-landing#nav-hero-aba`) (+2) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:99](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L99) |  | 2 |
+| `FundoDeExemplo`<br>Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda. | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:24](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L24) | `DoodleTexture`, `Parallax` | 1 |
+| `CaixaDeRolagem`<br>Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado). | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+6) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:52](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L52) |  | 2 |
+| `Recheio`<br>Blocos neutros para dar rolagem às demonstrações (decorativos). | Navegação de landing page › Hero com a aba Saiba mais (`navegacao-landing#nav-hero-aba`) (+2) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:104](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L104) |  | 2 |
 | `Palco`<br>Palco cinza das demonstrações: a cápsula branca flutua sobre um fundo cinza claro. | Campos e formulários › Campo com botão (`campos#campo-com-botao`) | [src/app/components/showcase/shared/SecaoCampoComBotao.tsx:18](src/app/components/showcase/shared/SecaoCampoComBotao.tsx#L18) |  | 1 |
 | `DemoDoCursor` | Demonstrações animadas › Cursor de demonstração (`demonstracoes#cursor-de-demonstracao`) | [src/app/components/showcase/DemonstracoesShowcase.tsx:21](src/app/components/showcase/DemonstracoesShowcase.tsx#L21) | `Button`, `CursorDeDemonstracao`, `Input` | 2 |
 
-### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (35)
+### 2.3 Demonstrações nas páginas de fundamentos e diretrizes (34)
 
 Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, tokens). Normalmente não vão para o produto como estão; servem de referência de comportamento.
 
 | Padrão | Onde ver | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|---|
-| `PrincipleCard` | Princípios de design | [src/app/components/showcase/PrinciplesShowcase.tsx:87](src/app/components/showcase/PrinciplesShowcase.tsx#L87) |  | 3 |
 | `LogoCard`<br>Card de logo | Marca › Assinatura horizontal (`brand#brand-assinatura`) (+3) | [src/app/components/showcase/BrandShowcase.tsx:92](src/app/components/showcase/BrandShowcase.tsx#L92) | `Dica` | 3 |
 | `ColorChip`<br>Amostra de cor | Marca › Identidade cromática (`brand#brand-paleta`) | [src/app/components/showcase/BrandShowcase.tsx:124](src/app/components/showcase/BrandShowcase.tsx#L124) |  | 2 |
 | `RuleCard`<br>Certo / Errado | Marca › Regras para crescer (`brand#brand-regras`) | [src/app/components/showcase/BrandShowcase.tsx:153](src/app/components/showcase/BrandShowcase.tsx#L153) |  | 2 |
@@ -2016,10 +2030,10 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:623](src/app/components/showcase/OverlaysShowcase.tsx#L623) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Header e menus › Logo no celular (`header#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
 | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:391](src/app/components/showcase/StepperShowcase.tsx#L391) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
-| Moldura do site › Botão do WhatsApp (`site#site-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:229](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L229) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
-| Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:161](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L161) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
-| Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:311](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L311) | `CurvaSecao` | 4 |
-| Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:411](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L411) | `MenuDeAncoras` | 4 |
+| Moldura do site › Botão do WhatsApp (`site#site-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:242](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L242) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
+| Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:166](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L166) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
+| Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:356](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L356) | `CurvaSecao` | 4 |
+| Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:456](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L456) | `CabecalhoDoSite`, `MenuDeAncoras` | 4 |
 
 ## 3. Tokens
 
@@ -2419,7 +2433,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Linha do tempo** (`timeline`): `timeline-demo` Demonstração · `timeline-anatomy` Anatomia · `timeline-motion` Movimento: indicador de etapas · `timeline-usage` Uso · `lista-de-passos` Lista de passos · `seletor-de-etapa` Seletor de etapa
 - **Etapas (Stepper)** (`stepper`): `stepper-demo` Demonstração · `stepper-estados` Estados das etapas · `stepper-controles` Voltar e Continuar · `stepper-responsivo` Responsividade · `stepper-modelos` Quatro modelos · `stepper-conteudo` Área de conteúdo · `stepper-a11y` Acessibilidade · `stepper-usage` Uso
 - **Upload** (`upload`): `upload-dropzone` Área de soltar · `recorte-de-foto` Recorte de foto · `imagem-enviando` Imagem enviando e iniciais
-- **Moldura do site** (`site`): `site-cabecalho` Cabeçalho e menu do celular · `site-rodape` Rodapé do site · `site-conta` Moldura das telas de conta · `site-erro` Página de erro (404) · `site-hero` Vantagens e prova social · `site-beneficios` Benefícios dos dois lados · `site-card-com-luz` Card com luz · `site-logo` Logo · `site-links` Links de texto · `site-prosa` Prosa (textos longos) · `site-redes-sociais` Links de redes sociais · `site-pilulas-destaque` Pílulas de destaque · `site-depoimentos` Card de depoimento · `site-botao-whatsapp` Botão do WhatsApp
+- **Moldura do site** (`site`): `site-cabecalho` Cabeçalho e menu do celular · `site-rodape` Rodapé do site · `site-conta` Moldura das telas de conta · `site-erro` Página de erro (404) · `site-hero` Vantagens e prova social · `site-beneficios` Benefícios dos dois lados · `site-card-com-luz` Card com luz · `site-logo` Logo · `site-links` Links de texto · `site-prosa` Prosa (textos longos) · `site-carrossel-depoimentos` Carrossel de depoimentos · `site-redes-sociais` Links de redes sociais · `site-pilulas-destaque` Pílulas de destaque · `site-depoimentos` Card de depoimento · `site-botao-whatsapp` Botão do WhatsApp
 - **Navegação de landing page** (`navegacao-landing`): `nav-exemplo` Página de exemplo · `nav-hero-aba` Hero com a aba Saiba mais · `nav-curva` Curva entre seções · `nav-parallax` Parallax · `nav-menu-ancoras` Menu de âncoras · `nav-progresso` Progresso de leitura · `nav-secao-fixa` Seção fixa · `nav-surgir` Surgir ao rolar e voltar ao topo · `nav-classes` Classes de CSS puro
 - **Campos e formulários** (`campos`): `campo-padrao` Campo (o campo padrão) · `campo-de-busca` Campo de busca · `campo-texto-longo` Texto longo com contador · `grupo-de-opcoes` Grupo de opções e interruptor · `lista-de-opcoes` Lista de opções · `seletor-de-quantidade` Seletor de quantidade · `caixa-de-codigo` Caixa de código · `botao-de-envio` Botão de envio · `calendario` Seletor de data (Calendar) · `campo-de-endereco` Endereço com sugestões (CampoDeEndereco) · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `caixa-de-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
 - **Chips e estados** (`chips-e-estados`): `chip-de-estado` Chip de estado · `chips-filtro` Chips de filtro · `etiquetas-tons` Etiquetas e bases por tom · `alerta-tom` Alerta com tom · `estado-vazio` Estado vazio · `avaliacao-e-grupos` Avaliação e título de grupo

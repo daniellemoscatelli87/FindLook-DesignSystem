@@ -5,13 +5,13 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 171,
-    "componentesExportados": 549,
-    "templatesEPadroesSoEmDemonstracao": 111,
+    "arquivosDeComponentes": 173,
+    "componentesExportados": 550,
+    "templatesEPadroesSoEmDemonstracao": 110,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 343,
+    "ancoras": 344,
     "propostas": 75
   },
   "componentes": [
@@ -1137,7 +1137,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194,
+          "linha": 195,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -1375,7 +1375,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1991,7 +1991,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2003,7 +2003,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2015,7 +2015,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2447,7 +2447,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2459,7 +2459,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2471,7 +2471,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2497,6 +2497,18 @@
           "arquivo": "src/app/components/showcase/DemonstracoesShowcase.tsx",
           "linha": 107,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
           "exports": [
             "Button"
           ]
@@ -2620,7 +2632,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -2633,6 +2645,30 @@
           "titulo": "Janela, busca e cabeçalho sem itens",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 534,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDoSite"
+          ]
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-hero-aba",
+          "titulo": "Hero com a aba Saiba mais",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 229,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDoSite"
+          ]
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-menu-ancoras",
+          "titulo": "Menu de âncoras",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 456,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -2656,7 +2692,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDoSite"
@@ -3381,7 +3417,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -4182,7 +4218,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -4578,7 +4614,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -4914,7 +4950,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
@@ -5115,6 +5151,45 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Carregando"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/carrossel-de-depoimentos.tsx",
+      "nome": "carrossel-de-depoimentos",
+      "quandoUsar": "CarrosselDeDepoimentos (os cards de depoimento lado a lado, com as setas embaixo)",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CarrosselDeDepoimentos",
+          "tipo": "componente",
+          "linha": 33,
+          "descricao": "",
+          "props": [
+            "rotulo",
+            "textos",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CarrosselDeDepoimentosProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21,
+          "uso": "direto",
+          "exports": [
+            "CarrosselDeDepoimentos"
           ]
         }
       ]
@@ -6605,7 +6680,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6617,7 +6692,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 311,
+          "linha": 356,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6629,7 +6704,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -7007,7 +7082,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -7019,7 +7094,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360,
+          "linha": 405,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -7535,7 +7610,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PaginaDeErro"
@@ -7831,6 +7906,126 @@
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 56,
           "uso": "na página, fora das seções",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 171,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 130,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "ilustracoes",
+          "paginaRotulo": "Mascote & Ilustrações",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/IllustrationsShowcase.tsx",
+          "linha": 233,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 265,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 420,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "voice",
+          "paginaRotulo": "Tom de voz",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
+          "linha": 97,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "states",
+          "paginaRotulo": "Estados de informação",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/StatesShowcase.tsx",
+          "linha": 67,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "catalogo",
+          "paginaRotulo": "Catálogo de componentes",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
+          "linha": 134,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 71,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
           ]
@@ -8241,6 +8436,18 @@
           "uso": "direto",
           "exports": [
             "GlassCard"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-depoimentos",
+          "titulo": "Card de depoimento",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 161,
+          "uso": "direto",
+          "exports": [
+            "GlassScene"
           ]
         },
         {
@@ -8955,7 +9162,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8968,7 +9175,7 @@
           "ancora": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9794,7 +10001,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9806,7 +10013,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106,
+          "linha": 107,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9818,7 +10025,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9830,7 +10037,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9842,7 +10049,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194,
+          "linha": 195,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9854,7 +10061,19 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9866,7 +10085,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9878,7 +10097,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229,
+          "linha": 242,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9890,7 +10109,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9902,7 +10121,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 311,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9914,7 +10133,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360,
+          "linha": 405,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9926,7 +10145,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 411,
+          "linha": 456,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9938,7 +10157,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 510,
+          "linha": 555,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9950,7 +10169,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 551,
+          "linha": 596,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9962,7 +10181,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 605,
+          "linha": 650,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11972,7 +12191,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -12008,10 +12227,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 168,
+          "linha": 171,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12020,10 +12239,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-          "linha": 115,
+          "linha": 91,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12035,7 +12254,7 @@
           "linha": 130,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12047,7 +12266,7 @@
           "linha": 233,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12059,7 +12278,7 @@
           "linha": 265,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12071,7 +12290,7 @@
           "linha": 420,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12083,7 +12302,7 @@
           "linha": 97,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12095,7 +12314,7 @@
           "linha": 67,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -12107,7 +12326,7 @@
           "linha": 134,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         }
       ]
@@ -12115,14 +12334,14 @@
     {
       "arquivo": "src/app/components/ui/hero-com-aba.tsx",
       "nome": "hero-com-aba",
-      "quandoUsar": "HeroComAba e AbaSaibaMais (hero com a aba \"Saiba mais\"): O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto e Rede de Parceiros), trazido como está para as landings da FindLook: um painel grande e arredondado com uma aba branca recortada no centro da base, com \"Saiba mais\" e a seta numa cápsula. A aba tem a cor da seção seguinte, então ela e a seção viram uma peça só.",
+      "quandoUsar": "No servidor não existe layout: useEffect lá, useLayoutEffect no navegador (a medida entra antes da pintura).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "AbaSaibaMais",
           "tipo": "componente",
-          "linha": 41,
-          "descricao": "",
+          "linha": 135,
+          "descricao": "A aba como link (a do painel: computador, ou celular sem sobePorCima): rolagem suave até a seção, que recebe o foco.",
           "props": [
             "rotulo",
             "alvo",
@@ -12137,7 +12356,7 @@
         {
           "nome": "HeroComAba",
           "tipo": "componente",
-          "linha": 81,
+          "linha": 177,
           "descricao": "",
           "props": [
             "rotulo",
@@ -12145,9 +12364,12 @@
             "corDaAba",
             "fundo",
             "telaCheia",
+            "espiada",
             "tela",
             "raiz",
             "deslocamento",
+            "topo",
+            "sobePorCima",
             "classNamePainel",
             "className",
             "style",
@@ -12168,7 +12390,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12180,7 +12402,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12192,7 +12414,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -12734,6 +12956,25 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/ligar-carrossel-de-depoimentos.ts",
+      "nome": "ligar-carrossel-de-depoimentos",
+      "quandoUsar": "ligarCarrosselDeDepoimentos: liga as setas do carrossel de depoimentos (classes .ds-carrossel-depoimentos do theme.css). Para páginas de HTML puro; o componente CarrosselDeDepoimentos (React) usa a mesma função. Cada seta anda um card (rolagem suave; na hora com \"menos movimento\") e fica desabilitada no começo ou no fim. Recebe a raiz onde procurar (padrão: o documento) ou o próprio carrossel;",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "ligarCarrosselDeDepoimentos",
+          "tipo": "utilitário",
+          "linha": 7,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
+    },
+    {
       "arquivo": "src/app/components/ui/ligar-luz-do-cursor.ts",
       "nome": "ligar-luz-do-cursor",
       "quandoUsar": "ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco \"@ds-css-puro:card-com-luz\": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.",
@@ -12982,7 +13223,7 @@
           "ancora": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36,
+          "linha": 37,
           "uso": "direto",
           "exports": [
             "redesSociais",
@@ -13026,7 +13267,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -13090,7 +13331,7 @@
           "ancora": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 259,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "LinkDeTexto",
@@ -13104,7 +13345,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "LinkDeTexto"
@@ -13315,7 +13556,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -13327,7 +13568,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -13381,7 +13622,7 @@
           "ancora": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 249,
+          "linha": 250,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13393,7 +13634,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62,
+          "linha": 63,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -13492,7 +13733,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LuzDoCursor",
@@ -13920,7 +14161,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 411,
+          "linha": 456,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13932,7 +14173,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13944,7 +14185,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -14249,7 +14490,7 @@
           "ancora": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "MolduraDeConta"
@@ -16287,7 +16528,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360,
+          "linha": 405,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -16299,7 +16540,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -16311,7 +16552,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Parallax"
@@ -16542,7 +16783,7 @@
           "ancora": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117,
+          "linha": 118,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -16759,7 +17000,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 510,
+          "linha": 555,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16771,7 +17012,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16783,7 +17024,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16876,8 +17117,20 @@
           "ancora": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 275,
+          "linha": 276,
           "uso": "direto",
+          "exports": [
+            "Prosa"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
           "exports": [
             "Prosa"
           ]
@@ -16917,7 +17170,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172,
+          "linha": 173,
           "uso": "direto",
           "exports": [
             "ProvaSocial"
@@ -17205,7 +17458,7 @@
           "ancora": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106,
+          "linha": 107,
           "uso": "direto",
           "exports": [
             "RodapeDoSite"
@@ -17279,7 +17532,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 551,
+          "linha": 596,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -17291,7 +17544,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -17303,7 +17556,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651,
+          "linha": 696,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -17547,7 +17800,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148,
+          "linha": 149,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17976,7 +18229,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -17988,7 +18241,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -19002,7 +19255,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 605,
+          "linha": 650,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -19027,7 +19280,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -19638,7 +19891,7 @@
         {
           "nome": "Timeline",
           "tipo": "componente",
-          "linha": 49,
+          "linha": 55,
           "descricao": "",
           "props": [
             "etapas",
@@ -19646,6 +19899,7 @@
             "limite",
             "checkNasFeitas",
             "animar",
+            "nivel",
             "className"
           ],
           "reexportaDe": null
@@ -19701,6 +19955,18 @@
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1223,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Timeline"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
           "exports": [
             "Timeline"
           ]
@@ -20051,7 +20317,7 @@
           "ancora": "gs-overview",
           "titulo": "O que é o FindLook Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 185,
+          "linha": 188,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20063,7 +20329,7 @@
           "ancora": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218,
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20075,7 +20341,7 @@
           "ancora": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 234,
+          "linha": 237,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20087,7 +20353,7 @@
           "ancora": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 245,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21324,7 +21590,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 605,
+          "linha": 650,
           "uso": "direto",
           "exports": [
             "VoltarAoTopo"
@@ -21360,7 +21626,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 166,
           "uso": "dentro de outro exemplo",
           "exports": [
             "VoltarAoTopo"
@@ -21370,18 +21636,6 @@
     }
   ],
   "padroesSoEmDemonstracao": [
-    {
-      "nome": "PrincipleCard",
-      "tipo": "demonstração de conceito",
-      "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-      "linha": 87,
-      "descricao": "",
-      "pagina": "principles",
-      "paginaRotulo": "Princípios de design",
-      "onde": [],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 3
-    },
     {
       "nome": "LogoCard",
       "tipo": "demonstração de conceito",
@@ -21602,7 +21856,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148
+          "linha": 149
         }
       ],
       "usaComponentes": [
@@ -24328,7 +24582,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247
+          "linha": 248
         }
       ],
       "usaComponentes": [
@@ -24359,7 +24613,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194
+          "linha": 195
         }
       ],
       "usaComponentes": [
@@ -24372,7 +24626,7 @@
       "nome": "FundoDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 23,
+      "linha": 24,
       "descricao": "Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda.",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -24383,7 +24637,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 166
         },
         {
           "pagina": "navegacao-landing",
@@ -24391,7 +24645,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360
+          "linha": 405
         }
       ],
       "usaComponentes": [
@@ -24404,7 +24658,7 @@
       "nome": "CaixaDeRolagem",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 47,
+      "linha": 52,
       "descricao": "Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -24415,7 +24669,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 166
         },
         {
           "pagina": "navegacao-landing",
@@ -24423,7 +24677,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 229
         },
         {
           "pagina": "navegacao-landing",
@@ -24431,7 +24685,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360
+          "linha": 405
         },
         {
           "pagina": "navegacao-landing",
@@ -24439,7 +24693,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 411
+          "linha": 456
         },
         {
           "pagina": "navegacao-landing",
@@ -24447,7 +24701,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 510
+          "linha": 555
         },
         {
           "pagina": "navegacao-landing",
@@ -24455,7 +24709,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 551
+          "linha": 596
         },
         {
           "pagina": "navegacao-landing",
@@ -24463,7 +24717,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 605
+          "linha": 650
         }
       ],
       "usaComponentes": [],
@@ -24473,7 +24727,7 @@
       "nome": "Recheio",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 99,
+      "linha": 104,
       "descricao": "Blocos neutros para dar rolagem às demonstrações (decorativos).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -24484,7 +24738,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 229
         },
         {
           "pagina": "navegacao-landing",
@@ -24492,7 +24746,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360
+          "linha": 405
         },
         {
           "pagina": "navegacao-landing",
@@ -24500,7 +24754,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 551
+          "linha": 596
         }
       ],
       "usaComponentes": [],
@@ -25165,7 +25419,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 229,
+      "linha": 242,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -25179,7 +25433,7 @@
       "ancora": "nav-exemplo",
       "titulo": "Página de exemplo",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 161,
+      "linha": 166,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "CurvaSecao",
@@ -25196,7 +25450,7 @@
       "ancora": "nav-curva",
       "titulo": "Curva entre seções",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 311,
+      "linha": 356,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "CurvaSecao"
@@ -25208,9 +25462,10 @@
       "ancora": "nav-menu-ancoras",
       "titulo": "Menu de âncoras",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 411,
+      "linha": 456,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
+        "CabecalhoDoSite",
         "MenuDeAncoras"
       ]
     }
@@ -27437,27 +27692,27 @@
           "id": "gs-overview",
           "titulo": "O que é o FindLook Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 185
+          "linha": 188
         },
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
           "tituloEn": "Using the system",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218
+          "linha": 221
         },
         {
           "id": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 234
+          "linha": 237
         },
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
           "tituloEn": "Develop",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 245
+          "linha": 248
         }
       ]
     },
@@ -29372,85 +29627,91 @@
           "id": "site-cabecalho",
           "titulo": "Cabeçalho e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 62
+          "linha": 63
         },
         {
           "id": "site-rodape",
           "titulo": "Rodapé do site",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 106
+          "linha": 107
         },
         {
           "id": "site-conta",
           "titulo": "Moldura das telas de conta",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 127
+          "linha": 128
         },
         {
           "id": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 148
+          "linha": 149
         },
         {
           "id": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 172
+          "linha": 173
         },
         {
           "id": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 194
+          "linha": 195
         },
         {
           "id": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 247
+          "linha": 248
         },
         {
           "id": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 249
+          "linha": 250
         },
         {
           "id": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 259
+          "linha": 260
         },
         {
           "id": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 275
+          "linha": 276
+        },
+        {
+          "id": "site-carrossel-depoimentos",
+          "titulo": "Carrossel de depoimentos",
+          "arquivo": "src/app/components/showcase/shared/SecaoCarrosselDeDepoimentos.tsx",
+          "linha": 21
         },
         {
           "id": "site-redes-sociais",
           "titulo": "Links de redes sociais",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 36
+          "linha": 37
         },
         {
           "id": "site-pilulas-destaque",
           "titulo": "Pílulas de destaque",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 117
+          "linha": 118
         },
         {
           "id": "site-depoimentos",
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 160
+          "linha": 161
         },
         {
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 229
+          "linha": 242
         }
       ]
     },
@@ -29463,55 +29724,55 @@
           "id": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 166
         },
         {
           "id": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 229
         },
         {
           "id": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 311
+          "linha": 356
         },
         {
           "id": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 360
+          "linha": 405
         },
         {
           "id": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 411
+          "linha": 456
         },
         {
           "id": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 510
+          "linha": 555
         },
         {
           "id": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 551
+          "linha": 596
         },
         {
           "id": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 605
+          "linha": 650
         },
         {
           "id": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 651
+          "linha": 696
         }
       ]
     },
