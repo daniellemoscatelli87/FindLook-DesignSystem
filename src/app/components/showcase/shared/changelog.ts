@@ -27,6 +27,10 @@ export const changelog: ChangeEntry[] = [
     page: "navegacao-landing", anchor: "nav-hero-aba",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha do topo: agora dá para tocar"),
+    desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
     desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
     page: "catalogo",
