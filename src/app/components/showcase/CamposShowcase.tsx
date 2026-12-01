@@ -18,6 +18,7 @@ import { SecaoCamposComAfixo, SecaoEscolhaOrdenada, SecaoEscalaDeNotas } from ".
 import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
 import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 import { SecaoItemMarcavel } from "./shared/PecasDoProdutoDocs";
+import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
 
 /* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão. */
 
@@ -100,6 +101,20 @@ function CamposShowcaseBase() {
           dos={["Escreva o erro dizendo como corrigir.", "Agrupe campos curtos com a GradeDeCampos (dois por linha só quando cabem)."]}
           donts={["Usar o texto de exemplo (placeholder) como rótulo.", "Montar rótulo, campo e erro à mão no produto."]}
         />
+        <SubTitle>Borda do campo</SubTitle>
+        <p className="text-body-sm text-muted-foreground">Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez.</p>
+        <DataTable
+          head={["Token ou estado", "Valor", "Onde"]}
+          rows={[
+            [<Mono>--input-borda</Mono>, "grafite 100, #E9E9EC (claro) · grafite 800 (escuro)", "Só campos de formulário: campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, valor, código, caixa de marcar, opção (radio), o campo do campo com botão e as caixas da escala de notas, o seletor de quantidade e o botão de busca do painel. Classe border-input-borda."],
+            [<Mono>--input-borda-largura</Mono>, "2 px", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura)."],
+            ["Foco", "Borda em --ring e anel de 2 px por fora", "Foco pelo teclado, sem mudança."],
+            ["Erro", "Borda de 2 px em --error, fundo de erro e mensagem", "aria-invalid; a mensagem diz como corrigir."],
+            ["Desativado", "Borda --border-strong e opacidade de 50%", "O campo não pode ser usado."],
+            [<Mono>--input</Mono>, "grafite 400", "Botão de contorno, chip, alternador e interruptor desligado (não são campos). Cards, menus, botões, a escolha ordenada, as caixas de opções de formulário e a cápsula do campo com botão continuam com o próprio contorno."],
+          ]}
+        />
+        <p className="text-body-sm text-muted-foreground"><span className="font-semibold text-foreground">Acessibilidade. </span>O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, o anel de foco e o estado de erro são fortes e o erro nunca depende só da cor (tem mensagem).</p>
       </section>
 
       <section id="campo-de-busca" className="scroll-mt-32 space-y-6">
@@ -140,6 +155,8 @@ function CamposShowcaseBase() {
       <SecaoCaixaDeConsentimento />
 
       <SecaoCampoComBotao />
+
+      <SecaoListaDeOpcoes id="lista-de-opcoes" />
 
       <section id="seletor-de-quantidade" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Seletor de quantidade" description="Menos, o número e mais: estoque por tamanho. O menos para no mínimo e o mais no máximo; o número pulsa de leve a cada mudança e é anunciado." />

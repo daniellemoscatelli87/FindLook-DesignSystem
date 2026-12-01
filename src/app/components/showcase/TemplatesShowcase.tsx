@@ -37,9 +37,8 @@ import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "../ui/cartao-de-escolh
 import { IconeModa, type NomeIconeModa } from "../ui/fashion-icons";
 import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionHeader } from "./shared/SectionHeader";
-import { CabecalhoDaPagina } from "../ui/painel-cabecalho";
+import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
 import { CardComCabecalho } from "../ui/painel-dados";
-import { AbasComContador } from "../ui/painel-produtos";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { CardDePreco } from "../ui/card-de-preco";
 import { MolduraDeConta } from "../ui/moldura-de-conta";
@@ -75,7 +74,8 @@ function TemplateFrame({ children, className = "", url = "Painel da loja · Find
   // cabeçalho (fora de card) e os cards com cabeçalho de ícone.
   if (embutido) return <div className={className}>{children}</div>;
   return (
-    <div className={`rounded-lg border border-border overflow-hidden ${className}`} style={{ boxShadow: "var(--shadow-lg)" }}>
+    // data-destino-da-barra e contain: layout: a barra de ações do celular (CabecalhoDaPagina) fica no pé da moldura.
+    <div data-destino-da-barra className={`rounded-lg border border-border overflow-hidden [contain:layout] ${className}`} style={{ boxShadow: "var(--shadow-lg)" }}>
       {/* Browser chrome */}
       <div className="h-9 bg-muted/60 border-b border-border flex items-center px-4 gap-2 shrink-0">
         <div className="flex gap-1">
@@ -98,7 +98,7 @@ function TemplateFrame({ children, className = "", url = "Painel da loja · Find
    Helpers dos templates FindLook
 ───────────────────────────────────────────── */
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const campo = "w-full bg-background border border-input rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
+const campo = "w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
 const textoMarca = "text-[var(--primary-text,var(--primary))]";
 
 /* Símbolo + wordmark FindLook, com legenda opcional (ex.: nome da loja) */
@@ -178,13 +178,12 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
   return (
     <TemplateFrame url="Painel da loja · Configurações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (template Configurações)" }}
           nivel={2}
           titulo="Configurações da loja"
           descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
           abas={
-            <AbasComContador
-              estilo="pagina"
+            <AbasDaPagina
               idBase={pre}
               rotulo="Seções das configurações"
               abas={tabs.map(tb => ({ valor: tb.id, rotulo: tb.label }))}
@@ -494,26 +493,22 @@ function TeamTemplate() {
     setConvidando(false);
   };
 
+  // Ao abrir o convite, o foco vai para o campo de e-mail.
+  const campoDoConvite = React.useRef<HTMLInputElement>(null);
+  React.useEffect(() => { if (convidando) campoDoConvite.current?.focus(); }, [convidando]);
+
   // Cabeçalho da página fora do card; convite e lista em cards com cabeçalho de ícone.
   return (
     <TemplateFrame url="Painel da loja · Equipe">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Equipe" }]}
           nivel={2}
           titulo="Equipe da loja"
           descricao={`${pessoas.length} pessoas com acesso ao painel do Ateliê Aurora.`}
-          acoes={
-            <button
-              type="button"
-              aria-expanded={convidando}
-              aria-controls={`${pre}-convite`}
-              onClick={() => setConvidando(v => !v)}
-              // Um botão principal por área visível: com o convite aberto, o principal é "Enviar convite"; este vira secundário.
-              className={`h-10 px-4 rounded-md text-body-sm font-semibold flex items-center gap-2 transition-colors ${foco} ${convidando ? "border border-[var(--border-strong)] bg-card text-foreground hover:bg-accent" : "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]"}`}
-            >
-              <UserPlus aria-hidden className="h-4 w-4" /> Convidar pessoa
-            </button>
-          }
+          // Um botão principal por área visível: com o convite aberto, o principal é "Enviar convite" (no card do
+          // convite) e a ação some do cabeçalho; o foco vai para o campo de e-mail. Cancelar fecha o convite.
+          acaoPrincipal={convidando ? undefined : { rotulo: "Convidar pessoa", icone: <UserPlus />, onClick: () => setConvidando(true) }}
+          textos={{ trilha: "Trilha (template Equipe)", acoesDaPagina: "Ações da página (template Equipe)" }}
         />
 
         {convidando && (
@@ -522,7 +517,7 @@ function TeamTemplate() {
             <div className="grid grid-cols-1 @xl:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
               <div>
                 <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
-                <input id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
+                <input ref={campoDoConvite} id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setConvidando(false)} className={`h-9 px-3 rounded-sm border border-border bg-card text-label font-medium text-foreground hover:bg-accent ${foco}`}>Cancelar</button>
@@ -748,23 +743,14 @@ function InboxTemplate() {
   return (
     <TemplateFrame url="Painel da loja · Notificações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 @xl:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Notificações" }]} textos={{ trilha: "Trilha (template Notificações)" }}
           nivel={2}
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
-          acoes={
-            <button
-              type="button"
-              disabled={unread === 0}
-              onClick={() => setItems(prev => prev.map(n => ({ ...n, lida: true })))}
-              className={`h-10 px-4 rounded-md border border-[var(--border-strong)] bg-card flex items-center gap-2 whitespace-nowrap text-body-sm font-medium text-foreground hover:bg-accent disabled:opacity-50 disabled:pointer-events-none ${foco}`}
-            >
-              <CheckCheck aria-hidden className="h-4 w-4" /> Marcar todas como lidas
-            </button>
-          }
+          acaoSecundaria={{ rotulo: "Marcar todas como lidas", icone: <CheckCheck />, desabilitada: unread === 0, onClick: () => setItems(prev => prev.map(n => ({ ...n, lida: true }))) }}
+          barraNoCelular={false}
           abas={
-            <AbasComContador
-              estilo="pagina"
+            <AbasDaPagina
               idBase={pre}
               rotulo="Mostrar"
               abas={[{ valor: "todas", rotulo: "Todas", quantidade: items.length }, { valor: "nao-lidas", rotulo: "Não lidas", quantidade: unread }]}
@@ -931,21 +917,21 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
     <TemplateFrame>
       {/* Título, descrição e a escolha mensal/anual fora de card; os planos são os cards. */}
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e assinatura") }]} textos={{ trilha: "Trilha (template Planos e assinatura)" }}
           nivel={2}
           titulo={t("Plans & Pricing", "Planos e assinatura")}
           descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
-          acoes={
-          <SegmentedControl
-            aria-label={t("Billing", "Cobrança")}
-            value={annual ? "anual" : "mensal"}
-            onValueChange={v => setAnnual(v === "anual")}
-            options={[
-              { value: "mensal", label: t("Monthly", "Mensal") },
-              { value: "anual", label: <>{t("Yearly", "Anual")} <span className="ml-1 rounded-full bg-success/10 px-2 py-1 text-caption font-bold text-success-text">-20%</span></> },
-            ]}
-          />
-          }
+        />
+        {/* A escolha mensal/anual é um controle do conteúdo (muda os preços dos cards), não uma ação da página: fica
+            logo acima dos planos, fora do cabeçalho. */}
+        <SegmentedControl
+          aria-label={t("Billing", "Cobrança")}
+          value={annual ? "anual" : "mensal"}
+          onValueChange={v => setAnnual(v === "anual")}
+          options={[
+            { value: "mensal", label: t("Monthly", "Mensal") },
+            { value: "anual", label: <>{t("Yearly", "Anual")} <span className="ml-1 rounded-full bg-success/10 px-2 py-1 text-caption font-bold text-success-text">-20%</span></> },
+          ]}
         />
 
         {/* Colunas pela largura disponível (não pela tela): dentro do protótipo do painel, os 3 cards só ficam lado a lado se couberem */}
@@ -1032,7 +1018,7 @@ function ContactTemplate() {
   return (
     <TemplateFrame url="Painel da loja · Suporte">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina
+        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Ajuda e suporte" }]} textos={{ trilha: "Trilha (template Ajuda e suporte)" }}
           nivel={2}
           titulo="Ajuda e suporte"
           descricao="Ajuda para lojas parceiras: cadastro de peças, planilhas, fotos, equipe, plano e pagamento."
