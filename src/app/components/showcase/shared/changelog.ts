@@ -45,6 +45,11 @@ export const changelog: ChangeEntry[] = [
     page: "principles",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Hero com Saiba mais: dois estados no celular"),
+    desc: pt("Na dobra, só a aba e a borda do cartão. Saiba mais faz o cartão subir num movimento só e grudar 8 px abaixo do cabeçalho; tocar de novo, ou puxar para baixo no começo, devolve o hero."),
+    page: "navegacao-landing", anchor: "nav-hero-aba",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
     desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
   },
