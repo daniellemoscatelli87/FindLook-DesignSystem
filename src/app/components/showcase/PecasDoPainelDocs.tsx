@@ -305,7 +305,7 @@ export function SecaoFaixaDeDestaques() {
           ["Variações", "Dois ou três destaques; com ação (onClick: botão; href: link; com ativo, botão de ligar e desligar) ou só informativos; com ou sem linha de apoio. A partir de 672 px de largura da faixa, lado a lado com a divisória vertical curta; abaixo disso, um embaixo do outro, com a divisória horizontal."],
           ["Estados", "Parado (no rosa claro), hover (sobe para o branco do card com a sombra xs; a seta anda um pouco), foco pelo teclado (anel), pressionado (encolhe de leve) e ligado (branco com a borda da marca e o X no lugar da seta). Entra com um esmaecer; com menos movimento, sem animação nem deslocamento."],
           ["Acessibilidade", "Lista com nome (rotulo); destaque com ação é botão ou link com o nome da frase; o modo ligado usa aria-pressed e o texto de apoio diz o estado; a cor nunca é o único sinal (seta e X); alvo de 44 px ou mais; texto da marca em --primary-text (4,5:1 ou mais sobre o rosa claro)."],
-          ["Medidas", "Faixa com 8 px de respiro e cantos de 16 px; destaque com 16 px de respiro (12 px em telas estreitas) e cantos de 12 px; ícone na base de 44 px; frase de 18 px (20 px lado a lado), em negrito; apoio de 14 px."],
+          ["Medidas", "Faixa com 8 px de respiro e cantos de 16 px; destaque com 16 px de respiro (12 px em telas estreitas) e cantos de 12 px; ícone na base de 44 px; frase de 18 px (20 px a partir de 1024 px de largura da faixa), em negrito; apoio de 14 px."],
         ].map(([t, d]) => (
           <div key={t} className="min-w-0"><dt className="font-semibold text-foreground">{t}</dt><dd className="m-0 mt-1 leading-relaxed text-muted-foreground">{d}</dd></div>
         ))}

@@ -90,9 +90,9 @@ function ConteudoDoDestaque({ item }: { item: ItemDaFaixaDeDestaques }) {
   const alternar = onClick !== undefined && href === undefined && ativo !== undefined;
   const corpo = (
     <>
-      <IconeComBase tom={temAcao ? "clicavel" : "informativo"} tamanho="lg" className={cn(!temAcao && "bg-card")}>{icone}</IconeComBase>
+      <IconeComBase tom={temAcao ? "clicavel" : "informativo"} tamanho="lg" className={cn("mr-1", !temAcao && "bg-card")}>{icone}</IconeComBase>
       <span className="min-w-0 flex-1">
-        <span className={cn(display, "block text-subtitle font-bold leading-snug tracking-[-0.01em] text-foreground [text-wrap:pretty] @2xl:text-h4")}>{titulo}</span>
+        <span className={cn(display, "block text-subtitle font-bold leading-snug tracking-[-0.01em] text-foreground [text-wrap:pretty] @5xl:text-h4")}>{titulo}</span>
         {/* Sobre o rosa claro, o cinza de apoio um pouco mais escuro mantém 4,5:1. */}
         {texto && <span className="mt-0.5 block text-body-sm leading-snug text-[color:color-mix(in_oklab,var(--muted-foreground)_70%,var(--foreground))]">{texto}</span>}
       </span>
@@ -102,7 +102,7 @@ function ConteudoDoDestaque({ item }: { item: ItemDaFaixaDeDestaques }) {
     </>
   );
   const classe = cn(
-    "group flex min-h-11 w-full min-w-0 items-center gap-4 rounded-md border border-transparent px-3 py-3 text-left @2xl:px-4 @2xl:py-4",
+    "group flex min-h-11 w-full min-w-0 items-center gap-3 rounded-md border border-transparent px-3 py-3 text-left @2xl:px-4 @2xl:py-4",
     temAcao && "cursor-pointer transition-[background-color,border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:bg-card hover:shadow-[var(--shadow-xs)] active:scale-[0.995] motion-reduce:transform-none",
     temAcao && foco,
     alternar && ativo && "border-primary/30 bg-card shadow-[var(--shadow-xs)]",
