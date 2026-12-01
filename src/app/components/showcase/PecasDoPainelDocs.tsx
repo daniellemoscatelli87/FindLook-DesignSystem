@@ -68,9 +68,9 @@ export function SecaoMapaComFaixas() {
     <section id="mapa-com-faixas" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Mapa com faixas fixas e números"
-        quando="O MapaCoropletico do mapa de bairros da Visão geral: faixas fixas (0–25, 26–75…) com legenda em lista, o total de cada região numa pílula, o “+N” das empresas para conferir no vermelho da marca, a região escolhida por cima das vizinhas e uma cor para quem está fora dos dados."
+        quando="O MapaCoropletico do mapa de bairros da Visão geral: faixas fixas (0–25, 26–75…) com legenda em lista, o total de cada região numa pílula, o “+N” das empresas para conferir no vermelho da marca, a região escolhida pintada de preto, uma cor para quem está fora dos dados e, com zoom, os botões + e −, a pinça e o arrasto para escolher uma região pequena no celular."
         arquivo="ui/graficos.tsx"
-        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda)", "LegendaDoMapa", "corDoMapa"]}
+        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda, zoom, dicas)", "LegendaDoMapa", "corDoMapa"]}
       />
       <Card>
         <CardContent className="grid gap-6 p-6 md:grid-cols-[13rem_minmax(0,1fr)]">
@@ -92,9 +92,10 @@ export function SecaoMapaComFaixas() {
               rotuloDoValor={(n, nome) => `${n} lojas${novas.get(nome) ? `, ${novas.get(nome)} para conferir` : ""}`}
               escolhida={escolhida}
               onEscolher={setEscolhida}
+              zoom
             />
             <p aria-live="polite" className="m-0 mt-2 min-h-5 text-center text-body-sm text-muted-foreground">
-              {escolhida ? `${escolhida}: ${valores.get(escolhida) ?? "fora dos dados"}${valores.has(escolhida) ? " lojas" : ""}` : "Toque numa região."}
+              {escolhida ? `${escolhida}: ${valores.get(escolhida) ?? "fora dos dados"}${valores.has(escolhida) ? " lojas" : ""}` : "Toque numa região. Use + e − (ou dois dedos) para aproximar."}
             </p>
           </div>
         </CardContent>
@@ -107,15 +108,21 @@ export function SecaoMapaComFaixas() {
   etiquetas={(bairro, n) => n > 0 ? { texto: String(n), extra: conferir(bairro) ? \`+\${conferir(bairro)}\` : undefined } : null}
   rotuloDoValor={(n, bairro) => \`\${n} lojas\`}
   escolhida={escolhido} onEscolher={setEscolhido}
+  zoom                    // botões + e −, "Ver o mapa inteiro", pinça e arrasto quando aproximado
+  dicas={!cartaoAberto}   // um balão por vez: sem a dica curta enquanto o cartão do bairro está aberto
 />
+// Cartão do bairro preso à região escolhida, seguindo o zoom:
+// <TooltipInformacional ancora={{ getBoundingClientRect: () => mapa.querySelector("path[data-escolhida]")!.getBoundingClientRect() }}
+//   acompanhar manterAbertoEm={mapa} lado="bottom" aberto … />
 // Ponto de cor numa lista: corDoMapa(n, 0, faixas)`}</ComoUsar>
       <Regras itens={[
         "Faixas fixas, até 5, da menor para a maior: cada uma num token --mapa-1 a --mapa-5 (do cinza ao rosa). Valor 0 em --mapa-vazio; fora de valores, a cor de semDado (padrão --mapa-vazio).",
         "Pílula do número no card com borda --border-strong (na escolhida, grafite com o número claro); “+N” no vermelho da marca (--primary) com texto branco. As pílulas são decorativas: o número vai na dica de cada região e na lista equivalente.",
-        "A escolhida é desenhada por último, com o contorno --mapa-escolhida por cima das vizinhas. O mapa aparece com um esmaecer; com “menos movimento”, aparece pronto.",
+        "A escolhida é pintada de --mapa-escolhida (preto), com borda branca, e desenhada por último; a pílula dela fica grafite com borda branca e o número claro. O mapa aparece com um esmaecer; com “menos movimento”, aparece pronto.",
+        "Zoom (zoom): botões + e − no canto do mapa (contorno, 44 px no toque, com a dica do nome), “Ver o mapa inteiro” quando aproximado, até 4×. Pinça com dois dedos; aproximado, um dedo arrasta o mapa (sem aproximação, o dedo rola a página). Um arrasto não escolhe região; o toque parado escolhe. Pílulas e linhas ficam do mesmo tamanho na tela. Os botões animam em 200 ms; com “menos movimento”, mudam na hora.",
       ]} />
       <DoDont
-        dos={["Ofereça a mesma informação em lista (TabelaAdaptavel) para teclado e leitores de tela.", "Escreva as faixas com a unidade (“26 – 75 lojas”)."]}
+        dos={["Ofereça a mesma informação em lista (TabelaAdaptavel) para teclado e leitores de tela.", "Escreva as faixas com a unidade (“26 – 75 lojas”).", "Ligue o zoom quando as regiões forem pequenas demais para o dedo no celular."]}
         donts={["Não use mais de 5 faixas.", "Não escreva o número direto sobre a cor da região: use a pílula, que garante o contraste."]}
       />
     </section>

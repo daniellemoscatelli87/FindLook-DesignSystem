@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { Maximize2, Minus, Plus } from "lucide-react";
 import { cn } from "./utils";
+import { Button } from "./button";
+import { Dica } from "./tooltip";
 import { DicasDoGrafico } from "./dica-de-grafico";
 import { GraficoDeRosca } from "./graficos-inteligencia";
 
@@ -12,8 +15,10 @@ import { GraficoDeRosca } from "./graficos-inteligencia";
  * BarrasHorizontais: compara grupos numa medida; cada linha pode ter uma parte (barra simples) ou várias (barra empilhada).
  * MapaCoropletico: regiões de um mapa (bairros, por exemplo) pintadas por um valor, em 5 faixas com tokens próprios
  * (--mapa-1 a --mapa-5 = tons 7, 6, 4, 2 e 1 da paleta, do cinza ao rosa; sem valor, --mapa-vazio; borda --mapa-borda;
- * escolhida, contorno --mapa-escolhida de 7 unidades), com legenda, marcadores opcionais e escolha de uma região por
- * clique ou toque. As formas vêm de quem usa. faixaDoMapa(n, maximo) diz a faixa de um valor (para a lista ao lado).
+ * escolhida, pintada de --mapa-escolhida (preto) com a pílula do número grafite e borda branca), com legenda,
+ * marcadores opcionais e escolha de uma região por clique ou toque. `zoom` liga a aproximação: botões + e − (44 px no
+ * toque), "Ver o mapa inteiro", pinça com dois dedos e arrasto com um dedo quando aproximado; o toque numa região
+ * continua escolhendo, e as pílulas ficam do mesmo tamanho na tela. As formas vêm de quem usa. faixaDoMapa(n, maximo) diz a faixa de um valor (para a lista ao lado).
  * `faixas` fixas (0–25, 26–75…) com a legenda em lista (LegendaDoMapa, também avulsa), `etiquetas`
  * (o número de cada região numa pílula e o "+N" no vermelho da marca), `semDado` (cor de quem está fora dos dados) e a
  * escolhida desenhada por último. corDoMapa(n, maximo, faixas) dá a cor de um valor. BarrasHorizontais: `href` ou
@@ -221,6 +226,110 @@ function LegendaDoMapa({ faixas, semValor, rotulo = "Legenda do mapa", className
   );
 }
 
+/* ── Zoom do mapa ──
+   A vista é o viewBox: escala (1 a 4) e centro, em unidades do mapa. Os botões animam (200 ms, sem animação com menos
+   movimento); a pinça e o arrasto acompanham o dedo. Com escala 1, o arrasto de um dedo rola a página (touch-action
+   pan-y); aproximado, move o mapa (touch-action none). Um arrasto não vira toque numa região. */
+const ZOOM_MAXIMO = 4;
+const PASSO_DO_ZOOM = 1.6;
+type Vista = { s: number; cx: number; cy: number };
+
+function useZoomDoMapa(viewBox: string, ativo: boolean) {
+  const [x0, y0, W, H] = viewBox.trim().split(/[\s,]+/).map(Number) as [number, number, number, number];
+  const inicial = React.useMemo<Vista>(() => ({ s: 1, cx: x0 + W / 2, cy: y0 + H / 2 }), [x0, y0, W, H]);
+  const [vista, setVista] = React.useState<Vista>(inicial);
+  const vistaRef = React.useRef(vista);
+  vistaRef.current = vista;
+  const svgRef = React.useRef<SVGSVGElement>(null);
+  const animacao = React.useRef<number | null>(null);
+  const limitar = React.useCallback((v: Vista): Vista => {
+    const s = Math.min(ZOOM_MAXIMO, Math.max(1, v.s));
+    const mw = W / s / 2, mh = H / s / 2;
+    return { s, cx: Math.min(x0 + W - mw, Math.max(x0 + mw, v.cx)), cy: Math.min(y0 + H - mh, Math.max(y0 + mh, v.cy)) };
+  }, [x0, y0, W, H]);
+  const irPara = React.useCallback((alvo: Vista) => {
+    const fim = limitar(alvo);
+    if (animacao.current) cancelAnimationFrame(animacao.current);
+    const menos = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (menos) { setVista(fim); return; }
+    const ini = vistaRef.current, t0 = performance.now(), dur = 200;
+    const passo = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      setVista({ s: ini.s + (fim.s - ini.s) * e, cx: ini.cx + (fim.cx - ini.cx) * e, cy: ini.cy + (fim.cy - ini.cy) * e });
+      animacao.current = k < 1 ? requestAnimationFrame(passo) : null;
+    };
+    animacao.current = requestAnimationFrame(passo);
+  }, [limitar]);
+  React.useEffect(() => () => { if (animacao.current) cancelAnimationFrame(animacao.current); }, []);
+  const aproximar = () => irPara({ ...vistaRef.current, s: vistaRef.current.s * PASSO_DO_ZOOM });
+  const afastar = () => irPara({ ...vistaRef.current, s: vistaRef.current.s / PASSO_DO_ZOOM });
+  const voltar = () => irPara(inicial);
+
+  // Gestos: ponteiros ativos, se houve arrasto (para não virar toque numa região) e a distância da pinça.
+  const gesto = React.useRef<{ pontos: Map<number, { x: number; y: number }>; arrastou: boolean; inicio?: { x: number; y: number } }>({ pontos: new Map(), arrastou: false });
+  React.useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !ativo) return;
+    const g = gesto.current;
+    // Ao começar um arrasto ou uma pinça, a dica curta que abriu no toque some (as dicas fecham com a rolagem).
+    const fecharDica = () => window.dispatchEvent(new Event("scroll"));
+    const unidades = () => { const r = svg.getBoundingClientRect(); return { r, u: W / vistaRef.current.s / Math.max(1, r.width) }; };
+    const baixo = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      g.pontos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (g.pontos.size === 1) { g.arrastou = false; g.inicio = { x: e.clientX, y: e.clientY }; }
+    };
+    const move = (e: PointerEvent) => {
+      const antes = g.pontos.get(e.pointerId);
+      if (!antes) return;
+      const agora = { x: e.clientX, y: e.clientY };
+      if (g.pontos.size >= 2) {
+        const [a, b] = [...g.pontos.entries()];
+        const outro = a![0] === e.pointerId ? b![1] : a![1];
+        const d0 = Math.hypot(antes.x - outro.x, antes.y - outro.y), d1 = Math.hypot(agora.x - outro.x, agora.y - outro.y);
+        if (d0 > 0) {
+          const { r, u } = unidades();
+          const v = vistaRef.current;
+          const mx = (agora.x + outro.x) / 2, my = (agora.y + outro.y) / 2;
+          const px = v.cx - (W / v.s) / 2 + (mx - r.left) * u, py = v.cy - (H / v.s) / 2 + (my - r.top) * u;
+          const s = Math.min(ZOOM_MAXIMO, Math.max(1, v.s * (d1 / d0)));
+          const u2 = W / s / Math.max(1, r.width);
+          setVista(limitar({ s, cx: px - (mx - r.left) * u2 + (W / s) / 2, cy: py - (my - r.top) * u2 + (H / s) / 2 }));
+        }
+        if (!g.arrastou) fecharDica();
+        g.arrastou = true;
+      } else if (g.inicio && (g.arrastou || Math.hypot(agora.x - g.inicio.x, agora.y - g.inicio.y) > 6)) {
+        if (vistaRef.current.s > 1) {
+          if (!g.arrastou) { try { svg.setPointerCapture(e.pointerId); } catch { /* sem captura */ } fecharDica(); }
+          g.arrastou = true;
+          const { u } = unidades();
+          const v = vistaRef.current;
+          setVista(limitar({ ...v, cx: v.cx - (agora.x - antes.x) * u, cy: v.cy - (agora.y - antes.y) * u }));
+        }
+      }
+      g.pontos.set(e.pointerId, agora);
+    };
+    const cima = (e: PointerEvent) => { g.pontos.delete(e.pointerId); };
+    // Um arrasto ou uma pinça não escolhem região: o clique que vem logo depois é ignorado.
+    const clique = (e: MouseEvent) => { if (g.arrastou) { e.stopPropagation(); e.preventDefault(); g.arrastou = false; } };
+    svg.addEventListener("pointerdown", baixo);
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerup", cima);
+    svg.addEventListener("pointercancel", cima);
+    svg.addEventListener("click", clique, true);
+    return () => {
+      svg.removeEventListener("pointerdown", baixo);
+      svg.removeEventListener("pointermove", move);
+      svg.removeEventListener("pointerup", cima);
+      svg.removeEventListener("pointercancel", cima);
+      svg.removeEventListener("click", clique, true);
+    };
+  }, [ativo, W, H, limitar]);
+
+  const viewBoxAtual = vista.s === 1 ? viewBox : `${vista.cx - W / vista.s / 2} ${vista.cy - H / vista.s / 2} ${W / vista.s} ${H / vista.s}`;
+  return { svgRef, escala: vista.s, viewBoxAtual, aproximar, afastar, voltar };
+}
+
 function MapaCoropletico({
   viewBox,
   regioes,
@@ -236,6 +345,9 @@ function MapaCoropletico({
   mostrarLegenda = true,
   etiquetas,
   semDado,
+  zoom = false,
+  dicas = true,
+  rotulosDoZoom,
   className,
 }: {
   viewBox: string;
@@ -266,22 +378,37 @@ function MapaCoropletico({
   etiquetas?: (nome: string, valor: number) => EtiquetaDaRegiao | null | undefined;
   /** Cor das regiões que não estão em `valores` (fora dos dados), por exemplo var(--accent). Padrão: --mapa-vazio. */
   semDado?: string;
+  /** Liga o zoom: botões + e −, "Ver o mapa inteiro", pinça e arrasto quando aproximado. */
+  zoom?: boolean;
+  /** Mostra a dica de cada região (padrão: sim). Desligue enquanto um cartão do mapa estiver aberto (um balão por vez). */
+  dicas?: boolean;
+  rotulosDoZoom?: { grupo?: string; aproximar?: string; afastar?: string; inteiro?: string };
   className?: string;
 }) {
+  const z = useZoomDoMapa(viewBox, zoom);
+  const rz = { grupo: "Zoom do mapa", aproximar: "Aproximar o mapa", afastar: "Afastar o mapa", inteiro: "Ver o mapa inteiro", ...rotulosDoZoom };
   const montado = useMontado();
   const maximo = Math.max(1, ...valores.values());
   // O marcador (ponto e etiqueta) foi desenhado para o mapa de Curitiba (1027 de largura); em mapas menores, encolhe na
   // mesma proporção, para a etiqueta nunca ficar maior que a região.
   const larguraDoMapa = Number(viewBox.trim().split(/[\s,]+/)[2]) || 1027;
-  const k = Math.min(1, larguraDoMapa / 1027);
+  // Com zoom, as pílulas e as linhas ficam do mesmo tamanho na tela (dividem pela escala).
+  const k = Math.min(1, larguraDoMapa / 1027) / z.escala;
   // A escolhida é desenhada por último, para o contorno ficar por cima das vizinhas.
   const emOrdem = escolhida ? [...regioes.filter((r) => r.nome !== escolhida), ...regioes.filter((r) => r.nome === escolhida)] : regioes;
   const cor = (nome: string) => (!valores.has(nome) && semDado ? semDado : corDoMapa(valores.get(nome) ?? 0, maximo, faixas));
   return (
-    <figure data-slot="mapa-coropletico" className={cn("m-0", className)}>
-      <svg viewBox={viewBox} role="img" aria-label={rotulo} className={cn("mx-auto h-auto w-full motion-safe:transition-opacity motion-safe:duration-500", montado ? "opacity-100" : "opacity-0 motion-reduce:opacity-100")}>
+    <figure data-slot="mapa-coropletico" data-zoom={zoom ? z.escala.toFixed(2) : undefined} className={cn("relative m-0", className)}>
+      <svg
+        ref={z.svgRef}
+        viewBox={z.viewBoxAtual}
+        role="img"
+        aria-label={rotulo}
+        style={zoom ? { touchAction: z.escala > 1 ? "none" : "pan-y" } : undefined}
+        className={cn("mx-auto h-auto w-full motion-safe:transition-opacity motion-safe:duration-500", montado ? "opacity-100" : "opacity-0 motion-reduce:opacity-100", zoom && z.escala > 1 && "cursor-grab active:cursor-grabbing")}
+      >
         {/* Dica do DS ao passar o mouse ou tocar numa região ("Mossunguê: 390 lojas"), no lugar do <title> do navegador. */}
-        <DicasDoGrafico emSvg />
+        {dicas && <DicasDoGrafico emSvg />}
         {emOrdem.map((r) => {
           const n = valores.get(r.nome) ?? 0;
           const ativa = escolhida === r.nome;
@@ -289,9 +416,9 @@ function MapaCoropletico({
             <path
               key={r.nome}
               d={r.d}
-              fill={cor(r.nome)}
-              stroke={ativa ? "var(--mapa-escolhida)" : "var(--mapa-borda)"}
-              strokeWidth={ativa ? 7 : 2}
+              fill={ativa ? "var(--mapa-escolhida)" : cor(r.nome)}
+              stroke={ativa ? "var(--card)" : "var(--mapa-borda)"}
+              strokeWidth={(ativa ? 4 : 2) / z.escala}
               strokeLinejoin="round"
               data-escolhida={ativa || undefined}
               className={cn("transition-[fill,stroke-width] duration-200", onEscolher ? "cursor-pointer hover:opacity-85" : "cursor-default")}
@@ -339,6 +466,21 @@ function MapaCoropletico({
           );
         })}
       </svg>
+      {zoom && (
+        <div role="group" aria-label={rz.grupo} data-zoom-do-mapa="" className="absolute right-2 top-2 flex flex-col gap-2">
+          <Dica texto={rz.aproximar} lado="left" abrirNoToque={false}>
+            <Button type="button" variant="outline" size="icon" aria-label={rz.aproximar} disabled={z.escala >= ZOOM_MAXIMO - 0.01} onClick={z.aproximar} className="bg-card toque:size-11"><Plus aria-hidden /></Button>
+          </Dica>
+          <Dica texto={rz.afastar} lado="left" abrirNoToque={false}>
+            <Button type="button" variant="outline" size="icon" aria-label={rz.afastar} disabled={z.escala <= 1.01} onClick={z.afastar} className="bg-card toque:size-11"><Minus aria-hidden /></Button>
+          </Dica>
+          {z.escala > 1.01 && (
+            <Dica texto={rz.inteiro} lado="left" abrirNoToque={false}>
+              <Button type="button" variant="outline" size="icon" aria-label={rz.inteiro} onClick={z.voltar} className="bg-card toque:size-11 motion-safe:animate-in motion-safe:fade-in-0"><Maximize2 aria-hidden /></Button>
+            </Dica>
+          )}
+        </div>
+      )}
       {mostrarLegenda && (
         faixas?.length ? (
           <figcaption className="mt-3"><LegendaDoMapa faixas={faixas} /></figcaption>

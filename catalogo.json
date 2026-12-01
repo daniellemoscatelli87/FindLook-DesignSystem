@@ -12,7 +12,7 @@
     "tokens": 194,
     "paginas": 38,
     "ancoras": 330,
-    "propostas": 70
+    "propostas": 71
   },
   "componentes": [
     {
@@ -2043,7 +2043,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 234,
+          "linha": 241,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4147,7 +4147,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 176,
+          "linha": 183,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4941,7 +4941,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 176,
+          "linha": 183,
           "uso": "direto",
           "exports": [
             "CartaoDePecaDoPainel"
@@ -5214,7 +5214,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 176,
+          "linha": 183,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6126,7 +6126,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 234,
+          "linha": 241,
           "uso": "direto",
           "exports": [
             "MolduraDeCelular",
@@ -9629,7 +9629,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 176,
+          "linha": 183,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9641,7 +9641,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 234,
+          "linha": 241,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9804,7 +9804,7 @@
         {
           "nome": "Rosca",
           "tipo": "componente",
-          "linha": 51,
+          "linha": 56,
           "descricao": "Rosca A rosca do DS é a redesenhada (GraficoDeRosca, em graficos-inteligencia.tsx): anel fino, tons por importância (coresPorImportancia) da maior para a menor parte, \"Outros\" em cinza e por último, percentual escrito junto de cada parte.",
           "props": [
             "partes",
@@ -9818,7 +9818,7 @@
         {
           "nome": "BarrasHorizontais",
           "tipo": "componente",
-          "linha": 94,
+          "linha": 99,
           "descricao": "",
           "props": [
             "linhas",
@@ -9833,7 +9833,7 @@
         {
           "nome": "faixaDoMapa",
           "tipo": "utilitário",
-          "linha": 189,
+          "linha": 194,
           "descricao": "Faixa (0 a 4) de um valor: divide de 0 ao máximo em 5 partes iguais; -1 quando não há valor.",
           "props": [],
           "reexportaDe": null
@@ -9841,7 +9841,7 @@
         {
           "nome": "corDoMapa",
           "tipo": "utilitário",
-          "linha": 195,
+          "linha": 200,
           "descricao": "Cor de um valor: com `faixas`, a primeira faixa em que o valor cabe (a 1ª faixa no --mapa-1, a 5ª no --mapa-5; até 5 faixas); sem, as 5 partes iguais de 0 ao máximo. Sem valor (0), --mapa-vazio.",
           "props": [],
           "reexportaDe": null
@@ -9849,7 +9849,7 @@
         {
           "nome": "LegendaDoMapa",
           "tipo": "componente",
-          "linha": 205,
+          "linha": 210,
           "descricao": "Legenda em lista das faixas fixas: um quadrado da cor e o texto de cada faixa. Use dentro ou fora do mapa.",
           "props": [
             "faixas",
@@ -9862,7 +9862,7 @@
         {
           "nome": "MapaCoropletico",
           "tipo": "componente",
-          "linha": 224,
+          "linha": 333,
           "descricao": "",
           "props": [
             "viewBox",
@@ -9879,6 +9879,9 @@
             "mostrarLegenda",
             "etiquetas",
             "semDado",
+            "zoom",
+            "dicas",
+            "rotulosDoZoom",
             "className"
           ],
           "reexportaDe": null
@@ -19940,7 +19943,7 @@
         {
           "nome": "TooltipInformacional",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 71,
           "descricao": "",
           "props": [
             "rotulo",
@@ -19957,6 +19960,8 @@
             "lado",
             "alinhar",
             "limite",
+            "acompanhar",
+            "manterAbertoEm",
             "textoFechar",
             "className"
           ],
@@ -26315,6 +26320,12 @@
       "titulo": "Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo",
       "status": "aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-01-mapa-com-zoom.md",
+      "titulo": "Mapa com zoom e região escolhida pintada de preto",
+      "status": "em revisão",
+      "componente": "MapaCoropletico em src/app/components/ui/graficos.tsx (props zoom, dicas, rotulosDoZoom; escolhida pintada) · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx (props acompanhar, manterAbertoEm)"
     }
   ],
   "paginas": [
@@ -28509,13 +28520,13 @@
           "id": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 176
+          "linha": 183
         },
         {
           "id": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 234
+          "linha": 241
         },
         {
           "id": "tabela-linha-atual",

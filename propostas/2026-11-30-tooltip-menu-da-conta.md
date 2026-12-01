@@ -55,3 +55,6 @@ FindLook: cabeçalho da área administrativa e do painel do lojista (menu do ava
 
 ## Capturas
 Na conversa da revisão (computador e celular): menu da conta aberto pelo toque e pelo teclado, dica "Mais ações", ícone sobre vidro.
+
+## Revisão (01/12/2026)
+A pedido da dona do produto, no mapa da FindLook o cartão do bairro volta a abrir por cima do mapa em todas as larguras, preso ao bairro; o TooltipInformacional ganhou `acompanhar` e `manterAbertoEm` para o mapa com zoom (ver `2026-12-01-mapa-com-zoom.md` no DS FindLook).
