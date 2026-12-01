@@ -20,8 +20,11 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  *     ("Painel › Peças"). O último nível tem sempre o mesmo nome do título da página: o componente usa o título
  *     (sem o destaque) no lugar do rótulo do último item. Sem a prop trilha, mostra só a página atual (o título),
  *     para a linha nunca ficar vazia. A trilha mostra no máximo 3 níveis (os anteriores ficam no "…", um menu) e fica a
- *     pelo menos 60 px dos botões: quando falta espaço, "Mais ações" vira só os três pontinhos (mesmo nome e a dica
- *     "Mais ações"); se ainda faltar, as ações descem para a linha de baixo;
+ *     pelo menos 60 px dos botões. Trilha e ações dividem sempre a mesma linha: as ações nunca descem. Quando falta
+ *     espaço, primeiro "Mais ações" vira só os três pontinhos (mesmo nome e a dica "Mais ações"); depois a trilha
+ *     encolhe, de 3 para 2 e para 1 nível (os anteriores vão para o "…"); se nem 1 nível couber com as ações, o
+ *     cabeçalho passa ao desenho compacto do celular e do tablet ("voltar" e a barra de ações no pé da tela), pela
+ *     largura que sobra, e não só pela largura da tela;
  *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca;
  *  3. título (Heading tamanho "page", h1): quebra de linha natural, nunca reticências; o trecho entre ** ** fica na cor
  *     da marca. Usa a largura toda, porque as ações ficam na linha de cima;
@@ -34,7 +37,7 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * dois botões. Ações destrutivas ficam por último e pedem confirmação (confirmacao). Sem ações complementares, o botão
  * não aparece. A trilha é a Trilha do DS (ui/breadcrumb.tsx).
  *
- * Celular e tablet (abaixo de 1280 px de tela): a trilha vira "voltar" (seta para a página de cima e o nome da página
+ * Celular e tablet (abaixo de 1280 px de tela, ou quando nem 1 nível da trilha cabe com as ações): a trilha vira "voltar" (seta para a página de cima e o nome da página
  * atual; numa página sem página de cima, só o nome da página
  * atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para uma barra
  * flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No tablet (768 a 1279 px), os
@@ -162,6 +165,13 @@ function areaDeRolagem(el: HTMLElement | null, limite: HTMLElement): HTMLElement
 /** Distância mínima entre a trilha e os botões, na linha de cima do computador (60 px). */
 const DISTANCIA_DA_TRILHA = 60;
 
+/**
+ * Como a linha de cima do computador se ajusta à largura, nesta ordem (as ações nunca descem):
+ * 0: tudo inteiro; 1: "Mais ações" só com os três pontinhos; 2: trilha com 2 níveis; 3: trilha com 1 nível;
+ * 4: nem assim cabe: desenho compacto ("voltar" e a barra no pé da tela).
+ */
+type Estagio = 0 | 1 | 2 | 3 | 4;
+
 /* ── Cabeçalho ───────────────────────────────────────────────── */
 function CabecalhoDaPagina({
   titulo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
@@ -169,8 +179,9 @@ function CabecalhoDaPagina({
 }: CabecalhoDaPaginaProps) {
   const tx = { maisAcoes: "Mais ações", voltarPara: "Voltar para", acoesDaPagina: "Ações da página", cancelar: "Cancelar", dicaDaJanela: "↑ ↓ para andar · Enter para escolher · Esc para fechar", ...textos };
   const raiz = React.useRef<HTMLElement>(null);
-  const compacto = useCompacto(modo);
+  const compactoPelaTela = useCompacto(modo);
   const [destino, setDestino] = React.useState<HTMLElement | null>(null);
+  const [estagio, setEstagio] = React.useState<Estagio>(0);
   const pre = preTitulo ?? saudacao;
 
   /* Regra dos dois botões: com principal, secundária e mais ações, a secundária entra no topo do menu. */
@@ -189,6 +200,13 @@ function CabecalhoDaPagina({
   const temEstruturadas = !!(acaoPrincipal || acaoSecundaria || itensDoMenu.length);
   const temAcoes = temEstruturadas || !!acoes;
   const naBarra = barraNoCelular && temEstruturadas;
+  // Sem espaço nem para 1 nível da trilha com as ações: o desenho compacto, pela largura que sobra (só no modo "auto";
+  // no modo "computador", fixo para demonstrações, a trilha de 1 nível encolhe no lugar, com reticências no fim).
+  const compactoPelaLargura = modo === "auto" && naBarra && estagio === 4;
+  const compacto = compactoPelaTela || compactoPelaLargura;
+  const modoEfetivo = compactoPelaLargura ? "compacto" : modo;
+  const maisSoIcone = estagio >= 1;
+  const niveis = estagio >= 3 ? 1 : estagio === 2 ? 2 : 3;
 
   // A barra vai para o fim do <body>, ou para a moldura de demonstração marcada com data-destino-da-barra.
   React.useEffect(() => {
@@ -208,36 +226,32 @@ function CabecalhoDaPagina({
     return () => { area.style.paddingBottom = antes; delete area.dataset.reservaDaBarra; };
   }, [mostrarBarra, destino]);
 
-  // Linha de cima do computador: a trilha fica a pelo menos 60 px dos botões. Quando falta espaço, "Mais ações" vira só
-  // os três pontinhos (com o mesmo nome e a dica "Mais ações"); se ainda faltar, as ações descem para a linha de baixo.
-  const linha = React.useRef<HTMLDivElement>(null);
-  const [maisSoIcone, setMaisSoIcone] = React.useState(false);
-  const maisSoIconeRef = React.useRef(false);
-  maisSoIconeRef.current = maisSoIcone;
-  const larguraDoMaisCheio = React.useRef(0);
+  // Linha de cima do computador: a trilha fica a pelo menos 60 px dos botões e as ações nunca descem. A medida vem de
+  // uma cópia invisível (a trilha com 3, 2 e 1 nível e as ações com "Mais ações" inteiro e só com os três pontinhos):
+  // o primeiro arranjo que cabe na largura do cabeçalho vale; se nenhum couber, o desenho compacto.
+  const medida = React.useRef<HTMLDivElement>(null);
+  const medirLinha = temEstruturadas && modo !== "compacto";
   useLayoutSeguro(() => {
-    const el = linha.current;
-    if (!el) return;
+    const r = raiz.current;
+    const m = medida.current;
+    if (!medirLinha || !r || !m) { setEstagio(0); return; }
     const medir = () => {
-      const lista = el.querySelector<HTMLElement>("[data-slot=trilha] [data-slot=breadcrumb-list]");
-      const acoesEl = el.querySelector<HTMLElement>("[data-slot=acoes-da-pagina]");
-      const mais = acoesEl?.querySelector<HTMLElement>("[data-slot=botao-mais-acoes]");
-      if (!lista || !acoesEl || !mais || !lista.offsetParent || !acoesEl.offsetParent) { if (maisSoIconeRef.current) setMaisSoIcone(false); return; }
-      const filhos = [...lista.children] as HTMLElement[];
-      const espaco = parseFloat(getComputedStyle(lista).columnGap) || 0;
-      const larguraDaTrilha = filhos.reduce((t, f) => t + f.getBoundingClientRect().width, 0) + espaco * Math.max(0, filhos.length - 1);
-      const larguraDoMais = mais.getBoundingClientRect().width;
-      if (!maisSoIconeRef.current) larguraDoMaisCheio.current = larguraDoMais;
-      const acoesCheias = acoesEl.getBoundingClientRect().width - larguraDoMais + (larguraDoMaisCheio.current || larguraDoMais);
-      const apertado = larguraDaTrilha + DISTANCIA_DA_TRILHA + acoesCheias > el.clientWidth;
-      if (apertado !== maisSoIconeRef.current) setMaisSoIcone(apertado);
+      const cs = getComputedStyle(r);
+      const largura = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      const w = (nome: string) => m.querySelector<HTMLElement>(`[data-medida="${nome}"]`)?.getBoundingClientRect().width ?? 0;
+      const [t3, t2, t1, cheias, icone] = [w("trilha-3"), w("trilha-2"), w("trilha-1"), w("acoes-cheias"), w("acoes-icone")];
+      const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + acoesW <= largura + 0.5;
+      const novo: Estagio = cabe(t3, cheias) ? 0 : cabe(t3, icone) ? 1 : cabe(t2, icone) ? 2 : cabe(t1, icone) ? 3 : 4;
+      setEstagio((antes) => (antes === novo ? antes : novo));
     };
     medir();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => medir());
-    ro.observe(el);
+    ro.observe(r);
+    // A cópia tem 0 × 0 (para não criar rolagem); quem muda de tamanho (fonte carregada, rótulo novo) são as peças.
+    m.querySelectorAll<HTMLElement>("[data-medida]").forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [titulo, trilha, itensDoMenu.length, compacto]);
+  }, [medirLinha, titulo, trilha, itensDoMenu.length, acaoPrincipal?.rotulo, secundariaVisivel?.rotulo, tx.maisAcoes]);
 
   /** Botão de uma ação: no cabeçalho, o tamanho padrão; na barra flutuante, 48 px (classe). */
   const botao = (a: AcaoDaPagina, variante: "default" | "secondary", flutuante = false) => {
@@ -251,7 +265,7 @@ function CabecalhoDaPagina({
     return <Button type="button" variant={variante} size={tamanho} onClick={a.onClick} disabled={a.desabilitada} className={classe} {...marca}>{a.icone}{a.rotulo}</Button>;
   };
 
-  const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modo] : SO_COMPACTO[modo]);
+  const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modoEfetivo] : SO_COMPACTO[modoEfetivo]);
   // A trilha aparece sempre, e o último nível é a página atual com o mesmo nome do título (sem o destaque).
   // Sem a prop, só a página atual.
   const nomeDaPagina = titulo.replace(/\*\*/g, "");
@@ -268,22 +282,38 @@ function CabecalhoDaPagina({
   };
 
   /* Linha de cima do computador: trilha à esquerda, ações à direita. */
+  const botoesDaLinha = (soIcone: boolean) => (
+    <>
+      {secundariaVisivel && botao(secundariaVisivel, "secondary")}
+      {itensDoMenu.length > 0 && <BotaoMaisAcoes {...propsDoMais} forma={soIcone ? "icone" : "botao"} />}
+      {acaoPrincipal && botao(acaoPrincipal, "default")}
+    </>
+  );
+  // Com a barra no pé da tela, as ações nunca descem (a linha não quebra). No modo "computador" (demonstrações), sem
+  // espaço nem para 1 nível, a trilha encolhe no lugar. Sem a barra (forma antiga), as ações descem como último recurso.
+  const linhaQuebra = !naBarra;
   const acoesComputador = temAcoes && (
     // Celular (abaixo de 640 px), quando as ações ficam aqui: uma por linha, na largura toda.
-    <div data-slot="acoes-da-pagina" className={cn("ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*]:w-full", naBarra && so("computador"))}>
-      {temEstruturadas ? (
-        <>
-          {secundariaVisivel && botao(secundariaVisivel, "secondary")}
-          {itensDoMenu.length > 0 && <BotaoMaisAcoes {...propsDoMais} forma={maisSoIcone ? "icone" : "botao"} />}
-          {acaoPrincipal && botao(acaoPrincipal, "default")}
-        </>
-      ) : acoes}
+    <div data-slot="acoes-da-pagina" className={cn("ml-auto flex max-w-full items-center justify-end gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*]:w-full", linhaQuebra ? "flex-wrap" : "shrink-0 flex-nowrap", naBarra && so("computador"))}>
+      {temEstruturadas ? botoesDaLinha(maisSoIcone) : acoes}
+    </div>
+  );
+  // A cópia invisível que mede os arranjos (sem foco e fora da leitura de tela: visibility hidden).
+  const copiaDaMedida = medirLinha && (
+    <div ref={medida} aria-hidden data-slot="cabecalho-da-pagina-medida" className="pointer-events-none invisible absolute top-0 left-0 h-0 w-0 overflow-hidden">
+      {[3, 2, 1].map((n) => (
+        <div key={n} data-medida={`trilha-${n}`} className="w-max">
+          <Trilha modo="trilha" maximo={n} itens={itensDaTrilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} />
+        </div>
+      ))}
+      <div data-medida="acoes-cheias" className="flex w-max items-center gap-2">{botoesDaLinha(false)}</div>
+      <div data-medida="acoes-icone" className="flex w-max items-center gap-2">{botoesDaLinha(true)}</div>
     </div>
   );
   const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
-    <div ref={linha} data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={maisSoIcone || undefined} className={cn("mb-6 flex min-h-10 flex-wrap items-center gap-x-15 gap-y-3", !(temAcoes && !naBarra) && so("computador"))}>
-      <Trilha modo="trilha" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={so("computador")} />
+    <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", !(temAcoes && !naBarra) && so("computador"))}>
+      <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-page]]:block [&_[data-slot=breadcrumb-page]]:truncate")} />
       {acoesComputador}
     </div>
   );
@@ -293,13 +323,15 @@ function CabecalhoDaPagina({
       ref={raiz}
       data-slot="cabecalho-da-pagina"
       data-modo={modo}
-      className={cn("min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]", className)}
+      data-compacto={compacto || undefined}
+      className={cn("relative min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]", className)}
     >
       {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
       <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />
 
       {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
       {linhaComputador}
+      {copiaDaMedida}
 
       {pre && <p data-slot="pre-titulo" className="mb-2 text-body font-semibold text-primary-text sm:text-body-lg">{pre}</p>}
       <Heading level={nivel} size="page" id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className="leading-[1.1] outline-none">

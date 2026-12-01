@@ -25,8 +25,15 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha encolhe, as ações nunca descem"),
+    desc: pt("Sem espaço, a trilha passa de 3 para 2 e para 1 nível; se nem assim couber, vem o desenho do celular, com as ações no pé da tela."),
+    detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Os botões nunca são jogados para baixo, quem comprime nesse caso é o breadcrumb, ou seja, se tem 3 níveis, fica dois, fica um, e aí fica igual ao padrão do smartphone, botões no footer.\" CabecalhoDaPagina: trilha e ações sempre na mesma linha, a 60 px; na ordem, \"Mais ações\" vira os três pontinhos, a trilha baixa para 2 e 1 nível (Trilha aceita maximo 1) e, sem espaço para 1 nível, o desenho compacto pela largura que sobra (modo auto). Exemplo com controle de largura; o Slider passa o nome para a alça."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Trilha com no máximo 3 níveis e 60 px até os botões do cabeçalho"),
-    desc: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"O breadcrumb não pode passar de 3 níveis; se houver mais, usar reticências. Ex.: … > Página 1 > Página 2 > Página 3. Se o breadcrumb chegar muito perto dos botões, o botão 'Ações' (Mais ações) vira o botão de três pontinhos para melhorar o espaçamento, também no desktop. Mesmo assim, o breadcrumb precisa ficar a pelo menos 60 px dos botões.\" Trilha: no máximo 3 níveis à vista (prop maximo, padrão 3, contando a página atual); os anteriores entram num \"…\" no começo, um botão \"Níveis anteriores\" com a dica que abre um menu com os níveis escondidos, na ordem. CabecalhoDaPagina: pelo menos 60 px entre a trilha e os botões; quando falta espaço, \"Mais ações\" vira só os três pontinhos (mesmo nome e a dica \"Mais ações\"), medido com ResizeObserver; se ainda faltar, as ações descem para a linha de baixo. Exemplo novo em Cabeçalho da página (trilha longa e duas ações) e regra na Trilha."),
+    desc: pt("Até 3 níveis à vista (os anteriores no \"…\") e 60 px até os botões; sem espaço, \"Mais ações\" vira os três pontinhos."),
+    detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"O breadcrumb não pode passar de 3 níveis; se houver mais, usar reticências. Ex.: … > Página 1 > Página 2 > Página 3. Se o breadcrumb chegar muito perto dos botões, o botão 'Ações' (Mais ações) vira o botão de três pontinhos para melhorar o espaçamento, também no desktop. Mesmo assim, o breadcrumb precisa ficar a pelo menos 60 px dos botões.\" Trilha: no máximo 3 níveis à vista (prop maximo, padrão 3, contando a página atual); os anteriores entram num \"…\" no começo, um botão \"Níveis anteriores\" com a dica que abre um menu com os níveis escondidos, na ordem. CabecalhoDaPagina: pelo menos 60 px entre a trilha e os botões; quando falta espaço, \"Mais ações\" vira só os três pontinhos (mesmo nome e a dica \"Mais ações\"), medido com ResizeObserver; se ainda faltar, as ações descem para a linha de baixo. Exemplo novo em Cabeçalho da página (trilha longa e duas ações) e regra na Trilha."),
     page: "overlays", anchor: "cabecalho-pagina",
   },
   {

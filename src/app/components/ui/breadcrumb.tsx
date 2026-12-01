@@ -130,7 +130,8 @@ type TrilhaProps = {
   componenteDeLink?: React.ElementType;
   /** Nome da trilha para leitores de tela (padrão: o do Breadcrumb). Dê um nome único se houver mais de uma na página. */
   rotulo?: string;
-  /** Quantos níveis aparecem, no máximo (padrão 3, contando a página atual). Os anteriores entram no "…", um menu. */
+  /** Quantos níveis aparecem, no máximo (padrão 3, contando a página atual; 1 a 3). Os anteriores entram no "…", um menu.
+   *  O CabecalhoDaPagina baixa para 2 e para 1 quando falta espaço ao lado das ações. */
   maximo?: number;
   textos?: { voltarPara?: string; niveisAnteriores?: string };
   className?: string;
@@ -164,7 +165,7 @@ function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, maximo = 3, te
   if (!itens.length) return null;
   const tx = { voltarPara: "Voltar para", ...textos, niveisAnteriores: textos?.niveisAnteriores ?? "Níveis anteriores" };
   // No máximo `maximo` níveis à vista; os anteriores ficam no menu do "…".
-  const limite = Math.max(2, maximo);
+  const limite = Math.max(1, maximo);
   const escondidos = itens.length > limite ? itens.slice(0, itens.length - limite) : [];
   const visiveis = escondidos.length ? itens.slice(-limite) : itens;
   const nome = rotulo ? { "aria-label": rotulo } : {};
