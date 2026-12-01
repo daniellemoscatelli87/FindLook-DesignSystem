@@ -1320,7 +1320,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1958,7 +1958,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4268,7 +4268,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 58,
+          "linha": 59,
           "descricao": "",
           "props": [
             "nome",
@@ -9425,7 +9425,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12987,7 +12987,7 @@
         {
           "nome": "LuzDoCursor",
           "tipo": "componente",
-          "linha": 27,
+          "linha": 29,
           "descricao": "",
           "props": [
             "className"
@@ -12997,14 +12997,15 @@
         {
           "nome": "useLuzDoCursor",
           "tipo": "utilitário",
-          "linha": 32,
+          "linha": 39,
           "descricao": "Props do card que recebe a luz: a classe ds-com-luz e o onPointerMove. Passe o seu onPointerMove para somar.",
           "props": [],
           "reexportaDe": null
         }
       ],
       "tipos": [
-        "LuzDoCursorProps"
+        "LuzDoCursorProps",
+        "OpcoesDaLuz"
       ],
       "variantes": {},
       "ondeVer": [
@@ -24143,7 +24144,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 227,
+      "linha": 229,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -28316,7 +28317,7 @@
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 227
+          "linha": 229
         }
       ]
     },
