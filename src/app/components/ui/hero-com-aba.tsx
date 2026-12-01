@@ -5,6 +5,9 @@ import { ArrowDown } from "lucide-react";
 import { cn } from "./utils";
 import { rolarAte } from "./menu-de-ancoras";
 
+// No servidor não existe layout: useEffect lá, useLayoutEffect no navegador (a medida entra antes da pintura).
+const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+
 /**
  * HeroComAba e AbaSaibaMais (hero com a aba "Saiba mais")
  *
@@ -20,7 +23,12 @@ import { rolarAte } from "./menu-de-ancoras";
  * - alvo: id da seção seguinte ("#sobre"); sem ele, a aba leva ao elemento logo depois do hero.
  * - corDaAba: cor da seção seguinte, por token (padrão: var(--card), o branco). fundo: cor do painel (padrão: o cinza
  *   do fundo da página).
- * - telaCheia (padrão): no computador, o painel ocupa a primeira tela inteira, com a aba visível.
+ * - telaCheia (padrão): o painel ocupa a primeira tela e a aba fica na dobra (a borda de baixo da primeira tela),
+ *   nunca no meio. No celular e no tablet, a altura é a da tela visível (100svh, com 100vh de reserva) menos o que
+ *   fica acima do hero (o cabeçalho do site); numa caixa com rolagem própria (raiz), a altura da caixa. No
+ *   computador, a primeira tela menos o respiro, como antes.
+ * - topo: altura do que fica acima do hero na primeira tela. "auto" (padrão) mede a distância do hero ao começo da
+ *   página (0 quando o cabeçalho flutua por cima do hero); em CSS puro, a variável --altura-cabecalho.
  * - deslocamento: altura do cabeçalho fixo, para a seção parar logo abaixo dele ("auto" lê a do cabeçalho do site).
  * - tela: força o desenho de celular ou de computador (demonstrações).
  *
@@ -74,6 +82,9 @@ export type HeroComAbaProps = React.ComponentProps<"section"> & {
   tela?: "auto" | "celular" | "computador";
   raiz?: Raiz;
   deslocamento?: number | "auto";
+  /** Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. "auto"
+   *  (padrão) mede a distância do hero ao começo da página ou da caixa com rolagem própria. */
+  topo?: number | "auto";
   /** Classes do painel arredondado (o fundo, o respiro interno do conteúdo). */
   classNamePainel?: string;
 };
@@ -87,6 +98,7 @@ function HeroComAba({
   tela = "auto",
   raiz,
   deslocamento,
+  topo = "auto",
   classNamePainel,
   className,
   style,
@@ -97,8 +109,51 @@ function HeroComAba({
     ...(corDaAba ? { "--hero-aba-cor": corDaAba } : {}),
     ...(fundo ? { "--hero-fundo": fundo } : {}),
   } as React.CSSProperties;
+  const refHero = React.useRef<HTMLElement>(null);
+
+  /* Tela cheia: a aba na dobra. A altura da tela visível vem do CSS (100svh); aqui entram só a altura do que fica
+     acima do hero (--hero-topo) e, numa caixa com rolagem própria, a altura da caixa (--hero-tela). */
+  useLayoutSeguro(() => {
+    const hero = refHero.current;
+    if (!hero || !telaCheia) return;
+    // A caixa (raiz) recebe a ref depois dos filhos: quando ainda não existe, a medida espera o próximo quadro
+    // (antes da pintura).
+    let caixa = raiz?.current ?? null;
+    const medir = () => {
+      const tela = caixa ? caixa.clientHeight : window.innerHeight;
+      let acima = 0;
+      if (typeof topo === "number") acima = topo;
+      else {
+        const y = caixa
+          ? hero.getBoundingClientRect().top - caixa.getBoundingClientRect().top + caixa.scrollTop
+          : hero.getBoundingClientRect().top + window.scrollY;
+        acima = y > 0 && y < tela / 2 ? y : 0;
+      }
+      hero.style.setProperty("--hero-topo", `${Math.round(acima)}px`);
+      if (caixa) hero.style.setProperty("--hero-tela", `${caixa.clientHeight}px`);
+    };
+    const observador = typeof ResizeObserver !== "undefined" ? new ResizeObserver(medir) : null;
+    const comecar = () => {
+      caixa = raiz?.current ?? null;
+      medir();
+      if (caixa) observador?.observe(caixa);
+    };
+    let quadro = 0;
+    if (raiz && !caixa) quadro = requestAnimationFrame(comecar);
+    else comecar();
+    window.addEventListener("resize", medir);
+    return () => {
+      cancelAnimationFrame(quadro);
+      observador?.disconnect();
+      window.removeEventListener("resize", medir);
+      hero.style.removeProperty("--hero-topo");
+      hero.style.removeProperty("--hero-tela");
+    };
+  }, [raiz, telaCheia, topo]);
+
   return (
     <section
+      ref={refHero}
       data-slot="hero-com-aba"
       data-tela={tela === "auto" ? undefined : tela}
       data-tela-cheia={telaCheia ? "" : undefined}
