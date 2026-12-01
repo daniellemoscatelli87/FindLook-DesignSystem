@@ -18,8 +18,26 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 export const changelog: ChangeEntry[] = [
   {
     date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: só nos campos de formulário"),
-    desc: pt("Correção da dona do produto (01/12/2026): \"A regra era só para campos e não para cards, menus ou outros elementos visuais.\" A borda de 2 px #E9E9EC (--input-borda) fica só nos campos de formulário: Input, Textarea, SelectTrigger, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, Checkbox, RadioGroupItem (e as caixas de marcar da TabelaAdaptavel e da CaixaDeConsentimento) e o campo do CampoComBotao. Voltam ao contorno de antes (não são campos): as caixas de opções da EscalaDeNotas e o marcador da EscolhaOrdenada, o SeletorDeQuantidade, o botão de busca do painel (PainelShell), a cápsula do CampoComBotao (a partir de 640 px) e a caixa de opções do exemplo do painel lateral (contorno e fundo)."),
+    desc: pt("Correção da dona do produto (01/12/2026): \"A regra era só para campos e não para cards, menus ou outros elementos visuais.\" A borda de 2 px #E9E9EC (--input-borda) fica só nos campos de formulário: Input, Textarea, SelectTrigger, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, Checkbox, RadioGroupItem (e as caixas de marcar da TabelaAdaptavel e da CaixaDeConsentimento) e o campo do CampoComBotao. Revisão com as capturas da dona do produto, no mesmo dia: continuam com a borda de 2 px, como estão no ar, as caixas da EscalaDeNotas, o SeletorDeQuantidade e o botão de busca do painel (PainelShell); voltam ao contorno de antes a EscolhaOrdenada (caixas e marcador), a cápsula do CampoComBotao (a partir de 640 px) e as caixas de opções do formulário (o grupo Tipo e o exemplo do painel lateral, contorno e fundo)."),
     page: "campos", anchor: "campo-padrao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de depoimento: a animação do card com luz"),
+    desc: pt("Pedido da dona do produto (01/12/2026), nos dois DS: \"Não gostei da animação de borda. Deixe a animação igual à dos cards da seção 'escopo de atuação' da página Projeto Piloto, só que na versão light mode.\" Sai o brilho do Shine Border na borda. O CardDeDepoimento passa a usar as peças do card com luz (LuzDoCursor / .ds-com-luz + .ds-luz-cursor), as mesmas do card de frente: no hover com mouse, uma luz suave na cor da marca segue o cursor (8% no tema claro), o card sobe 6 px com a sombra --shadow-xl, sem contorno aceso (revisão do mesmo dia: sem borda adicionada no hover; opção contorno: false da luz, classe .ds-com-luz--sem-contorno). Foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada. Mesma altura, cargo em até duas linhas e aspas em cinza continuam. Em HTML puro: acrescente ds-com-luz e o span ds-luz-cursor e chame ligarLuzDoCursor(). Num carrossel, a trilha deixa 16 px em cima e 80 px embaixo, para a subida e a sombra não serem cortadas."),
+    page: "site", anchor: "site-depoimentos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha do topo: agora dá para tocar"),
+    desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
+    desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
+    page: "catalogo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Faixa da trilha: fundo sólido"),
+    desc: pt("A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela."),
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: cinza suave #E9E9EC, com 2 px"),

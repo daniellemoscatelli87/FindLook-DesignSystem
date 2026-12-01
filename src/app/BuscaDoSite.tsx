@@ -1,14 +1,17 @@
 /**
- * Busca do site do design system: o que corresponde exatamente ao que foi digitado vem primeiro (quem digita "Aba"
- * encontra a aba antes de tudo).
+ * Busca do site do design system: busca por componente, numa lista só (sem grupos), e o que corresponde exatamente ao
+ * que foi digitado vem primeiro (quem digita "Aba" encontra as Abas antes de tudo).
  *
  * Este arquivo é IGUAL nos dois DS (Dani Moscatelli e FindLook). O App de cada DS só passa o menu, as traduções e o que
  * fazer ao escolher um resultado.
  *
+ * O que aparece nos resultados: os componentes do catálogo e as páginas do menu, numa lista só.
  * O que entra na busca:
- *   - as páginas e todas as seções do menu lateral (em português e em inglês);
- *   - as seções de cada página que o catálogo encontrou (catalogo.json → paginas[].ancoras), mesmo fora do menu;
- *   - os componentes do catálogo (nome do componente, nomes exportados, arquivo e o texto "quando usar");
+ *   - os componentes do catálogo (nome do componente, nomes exportados, arquivo e o texto "quando usar") e o nome da
+ *     seção onde cada um é documentado (em português e em inglês): quem digita o nome da seção acha o componente;
+ *   - as páginas do menu lateral (em português e em inglês);
+ *   - as demais seções (do menu e as que o catálogo achou nas páginas) não viram resultado: o nome delas leva à página
+ *     onde ficam, direto na seção;
  *   - sinônimos entre nomes que já existem no DS: Abas/Tabs, Dica/Tooltip, Contador/Badge, Etiqueta de estado/Chip de
  *     estado, Botão/Button.
  *
@@ -16,7 +19,7 @@
  * ("abas" = "aba", "botões" = "botão", "pilares" = "pilar") e nomes de código separados em palavras ("MenuDaConta" =
  * "menu da conta").
  *
- * Ordem (do mais forte ao mais fraco):
+ * Ordem (do mais forte ao mais fraco; no empate, o componente vem antes da página):
  *   1. o nome é exatamente o que foi digitado;
  *   2. o nome começa com o que foi digitado;
  *   3. uma palavra do nome é (ou começa com) o que foi digitado;
@@ -151,12 +154,14 @@ export function corresponder(campo: Preparado, consulta: Preparado): Corresponde
   return null;
 }
 
-const PONTOS: Record<"rotulo" | "alternativo" | "nome" | "arquivo" | "descricao", Partial<Record<Nivel, number>>> = {
+const PONTOS: Record<"rotulo" | "alternativo" | "nome" | "arquivo" | "descricao" | "secao", Partial<Record<Nivel, number>>> = {
   rotulo:      { exato: 1000, inicio: 900, inicioParcial: 850, palavra: 800, palavraParcial: 700, todas: 600, contem: 300 },
   alternativo: { exato: 995, inicio: 895, inicioParcial: 845, palavra: 795, palavraParcial: 695, todas: 595, contem: 295 },
   nome:        { exato: 990, inicio: 540, inicioParcial: 510, palavra: 480, palavraParcial: 420, todas: 360, contem: 180 },
   arquivo:     { exato: 560, inicio: 540, inicioParcial: 510, palavra: 480, palavraParcial: 420, todas: 360, contem: 180 },
   descricao:   { inicio: 200, palavra: 200, inicioParcial: 150, palavraParcial: 150, todas: 120 },
+  /** Nome de uma seção que leva à página dela: logo abaixo dos nomes do próprio resultado. */
+  secao:       { exato: 970, inicio: 870, inicioParcial: 820, palavra: 770, palavraParcial: 670, todas: 570, contem: 270 },
 };
 
 /* ───────────────────────── Sinônimos (só entre nomes que já existem no DS) ───────────────────────── */
@@ -199,7 +204,9 @@ function comSinonimos(texto: string): string[] {
 export type ItemDoMenu = { id: string; label: string; icon: React.ComponentType<{ className?: string }>; items?: { id: string; label: string; sectionId: string }[] };
 export type GrupoDoMenu = { group: string; items: ItemDoMenu[] };
 
-type Tipo = "pagina" | "secao" | "componente";
+type Tipo = "pagina" | "componente";
+/** Seção que não é de um componente: o nome dela leva à página onde fica, direto na seção. */
+type SecaoDaPagina = { rotulo: string; alternativos: string[]; ancora: string; p: Preparado[] };
 type Entrada = {
   chave: string;
   tipo: Tipo;
@@ -221,6 +228,7 @@ type Entrada = {
   pNomes: Preparado[];
   pArquivo?: Preparado;
   pDescricao?: Preparado;
+  secoes?: SecaoDaPagina[];
 };
 
 type Catalogo = {
@@ -237,7 +245,7 @@ type Catalogo = {
  * Linha de resultado: texto à esquerda (sem ícone; o nome, onde fica e o trecho encontrado já dizem o que é cada item) e
  * a seta à direita, que mostra que a linha abre uma página.
  * min-h-12 + py-2: toda linha tem pelo menos 48 px, com uma ou duas linhas de texto, e a lista mantém o mesmo ritmo.
- * px-2: o texto começa no mesmo ponto do título do grupo (Páginas, Seções, Componentes).
+ * px-2: o texto começa no mesmo ponto do título do grupo da lista de páginas (sem nada digitado).
  */
 const CLASSE_DA_LINHA = "min-h-12 gap-3 px-2 py-2 data-[selected=true]:bg-muted";
 
@@ -276,9 +284,12 @@ const unicos = (lista: (string | undefined | null)[], tirar: string) =>
   [...new Set(lista.filter((x): x is string => !!x && x !== tirar))];
 
 function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: Record<string, string>, catalogo: Catalogo | null): Entrada[] {
-  const saida: Omit<Entrada, "pRotulo" | "pAlternativos" | "pNomes" | "pArquivo" | "pDescricao">[] = [];
+  type Bruta = Omit<Entrada, "pRotulo" | "pAlternativos" | "pNomes" | "pArquivo" | "pDescricao" | "secoes">;
+  type Secao = { rotulo: string; alternativos: string[]; pagina: string; ancora: string };
+  const saida: Bruta[] = [];
   const paginaInfo: Record<string, { rotulo: string; grupo: string }> = {};
-  const porAncora: Record<string, (typeof saida)[number]> = {};
+  const porAncora: Record<string, Secao> = {};
+  const secoes: Secao[] = [];
   let ordem = 0;
 
   for (const g of menu) {
@@ -292,24 +303,19 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
         secao: item.id, ordem: ordem++,
       });
       for (const sub of item.items ?? []) {
+        const chave = `${sub.sectionId}#${sub.id}`;
+        if (porAncora[chave]) continue;
         const r = tl(sub.label);
-        const e = {
-          chave: `secao:${sub.sectionId}#${sub.id}`, tipo: "secao" as const, rotulo: r,
-          alternativos: unicos([sub.label, ptLabels[sub.label]], r), nomes: [],
-          onde: [tl(g.group), rotulo].filter((x, i, a) => a.indexOf(x) === i).join(" › "),
-          secao: sub.sectionId, ancora: sub.id, ordem: ordem++,
-        };
-        if (porAncora[`${sub.sectionId}#${sub.id}`]) continue;
-        porAncora[`${sub.sectionId}#${sub.id}`] = e;
-        saida.push(e);
+        const e = { rotulo: r, alternativos: unicos([sub.label, ptLabels[sub.label]], r), pagina: sub.sectionId, ancora: sub.id };
+        porAncora[chave] = e;
+        secoes.push(e);
       }
     }
   }
 
   // Seções que o catálogo achou nas páginas (inclusive as que não estão no menu).
   for (const pg of catalogo?.paginas ?? []) {
-    const info = paginaInfo[pg.id];
-    if (!info) continue;
+    if (!paginaInfo[pg.id]) continue;
     for (const a of pg.ancoras ?? []) {
       if (!a.titulo) continue;
       const ja = porAncora[`${pg.id}#${a.id}`];
@@ -317,25 +323,31 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
         if (a.titulo !== ja.rotulo && !ja.alternativos.includes(a.titulo)) ja.alternativos.push(a.titulo);
         continue;
       }
-      const e = {
-        chave: `secao:${pg.id}#${a.id}`, tipo: "secao" as const, rotulo: a.titulo, alternativos: [], nomes: [],
-        onde: [info.grupo, info.rotulo].filter((x, i, arr) => arr.indexOf(x) === i).join(" › "),
-        secao: pg.id, ancora: a.id, ordem: ordem++,
-      };
+      const e = { rotulo: a.titulo, alternativos: [], pagina: pg.id, ancora: a.id };
       porAncora[`${pg.id}#${a.id}`] = e;
-      saida.push(e);
+      secoes.push(e);
     }
   }
 
-  // Componentes do catálogo: o nome principal, os nomes exportados, o arquivo e o "quando usar".
+  // Componentes do catálogo: o nome principal, os nomes exportados, o arquivo, o "quando usar" e o nome da seção onde
+  // o componente é documentado (a seção passa a ser dele e não aparece sozinha).
+  const daSecao = new Set<string>();
   for (const c of catalogo?.componentes ?? []) {
     const exportados = (c.exports ?? []).filter((x) => x.tipo === "componente").map((x) => x.nome);
     if (!exportados.length) continue;
     const pascal = c.nome.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join("");
-    const ver = (c.ondeVer ?? []).find((o) => o.uso === "direto" && o.ancora) ?? (c.ondeVer ?? []).find((o) => o.ancora) ?? (c.ondeVer ?? [])[0];
+    // Onde ele é documentado: entre as seções em que aparece direto, a que mais lembra o nome do arquivo dele ("Abas"
+    // para tabs.tsx, pelo sinônimo); senão, a primeira seção direta; senão, a primeira em que aparece.
+    const radicaisDosNomes = new Set([c.nome, ...comSinonimos(c.nome.replace(/-/g, " "))].flatMap((n) => preparar(n).palavras.map((w) => w.radical)));
+    const parecido = (titulo: string | null) => [titulo ?? "", ...comSinonimos(titulo ?? "")].reduce((m, t) => Math.max(m, preparar(t).palavras.filter((w) => radicaisDosNomes.has(w.radical)).length), 0);
+    const diretas = (c.ondeVer ?? []).filter((o) => o.uso === "direto" && o.ancora);
+    const ver = [...diretas].sort((a, b) => parecido(b.titulo) - parecido(a.titulo))[0] ?? (c.ondeVer ?? []).find((o) => o.ancora) ?? (c.ondeVer ?? [])[0];
     const info = ver ? paginaInfo[ver.pagina] : undefined;
     const local = ver?.ancora ? porAncora[`${ver.pagina}#${ver.ancora}`] : undefined;
     const tituloDoLocal = local?.rotulo ?? ver?.titulo ?? undefined;
+    // A seção é do componente quando o nome dela lembra o dele; senão, ela fica com a página e não vira outro nome dele.
+    const dele = !!local && parecido(local.rotulo) > 0;
+    if (dele) daSecao.add(`${local!.pagina}#${local!.ancora}`);
     // Nome mostrado: o exportado com o nome do arquivo; senão, o que mais combina com o título da seção onde ele aparece
     // (painel-shell.tsx na seção "Contadores (Badge)" → ContadorDoPainel); senão, o primeiro.
     const radicais = new Set(preparar(tituloDoLocal ?? "").palavras.map((w) => w.radical));
@@ -344,7 +356,7 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
       ?? [...exportados].sort((a, b) => afinidade(b) - afinidade(a))[0];
     saida.push({
       chave: `componente:${c.nome}`, tipo: "componente", rotulo: principal,
-      alternativos: unicos([tituloDoLocal], principal),
+      alternativos: dele ? unicos([tituloDoLocal, ...(local?.alternativos ?? [])], principal) : [],
       nomes: unicos(exportados, principal),
       arquivoNome: c.nome,
       descricao: c.quandoUsar || undefined,
@@ -355,6 +367,13 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
     });
   }
 
+  // As outras seções ficam com a página delas: o nome da seção acha a página e leva direto à seção.
+  const secoesDaPagina: Record<string, SecaoDaPagina[]> = {};
+  for (const sec of secoes) {
+    if (daSecao.has(`${sec.pagina}#${sec.ancora}`)) continue;
+    (secoesDaPagina[sec.pagina] ??= []).push({ rotulo: sec.rotulo, alternativos: sec.alternativos, ancora: sec.ancora, p: [sec.rotulo, ...sec.alternativos].map(preparar) });
+  }
+
   return saida.map((e) => {
     const alternativos = unicos([...e.alternativos, ...[e.rotulo, ...e.alternativos].flatMap(comSinonimos)], e.rotulo);
     return {
@@ -362,6 +381,7 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
       pRotulo: preparar(e.rotulo), pAlternativos: alternativos.map(preparar), pNomes: e.nomes.map(preparar),
       pArquivo: e.arquivoNome ? preparar(e.arquivoNome) : undefined,
       pDescricao: e.descricao ? preparar(e.descricao) : undefined,
+      secoes: e.tipo === "pagina" ? secoesDaPagina[e.secao] : undefined,
     };
   });
 }
@@ -373,10 +393,13 @@ export type Resultado = {
   pontos: number;
   faixasDoRotulo: Faixa[];
   /** Quando o que correspondeu não é o nome mostrado: o outro nome (idioma, sinônimo, nome de código) ou a descrição. */
-  pista?: { texto: string; faixas: Faixa[]; tipo: "nome" | "descricao" };
+  pista?: { texto: string; faixas: Faixa[]; tipo: "nome" | "descricao" | "secao" };
+  /** Quando a página foi achada pelo nome de uma das seções dela: a seção, para levar direto até ela. */
+  ancora?: string;
 };
 
-const BONUS_TIPO: Record<Tipo, number> = { pagina: 3, secao: 2, componente: 0 };
+// Busca por componente: no empate, o componente vem antes da página (Botão → Button antes da página Botões).
+const BONUS_TIPO: Record<Tipo, number> = { componente: 10, pagina: 0 };
 
 function buscar(indice: Entrada[], consulta: string): Resultado[] {
   const q = preparar(consulta.trim());
@@ -385,7 +408,7 @@ function buscar(indice: Entrada[], consulta: string): Resultado[] {
   for (const e of indice) {
     let melhor: Resultado | null = null;
     let faixasDoRotulo: Faixa[] | null = null;
-    const testar = (campo: Preparado, tipo: keyof typeof PONTOS, ehRotulo: boolean) => {
+    const testar = (campo: Preparado, tipo: keyof typeof PONTOS, ehRotulo: boolean, ancora?: string) => {
       const m = corresponder(campo, q);
       if (!m) return;
       if (ehRotulo) faixasDoRotulo = m.faixas;
@@ -395,28 +418,19 @@ function buscar(indice: Entrada[], consulta: string): Resultado[] {
       if (melhor && melhor.pontos >= pontos) return;
       melhor = ehRotulo
         ? { entrada: e, pontos, faixasDoRotulo: m.faixas }
-        : { entrada: e, pontos, faixasDoRotulo: [], pista: { texto: campo.original, faixas: m.faixas, tipo: tipo === "descricao" ? "descricao" : "nome" } };
+        : { entrada: e, pontos, faixasDoRotulo: [], pista: { texto: campo.original, faixas: m.faixas, tipo: tipo === "descricao" ? "descricao" : tipo === "secao" ? "secao" : "nome" }, ancora };
     };
     testar(e.pRotulo, "rotulo", true);
     e.pAlternativos.forEach((p) => testar(p, "alternativo", false));
     e.pNomes.forEach((p) => testar(p, "nome", false));
     if (e.pArquivo) testar(e.pArquivo, "arquivo", false);
     if (e.pDescricao) testar(e.pDescricao, "descricao", false);
+    e.secoes?.forEach((sec) => sec.p.forEach((p) => testar(p, "secao", false, sec.ancora)));
     // Se o próprio nome mostrado também corresponde, o destaque fica nele (sem a pista ao lado).
-    if (melhor && faixasDoRotulo) melhor = { ...(melhor as Resultado), faixasDoRotulo, pista: undefined };
+    if (melhor && faixasDoRotulo) melhor = { ...(melhor as Resultado), faixasDoRotulo, pista: undefined, ancora: undefined };
     if (melhor) res.push(melhor);
   }
   return res.sort((a, b) => b.pontos - a.pontos || a.entrada.ordem - b.entrada.ordem);
-}
-
-/** Agrupa por tipo, com o grupo do melhor resultado primeiro. */
-function agrupar(resultados: Resultado[]): { tipo: Tipo; itens: Resultado[] }[] {
-  const grupos = new Map<Tipo, Resultado[]>();
-  for (const r of resultados) {
-    if (!grupos.has(r.entrada.tipo)) grupos.set(r.entrada.tipo, []);
-    grupos.get(r.entrada.tipo)!.push(r);
-  }
-  return [...grupos.entries()].map(([tipo, itens]) => ({ tipo, itens }));
 }
 
 /* ───────────────────────── Destaque ───────────────────────── */
@@ -484,7 +498,6 @@ export function BuscaDoSite({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const indice = useMemo(() => montarIndice(menu, tl, ptLabels, catalogo), [menu, catalogo, lang]);
   const resultados = useMemo(() => buscar(indice, consulta), [indice, consulta]);
-  const grupos = useMemo(() => agrupar(resultados), [resultados]);
   const semConsulta = !consulta.trim();
   const paginas = useMemo(() => indice.filter((e) => e.tipo === "pagina"), [indice]);
   const paginasPorGrupo = useMemo(() => {
@@ -500,30 +513,24 @@ export function BuscaDoSite({
   // A navegação acontece depois que a janela fecha (a página volta a rolar e o foco não volta ao botão da busca).
   const [destino, setDestino] = useState<{ secao: string; ancora?: string } | null>(null);
   const ir = (secao: string, ancora?: string) => { setDestino({ secao, ancora }); aoMudar(false); };
-  const escolher = (e: Entrada) => ir(e.secao, e.ancora);
-
-  const nomeDoGrupo: Record<Tipo, string> = {
-    pagina: t("Pages", "Páginas"),
-    secao: t("Sections", "Seções"),
-    componente: t("Components", "Componentes"),
-  };
+  const escolher = (e: Entrada, ancora?: string) => ir(e.secao, ancora ?? e.ancora);
 
   const total = semConsulta ? paginas.length : resultados.length;
   const palavraResultados = (n: number) => (n === 1 ? t("result", "resultado") : t("results", "resultados"));
 
   const linha = (e: Entrada, r?: Resultado) => {
-    const pista = r?.pista && (r.pista.tipo === "descricao" ? trecho(r.pista.texto, r.pista.faixas) : curta(r.pista));
+    const pista = r?.pista && (r.pista.tipo === "descricao" ? trecho(r.pista.texto, r.pista.faixas) : r.pista.tipo === "secao" ? r.pista : curta(r.pista));
     return (
       <CommandItem
         key={e.chave}
         value={e.chave}
-        onSelect={() => escolher(e)}
+        onSelect={() => escolher(e, r?.ancora)}
         className={CLASSE_DA_LINHA}
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-body-sm font-medium text-foreground">
             <Destacado texto={e.rotulo} faixas={r?.faixasDoRotulo ?? []} />
-            {pista && r?.pista?.tipo === "nome" && (
+            {pista && r?.pista?.tipo !== "descricao" && (
               <span data-pista className="ml-2 font-normal text-muted-foreground">
                 (<Destacado texto={pista.texto} faixas={pista.faixas} />)
               </span>
@@ -533,7 +540,7 @@ export function BuscaDoSite({
             <span className="block truncate text-caption text-muted-foreground"><Destacado texto={pista.texto} faixas={pista.faixas} /></span>
           ) : (
             <span className="block truncate text-caption text-muted-foreground">
-              {[e.onde, e.arquivo].filter(Boolean).join(" · ")}
+              {[e.tipo === "pagina" ? t("Page", "Página") : "", e.onde, e.arquivo].filter(Boolean).join(" · ")}
             </span>
           )}
         </span>
@@ -558,8 +565,8 @@ export function BuscaDoSite({
         <DialogTitle className="sr-only">{t("Search the design system", "Buscar no design system")}</DialogTitle>
         <DialogDescription id="busca-do-site-descricao" className="sr-only">
           {t(
-            "Type the name of a page, section or component. Use the arrows to move through the results and Enter to open one.",
-            "Digite o nome de uma página, seção ou componente. Use as setas para andar pelos resultados e Enter para abrir.",
+            "Type the name of a component or page. Use the arrows to move through the results and Enter to open one.",
+            "Digite o nome de um componente ou de uma página. Use as setas para andar pelos resultados e Enter para abrir.",
           )}
         </DialogDescription>
         <Command
@@ -572,8 +579,8 @@ export function BuscaDoSite({
           <CommandInput
             value={consulta}
             onValueChange={setConsulta}
-            placeholder={t("Search pages, sections and components…", "Buscar páginas, seções e componentes…")}
-            aria-label={t("Search pages, sections and components", "Buscar páginas, seções e componentes")}
+            placeholder={t("Search components and pages…", "Buscar componentes e páginas…")}
+            aria-label={t("Search components and pages", "Buscar componentes e páginas")}
             className="h-full text-body-sm text-foreground"
           />
           {!semConsulta && resultados.length === 0 && (
@@ -613,11 +620,10 @@ export function BuscaDoSite({
                 </CommandGroup>
               </>
             ) : (
-              grupos.map((g, i) => (
-                <CommandGroup key={g.tipo} heading={tituloDoGrupo(nomeDoGrupo[g.tipo], g.itens.length, palavraResultados(g.itens.length))} className={cn(CLASSE_DO_GRUPO, i > 0 && DIVISAO_ENTRE_GRUPOS)}>
-                  {g.itens.map((r) => linha(r.entrada, r))}
-                </CommandGroup>
-              ))
+              /* Uma lista só, sem grupos: do mais exato ao menos exato */
+              <CommandGroup className="p-0 pt-2">
+                {resultados.map((r) => linha(r.entrada, r))}
+              </CommandGroup>
             )}
           </CommandList>
         </Command>
