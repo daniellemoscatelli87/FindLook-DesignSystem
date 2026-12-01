@@ -224,14 +224,15 @@ export function NavegacaoLandingShowcase() {
       <Bloco
         id="nav-hero-aba"
         titulo={t("Hero com a aba Saiba mais", "Hero com a aba Saiba mais")}
-        quando={t("O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e a aba fica na dobra, a borda de baixo da tela, nunca no meio: ela convida a rolar. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.", "O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e a aba fica na dobra, a borda de baixo da tela, nunca no meio: ela convida a rolar. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.")}
+        quando={t("O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e a aba fica na dobra, a borda de baixo da tela, nunca no meio: ela convida a rolar. No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele ao rolar, como nas páginas do site. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.", "O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e a aba fica na dobra, a borda de baixo da tela, nunca no meio: ela convida a rolar. No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele ao rolar, como nas páginas do site. Tocar nela leva à seção seguinte com rolagem suave (instantânea com menos movimento) e põe o foco lá.")}
         arquivo="ui/hero-com-aba.tsx"
         nomes={["HeroComAba", "AbaSaibaMais"]}
-        variacoes={t("Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. Com telaCheia (padrão), nos dois desenhos o hero ocupa a primeira tela e a aba fica na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. Com telaCheia (padrão), nos dois desenhos o hero ocupa a primeira tela e a aba fica na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.")}
+        variacoes={t("Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. Com telaCheia (padrão), nos dois desenhos o hero ocupa a primeira tela e a aba fica na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site, e com sobePorCima (padrão) a seção seguinte sobe por cima do hero parado. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte começando com cantos arredondados. Com telaCheia (padrão), nos dois desenhos o hero ocupa a primeira tela e a aba fica na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site, e com sobePorCima (padrão) a seção seguinte sobe por cima do hero parado. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima.")}
         estados={[
           [t("Hover", "Hover"), t("A cápsula da seta fica cinza claro (--accent), nunca rosa.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
           [t("Foco pelo teclado", "Foco pelo teclado"), t("Contorno interno de 2 px em --primary em volta da aba.", "Contorno interno de 2 px em --primary em volta da aba.")],
           [t("Tocada ou clicada", "Tocada ou clicada"), t("Rolagem suave até a seção seguinte (instantânea com menos movimento), parando logo abaixo do cabeçalho fixo; o foco vai para essa seção.", "Rolagem suave até a seção seguinte (instantânea com menos movimento), parando logo abaixo do cabeçalho fixo; o foco vai para essa seção.")],
+          [t("Ao rolar (celular e tablet)", "Ao rolar (celular e tablet)"), t("O hero fica parado e a seção seguinte sobe por cima, começando pelos cantos arredondados; a aba some assim que a rolagem começa e volta no topo. Com menos movimento, ela some sem transição.", "O hero fica parado e a seção seguinte sobe por cima, começando pelos cantos arredondados; a aba some assim que a rolagem começa e volta no topo. Com menos movimento, ela some sem transição.")],
           [t("Entrada (computador)", "Entrada (computador)"), t("A aba sobe da base do painel (0,7 s, depois de 0,6 s). Sem entrada no celular nem com menos movimento.", "A aba sobe da base do painel (0,7 s, depois de 0,6 s). Sem entrada no celular nem com menos movimento.")],
         ]}
         acessibilidade={t("Um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação. Ao chegar, o foco vai para a seção (tabindex -1), para quem usa teclado ou leitor de tela continuar dali.", "Um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação. Ao chegar, o foco vai para a seção (tabindex -1), para quem usa teclado ou leitor de tela continuar dali.")}
@@ -241,6 +242,7 @@ export function NavegacaoLandingShowcase() {
           [<Mono>corDaAba</Mono>, t("Cor da seção seguinte, por token. Padrão: var(--card) (branco).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
           [<Mono>fundo</Mono>, t("Cor do painel, por token. Padrão: o cinza do fundo da página.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
           [<Mono>telaCheia</Mono>, t("O hero ocupa a primeira tela e a aba fica na dobra (a borda de baixo da tela), nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.", "O hero ocupa a primeira tela e a aba fica na dobra (a borda de baixo da tela), nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
+          [<Mono>sobePorCima</Mono>, t("No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.", "No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.")],
           [<Mono>topo</Mono>, t("Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
           [<Mono>deslocamento</Mono>, t("Altura do cabeçalho fixo, para a seção parar logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site e o menu de âncoras fixo.", "Altura do cabeçalho fixo, para a seção parar logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site e o menu de âncoras fixo.")],
           [<Mono>tela</Mono>, t("\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
@@ -250,24 +252,30 @@ export function NavegacaoLandingShowcase() {
   {/* conteúdo do hero: selo, título, texto, ação, foto */}
 </HeroComAba>
 <section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`}
-        html={`<!-- data-tela-cheia: a aba na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho -->
-<section class="ds-hero-com-aba" data-tela-cheia>
+        html={`<!-- data-tela-cheia: a aba na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
+     data-sobe: no celular e no tablet, o hero fica parado e a seção seguinte sobe por cima, a partir da tampa. -->
+<section class="ds-hero-com-aba" data-tela-cheia data-sobe>
   <div class="ds-hero-com-aba-painel">
     … conteúdo do hero …
     <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
   </div>
 </section>
+<div class="ds-hero-com-aba-tampa" data-sobe>  <!-- a aba do celular; com data-rolou, ela some (ao rolar) -->
+  <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true">…</span></a>
+</div>
 <section id="sobre" class="ds-alvo-de-ancora">…</section>`}
         faca={[
           t("Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
           t("Aponte a aba para a seção que vem de fato a seguir, com um id de verdade.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
           t("Mantenha telaCheia (padrão) no hero que abre a página: no celular, a aba fica na dobra e convida a rolar.", "Mantenha telaCheia (padrão) no hero que abre a página: no celular, a aba fica na dobra e convida a rolar."),
           t("Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
+          t("Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba): são elas que sobem por cima do hero.", "Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba): são elas que sobem por cima do hero."),
         ]}
         naoFaca={[
           t("Não pinte a aba de cinza nem de outra cor que não a da seção seguinte.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
           t("Não ponha texto nem botões onde a aba fica (o centro da base do hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
           t("Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
+          t("Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele.", "Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele."),
         ]}
       >
         <div className="space-y-6">
@@ -286,7 +294,7 @@ export function NavegacaoLandingShowcase() {
           </div>
           <div className="space-y-2">
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Celular e tablet", "Celular e tablet")}</p>
-            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("O hero ocupa a primeira tela e a aba fica na dobra, na borda de baixo. Role dentro do quadro para ver a seção seguinte.", "O hero ocupa a primeira tela e a aba fica na dobra, na borda de baixo. Role dentro do quadro para ver a seção seguinte.")}</p>
+            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("O hero ocupa a primeira tela e a aba fica na dobra, na borda de baixo. Role dentro do quadro: o hero fica parado e a seção seguinte sobe por cima dele.", "O hero ocupa a primeira tela e a aba fica na dobra, na borda de baixo. Role dentro do quadro: o hero fica parado e a seção seguinte sobe por cima dele.")}</p>
             <div className="mx-auto w-full max-w-[24.375rem]">
               <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero no celular", "Hero no celular")} altura="h-140">
                 <HeroComAba raiz={caixaHeroCel} tela="celular" rotulo={t("Saiba mais", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
@@ -303,6 +311,7 @@ export function NavegacaoLandingShowcase() {
           <DataTable
             head={[t("Medida", "Medida"), t("Computador", "Computador"), t("Celular e tablet", "Celular e tablet")]}
             rows={[
+              [t("Rolagem", "Rolagem"), t("O hero rola com a página", "O hero rola com a página"), t("O hero fica parado e a seção seguinte sobe por cima; a aba some", "O hero fica parado e a seção seguinte sobe por cima; a aba some")],
               [t("Altura (telaCheia)", "Altura (telaCheia)"), t("A primeira tela menos os 16 px de respiro", "A primeira tela menos os 16 px de respiro"), t("A tela visível menos o cabeçalho do site: a aba na dobra", "A tela visível menos o cabeçalho do site: a aba na dobra")],
               [t("Painel", "Painel"), t("16 px de respiro em volta, cantos de 32 px", "16 px de respiro em volta, cantos de 32 px"), t("De ponta a ponta; seção seguinte com cantos de 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
               [t("Aba", "Aba"), t("320 × 56 px, cantos de cima de 40 px, 12 px de respiro", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, cantos de cima de 20 px; área de toque de 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
@@ -663,7 +672,7 @@ export function NavegacaoLandingShowcase() {
         <DataTable
           head={[t("Classe", "Classe"), t("Peça", "Peça"), t("Variáveis e atributos", "Variáveis e atributos")]}
           rows={[
-            [<Mono>.ds-hero-com-aba</Mono>, "HeroComAba", <span><Mono>--hero-aba-cor</Mono> <Mono>--hero-fundo</Mono> <Mono>data-tela-cheia</Mono> <Mono>--altura-cabecalho</Mono></span>],
+            [<Mono>.ds-hero-com-aba</Mono>, "HeroComAba", <span><Mono>--hero-aba-cor</Mono> <Mono>--hero-fundo</Mono> <Mono>data-tela-cheia</Mono> <Mono>data-sobe</Mono> <Mono>.ds-hero-com-aba-tampa</Mono> <Mono>--altura-cabecalho</Mono></span>],
             [<Mono>.ds-hero-com-aba-painel</Mono>, t("o painel arredondado", "o painel arredondado"), "—"],
             [<Mono>.ds-aba-saiba-mais</Mono>, "AbaSaibaMais", <Mono>.ds-aba-saiba-mais-seta</Mono>],
             [<Mono>.ds-curva-secao</Mono>, "CurvaSecao", <Mono>data-posicao="topo|base"</Mono>],

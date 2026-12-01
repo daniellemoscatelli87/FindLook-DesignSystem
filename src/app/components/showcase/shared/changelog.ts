@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Hero: a seção seguinte sobe por cima"),
+    desc: pt("No celular e no tablet, o hero fica parado atrás e a seção do Saiba mais sobe por cima dele ao rolar, como no site."),
+    page: "navegacao-landing", anchor: "nav-hero-aba",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Aba Saiba mais: sempre na dobra"),
     desc: pt("No celular e no tablet, o hero ocupa a primeira tela, e a aba Saiba mais fica na borda de baixo, nunca no meio."),
     page: "navegacao-landing", anchor: "nav-hero-aba",

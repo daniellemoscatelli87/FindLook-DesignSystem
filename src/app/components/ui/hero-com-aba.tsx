@@ -27,13 +27,17 @@ const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : 
  *   nunca no meio. No celular e no tablet, a altura é a da tela visível (100svh, com 100vh de reserva) menos o que
  *   fica acima do hero (o cabeçalho do site); numa caixa com rolagem própria (raiz), a altura da caixa. No
  *   computador, a primeira tela menos o respiro, como antes.
+ * - sobePorCima (padrão): no celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele ao
+ *   rolar, começando pelos cantos arredondados com a aba no centro (como nas páginas do site). A aba some assim que a
+ *   pessoa começa a rolar. As seções depois do hero precisam estar no mesmo contêiner e ter fundo (por padrão, o
+ *   branco do card). No computador, o hero rola junto com a página, como antes.
  * - topo: altura do que fica acima do hero na primeira tela. "auto" (padrão) mede a distância do hero ao começo da
  *   página (0 quando o cabeçalho flutua por cima do hero); em CSS puro, a variável --altura-cabecalho.
  * - deslocamento: altura do cabeçalho fixo, para a seção parar logo abaixo dele ("auto" lê a do cabeçalho do site).
  * - tela: força o desenho de celular ou de computador (demonstrações).
  *
  * Classes de CSS puro (páginas em HTML): .ds-hero-com-aba > .ds-hero-com-aba-painel > a.ds-aba-saiba-mais com
- * span.ds-aba-saiba-mais-seta. Mesma API no DS Dani Moscatelli.
+ * span.ds-aba-saiba-mais-seta; com data-sobe, logo depois do hero, div.ds-hero-com-aba-tampa com a aba do celular. Mesma API no DS Dani Moscatelli.
  */
 
 type Raiz = React.RefObject<HTMLElement | null>;
@@ -57,7 +61,10 @@ function AbaSaibaMais({ rotulo = "Saiba mais", alvo, raiz, deslocamento = "auto"
       const id = destino.slice(1);
       el = caixa?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) ?? document.getElementById(id);
     } else if (!destino) {
-      el = e.currentTarget.closest<HTMLElement>(".ds-hero-com-aba")?.nextElementSibling as HTMLElement | null;
+      const tampa = e.currentTarget.closest<HTMLElement>(".ds-hero-com-aba-tampa");
+      let depois = (tampa ?? e.currentTarget.closest<HTMLElement>(".ds-hero-com-aba"))?.nextElementSibling as HTMLElement | null;
+      if (depois?.classList.contains("ds-hero-com-aba-tampa")) depois = depois.nextElementSibling as HTMLElement | null;
+      el = depois;
     }
     if (!el) return;
     e.preventDefault();
@@ -82,6 +89,8 @@ export type HeroComAbaProps = React.ComponentProps<"section"> & {
   tela?: "auto" | "celular" | "computador";
   raiz?: Raiz;
   deslocamento?: number | "auto";
+  /** No celular e no tablet, o hero fica parado atrás e a seção seguinte sobe por cima dele (padrão: sim). */
+  sobePorCima?: boolean;
   /** Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. "auto"
    *  (padrão) mede a distância do hero ao começo da página ou da caixa com rolagem própria. */
   topo?: number | "auto";
@@ -99,6 +108,7 @@ function HeroComAba({
   raiz,
   deslocamento,
   topo = "auto",
+  sobePorCima = true,
   classNamePainel,
   className,
   style,
@@ -110,6 +120,8 @@ function HeroComAba({
     ...(fundo ? { "--hero-fundo": fundo } : {}),
   } as React.CSSProperties;
   const refHero = React.useRef<HTMLElement>(null);
+  const refTampa = React.useRef<HTMLDivElement>(null);
+  const tamp = tela === "auto" ? undefined : tela;
 
   /* Tela cheia: a aba na dobra. A altura da tela visível vem do CSS (100svh); aqui entram só a altura do que fica
      acima do hero (--hero-topo) e, numa caixa com rolagem própria, a altura da caixa (--hero-tela). */
@@ -124,9 +136,15 @@ function HeroComAba({
       let acima = 0;
       if (typeof topo === "number") acima = topo;
       else {
-        const y = caixa
-          ? hero.getBoundingClientRect().top - caixa.getBoundingClientRect().top + caixa.scrollTop
-          : hero.getBoundingClientRect().top + window.scrollY;
+        // Com a seção subindo por cima, o hero fica grudado e a posição dele na tela muda ao rolar: o começo dele na
+        // página sai da tampa, que rola normalmente logo abaixo.
+        const tampa = refTampa.current;
+        const visivel = tampa && tampa.offsetParent !== null;
+        const ref = visivel ? tampa! : hero;
+        const extra = visivel ? hero.offsetHeight - tampa!.offsetHeight : 0;
+        const y = (caixa
+          ? ref.getBoundingClientRect().top - caixa.getBoundingClientRect().top + caixa.scrollTop
+          : ref.getBoundingClientRect().top + window.scrollY) - extra;
         acima = y > 0 && y < tela / 2 ? y : 0;
       }
       hero.style.setProperty("--hero-topo", `${Math.round(acima)}px`);
@@ -151,21 +169,49 @@ function HeroComAba({
     };
   }, [raiz, telaCheia, topo]);
 
+  /* A aba do celular some quando a pessoa começa a rolar (volta no topo), como nas páginas do site. */
+  React.useEffect(() => {
+    const tampa = refTampa.current;
+    if (!tampa || !sobePorCima) return;
+    let caixa: HTMLElement | null = null;
+    let quadro = 0;
+    const ver = () => {
+      quadro = 0;
+      const y = caixa ? caixa.scrollTop : window.scrollY;
+      tampa.toggleAttribute("data-rolou", y > 8);
+    };
+    const pedir = () => { if (!quadro) quadro = requestAnimationFrame(ver); };
+    caixa = raiz?.current ?? null;
+    const alvo: HTMLElement | Window = caixa ?? window;
+    alvo.addEventListener("scroll", pedir, { passive: true });
+    ver();
+    return () => { cancelAnimationFrame(quadro); alvo.removeEventListener("scroll", pedir); };
+  }, [raiz, sobePorCima]);
+
   return (
-    <section
-      ref={refHero}
-      data-slot="hero-com-aba"
-      data-tela={tela === "auto" ? undefined : tela}
-      data-tela-cheia={telaCheia ? "" : undefined}
-      className={cn("ds-hero-com-aba", className)}
-      style={{ ...vars, ...style }}
-      {...props}
-    >
-      <div className={cn("ds-hero-com-aba-painel", classNamePainel)}>
-        {children}
-        <AbaSaibaMais rotulo={rotulo} alvo={alvo} raiz={raiz} deslocamento={deslocamento} />
-      </div>
-    </section>
+    <>
+      <section
+        ref={refHero}
+        data-slot="hero-com-aba"
+        data-tela={tamp}
+        data-tela-cheia={telaCheia ? "" : undefined}
+        data-sobe={sobePorCima ? "" : undefined}
+        className={cn("ds-hero-com-aba", className)}
+        style={{ ...vars, ...style }}
+        {...props}
+      >
+        <div className={cn("ds-hero-com-aba-painel", classNamePainel)}>
+          {children}
+          <AbaSaibaMais rotulo={rotulo} alvo={alvo} raiz={raiz} deslocamento={deslocamento} />
+        </div>
+      </section>
+      {sobePorCima && (
+        // Celular e tablet: o começo arredondado da seção seguinte, com a aba, que sobe por cima do hero parado.
+        <div ref={refTampa} data-slot="hero-com-aba-tampa" data-tela={tamp} data-sobe="" className="ds-hero-com-aba-tampa" style={vars}>
+          <AbaSaibaMais rotulo={rotulo} alvo={alvo} raiz={raiz} deslocamento={deslocamento} />
+        </div>
+      )}
+    </>
   );
 }
 
