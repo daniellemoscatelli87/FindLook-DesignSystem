@@ -157,21 +157,43 @@ const AVATAR = `${import.meta.env.BASE_URL}avatares/avatar-2.svg`;
 
 export function SecaoCardDeDepoimento() {
   return (
-    <section id="site-depoimentos" className="scroll-mt-32 space-y-6">
-      <SectionHeader
-        title="Card de depoimento"
-        description="O feedback de quem usou a plataforma: aspas, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
-      />
+    <SectionBlock
+      id="site-depoimentos"
+      titulo="Card de depoimento"
+      quando="O feedback de quem usou a plataforma: aspas em cinza, o depoimento primeiro, um divisor e a pessoa embaixo, com o selo do perfil (Cliente ou Loja parceira), a loja e, se houver, a nota que a pessoa deu. Regras: os cards lado a lado têm sempre a mesma altura, a do maior depoimento, com a pessoa presa embaixo, então os divisores ficam na mesma linha; o cargo ocupa no máximo duas linhas, com reticências no fim da segunda (sem dica; os leitores de tela leem o cargo inteiro). Mouse em cima, ou foco pelo teclado dentro do card: a borda fica mais forte e o brilho do Shine Border corre por ela (no toque, nada; com menos movimento, a borda fica parada na cor da marca). Mesmo componente e mesma API do DS Dani Moscatelli (lá, depoimentos de clientes e pares). Os exemplos abaixo são fictícios."
+      arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento)"
+      nomes={["CardDeDepoimento"]}
+      api={`<CardDeDepoimento nome="…" cargo="Proprietária" loja="…" perfil="lojista" nota={5}>
+  “Texto do feedback com <strong>o trecho principal</strong>.”
+</CardDeDepoimento>
+
+{/* Lado a lado: a grade estica os cards até o mais alto; sem a troca automática para lista. */}
+<GradeDeCards layout="grade" className="gap-4 md:grid-cols-2">…</GradeDeCards>`}
+      faca={[
+        "Só feedback real, com autorização de quem escreveu.",
+        "Nota só a que a pessoa deu de fato; sem nota, deixe sem.",
+        "Ponha os cards direto numa grade, numa trilha flex ou no Carousel: eles esticam até o mais alto. Numa GradeDeCards, use layout=\"grade\".",
+        "Nas páginas de HTML puro, use as mesmas classes (.ds-card-depoimento e suas partes).",
+        "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\").",
+      ]}
+      naoFaca={[
+        "Inventar depoimentos, nomes, lojas ou números.",
+        "Pôr sombra parada no card: só borda.",
+        "Fixar a altura ou alinhar os cards pelo topo: o maior depoimento define a altura de todos.",
+        "Mostrar o cargo inteiro no balão do navegador (title) ou numa dica: duas linhas bastam.",
+        "Usar o selo do perfil para outra coisa que não seja quem escreveu.",
+      ]}
+    >
       <div data-demo="depoimentos-fl">
-        <GradeDeCards className="gap-4 md:grid-cols-2">
+        <GradeDeCards layout="grade" className="gap-4 md:grid-cols-2">
           <ItemDaGrade>
             <CardDeDepoimento nome="Pessoa de exemplo" cargo="Cliente em Curitiba" foto={AVATAR} perfil="consumidor" nota={5}>
-              “Depoimento de exemplo: no produto, este texto vem do feedback real de quem usou a plataforma, com autorização. <strong>O trecho principal fica em destaque.</strong>”
+              “Depoimento de exemplo mais longo: no produto, este texto vem do feedback real de quem usou a plataforma, com autorização. Conta como a pessoa encontrou a peça e como foi o atendimento da loja. <strong>O trecho principal fica em destaque.</strong>”
             </CardDeDepoimento>
           </ItemDaGrade>
           <ItemDaGrade>
-            <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária" loja="Loja de exemplo" perfil="lojista" nota={4}>
-              “Depoimento de exemplo de uma loja parceira: como a plataforma ajudou a loja a ser encontrada. <strong>Só com autorização de quem escreveu.</strong>”
+            <CardDeDepoimento nome="Lojista de exemplo" cargo="Proprietária e responsável pelas vendas on-line, pelo atendimento e pela vitrine" loja="Loja de exemplo com nome comprido" perfil="lojista" nota={4}>
+              “Depoimento de exemplo de uma loja parceira. <strong>Só com autorização de quem escreveu.</strong>”
             </CardDeDepoimento>
           </ItemDaGrade>
         </GradeDeCards>
@@ -179,7 +201,7 @@ export function SecaoCardDeDepoimento() {
       <DataTable
         head={["Prop", "O que faz"]}
         rows={[
-          [<Mono>nome · cargo · foto</Mono>, "Quem escreveu. Sem foto, aparecem as iniciais na base rosa clara."],
+          [<Mono>nome · cargo · foto</Mono>, "Quem escreveu. Sem foto, aparecem as iniciais na base rosa clara. O cargo ocupa no máximo duas linhas, com reticências."],
           [<Mono>perfil</Mono>, "\"consumidor\" (selo Cliente) ou \"lojista\" (selo Loja parceira), na etiqueta de tema (.ds-etiqueta-tema), embaixo do nome."],
           [<Mono>loja</Mono>, "O nome da loja, na linha do cargo (\"Proprietária · Loja de exemplo\")."],
           [<Mono>nota</Mono>, "A nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e número), no alto à direita. Sem nota, nada aparece."],
@@ -187,14 +209,7 @@ export function SecaoCardDeDepoimento() {
           [<Mono>.ds-card-depoimento e partes</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"): __texto, __topo, __aspas, __pessoa, __foto, __iniciais, __quem, __nome, __cargo, __origem, __perfil."],
         ]}
       />
-      <Codigo>{`<CardDeDepoimento nome="…" cargo="Proprietária" loja="…" perfil="lojista" nota={5}>
-  “Texto do feedback com <strong>o trecho principal</strong>.”
-</CardDeDepoimento>`}</Codigo>
-      <DoDont
-        dos={["Só feedback real, com autorização de quem escreveu.", "Nota só a que a pessoa deu de fato; sem nota, deixe sem.", "Nos exemplos e protótipos, deixe claro que é fictício (\"Pessoa de exemplo\", \"Loja de exemplo\")."]}
-        donts={["Inventar depoimentos, nomes, lojas ou números.", "Pôr sombra parada no card: só borda.", "Usar o selo do perfil para outra coisa que não seja quem escreveu."]}
-      />
-    </section>
+    </SectionBlock>
   );
 }
 
