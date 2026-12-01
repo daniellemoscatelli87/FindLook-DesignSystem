@@ -357,6 +357,8 @@ function HeroComAba({
 
     function ver() {
       quadro = 0;
+      // Uma função declarada não herda a checagem de nulo feita acima: confere de novo (o produto compila em modo estrito).
+      if (!hero || !tampa) return;
       let y = pos();
       if (!ativo()) {
         hero.removeAttribute("data-colada");
