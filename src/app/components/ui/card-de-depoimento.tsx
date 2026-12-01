@@ -15,7 +15,15 @@ import { Avaliacao } from "./avaliacao";
  * Uma fonte só do desenho: as classes .ds-card-depoimento e suas partes (theme.css, bloco "@ds-css-puro"). Este
  * componente só monta o HTML com elas; as páginas em HTML puro usam as mesmas classes (ver a documentação).
  *
- * - Card do DS só com borda (sem sombra parada); altura total da célula, para os vizinhos ficarem iguais.
+ * - Card do DS só com borda (sem sombra parada). Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm
+ *   sempre a altura do maior depoimento; a pessoa fica presa embaixo, então os divisores ficam na mesma linha. Numa
+ *   GradeDeCards, use layout="grade" (a troca automática para lista não vale para depoimentos).
+ * - Aspas em cinza (ícone decorativo). Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais
+ *   forte e o brilho do Shine Border corre por ela; no toque, nada; com "menos movimento", a borda fica parada na cor
+ *   da marca.
+ * - Cargo em até duas linhas, com reticências no fim da segunda; sem dica com o cargo inteiro. O texto completo fica
+ *   no HTML, então leitores de tela leem o cargo inteiro. A pessoa reserva a altura de um nome e de um cargo em duas
+ *   linhas cada, para os divisores ficarem alinhados.
  * - Depoimento num <blockquote>; trechos em <strong> ficam no texto principal. Pessoa num <figcaption>.
  * - perfil: "consumidor" (selo "Cliente") ou "lojista" (selo "Loja parceira"), na etiqueta de tema (.ds-etiqueta-tema).
  * - loja: o nome da loja, na linha do cargo. nota: a nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e
