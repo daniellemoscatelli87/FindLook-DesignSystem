@@ -24,6 +24,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
+import { SecaoTabelaMestre } from "./shared/TabelaMestreDocs";
 import { SecaoMapaComFaixas, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -392,6 +393,9 @@ function DataShowcaseBase() {
           </div>
         </ShowcaseCard>
       </section>
+
+      {/* ── TABELA MESTRE ── */}
+      <SecaoTabelaMestre />
 
       {/* ── TABLE ── */}
       <section id="table">

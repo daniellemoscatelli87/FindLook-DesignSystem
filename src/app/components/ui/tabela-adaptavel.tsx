@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
-import { ArrowDown, ArrowUp, ArrowUpDown, CheckIcon, EyeOff, MinusIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, CheckIcon, ChevronDown, EyeOff, MinusIcon } from "lucide-react";
 import { cn } from "./utils";
+import { Dica } from "./tooltip";
 
 /**
  * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem
@@ -22,6 +23,15 @@ import { cn } from "./utils";
  * BarraDeFerramentasDaTabela: a faixa de cima (busca à esquerda; até três botões de ferramenta à direita) e, embaixo,
  * os filtros aplicados. Quando a tabela é estreita, os botões descem para baixo da busca, numa linha só, com a mesma
  * largura; com mais de dois botões no celular, ponha os outros num menu "Mais".
+ *
+ * Opções da Tabela mestre (todas opcionais; sem elas, a tabela fica como sempre foi):
+ * - `distribuir`: o espaço que sobra é dividido entre as colunas que aparecem (pelo `peso` de cada uma, até a
+ *   `larguraMaxima`), em vez de ir todo para a coluna principal. Nenhuma coluna fica com espaço de sobra enquanto outra
+ *   aperta o texto, e nada de uma célula passa para a vizinha (a célula corta o que não cabe).
+ * - `truncar` na coluna: uma linha só, com reticências; o texto inteiro aparece numa dica (mouse, foco e toque).
+ * - `expandir`: linhas que abrem (acordeão). Um botão com a seta no início da linha mostra os detalhes logo abaixo,
+ *   na largura toda; na lista do celular, o botão "Ver detalhes" fica embaixo do texto.
+ * - `densidade`: "confortavel" (padrão, 12 px em cima e embaixo) ou "compacta" (8 px).
  */
 
 export type ColunaDaTabela<T> = {
@@ -38,6 +48,12 @@ export type ColunaDaTabela<T> = {
   valorParaOrdenar?: (linha: T) => string | number;
   /** Largura mínima da coluna, em px (padrão 140), para medir quais cabem. */
   largura?: number;
+  /** Uma linha só: o que não cabe termina em reticências e o texto inteiro aparece numa dica. */
+  truncar?: boolean;
+  /** Com `distribuir`: a parte do espaço que sobra que esta coluna recebe (padrão: 2 na principal, 1 nas outras). */
+  peso?: number;
+  /** Com `distribuir`: a coluna não passa desta largura, em px; o resto vai para as outras. */
+  larguraMaxima?: number;
 };
 /** Nome antigo (FindLook), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
@@ -53,7 +69,7 @@ export type TabelaAdaptavelProps<T> = {
   mostrarLegenda?: boolean;
   /** Ordem inicial quando a própria tabela ordena (colunas com valorParaOrdenar, sem onOrdenar). */
   ordemInicial?: OrdemDaTabela;
-  textos?: { foraDaTela?: string; acoes?: string; coluna?: string; colunas?: string; ordenar?: string; selecionarTodas?: string };
+  textos?: { foraDaTela?: string; acoes?: string; coluna?: string; colunas?: string; ordenar?: string; selecionarTodas?: string; selecionar?: string; verDetalhes?: string; esconderDetalhes?: string; detalhes?: string };
   /** Nome da linha para leitores de tela ("Selecionar Ateliê Aurora"). */
   rotuloDaLinha?: (linha: T) => string;
   selecionadas?: Set<string>;
@@ -71,6 +87,15 @@ export type TabelaAdaptavelProps<T> = {
   onOrdenar?: (o: OrdemDaTabela) => void;
   larguraDaLista?: number;
   vazio?: React.ReactNode;
+  /** Divide o espaço que sobra entre as colunas (pelo `peso`, até a `larguraMaxima`). */
+  distribuir?: boolean;
+  /** Linhas que abrem (acordeão): o conteúdo dos detalhes de cada linha (null = a linha não abre). */
+  expandir?: (linha: T) => React.ReactNode;
+  /** Linhas abertas, pela chave (controlado); sem isto, a própria tabela guarda quais estão abertas. */
+  expandidas?: Set<string>;
+  onExpandidasChange?: (s: Set<string>) => void;
+  /** "confortavel" (padrão) ou "compacta". */
+  densidade?: "confortavel" | "compacta";
   /**
    * "card": a tabela no próprio card (borda, cantos de 12 px e fundo branco); "nenhuma": sem moldura, para ficar dentro
    * de um card que já existe. Padrão: "nenhuma".
@@ -81,6 +106,17 @@ export type TabelaAdaptavelProps<T> = {
 
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const LARGURA_DA_SELECAO = 52;
+const LARGURA_DA_EXPANSAO = 52;
+/**
+ * Chips de estado numa linha selecionada (ou atual): o fundo do chip é translúcido e, sobre o rosa da seleção, o texto
+ * caía abaixo de 4,5:1. Na linha marcada, o tom do chip é pintado sobre o branco do card, como fica fora da seleção.
+ */
+const CHIPS_NA_SELECAO = [
+  "[&_[data-slot=chip-de-estado][data-tom=sucesso]]:[background:linear-gradient(var(--success-muted),var(--success-muted)),var(--card)]",
+  "[&_[data-slot=chip-de-estado][data-tom=aviso]]:[background:linear-gradient(var(--warning-muted),var(--warning-muted)),var(--card)]",
+  "[&_[data-slot=chip-de-estado][data-tom=erro]]:[background:linear-gradient(var(--error-muted),var(--error-muted)),var(--card)]",
+  "[&_[data-slot=chip-de-estado][data-tom=info]]:[background:linear-gradient(var(--info-muted),var(--info-muted)),var(--card)]",
+].join(" ");
 
 /** Caixa de seleção com área de toque de 44 px no celular (36 px no computador); o desenho é o do Checkbox do DS. */
 function CaixaDeSelecao({ marcada, onMarcadaChange, rotulo }: { marcada: boolean | "indeterminate"; onMarcadaChange: (v: boolean) => void; rotulo: string }) {
@@ -103,6 +139,52 @@ function CaixaDeSelecao({ marcada, onMarcadaChange, rotulo }: { marcada: boolean
 }
 
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
+/**
+ * Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do
+ * teclado e a dica do DS com o texto inteiro (mouse, foco e toque).
+ */
+function TextoCortado({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [cortado, setCortado] = React.useState(false);
+  const [texto, setTexto] = React.useState("");
+  useLayoutSeguro(() => {
+    const el = ref.current;
+    if (!el) return;
+    const medir = () => {
+      setCortado(el.scrollWidth > el.clientWidth + 1);
+      setTexto(el.textContent ?? "");
+    };
+    medir();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [children]);
+  return (
+    <Dica texto={texto} aberto={cortado ? undefined : false}>
+      <span ref={ref} data-texto-cortado={cortado || undefined} tabIndex={cortado ? 0 : undefined} className={cn("block min-w-0 truncate rounded-sm", foco)}>
+        {children}
+      </span>
+    </Dica>
+  );
+}
+
+/** Botão da seta que abre e fecha os detalhes de uma linha (44 px no toque). */
+function BotaoDeExpandir({ aberta, onClick, rotulo, controla }: { aberta: boolean; onClick: () => void; rotulo: string; controla: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={aberta}
+      aria-controls={controla}
+      aria-label={rotulo}
+      className={cn("-m-2 flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground toque:size-11", foco)}
+    >
+      <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none", aberta && "rotate-180")} />
+    </button>
+  );
+}
 
 function useLargura<T extends HTMLElement>() {
   const ref = React.useRef<T>(null);
@@ -136,9 +218,24 @@ export function TabelaAdaptavel<T>({
   moldura = "nenhuma",
   larguraDaLista = 600,
   vazio,
+  distribuir = false,
+  expandir,
+  expandidas,
+  onExpandidasChange,
+  densidade = "confortavel",
   className,
 }: TabelaAdaptavelProps<T>) {
-  const tx = { foraDaTela: "Nesta largura ficam de fora:", acoes: "Ações", ordenar: "Ordenar por", selecionarTodas: "Selecionar todas", ...textos };
+  const tx = { foraDaTela: "Nesta largura ficam de fora:", acoes: "Ações", ordenar: "Ordenar por", selecionarTodas: "Selecionar todas", selecionar: "Selecionar", verDetalhes: "Ver detalhes", esconderDetalhes: "Esconder detalhes", detalhes: "Detalhes", ...textos };
+  // Linhas abertas (acordeão): controladas (expandidas + onExpandidasChange) ou da própria tabela.
+  const [abertasProprias, setAbertasProprias] = React.useState<Set<string>>(() => new Set());
+  const abertas = expandidas ?? abertasProprias;
+  const alternarAberta = (id: string) => {
+    const n = new Set(abertas);
+    if (n.has(id)) n.delete(id); else n.add(id);
+    if (onExpandidasChange) onExpandidasChange(n); else setAbertasProprias(n);
+  };
+  const idBase = React.useId();
+  const py = densidade === "compacta" ? "py-2" : "py-3";
   // Ordem: controlada (ordem + onOrdenar) ou da própria tabela (ordemInicial + valorParaOrdenar).
   const [ordemPropria, setOrdemPropria] = React.useState<OrdemDaTabela | undefined>(ordemInicial);
   const ordemAtual = onOrdenar ? ordem : ordemPropria;
@@ -162,7 +259,7 @@ export function TabelaAdaptavel<T>({
   // Colunas que cabem, por importância; mantém a ordem original na tela.
   const visiveis = React.useMemo(() => {
     if (largura === null) return new Set(colunas.map((c) => c.id));
-    let livre = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0);
+    let livre = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0) - (expandir ? LARGURA_DA_EXPANSAO : 0);
     const cabem = new Set<string>();
     for (const c of colunas.filter((c) => c.principal)) { cabem.add(c.id); livre -= c.largura ?? 140; }
     const resto = colunas.filter((c) => !c.principal).sort((a, b) => (a.prioridade ?? 99) - (b.prioridade ?? 99));
@@ -170,9 +267,38 @@ export function TabelaAdaptavel<T>({
       if ((c.largura ?? 140) <= livre) { cabem.add(c.id); livre -= c.largura ?? 140; }
     }
     return cabem;
-  }, [largura, colunas, selecionavel, acoes, larguraDasAcoes]);
+  }, [largura, colunas, selecionavel, acoes, larguraDasAcoes, expandir]);
 
   const mostradas = colunas.filter((c) => lista || visiveis.has(c.id));
+
+  // `distribuir`: cada coluna começa na largura mínima e recebe uma parte do espaço que sobra, pelo peso, até a
+  // largura máxima; o que ainda sobrar vai para a coluna principal.
+  const larguras = React.useMemo(() => {
+    if (!distribuir || largura === null || lista) return null;
+    const cols = colunas.filter((c) => visiveis.has(c.id));
+    const mapa = new Map(cols.map((c) => [c.id, c.largura ?? 140] as [string, number]));
+    const peso = (c: ColunaDaTabela<T>) => c.peso ?? (c.principal ? 2 : 1);
+    let sobra = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0) - (expandir ? LARGURA_DA_EXPANSAO : 0) - [...mapa.values()].reduce((a, b) => a + b, 0);
+    let abertasAoEspaco = cols.filter((c) => c.larguraMaxima === undefined || mapa.get(c.id)! < c.larguraMaxima);
+    for (let volta = 0; volta < 6 && sobra > 0.5 && abertasAoEspaco.length; volta++) {
+      const total = abertasAoEspaco.reduce((a, c) => a + peso(c), 0);
+      const proximas: ColunaDaTabela<T>[] = [];
+      let usada = 0;
+      for (const c of abertasAoEspaco) {
+        const atual = mapa.get(c.id)!;
+        const nova = Math.min(atual + (sobra * peso(c)) / total, c.larguraMaxima ?? Infinity);
+        usada += nova - atual;
+        mapa.set(c.id, nova);
+        if (c.larguraMaxima === undefined || nova < c.larguraMaxima) proximas.push(c);
+      }
+      sobra -= usada;
+      abertasAoEspaco = proximas;
+    }
+    const principal = cols.find((c) => c.principal);
+    if (sobra > 0.5 && principal) mapa.set(principal.id, mapa.get(principal.id)! + sobra);
+    return mapa;
+  }, [distribuir, largura, lista, colunas, visiveis, selecionavel, acoes, larguraDasAcoes, expandir]);
+  const conteudoDaCelula = (c: ColunaDaTabela<T>, l: T) => (c.truncar && !lista ? <TextoCortado>{c.celula(l)}</TextoCortado> : c.celula(l));
   const fora = lista ? [] : colunas.filter((c) => !visiveis.has(c.id)).map((c) => c.titulo);
   const todas = linhas.length > 0 && linhas.every((l) => selecionadas?.has(chave(l)));
   const algumas = !todas && linhas.some((l) => selecionadas?.has(chave(l)));
@@ -183,6 +309,8 @@ export function TabelaAdaptavel<T>({
   };
   const marcarTodas = (v: boolean) => onSelecionadasChange?.(v ? new Set(linhas.map(chave)) : new Set());
   const nome = (l: T) => rotuloDaLinha?.(l) ?? chave(l);
+  const detalhesDe = (l: T) => (expandir ? expandir(l) : null);
+  const totalDeColunas = mostradas.length + (selecionavel ? 1 : 0) + (acoes ? 1 : 0) + (expandir ? 1 : 0);
 
   const cabecalhoDaColuna = (c: ColunaAdaptavel<T>) => {
     if (!c.ordenavel) return c.titulo;
@@ -226,9 +354,9 @@ export function TabelaAdaptavel<T>({
                   data-selecionada={marcada || undefined}
                   data-atual={atual || undefined}
                   aria-current={atual ? "true" : undefined}
-                  className={cn("flex gap-3 border-b border-border px-4 py-3 transition-colors last:border-b-0", marcada || atual ? "bg-[var(--primary-suave)]" : "hover:bg-[var(--row-hover)]")}
+                  className={cn("flex gap-3 border-b border-border px-4 transition-colors last:border-b-0", py, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
                 >
-                  {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`Selecionar ${nome(l)}`} /></div>}
+                  {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
                     {titulo && <div className="min-w-0 text-body-sm font-semibold text-foreground">{titulo.celula(l)}</div>}
                     {resto.length > 0 && (
@@ -241,7 +369,30 @@ export function TabelaAdaptavel<T>({
                         ))}
                       </dl>
                     )}
-                    {acoes && <div className="mt-2 flex flex-wrap items-center gap-2">{acoes(l)}</div>}
+                    {(acoes || detalhesDe(l) != null) && (
+                      // Ações e "Ver detalhes" numa linha só, alinhadas à borda esquerda do texto (regra das linhas no celular).
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        {acoes?.(l)}
+                        {detalhesDe(l) != null && (
+                          <button
+                            type="button"
+                            onClick={() => alternarAberta(id)}
+                            aria-expanded={abertas.has(id)}
+                            aria-controls={`${idBase}-detalhes-${id}`}
+                            aria-label={`${abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`}
+                            className={cn("-mx-2 inline-flex min-h-9 items-center gap-1 rounded-sm px-2 text-body-sm font-medium text-primary-text transition-colors hover:bg-accent toque:min-h-11", foco)}
+                          >
+                            {abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}
+                            <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none", abertas.has(id) && "rotate-180")} />
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {detalhesDe(l) != null && abertas.has(id) && (
+                      <div id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="mt-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                        {detalhesDe(l)}
+                      </div>
+                    )}
                   </div>
                 </li>
               );
@@ -254,7 +405,8 @@ export function TabelaAdaptavel<T>({
             <caption className={mostrarLegenda ? "px-4 pb-2 pt-4 text-left text-body-sm font-semibold text-foreground" : "sr-only"}>{legenda}</caption>
             <colgroup>
               {selecionavel && <col style={{ width: LARGURA_DA_SELECAO }} />}
-              {mostradas.map((c) => <col key={c.id} style={c.principal ? undefined : { width: c.largura ?? 140 }} />)}
+              {expandir && <col style={{ width: LARGURA_DA_EXPANSAO }} />}
+              {mostradas.map((c) => <col key={c.id} style={larguras ? { width: larguras.get(c.id) } : c.principal ? undefined : { width: c.largura ?? 140 }} />)}
               {acoes && <col style={{ width: larguraDasAcoes }} />}
             </colgroup>
             <thead>
@@ -264,6 +416,7 @@ export function TabelaAdaptavel<T>({
                     <CaixaDeSelecao marcada={todas ? true : algumas ? "indeterminate" : false} onMarcadaChange={marcarTodas} rotulo={tx.selecionarTodas} />
                   </th>
                 )}
+                {expandir && <th scope="col" className="px-2 py-2"><span className="sr-only">{tx.detalhes}</span></th>}
                 {mostradas.map((c) => (
                   <th
                     key={c.id}
@@ -282,20 +435,39 @@ export function TabelaAdaptavel<T>({
                 const id = chave(l);
                 const marcada = selecionadas?.has(id) ?? false;
                 const atual = linhaAtual != null && id === linhaAtual;
+                const detalhes = detalhesDe(l);
+                const aberta = detalhes != null && abertas.has(id);
+                const idDosDetalhes = `${idBase}-detalhes-${id}`;
                 return (
-                  <tr key={id} data-selecionada={marcada || undefined} data-atual={atual || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b border-border transition-colors last:border-b-0", marcada || atual ? "bg-[var(--primary-suave)]" : "hover:bg-[var(--row-hover)]")}>
+                  <React.Fragment key={id}>
+                  <tr data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b border-border transition-colors last:border-b-0", aberta && "border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
                     {selecionavel && (
-                      <td className="px-4 py-3 align-middle">
-                        <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`Selecionar ${nome(l)}`} />
+                      <td className={cn("px-4 align-middle", py)}>
+                        <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} />
+                      </td>
+                    )}
+                    {expandir && (
+                      <td className={cn("px-4 align-middle", py)}>
+                        {detalhes != null && <BotaoDeExpandir aberta={aberta} onClick={() => alternarAberta(id)} controla={idDosDetalhes} rotulo={`${aberta ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`} />}
                       </td>
                     )}
                     {mostradas.map((c) => (
-                      <td key={c.id} className={cn("px-4 py-3 align-middle text-foreground [overflow-wrap:anywhere]", c.alinhar === "fim" && "text-right", c.principal && "font-semibold")}>
-                        {c.celula(l)}
+                      <td key={c.id} className={cn("px-4 align-middle text-foreground", py, distribuir ? "overflow-hidden [overflow-wrap:break-word]" : "[overflow-wrap:anywhere]", c.alinhar === "fim" && "text-right", c.principal && "font-semibold")}>
+                        {conteudoDaCelula(c, l)}
                       </td>
                     ))}
-                    {acoes && <td className="px-2 py-3 text-right align-middle">{acoes(l)}</td>}
+                    {acoes && <td className={cn("px-2 text-right align-middle", py)}>{acoes(l)}</td>}
                   </tr>
+                  {aberta && (
+                    <tr data-detalhes className={cn("border-b border-border last:border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "bg-muted/30")}>
+                      <td colSpan={totalDeColunas} className="px-4 pb-4 pt-1" style={{ paddingLeft: 16 + (selecionavel ? LARGURA_DA_SELECAO : 0) + LARGURA_DA_EXPANSAO }}>
+                        <div id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                          {detalhes}
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                  </React.Fragment>
                 );
               })}
             </tbody>

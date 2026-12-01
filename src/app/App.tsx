@@ -495,6 +495,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "grafico-desempenho", label: "Gráfico de desempenho", sectionId: "data" },
           { id: "grafico-participacao", label: "Rosca, barras e mapa", sectionId: "data" },
           { id: "grafico-anel",       label: "Gráfico de anel",       sectionId: "data" },
+          { id: "tabela-mestre", label: "Tabela mestre", sectionId: "data" },
           { id: "table",       label: "Table",     sectionId: "data" },
           { id: "linhas-colunas", label: "Rows with tags and actions", sectionId: "data" },
           { id: "tabela-produtos", label: "Tabela de produtos", sectionId: "data" },
