@@ -25,10 +25,10 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dec 2026", kind: "New", title: pt("Faixa de destaques"),
-    desc: pt("Dois ou três destaques curtos numa faixa rosa clara; um destaque pode ligar um modo do mapa logo abaixo ou levar a um ponto dele."),
-    detalhes: pt("Nova proposta para o mapa de bairros da FindLook: no topo do card, uma faixa rosa clara dividida em duas metades (\"+N empresas novas para conferir\" e \"O bairro X é o que tem mais lojas\"), no lugar do cartão sobre o mapa e do card de destaque ao lado. Novo FaixaDeDestaques (ui/faixa-de-destaques.tsx): fundo --surface-tint com borda --primary-muted, destaques separados por uma divisória curta (vertical lado a lado, horizontal empilhados, abaixo de 672 px de largura da faixa), cada um com o ícone na base (clicável, rosa, quando tem ação; informativo, sem ação), a frase em negrito com a parte importante em --primary-text (DestaqueDaFaixa) e uma linha de apoio opcional. Com onClick e ativo, o destaque é um botão de ligar e desligar (aria-pressed; ligado: branco com a borda da marca e o X no lugar da seta). Hover no branco do card com a sombra xs; motion com os tokens e nada com menos movimento. Documentado em Exibição de dados › Faixa de destaques."),
-    page: "data", anchor: "faixa-de-destaques",
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa: cartão da região já no hover, fixo no clique"),
+    desc: pt("O MapaCoropletico avisa a região sob o mouse ou no foco (previa, onPrevia) e ganha o teclado; o TooltipInformacional ganha a prévia, sem o X."),
+    detalhes: pt("Ajuste no mapa de bairros da FindLook: \"Percebi que ainda existe um tooltip no hover do mapa; nesse caso vamos mostrar já o tooltip grande no hover e, se a pessoa clicar, o tooltip fica aberto.\" MapaCoropletico: previa (contorno forte na região, desenhada por cima), onPrevia (mouse ou caneta sobre a região, foco do teclado; null ao sair; o toque não tem prévia) e teclado (uma parada de Tab, setas para a região vizinha na direção, Enter ou Espaço escolhem, regiões como botões com nome). TooltipInformacional (nos dois DS): previa (não recebe o ponteiro nem o foco, sem o X, com o lugar dele reservado para o cartão não mudar de tamanho ao fixar). Documentado em Exibição de dados › Mapa com faixas e números (exemplo com prévia e teclado) e em Sobreposições › Tooltip informacional."),
+    page: "data", anchor: "mapa-com-faixas",
   },
   {
     date: "Dec 2026", kind: "New", title: pt("Carrossel de depoimentos"),

@@ -5,13 +5,13 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 175,
-    "componentesExportados": 552,
+    "arquivosDeComponentes": 174,
+    "componentesExportados": 550,
     "templatesEPadroesSoEmDemonstracao": 109,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 344,
+    "ancoras": 343,
     "propostas": 78
   },
   "componentes": [
@@ -853,7 +853,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 469,
+          "linha": 470,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1872,7 +1872,7 @@
           "ancora": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149,
+          "linha": 186,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1956,7 +1956,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 529,
+          "linha": 530,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1968,7 +1968,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547,
+          "linha": 548,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2124,7 +2124,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 426,
+          "linha": 377,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2400,7 +2400,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3307,7 +3307,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -4155,7 +4155,7 @@
           "ancora": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 71,
+          "linha": 78,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4168,20 +4168,7 @@
           "ancora": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149,
-          "uso": "direto",
-          "exports": [
-            "Card",
-            "CardContent"
-          ]
-        },
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
-          "ancora": "faixa-de-destaques",
-          "titulo": "Faixa de destaques",
-          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 237,
+          "linha": 186,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4194,7 +4181,7 @@
           "ancora": "barras-horizontais-com-link",
           "titulo": "Barras horizontais com link",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 323,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4379,7 +4366,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 368,
+          "linha": 319,
           "uso": "direto",
           "exports": [
             "Card",
@@ -5226,7 +5213,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 368,
+          "linha": 319,
           "uso": "direto",
           "exports": [
             "CartaoDePecaDoPainel"
@@ -5268,7 +5255,7 @@
           "ancora": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149,
+          "linha": 186,
           "uso": "direto",
           "exports": [
             "CartaoSobreOMapa"
@@ -5517,7 +5504,7 @@
           "ancora": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 71,
+          "linha": 78,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -5553,7 +5540,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 368,
+          "linha": 319,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6477,7 +6464,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 426,
+          "linha": 377,
           "uso": "direto",
           "exports": [
             "MolduraDeCelular",
@@ -6845,7 +6832,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 437,
+          "linha": 438,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico",
@@ -7913,57 +7900,6 @@
             "EtiquetaDeSecao",
             "EtiquetaDeTema",
             "GrupoDeEtiquetasDeTema"
-          ]
-        }
-      ]
-    },
-    {
-      "arquivo": "src/app/components/ui/faixa-de-destaques.tsx",
-      "nome": "faixa-de-destaques",
-      "quandoUsar": "FaixaDeDestaques: uma faixa de ponta a ponta, no rosa claro de apoio (--surface-tint, borda --primary-muted), com dois ou três destaques curtos lado a lado, separados por uma divisória curta. Cada destaque é um ícone na base, uma frase em negrito com a parte importante na cor da marca (DestaqueDaFaixa: \"+12 empresas novas\", \"A Região 5 é a que tem mais lojas\") e, se preciso, uma linha de apoio.",
-      "fonteDescricao": "comentário do arquivo",
-      "exports": [
-        {
-          "nome": "DestaqueDaFaixa",
-          "tipo": "componente",
-          "linha": 51,
-          "descricao": "A parte importante da frase, na cor de texto da marca (--primary-text, 4,5:1 ou mais sobre o rosa claro).",
-          "props": [
-            "children",
-            "className"
-          ],
-          "reexportaDe": null
-        },
-        {
-          "nome": "FaixaDeDestaques",
-          "tipo": "componente",
-          "linha": 58,
-          "descricao": "",
-          "props": [
-            "itens",
-            "rotulo",
-            "className"
-          ],
-          "reexportaDe": null
-        }
-      ],
-      "tipos": [
-        "FaixaDeDestaquesProps",
-        "ItemDaFaixaDeDestaques"
-      ],
-      "variantes": {},
-      "ondeVer": [
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
-          "ancora": "faixa-de-destaques",
-          "titulo": "Faixa de destaques",
-          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 237,
-          "uso": "direto",
-          "exports": [
-            "DestaqueDaFaixa",
-            "FaixaDeDestaques"
           ]
         }
       ]
@@ -9498,19 +9434,7 @@
           "ancora": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "data",
-          "paginaRotulo": "Exibição de dados",
-          "ancora": "faixa-de-destaques",
-          "titulo": "Faixa de destaques",
-          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 237,
+          "linha": 186,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9522,7 +9446,7 @@
           "ancora": "barras-horizontais-com-link",
           "titulo": "Barras horizontais com link",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 323,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9755,7 +9679,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 437,
+          "linha": 438,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9767,7 +9691,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 469,
+          "linha": 470,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9779,7 +9703,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499,
+          "linha": 500,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9791,7 +9715,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547,
+          "linha": 548,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9803,7 +9727,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10295,7 +10219,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 368,
+          "linha": 319,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10307,7 +10231,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 426,
+          "linha": 377,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10551,6 +10475,9 @@
             "rotulosDoZoom",
             "cartao",
             "cantoDoCartao",
+            "previa",
+            "onPrevia",
+            "teclado",
             "className"
           ],
           "reexportaDe": null
@@ -10585,7 +10512,7 @@
           "ancora": "barras-horizontais-com-link",
           "titulo": "Barras horizontais com link",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 323,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "BarrasHorizontais"
@@ -10597,7 +10524,7 @@
           "ancora": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 71,
+          "linha": 78,
           "uso": "direto",
           "exports": [
             "corDoMapa",
@@ -10611,7 +10538,7 @@
           "ancora": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149,
+          "linha": 186,
           "uso": "direto",
           "exports": [
             "LegendaDoMapa",
@@ -11980,7 +11907,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 437,
+          "linha": 438,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GraficoDeLinhas"
@@ -12912,7 +12839,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547,
+          "linha": 548,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -14038,7 +13965,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499,
+          "linha": 500,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -19294,7 +19221,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547,
+          "linha": 548,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -20198,7 +20125,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547,
+          "linha": 548,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -20210,7 +20137,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 529,
+          "linha": 530,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -20222,7 +20149,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583,
+          "linha": 584,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -20935,7 +20862,7 @@
         {
           "nome": "TooltipInformacional",
           "tipo": "componente",
-          "linha": 71,
+          "linha": 76,
           "descricao": "",
           "props": [
             "rotulo",
@@ -20955,6 +20882,7 @@
             "acompanhar",
             "manterAbertoEm",
             "textoFechar",
+            "previa",
             "className"
           ],
           "reexportaDe": null
@@ -20974,6 +20902,18 @@
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 403,
+          "uso": "direto",
+          "exports": [
+            "TooltipInformacional"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "mapa-com-faixas",
+          "titulo": "Mapa com faixas e números",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 78,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -24111,7 +24051,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 437
+          "linha": 438
         },
         {
           "pagina": "overlays",
@@ -24119,7 +24059,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 469
+          "linha": 470
         },
         {
           "pagina": "overlays",
@@ -24127,7 +24067,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499
+          "linha": 500
         },
         {
           "pagina": "overlays",
@@ -24135,7 +24075,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547
+          "linha": 548
         },
         {
           "pagina": "overlays",
@@ -24143,7 +24083,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583
+          "linha": 584
         }
       ],
       "usaComponentes": [],
@@ -24188,7 +24128,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 469
+          "linha": 470
         },
         {
           "pagina": "overlays",
@@ -24196,7 +24136,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499
+          "linha": 500
         }
       ],
       "usaComponentes": [],
@@ -24265,7 +24205,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499
+          "linha": 500
         }
       ],
       "usaComponentes": [
@@ -24289,7 +24229,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583
+          "linha": 584
         }
       ],
       "usaComponentes": [
@@ -27561,12 +27501,6 @@
       "componente": "CartaoSobreOMapa em src/app/components/ui/cartao-sobre-o-mapa.tsx · MapaCoropletico (prop cartao, etiqueta sem texto) e LegendaDoMapa (prop pontas, escala contínua) em src/app/components/ui/graficos.tsx"
     },
     {
-      "arquivo": "propostas/2026-12-01-faixa-de-destaques.md",
-      "titulo": "Faixa de destaques",
-      "status": "em revisão",
-      "componente": "FaixaDeDestaques e DestaqueDaFaixa em src/app/components/ui/faixa-de-destaques.tsx"
-    },
-    {
       "arquivo": "propostas/2026-12-01-mais-acoes.md",
       "titulo": "Mais ações (BotaoMaisAcoes e JanelaDeAcoes)",
       "status": "proposta",
@@ -27577,6 +27511,12 @@
       "titulo": "Mapa com zoom e região escolhida pintada de preto",
       "status": "em revisão",
       "componente": "MapaCoropletico em src/app/components/ui/graficos.tsx (props zoom, dicas, rotulosDoZoom; escolhida pintada) · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx (props acompanhar, manterAbertoEm)"
+    },
+    {
+      "arquivo": "propostas/2026-12-01-previa-no-mapa.md",
+      "titulo": "Cartão da região já no hover, fixo no clique",
+      "status": "em revisão",
+      "componente": "MapaCoropletico (props previa, onPrevia, teclado) em src/app/components/ui/graficos.tsx · TooltipInformacional (prop previa) em src/app/components/ui/tooltip-informacional.tsx (igual no DS Dani Moscatelli)"
     },
     {
       "arquivo": "propostas/2026-12-01-trilha.md",
@@ -28914,25 +28854,19 @@
           "id": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 71
+          "linha": 78
         },
         {
           "id": "cartao-sobre-o-mapa",
           "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 149
-        },
-        {
-          "id": "faixa-de-destaques",
-          "titulo": "Faixa de destaques",
-          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 237
+          "linha": 186
         },
         {
           "id": "barras-horizontais-com-link",
           "titulo": "Barras horizontais com link",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 323
+          "linha": 274
         },
         {
           "id": "grade-de-miniaturas",
@@ -29288,41 +29222,41 @@
           "titulo": "4. Tooltip de gráfico",
           "tituloEn": "4. Chart tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 437
+          "linha": 438
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "tituloEn": "5. Avatar tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 469
+          "linha": 470
         },
         {
           "id": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "tituloEn": "6. Account menu tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 499
+          "linha": 500
         },
         {
           "id": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 529
+          "linha": 530
         },
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "tituloEn": "Reason for the disabled button",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 547
+          "linha": 548
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "tituloEn": "Message below (validation)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 583
+          "linha": 584
         },
         {
           "id": "breadcrumb",
@@ -29884,13 +29818,13 @@
           "id": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 368
+          "linha": 319
         },
         {
           "id": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 426
+          "linha": 377
         },
         {
           "id": "tabela-linha-atual",

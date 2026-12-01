@@ -372,6 +372,9 @@ function MapaCoropletico({
   rotulosDoZoom,
   cartao,
   cantoDoCartao = "superior",
+  previa,
+  onPrevia,
+  teclado = false,
   className,
 }: {
   viewBox: string;
@@ -412,9 +415,35 @@ function MapaCoropletico({
   /** Canto do cartão: "superior" (padrão) ou "inferior", à esquerda. Escolha o canto onde o mapa tem menos regiões
    *  importantes (os botões de zoom ficam no canto de cima, à direita). */
   cantoDoCartao?: "superior" | "inferior";
+  /** Região em prévia (mouse em cima ou foco do teclado): contorno forte por cima das vizinhas. */
+  previa?: string | null;
+  /** Avisa a região sob o mouse (ou caneta) e a que recebe o foco do teclado; null quando sai do mapa ou perde o foco.
+   *  O toque não tem prévia: toca e escolhe. Use para abrir o cartão da região já no hover (TooltipInformacional
+   *  com `previa`) e fixá-lo no clique (onEscolher). Desligue as `dicas` curtas junto (um balão por vez). */
+  onPrevia?: (nome: string | null) => void;
+  /** Regiões pelo teclado: uma parada de Tab no mapa; as setas vão para a região vizinha naquela direção, Enter ou
+   *  Espaço escolhem (ou tiram a escolha) e o foco avisa a prévia. O mapa passa a ser um grupo de botões com nome. */
+  teclado?: boolean;
   className?: string;
 }) {
   const z = useZoomDoMapa(viewBox, zoom);
+  const [focoDoTeclado, setFocoDoTeclado] = React.useState<string | null>(null);
+  const paradaDoTab = focoDoTeclado ?? escolhida ?? regioes[0]?.nome ?? null;
+  const irPara = (de: RegiaoDoMapa, tecla: string) => {
+    if (de.cx === undefined || de.cy === undefined) return null;
+    const [dx, dy] = ({ ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] } as Record<string, [number, number]>)[tecla];
+    let melhor: RegiaoDoMapa | null = null, nota = Infinity;
+    for (const r of regioes) {
+      if (r === de || r.cx === undefined || r.cy === undefined) continue;
+      const vx = r.cx - de.cx, vy = r.cy - de.cy;
+      const frente = vx * dx + vy * dy;
+      if (frente <= 0) continue;
+      const lado = Math.abs(vx * dy - vy * dx);
+      const n = frente + lado * 2;
+      if (n < nota) { nota = n; melhor = r; }
+    }
+    return melhor;
+  };
   const rz = { grupo: "Zoom do mapa", aproximar: "Aproximar o mapa", afastar: "Afastar o mapa", inteiro: "Ver o mapa inteiro", ...rotulosDoZoom };
   const montado = useMontado();
   const maximo = Math.max(1, ...valores.values());
@@ -425,14 +454,18 @@ function MapaCoropletico({
   const k = Math.min(1, larguraDoMapa / 1027) / z.escala;
   // A escolhida é desenhada por último, para o contorno ficar por cima das vizinhas.
   const emOrdem = escolhida ? [...regioes.filter((r) => r.nome !== escolhida), ...regioes.filter((r) => r.nome === escolhida)] : regioes;
+  // A prévia não muda a ordem das regiões (mover um nó no meio de um clique cancela o clique): o contorno forte é
+  // desenhado à parte, por cima, sem receber o ponteiro.
+  const regiaoEmPrevia = previa && previa !== escolhida ? regioes.find((r) => r.nome === previa) : undefined;
   const cor = (nome: string) => (!valores.has(nome) && semDado ? semDado : corDoMapa(valores.get(nome) ?? 0, maximo, faixas));
   return (
     <figure data-slot="mapa-coropletico" data-zoom={zoom ? z.escala.toFixed(2) : undefined} className={cn("relative m-0", className)}>
       <svg
         ref={z.svgRef}
         viewBox={z.viewBoxAtual}
-        role="img"
+        role={teclado ? "group" : "img"}
         aria-label={rotulo}
+        onPointerLeave={onPrevia ? (e) => { if (e.pointerType !== "touch") onPrevia(null); } : undefined}
         style={zoom ? { touchAction: z.escala > 1 ? "none" : "pan-y" } : undefined}
         className={cn("mx-auto h-auto w-full motion-safe:transition-opacity motion-safe:duration-500", montado ? "opacity-100" : "opacity-0 motion-reduce:opacity-100", zoom && z.escala > 1 && "cursor-grab active:cursor-grabbing")}
       >
@@ -441,6 +474,7 @@ function MapaCoropletico({
         {emOrdem.map((r) => {
           const n = valores.get(r.nome) ?? 0;
           const ativa = escolhida === r.nome;
+          const emPrevia = !ativa && previa === r.nome;
           return (
             <path
               key={r.nome}
@@ -450,12 +484,37 @@ function MapaCoropletico({
               strokeWidth={(ativa ? 4 : 2) / z.escala}
               strokeLinejoin="round"
               data-escolhida={ativa || undefined}
-              className={cn("transition-[fill,stroke-width] duration-200", onEscolher ? "cursor-pointer hover:opacity-85" : "cursor-default")}
+              data-previa={emPrevia || undefined}
+              data-regiao={r.nome}
+              style={teclado ? ({ "--foco-do-mapa": `${8 / z.escala}px` } as React.CSSProperties) : undefined}
+              className={cn(
+                "transition-[fill,stroke-width] duration-200 motion-reduce:transition-none",
+                onEscolher ? "cursor-pointer hover:opacity-85" : "cursor-default",
+                teclado && "outline-none focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:var(--foco-do-mapa)]",
+              )}
               onClick={onEscolher ? () => onEscolher(ativa ? null : r.nome) : undefined}
+              onPointerEnter={onPrevia ? (e) => { if (e.pointerType !== "touch") onPrevia(r.nome); } : undefined}
               data-dica={`${r.nome}: ${rotuloDoValor(n, r.nome)}`}
+              {...(teclado ? {
+                role: "button",
+                tabIndex: paradaDoTab === r.nome ? 0 : -1,
+                "aria-label": `${r.nome}: ${rotuloDoValor(n, r.nome)}`,
+                "aria-pressed": ativa,
+                onFocus: () => { setFocoDoTeclado(r.nome); onPrevia?.(r.nome); },
+                onBlur: () => onPrevia?.(null),
+                onKeyDown: (e: React.KeyboardEvent<SVGPathElement>) => {
+                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onEscolher?.(ativa ? null : r.nome); return; }
+                  if (e.key.startsWith("Arrow")) {
+                    e.preventDefault();
+                    const proxima = irPara(r, e.key);
+                    if (proxima) (e.currentTarget.ownerSVGElement?.querySelector(`[data-regiao="${CSS.escape(proxima.nome)}"]`) as SVGPathElement | null)?.focus();
+                  }
+                },
+              } : {})}
             />
           );
         })}
+        {regiaoEmPrevia && <path aria-hidden data-contorno-da-previa="" d={regiaoEmPrevia.d} fill="none" stroke="var(--foreground)" strokeWidth={5 / z.escala} strokeLinejoin="round" pointerEvents="none" />}
         {etiquetas && (
           <g aria-hidden pointerEvents="none" fontFamily="var(--font-display)" fontWeight={700} textAnchor="middle" dominantBaseline="central">
             {emOrdem.map((r) => {

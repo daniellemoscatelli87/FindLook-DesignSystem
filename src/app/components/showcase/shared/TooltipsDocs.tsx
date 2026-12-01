@@ -418,6 +418,7 @@ export function TooltipsDocs() {
           t("Point the arrow at the chosen element (gatilho, or ancora for an SVG area of a map).", "Aponte a seta para o elemento escolhido (gatilho, ou ancora para uma área em SVG de um mapa)."),
           t("Keep one main action; a second one as a link.", "Mantenha uma ação principal; uma segunda, como link."),
           t("On a map: open the card over the map, tied to the chosen area (lado=\"bottom\"); with zoom, use acompanhar (the card follows the area) and manterAbertoEm = the map (moving or zooming does not close it).", "Num mapa: abra o cartão por cima do mapa, preso à área escolhida (lado=\"bottom\"); com zoom, use acompanhar (o cartão segue a área) e manterAbertoEm = o mapa (mover ou dar zoom não fecha o cartão)."),
+          t("Preview on hover: with previa, the same card opens while the mouse (or keyboard focus) is on the area, without taking the pointer or the focus and without the X; a click on the area pins it as the normal card.", "Prévia no hover: com previa, o mesmo cartão abre enquanto o mouse (ou o foco do teclado) está na área, sem receber o ponteiro nem o foco e sem o X; um clique na área o fixa como o cartão normal."),
           t("While it is open, turn off the short hints of the same chart or map (one balloon at a time).", "Enquanto ele está aberto, desligue as dicas curtas do mesmo gráfico ou mapa (um balão por vez)."),
         ]}
         naoFaca={[
