@@ -22,6 +22,10 @@ export const changelog: ChangeEntry[] = [
     page: "catalogo",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Faixa da trilha: fundo sólido"),
+    desc: pt("A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela."),
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: cinza suave #E9E9EC, com 2 px"),
     desc: pt("Decisão da dona do produto (01/12/2026), nos dois DS: \"Inputs, selects, radios, checkbox, campos no geral, devem ter a borda na cor #E9E9EC.\" Depois de comparar as opções, ela escolheu a borda de 2 px sobre o campo branco. Novos tokens --input-borda (grafite 100, #E9E9EC, no tema claro; grafite 800 no escuro, o mesmo degrau suave) e --input-borda-largura (2 px), classe border-input-borda. Todos os campos passam a usá-los: Input (também com prefixo e sufixo), Textarea, SelectTrigger, Checkbox, RadioGroupItem, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, SeletorDeQuantidade, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, a caixa de marcar da TabelaAdaptavel e da CaixaDeConsentimento, EscalaDeNotas, EscolhaOrdenada, a busca do painel (PainelShell) e o CSS puro do CampoComBotao (a cápsula ganha a borda a partir de 640 px). A caixa de marcar continua com 20 px; a opção já tinha 2 px. Erro: a borda de 2 px em --error e o fundo de erro (saiu a linha interna que dobrava a borda). Foco sem mudança. O --input continua no botão de contorno, chip, alternador e interruptor. No exemplo de cadastro do painel lateral, os campos e a caixa de opções passam ao fundo branco do campo (--input-background). Documentado em Campos › Borda do campo e nos tokens de Botões."),
     page: "campos", anchor: "campo-padrao",
