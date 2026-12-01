@@ -30,6 +30,77 @@ export const changelog: ChangeEntry[] = [
     page: "site", anchor: "site-depoimentos",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
+    desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha encolhe, as ações nunca descem"),
+    desc: pt("Sem espaço, a trilha passa de 3 para 2 e para 1 nível; se nem assim couber, vem o desenho do celular, com as ações no pé da tela."),
+    detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Os botões nunca são jogados para baixo, quem comprime nesse caso é o breadcrumb, ou seja, se tem 3 níveis, fica dois, fica um, e aí fica igual ao padrão do smartphone, botões no footer.\" CabecalhoDaPagina: trilha e ações sempre na mesma linha, a 60 px; na ordem, \"Mais ações\" vira os três pontinhos, a trilha baixa para 2 e 1 nível (Trilha aceita maximo 1) e, sem espaço para 1 nível, o desenho compacto pela largura que sobra (modo auto). Exemplo com controle de largura; o Slider passa o nome para a alça."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha com no máximo 3 níveis e 60 px até os botões do cabeçalho"),
+    desc: pt("Até 3 níveis à vista (os anteriores no \"…\") e 60 px até os botões; sem espaço, \"Mais ações\" vira os três pontinhos."),
+    detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"O breadcrumb não pode passar de 3 níveis; se houver mais, usar reticências. Ex.: … > Página 1 > Página 2 > Página 3. Se o breadcrumb chegar muito perto dos botões, o botão 'Ações' (Mais ações) vira o botão de três pontinhos para melhorar o espaçamento, também no desktop. Mesmo assim, o breadcrumb precisa ficar a pelo menos 60 px dos botões.\" Trilha: no máximo 3 níveis à vista (prop maximo, padrão 3, contando a página atual); os anteriores entram num \"…\" no começo, um botão \"Níveis anteriores\" com a dica que abre um menu com os níveis escondidos, na ordem. CabecalhoDaPagina: pelo menos 60 px entre a trilha e os botões; quando falta espaço, \"Mais ações\" vira só os três pontinhos (mesmo nome e a dica \"Mais ações\"), medido com ResizeObserver; se ainda faltar, as ações descem para a linha de baixo. Exemplo novo em Cabeçalho da página (trilha longa e duas ações) e regra na Trilha."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: o último nível da trilha é o título da página"),
+    desc: pt("O último nível da trilha tem sempre o mesmo nome da tela: o CabecalhoDaPagina mostra o título da página, sem o destaque, no último nível (\"Painel › Peças da loja\" quando o título é \"Peças da loja\"), também no voltar do celular e do tablet. Exemplos atualizados; regra em Sobreposições › Trilha (breadcrumb) e › Cabeçalho da página."),
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha aparece sempre"),
+    desc: pt("Para o cabeçalho nunca ficar com a primeira linha vazia, o CabecalhoDaPagina mostra sempre a trilha no computador: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Peças\"; sem a prop trilha, só a página atual. No celular e no tablet, continuam a seta de voltar e o nome da página; numa página sem página de cima, só o nome dela (Trilha modo \"voltar\" com um item só). Todos os templates e exemplos passam a ter trilha. Regras atualizadas em Sobreposições › Trilha (breadcrumb) e › Cabeçalho da página."),
+    page: "overlays", anchor: "breadcrumb",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Abas ou sanfona: pílulas dentro do card viram sanfona no celular com 3 ou mais"),
+    desc: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Dentro do card você manteve a pílula como eu solicitei, porém no mobile a pílula só faz sentido se for até 2 itens; se forem mais itens, é melhor transformar em accordion.\" Componente novo AbasOuAcordeao (ui/abas-ou-acordeao.tsx, igual nos dois DS): abas em pílula dentro de um card; no celular (abaixo de 640 px, o corte de celular do DS), com 3 itens ou mais, vira a sanfona (Accordion) do DS, um aberto por vez, mantendo o item escolhido; no tablet e no computador, sempre pílula. A seção Abas documenta e diz que filtros (chips de filtro, controle segmentado ou pílulas de filtro, como \"Comparar por\") não são abas e ficam no lugar e no desenho deles."),
+    page: "feedback", anchor: "tabs",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Mais ações: um componente próprio do DS"),
+    desc: pt("Novo ui/mais-acoes.tsx, igual nos dois DS: BotaoMaisAcoes (o botão com os três pontinhos, em três formas: \"botao\" com texto, \"icone\" e \"redondo\" para barras flutuantes) e JanelaDeAcoes (a janela no estilo da busca do DS, Dialog + Command: centralizada no tablet e no computador, folha no pé da tela no celular; setas, Enter e Esc; foco preso e devolvido; destrutivas por último, com confirmação). É para as ações da página toda ou de uma área grande; o Botão de ações (BotaoDeAcoes) continua para as ações de um card ou de uma linha, e as duas seções dizem quando usar cada um. O CabecalhoDaPagina passa a usar o BotaoMaisAcoes. Seção Sobreposições › Mais ações."),
+    page: "overlays", anchor: "mais-acoes",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Trilha (breadcrumb): a Trilha e as regras"),
+    desc: pt("Nova Trilha em ui/breadcrumb.tsx, igual nos dois DS: a trilha montada a partir de uma lista de itens, com as regras do cabeçalho da página: o último item é a página atual (sem link, aria-current), os itens longos do meio são cortados a 12rem com o nome inteiro ao passar o mouse, e abaixo de 1280 px (modo \"auto\") a trilha vira \"voltar\" (seta para a página de cima e o nome da página atual). O CabecalhoDaPagina usa a Trilha. A seção Breadcrumb foi reescrita como Sobreposições › Trilha (breadcrumb)."),
+    page: "overlays", anchor: "breadcrumb",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Templates e abas seguem o novo cabeçalho da página"),
+    desc: pt("Os templates com cabeçalho de página usam o CabecalhoDaPagina com o modelo de ações (acaoPrincipal, acaoSecundaria, maisAcoes), e as molduras dos templates seguram a barra flutuante do celular. As regras das Abas ganham as abas da página (AbasDaPagina no cabeçalho, links quando cada aba é uma página, rolagem para o lado no celular com a aba escolhida à vista) e que aba nunca guarda ação."),
+    page: "templates",
+  },
+  {
+    date: "Nov 2026", kind: "Updated", title: pt("Abas: pílula dentro de cards, sublinhadas no fundo da página"),
+    desc: pt("Regra da dona do produto (30/11/2026), nos dois DS: \"Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas.\" O estilo sublinhado vira variante do componente Tabs: TabsList estilo=\"sublinhado\" (as TabsTrigger seguem), um desenho sublinhado só, igual ao das abas do cabeçalho da página (AbasDaPagina, com as mesmas classes, abasSublinhadas em tabs.tsx): linha divisória sutil na largura toda, a aba escolhida em --primary-text e seminegrito e um indicador de 2 px na cor da marca que desliza até ela. O AbasComContador estilo=\"pagina\" e \"sublinhado\" passa ao mesmo desenho (com a divisória). A seção Abas foi reescrita com a regra (quando usar cada estilo, a diferença para o Controle segmentado, que é campo e não aba), uma página de exemplo com os dois estilos e faça / não faça; Abas com contador explica a mesma regra. A quantidade das abas não escolhidas do AbasComContador passa a usar --foreground (o cinza ficava em 4,41:1 dentro do trilho da pílula)."),
+    page: "feedback", anchor: "tabs",
+  },
+  {
+    date: "Nov 2026", kind: "Updated", title: pt("Cabeçalho da página: barra na largura toda no celular e a janela de ações"),
+    desc: pt("Correção da dona do produto (30/11/2026): \"No mobile, os botões ocupam 100% da largura da tela, sendo o botão principal se ajustando à largura e empurrando o botão mais ações pra ficar no canto esquerdo. Apenas no tablet o alinhamento dos botões é na direita. Quero colocar as opções do botão 'ações' abrindo em uma modal, estilo a modal da busca do DS.\" No CabecalhoDaPagina: no celular (abaixo de 768 px), a barra de ações ocupa a largura toda, com o botão redondo de mais ações à esquerda e a ação principal crescendo até a borda direita; no tablet (768 a 1279 px), os dois continuam à direita. As opções de \"Mais ações\" (botão do computador e botão redondo da barra) abrem numa janela no estilo da busca do DS (Dialog + Command): centralizada perto do alto no tablet e no computador, folha no pé da tela, na largura toda, no celular; uma linha de 48 px por ação, com o ícone; setas, Enter e Esc; foco preso na janela e devolvido ao botão; destrutivas por último, depois de uma linha, com a mesma confirmação. O botão \"Mais ações\" do computador passa a ser o botão secundário com os três pontinhos e abre a janela."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
+    date: "Nov 2026", kind: "Updated", title: pt("Cabeçalho da página: um componente para as telas administrativas"),
+    desc: pt("Pedido da dona do produto (30/11/2026): padronizar o cabeçalho das telas administrativas nos dois sistemas, com \"um componente único, reutilizável, modular e configurável\". O CabecalhoDaPagina (ui/painel-cabecalho.tsx) evolui, com a mesma API nos dois DS: trilha (Breadcrumb) e ações da página na primeira linha; pré-título na cor da marca; título com o token de título da página, que quebra a linha e nunca é cortado; descrição no texto secundário, até cerca de 65 caracteres por linha; e as abas sublinhadas. Só o título é obrigatório. Ações: acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria e maisAcoes (o BotaoDeAcoes \"Mais ações\"); nunca mais de dois botões (com as três, a secundária entra no menu), destrutivas por último e com confirmação (AlertDialog). Novo AbasDaPagina: abas sublinhadas com o indicador que desliza, linha divisória sutil, setas do teclado, links com aria-current quando cada aba é uma página; quando não cabem, rolam para o lado com a aba ativa sempre à vista. Abaixo de 1280 px de tela (tablet e celular, como no modelo da dona do produto), a trilha vira \"voltar\" e as ações vão para uma barra flutuante no pé da tela: botão redondo com as outras ações e a principal em pílula, com área segura e espaço reservado no fim da rolagem. As props antigas (saudacao, acoes) continuam funcionando. Templates do painel passam a usar o novo cabeçalho."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: só nos campos de formulário"),
+    desc: pt("A borda cinza de 2 px fica só nos campos de formulário; cards, menus, botões e caixas de opção mantêm o contorno próprio."),
+    detalhes: pt("Correção da dona do produto (01/12/2026): \"A regra era só para campos e não para cards, menus ou outros elementos visuais.\" A borda de 2 px #E9E9EC (--input-borda) fica só nos campos de formulário: Input, Textarea, SelectTrigger, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, Checkbox, RadioGroupItem (e as caixas de marcar da TabelaAdaptavel e da CaixaDeConsentimento) e o campo do CampoComBotao. Revisão com as capturas da dona do produto, no mesmo dia: continuam com a borda de 2 px, como estão no ar, as caixas da EscalaDeNotas, o SeletorDeQuantidade e o botão de busca do painel (PainelShell); voltam ao contorno de antes a EscolhaOrdenada (caixas e marcador), a cápsula do CampoComBotao (a partir de 640 px) e as caixas de opções do formulário (o grupo Tipo e o exemplo do painel lateral, contorno e fundo)."),
+    page: "campos", anchor: "campo-padrao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Busca do site: nomes dos componentes como na documentação"),
+    desc: pt("Os resultados mostram o nome do componente com espaços, como na documentação (Card de depoimento, Número animado); o nome de código continua na busca."),
+    page: "catalogo",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Lista de opções: rádio com título e descrição", pt: "Lista de opções: rádio com título e descrição" },
     desc: { en: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão.", pt: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão." },
     detalhes: { en: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos.", pt: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos." },
