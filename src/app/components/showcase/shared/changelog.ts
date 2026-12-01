@@ -25,6 +25,17 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: só nos campos de formulário"),
+    desc: pt("A borda cinza de 2 px fica só nos campos de formulário; cards, menus, botões e caixas de opção mantêm o contorno próprio."),
+    detalhes: pt("Correção da dona do produto (01/12/2026): \"A regra era só para campos e não para cards, menus ou outros elementos visuais.\" A borda de 2 px #E9E9EC (--input-borda) fica só nos campos de formulário: Input, Textarea, SelectTrigger, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, Checkbox, RadioGroupItem (e as caixas de marcar da TabelaAdaptavel e da CaixaDeConsentimento) e o campo do CampoComBotao. Revisão com as capturas da dona do produto, no mesmo dia: continuam com a borda de 2 px, como estão no ar, as caixas da EscalaDeNotas, o SeletorDeQuantidade e o botão de busca do painel (PainelShell); voltam ao contorno de antes a EscolhaOrdenada (caixas e marcador), a cápsula do CampoComBotao (a partir de 640 px) e as caixas de opções do formulário (o grupo Tipo e o exemplo do painel lateral, contorno e fundo)."),
+    page: "campos", anchor: "campo-padrao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Busca do site: nomes dos componentes como na documentação"),
+    desc: pt("Os resultados mostram o nome do componente com espaços, como na documentação (Card de depoimento, Número animado); o nome de código continua na busca."),
+    page: "catalogo",
+  },
+  {
     date: "Dec 2026", kind: "New", title: { en: "Lista de opções: rádio com título e descrição", pt: "Lista de opções: rádio com título e descrição" },
     desc: { en: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão.", pt: "Nova lista de opções: rádio à esquerda, título na mesma linha e descrição em cinza, sem borda nem cartão." },
     detalhes: { en: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos.", pt: "Pedido da dona do produto (30/11/2026), para o tipo de negócio do formulário de contato: \"radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples\". Nova OpcaoDeRadio (ui/radio-group.tsx), usada dentro do RadioGroup: rádio à esquerda, título em seminegrito na linha do rádio, descrição embaixo em cinza, sem borda e sem cartão, linha inteira clicável com 44 px, estados de mouse em cima, foco, erro e desabilitada. Nova seção Lista de opções em Campos." },

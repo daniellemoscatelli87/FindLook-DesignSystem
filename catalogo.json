@@ -26500,6 +26500,7 @@
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
+          "tituloEn": "Using the system",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
           "linha": 218
         },
@@ -26512,6 +26513,7 @@
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
+          "tituloEn": "Develop",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
           "linha": 245
         }
@@ -26537,36 +26539,42 @@
         {
           "id": "dev-announcements",
           "titulo": "As últimas do desenvolvimento",
+          "tituloEn": "The latest in development",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 205
         },
         {
           "id": "dev-platforms",
           "titulo": "Plataformas",
+          "tituloEn": "Platforms",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 228
         },
         {
           "id": "dev-setup",
           "titulo": "Como os tokens são definidos no código",
+          "tituloEn": "How tokens are defined in code",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 267
         },
         {
           "id": "dev-reference",
           "titulo": "Referência de tokens",
+          "tituloEn": "Token reference",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 287
         },
         {
           "id": "dev-workflow",
           "titulo": "Mantendo design e código em sincronia",
+          "tituloEn": "Keeping design and code in sync",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 317
         },
         {
           "id": "dev-ai",
           "titulo": "Construindo com IA",
+          "tituloEn": "Building with AI",
           "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
           "linha": 350
         }
@@ -27075,6 +27083,7 @@
         {
           "id": "section-backgrounds",
           "titulo": "Guia de composição",
+          "tituloEn": "Composition guide",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
           "linha": 1676
         },
@@ -27166,6 +27175,7 @@
         {
           "id": "wobble-card",
           "titulo": "Card com wobble",
+          "tituloEn": "Wobble Card",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
           "linha": 1989
         },
@@ -27381,6 +27391,7 @@
         {
           "id": "card-solido",
           "titulo": "Card sólido",
+          "tituloEn": "Solid card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 608
         },
@@ -27501,6 +27512,7 @@
         {
           "id": "card-vidro",
           "titulo": "Card de vidro",
+          "tituloEn": "Glass card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1405
         },
@@ -27531,6 +27543,7 @@
         {
           "id": "card-testar",
           "titulo": "Testar o vidro",
+          "tituloEn": "Test the glass",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1567
         },
@@ -27543,6 +27556,7 @@
         {
           "id": "card-evitar",
           "titulo": "O que evitar",
+          "tituloEn": "What to avoid",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1573
         },
@@ -27713,6 +27727,7 @@
         {
           "id": "kpi-cards",
           "titulo": "Cards de KPI",
+          "tituloEn": "KPI Cards",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
           "linha": 201
         },
@@ -28071,30 +28086,35 @@
         {
           "id": "tooltip-curta",
           "titulo": "1. Dica curta",
+          "tituloEn": "1. Short hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 318
         },
         {
           "id": "tooltip-longa",
           "titulo": "2. Dica longa",
+          "tituloEn": "2. Long hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 350
         },
         {
           "id": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
+          "tituloEn": "3. Information tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 380
         },
         {
           "id": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
+          "tituloEn": "4. Chart tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 412
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
+          "tituloEn": "5. Avatar tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 444
         },
@@ -28107,12 +28127,14 @@
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
+          "tituloEn": "Reason for the disabled button",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 492
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
+          "tituloEn": "Message below (validation)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 528
         }

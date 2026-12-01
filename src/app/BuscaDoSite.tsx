@@ -5,7 +5,10 @@
  * Este arquivo é IGUAL nos dois DS (Dani Moscatelli e FindLook). O App de cada DS só passa o menu, as traduções e o que
  * fazer ao escolher um resultado.
  *
- * O que aparece nos resultados: os componentes do catálogo e as páginas do menu, numa lista só.
+ * O que aparece nos resultados: os componentes do catálogo e as páginas do menu, numa lista só. O componente aparece com
+ * o nome que a documentação usa (o título da seção que o documenta, no idioma da página, ou o nome de código separado em
+ * palavras: "Card de depoimento", "Número animado"); o nome de código ("CardDeDepoimento") continua na busca e aparece
+ * discreto na segunda linha, junto do arquivo.
  * O que entra na busca:
  *   - os componentes do catálogo (nome do componente, nomes exportados, arquivo e o texto "quando usar") e o nome da
  *     seção onde cada um é documentado (em português e em inglês): quem digita o nome da seção acha o componente;
@@ -215,6 +218,8 @@ type Entrada = {
   nomes: string[];
   /** Nome do arquivo do componente ("hero-com-aba"): conta como nome de código, mas nunca como nome exato. */
   arquivoNome?: string;
+  /** Nome de código do componente ("CardDeDepoimento"): continua na busca e aparece discreto na segunda linha. */
+  nomeDeCodigo?: string;
   descricao?: string;
   onde: string;
   grupoDoMenu?: string;
@@ -232,7 +237,7 @@ type Entrada = {
 };
 
 type Catalogo = {
-  paginas?: { id: string; ancoras?: { id: string; titulo: string | null }[] }[];
+  paginas?: { id: string; ancoras?: { id: string; titulo: string | null; tituloEn?: string | null }[] }[];
   componentes?: {
     nome: string;
     quandoUsar?: string;
@@ -283,7 +288,45 @@ const DIVISAO_ENTRE_GRUPOS = "mt-2 border-t border-border";
 const unicos = (lista: (string | undefined | null)[], tirar: string) =>
   [...new Set(lista.filter((x): x is string => !!x && x !== tirar))];
 
-function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: Record<string, string>, catalogo: Catalogo | null): Entrada[] {
+/* ───────────────────────── Nome do componente (como a documentação escreve) ───────────────────────── */
+
+// Palavras que também existem em inglês sem acento: só ganham acento num nome em português (com "de", "do"…):
+// "DegradeDaArea" → "Degradê da área", mas "ScrollArea" → "Scroll area".
+const SEM_ACENTO_EM_INGLES = new Set(["area"]);
+const CONECTIVOS = new Set(["de", "do", "da", "dos", "das", "com", "e"]);
+
+/**
+ * Nome legível de um nome de código: separa as palavras ("CardDeDepoimento" → "Card de depoimento"), mantém as siglas
+ * ("InputOTP" → "Input OTP") e os nomes que a documentação escreve juntos ("WhatsApp"), e só põe acento onde a própria
+ * documentação já escreve a palavra com acento ("NumeroAnimado" → "Número animado"). Nada é inventado.
+ */
+function nomeLegivel(codigo: string, acentos: Map<string, string>, juntas: Map<string, string>): string {
+  const partes = codigo.match(/[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+|[A-Z]+/g) ?? [codigo];
+  const palavras: string[] = [];
+  const emPortugues = partes.some((p) => CONECTIVOS.has(p.toLowerCase()));
+  for (let i = 0; i < partes.length; i++) {
+    const dupla = i + 1 < partes.length ? juntas.get((partes[i] + partes[i + 1]).toLowerCase()) : undefined;
+    if (dupla) { palavras.push(dupla); i++; continue; }
+    const p = partes[i];
+    if (p.length > 1 && p === p.toUpperCase()) { palavras.push(p); continue; } // sigla
+    const minuscula = p.toLowerCase();
+    palavras.push(!emPortugues && SEM_ACENTO_EM_INGLES.has(minuscula) ? minuscula : acentos.get(minuscula) ?? minuscula);
+  }
+  const nome = palavras.join(" ");
+  return nome.charAt(0).toUpperCase() + nome.slice(1);
+}
+
+/** O título da seção é o nome do componente quando tem as mesmas palavras (sem contar "de", "do"… nem o plural). */
+function mesmoNome(titulo: string, nome: string): boolean {
+  const radicais = (t: string) => new Set(preparar(t).palavras.filter((w) => !PALAVRAS_VAZIAS.has(w.texto)).map((w) => w.radical));
+  const n = radicais(nome);
+  return [titulo, ...comSinonimos(titulo)].some((t) => {
+    const r = radicais(t);
+    return r.size > 0 && r.size === n.size && [...r].every((x) => n.has(x));
+  });
+}
+
+function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: Record<string, string>, catalogo: Catalogo | null, ingles = false): Entrada[] {
   type Bruta = Omit<Entrada, "pRotulo" | "pAlternativos" | "pNomes" | "pArquivo" | "pDescricao" | "secoes">;
   type Secao = { rotulo: string; alternativos: string[]; pagina: string; ancora: string };
   const saida: Bruta[] = [];
@@ -323,9 +366,25 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
         if (a.titulo !== ja.rotulo && !ja.alternativos.includes(a.titulo)) ja.alternativos.push(a.titulo);
         continue;
       }
-      const e = { rotulo: a.titulo, alternativos: [], pagina: pg.id, ancora: a.id };
+      const emIngles = ingles && a.tituloEn ? a.tituloEn : null;
+      const e = { rotulo: emIngles ?? a.titulo, alternativos: emIngles ? [a.titulo] : [], pagina: pg.id, ancora: a.id };
       porAncora[`${pg.id}#${a.id}`] = e;
       secoes.push(e);
+    }
+  }
+
+  // Palavras com acento e nomes escritos juntos ("WhatsApp") como a documentação escreve: títulos das seções e do menu.
+  const acentos = new Map<string, string>();
+  const juntas = new Map<string, string>();
+  const textosDaDoc = [
+    ...Object.values(ptLabels), ...menu.flatMap((g) => g.items.flatMap((i) => [i.label, ...(i.items ?? []).map((s) => s.label)])),
+    ...(catalogo?.paginas ?? []).flatMap((pg) => (pg.ancoras ?? []).flatMap((a) => [a.titulo ?? "", a.tituloEn ?? ""])),
+  ];
+  for (const texto of textosDaDoc) {
+    for (const w of texto.match(/[\p{L}\d]+/gu) ?? []) {
+      const sem = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (sem !== w.toLowerCase()) acentos.set(sem, w.toLowerCase());
+      if (/[a-z][A-Z]/.test(w)) juntas.set(w.toLowerCase(), w);
     }
   }
 
@@ -354,13 +413,20 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
     const afinidade = (nome: string) => preparar(nome).palavras.filter((w) => radicais.has(w.radical)).length;
     const principal = exportados.find((x) => x.toLowerCase() === pascal.toLowerCase())
       ?? [...exportados].sort((a, b) => afinidade(b) - afinidade(a))[0];
+    // Nome mostrado: o nome que a documentação usa. O título da seção que documenta o componente, quando é o nome dele
+    // (no idioma da página); senão, o nome de código em palavras. O nome de código continua na busca (nomes) e aparece
+    // discreto na segunda linha, junto do arquivo.
+    const legivel = nomeLegivel(principal, acentos, juntas);
+    const daDoc = local && [local.rotulo, ...local.alternativos].some((tt) => mesmoNome(tt, legivel)) ? local.rotulo : null;
+    const rotulo = daDoc ?? legivel;
     saida.push({
-      chave: `componente:${c.nome}`, tipo: "componente", rotulo: principal,
-      alternativos: dele ? unicos([tituloDoLocal, ...(local?.alternativos ?? [])], principal) : [],
-      nomes: unicos(exportados, principal),
+      chave: `componente:${c.nome}`, tipo: "componente", rotulo,
+      alternativos: unicos([legivel, ...(dele ? [tituloDoLocal, ...(local?.alternativos ?? [])] : [])], rotulo),
+      nomes: unicos([principal, ...exportados], rotulo),
+      nomeDeCodigo: principal,
       arquivoNome: c.nome,
       descricao: c.quandoUsar || undefined,
-      onde: info ? [info.rotulo, tituloDoLocal].filter((x, i, arr) => x && arr.indexOf(x) === i).join(" › ") : tl("Component catalog"),
+      onde: info ? [info.rotulo, tituloDoLocal].filter((x, i, arr) => x && x !== rotulo && arr.indexOf(x) === i).join(" › ") : tl("Component catalog"),
       arquivo: `${c.nome}.tsx`,
       secao: info ? ver!.pagina : "catalogo", ancora: info ? ver?.ancora ?? undefined : undefined,
       ordem: ordem++,
@@ -462,10 +528,14 @@ function trecho(texto: string, faixas: Faixa[]): { texto: string; faixas: Faixa[
  *  correspondeu ("Dica"), para não repetir o nome inteiro. Nomes de código ("AbaSaibaMais") aparecem inteiros. */
 function curta(p: { texto: string; faixas: Faixa[] }): { texto: string; faixas: Faixa[] } {
   if (!/\s/.test(p.texto) || !p.faixas.length) return p;
-  const ini = Math.min(...p.faixas.map((f) => f[0]));
-  const fim = Math.max(...p.faixas.map((f) => f[1]));
+  const ini0 = Math.min(...p.faixas.map((f) => f[0]));
+  const fim0 = Math.max(...p.faixas.map((f) => f[1]));
+  // A palavra inteira ("depoi" mostra "depoimento", com o trecho digitado em destaque).
+  let ini = ini0, fim = fim0;
+  while (ini > 0 && /[\p{L}\d]/u.test(p.texto[ini - 1])) ini--;
+  while (fim < p.texto.length && /[\p{L}\d]/u.test(p.texto[fim])) fim++;
   const texto = p.texto.slice(ini, fim);
-  return { texto, faixas: [[0, texto.length]] };
+  return { texto, faixas: [[ini0 - ini, fim0 - ini]] };
 }
 
 /* ───────────────────────── A janela de busca ───────────────────────── */
@@ -496,7 +566,7 @@ export function BuscaDoSite({
   useEffect(() => { if (aberta) setConsulta(""); }, [aberta]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const indice = useMemo(() => montarIndice(menu, tl, ptLabels, catalogo), [menu, catalogo, lang]);
+  const indice = useMemo(() => montarIndice(menu, tl, ptLabels, catalogo, lang === "en"), [menu, catalogo, lang]);
   const resultados = useMemo(() => buscar(indice, consulta), [indice, consulta]);
   const semConsulta = !consulta.trim();
   const paginas = useMemo(() => indice.filter((e) => e.tipo === "pagina"), [indice]);
@@ -540,7 +610,7 @@ export function BuscaDoSite({
             <span className="block truncate text-caption text-muted-foreground"><Destacado texto={pista.texto} faixas={pista.faixas} /></span>
           ) : (
             <span className="block truncate text-caption text-muted-foreground">
-              {[e.tipo === "pagina" ? t("Page", "Página") : "", e.onde, e.arquivo].filter(Boolean).join(" · ")}
+              {[e.tipo === "pagina" ? t("Page", "Página") : "", e.onde, e.nomeDeCodigo, e.arquivo].filter(Boolean).join(" · ")}
             </span>
           )}
         </span>
