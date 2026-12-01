@@ -5,16 +5,71 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 169,
-    "componentesExportados": 543,
+    "arquivosDeComponentes": 171,
+    "componentesExportados": 547,
     "templatesEPadroesSoEmDemonstracao": 106,
     "secoesComMarcacaoAMao": 55,
     "tokens": 194,
     "paginas": 38,
-    "ancoras": 335,
-    "propostas": 70
+    "ancoras": 336,
+    "propostas": 72
   },
   "componentes": [
+    {
+      "arquivo": "src/app/components/ui/abas-ou-acordeao.tsx",
+      "nome": "abas-ou-acordeao",
+      "quandoUsar": "AbasOuAcordeao: as abas em pílula de dentro de um card que, no celular, viram sanfona (Accordion do DS) quando são três ou mais.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "AbasOuAcordeao",
+          "tipo": "componente",
+          "linha": 62,
+          "descricao": "",
+          "props": [
+            "itens",
+            "rotulo",
+            "valor",
+            "valorInicial",
+            "onValueChange",
+            "modo",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "AbasOuAcordeaoProps",
+        "ItemDasAbas"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "tabs",
+          "titulo": "Abas",
+          "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
+          "linha": 111,
+          "uso": "direto",
+          "exports": [
+            "AbasOuAcordeao"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 756,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "AbasOuAcordeao"
+          ]
+        }
+      ]
+    },
     {
       "arquivo": "src/app/components/ui/accordion.tsx",
       "nome": "accordion",
@@ -74,7 +129,7 @@
           "ancora": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 652,
+          "linha": 617,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -89,7 +144,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Accordion",
@@ -434,7 +489,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 885,
+          "linha": 850,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertDialog",
@@ -972,11 +1027,11 @@
         {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
-          "ancora": null,
-          "titulo": null,
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 756,
-          "uso": "na página, dentro de outro exemplo",
+          "ancora": "tabs",
+          "titulo": "Abas",
+          "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
+          "linha": 111,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
           ]
@@ -1029,7 +1084,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1229,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1334,13 +1389,13 @@
     {
       "arquivo": "src/app/components/ui/breadcrumb.tsx",
       "nome": "breadcrumb",
-      "quandoUsar": "Trilha que mostra onde a página está na hierarquia.",
+      "quandoUsar": "Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).",
       "fonteDescricao": "catálogo do site",
       "exports": [
         {
           "nome": "Breadcrumb",
           "tipo": "componente",
-          "linha": 7,
+          "linha": 8,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1348,7 +1403,7 @@
         {
           "nome": "BreadcrumbList",
           "tipo": "componente",
-          "linha": 11,
+          "linha": 12,
           "descricao": "",
           "props": [
             "className"
@@ -1358,7 +1413,7 @@
         {
           "nome": "BreadcrumbItem",
           "tipo": "componente",
-          "linha": 24,
+          "linha": 25,
           "descricao": "",
           "props": [
             "className"
@@ -1368,7 +1423,7 @@
         {
           "nome": "BreadcrumbLink",
           "tipo": "componente",
-          "linha": 34,
+          "linha": 35,
           "descricao": "",
           "props": [
             "asChild",
@@ -1379,7 +1434,7 @@
         {
           "nome": "BreadcrumbPage",
           "tipo": "componente",
-          "linha": 52,
+          "linha": 53,
           "descricao": "",
           "props": [
             "className"
@@ -1389,7 +1444,7 @@
         {
           "nome": "BreadcrumbSeparator",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "",
           "props": [
             "children",
@@ -1400,15 +1455,33 @@
         {
           "nome": "BreadcrumbEllipsis",
           "tipo": "componente",
-          "linha": 83,
+          "linha": 84,
           "descricao": "",
           "props": [
             "className"
           ],
           "reexportaDe": null
+        },
+        {
+          "nome": "Trilha",
+          "tipo": "componente",
+          "linha": 155,
+          "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
+          "props": [
+            "itens",
+            "modo",
+            "componenteDeLink",
+            "rotulo",
+            "textos",
+            "className"
+          ],
+          "reexportaDe": null
         }
       ],
-      "tipos": [],
+      "tipos": [
+        "ItemDaTrilha",
+        "TrilhaProps"
+      ],
       "variantes": {},
       "ondeVer": [
         {
@@ -1416,16 +1489,11 @@
           "paginaRotulo": "Sobreposições (overlays)",
           "ancora": "breadcrumb",
           "titulo": "Trilha de navegação (breadcrumb)",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 370,
-          "uso": "dentro de outro exemplo",
+          "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
+          "linha": 29,
+          "uso": "direto",
           "exports": [
-            "Breadcrumb",
-            "BreadcrumbList",
-            "BreadcrumbItem",
-            "BreadcrumbLink",
-            "BreadcrumbPage",
-            "BreadcrumbSeparator"
+            "Trilha"
           ]
         }
       ]
@@ -2162,7 +2230,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2270,7 +2338,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 565,
+          "linha": 530,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2909,7 +2977,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 565,
+          "linha": 530,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3179,7 +3247,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3191,7 +3259,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4002,7 +4070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 79,
+          "linha": 111,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4408,7 +4476,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -4902,7 +4970,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5115,7 +5183,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5127,7 +5195,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5139,7 +5207,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5611,7 +5679,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CommandDialog",
@@ -6403,7 +6471,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 565,
+          "linha": 530,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -6534,7 +6602,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -6952,7 +7020,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 452,
+          "linha": 414,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -6969,7 +7037,7 @@
           "ancora": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 515,
+          "linha": 477,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -6985,7 +7053,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DropdownMenu",
@@ -7288,7 +7356,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -7591,7 +7659,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -7603,7 +7671,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -8750,7 +8818,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8762,7 +8830,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -8774,7 +8842,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9002,7 +9070,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 79,
+          "linha": 111,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9136,6 +9204,18 @@
         {
           "pagina": "overlays",
           "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "mais-acoes",
+          "titulo": "Mais ações",
+          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
+          "linha": 38,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
           "ancora": "janelas-e-cabecalho",
           "titulo": "Janela, busca e cabeçalho sem itens",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
@@ -9224,6 +9304,18 @@
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 528,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "breadcrumb",
+          "titulo": "Trilha de navegação (breadcrumb)",
+          "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
+          "linha": 29,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11629,7 +11721,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 133,
+          "linha": 134,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "withHighlight"
@@ -12035,7 +12127,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 153,
+          "linha": 154,
           "uso": "direto",
           "exports": [
             "Input"
@@ -12059,7 +12151,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 885,
+          "linha": 850,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Input"
@@ -12629,7 +12721,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinkDeTexto"
@@ -12852,7 +12944,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeVantagens"
@@ -13047,6 +13139,70 @@
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/mais-acoes.tsx",
+      "nome": "mais-acoes",
+      "quandoUsar": "Mais ações (BotaoMaisAcoes e JanelaDeAcoes): as ações complementares de uma página ou de uma área grande, numa janela no estilo da busca do DS (Dialog + Command). O mesmo componente e a mesma API nos dois design systems.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "JanelaDeAcoes",
+          "tipo": "componente",
+          "linha": 72,
+          "descricao": "",
+          "props": [
+            "aberta",
+            "onAbertaChange",
+            "acoes",
+            "titulo",
+            "descricao",
+            "componenteDeLink",
+            "gatilho",
+            "textos"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BotaoMaisAcoes",
+          "tipo": "componente",
+          "linha": 216,
+          "descricao": "",
+          "props": [
+            "acoes",
+            "rotulo",
+            "forma",
+            "titulo",
+            "descricao",
+            "componenteDeLink",
+            "desabilitado",
+            "textos",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "AcaoDaLista",
+        "BotaoMaisAcoesProps",
+        "JanelaDeAcoesProps",
+        "TextosDaJanela"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "mais-acoes",
+          "titulo": "Mais ações",
+          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
+          "linha": 38,
+          "uso": "direto",
+          "exports": [
+            "BotaoMaisAcoes"
           ]
         }
       ]
@@ -13265,7 +13421,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 452,
+          "linha": 414,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -13279,7 +13435,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuDaConta",
@@ -13709,7 +13865,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220,
+          "linha": 1217,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDeConta"
@@ -14040,7 +14196,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 384,
+          "linha": 346,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -14062,7 +14218,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 291,
+          "linha": 151,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14088,7 +14244,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 545,
+          "linha": 322,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14104,7 +14260,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 693,
+          "linha": 470,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14112,7 +14268,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 700,
+          "linha": 477,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14120,7 +14276,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 707,
+          "linha": 484,
           "descricao": "",
           "props": [
             "valor",
@@ -14133,7 +14289,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 736,
+          "linha": 513,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14148,7 +14304,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 774,
+          "linha": 551,
           "descricao": "",
           "props": [
             "titulo",
@@ -14228,7 +14384,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 79,
+          "linha": 111,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -14302,7 +14458,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -14317,7 +14473,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 493,
+          "linha": 455,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -14985,7 +15141,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "formatarNumero",
@@ -15117,7 +15273,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 493,
+          "linha": 455,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -15310,7 +15466,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeProdutos"
@@ -15623,7 +15779,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 398,
+          "linha": 360,
           "uso": "direto",
           "exports": [
             "MenuLateralProvider",
@@ -15644,7 +15800,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 452,
+          "linha": 414,
           "uso": "direto",
           "exports": [
             "CampoDeBuscaGlobal",
@@ -15657,7 +15813,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuLateralProvider",
@@ -16078,7 +16234,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 565,
+          "linha": 530,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -16918,7 +17074,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17530,7 +17686,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 885,
+          "linha": 850,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -18407,7 +18563,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -18431,7 +18587,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 493,
+          "linha": 455,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -18730,7 +18886,7 @@
           "ancora": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 79,
+          "linha": 111,
           "uso": "direto",
           "exports": [
             "Tabs",
@@ -18940,7 +19096,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 885,
+          "linha": 850,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -19006,7 +19162,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Timeline"
@@ -19874,7 +20030,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19886,7 +20042,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19898,7 +20054,7 @@
           "ancora": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1284,
+          "linha": 1281,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19994,7 +20150,7 @@
           "ancora": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 730,
+          "linha": 695,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20274,7 +20430,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214,
+          "linha": 1211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "UploadDropzone",
@@ -20655,7 +20811,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1229,
           "uso": "direto",
           "exports": [
             "VoltarAoTopo"
@@ -20667,7 +20823,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "VoltarAoTopo"
@@ -21497,7 +21653,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [],
@@ -21518,7 +21674,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21546,7 +21702,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21575,7 +21731,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21643,7 +21799,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21683,7 +21839,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21695,7 +21851,7 @@
       "nome": "SettingsTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 129,
+      "linha": 130,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21706,7 +21862,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21723,7 +21879,7 @@
       "nome": "AuthTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 353,
+      "linha": 354,
       "descricao": "3. Entrar e criar conta (loja parceira)",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21734,7 +21890,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220
+          "linha": 1217
         }
       ],
       "usaComponentes": [
@@ -21752,7 +21908,7 @@
       "nome": "TeamTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 465,
+      "linha": 466,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21763,7 +21919,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21772,13 +21928,13 @@
         "Dica",
         "SegmentedControl"
       ],
-      "elementosFeitosAMao": 17
+      "elementosFeitosAMao": 15
     },
     {
       "nome": "InboxTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 733,
+      "linha": 730,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21789,7 +21945,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21803,7 +21959,7 @@
       "nome": "PricingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 911,
+      "linha": 908,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21814,7 +21970,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21823,13 +21979,13 @@
         "GradeDeCards",
         "SegmentedControl"
       ],
-      "elementosFeitosAMao": 4
+      "elementosFeitosAMao": 3
     },
     {
       "nome": "ContactTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1008,
+      "linha": 1005,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21840,7 +21996,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         }
       ],
       "usaComponentes": [
@@ -21854,7 +22010,7 @@
       "nome": "DemoBotoesFlutuantes",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1172,
+      "linha": 1169,
       "descricao": "Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21865,7 +22021,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232
+          "linha": 1229
         }
       ],
       "usaComponentes": [
@@ -21878,7 +22034,7 @@
       "nome": "LandingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1400,
+      "linha": 1397,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -21889,7 +22045,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1223
         }
       ],
       "usaComponentes": [
@@ -22972,7 +23128,7 @@
       "nome": "DrawerDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 140,
+      "linha": 113,
       "descricao": "Drawer",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -22992,7 +23148,7 @@
       "nome": "ExemploMenuRecolhivel",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 194,
+      "linha": 167,
       "descricao": "Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão \"≡ Menu\" no topo, que recolhe e expande.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23003,7 +23159,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 398
+          "linha": 360
         }
       ],
       "usaComponentes": [
@@ -23022,7 +23178,7 @@
       "nome": "ExemploOpcaoA",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 243,
+      "linha": 216,
       "descricao": "Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23033,7 +23189,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 493
+          "linha": 455
         }
       ],
       "usaComponentes": [
@@ -24013,7 +24169,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 153,
+      "linha": 154,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -24278,7 +24434,7 @@
       "ancora": "dropdown",
       "titulo": "Menu suspenso (dropdown)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 515,
+      "linha": 477,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -24294,7 +24450,7 @@
       "ancora": "dialogs",
       "titulo": "Diálogos",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 565,
+      "linha": 530,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Calendar",
@@ -24308,7 +24464,7 @@
       "ancora": "accordion",
       "titulo": "Sanfona (accordion)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 652,
+      "linha": 617,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -26542,6 +26698,18 @@
       "titulo": "Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo",
       "status": "aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-01-mais-acoes.md",
+      "titulo": "Mais ações (BotaoMaisAcoes e JanelaDeAcoes)",
+      "status": "proposta",
+      "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-01-trilha.md",
+      "titulo": "Trilha (breadcrumb)",
+      "status": "proposta",
+      "componente": "Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam"
     }
   ],
   "paginas": [
@@ -27270,31 +27438,31 @@
           "id": "template-dashboard",
           "titulo": "Painel da loja (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1214
+          "linha": 1211
         },
         {
           "id": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1220
+          "linha": 1217
         },
         {
           "id": "template-landing",
           "titulo": "Landing page para lojistas",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1223
         },
         {
           "id": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232
+          "linha": 1229
         },
         {
           "id": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1284
+          "linha": 1281
         }
       ]
     },
@@ -27307,7 +27475,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 153
+          "linha": 154
         }
       ]
     },
@@ -27931,7 +28099,7 @@
           "id": "tabs",
           "titulo": "Abas",
           "arquivo": "src/app/components/showcase/shared/AbasDocs.tsx",
-          "linha": 79
+          "linha": 111
         },
         {
           "id": "confete",
@@ -28081,58 +28249,52 @@
       "grupo": "Componentes",
       "ancoras": [
         {
-          "id": "breadcrumb",
-          "titulo": "Trilha de navegação (breadcrumb)",
-          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 370
-        },
-        {
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 384
+          "linha": 346
         },
         {
           "id": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 398
+          "linha": 360
         },
         {
           "id": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 452
+          "linha": 414
         },
         {
           "id": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 493
+          "linha": 455
         },
         {
           "id": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 515
+          "linha": 477
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 565
+          "linha": 530
         },
         {
           "id": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 652
+          "linha": 617
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 730
+          "linha": 695
         },
         {
           "id": "cabecalho-pagina",
@@ -28169,6 +28331,12 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
           "linha": 213
+        },
+        {
+          "id": "mais-acoes",
+          "titulo": "Mais ações",
+          "arquivo": "src/app/components/showcase/shared/MaisAcoesDocs.tsx",
+          "linha": 38
         },
         {
           "id": "menu-da-conta",
@@ -28235,6 +28403,12 @@
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 528
+        },
+        {
+          "id": "breadcrumb",
+          "titulo": "Trilha de navegação (breadcrumb)",
+          "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
+          "linha": 29
         }
       ]
     },
