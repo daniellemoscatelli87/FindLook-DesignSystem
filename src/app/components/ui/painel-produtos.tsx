@@ -318,7 +318,7 @@ function TabelaDeProdutos({ produtos, titulo, descricao, total, limite, selecion
           <div className="relative min-w-0 flex-1 @2xl:w-60 @2xl:flex-none">
             <label htmlFor={idBusca} className="sr-only">Buscar produto</label>
             <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input id={idBusca} type="search" value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar produto ou SKU" className={cn("h-9 w-full rounded-sm border border-input bg-input-background pl-9 pr-3 text-body-sm text-foreground placeholder:text-muted-foreground dark:bg-input-fundo/30", foco)} />
+            <input id={idBusca} type="search" value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar produto ou SKU" className={cn("h-9 w-full rounded-sm border-(length:--input-borda-largura) border-input-borda bg-input-background pl-9 pr-3 text-body-sm text-foreground placeholder:text-muted-foreground dark:bg-input-fundo/30", foco)} />
           </div>
           <button type="button" className={botaoFerramenta}><SlidersHorizontal aria-hidden className="h-4 w-4" />Filtros</button>
         </div>

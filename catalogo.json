@@ -7,12 +7,12 @@
   "resumo": {
     "arquivosDeComponentes": 171,
     "componentesExportados": 547,
-    "templatesEPadroesSoEmDemonstracao": 106,
-    "secoesComMarcacaoAMao": 55,
-    "tokens": 194,
+    "templatesEPadroesSoEmDemonstracao": 108,
+    "secoesComMarcacaoAMao": 54,
+    "tokens": 197,
     "paginas": 38,
-    "ancoras": 336,
-    "propostas": 72
+    "ancoras": 338,
+    "propostas": 74
   },
   "componentes": [
     {
@@ -129,7 +129,7 @@
           "ancora": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 617,
+          "linha": 623,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -489,7 +489,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 850,
+          "linha": 856,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertDialog",
@@ -1246,7 +1246,7 @@
           "ancora": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 171,
+          "linha": 185,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -1375,7 +1375,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -2026,7 +2026,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2038,7 +2038,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2338,7 +2338,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 530,
+          "linha": 536,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2375,6 +2375,18 @@
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 528,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2884,7 +2896,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158,
+          "linha": 172,
           "uso": "direto",
           "exports": [
             "CaixaDeCodigo"
@@ -2965,7 +2977,7 @@
           "ancora": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 183,
+          "linha": 197,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -2977,7 +2989,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 530,
+          "linha": 536,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3149,7 +3161,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105,
+          "linha": 119,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3161,7 +3173,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3173,7 +3185,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192,
+          "linha": 206,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3275,6 +3287,19 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
+          ]
+        },
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "GradeDeCampos"
           ]
         }
       ]
@@ -3384,7 +3409,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105,
+          "linha": 119,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3471,7 +3496,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192,
+          "linha": 206,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -4339,7 +4364,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 56,
           "descricao": "",
           "props": [
             "nome",
@@ -5467,7 +5492,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "direto",
           "exports": [
             "ChipFiltravel"
@@ -6471,7 +6496,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 530,
+          "linha": 536,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -7020,7 +7045,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 414,
+          "linha": 420,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -7037,7 +7062,7 @@
           "ancora": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 477,
+          "linha": 483,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -7498,6 +7523,18 @@
             "EtiquetaDeSecao",
             "EtiquetaDeTema",
             "GrupoDeEtiquetasDeTema"
+          ]
+        },
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
           ]
         },
         {
@@ -8596,7 +8633,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 190,
+          "linha": 191,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9358,6 +9395,30 @@
           ]
         },
         {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-qual-usar",
+          "titulo": "Qual painel usar",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 248,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
           "pagina": "timeline",
           "paginaRotulo": "Linha do tempo",
           "ancora": "seletor-de-etapa",
@@ -9507,7 +9568,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9615,7 +9676,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11517,7 +11578,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123,
+          "linha": 137,
           "uso": "direto",
           "exports": [
             "GrupoDeOpcoes",
@@ -12151,7 +12212,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 850,
+          "linha": 856,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Input"
@@ -13421,7 +13482,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 414,
+          "linha": 420,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -14196,7 +14257,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 346,
+          "linha": 352,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -14473,7 +14534,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 455,
+          "linha": 461,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -15273,7 +15334,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 455,
+          "linha": 461,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -15779,7 +15840,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 360,
+          "linha": 366,
           "uso": "direto",
           "exports": [
             "MenuLateralProvider",
@@ -15800,7 +15861,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 414,
+          "linha": 420,
           "uso": "direto",
           "exports": [
             "CampoDeBuscaGlobal",
@@ -16234,7 +16295,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 530,
+          "linha": 536,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -17451,7 +17512,7 @@
           "ancora": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 144,
+          "linha": 158,
           "uso": "direto",
           "exports": [
             "SeletorDeQuantidade"
@@ -17686,7 +17747,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 850,
+          "linha": 856,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -17785,13 +17846,13 @@
     {
       "arquivo": "src/app/components/ui/side-panel.tsx",
       "nome": "side-panel",
-      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais um rodapé opcional); - fecha por Esc, clique fora ou botão;",
+      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "SidePanel",
           "tipo": "componente",
-          "linha": 23,
+          "linha": 25,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -17799,7 +17860,7 @@
         {
           "nome": "SidePanelTrigger",
           "tipo": "componente",
-          "linha": 27,
+          "linha": 29,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -17807,7 +17868,7 @@
         {
           "nome": "SidePanelClose",
           "tipo": "componente",
-          "linha": 31,
+          "linha": 33,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -17815,7 +17876,7 @@
         {
           "nome": "SidePanelContent",
           "tipo": "componente",
-          "linha": 50,
+          "linha": 52,
           "descricao": "Contêiner do painel: overlay + caixa deslizante com as três zonas em `children`.",
           "props": [
             "className",
@@ -17829,8 +17890,8 @@
         {
           "nome": "SidePanelHeader",
           "tipo": "componente",
-          "linha": 90,
-          "descricao": "Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio.",
+          "linha": 92,
+          "descricao": "Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio, numa faixa que se dissolve em degradê no corpo.",
           "props": [
             "eyebrow",
             "title",
@@ -17842,8 +17903,8 @@
         {
           "nome": "SidePanelBody",
           "tipo": "componente",
-          "linha": 124,
-          "descricao": "Corpo rolável.",
+          "linha": 126,
+          "descricao": "Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê.",
           "props": [
             "className"
           ],
@@ -17852,8 +17913,8 @@
         {
           "nome": "SidePanelActions",
           "tipo": "componente",
-          "linha": 129,
-          "descricao": "Barra de ação fixa na base (botão principal).",
+          "linha": 134,
+          "descricao": "Barra de ação fixa na base (botão principal), sem linha em cima: a faixa espelha o cabeçalho, do transparente à cor cheia, e o conteúdo rola por baixo do degradê. Só o botão recebe o clique; o degradê deixa passar rolagem e toque.",
           "props": [
             "className"
           ],
@@ -17862,8 +17923,8 @@
         {
           "nome": "SidePanelFooter",
           "tipo": "componente",
-          "linha": 134,
-          "descricao": "Rodapé discreto abaixo da barra de ação (nota de segurança, assinatura).",
+          "linha": 142,
+          "descricao": "Nota discreta abaixo da barra de ação: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).",
           "props": [
             "className"
           ],
@@ -17879,7 +17940,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 190,
+          "linha": 191,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -17897,7 +17958,7 @@
           "ancora": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 220,
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -18587,7 +18648,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 455,
+          "linha": 461,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19072,7 +19133,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113,
+          "linha": 127,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -19096,7 +19157,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 850,
+          "linha": 856,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -20150,7 +20211,7 @@
           "ancora": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 695,
+          "linha": 701,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20174,7 +20235,7 @@
           "ancora": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 282,
+          "linha": 287,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23142,13 +23203,13 @@
         "SheetHeader",
         "SheetTitle"
       ],
-      "elementosFeitosAMao": 3
+      "elementosFeitosAMao": 2
     },
     {
       "nome": "ExemploMenuRecolhivel",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 167,
+      "linha": 173,
       "descricao": "Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão \"≡ Menu\" no topo, que recolhe e expande.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23159,7 +23220,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 360
+          "linha": 366
         }
       ],
       "usaComponentes": [
@@ -23178,7 +23239,7 @@
       "nome": "ExemploOpcaoA",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 216,
+      "linha": 222,
       "descricao": "Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23189,7 +23250,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 455
+          "linha": 461
         }
       ],
       "usaComponentes": [
@@ -23197,6 +23258,38 @@
         "CabecalhoDaPagina",
         "CardComCabecalho",
         "Switch"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "DataNaJanela",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+      "linha": 298,
+      "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
+      "pagina": "overlays",
+      "paginaRotulo": "Sobreposições (overlays)",
+      "onde": [
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "dialogs",
+          "titulo": "Diálogos",
+          "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
+          "linha": 536
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Calendar",
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogTitle",
+        "Popover",
+        "PopoverContent",
+        "PopoverTrigger"
       ],
       "elementosFeitosAMao": 1
     },
@@ -23610,7 +23703,7 @@
       "nome": "StorePanelDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-      "linha": 37,
+      "linha": 38,
       "descricao": "Variante: formulário \"Cadastrar minha loja\" (demonstração)",
       "pagina": "sidepanel",
       "paginaRotulo": "Painel lateral",
@@ -23621,7 +23714,7 @@
           "ancora": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 190
+          "linha": 191
         },
         {
           "pagina": "sidepanel",
@@ -23629,7 +23722,7 @@
           "ancora": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 220
+          "linha": 221
         }
       ],
       "usaComponentes": [
@@ -23642,6 +23735,32 @@
         "SidePanelTrigger"
       ],
       "elementosFeitosAMao": 6
+    },
+    {
+      "nome": "PainelDeExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx",
+      "linha": 28,
+      "descricao": "Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê.",
+      "pagina": "sidepanel",
+      "paginaRotulo": "Painel lateral",
+      "onde": [
+        {
+          "pagina": "sidepanel",
+          "paginaRotulo": "Painel lateral",
+          "ancora": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "Campo",
+        "EtiquetaComMarcador",
+        "GradeDeCampos"
+      ],
+      "elementosFeitosAMao": 1
     },
     {
       "nome": "CardComLuzDocs",
@@ -24434,7 +24553,7 @@
       "ancora": "dropdown",
       "titulo": "Menu suspenso (dropdown)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 477,
+      "linha": 483,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -24450,7 +24569,7 @@
       "ancora": "dialogs",
       "titulo": "Diálogos",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 530,
+      "linha": 536,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Calendar",
@@ -24464,7 +24583,7 @@
       "ancora": "accordion",
       "titulo": "Sanfona (accordion)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 617,
+      "linha": 623,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -24486,16 +24605,6 @@
       ]
     },
     {
-      "pagina": "sidepanel",
-      "paginaRotulo": "Painel lateral",
-      "ancora": "sidepanel-anatomy",
-      "titulo": "Anatomia",
-      "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-      "linha": 158,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": []
-    },
-    {
       "pagina": "stepper",
       "paginaRotulo": "Etapas (Stepper)",
       "ancora": "stepper-demo",
@@ -24514,7 +24623,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 212,
+      "linha": 227,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -25761,6 +25870,20 @@
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
+        "nome": "--input-borda",
+        "claro": "var(--graphite-100)",
+        "escuro": "var(--graphite-800)",
+        "papel": "borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--input-borda-largura",
+        "claro": "2px",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
         "nome": "--switch-background",
         "claro": "var(--graphite-400)",
         "escuro": "var(--graphite-500)",
@@ -25939,6 +26062,13 @@
         "nome": "--marca-behance",
         "claro": "#1769FF",
         "escuro": null,
+        "papel": "",
+        "grupoCss": ""
+      },
+      {
+        "nome": "--painel-lateral-faixa",
+        "claro": "var(--graphite-50)",
+        "escuro": "var(--graphite-800)",
         "papel": "",
         "grupoCss": ""
       }
@@ -26253,7 +26383,7 @@
         "ancora": "sidepanel-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-        "linha": 265
+        "linha": 270
       },
       {
         "pagina": "timeline",
@@ -26670,6 +26800,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-busca-do-site.md",
+      "titulo": "Busca do site do design system: a correspondência exata primeiro",
+      "status": "implementada no branch, aguardando o \"sim\" da dona do produto",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-11-30-cabecalho-da-pagina.md",
       "titulo": "Cabeçalho da página (CabecalhoDaPagina e AbasDaPagina)",
       "status": "proposta",
@@ -26680,6 +26816,12 @@
       "titulo": "Card com luz",
       "status": "proposta (decisão da dona do produto em 30/11/2026; publicação com o \"sim\" dela)",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-11-30-card-de-depoimento-borda-e-altura.md",
+      "titulo": "Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas",
+      "status": "decisão da dona do produto (30/11/2026): \"Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar.\" Depois, ela confirmou a posição das aspas: \"É canto superior esquerdo\". Correção de 01/12/2026: \"Vamos deixar o cargo da pessoa em 2 linhas com reticências aplicado, porém não tem necessidade de mostrar um tooltip com o cargo completo.\"",
+      "componente": "CardDeDepoimento em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento no bloco @ds-css-puro do theme.css (igual nos dois DS)."
     },
     {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
@@ -28252,49 +28394,49 @@
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 346
+          "linha": 352
         },
         {
           "id": "menu-painel",
           "titulo": "Menu do painel",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 360
+          "linha": 366
         },
         {
           "id": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 414
+          "linha": 420
         },
         {
           "id": "cabecalho-pagina-cards",
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 455
+          "linha": 461
         },
         {
           "id": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 477
+          "linha": 483
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 530
+          "linha": 536
         },
         {
           "id": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 617
+          "linha": 623
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 695
+          "linha": 701
         },
         {
           "id": "cabecalho-pagina",
@@ -28488,31 +28630,43 @@
           "id": "sidepanel-behavior",
           "titulo": "Comportamento",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 190
+          "linha": 191
         },
         {
           "id": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 220
+          "linha": 221
+        },
+        {
+          "id": "sidepanel-faixas",
+          "titulo": "Faixas do cabeçalho e da ação",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 246
+        },
+        {
+          "id": "sidepanel-qual-usar",
+          "titulo": "Qual painel usar",
+          "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
+          "linha": 248
         },
         {
           "id": "sidepanel-a11y",
           "titulo": "Checklist de acessibilidade",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 245
+          "linha": 250
         },
         {
           "id": "sidepanel-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 265
+          "linha": 270
         },
         {
           "id": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 282
+          "linha": 287
         }
       ]
     },
@@ -28702,7 +28856,7 @@
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212
+          "linha": 227
         }
       ]
     },
@@ -28782,49 +28936,49 @@
           "id": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 105
+          "linha": 119
         },
         {
           "id": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 113
+          "linha": 127
         },
         {
           "id": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 123
+          "linha": 137
         },
         {
           "id": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 144
+          "linha": 158
         },
         {
           "id": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158
+          "linha": 172
         },
         {
           "id": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 171
+          "linha": 185
         },
         {
           "id": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 183
+          "linha": 197
         },
         {
           "id": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 192
+          "linha": 206
         },
         {
           "id": "campo-com-prefixo",

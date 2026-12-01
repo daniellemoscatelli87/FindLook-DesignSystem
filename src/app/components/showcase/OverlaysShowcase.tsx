@@ -114,12 +114,16 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
   return (
     <Sheet open={open} onOpenChange={v => { if (!v) onClose(); }}>
-      <SheetContent side="right" className="w-80 gap-0 p-0 sm:max-w-80">
-        <SheetHeader className="border-b border-border px-6 py-5">
-          <SheetTitle className="text-body font-semibold">{t("Drawer Panel", "Painel lateral")}</SheetTitle>
-          <SheetDescription className="sr-only">{t("Example of a side panel", "Exemplo de painel lateral")}</SheetDescription>
-        </SheetHeader>
-        <div className="flex-1 space-y-4 px-6 py-5">
+      <SheetContent side="right" className="w-80 gap-0 bg-card p-0 sm:max-w-80">
+        {/* Faixas do painel lateral (classes .ds-painel-lateral__… do theme.css): cabeçalho e barra de ação sem linha,
+            com o degradê; o conteúdo rola por baixo do degradê da barra. */}
+        <div className="ds-painel-lateral__topo px-6 pt-5 pr-14">
+          <SheetHeader className="p-0">
+            <SheetTitle className="text-body font-semibold">{t("Drawer Panel", "Painel lateral")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("Example of a side panel", "Exemplo de painel lateral")}</SheetDescription>
+          </SheetHeader>
+        </div>
+        <div className="ds-painel-lateral__corpo flex-1 space-y-4 overflow-y-auto px-6 pt-4">
           <p className="text-body-sm text-muted-foreground">{t("This is a slide-in drawer panel. It overlays the content and provides contextual actions or additional details.", "Este é um painel lateral deslizante. Ele se sobrepõe ao conteúdo e oferece ações contextuais ou detalhes adicionais.")}</p>
           <div className="space-y-3">
             {[["Profile Settings", "Configurações do perfil"], ["Notifications", "Notificações"], ["Store data", "Dados da loja"], ["Opening hours", "Horário de funcionamento"]].map(([en, pt]) => (
@@ -130,9 +134,11 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
             ))}
           </div>
         </div>
-        <SheetFooter className="border-t border-border px-6 py-5">
-          <Button className="w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
-        </SheetFooter>
+        <div className="ds-painel-lateral__acoes px-6">
+          <SheetFooter className="mt-0 p-0">
+            <Button className="w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
+          </SheetFooter>
+        </div>
       </SheetContent>
     </Sheet>
   );
@@ -306,7 +312,7 @@ function DataNaJanela() {
             <label htmlFor="data-na-janela" className="text-body-sm font-semibold text-foreground">{t("Date", "Data")}</label>
             <Popover open={escolhendo} onOpenChange={setEscolhendo}>
               <PopoverTrigger asChild>
-                <Button id="data-na-janela" variant="outline" className="w-full justify-start font-normal" data-testid="campo-data">
+                <Button id="data-na-janela" variant="outline" className="w-full justify-start border-(length:--input-borda-largura) border-input-borda font-normal dark:border-input-borda" data-testid="campo-data">
                   <CalendarDays aria-hidden />{data ? fmt(data) : t("Choose a date", "Escolha uma data")}
                 </Button>
               </PopoverTrigger>
