@@ -19,7 +19,9 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  *     altura. A trilha aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual
  *     ("Painel › Peças"). O último nível tem sempre o mesmo nome do título da página: o componente usa o título
  *     (sem o destaque) no lugar do rótulo do último item. Sem a prop trilha, mostra só a página atual (o título),
- *     para a linha nunca ficar vazia;
+ *     para a linha nunca ficar vazia. A trilha mostra no máximo 3 níveis (os anteriores ficam no "…", um menu) e fica a
+ *     pelo menos 60 px dos botões: quando falta espaço, "Mais ações" vira só os três pontinhos (mesmo nome e a dica
+ *     "Mais ações"); se ainda faltar, as ações descem para a linha de baixo;
  *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca;
  *  3. título (Heading tamanho "page", h1): quebra de linha natural, nunca reticências; o trecho entre ** ** fica na cor
  *     da marca. Usa a largura toda, porque as ações ficam na linha de cima;
@@ -70,6 +72,8 @@ type TextosDoCabecalho = {
   dicaDaJanela?: string;
   /** Nome da trilha para leitores de tela (padrão: o do Breadcrumb do DS). Dê um nome único se houver mais de uma na página. */
   trilha?: string;
+  /** Nome do "…" da trilha, que guarda os níveis anteriores. Padrão: "Níveis anteriores". */
+  niveisAnteriores?: string;
 };
 
 type CabecalhoDaPaginaProps = {
@@ -155,6 +159,9 @@ function areaDeRolagem(el: HTMLElement | null, limite: HTMLElement): HTMLElement
   return limite === document.body ? document.body : null;
 }
 
+/** Distância mínima entre a trilha e os botões, na linha de cima do computador (60 px). */
+const DISTANCIA_DA_TRILHA = 60;
+
 /* ── Cabeçalho ───────────────────────────────────────────────── */
 function CabecalhoDaPagina({
   titulo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
@@ -201,6 +208,37 @@ function CabecalhoDaPagina({
     return () => { area.style.paddingBottom = antes; delete area.dataset.reservaDaBarra; };
   }, [mostrarBarra, destino]);
 
+  // Linha de cima do computador: a trilha fica a pelo menos 60 px dos botões. Quando falta espaço, "Mais ações" vira só
+  // os três pontinhos (com o mesmo nome e a dica "Mais ações"); se ainda faltar, as ações descem para a linha de baixo.
+  const linha = React.useRef<HTMLDivElement>(null);
+  const [maisSoIcone, setMaisSoIcone] = React.useState(false);
+  const maisSoIconeRef = React.useRef(false);
+  maisSoIconeRef.current = maisSoIcone;
+  const larguraDoMaisCheio = React.useRef(0);
+  useLayoutSeguro(() => {
+    const el = linha.current;
+    if (!el) return;
+    const medir = () => {
+      const lista = el.querySelector<HTMLElement>("[data-slot=trilha] [data-slot=breadcrumb-list]");
+      const acoesEl = el.querySelector<HTMLElement>("[data-slot=acoes-da-pagina]");
+      const mais = acoesEl?.querySelector<HTMLElement>("[data-slot=botao-mais-acoes]");
+      if (!lista || !acoesEl || !mais || !lista.offsetParent || !acoesEl.offsetParent) { if (maisSoIconeRef.current) setMaisSoIcone(false); return; }
+      const filhos = [...lista.children] as HTMLElement[];
+      const espaco = parseFloat(getComputedStyle(lista).columnGap) || 0;
+      const larguraDaTrilha = filhos.reduce((t, f) => t + f.getBoundingClientRect().width, 0) + espaco * Math.max(0, filhos.length - 1);
+      const larguraDoMais = mais.getBoundingClientRect().width;
+      if (!maisSoIconeRef.current) larguraDoMaisCheio.current = larguraDoMais;
+      const acoesCheias = acoesEl.getBoundingClientRect().width - larguraDoMais + (larguraDoMaisCheio.current || larguraDoMais);
+      const apertado = larguraDaTrilha + DISTANCIA_DA_TRILHA + acoesCheias > el.clientWidth;
+      if (apertado !== maisSoIconeRef.current) setMaisSoIcone(apertado);
+    };
+    medir();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => medir());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [titulo, trilha, itensDoMenu.length, compacto]);
+
   /** Botão de uma ação: no cabeçalho, o tamanho padrão; na barra flutuante, 48 px (classe). */
   const botao = (a: AcaoDaPagina, variante: "default" | "secondary", flutuante = false) => {
     const tamanho = flutuante ? "lg" : "default";
@@ -236,7 +274,7 @@ function CabecalhoDaPagina({
       {temEstruturadas ? (
         <>
           {secundariaVisivel && botao(secundariaVisivel, "secondary")}
-          {itensDoMenu.length > 0 && <BotaoMaisAcoes {...propsDoMais} />}
+          {itensDoMenu.length > 0 && <BotaoMaisAcoes {...propsDoMais} forma={maisSoIcone ? "icone" : "botao"} />}
           {acaoPrincipal && botao(acaoPrincipal, "default")}
         </>
       ) : acoes}
@@ -244,8 +282,8 @@ function CabecalhoDaPagina({
   );
   const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
-    <div data-slot="cabecalho-da-pagina-topo" className={cn("mb-6 flex min-h-10 flex-wrap items-center gap-x-6 gap-y-3", !(temAcoes && !naBarra) && so("computador"))}>
-      <Trilha modo="trilha" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} className={so("computador")} />
+    <div ref={linha} data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={maisSoIcone || undefined} className={cn("mb-6 flex min-h-10 flex-wrap items-center gap-x-15 gap-y-3", !(temAcoes && !naBarra) && so("computador"))}>
+      <Trilha modo="trilha" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={so("computador")} />
       {acoesComputador}
     </div>
   );
@@ -258,7 +296,7 @@ function CabecalhoDaPagina({
       className={cn("min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]", className)}
     >
       {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
-      <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara }} className={cn("mb-6", so("compacto"))} />
+      <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />
 
       {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
       {linhaComputador}

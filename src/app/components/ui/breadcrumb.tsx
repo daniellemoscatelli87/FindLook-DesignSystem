@@ -4,6 +4,8 @@ import { ArrowLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 
 import { cn } from "./utils";
 import { Button } from "./button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
+import { Dica } from "./tooltip";
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="Caminho da página" data-slot="breadcrumb" {...props} />;
@@ -128,7 +130,9 @@ type TrilhaProps = {
   componenteDeLink?: React.ElementType;
   /** Nome da trilha para leitores de tela (padrão: o do Breadcrumb). Dê um nome único se houver mais de uma na página. */
   rotulo?: string;
-  textos?: { voltarPara?: string };
+  /** Quantos níveis aparecem, no máximo (padrão 3, contando a página atual). Os anteriores entram no "…", um menu. */
+  maximo?: number;
+  textos?: { voltarPara?: string; niveisAnteriores?: string };
   className?: string;
 };
 
@@ -148,15 +152,21 @@ const DestinoDaTrilha = React.forwardRef<HTMLElement, { href?: string; onClick?:
  * - a última é a página atual: sem link, em --foreground, com aria-current="page";
  * - os itens do meio longos são cortados com reticências (até 12rem) e mostram o nome inteiro no balão do navegador; o
  *   primeiro e o último nunca são cortados;
+ * - no máximo 3 níveis (`maximo`): com mais, os primeiros entram num "…" no começo ("… › Página 1 › Página 2 ›
+ *   Página 3"), um botão que abre o menu com os níveis escondidos, na ordem (nome "Níveis anteriores", com a dica);
  * - aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual ("Painel › Peças");
  * - celular e tablet (abaixo de 1280 px, no modo "auto"): a trilha vira "voltar": seta para a página de cima (nome
  *   "Voltar para …") e o nome da página atual ao lado (escondido dos leitores de tela, que já leem o título); sem
  *   página de cima, só o nome da página;
  * - é o que o CabecalhoDaPagina usa na primeira linha.
  */
-function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, textos, className }: TrilhaProps) {
+function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, maximo = 3, textos, className }: TrilhaProps) {
   if (!itens.length) return null;
-  const tx = { voltarPara: "Voltar para", ...textos };
+  const tx = { voltarPara: "Voltar para", ...textos, niveisAnteriores: textos?.niveisAnteriores ?? "Níveis anteriores" };
+  // No máximo `maximo` níveis à vista; os anteriores ficam no menu do "…".
+  const limite = Math.max(2, maximo);
+  const escondidos = itens.length > limite ? itens.slice(0, itens.length - limite) : [];
+  const visiveis = escondidos.length ? itens.slice(-limite) : itens;
   const nome = rotulo ? { "aria-label": rotulo } : {};
   const pai = itens.length > 1 ? itens[itens.length - 2] : undefined;
   const atual = itens[itens.length - 1]!;
@@ -164,12 +174,32 @@ function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, textos, classN
   const inteira = (
     <Breadcrumb data-slot="trilha" className={cn(modo === "auto" && "max-xl:hidden", modo !== "auto" && className)} {...nome}>
       <BreadcrumbList>
-        {itens.map((item, i) => {
-          const ultimo = i === itens.length - 1;
-          const meio = i > 0 && !ultimo;
+        {escondidos.length > 0 && (
+          <BreadcrumbItem data-slot="trilha-niveis-escondidos">
+            <DropdownMenu>
+              <Dica texto={tx.niveisAnteriores} abrirNoToque={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="ghost" size="icon" aria-label={tx.niveisAnteriores} className="-mx-2 size-8 text-muted-foreground hover:text-foreground toque:size-11">
+                    <BreadcrumbEllipsis className="size-auto" />
+                  </Button>
+                </DropdownMenuTrigger>
+              </Dica>
+              <DropdownMenuContent align="start" className="min-w-48 max-w-80">
+                {escondidos.map((item, i) => (
+                  <DropdownMenuItem key={item.rotulo + i} asChild={!!item.href} onSelect={item.href ? undefined : item.onClick} className="toque:min-h-11">
+                    {item.href ? <DestinoDaTrilha href={item.href} onClick={item.onClick} componenteDeLink={componenteDeLink}>{item.rotulo}</DestinoDaTrilha> : item.rotulo}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </BreadcrumbItem>
+        )}
+        {visiveis.map((item, i) => {
+          const ultimo = i === visiveis.length - 1;
+          const meio = (i > 0 || escondidos.length > 0) && !ultimo;
           return (
             <React.Fragment key={item.rotulo + i}>
-              {i > 0 && <BreadcrumbSeparator />}
+              {(i > 0 || escondidos.length > 0) && <BreadcrumbSeparator />}
               <BreadcrumbItem className="min-w-0">
                 {ultimo ? (
                   <BreadcrumbPage>{item.rotulo}</BreadcrumbPage>

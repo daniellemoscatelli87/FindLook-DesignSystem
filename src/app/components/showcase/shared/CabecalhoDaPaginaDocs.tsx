@@ -108,7 +108,7 @@ function TelaDeExemplo({ marca, modo, idBase, altura, nome, className }: { marca
           acaoPrincipal={x.principal}
           acaoSecundaria={x.secundaria}
           maisAcoes={x.mais}
-          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t(`Page actions (${nome})`, `Ações da página (${nome})`), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar"), trilha: t(`Trail (${nome})`, `Trilha (${nome})`) }}
+          textos={{ maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t(`Page actions (${nome})`, `Ações da página (${nome})`), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar"), trilha: t(`Trail (${nome})`, `Trilha (${nome})`), niveisAnteriores: t("Earlier levels", "Níveis anteriores") }}
           abas={<AbasDaPagina idBase={idBase} rotulo={t("Sections of the page (example)", "Seções da página (exemplo)")} abas={x.abas} valor={aba} onChange={setAba} />}
         />
         <ConteudoDaAba idBase={idBase} aba={aba} rotulo={t(`Content of the “${rotuloAba}” tab`, `Conteúdo da aba “${rotuloAba}”`)} />
@@ -121,7 +121,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
   const { t } = useI18n();
   const x = useExemplo(marca, t);
   const [abaVariacao, setAbaVariacao] = useState("todas");
-  const textos = { maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar") };
+  const textos = { maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar"), niveisAnteriores: t("Earlier levels", "Níveis anteriores") };
 
   return (
     <SectionBlock
@@ -165,6 +165,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       naoFaca={[
         t("Buttons only to fill the space, or a \"More actions\" menu with nothing extra.", "Botões só para preencher o espaço, ou um menu \"Mais ações\" sem nada a mais."),
         t("Three or more buttons side by side in the header.", "Três ou mais botões lado a lado no cabeçalho."),
+        t("A trail touching the buttons: keep at least 60 px (the header does this by itself).", "Trilha encostada nos botões: mantenha pelo menos 60 px (o cabeçalho faz isso sozinho)."),
         t("Cut the title with an ellipsis or shrink it to fit the actions.", "Cortar o título com reticências ou diminuí-lo para caber ao lado das ações."),
         t("Pill tabs or a header inside a card: the page tabs are always the underlined ones.", "Abas em pílula ou cabeçalho dentro de um card: as abas da página são sempre as sublinhadas."),
       ]}
@@ -204,6 +205,26 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
               acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} maisAcoes={x.mais} textos={{ ...textos, trilha: t("Trail (two actions)", "Trilha (duas ações)") }}
             />
           </FundoDaPagina>
+        </div>
+        <div>
+          <Rotulo>{t("Long trail and two actions: at most 3 levels and 60 px from the buttons", "Trilha longa e duas ações: no máximo 3 níveis e 60 px dos botões")}</Rotulo>
+          <FundoDaPagina id="cabecalho-variacao-trilha-longa">
+            <CabecalhoDaPagina
+              modo="computador" nivel={3}
+              trilha={marca === "fl"
+                ? [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Coleções", onClick: () => {} }, { rotulo: "Outono e inverno", onClick: () => {} }, { rotulo: "Vestidos de festa", onClick: () => {} }, { rotulo: "Vestido" }]
+                : [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Surveys", "Pesquisas"), onClick: () => {} }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: () => {} }, { rotulo: t("Reception interviews", "Entrevistas da recepção"), onClick: () => {} }, { rotulo: "" }]}
+              titulo={marca === "fl" ? "Vestido midi de linho" : t("Interview 12", "Entrevista 12")}
+              acaoPrincipal={x.principal} maisAcoes={x.mais}
+              textos={{ ...textos, trilha: t("Trail (long)", "Trilha (longa)") }}
+            />
+          </FundoDaPagina>
+          <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "The trail shows at most 3 levels: the earlier ones go into the \"…\" menu. When the trail gets close to the buttons, \"More actions\" becomes the three dots (the same name and the \"More actions\" hint), keeping at least 60 px between them; if it still does not fit, the actions go down to the line below. Resize the window to see it.",
+              "A trilha mostra no máximo 3 níveis: os anteriores ficam no menu do \"…\". Quando a trilha chega perto dos botões, \"Mais ações\" vira os três pontinhos (mesmo nome e a dica \"Mais ações\"), mantendo pelo menos 60 px entre eles; se ainda não couber, as ações descem para a linha de baixo. Mude a largura da janela para ver.",
+            )}
+          </p>
         </div>
         <div>
           <Rotulo>{t("Secondary and main action, without menu", "Ação secundária e principal, sem menu")}</Rotulo>
@@ -258,6 +279,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Only the main one", "Só a principal"), t("The filled button, on the right.", "O botão cheio, à direita.")],
           [t("Main + secondary", "Principal + secundária"), t("Secondary button on the left of the main one.", "Botão secundário à esquerda da principal.")],
           [t("Main + secondary + more", "Principal + secundária + outras"), t("\"More actions\" (with the secondary at the top of the list) and the main one: never more than two buttons.", "\"Mais ações\" (com a secundária no topo da lista) e a principal: nunca mais de dois botões.")],
+          [t("Little space next to the trail", "Pouco espaço ao lado da trilha"), t("At least 60 px between the trail and the buttons. When that is not possible, \"More actions\" becomes the three dots (also on the computer), with the same name and the \"More actions\" hint; if it still does not fit, the actions go down to the line below.", "Pelo menos 60 px entre a trilha e os botões. Quando não dá, \"Mais ações\" vira os três pontinhos (também no computador), com o mesmo nome e a dica \"Mais ações\"; se ainda não couber, as ações descem para a linha de baixo.")],
           [t("\"More actions\" options", "Opções de \"Mais ações\""), t("They open in a window in the style of the DS search (Dialog + Command): centred near the top on tablet and computer, a sheet at the foot of the screen, the whole width, on the phone. One row per action, with its icon; arrows move, Enter chooses, Esc or the X close, and the focus goes back to the button.", "Abrem numa janela no estilo da busca do DS (Dialog + Command): centralizada perto do alto no tablet e no computador, folha no pé da tela, na largura toda, no celular. Uma linha por ação, com o ícone; as setas andam, Enter escolhe, Esc ou o X fecham, e o foco volta para o botão.")],
           [t("Destructive (delete, erase)", "Destrutiva (excluir, apagar)"), t("In the window, last, after a line, in the error colour; confirmacao opens the confirmation before it runs.", "Na janela, por último, depois de uma linha, na cor de erro; confirmacao abre a confirmação antes de executar.")],
         ]}

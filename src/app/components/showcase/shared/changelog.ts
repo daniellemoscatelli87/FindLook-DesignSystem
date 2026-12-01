@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha com no máximo 3 níveis e 60 px até os botões do cabeçalho"),
+    desc: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"O breadcrumb não pode passar de 3 níveis; se houver mais, usar reticências. Ex.: … > Página 1 > Página 2 > Página 3. Se o breadcrumb chegar muito perto dos botões, o botão 'Ações' (Mais ações) vira o botão de três pontinhos para melhorar o espaçamento, também no desktop. Mesmo assim, o breadcrumb precisa ficar a pelo menos 60 px dos botões.\" Trilha: no máximo 3 níveis à vista (prop maximo, padrão 3, contando a página atual); os anteriores entram num \"…\" no começo, um botão \"Níveis anteriores\" com a dica que abre um menu com os níveis escondidos, na ordem. CabecalhoDaPagina: pelo menos 60 px entre a trilha e os botões; quando falta espaço, \"Mais ações\" vira só os três pontinhos (mesmo nome e a dica \"Mais ações\"), medido com ResizeObserver; se ainda faltar, as ações descem para a linha de baixo. Exemplo novo em Cabeçalho da página (trilha longa e duas ações) e regra na Trilha."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: o último nível da trilha é o título da página"),
     desc: pt("O último nível da trilha tem sempre o mesmo nome da tela: o CabecalhoDaPagina mostra o título da página, sem o destaque, no último nível (\"Painel › Peças da loja\" quando o título é \"Peças da loja\"), também no voltar do celular e do tablet. Exemplos atualizados; regra em Sobreposições › Trilha (breadcrumb) e › Cabeçalho da página."),
   },

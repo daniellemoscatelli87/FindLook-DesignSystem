@@ -11,7 +11,7 @@
     "secoesComMarcacaoAMao": 54,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 338,
+    "ancoras": 339,
     "propostas": 74
   },
   "componentes": [
@@ -1395,7 +1395,7 @@
         {
           "nome": "Breadcrumb",
           "tipo": "componente",
-          "linha": 8,
+          "linha": 10,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1403,7 +1403,7 @@
         {
           "nome": "BreadcrumbList",
           "tipo": "componente",
-          "linha": 12,
+          "linha": 14,
           "descricao": "",
           "props": [
             "className"
@@ -1413,7 +1413,7 @@
         {
           "nome": "BreadcrumbItem",
           "tipo": "componente",
-          "linha": 25,
+          "linha": 27,
           "descricao": "",
           "props": [
             "className"
@@ -1423,7 +1423,7 @@
         {
           "nome": "BreadcrumbLink",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 37,
           "descricao": "",
           "props": [
             "asChild",
@@ -1434,7 +1434,7 @@
         {
           "nome": "BreadcrumbPage",
           "tipo": "componente",
-          "linha": 53,
+          "linha": 55,
           "descricao": "",
           "props": [
             "className"
@@ -1444,7 +1444,7 @@
         {
           "nome": "BreadcrumbSeparator",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 68,
           "descricao": "",
           "props": [
             "children",
@@ -1455,7 +1455,7 @@
         {
           "nome": "BreadcrumbEllipsis",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 86,
           "descricao": "",
           "props": [
             "className"
@@ -1465,13 +1465,14 @@
         {
           "nome": "Trilha",
           "tipo": "componente",
-          "linha": 157,
+          "linha": 163,
           "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
           "props": [
             "itens",
             "modo",
             "componenteDeLink",
             "rotulo",
+            "maximo",
             "textos",
             "className"
           ],
@@ -1490,7 +1491,7 @@
           "ancora": "breadcrumb",
           "titulo": "Trilha de navegação (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29,
+          "linha": 32,
           "uso": "direto",
           "exports": [
             "Trilha"
@@ -9352,7 +9353,7 @@
           "ancora": "breadcrumb",
           "titulo": "Trilha de navegação (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29,
+          "linha": 32,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -14279,7 +14280,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 159,
+          "linha": 166,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14305,7 +14306,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 331,
+          "linha": 369,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14321,7 +14322,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 479,
+          "linha": 517,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14329,7 +14330,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 486,
+          "linha": 524,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14337,7 +14338,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 493,
+          "linha": 531,
           "descricao": "",
           "props": [
             "valor",
@@ -14350,7 +14351,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 522,
+          "linha": 560,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14365,7 +14366,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 560,
+          "linha": 598,
           "descricao": "",
           "props": [
             "titulo",
@@ -14458,7 +14459,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189,
+          "linha": 190,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14470,7 +14471,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195,
+          "linha": 196,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14482,7 +14483,19 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201,
+          "linha": 202,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDaPagina"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14494,7 +14507,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210,
+          "linha": 231,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14506,7 +14519,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216,
+          "linha": 237,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -20711,7 +20724,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189,
+          "linha": 190,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20723,7 +20736,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195,
+          "linha": 196,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20735,7 +20748,19 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201,
+          "linha": 202,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20747,7 +20772,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210,
+          "linha": 231,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -20759,7 +20784,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216,
+          "linha": 237,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -23308,7 +23333,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189
+          "linha": 190
         },
         {
           "pagina": "overlays",
@@ -23316,7 +23341,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195
+          "linha": 196
         },
         {
           "pagina": "overlays",
@@ -23324,7 +23349,15 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201
+          "linha": 202
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições (overlays)",
+          "ancora": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211
         },
         {
           "pagina": "overlays",
@@ -23332,7 +23365,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210
+          "linha": 231
         },
         {
           "pagina": "overlays",
@@ -23340,7 +23373,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216
+          "linha": 237
         }
       ],
       "usaComponentes": [],
@@ -28448,31 +28481,37 @@
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 189
+          "linha": 190
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 195
+          "linha": 196
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 201
+          "linha": 202
+        },
+        {
+          "id": "cabecalho-variacao-trilha-longa",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
+          "linha": 211
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 210
+          "linha": 231
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 216
+          "linha": 237
         },
         {
           "id": "mais-acoes",
@@ -28550,7 +28589,7 @@
           "id": "breadcrumb",
           "titulo": "Trilha de navegação (breadcrumb)",
           "arquivo": "src/app/components/showcase/shared/TrilhaDocs.tsx",
-          "linha": 29
+          "linha": 32
         }
       ]
     },
