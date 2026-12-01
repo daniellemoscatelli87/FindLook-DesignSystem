@@ -7,6 +7,8 @@ import { Button } from "../ui/button";
 import { ChipDeEstado } from "../ui/chip-de-estado";
 import { MapaCoropletico, LegendaDoMapa, BarrasHorizontais, corDoMapa, type FaixaDoMapa } from "../ui/graficos";
 import { CartaoDePecaDoPainel } from "../ui/cartao-de-peca-do-painel";
+import { CartaoSobreOMapa } from "../ui/cartao-sobre-o-mapa";
+import { SectionBlock } from "./shared/SectionBlock";
 import { MolduraDeCelular, CabecalhoDaConversa, Conversa, BalaoDaConversa, CampoDeMensagem, type FotoDoCampo } from "../ui/conversa";
 
 /*
@@ -70,7 +72,7 @@ export function SecaoMapaComFaixas() {
         titulo="Mapa com faixas fixas e números"
         quando="O MapaCoropletico do mapa de bairros da Visão geral: faixas fixas (0–25, 26–75…) com legenda em lista, o total de cada região numa pílula, o “+N” das empresas para conferir no vermelho da marca, a região escolhida pintada de preto, uma cor para quem está fora dos dados e, com zoom, os botões + e −, a pinça e o arrasto para escolher uma região pequena no celular."
         arquivo="ui/graficos.tsx"
-        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda, zoom, dicas)", "LegendaDoMapa", "corDoMapa"]}
+        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda, zoom, dicas, cartao)", "LegendaDoMapa (faixas ou pontas)", "corDoMapa"]}
       />
       <Card>
         <CardContent className="grid gap-6 p-6 md:grid-cols-[13rem_minmax(0,1fr)]">
@@ -117,7 +119,8 @@ export function SecaoMapaComFaixas() {
 // Ponto de cor numa lista: corDoMapa(n, 0, faixas)`}</ComoUsar>
       <Regras itens={[
         "Faixas fixas, até 5, da menor para a maior: cada uma num token --mapa-1 a --mapa-5 (do cinza ao rosa). Valor 0 em --mapa-vazio; fora de valores, a cor de semDado (padrão --mapa-vazio).",
-        "Pílula do número no card com borda --border-strong (na escolhida, grafite com o número claro); “+N” no vermelho da marca (--primary) com texto branco. As pílulas são decorativas: o número vai na dica de cada região e na lista equivalente.",
+        "Pílula do número no card com borda --border-strong (na escolhida, grafite com o número claro); “+N” no vermelho da marca (--primary) com texto branco; com texto vazio, só o “+N”. As pílulas são decorativas: o número vai na dica de cada região e na lista equivalente.",
+        "cartao: um CartaoSobreOMapa fixo no canto de cima, à esquerda (os botões de zoom ficam à direita). LegendaDoMapa sem faixas mostra a escala contínua entre duas pontas (pontas, padrão “Menos” e “Mais”).",
         "A escolhida é pintada de --mapa-escolhida (preto), com borda branca, e desenhada por último; a pílula dela fica grafite com borda branca e o número claro. O mapa aparece com um esmaecer; com “menos movimento”, aparece pronto.",
         "Zoom (zoom): botões + e − no canto do mapa (contorno, 44 px no toque, com a dica do nome), “Ver o mapa inteiro” quando aproximado, até 4×. Pinça com dois dedos; aproximado, um dedo arrasta o mapa (sem aproximação, o dedo rola a página). Um arrasto não escolhe região; o toque parado escolhe. Pílulas e linhas ficam do mesmo tamanho na tela. Os botões animam em 200 ms; com “menos movimento”, mudam na hora.",
       ]} />
@@ -126,6 +129,101 @@ export function SecaoMapaComFaixas() {
         donts={["Não use mais de 5 faixas.", "Não escreva o número direto sobre a cor da região: use a pílula, que garante o contraste."]}
       />
     </section>
+  );
+}
+
+/* ── Cartão sobre o mapa ── */
+
+export function SecaoCartaoSobreOMapa() {
+  const regioes = Array.from({ length: 9 }, (_, i) => {
+    const x = (i % 3) * 200, y = Math.floor(i / 3) * 140;
+    return { nome: `Região ${i + 1}`, d: `M${x + 6} ${y + 6}h188v128h-188z`, cx: x + 100, cy: y + 70 };
+  });
+  const dados: [string, number, number][] = [["Região 1", 12, 0], ["Região 2", 18, 0], ["Região 3", 60, 2], ["Região 4", 120, 0], ["Região 5", 340, 5], ["Região 6", 210, 1], ["Região 7", 9, 0], ["Região 8", 90, 3], ["Região 9", 40, 0]];
+  const lojas = new Map(dados.map(([n, v]) => [n, v]));
+  const novas = new Map(dados.map(([n, , c]) => [n, c]));
+  const totalNovas = dados.reduce((s, [, , c]) => s + c, 0);
+  const [conferir, setConferir] = React.useState(false);
+  return (
+    <SectionBlock
+      id="cartao-sobre-o-mapa"
+      titulo="Cartão sobre o mapa"
+      quando="Um cartão pequeno fixo no canto de cima do mapa, com um número em destaque e uma ação que muda o que o mapa mostra (por exemplo, “Conferir”: o mapa passa a mostrar só as empresas para conferir, e o cartão oferece voltar). Fica dentro do mapa, então não parece um card de navegação solto. Não use para o detalhe de uma região escolhida (Tooltip informacional) nem para textos longos ou formulários."
+      arquivo="ui/cartao-sobre-o-mapa.tsx · ui/graficos.tsx"
+      nomes={["CartaoSobreOMapa", "MapaCoropletico (cartao)", "LegendaDoMapa (pontas)"]}
+      api={`import { CartaoSobreOMapa } from "@/app/components/ui/cartao-sobre-o-mapa";
+
+<MapaCoropletico
+  …
+  valores={conferir ? empresasNovasPorBairro : lojasPorBairro}
+  faixas={conferir ? undefined : faixas}            // no modo conferir, a escala contínua (Menos → Mais)
+  etiquetas={(b) => conferir ? (novas(b) ? { texto: "", extra: \`+\${novas(b)}\` } : null) : …}
+  cantoDoCartao="inferior"   // o canto com menos regiões importantes
+  cartao={
+    <CartaoSobreOMapa titulo="Para conferir" numero="+46" ativo={conferir}
+      texto={conferir ? "O mapa mostra onde estão as 46 empresas." : "Empresas novas ainda não conferidas."}
+      acoes={conferir
+        ? <Button size="sm" variant="outline" onClick={() => setConferir(false)}>Ver todas as lojas</Button>
+        : <Button size="sm" onClick={() => setConferir(true)}>Conferir</Button>} />
+  }
+/>
+<LegendaDoMapa pontas={["Menos", "Mais"]} semValor="Sem empresas para conferir" />  // legenda do modo conferir`}
+      faca={[
+        "Uma ação que muda o mapa (Conferir) e, no modo dela, o caminho de volta (Ver todas as lojas).",
+        "O mesmo número no cartão e nas regiões: a pílula vermelha “+N”.",
+        "Troque a legenda junto com o modo (faixas fixas ↔ escala contínua).",
+      ]}
+      naoFaca={[
+        "Não ponha o cartão fora do mapa: solto na página, ele parece um card de navegação.",
+        "Não deixe o cartão em cima das regiões que a ação destaca: mude o canto (cantoDoCartao) ou encurte o texto no estado ativo.",
+        "Não use mais de duas ações nem textos longos: o cartão cobre parte do mapa.",
+      ]}
+    >
+      <Card>
+        <CardContent className="grid gap-6 p-6 md:grid-cols-[minmax(0,1fr)_13rem]">
+          <div className="mx-auto w-full max-w-md" data-demo="cartao-sobre-o-mapa">
+            <MapaCoropletico
+              viewBox="0 0 600 420"
+              regioes={regioes}
+              valores={conferir ? novas : lojas}
+              faixas={conferir ? undefined : FAIXAS}
+              mostrarLegenda={false}
+              etiquetas={(nome) => (conferir ? (novas.get(nome) ? { texto: "", extra: `+${novas.get(nome)}` } : null) : { texto: String(lojas.get(nome)), extra: novas.get(nome) ? `+${novas.get(nome)}` : undefined })}
+              rotulo={conferir ? "Mapa de exemplo mostrando as empresas para conferir em cada região." : "Mapa de exemplo com o total de lojas de cada região."}
+              rotuloDoValor={(_, nome) => (conferir ? `${novas.get(nome) ?? 0} para conferir` : `${lojas.get(nome)} lojas`)}
+              zoom
+              cantoDoCartao="inferior"
+              cartao={
+                <CartaoSobreOMapa
+                  titulo="Para conferir"
+                  numero={`+${totalNovas}`}
+                  ativo={conferir}
+                  texto={conferir ? `O mapa mostra onde estão as ${totalNovas} empresas.` : "Empresas novas ainda não conferidas."}
+                  acoes={conferir
+                    ? <Button size="sm" variant="outline" onClick={() => setConferir(false)}>Ver todas as lojas</Button>
+                    : <Button size="sm" onClick={() => setConferir(true)}>Conferir</Button>}
+                />
+              }
+            />
+          </div>
+          <div className="space-y-2">
+            <p className="m-0 text-body-sm font-semibold text-foreground">Como ler o mapa</p>
+            {conferir ? <LegendaDoMapa pontas={["Menos", "Mais"]} semValor="Sem empresas para conferir" /> : <LegendaDoMapa faixas={FAIXAS} />}
+            <p aria-live="polite" className="m-0 pt-2 text-label text-muted-foreground">{conferir ? "Modo conferir: só as empresas novas." : "Todas as lojas (números de exemplo)."}</p>
+          </div>
+        </CardContent>
+      </Card>
+      <dl className="m-0 grid gap-x-6 gap-y-4 rounded-lg border border-border p-4 text-body-sm sm:grid-cols-2 sm:p-6">
+        {[
+          ["Variações", "Com ou sem número; com uma ação (Conferir) ou duas (Ver todas as lojas e um link para a lista); dentro do MapaCoropletico (prop cartao, num canto da esquerda: cantoDoCartao \"superior\" ou \"inferior\", longe dos botões de zoom) ou solto num bloco com position relative. Escolha o canto com menos regiões importantes, para o cartão não esconder o resultado da ação."],
+          ["Estados", "Normal (branco, borda fina, sombra média) e ativo (o mapa está no modo da ação: fundo e borda da marca, bem leves). Entra com um esmaecer; com menos movimento, aparece pronto."],
+          ["Acessibilidade", "Região com o nome do título; o número também vai no texto; ações são Button do DS (44 px no toque). O mapa troca o aria-label junto com o modo, e a lista equivalente continua disponível."],
+          ["Medidas", "Até 240 px de largura (no celular, a largura do mapa menos os botões de zoom); texto de 12 px; espaços de 4 e 8 px."],
+        ].map(([t, d]) => (
+          <div key={t} className="min-w-0"><dt className="font-semibold text-foreground">{t}</dt><dd className="m-0 mt-1 leading-relaxed text-muted-foreground">{d}</dd></div>
+        ))}
+      </dl>
+    </SectionBlock>
   );
 }
 

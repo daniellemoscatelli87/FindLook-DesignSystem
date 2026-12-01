@@ -501,6 +501,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "data-tokens", label: "Tokens",    sectionId: "data" },
           { id: "grade-de-miniaturas", label: "Grade de miniaturas", sectionId: "data" },
           { id: "mapa-com-faixas", label: "Mapa com faixas e números", sectionId: "data" },
+          { id: "cartao-sobre-o-mapa", label: "Cartão sobre o mapa", sectionId: "data" },
           { id: "barras-horizontais-com-link", label: "Barras horizontais com link", sectionId: "data" },
         ],
       },

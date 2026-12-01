@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 169,
-    "componentesExportados": 542,
+    "arquivosDeComponentes": 170,
+    "componentesExportados": 543,
     "templatesEPadroesSoEmDemonstracao": 106,
     "secoesComMarcacaoAMao": 54,
     "tokens": 195,
     "paginas": 38,
-    "ancoras": 332,
-    "propostas": 73
+    "ancoras": 334,
+    "propostas": 74
   },
   "componentes": [
     {
@@ -1798,6 +1798,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 148,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
           "ancora": "toasts",
@@ -2043,7 +2055,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 241,
+          "linha": 339,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4002,7 +4014,33 @@
           "ancora": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 68,
+          "linha": 70,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardContent"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 148,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardContent"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "barras-horizontais-com-link",
+          "titulo": "Barras horizontais com link",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 236,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4172,7 +4210,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 183,
+          "linha": 281,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4966,10 +5004,52 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 183,
+          "linha": 281,
           "uso": "direto",
           "exports": [
             "CartaoDePecaDoPainel"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/cartao-sobre-o-mapa.tsx",
+      "nome": "cartao-sobre-o-mapa",
+      "quandoUsar": "CartaoSobreOMapa: um cartão pequeno e fixo sobre o mapa (no canto de cima, à esquerda), com um título, um número em destaque (\"+46\", na pílula vermelha da marca, o mesmo sinal do \"+N\" das regiões), um texto curto e uma ação que muda o que o mapa mostra (por exemplo, \"Conferir\": o mapa passa a mostrar só as empresas para conferir). Fica dentro do mapa, então não parece um card de navegação solto na página.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CartaoSobreOMapa",
+          "tipo": "componente",
+          "linha": 36,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "numero",
+            "texto",
+            "acoes",
+            "ativo",
+            "nivel",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CartaoSobreOMapaProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 148,
+          "uso": "direto",
+          "exports": [
+            "CartaoSobreOMapa"
           ]
         }
       ]
@@ -5210,6 +5290,18 @@
           ]
         },
         {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "mapa-com-faixas",
+          "titulo": "Mapa com faixas e números",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 70,
+          "uso": "direto",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "etiqueta-de-estado",
@@ -5239,7 +5331,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 183,
+          "linha": 281,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6151,7 +6243,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 241,
+          "linha": 339,
           "uso": "direto",
           "exports": [
             "MolduraDeCelular",
@@ -8986,10 +9078,22 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
-          "ancora": "mapa-com-faixas",
-          "titulo": "Mapa com faixas e números",
+          "ancora": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 68,
+          "linha": 148,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "barras-horizontais-com-link",
+          "titulo": "Barras horizontais com link",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 236,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9690,7 +9794,7 @@
           "ancora": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 183,
+          "linha": 281,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9702,7 +9806,7 @@
           "ancora": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 241,
+          "linha": 339,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9894,7 +9998,7 @@
         {
           "nome": "faixaDoMapa",
           "tipo": "utilitário",
-          "linha": 194,
+          "linha": 195,
           "descricao": "Faixa (0 a 4) de um valor: divide de 0 ao máximo em 5 partes iguais; -1 quando não há valor.",
           "props": [],
           "reexportaDe": null
@@ -9902,7 +10006,7 @@
         {
           "nome": "corDoMapa",
           "tipo": "utilitário",
-          "linha": 200,
+          "linha": 201,
           "descricao": "Cor de um valor: com `faixas`, a primeira faixa em que o valor cabe (a 1ª faixa no --mapa-1, a 5ª no --mapa-5; até 5 faixas); sem, as 5 partes iguais de 0 ao máximo. Sem valor (0), --mapa-vazio.",
           "props": [],
           "reexportaDe": null
@@ -9910,10 +10014,11 @@
         {
           "nome": "LegendaDoMapa",
           "tipo": "componente",
-          "linha": 210,
-          "descricao": "Legenda em lista das faixas fixas: um quadrado da cor e o texto de cada faixa. Use dentro ou fora do mapa.",
+          "linha": 215,
+          "descricao": "Legenda do mapa: em lista, com as faixas fixas (um quadrado da cor e o texto de cada faixa); sem `faixas`, a escala contínua das 5 cores entre duas pontas (`pontas`, padrão \"Menos\" e \"Mais\"), a mesma do mapa sem faixas.",
           "props": [
             "faixas",
+            "pontas",
             "semValor",
             "rotulo",
             "className"
@@ -9923,7 +10028,7 @@
         {
           "nome": "MapaCoropletico",
           "tipo": "componente",
-          "linha": 333,
+          "linha": 355,
           "descricao": "",
           "props": [
             "viewBox",
@@ -9943,6 +10048,8 @@
             "zoom",
             "dicas",
             "rotulosDoZoom",
+            "cartao",
+            "cantoDoCartao",
             "className"
           ],
           "reexportaDe": null
@@ -9974,13 +10081,38 @@
         {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
+          "ancora": "barras-horizontais-com-link",
+          "titulo": "Barras horizontais com link",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 236,
+          "uso": "direto",
+          "exports": [
+            "BarrasHorizontais"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
           "ancora": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 68,
+          "linha": 70,
           "uso": "direto",
           "exports": [
             "corDoMapa",
+            "LegendaDoMapa",
+            "MapaCoropletico"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 148,
+          "uso": "direto",
+          "exports": [
             "LegendaDoMapa",
             "MapaCoropletico"
           ]
@@ -26418,6 +26550,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-12-01-cartao-sobre-o-mapa.md",
+      "titulo": "Cartão sobre o mapa",
+      "status": "em revisão",
+      "componente": "CartaoSobreOMapa em src/app/components/ui/cartao-sobre-o-mapa.tsx · MapaCoropletico (prop cartao, etiqueta sem texto) e LegendaDoMapa (prop pontas, escala contínua) em src/app/components/ui/graficos.tsx"
+    },
+    {
       "arquivo": "propostas/2026-12-01-mapa-com-zoom.md",
       "titulo": "Mapa com zoom e região escolhida pintada de preto",
       "status": "em revisão",
@@ -27738,7 +27876,19 @@
           "id": "mapa-com-faixas",
           "titulo": "Mapa com faixas e números",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 68
+          "linha": 70
+        },
+        {
+          "id": "cartao-sobre-o-mapa",
+          "titulo": "Cartão sobre o mapa",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 148
+        },
+        {
+          "id": "barras-horizontais-com-link",
+          "titulo": "Barras horizontais com link",
+          "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
+          "linha": 236
         },
         {
           "id": "grade-de-miniaturas",
@@ -28628,13 +28778,13 @@
           "id": "cartao-de-peca-do-painel",
           "titulo": "Cartão de peça do painel",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 183
+          "linha": 281
         },
         {
           "id": "campo-de-mensagem-fotos",
           "titulo": "Campo de mensagem com fotos",
           "arquivo": "src/app/components/showcase/PecasDoPainelDocs.tsx",
-          "linha": 241
+          "linha": 339
         },
         {
           "id": "tabela-linha-atual",

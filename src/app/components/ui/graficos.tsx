@@ -185,7 +185,8 @@ type RegiaoDoMapa = { nome: string; d: string; cx?: number; cy?: number };
 /** Faixa fixa do mapa: até quanto vai e o texto da legenda ("26 – 75 lojas"). Use Infinity na última. */
 type FaixaDoMapa = { ate: number; rotulo: string };
 
-/** O número escrito sobre uma região: a pílula com o valor e, opcional, o "+N" no vermelho da marca ao lado. */
+/** O número escrito sobre uma região: a pílula com o valor e, opcional, o "+N" no vermelho da marca ao lado. Sem
+ *  `texto` (vazio), só o "+N" (por exemplo, num modo que mostra só o que há para conferir). */
 type EtiquetaDaRegiao = { texto: string; extra?: string };
 
 /** As 5 faixas do mapa (tokens --mapa-1 a --mapa-5, do cinza ao rosa conforme o valor sobe), sem valor em --mapa-vazio. */
@@ -206,8 +207,29 @@ export function corDoMapa(n: number, maximo: number, faixas?: FaixaDoMapa[]) {
   return ESCALA_DO_MAPA[faixaDoMapa(n, maximo)]!;
 }
 
-/** Legenda em lista das faixas fixas: um quadrado da cor e o texto de cada faixa. Use dentro ou fora do mapa. */
-function LegendaDoMapa({ faixas, semValor, rotulo = "Legenda do mapa", className }: { faixas: FaixaDoMapa[]; /** Item a mais, para a cor de quem não tem valor ("Sem lojas"). */ semValor?: string; rotulo?: string; className?: string }) {
+/**
+ * Legenda do mapa: em lista, com as faixas fixas (um quadrado da cor e o texto de cada faixa); sem `faixas`, a escala
+ * contínua das 5 cores entre duas pontas (`pontas`, padrão "Menos" e "Mais"), a mesma do mapa sem faixas. Use dentro
+ * ou fora do mapa.
+ */
+function LegendaDoMapa({ faixas, pontas = ["Menos", "Mais"], semValor, rotulo = "Legenda do mapa", className }: { faixas?: FaixaDoMapa[]; /** Textos das pontas da escala contínua (sem `faixas`). */ pontas?: [string, string]; /** Item a mais, para a cor de quem não tem valor ("Sem lojas"). */ semValor?: string; rotulo?: string; className?: string }) {
+  if (!faixas?.length) {
+    return (
+      <div role="group" aria-label={rotulo} data-slot="legenda-do-mapa" data-continua="" className={cn("grid gap-2", className)}>
+        <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-foreground">
+          <span className="whitespace-nowrap">{pontas[0]}</span>
+          <span aria-hidden className="flex gap-1">{ESCALA_DO_MAPA.map((c) => <span key={c} className="h-3 w-6 rounded-sm" style={{ background: c }} />)}</span>
+          <span className="whitespace-nowrap">{pontas[1]}</span>
+        </p>
+        {semValor && (
+          <p className="m-0 flex items-center gap-2.5 text-body-sm text-foreground">
+            <span aria-hidden className="h-4 w-6 shrink-0 rounded-sm border border-[var(--mapa-borda)]" style={{ background: "var(--mapa-vazio)" }} />
+            {semValor}
+          </p>
+        )}
+      </div>
+    );
+  }
   return (
     <ul aria-label={rotulo} data-slot="legenda-do-mapa" className={cn("m-0 list-none space-y-1.5 p-0", className)}>
       {faixas.slice(0, ESCALA_DO_MAPA.length).map((f, i) => (
@@ -348,6 +370,8 @@ function MapaCoropletico({
   zoom = false,
   dicas = true,
   rotulosDoZoom,
+  cartao,
+  cantoDoCartao = "superior",
   className,
 }: {
   viewBox: string;
@@ -383,6 +407,11 @@ function MapaCoropletico({
   /** Mostra a dica de cada região (padrão: sim). Desligue enquanto um cartão do mapa estiver aberto (um balão por vez). */
   dicas?: boolean;
   rotulosDoZoom?: { grupo?: string; aproximar?: string; afastar?: string; inteiro?: string };
+  /** Um CartaoSobreOMapa (ou outro cartão pequeno) fixo num canto da esquerda, sobre o mapa. */
+  cartao?: React.ReactNode;
+  /** Canto do cartão: "superior" (padrão) ou "inferior", à esquerda. Escolha o canto onde o mapa tem menos regiões
+   *  importantes (os botões de zoom ficam no canto de cima, à direita). */
+  cantoDoCartao?: "superior" | "inferior";
   className?: string;
 }) {
   const z = useZoomDoMapa(viewBox, zoom);
@@ -434,17 +463,22 @@ function MapaCoropletico({
               const e = etiquetas(r.nome, valores.get(r.nome) ?? 0);
               if (!e) return null;
               const ativa = escolhida === r.nome;
-              const largura = (e.texto.length * 19 + 22) * k;
+              const largura = e.texto ? (e.texto.length * 19 + 22) * k : 0;
               const larguraExtra = e.extra ? (e.extra.length * 17 + 20) * k : 0;
-              const x0 = r.cx - (largura + (larguraExtra ? larguraExtra + 4 * k : 0)) / 2;
+              const x0 = r.cx - (largura + (larguraExtra ? larguraExtra + (largura ? 4 * k : 0) : 0)) / 2;
+              const xExtra = x0 + largura + (largura ? 4 * k : 0);
               return (
                 <g key={`e-${r.nome}`} data-etiqueta={r.nome} data-extra={e.extra || undefined}>
-                  <rect x={x0} y={r.cy - 20 * k} width={largura} height={40 * k} rx={20 * k} fill={ativa ? "var(--foreground)" : "var(--card)"} stroke={ativa ? "var(--card)" : "var(--border-strong)"} strokeWidth={2 * k} />
-                  <text x={x0 + largura / 2} y={r.cy + k} fontSize={30 * k} fill={ativa ? "var(--background)" : "var(--foreground)"}>{e.texto}</text>
+                  {e.texto && (
+                    <>
+                      <rect x={x0} y={r.cy - 20 * k} width={largura} height={40 * k} rx={20 * k} fill={ativa ? "var(--foreground)" : "var(--card)"} stroke={ativa ? "var(--card)" : "var(--border-strong)"} strokeWidth={2 * k} />
+                      <text x={x0 + largura / 2} y={r.cy + k} fontSize={30 * k} fill={ativa ? "var(--background)" : "var(--foreground)"}>{e.texto}</text>
+                    </>
+                  )}
                   {e.extra && (
                     <>
-                      <rect x={x0 + largura + 4 * k} y={r.cy - 18 * k} width={larguraExtra} height={36 * k} rx={18 * k} fill="var(--primary)" stroke="var(--card)" strokeWidth={2 * k} />
-                      <text x={x0 + largura + 4 * k + larguraExtra / 2} y={r.cy + k} fontSize={26 * k} fill="var(--primary-foreground)">{e.extra}</text>
+                      <rect x={xExtra} y={r.cy - 18 * k} width={larguraExtra} height={36 * k} rx={18 * k} fill="var(--primary)" stroke={ativa ? "var(--foreground)" : "var(--card)"} strokeWidth={2 * k} />
+                      <text x={xExtra + larguraExtra / 2} y={r.cy + k} fontSize={26 * k} fill="var(--primary-foreground)">{e.extra}</text>
                     </>
                   )}
                 </g>
@@ -466,6 +500,7 @@ function MapaCoropletico({
           );
         })}
       </svg>
+      {cartao && <div data-cartao-do-mapa="" data-canto={cantoDoCartao} className={cn("pointer-events-none absolute left-2 z-10 flex max-w-full", cantoDoCartao === "inferior" ? "bottom-2" : "top-2")}>{cartao}</div>}
       {zoom && (
         <div role="group" aria-label={rz.grupo} data-zoom-do-mapa="" className="absolute right-2 top-2 flex flex-col gap-2">
           <Dica texto={rz.aproximar} lado="left" abrirNoToque={false}>

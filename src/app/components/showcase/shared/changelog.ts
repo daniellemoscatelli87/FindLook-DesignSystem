@@ -17,7 +17,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dez 2026", kind: "Updated", title: pt("Mapa com zoom e região escolhida pintada de preto"),
+    date: "Dec 2026", kind: "New", title: pt("Cartão sobre o mapa e legenda contínua"),
+    desc: pt("Correções da dona do produto no mapa de bairros da FindLook (01/12/2026): \"'Para conferir': como card separado fora do mapa, parece clicável. Transformar num card sobre o mapa, como um pequeno modal em cima do mapa, com os mesmos dados de antes e um botão 'Conferir'; ao tocar em 'Conferir', o mapa fica preenchido com as X lojas novas.\" Novo CartaoSobreOMapa (ui/cartao-sobre-o-mapa.tsx): cartão pequeno fixo no canto de cima do mapa, com título, o número na pílula vermelha \"+N\" (o mesmo sinal das regiões), texto curto e até duas ações; estado ativo (fundo e borda da marca, bem leves) quando o mapa está no modo da ação. MapaCoropletico ganha cartao e cantoDoCartao (superior ou inferior, à esquerda, longe dos botões de zoom) e a etiqueta com texto vazio (só o \"+N\"); LegendaDoMapa sem faixas mostra a escala contínua entre duas pontas (pontas, padrão Menos e Mais). Documentado em Exibição de dados › Cartão sobre o mapa, com o exemplo do modo Conferir."),
+    page: "data", anchor: "cartao-sobre-o-mapa",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa com zoom e região escolhida pintada de preto"),
     desc: pt("Correções da dona do produto no mapa de bairros da FindLook (30/11/2026): \"No desktop: deixar o tooltip abrindo em cima do mapa mesmo, porém o local selecionado fica pintado de preto pra destacar mais (hoje ele só fica com uma borda preta)\" e \"Permitir zoom no mapa para viabilizar a seleção de um bairro.\" MapaCoropletico: a região escolhida passa a ser pintada de --mapa-escolhida (preto), com borda branca e a pílula do número grafite com borda branca. Prop nova zoom: botões + e − no canto do mapa (Button de contorno, 44 px no toque, com a Dica do nome), \"Ver o mapa inteiro\" quando aproximado, até 4×, pinça com dois dedos e arrasto com um dedo quando aproximado (sem aproximação, o dedo rola a página); um arrasto não escolhe região e fecha a dica curta; pílulas e linhas ficam do mesmo tamanho na tela; os botões animam em 200 ms e, com menos movimento, mudam na hora. Prop nova dicas (um balão por vez: desligue a dica curta enquanto o cartão do bairro está aberto). TooltipInformacional (nos dois DS): acompanhar (o cartão segue a área enquanto o mapa aproxima ou arrasta) e manterAbertoEm (tocar no mapa para mover ou dar zoom não fecha o cartão); a documentação do mapa volta a dizer que o cartão abre por cima do mapa, preso à área."),
     page: "data", anchor: "mapa-com-faixas",
   },
