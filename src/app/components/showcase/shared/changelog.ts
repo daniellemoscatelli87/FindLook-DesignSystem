@@ -25,13 +25,8 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dec 2026", kind: "Updated", title: pt("Hero: a seção seguinte sobe e gruda abaixo do cabeçalho"),
-    desc: pt("No celular e no tablet, a seção seguinte sobe por cima do hero parado e gruda logo abaixo do cabeçalho, com os cantos arredondados. Saiba mais leva até lá num movimento só."),
-    page: "navegacao-landing", anchor: "nav-hero-aba",
-  },
-  {
-    date: "Dec 2026", kind: "Updated", title: pt("Aba Saiba mais: na dobra, com a seção seguinte"),
-    desc: pt("No celular e no tablet, o hero deixa 96 px no fim da primeira tela: a aba e o título da seção seguinte aparecem na dobra."),
+    date: "Dec 2026", kind: "Updated", title: pt("Hero com Saiba mais: dois estados no celular"),
+    desc: pt("Na dobra, só a aba e a borda do cartão. Saiba mais faz o cartão subir num movimento só e grudar 8 px abaixo do cabeçalho; tocar de novo, ou puxar para baixo no começo, devolve o hero."),
     page: "navegacao-landing", anchor: "nav-hero-aba",
   },
   {
