@@ -338,7 +338,7 @@ function DataNaJanela() {
             <label htmlFor="data-na-janela" className="text-body-sm font-semibold text-foreground">{t("Date", "Data")}</label>
             <Popover open={escolhendo} onOpenChange={setEscolhendo}>
               <PopoverTrigger asChild>
-                <Button id="data-na-janela" variant="outline" className="w-full justify-start font-normal" data-testid="campo-data">
+                <Button id="data-na-janela" variant="outline" className="w-full justify-start border-(length:--input-borda-largura) border-input-borda font-normal dark:border-input-borda" data-testid="campo-data">
                   <CalendarDays aria-hidden />{data ? fmt(data) : t("Choose a date", "Escolha uma data")}
                 </Button>
               </PopoverTrigger>

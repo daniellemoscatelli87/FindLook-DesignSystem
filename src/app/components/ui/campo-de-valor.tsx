@@ -66,7 +66,7 @@ export function CampoDeValor({ rotulo, valor, onChange, ajuda, erro, opcional = 
           }}
           onBlur={() => { editando.current = false; setTexto(centavosParaTexto(textoParaCentavos(texto))); }}
           className={cn(
-            "h-11 w-full rounded-md border border-input bg-input-background pl-10 pr-3 text-[0.9375rem] tabular-nums text-foreground outline-none transition-[color,box-shadow] placeholder:text-muted-foreground",
+            "h-11 w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background pl-10 pr-3 text-[0.9375rem] tabular-nums text-foreground outline-none transition-[color,box-shadow] placeholder:text-muted-foreground",
             "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
             "aria-invalid:border-destructive aria-invalid:ring-destructive/20",
           )}

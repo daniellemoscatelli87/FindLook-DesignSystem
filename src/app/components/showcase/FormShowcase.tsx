@@ -651,7 +651,7 @@ const [confirmacao, setConfirmacao] = useState("");
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   placeholder={t("Search anything...", "Busque qualquer coisa...")}
-                  className="w-full bg-card border border-border text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
+                  className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <kbd className="hidden sm:inline-flex items-center px-1 py-1 rounded-sm bg-muted text-muted-foreground text-caption font-medium border border-border">⌘K</kbd>
@@ -694,7 +694,9 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
   {
     group: t("Input & Form", "Input e formulário"),
     tokens: [
-      { name: "--input",            description: t("Outline of fields, outline buttons and chips (at least 3:1)", "Contorno de campos, botões de contorno e chips (pelo menos 3:1)"), light: "var(--graphite-400)",         dark: "var(--graphite-500)", isColor: true },
+      { name: "--input",            description: t("Contorno de botões de contorno, chips, alternadores e do interruptor desligado (pelo menos 3:1; os campos usam o --input-borda)", "Contorno de botões de contorno, chips, alternadores e do interruptor desligado (pelo menos 3:1; os campos usam o --input-borda)"), light: "var(--graphite-400)",         dark: "var(--graphite-500)", isColor: true },
+      { name: "--input-borda",      description: t("Borda de todos os campos (texto, seleção, opção, caixa de marcar…): cinza suave, 1,21:1 no branco", "Borda de todos os campos (texto, seleção, opção, caixa de marcar…): cinza suave, 1,21:1 no branco"), light: "var(--graphite-100)", dark: "var(--graphite-800)", isColor: true },
+      { name: "--input-borda-largura", description: t("Largura da borda dos campos", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(25,25,28,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(25,25,28,0.60)", isColor: true },
       { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)", isColor: true },
