@@ -276,6 +276,16 @@ function dividirNivelZero(txt) {
 }
 
 /* Texto em português de um valor de atributo: "x", {"x"}, {t("en", "pt")}. */
+/** O texto em inglês de um t("en", "pt") (para a busca do site no modo em inglês); texto fixo vale para os dois. */
+function textoEn(expr) {
+  if (!expr) return null;
+  const e = expr.trim();
+  let m = e.match(/^"([^"]*)"$/) || e.match(/^\{\s*"([^"]*)"\s*\}$/);
+  if (m) return m[1];
+  m = e.match(/^\{\s*t\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\)\s*\}$/);
+  if (m) return m[1];
+  return null;
+}
 function textoPt(expr) {
   if (!expr) return null;
   const e = expr.trim();
@@ -715,13 +725,17 @@ for (const [arquivo, f] of Object.entries(fontes)) {
     // Título: item do menu; senão o title da própria tag; senão o SectionHeader/h2/h3 logo no começo.
     const inicioDoCorpo = s.slice(a.fimAbertura + 1, Math.min(a.fim, a.fimAbertura + 1600));
     let titulo = itemDoMenu[a.id]?.rotulo || textoPt(atributo(a.tag, "title")) || textoPt(atributo(a.tag, "titulo"));
+    let tituloEn = itemDoMenu[a.id] ? null : textoEn(atributo(a.tag, "title")) || textoEn(atributo(a.tag, "titulo"));
     if (!titulo) {
       const sh = inicioDoCorpo.match(/<(SectionHeader|TemplateLabel|PageHeader|Titulo\w*)\s[\s\S]*?(\/>|>)/);
-      if (sh) titulo = textoPt(atributo(sh[0], "title")) || textoPt(atributo(sh[0], "label")) || textoPt(atributo(sh[0], "titulo"));
+      if (sh) {
+        titulo = textoPt(atributo(sh[0], "title")) || textoPt(atributo(sh[0], "label")) || textoPt(atributo(sh[0], "titulo"));
+        tituloEn = textoEn(atributo(sh[0], "title")) || textoEn(atributo(sh[0], "label")) || textoEn(atributo(sh[0], "titulo"));
+      }
     }
     if (!titulo) {
       const h = inicioDoCorpo.match(/<h[234][^>]*>\s*([^<{]+?)\s*</) || inicioDoCorpo.match(/<h[234][^>]*>\s*\{\s*t\(\s*"[^"]*"\s*,\s*"([^"]*)"\s*\)\s*\}/);
-      if (h) titulo = h[1].trim();
+      if (h) { titulo = h[1].trim(); const he = inicioDoCorpo.match(/<h[234][^>]*>\s*\{\s*t\(\s*"([^"]*)"\s*,/); tituloEn = he ? he[1].trim() : null; }
     }
     // Página: menu; senão a parte do arquivo (FeedbackShowcase parte="rotulos"); senão a página do arquivo.
     let pagina = itemDoMenu[a.id]?.pagina || null;
@@ -733,7 +747,7 @@ for (const [arquivo, f] of Object.entries(fontes)) {
         pagina = (opcoes.find((o) => o.parte === parte) || opcoes[0]).pagina;
       } else if (opcoes.length) pagina = opcoes[0].pagina;
     }
-    ancoras.push({ id: a.id, arquivo, pagina, titulo: titulo || null, inicio: a.inicio, fim: a.fim, linha: linhaDe(s, a.inicio) });
+    ancoras.push({ id: a.id, arquivo, pagina, titulo: titulo || null, tituloEn: tituloEn && tituloEn !== titulo ? tituloEn : null, inicio: a.inicio, fim: a.fim, linha: linhaDe(s, a.inicio) });
   }
 }
 // Uma âncora aparece uma vez (a primeira, na ordem dos arquivos).
@@ -1059,7 +1073,7 @@ const json = {
     id: p.id,
     rotulo: p.rotulo,
     grupo: p.grupo,
-    ancoras: ancorasUnicas.filter((a) => a.pagina === p.id).sort(ordenarAncoras).map((a) => ({ id: a.id, titulo: a.titulo, arquivo: a.arquivo, linha: a.linha })),
+    ancoras: ancorasUnicas.filter((a) => a.pagina === p.id).sort(ordenarAncoras).map((a) => ({ id: a.id, titulo: a.titulo, ...(a.tituloEn ? { tituloEn: a.tituloEn } : {}), arquivo: a.arquivo, linha: a.linha })),
   })),
 };
 
