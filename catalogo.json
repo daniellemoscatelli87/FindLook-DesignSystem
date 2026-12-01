@@ -12,7 +12,7 @@
     "tokens": 195,
     "paginas": 38,
     "ancoras": 331,
-    "propostas": 70
+    "propostas": 71
   },
   "componentes": [
     {
@@ -1320,7 +1320,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -1958,7 +1958,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4268,7 +4268,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 56,
           "descricao": "",
           "props": [
             "nome",
@@ -9424,7 +9424,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212,
+          "linha": 227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -24110,7 +24110,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 212,
+      "linha": 227,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -26285,6 +26285,12 @@
       "componente": null
     },
     {
+      "arquivo": "propostas/2026-11-30-card-de-depoimento-borda-e-altura.md",
+      "titulo": "Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas",
+      "status": "decisão da dona do produto (30/11/2026): \"Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar.\" Depois, ela confirmou a posição das aspas: \"É canto superior esquerdo\". Correção de 01/12/2026: \"Vamos deixar o cargo da pessoa em 2 linhas com reticências aplicado, porém não tem necessidade de mostrar um tooltip com o cargo completo.\"",
+      "componente": "CardDeDepoimento em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento no bloco @ds-css-puro do theme.css (igual nos dois DS)."
+    },
+    {
       "arquivo": "propostas/2026-11-30-card-de-resultado.md",
       "titulo": "Card de resultado e resumo de resultado",
       "status": "aprovada (dona do produto, 30/11/2026: \"Modelo A\" do modelo `resumo/opcoes-resumo.png`)",
@@ -28263,7 +28269,7 @@
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 212
+          "linha": 227
         }
       ]
     },
