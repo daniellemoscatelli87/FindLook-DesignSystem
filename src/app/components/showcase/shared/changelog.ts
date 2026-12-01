@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Alertas: o texto na cor do tom, o mesmo peso em todos"),
+    desc: pt("Pedidos da dona do produto (01/12/2026), nos dois DS. Primeiro: \"Veja se esse tipo de notificação de campo obrigatório está padronizado no Design System, porque se não me engano o texto deveria ser vermelho, e aqui aparece em preto.\" Depois: \"Se a mensagem de feedback vem do componente de alerta, então temos que mudar o componente de alerta para que a cor do texto desse componente seja de acordo com a cor do componente. Para vermelho, o texto tem que ser vermelho; para verde, texto verde e assim por diante. Se o texto não é negrito, não podemos ter caixas com negrito e caixas sem negrito.\" No Alert e no AlertaComAcao, o título e a descrição ficam na cor de texto do tom (--error-text, --warning-text, --info-text, --success-text); o alerta neutro continua com --foreground e --muted-foreground. Todo texto de alerta fica em peso regular, com ou sem título (o título era negrito). Contraste medido no fundo de cada alerta: erro 5,7/7,5, aviso 4,5/8,0, informação 5,1/6,2, sucesso 5,1/6,2 (claro/escuro). Novas seções \"Cor e peso do texto\" e \"Erro no formulário\" em Feedback › Alertas."),
+    page: "feedback", anchor: "cor-do-texto-do-alerta",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
     desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
     page: "catalogo",

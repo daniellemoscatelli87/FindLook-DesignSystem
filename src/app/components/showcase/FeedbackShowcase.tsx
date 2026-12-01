@@ -11,7 +11,7 @@ import {
 import { Search, Heart, CalendarCheck, MessageCircle, Camera, Ruler, TrendingUp } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
-import { DoDont } from "./shared/Guidance";
+import { DataTable, DoDont } from "./shared/Guidance";
 import { AbasComContador } from "@/app/components/ui/painel-produtos";
 import { BannerPromocional } from "@/app/components/ui/painel-cabecalho";
 import { ItemDeAtividade, ItemDeAcao, ListaDeTendencias } from "@/app/components/ui/painel-dados";
@@ -61,25 +61,25 @@ const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: 
     icon: CheckCircle2, title: { en: "Changes saved", pt: "Alterações salvas" },
     msg: { en: "Your configuration has been updated successfully.", pt: "Sua configuração foi atualizada com sucesso." },
     bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
-    border: "border-success/20", iconColor: "text-success", titleColor: "text-foreground",
+    border: "border-success/20", iconColor: "text-success", titleColor: "text-success-text",
   },
   info: {
     icon: Info, title: { en: "New features available", pt: "Novos recursos disponíveis" },
     msg: { en: "We've shipped several improvements to the dashboard.", pt: "Lançamos várias melhorias no painel." },
     bg: "bg-[var(--info-muted,rgba(29,78,216,0.07))]",
-    border: "border-info/20", iconColor: "text-info", titleColor: "text-foreground",
+    border: "border-info/20", iconColor: "text-info", titleColor: "text-info-text",
   },
   warning: {
     icon: AlertCircle, title: { en: "Subscription expiring", pt: "Assinatura prestes a expirar" },
     msg: { en: "Your plan renews in 3 days. Update billing to avoid interruptions.", pt: "Seu plano renova em 3 dias. Atualize o pagamento para evitar interrupções." },
     bg: "bg-[var(--warning-muted,rgba(180,83,9,0.07))]",
-    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-foreground",
+    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-warning-text",
   },
   error: {
     icon: XCircle, title: { en: "Photo not sent", pt: "Não foi possível enviar a foto" },
     msg: { en: "Check your connection and try again.", pt: "Verifique sua conexão e tente de novo." },
     bg: "bg-[var(--error-muted,rgba(140,27,27,0.07))]",
-    border: "border-primary/20", iconColor: "text-primary", titleColor: "text-foreground",
+    border: "border-primary/20", iconColor: "text-primary", titleColor: "text-error-text",
   },
 };
 
@@ -347,7 +347,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor da mensagem principal (o vermelho de erro no alerta de erro), centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.
+              Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor do tom do alerta, centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.
             </p>
             <div className="space-y-3">
               <UiAlert variant="error"><XCircle aria-hidden /><AlertDescription>E-mail ou senha incorretos. Confira e tente de novo.</AlertDescription></UiAlert>
@@ -357,11 +357,29 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title="Cor e peso do texto">
+          <div id="cor-do-texto-do-alerta" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O peso é o mesmo em todos os alertas: regular, com ou sem título; o título só é um pouco maior (15 px contra 14 px). Só um &lt;strong&gt; dentro do texto ganha destaque.
+            </p>
+            <DataTable
+              head={["Tom", "Claro", "Escuro"]}
+              rows={[["Erro", "5,7:1", "7,5:1"], ["Aviso", "4,5:1", "8,0:1"], ["Informação", "5,1:1", "6,2:1"], ["Sucesso", "5,1:1", "6,2:1"]]}
+            />
+            <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Contraste do texto no fundo de cada alerta, medido no navegador.</p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Escreva o texto do alerta na cor do tom (o componente já faz).", "Mantenha o mesmo peso em todos os alertas: regular."]}
+            donts={["Escrever o texto de um alerta colorido em preto ou cinza.", "Misturar alertas com título em negrito e alertas sem negrito."]}
+          />
+        </SubSection>
+
         <SubSection title="Erro no formulário">
           <div id="erro-no-formulario" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom="erro": o X no círculo) perto do botão de envio. No erro, a mensagem principal fica em --error-text, o mesmo rosa de erro da MensagemDeErro do campo, para o erro ter sempre o texto na cor de erro. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.
+              Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom="erro": o X no círculo) perto do botão de envio. Como em todo alerta, o texto fica na cor do tom: --error-text, a mesma cor de erro da MensagemDeErro do campo. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.
             </p>
             <div className="space-y-3">
               <UiAlert tom="erro"><AlertDescription>Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.</AlertDescription></UiAlert>
