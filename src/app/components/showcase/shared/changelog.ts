@@ -25,6 +25,17 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Etapas (Stepper): quatro modelos novos"),
+    desc: pt("Trilha com ícones, barra de progresso, lista lateral com resumo e acordeão: os mesmos estados e controles, para escolher pelo espaço."),
+    page: "stepper", anchor: "stepper-modelos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper) padronizado e documentado"),
+    desc: pt("Etapas com a mesma largura, todos os estados explicados, Voltar e Continuar juntos à direita e presos em formulários longos, e responsividade definida."),
+    detalhes: pt('Stepper (ui/stepper.tsx, o mesmo arquivo nos dois DS): etapas com a mesma largura (grade de colunas iguais; a medida usa a etapa mais larga vezes o número de etapas); novos estado "precisa de atenção" (comAtencao, marcador âmbar com "!") e props variante ("abas" | "icones" | "barra" | "vertical"), icone e resumo em StepperEtapa; novo StepperAcordeao. MolduraDoCadastro ganhou variante, comAtencao e tituloDaLista (vertical: coluna de 18rem presa no topo a partir de 56rem; abaixo, barra de progresso). BarraDaEtapa: Voltar (secundário) e Continuar (principal) juntos à direita a partir de 30rem; no celular dividem a linha com a mesma largura; presa ao pé com sombra quando o formulário é mais alto que a tela (data-presa, observando a área que rola) e com a área segura do celular. Marcador da próxima no escuro com --muted-foreground. API antiga mantida. Página Etapas (Stepper) refeita: demonstração, estados, Voltar e Continuar, responsividade, quatro modelos e área de conteúdo.'),
+    page: "stepper", anchor: "stepper-estados",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
     desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
   },
@@ -862,7 +873,7 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "Updated", title: pt("Etapas: visual do protótipo"),
     desc: pt("As etapas ganharam o visual do protótipo, com números e a etapa atual sublinhada."),
     detalhes: pt("O Stepper passou a usar o visual do protótipo do produto (v8.87): abas numeradas (01, 02…), atual em círculo na primária com sublinhado de 3 px, concluídas em grafite escuro e futuras em cinza claro. No celular continua compacto, com “Etapa X de N”."),
-    page: "stepper", anchor: "stepper-anatomy",
+    page: "stepper", anchor: "stepper-estados",
   },
   {
     date: "Nov 2026", kind: "New", title: pt("Etapas"),

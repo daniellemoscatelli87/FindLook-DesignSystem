@@ -4,7 +4,7 @@ import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, Store, X, XCircle } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
-import { Stepper, type StepperEtapa } from "./stepper";
+import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Campo, MensagemDeErro, GradeDeCampos, ResumoDeErros, type CampoProps, type ErroDoResumo } from "./campo";
@@ -19,7 +19,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro na página do lojista).
  *
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
- * - MolduraDoCadastro: card com o Stepper do design system no topo.
+ * - MolduraDoCadastro: card com o Stepper do design system no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
  * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   resumo dos erros (2 ou mais), formulário, coluna lateral e a barra de ações presa ao pé.
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.
@@ -31,7 +31,8 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  *   baixo do formulário. O formulário é sempre a coluna principal; a lateral tem de 15rem a 18rem.
  * - LateralDaEtapa: ícone na base (IconeComBase, tom marca), título, explicação e um destaque num Alerta do design system
  *   (info; aviso usa o Alerta de aviso).
- * - BarraDaEtapa: Voltar e Continuar (com estado "carregando").
+ * - BarraDaEtapa: Voltar (secundário) e Continuar (principal), juntos no canto inferior direito, com estado
+ *   "carregando"; presa ao pé da tela (respeitando a área segura do celular) quando o formulário é mais alto que a tela.
  * - ListaDeRevisao, BlocoDeRevisao e LinhaDeDado: o resumo da etapa Revisão, em blocos que abrem e fecham,
  *   com Editar para voltar à etapa.
  *
@@ -192,17 +193,47 @@ type MolduraDoCadastroProps = {
   etapas: StepperEtapa[];
   atual: number;
   concluidas?: number[];
+  /** Etapas feitas com algo a corrigir (marcador âmbar com aviso). */
+  comAtencao?: number[];
   onIrPara?: (indice: number) => void;
   rotulo?: string;
+  /**
+   * Desenho do Stepper (padrão "abas"). "vertical": a lista de etapas fica numa coluna à esquerda, presa no topo ao
+   * rolar, quando o cadastro tem 56rem (896 px) ou mais; abaixo disso, vira a barra de progresso no topo.
+   */
+  variante?: StepperVariante;
+  /** Título curto acima da lista vertical (por exemplo, "Cadastro"). */
+  tituloDaLista?: string;
   children: React.ReactNode;
   className?: string;
 };
 
-function MolduraDoCadastro({ etapas, atual, concluidas, onIrPara, rotulo = "Etapas do cadastro da loja", children, className }: MolduraDoCadastroProps) {
+function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, onIrPara, rotulo = "Etapas do cadastro da loja", variante = "abas", tituloDaLista, children, className }: MolduraDoCadastroProps) {
+  const comuns = { etapas, atual, concluidas, comAtencao, onIrPara, rotulo };
+  if (variante === "vertical") {
+    return (
+      <div data-slot="moldura-do-cadastro" data-variante="vertical" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+        <div className="@min-[56rem]/moldura:grid @min-[56rem]/moldura:grid-cols-[18rem_minmax(0,1fr)]">
+          <div data-slot="lista-de-etapas" className="hidden border-r border-border p-6 @min-[56rem]/moldura:block">
+            <div className="sticky top-6">
+              {tituloDaLista && <p className="mb-4 px-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{tituloDaLista}</p>}
+              <Stepper {...comuns} variante="vertical" />
+            </div>
+          </div>
+          <div className="min-w-0">
+            <div className="px-4 pt-5 @min-[40rem]/moldura:px-7 @min-[40rem]/moldura:pt-8 @min-[56rem]/moldura:hidden">
+              <Stepper {...comuns} variante="barra" />
+            </div>
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
-    <div data-slot="moldura-do-cadastro" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
-      <div className="px-4 pt-5 @min-[40rem]/moldura:px-7 @min-[40rem]/moldura:pt-4">
-        <Stepper etapas={etapas} atual={atual} concluidas={concluidas} onIrPara={onIrPara} rotulo={rotulo} />
+    <div data-slot="moldura-do-cadastro" data-variante={variante} className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+      <div className={cn("px-4 pt-5 @min-[40rem]/moldura:px-7", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
+        <Stepper {...comuns} variante={variante} />
       </div>
       {children}
     </div>
@@ -276,29 +307,61 @@ type BarraDaEtapaProps = {
 };
 
 function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carregando = false, textoCarregando = "Salvando…", desativado = false, descricaoDoContinuar, children, className }: BarraDaEtapaProps) {
-  // Os dois botões dividem a linha quando cabem; quando não cabem (rótulo longo no celular), cada um ocupa a largura
-  // toda e o principal fica em cima (nunca passam da borda nem ficam com larguras diferentes).
-  const botao = "flex-[1_1_auto] @min-[40rem]/etapa:min-w-40 @min-[40rem]/etapa:flex-none";
+  // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal).
+  // Em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha; quando não cabem (rótulo longo), cada um ocupa a largura toda e o principal fica em
+  // cima (nunca passam da borda nem ficam com larguras diferentes).
+  const botao = "flex-[1_1_0%] min-w-fit @min-[30rem]/etapa:min-w-40 @min-[30rem]/etapa:flex-none";
+  // Presa ao pé da tela quando o formulário é mais alto que a tela: a marca d'água logo depois da barra sai da tela,
+  // a barra ganha sombra (fica "por cima" do formulário) e volta ao lugar quando a pessoa chega ao fim.
+  const marcaRef = React.useRef<HTMLDivElement>(null);
+  const [presa, setPresa] = React.useState(false);
+  React.useEffect(() => {
+    const marca = marcaRef.current;
+    if (!marca || typeof IntersectionObserver === "undefined") return;
+    // A área que rola: a página ou um contêiner com rolagem própria (gaveta, janela, moldura de celular).
+    let rolagem: HTMLElement | null = marca.parentElement;
+    while (rolagem && !/(auto|scroll)/.test(getComputedStyle(rolagem).overflowY)) rolagem = rolagem.parentElement;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e) return;
+        const fundo = e.rootBounds?.bottom ?? window.innerHeight;
+        setPresa(!e.isIntersecting && e.boundingClientRect.top >= fundo - 1);
+      },
+      { root: rolagem },
+    );
+    io.observe(marca);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div data-slot="barra-da-etapa" className={cn("sticky bottom-0 z-10 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl border-t border-border bg-card px-4 py-3 @min-[40rem]/etapa:px-7 @min-[40rem]/etapa:py-4", className)}>
-      {children ?? (
-        <>
-          {onVoltar && (
-            <Button type="button" variant="outline" size="lg" className={botao} onClick={onVoltar}>
-              <ArrowLeft aria-hidden className="@min-[40rem]/etapa:hidden" /> {rotuloVoltar}
-            </Button>
-          )}
-          {/* Carregando = o Button carregando: na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
-          <Button type="submit" size="lg" className={botao} disabled={desativado} carregando={carregando} textoCarregando={textoCarregando} aria-describedby={descricaoDoContinuar}>
-            {rotuloContinuar ?? (
-              <>
-                Continuar <ArrowRight aria-hidden />
-              </>
+    <>
+      <div
+        data-slot="barra-da-etapa"
+        data-presa={presa || undefined}
+        className={cn(
+          "sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl border-t border-border bg-card px-4 pt-3 pb-[max(var(--space-3),env(safe-area-inset-bottom))] transition-shadow duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none supports-[backdrop-filter]:backdrop-blur-md data-[presa]:rounded-b-none data-[presa]:shadow-[var(--shadow-lg)] @min-[40rem]/etapa:px-7 @min-[40rem]/etapa:pt-4 @min-[40rem]/etapa:pb-[max(var(--space-4),env(safe-area-inset-bottom))]",
+          className,
+        )}
+      >
+        {children ?? (
+          <>
+            {onVoltar && (
+              <Button type="button" variant="secondary" size="lg" className={botao} onClick={onVoltar}>
+                <ArrowLeft aria-hidden className="@min-[30rem]/etapa:hidden" /> {rotuloVoltar}
+              </Button>
             )}
-          </Button>
-        </>
-      )}
-    </div>
+            {/* Carregando = o Button carregando: na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
+            <Button type="submit" size="lg" className={botao} disabled={desativado} carregando={carregando} textoCarregando={textoCarregando} aria-describedby={descricaoDoContinuar}>
+              {rotuloContinuar ?? (
+                <>
+                  Continuar <ArrowRight aria-hidden />
+                </>
+              )}
+            </Button>
+          </>
+        )}
+      </div>
+      <div ref={marcaRef} aria-hidden data-slot="barra-da-etapa-marca" className="h-px" />
+    </>
   );
 }
 

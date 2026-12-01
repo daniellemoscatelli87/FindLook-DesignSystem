@@ -1,57 +1,155 @@
 "use client";
 
 import * as React from "react";
+import { Check } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Stepper (indicador de etapas) — progresso de um formulário em várias telas, como o cadastro do lojista.
+ * Stepper (indicador de etapas) — progresso de um formulário em várias telas.
  *
- * Visual do protótipo do produto (v8.87): etapas em abas numeradas ("01", "02"…), lado a lado sobre uma linha.
- * - Atual: número em círculo preenchido na primária, nome em negrito escuro e sublinhado de 3 px na primária
- *   (aria-current="step").
- * - Concluída: número em círculo preenchido em grafite escuro (--foreground); pode ser reaberta quando `onIrPara`
- *   é informado (voltar sem perder dados).
- * - Futura: número em círculo cinza claro (--secondary); não pode ser aberta antes da hora.
+ * Mostra em que etapa a pessoa está, o que já fez e o que vem depois, com etapas de mesma largura, em quatro desenhos
+ * (abas numeradas, trilha com ícones, barra de progresso e lista vertical) e no StepperAcordeao. O mesmo arquivo nos
+ * dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.
  *
- * Nomes completos sempre que cabem: o Stepper mede a largura que ele mesmo
- * tem (não a da tela) e, quando os nomes de todas as etapas não cabem inteiros, mostra "Etapa X de N · nome da etapa
- * atual" e só os números (os nomes continuam para leitores de tela). Nunca corta o nome com reticências. Funciona igual
- * na página inteira, num card estreito, numa gaveta ou ao lado de outra coluna. Antes da primeira medida (por exemplo,
- * no HTML gerado no servidor), vale a regra por largura do próprio Stepper: nomes a partir de 640 px. O estado nunca
- * depende só da cor: preenchimento escuro, primária ou claro, sublinhado na atual e o estado em texto para leitores
- * de tela.
+ * Quatro desenhos (`variante`), com a mesma API e os mesmos estados:
+ * - "abas" (padrão): abas numeradas ("01", "02"…) lado a lado sobre uma linha, todas com a mesma largura.
+ * - "icones": trilha com um ícone por etapa, ligados por uma linha que se preenche conforme a pessoa avança.
+ * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e a próxima. Para celular, gaveta,
+ *   janela e qualquer espaço estreito.
+ * - "vertical": lista vertical com descrição e resumo do que já foi preenchido. Vai numa coluna ao lado do
+ *   formulário (ver MolduraDoCadastro variante="vertical").
+ * E o StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
+ *
+ * Estados (iguais nos quatro desenhos; o estado nunca depende só da cor):
+ * - Feita: marcador cheio no grafite escuro (--foreground). Com `onIrPara`, vira botão e reabre a etapa (cinza no
+ *   hover, anel de foco no teclado).
+ * - Atual: marcador cheio na primária, nome em negrito escuro e destaque da etapa (sublinhado, halo ou fundo
+ *   selecionado); aria-current="step".
+ * - Precisa de atenção (`comAtencao`): marcador âmbar com "!" (o sinal do Alerta de aviso), para uma etapa feita que ficou com
+ *   algo a corrigir (por exemplo, a revisão encontrou um dado faltando). Também reabre com `onIrPara`.
+ * - Próxima (pendente): marcador cinza claro, nome cinza; bloqueada (não abre antes da hora).
+ * - Todas feitas: `atual` igual ao número de etapas.
+ *
+ * Responsivo pela largura do próprio Stepper (não da tela). Abas e ícones mostram os nomes quando todas as etapas
+ * cabem com a mesma largura; quando não cabem, mostram "Etapa X de N · nome da etapa atual" e só os marcadores (os
+ * nomes continuam para leitores de tela). Nunca cortam o nome com reticências. Antes da primeira medida (HTML gerado no
+ * servidor), vale a regra por largura: nomes a partir de 640 px.
  */
 export type StepperEtapa = {
   titulo: string;
-  /** Texto curto opcional; não aparece no visual de abas (fica para leitores de tela). */
+  /** Uma frase sobre a etapa. Visível no "vertical" e no acordeão; nas abas e nos ícones fica para leitores de tela. */
   descricao?: string;
   /**
    * Segunda linha, embaixo do nome (uma data, "12/12, 14:00"), em cinza e menor. Ponha a data aqui, e
    * não no título: o nome continua curto e o Stepper só fica compacto quando os nomes não cabem de verdade.
    */
   detalhe?: string;
+  /** Ícone da etapa (lucide, sem tamanho): usado no "icones"; no "vertical", entra no lugar do número. */
+  icone?: React.ReactNode;
+  /** O que já foi preenchido ("Ana Souza · ana@exemplo.com"): aparece nas etapas feitas do "vertical" e do acordeão. */
+  resumo?: string;
+};
+
+export type StepperVariante = "abas" | "icones" | "barra" | "vertical";
+
+export type StepperTextos = {
+  etapa?: string;
+  de?: string;
+  concluida?: string;
+  atualTexto?: string;
+  pendente?: string;
+  atencao?: string;
+  voltarPara?: string;
+  todasConcluidas?: string;
+  proxima?: string;
+  editar?: string;
 };
 
 export type StepperProps = {
   etapas: StepperEtapa[];
-  /** Índice da etapa atual (começa em 0). */
+  /** Índice da etapa atual (começa em 0). Igual ao número de etapas: todas feitas. */
   atual: number;
   /** Índices das etapas concluídas. Padrão: todas as anteriores à atual. */
   concluidas?: number[];
-  /** Abre uma etapa concluída (voltar sem perder dados). Sem esta função, as etapas não são clicáveis. */
+  /** Etapas feitas que precisam de atenção (algo a corrigir): marcador âmbar com aviso. */
+  comAtencao?: number[];
+  /** Abre uma etapa feita (voltar sem perder dados). Sem esta função, as etapas não são clicáveis. */
   onIrPara?: (indice: number) => void;
+  /** Desenho do Stepper. Padrão: "abas". */
+  variante?: StepperVariante;
   /** Nome da navegação para leitores de tela (padrão: "Etapas"). */
   rotulo?: string;
   /** Textos da interface. */
-  textos?: { etapa?: string; de?: string; concluida?: string; atualTexto?: string; pendente?: string; voltarPara?: string; todasConcluidas?: string };
+  textos?: StepperTextos;
   className?: string;
+};
+
+type Estado = "feita" | "atual" | "atencao" | "pendente";
+
+const TEXTOS_PADRAO: Required<StepperTextos> = {
+  etapa: "Etapa",
+  de: "de",
+  concluida: "concluída",
+  atualTexto: "etapa atual",
+  pendente: "pendente",
+  atencao: "precisa de atenção",
+  voltarPara: "Voltar para",
+  todasConcluidas: "Todas as etapas concluídas",
+  proxima: "Próxima",
+  editar: "Editar",
 };
 
 const numero = (i: number) => String(i + 1).padStart(2, "0");
 
 const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
-/** "auto": antes da medida (regra por largura do Stepper); "completo": todos os nomes cabem; "compacto": só números. */
+/** Estado de cada etapa, a regra única dos quatro desenhos e do acordeão. */
+function useEstados({ etapas, atual, concluidas, comAtencao, onIrPara, textos }: Pick<StepperProps, "etapas" | "atual" | "concluidas" | "comAtencao" | "onIrPara" | "textos">) {
+  const tx = { ...TEXTOS_PADRAO, ...textos };
+  const feitas = new Set(concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual));
+  const atencao = new Set(comAtencao ?? []);
+  const estado = (i: number): Estado => (i === atual ? "atual" : atencao.has(i) ? "atencao" : feitas.has(i) ? "feita" : "pendente");
+  const clicavel = (i: number) => Boolean(onIrPara) && (estado(i) === "feita" || estado(i) === "atencao");
+  const textoDoEstado = (e: Estado) => ({ atual: tx.atualTexto, feita: tx.concluida, atencao: tx.atencao, pendente: tx.pendente })[e];
+  const total = etapas.length;
+  /** O que o leitor de tela ouve em cada etapa: "Etapa 2 de 5, Dados da loja, Nome e CNPJ (etapa atual)". */
+  const falado = (i: number, semAcao = false) => {
+    const e = etapas[i]!;
+    const st = estado(i);
+    const extra = [e.detalhe, (st === "feita" || st === "atencao") && e.resumo ? e.resumo : e.descricao].filter(Boolean).join(", ");
+    return `${clicavel(i) && !semAcao ? `${tx.voltarPara} ${tx.etapa.toLowerCase()}` : tx.etapa} ${i + 1} ${tx.de} ${total}, ${e.titulo}${extra ? `, ${extra}` : ""} (${textoDoEstado(st)})`;
+  };
+  return { tx, estado, clicavel, falado, total };
+}
+
+/* Cores do marcador por estado: as mesmas em todos os desenhos (semiótica: o mesmo sinal, o mesmo significado). */
+const corDoMarcador: Record<Estado, string> = {
+  feita: "bg-foreground text-background",
+  atual: "bg-primary text-primary-foreground",
+  atencao: "bg-warning text-warning-foreground",
+  pendente: "bg-secondary text-[var(--graphite-600)] dark:text-muted-foreground",
+};
+/* Cor da linha que liga as etapas (ícones e vertical): preenchida até a etapa feita. */
+const corDaLinha: Record<Estado, string> = { feita: "bg-foreground", atencao: "bg-warning", atual: "bg-primary", pendente: "bg-transparent" };
+
+const transicao = "transition-[background-color,color,box-shadow,transform] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none";
+const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+/** Marcador redondo: número, ícone, check (feita, nos desenhos com ícone) ou aviso (atenção). */
+function Marcador({ estado, indice, icone, comCheck, tamanho }: { estado: Estado; indice: number; icone?: React.ReactNode; comCheck?: boolean; tamanho: string }) {
+  const conteudo =
+    estado === "atencao" ? "!" :
+    estado === "feita" && comCheck ? <Check key="check" className="size-[45%] animate-in zoom-in-50 fade-in duration-[var(--duration-slow)] ease-[var(--ease-back)] motion-reduce:animate-none" strokeWidth={3} /> :
+    icone ? <span className="flex size-[45%] items-center justify-center [&_svg]:size-full">{icone}</span> :
+    numero(indice);
+  return (
+    <span aria-hidden data-estado={estado} className={cn("relative z-10 flex shrink-0 items-center justify-center rounded-full font-extrabold tabular-nums", transicao, corDoMarcador[estado], tamanho)}>
+      {conteudo}
+    </span>
+  );
+}
+
+/** "auto": antes da medida (regra por largura do Stepper); "completo": todos os nomes cabem; "compacto": só marcadores. */
 type Modo = "auto" | "completo" | "compacto";
 
 /* Classes de cada modo. No "auto", a regra é a container query do próprio Stepper (nomes a partir de 40rem). */
@@ -59,49 +157,29 @@ const porModo = {
   cabecalho: { auto: "@min-[40rem]/stepper:hidden", completo: "hidden", compacto: "" },
   nome: { auto: "hidden @min-[40rem]/stepper:flex", completo: "flex", compacto: "hidden" },
   marcador: {
-    auto: "h-8 w-8 text-body-sm @min-[40rem]/stepper:h-10 @min-[40rem]/stepper:w-10 @min-[40rem]/stepper:text-body",
-    completo: "h-10 w-10 text-body",
-    compacto: "h-8 w-8 text-body-sm",
+    auto: "size-8 text-label @min-[40rem]/stepper:size-10 @min-[40rem]/stepper:text-body-sm",
+    completo: "size-10 text-body-sm",
+    compacto: "size-8 text-label",
   },
   item: { auto: "pb-4 pt-1 @min-[40rem]/stepper:pb-5 @min-[40rem]/stepper:pt-4", completo: "pb-5 pt-4", compacto: "pb-4 pt-1" },
-  lista: { auto: "gap-2 @min-[40rem]/stepper:gap-0", completo: "gap-0", compacto: "gap-2" },
 } as const;
 
 /* Tamanho do nome: maior quando o Stepper tem 60rem ou mais (no lugar do antigo lg: da tela). */
 const nomeTexto = "text-body font-bold leading-tight @min-[60rem]/stepper:text-subtitle";
 
-export function Stepper({ etapas, atual, concluidas, onIrPara, rotulo = "Etapas", textos, className }: StepperProps) {
-  const tx = {
-    etapa: "Etapa",
-    de: "de",
-    concluida: "concluída",
-    atualTexto: "etapa atual",
-    pendente: "pendente",
-    voltarPara: "Voltar para",
-    todasConcluidas: "Todas as etapas concluídas",
-    ...textos,
-  };
-  const feitas = new Set(concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual));
-  const total = etapas.length;
-  const corrente = etapas[atual];
-  const navRef = React.useRef<HTMLElement>(null);
-  const medidaRef = React.useRef<HTMLOListElement>(null);
+/** Mede se todas as etapas cabem lado a lado com a mesma largura (a da etapa mais larga). */
+function useModo(navRef: React.RefObject<HTMLElement | null>, medidaRef: React.RefObject<HTMLOListElement | null>, chave: string, ativo: boolean) {
   const [modo, setModo] = React.useState<Modo>("auto");
-  const chaveDosNomes = etapas.map((e) => `${e.titulo}~${e.detalhe ?? ""}`).join("|");
-
-  // Mede se todos os nomes cabem inteiros: cada etapa ocupa a largura do próprio conteúdo (nome ou
-  // detalhe, o que for maior) e o espaço que sobra é dividido entre elas; vale a soma real das larguras, não a
-  // etapa mais larga vezes o número de etapas (que deixava o Stepper compacto cedo demais, com datas nos nomes).
   useLayoutSeguro(() => {
     const nav = navRef.current;
     const medida = medidaRef.current;
-    if (!nav || !medida || typeof ResizeObserver === "undefined") return;
+    if (!ativo || !nav || !medida || typeof ResizeObserver === "undefined") return;
     const checar = () => {
       const itens = Array.from(medida.children) as HTMLElement[];
-      const soma = itens.reduce((m, el) => m + el.getBoundingClientRect().width, 0);
+      const maior = itens.reduce((m, el) => Math.max(m, el.getBoundingClientRect().width), 0);
       const largura = nav.getBoundingClientRect().width;
       if (!largura) return;
-      setModo(soma <= largura + 0.5 ? "completo" : "compacto");
+      setModo(maior * itens.length <= largura + 0.5 ? "completo" : "compacto");
     };
     checar();
     const ro = new ResizeObserver(checar);
@@ -109,76 +187,279 @@ export function Stepper({ etapas, atual, concluidas, onIrPara, rotulo = "Etapas"
     ro.observe(medida);
     document.fonts?.ready.then(checar).catch(() => undefined);
     return () => ro.disconnect();
-  }, [chaveDosNomes]);
+  }, [chave, ativo]);
+  return modo;
+}
 
+export function Stepper({ etapas, atual, concluidas, comAtencao, onIrPara, variante = "abas", rotulo = "Etapas", textos, className }: StepperProps) {
+  const { tx, estado, clicavel, falado, total } = useEstados({ etapas, atual, concluidas, comAtencao, onIrPara, textos });
+  const corrente = etapas[atual];
+  const navRef = React.useRef<HTMLElement>(null);
+  const medidaRef = React.useRef<HTMLOListElement>(null);
+  const horizontal = variante === "abas" || variante === "icones";
+  const chaveDosNomes = variante + etapas.map((e) => `${e.titulo}~${e.detalhe ?? ""}`).join("|");
+  const modo = useModo(navRef, medidaRef, chaveDosNomes, horizontal);
+
+  /* "Etapa X de N · nome da etapa atual": o cabeçalho do modo compacto e da barra. */
+  const cabecalho = corrente ? (
+    <>
+      {tx.etapa} {atual + 1} {tx.de} {total} · <span className="font-semibold text-foreground">{corrente.titulo}</span>
+    </>
+  ) : (
+    <span className="font-semibold text-foreground">{tx.todasConcluidas}</span>
+  );
+
+  /* Cada etapa: botão quando reabre, texto quando não. */
+  const embrulho = (i: number, classe: string, filhos: React.ReactNode) =>
+    clicavel(i) ? (
+      <button type="button" onClick={() => onIrPara!(i)} className={cn(classe, foco, "cursor-pointer transition-colors duration-[var(--duration-fast)] hover:bg-accent motion-reduce:transition-none")}>
+        {filhos}
+      </button>
+    ) : (
+      <span className={classe}>{filhos}</span>
+    );
+
+  if (variante === "barra") {
+    const proxima = etapas[atual + 1];
+    return (
+      <nav aria-label={rotulo} data-slot="stepper" data-variante="barra" className={cn("@container/stepper w-full", className)}>
+        <div aria-hidden className="flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
+            </p>
+            {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground [text-wrap:pretty] animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
+          </div>
+          {proxima && (
+            <p className="hidden shrink-0 text-body-sm text-muted-foreground @min-[24rem]/stepper:block">
+              {tx.proxima}: <span className="font-semibold text-foreground">{proxima.titulo}</span>
+            </p>
+          )}
+        </div>
+        <ol className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+          {etapas.map((_, i) => {
+            const e = estado(i);
+            return (
+              <li key={i} aria-current={e === "atual" ? "step" : undefined} className="relative h-2 overflow-hidden rounded-full bg-secondary">
+                <span
+                  aria-hidden
+                  data-estado={e}
+                  className={cn(
+                    "absolute inset-0 origin-left rounded-full transition-[transform,background-color] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    corDaLinha[e],
+                    e === "pendente" ? "scale-x-0" : "scale-x-100",
+                  )}
+                />
+                <span className="sr-only">{falado(i)}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    );
+  }
+
+  if (variante === "vertical") {
+    return (
+      <nav aria-label={rotulo} data-slot="stepper" data-variante="vertical" className={cn("w-full", className)}>
+        <ol className="flex flex-col">
+          {etapas.map((et, i) => {
+            const e = estado(i);
+            const ultima = i === total - 1;
+            return (
+              <li key={i} aria-current={e === "atual" ? "step" : undefined} className="relative pb-2 last:pb-0">
+                {/* Linha até a próxima etapa: cinza, preenchida de cima para baixo quando a etapa está feita. */}
+                {!ultima && (
+                  <span aria-hidden className="absolute -bottom-2 left-8 top-14 z-10 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border">
+                    <span className={cn("absolute inset-0 origin-top transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none", corDaLinha[e], e === "feita" || e === "atencao" ? "scale-y-100" : "scale-y-0")} />
+                  </span>
+                )}
+                {embrulho(
+                  i,
+                  cn("relative flex w-full items-start gap-4 rounded-lg p-3 text-left", e === "atual" && "bg-primary-suave"),
+                  <>
+                    <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
+                    <span aria-hidden className="flex min-w-0 flex-col pt-2">
+                      <span className={cn("text-body font-bold leading-tight", e === "pendente" ? "text-muted-foreground" : "text-foreground")}>{et.titulo}</span>
+                      {(e === "feita" || e === "atencao") && et.resumo ? (
+                        <span className="mt-1 text-body-sm leading-snug text-muted-foreground [overflow-wrap:anywhere]">{et.resumo}</span>
+                      ) : et.descricao ? (
+                        <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>
+                      ) : null}
+                      {e === "atencao" && <span className="mt-1 text-body-sm font-semibold text-warning-text">{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</span>}
+                    </span>
+                    <span className="sr-only">{falado(i)}</span>
+                  </>,
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    );
+  }
+
+  const icones = variante === "icones";
   return (
-    <nav ref={navRef} aria-label={rotulo} data-slot="stepper" data-modo={modo} className={cn("@container/stepper relative w-full", className)}>
+    <nav ref={navRef} aria-label={rotulo} data-slot="stepper" data-variante={variante} data-modo={modo} className={cn("@container/stepper relative w-full", className)}>
       {/* Medida invisível: cada etapa com o nome inteiro, no tamanho do modo completo. */}
       <div aria-hidden className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden">
         <ol ref={medidaRef} className="flex w-max">
-          {etapas.map((e, i) => (
-            <li key={i} className="flex w-max items-center gap-2 whitespace-nowrap px-1">
-              <span className="h-10 w-10 shrink-0" />
-              <span className="flex flex-col">
-                <span className={nomeTexto}>{e.titulo}</span>
+          {etapas.map((e, i) =>
+            icones ? (
+              <li key={i} className="flex w-max flex-col items-center whitespace-nowrap px-2">
+                <span className="text-body-sm font-semibold">{e.titulo}</span>
                 {e.detalhe && <span className="text-label">{e.detalhe}</span>}
-              </span>
-            </li>
-          ))}
+              </li>
+            ) : (
+              <li key={i} className="flex w-max items-center gap-3 whitespace-nowrap px-2">
+                <span className="size-10 shrink-0" />
+                <span className="flex flex-col">
+                  <span className={nomeTexto}>{e.titulo}</span>
+                  {e.detalhe && <span className="text-label">{e.detalhe}</span>}
+                </span>
+              </li>
+            ),
+          )}
         </ol>
       </div>
       {/* Sem espaço para os nomes: "Etapa X de N" e o nome da etapa atual. */}
       <p className={cn("mb-3 text-body-sm text-muted-foreground", porModo.cabecalho[modo])} aria-hidden>
-        {corrente ? (
-          <>
-            {tx.etapa} {atual + 1} {tx.de} {total} · <span className="font-semibold text-foreground">{corrente.titulo}</span>
-          </>
-        ) : (
-          <span className="font-semibold text-foreground">{tx.todasConcluidas}</span>
-        )}
+        {cabecalho}
       </p>
-      <ol className={cn("flex items-stretch border-b border-border", porModo.lista[modo])}>
-        {etapas.map((e, i) => {
-          const ehAtual = i === atual;
-          const feita = feitas.has(i) && !ehAtual;
-          const clicavel = Boolean(onIrPara) && feita;
-          const estado = ehAtual ? tx.atualTexto : feita ? tx.concluida : tx.pendente;
-          const conteudo = (
-            <>
-              <span
-                aria-hidden
-                className={cn(
-                  "flex shrink-0 items-center justify-center rounded-full font-extrabold tabular-nums transition-colors duration-[var(--duration-normal)] motion-reduce:transition-none",
-                  porModo.marcador[modo],
-                  ehAtual && "bg-primary text-primary-foreground",
-                  feita && "bg-foreground text-background",
-                  !feita && !ehAtual && "bg-secondary text-[var(--graphite-600)]",
+      {icones ? (
+        <ol className="grid" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+          {etapas.map((et, i) => {
+            const e = estado(i);
+            const ultima = i === total - 1;
+            return (
+              <li key={i} aria-current={e === "atual" ? "step" : undefined} className="relative flex min-w-0 justify-center">
+                {/* Linha até a próxima etapa, do centro deste marcador ao centro do próximo, com folga em volta. */}
+                {!ultima && (
+                  <span aria-hidden className={cn("absolute -right-1/2 left-1/2 h-0.5 overflow-hidden rounded-full bg-border", modo === "compacto" ? "top-4 mx-6" : modo === "completo" ? "top-6 mx-8" : "top-4 mx-6 @min-[40rem]/stepper:top-6 @min-[40rem]/stepper:mx-8")}>
+                    <span className={cn("absolute inset-0 origin-left transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none", corDaLinha[e], e === "feita" || e === "atencao" ? "scale-x-100" : "scale-x-0")} />
+                  </span>
                 )}
-              >
-                {numero(i)}
-              </span>
-              <span aria-hidden data-slot="stepper-nome" className={cn("min-w-0 flex-col text-left", porModo.nome[modo])}>
-                <span className={cn("whitespace-nowrap", nomeTexto, ehAtual ? "text-foreground" : "text-muted-foreground")}>{e.titulo}</span>
-                {e.detalhe && <span className="whitespace-nowrap text-label font-medium text-muted-foreground">{e.detalhe}</span>}
-              </span>
-              {/* Sublinhado da etapa atual. */}
-              {ehAtual && <span aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] rounded-full bg-primary" />}
-              <span className="sr-only">{`${clicavel ? `${tx.voltarPara} ${tx.etapa.toLowerCase()}` : tx.etapa} ${i + 1} ${tx.de} ${total}, ${e.titulo}${e.detalhe ? `, ${e.detalhe}` : ""} (${estado})`}</span>
-            </>
-          );
-          const classe = cn("relative flex w-full min-w-0 items-center justify-center gap-2 px-1", porModo.item[modo]);
+                {embrulho(
+                  i,
+                  "relative flex min-h-11 w-full min-w-0 flex-col items-center rounded-lg px-1 pb-2 pt-0",
+                  <>
+                    <Marcador
+                      estado={e}
+                      indice={i}
+                      icone={et.icone}
+                      comCheck
+                      tamanho={cn(
+                        modo === "compacto" ? "size-8" : modo === "completo" ? "size-12" : "size-8 @min-[40rem]/stepper:size-12",
+                        e === "atual" && "ring-4 ring-primary-muted",
+                      )}
+                    />
+                    <span aria-hidden className={cn("mt-3 min-w-0 flex-col items-center text-center", porModo.nome[modo])}>
+                      <span className={cn("text-body-sm font-semibold leading-tight", e === "pendente" ? "text-muted-foreground" : "text-foreground", e === "atual" && "font-bold")}>{et.titulo}</span>
+                      {et.detalhe && <span className="mt-1 text-label text-muted-foreground">{et.detalhe}</span>}
+                    </span>
+                    <span className="sr-only">{falado(i)}</span>
+                  </>,
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <ol className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+          {etapas.map((et, i) => {
+            const e = estado(i);
+            return (
+              <li key={i} className="flex min-w-0" aria-current={e === "atual" ? "step" : undefined}>
+                {embrulho(
+                  i,
+                  cn("relative flex min-h-11 w-full min-w-0 items-center justify-center gap-3 rounded-t-md px-2", porModo.item[modo]),
+                  <>
+                    <Marcador estado={e} indice={i} tamanho={porModo.marcador[modo]} />
+                    <span aria-hidden data-slot="stepper-nome" className={cn("min-w-0 flex-col text-left", porModo.nome[modo])}>
+                      <span className={cn("whitespace-nowrap", nomeTexto, e === "atual" ? "text-foreground" : "text-muted-foreground")}>{et.titulo}</span>
+                      {et.detalhe && <span className="whitespace-nowrap text-label font-medium text-muted-foreground">{et.detalhe}</span>}
+                    </span>
+                    {/* Sublinhado da etapa atual: entra crescendo do centro. */}
+                    {e === "atual" && <span aria-hidden className="absolute inset-x-0 -bottom-px h-1 rounded-full bg-primary animate-in fade-in zoom-in-50 duration-[var(--duration-normal)] motion-reduce:animate-none" />}
+                    <span className="sr-only">{falado(i)}</span>
+                  </>,
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </nav>
+  );
+}
+
+/* ── Acordeão ───────────────────────────────────────────────────────── */
+export type StepperAcordeaoProps = Omit<StepperProps, "variante"> & {
+  /** Conteúdo da etapa atual (campos e a BarraDaEtapa). Só a atual fica aberta. */
+  children: React.ReactNode;
+  /** Nível do título de cada etapa (padrão 3). */
+  nivel?: 2 | 3 | 4;
+};
+
+/**
+ * StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o
+ * conteúdo; as feitas mostram o resumo do que foi preenchido e "Editar"; as próximas ficam fechadas e bloqueadas.
+ * A cada troca de etapa, o foco vai para o título da etapa aberta.
+ */
+export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, onIrPara, rotulo = "Etapas", textos, nivel = 3, children, className }: StepperAcordeaoProps) {
+  const { tx, estado, clicavel, falado } = useEstados({ etapas, atual, concluidas, comAtencao, onIrPara, textos });
+  const tituloRef = React.useRef<HTMLHeadingElement>(null);
+  const primeira = React.useRef(true);
+  React.useEffect(() => {
+    if (primeira.current) {
+      primeira.current = false;
+      return;
+    }
+    tituloRef.current?.focus({ preventScroll: true });
+    tituloRef.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [atual]);
+  const Titulo = `h${nivel}` as "h3";
+  return (
+    <nav aria-label={rotulo} data-slot="stepper-acordeao" className={cn("w-full", className)}>
+      <ol className="flex flex-col gap-3">
+        {etapas.map((et, i) => {
+          const e = estado(i);
+          const aberta = e === "atual";
           return (
-            <li key={i} className={cn("flex min-w-0", modo === "completo" ? "flex-[1_1_auto]" : "flex-1")} aria-current={ehAtual ? "step" : undefined}>
-              {clicavel ? (
-                <button
-                  type="button"
-                  onClick={() => onIrPara!(i)}
-                  className={cn(classe, "rounded-t-md outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background")}
-                >
-                  {conteudo}
-                </button>
-              ) : (
-                <span className={classe}>{conteudo}</span>
+            <li
+              key={i}
+              aria-current={aberta ? "step" : undefined}
+              className={cn(
+                "@container/etapa min-w-0 rounded-xl border bg-card transition-[border-color,box-shadow] duration-[var(--duration-normal)] motion-reduce:transition-none",
+                aberta ? "border-border-strong shadow-[var(--shadow-sm)]" : "border-border",
+              )}
+            >
+              <div className="flex items-center gap-4 p-4 @min-[40rem]/etapa:px-6">
+                <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
+                <div className="min-w-0 flex-1">
+                  <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body font-bold leading-tight outline-none", e === "pendente" ? "text-muted-foreground" : "text-foreground")}>
+                    <span className="sr-only">{falado(i, true)}</span>
+                    <span aria-hidden>{et.titulo}</span>
+                  </Titulo>
+                  {(e === "feita" || e === "atencao") && et.resumo ? (
+                    <p aria-hidden className="mt-1 line-clamp-2 text-body-sm text-muted-foreground [overflow-wrap:anywhere]">{et.resumo}</p>
+                  ) : et.descricao && e !== "feita" ? (
+                    <p aria-hidden className="mt-1 text-body-sm text-muted-foreground">{et.descricao}</p>
+                  ) : null}
+                  {e === "atencao" && <p aria-hidden className="mt-1 text-body-sm font-semibold text-warning-text">{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</p>}
+                </div>
+                {clicavel(i) && (
+                  <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm toque:min-h-11 font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current", foco)}>
+                    {tx.editar}
+                    <span className="sr-only"> {et.titulo.toLowerCase()}</span>
+                  </button>
+                )}
+              </div>
+              {aberta && (
+                <div key={atual} className="border-t border-border animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none">
+                  {children}
+                </div>
               )}
             </li>
           );
