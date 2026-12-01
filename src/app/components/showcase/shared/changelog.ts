@@ -25,6 +25,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Princípios de design: só peças do DS"),
+    desc: pt("A página usa a etiqueta, o título, a Timeline, o bloco de texto e o botão de link do DS; a etiqueta do topo virou a do DS em todas as páginas de início. A Timeline ganha o nível do título e blocos na descrição, e o marcador usa --muted-foreground (etapa ainda não alcançada) e --primary-text (parado), com números legíveis."),
+    page: "principles",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: só nos campos de formulário"),
     desc: pt("A borda cinza de 2 px fica só nos campos de formulário; cards, menus, botões e caixas de opção mantêm o contorno próprio."),
     detalhes: pt("Correção da dona do produto (01/12/2026): \"A regra era só para campos e não para cards, menus ou outros elementos visuais.\" A borda de 2 px #E9E9EC (--input-borda) fica só nos campos de formulário: Input, Textarea, SelectTrigger, InputOTP, PasswordInput, CampoDeBusca, CampoDeValor, a busca da SelecaoEmGrupos e do PainelProdutos, o campo de data, Checkbox, RadioGroupItem (e as caixas de marcar da TabelaAdaptavel e da CaixaDeConsentimento) e o campo do CampoComBotao. Revisão com as capturas da dona do produto, no mesmo dia: continuam com a borda de 2 px, como estão no ar, as caixas da EscalaDeNotas, o SeletorDeQuantidade e o botão de busca do painel (PainelShell); voltam ao contorno de antes a EscolhaOrdenada (caixas e marcador), a cápsula do CampoComBotao (a partir de 640 px) e as caixas de opções do formulário (o grupo Tipo e o exemplo do painel lateral, contorno e fundo)."),

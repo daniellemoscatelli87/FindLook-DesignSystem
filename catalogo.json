@@ -7,7 +7,7 @@
   "resumo": {
     "arquivosDeComponentes": 169,
     "componentesExportados": 543,
-    "templatesEPadroesSoEmDemonstracao": 106,
+    "templatesEPadroesSoEmDemonstracao": 105,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
@@ -2404,6 +2404,18 @@
           "arquivo": "src/app/components/showcase/DemonstracoesShowcase.tsx",
           "linha": 107,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
           "exports": [
             "Button"
           ]
@@ -7503,6 +7515,126 @@
           ]
         },
         {
+          "pagina": "get-started",
+          "paginaRotulo": "Primeiros passos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
+          "linha": 171,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "develop",
+          "paginaRotulo": "Desenvolvimento",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/DevelopShowcase.tsx",
+          "linha": 130,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "ilustracoes",
+          "paginaRotulo": "Mascote & Ilustrações",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/IllustrationsShowcase.tsx",
+          "linha": 233,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "usability",
+          "paginaRotulo": "Usabilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/UsabilityShowcase.tsx",
+          "linha": 265,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 420,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "voice",
+          "paginaRotulo": "Tom de voz",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
+          "linha": 97,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "states",
+          "paginaRotulo": "Estados de informação",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/StatesShowcase.tsx",
+          "linha": 67,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "catalogo",
+          "paginaRotulo": "Catálogo de componentes",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
+          "linha": 133,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 71,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
+          ]
+        },
+        {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
           "ancora": null,
@@ -11603,10 +11735,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 168,
+          "linha": 171,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11615,10 +11747,10 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-          "linha": 115,
+          "linha": 91,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11630,7 +11762,7 @@
           "linha": 130,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11642,7 +11774,7 @@
           "linha": 233,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11654,7 +11786,7 @@
           "linha": 265,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11666,7 +11798,7 @@
           "linha": 420,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11678,7 +11810,7 @@
           "linha": 97,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11690,7 +11822,7 @@
           "linha": 67,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         },
         {
@@ -11702,7 +11834,7 @@
           "linha": 133,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
-            "withHighlight"
+            "Heading"
           ]
         }
       ]
@@ -16304,6 +16436,18 @@
           "exports": [
             "Prosa"
           ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "Prosa"
+          ]
         }
       ]
     },
@@ -18948,7 +19092,7 @@
         {
           "nome": "Timeline",
           "tipo": "componente",
-          "linha": 49,
+          "linha": 51,
           "descricao": "",
           "props": [
             "etapas",
@@ -18956,6 +19100,7 @@
             "limite",
             "checkNasFeitas",
             "animar",
+            "nivel",
             "className"
           ],
           "reexportaDe": null
@@ -19011,6 +19156,18 @@
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1237,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Timeline"
+          ]
+        },
+        {
+          "pagina": "principles",
+          "paginaRotulo": "Princípios de design",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
+          "linha": 91,
+          "uso": "na página, fora das seções",
           "exports": [
             "Timeline"
           ]
@@ -19361,7 +19518,7 @@
           "ancora": "gs-overview",
           "titulo": "O que é o FindLook Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 185,
+          "linha": 188,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19373,7 +19530,7 @@
           "ancora": "gs-structure",
           "titulo": "Usando o sistema",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218,
+          "linha": 221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19385,7 +19542,7 @@
           "ancora": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 234,
+          "linha": 237,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -19397,7 +19554,7 @@
           "ancora": "gs-develop",
           "titulo": "Desenvolvimento",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 245,
+          "linha": 248,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20620,18 +20777,6 @@
     }
   ],
   "padroesSoEmDemonstracao": [
-    {
-      "nome": "PrincipleCard",
-      "tipo": "demonstração de conceito",
-      "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
-      "linha": 87,
-      "descricao": "",
-      "pagina": "principles",
-      "paginaRotulo": "Princípios de design",
-      "onde": [],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 3
-    },
     {
       "nome": "LogoCard",
       "tipo": "demonstração de conceito",
@@ -26495,27 +26640,27 @@
           "id": "gs-overview",
           "titulo": "O que é o FindLook Design System?",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 185
+          "linha": 188
         },
         {
           "id": "gs-structure",
           "titulo": "Usando o sistema",
           "tituloEn": "Using the system",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 218
+          "linha": 221
         },
         {
           "id": "gs-design",
           "titulo": "Design",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 234
+          "linha": 237
         },
         {
           "id": "gs-develop",
           "titulo": "Desenvolvimento",
           "tituloEn": "Develop",
           "arquivo": "src/app/components/showcase/GetStartedShowcase.tsx",
-          "linha": 245
+          "linha": 248
         }
       ]
     },
