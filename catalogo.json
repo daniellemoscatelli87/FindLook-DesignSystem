@@ -251,7 +251,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 67,
           "descricao": "",
           "props": [
             "className",
@@ -265,7 +265,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 92,
+          "linha": 93,
           "descricao": "",
           "props": [
             "className"
@@ -275,7 +275,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 105,
+          "linha": 106,
           "descricao": "",
           "props": [
             "className"
@@ -505,21 +505,21 @@
     {
       "arquivo": "src/app/components/ui/alerta-com-acao.tsx",
       "nome": "alerta-com-acao",
-      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal de contorno (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, de contorno (sem preenchimento); - dentro do card só o título muda de tamanho (15 px);",
+      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 38,
-          "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda, fundo e contorno do botão), --alerta-texto (texto do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da …",
+          "linha": 41,
+          "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 82,
+          "linha": 85,
           "descricao": "",
           "props": [
             "tom",
@@ -539,8 +539,8 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 196,
-          "descricao": "Ação principal do alerta: só contorno, na cor do estado; texto e ícone na cor de texto do estado.",
+          "linha": 202,
+          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso).",
           "props": [
             "tom",
             "asChild",
@@ -551,7 +551,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 223,
+          "linha": 230,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
           "props": [
             "asChild",

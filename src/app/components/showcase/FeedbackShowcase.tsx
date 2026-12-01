@@ -316,7 +316,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <div id="cor-do-texto-do-alerta" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O peso é o mesmo em todos os alertas: regular, com ou sem título; o título só é um pouco maior (15 px contra 14 px). Só um &lt;strong&gt; dentro do texto ganha destaque.
+              O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um &lt;strong&gt; dentro da descrição também vai em negrito. Igual em todos os alertas e no alerta com ação. A base do ícone mistura o tom com o card em sRGB, para manter o rosa da FindLook (em oklab, puxava para o vermelho).
             </p>
             <DataTable
               head={["Tom", "Claro", "Escuro"]}
@@ -325,8 +325,8 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Contraste do texto no fundo de cada alerta, medido no navegador.</p>
           </ShowcaseCard>
           <DoDont
-            dos={["Escreva o texto do alerta na cor do tom (o componente já faz).", "Mantenha o mesmo peso em todos os alertas: regular."]}
-            donts={["Escrever o texto de um alerta colorido em preto ou cinza.", "Misturar alertas com título em negrito e alertas sem negrito."]}
+            dos={["Escreva o texto do alerta na cor do tom (o componente já faz).", "Título em negrito e descrição em peso regular, em todos os alertas."]}
+            donts={["Escrever o texto de um alerta colorido em preto ou cinza.", "Escrever o título e a descrição com o mesmo peso."]}
           />
         </SubSection>
 
