@@ -721,6 +721,7 @@
   .ds-hero-com-aba {
     --hero-tela: 100vh;
     --hero-topo: var(--altura-cabecalho, 0px);
+    --hero-parada: var(--altura-cabecalho, 0px);
     --hero-espiada: var(--space-24);
   }
   @supports (height: 100svh) {
@@ -839,7 +840,12 @@
      some quando a pessoa começa a rolar (data-rolou) e volta no topo. O que vem depois
      do hero ganha uma camada acima dele e, sem fundo próprio, o do card; por isso o hero e as seções seguintes ficam
      no mesmo contêiner, e botões flutuantes ficam fora dele. Depois do hero, o contêiner precisa de pelo menos uma
-     tela de conteúdo, para a seção cobrir o hero inteiro e a página continuar. No computador, nada muda: o hero rola com a página. */
+     tela de conteúdo, para a seção cobrir o hero inteiro e a página continuar. No computador, nada muda: o hero rola com a página.
+     Parada abaixo do cabeçalho (como no site): a tampa gruda logo abaixo do cabeçalho (--hero-parada; em CSS puro,
+     --altura-cabecalho), com os cantos arredondados, e o resto da página continua rolando por baixo dela, sem passar
+     por baixo nem por cima do cabeçalho. Quando a tampa gruda, o script do componente marca data-colada no hero: ele
+     passa para a frente das seções, recortado na faixa do cabeçalho e dos cantos da tampa (o fundo do hero continua
+     atrás dos cantos). Sem o script, a tampa gruda do mesmo jeito, mas os cantos ficam sobre o branco da seção. */
   .ds-hero-com-aba-tampa {
     --hero-aba-cor: var(--card);
     --hero-tampa: 28px;
@@ -852,6 +858,7 @@
     --aba-seta-altura: 20px;
     --aba-seta-icone: 10px;
     --aba-seta-borda: var(--graphite-100);
+    --hero-parada: var(--altura-cabecalho, 0px);
     display: none;
   }
   .dark .ds-hero-com-aba-tampa { --aba-seta-borda: var(--border-strong); }
@@ -881,6 +888,9 @@
       background: var(--hero-aba-cor);
     }
     :where(.ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) { position: sticky; top: var(--hero-parada); z-index: 3; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
   }
   @media all {
     .ds-hero-com-aba[data-sobe][data-tela="celular"] { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
@@ -896,6 +906,9 @@
       background: var(--hero-aba-cor);
     }
     :where(.ds-hero-com-aba-tampa[data-tela="celular"] ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] { position: sticky; top: var(--hero-parada); z-index: 3; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
   }
   /* a aba grande sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s), como no site; parada com menos movimento */
   @media (prefers-reduced-motion: no-preference) {

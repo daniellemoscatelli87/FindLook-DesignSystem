@@ -2354,7 +2354,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2366,7 +2366,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 225,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2516,6 +2516,30 @@
           "titulo": "Janela, busca e cabeçalho sem itens",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 534,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDoSite"
+          ]
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-hero-aba",
+          "titulo": "Hero com a aba Saiba mais",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 225,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoDoSite"
+          ]
+        },
+        {
+          "pagina": "navegacao-landing",
+          "paginaRotulo": "Navegação de landing page",
+          "ancora": "nav-menu-ancoras",
+          "titulo": "Menu de âncoras",
+          "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
+          "linha": 443,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -6260,7 +6284,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6272,7 +6296,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 327,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6284,7 +6308,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "CurvaSecao"
@@ -6662,7 +6686,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6674,7 +6698,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376,
+          "linha": 392,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -9437,7 +9461,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 225,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9449,7 +9473,7 @@
           "ancora": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 327,
+          "linha": 343,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9461,7 +9485,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376,
+          "linha": 392,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9473,7 +9497,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 427,
+          "linha": 443,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9485,7 +9509,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 526,
+          "linha": 542,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9497,7 +9521,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 567,
+          "linha": 583,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9509,7 +9533,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 621,
+          "linha": 637,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11656,7 +11680,7 @@
         {
           "nome": "AbaSaibaMais",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 123,
           "descricao": "",
           "props": [
             "rotulo",
@@ -11672,7 +11696,7 @@
         {
           "nome": "HeroComAba",
           "tipo": "componente",
-          "linha": 102,
+          "linha": 181,
           "descricao": "",
           "props": [
             "rotulo",
@@ -11705,7 +11729,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 225,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -11717,7 +11741,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -11729,7 +11753,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "HeroComAba"
@@ -13381,7 +13405,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 427,
+          "linha": 443,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13393,7 +13417,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -13405,7 +13429,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "MenuDeAncoras"
@@ -15640,7 +15664,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376,
+          "linha": 392,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -15652,7 +15676,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "Parallax"
@@ -15664,7 +15688,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Parallax"
@@ -16112,7 +16136,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 526,
+          "linha": 542,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16124,7 +16148,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16136,7 +16160,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "ProgressoDeLeitura"
@@ -16603,7 +16627,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 567,
+          "linha": 583,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -16615,7 +16639,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -16627,7 +16651,7 @@
           "ancora": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667,
+          "linha": 683,
           "uso": "direto",
           "exports": [
             "SecaoFixa"
@@ -17300,7 +17324,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -17312,7 +17336,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224,
+          "linha": 225,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SeloSecao"
@@ -18241,7 +18265,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 621,
+          "linha": 637,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -18266,7 +18290,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "direto",
           "exports": [
             "SurgirAoRolar"
@@ -20463,7 +20487,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 621,
+          "linha": 637,
           "uso": "direto",
           "exports": [
             "VoltarAoTopo"
@@ -20499,7 +20523,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161,
+          "linha": 162,
           "uso": "dentro de outro exemplo",
           "exports": [
             "VoltarAoTopo"
@@ -23344,7 +23368,7 @@
       "nome": "FundoDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 23,
+      "linha": 24,
       "descricao": "Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda.",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -23355,7 +23379,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 162
         },
         {
           "pagina": "navegacao-landing",
@@ -23363,7 +23387,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376
+          "linha": 392
         }
       ],
       "usaComponentes": [
@@ -23376,7 +23400,7 @@
       "nome": "CaixaDeRolagem",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 47,
+      "linha": 48,
       "descricao": "Caixa de demonstração com rolagem própria (região rolável, alcançável pelo teclado).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -23387,7 +23411,7 @@
           "ancora": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 162
         },
         {
           "pagina": "navegacao-landing",
@@ -23395,7 +23419,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 225
         },
         {
           "pagina": "navegacao-landing",
@@ -23403,7 +23427,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376
+          "linha": 392
         },
         {
           "pagina": "navegacao-landing",
@@ -23411,7 +23435,7 @@
           "ancora": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 427
+          "linha": 443
         },
         {
           "pagina": "navegacao-landing",
@@ -23419,7 +23443,7 @@
           "ancora": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 526
+          "linha": 542
         },
         {
           "pagina": "navegacao-landing",
@@ -23427,7 +23451,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 567
+          "linha": 583
         },
         {
           "pagina": "navegacao-landing",
@@ -23435,7 +23459,7 @@
           "ancora": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 621
+          "linha": 637
         }
       ],
       "usaComponentes": [],
@@ -23445,7 +23469,7 @@
       "nome": "Recheio",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 99,
+      "linha": 100,
       "descricao": "Blocos neutros para dar rolagem às demonstrações (decorativos).",
       "pagina": "navegacao-landing",
       "paginaRotulo": "Navegação de landing page",
@@ -23456,7 +23480,7 @@
           "ancora": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 225
         },
         {
           "pagina": "navegacao-landing",
@@ -23464,7 +23488,7 @@
           "ancora": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376
+          "linha": 392
         },
         {
           "pagina": "navegacao-landing",
@@ -23472,7 +23496,7 @@
           "ancora": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 567
+          "linha": 583
         }
       ],
       "usaComponentes": [],
@@ -24160,7 +24184,7 @@
       "ancora": "nav-exemplo",
       "titulo": "Página de exemplo",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 161,
+      "linha": 162,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "CurvaSecao",
@@ -24177,7 +24201,7 @@
       "ancora": "nav-curva",
       "titulo": "Curva entre seções",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 327,
+      "linha": 343,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "CurvaSecao"
@@ -24189,9 +24213,10 @@
       "ancora": "nav-menu-ancoras",
       "titulo": "Menu de âncoras",
       "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-      "linha": 427,
+      "linha": 443,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
+        "CabecalhoDoSite",
         "MenuDeAncoras"
       ]
     }
@@ -28332,55 +28357,55 @@
           "id": "nav-exemplo",
           "titulo": "Página de exemplo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 161
+          "linha": 162
         },
         {
           "id": "nav-hero-aba",
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 224
+          "linha": 225
         },
         {
           "id": "nav-curva",
           "titulo": "Curva entre seções",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 327
+          "linha": 343
         },
         {
           "id": "nav-parallax",
           "titulo": "Parallax",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 376
+          "linha": 392
         },
         {
           "id": "nav-menu-ancoras",
           "titulo": "Menu de âncoras",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 427
+          "linha": 443
         },
         {
           "id": "nav-progresso",
           "titulo": "Progresso de leitura",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 526
+          "linha": 542
         },
         {
           "id": "nav-secao-fixa",
           "titulo": "Seção fixa",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 567
+          "linha": 583
         },
         {
           "id": "nav-surgir",
           "titulo": "Surgir ao rolar e voltar ao topo",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 621
+          "linha": 637
         },
         {
           "id": "nav-classes",
           "titulo": "Classes de CSS puro",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
-          "linha": 667
+          "linha": 683
         }
       ]
     },
