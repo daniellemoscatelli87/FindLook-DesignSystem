@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 169 arquivos de componentes em `src/app/components/ui/` com 543 componentes exportados · 106 templates e padrões ainda só em demonstração · 55 seções com marcação feita à mão · 194 tokens · 38 páginas e 335 âncoras no site (https://designsystem.findlook.com.br) · 70 propostas de componente.
+**Resumo:** 170 arquivos de componentes em `src/app/components/ui/` com 546 componentes exportados · 106 templates e padrões ainda só em demonstração · 55 seções com marcação feita à mão · 194 tokens · 38 páginas e 336 âncoras no site (https://designsystem.findlook.com.br) · 72 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -181,7 +181,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### breadcrumb
 
 - **Arquivo:** [src/app/components/ui/breadcrumb.tsx](src/app/components/ui/breadcrumb.tsx)
-- **Quando usar:** Trilha que mostra onde a página está na hierarquia.
+- **Quando usar:** Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).
 - **Componentes:**
   - `Breadcrumb`
   - `BreadcrumbList` (props: `className`)
@@ -190,6 +190,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `BreadcrumbPage` (props: `className`)
   - `BreadcrumbSeparator` (props: `children`, `className`)
   - `BreadcrumbEllipsis` (props: `className`)
+  - `Trilha` (props: `itens`, `modo`, `componenteDeLink`, `rotulo`, `textos`, `className`): Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current="page";
 - **Onde ver:** Sobreposições (overlays) › Trilha de navegação (breadcrumb) (`overlays#breadcrumb`)
 
 ### busca-pecas
@@ -758,7 +759,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 140 seções (ver `catalogo.json`)
+- **Onde ver:** Mascote & Ilustrações › Personagem (Nyx) (`ilustracoes#mascote-personagem`) · Mascote & Ilustrações › Diretrizes de uso (`ilustracoes#mascote-diretrizes`) · Fundamentos › Tipografia (`colors#typography`) · e mais 142 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -1062,6 +1063,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `LuzesDifusas` (props: `variante`, `dissolver`, `className`)
 - **Onde ver:** Cards › Vidro no tema escuro (`cards#card-glass-escuro`)
+
+### mais-acoes
+
+- **Arquivo:** [src/app/components/ui/mais-acoes.tsx](src/app/components/ui/mais-acoes.tsx)
+- **Quando usar:** Mais ações (BotaoMaisAcoes e JanelaDeAcoes): as ações complementares de uma página ou de uma área grande, numa janela no estilo da busca do DS (Dialog + Command). O mesmo componente e a mesma API nos dois design systems.
+- **Componentes:**
+  - `JanelaDeAcoes` (props: `aberta`, `onAbertaChange`, `acoes`, `titulo`, `descricao`, `componenteDeLink`, `gatilho`, `textos`)
+  - `BotaoMaisAcoes` (props: `acoes`, `rotulo`, `forma`, `titulo`, `descricao`, `componenteDeLink`, `desabilitado`, `textos`, `className`)
+- **Onde ver:** Sobreposições (overlays) › Mais ações (`overlays#mais-acoes`)
 
 ### mapa-lojas
 
@@ -1815,13 +1825,13 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 
 | Padrão | Onde ver | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|---|
-| `SettingsTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:129](src/app/components/showcase/TemplatesShowcase.tsx#L129) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `CartaoDeEscolha`, `GrupoDeCartoesDeEscolha`, `Switch` | 11 |
-| `AuthTemplate`<br>3. Entrar e criar conta (loja parceira) | Templates › Entrar e criar conta (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:353](src/app/components/showcase/TemplatesShowcase.tsx#L353) | `Button`, `Campo`, `Checkbox`, `EstadoFinal`, `LinkDeTexto`, `ListaDeVantagens`, `MolduraDeConta` | 0 |
-| `TeamTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:465](src/app/components/showcase/TemplatesShowcase.tsx#L465) | `CabecalhoDaPagina`, `CardComCabecalho`, `Dica`, `SegmentedControl` | 17 |
-| `InboxTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:733](src/app/components/showcase/TemplatesShowcase.tsx#L733) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho` | 10 |
-| `PricingTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:911](src/app/components/showcase/TemplatesShowcase.tsx#L911) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 4 |
-| `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1008](src/app/components/showcase/TemplatesShowcase.tsx#L1008) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
-| `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1400](src/app/components/showcase/TemplatesShowcase.tsx#L1400) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
+| `SettingsTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:130](src/app/components/showcase/TemplatesShowcase.tsx#L130) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `CartaoDeEscolha`, `GrupoDeCartoesDeEscolha`, `Switch` | 11 |
+| `AuthTemplate`<br>3. Entrar e criar conta (loja parceira) | Templates › Entrar e criar conta (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:354](src/app/components/showcase/TemplatesShowcase.tsx#L354) | `Button`, `Campo`, `Checkbox`, `EstadoFinal`, `LinkDeTexto`, `ListaDeVantagens`, `MolduraDeConta` | 0 |
+| `TeamTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:466](src/app/components/showcase/TemplatesShowcase.tsx#L466) | `CabecalhoDaPagina`, `CardComCabecalho`, `Dica`, `SegmentedControl` | 15 |
+| `InboxTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:730](src/app/components/showcase/TemplatesShowcase.tsx#L730) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho` | 10 |
+| `PricingTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:908](src/app/components/showcase/TemplatesShowcase.tsx#L908) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 3 |
+| `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1005](src/app/components/showcase/TemplatesShowcase.tsx#L1005) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
+| `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1397](src/app/components/showcase/TemplatesShowcase.tsx#L1397) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
 ### 2.2 Padrões nas páginas de componentes (64)
 
@@ -1835,7 +1845,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `PrototipoDoPainel` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:254](src/app/components/showcase/PainelTemplates.tsx#L254) | `AnelDePontuacao`, `BannerPromocional`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `CardDePlano`, `CardDoPainel` +38 | 7 |
 | `PaginaInicio`<br>Páginas | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:366](src/app/components/showcase/PainelTemplates.tsx#L366) | `AnelDePontuacao`, `BannerPromocional`, `CabecalhoDaPagina`, `CardDoPainel`, `CardIndicador`, `CarrosselDeDicas`, `FaixaDeBeneficios`, `GradeDeCards` +10 | 1 |
 | `PaginaEmBreve` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:580](src/app/components/showcase/PainelTemplates.tsx#L580) | `CabecalhoDaPagina` | 3 |
-| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1172](src/app/components/showcase/TemplatesShowcase.tsx#L1172) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
+| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1169](src/app/components/showcase/TemplatesShowcase.tsx#L1169) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
 | `AberturaDeDesempenho`<br>Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto. | Padrões do produto › Performance page opening (`produto#produto-abertura-desempenho`) | [src/app/components/showcase/AberturaDeDesempenho.tsx:14](src/app/components/showcase/AberturaDeDesempenho.tsx#L14) | `BadgeDeFaixa`, `Button`, `CabecalhoComIlustracao`, `CardComCabecalho`, `CardDeInformacao`, `CardDeNota`, `FaixaDeBeneficios`, `IconeEstrela` +4 | 6 |
 | `CadastroEmEtapasDemo`<br>Demonstração | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:179](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L179) | `Alert`, `AlertDescription`, `AlertTitle`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `CardDePreco`, `CartaoDeEscolha` +17 | 2 |
 | `CombinacoesDoCadastro` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:750](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L750) | `GradeDeCards` | 4 |
@@ -1870,9 +1880,9 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoBannerPromocional`<br>Banner promocional | Feedback › Banner promocional (`feedback#banner-promocional`) | [src/app/components/showcase/FeedbackShowcase.tsx:149](src/app/components/showcase/FeedbackShowcase.tsx#L149) | `BannerPromocional`, `IconeModa` | 2 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |
 | `RegraDoIconeComBase` | Ícones › Base do ícone (`icons#icon-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:26](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L26) | `Card`, `GradeDeCards`, `IconeComBase` | 1 |
-| `DrawerDemo`<br>Drawer | Sobreposições (overlays) | [src/app/components/showcase/OverlaysShowcase.tsx:140](src/app/components/showcase/OverlaysShowcase.tsx#L140) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 3 |
-| `ExemploMenuRecolhivel`<br>Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão "≡ Menu" no topo, que recolhe e expande. | Sobreposições (overlays) › Menu do painel (`overlays#menu-painel`) | [src/app/components/showcase/OverlaysShowcase.tsx:194](src/app/components/showcase/OverlaysShowcase.tsx#L194) | `BarraSuperiorDoPainel`, `GatilhoDaConta`, `GrupoDoMenu`, `ItemDoMenu`, `MenuLateral`, `MenuLateralProvider`, `NavDoMenu`, `TopoDoMenu` | 4 |
-| `ExemploOpcaoA`<br>Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. | Sobreposições (overlays) › (`overlays#cabecalho-pagina-cards`) | [src/app/components/showcase/OverlaysShowcase.tsx:243](src/app/components/showcase/OverlaysShowcase.tsx#L243) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `Switch` | 1 |
+| `DrawerDemo`<br>Drawer | Sobreposições (overlays) | [src/app/components/showcase/OverlaysShowcase.tsx:113](src/app/components/showcase/OverlaysShowcase.tsx#L113) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 3 |
+| `ExemploMenuRecolhivel`<br>Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão "≡ Menu" no topo, que recolhe e expande. | Sobreposições (overlays) › Menu do painel (`overlays#menu-painel`) | [src/app/components/showcase/OverlaysShowcase.tsx:167](src/app/components/showcase/OverlaysShowcase.tsx#L167) | `BarraSuperiorDoPainel`, `GatilhoDaConta`, `GrupoDoMenu`, `ItemDoMenu`, `MenuLateral`, `MenuLateralProvider`, `NavDoMenu`, `TopoDoMenu` | 4 |
+| `ExemploOpcaoA`<br>Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. | Sobreposições (overlays) › (`overlays#cabecalho-pagina-cards`) | [src/app/components/showcase/OverlaysShowcase.tsx:216](src/app/components/showcase/OverlaysShowcase.tsx#L216) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `Switch` | 1 |
 | `FundoDaPagina`<br>Fundo da página do painel, onde o cabeçalho fica (sem card em volta). | Sobreposições (overlays) › (`overlays#cabecalho-variacao-titulo`) (+4) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:66](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L66) |  | 1 |
 | `ConteudoDaAba`<br>Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa). | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:71](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L71) | `Card`, `CardContent` | 3 |
 | `TelaDeExemplo`<br>Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela. | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:91](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L91) | `AbasDaPagina`, `CabecalhoDaPagina`, `Card`, `CardContent` | 1 |
@@ -1968,7 +1978,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:1039](src/app/components/showcase/MotionShowcase.tsx#L1039) |  | 6 |
 | Movimento › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1323](src/app/components/showcase/MotionShowcase.tsx#L1323) |  | 7 |
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1669](src/app/components/showcase/MotionShowcase.tsx#L1669) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:153](src/app/components/showcase/CatalogoShowcase.tsx#L153) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:154](src/app/components/showcase/CatalogoShowcase.tsx#L154) | `Input` | 5 |
 | Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:332](src/app/components/showcase/ProdutoShowcase.tsx#L332) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
 | Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:168](src/app/components/showcase/FormShowcase.tsx#L168) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
@@ -1987,9 +1997,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:498](src/app/components/showcase/FeedbackShowcase.tsx#L498) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:124](src/app/components/showcase/IconsShowcase.tsx#L124) |  | 8 |
-| Sobreposições (overlays) › Menu suspenso (dropdown) (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:515](src/app/components/showcase/OverlaysShowcase.tsx#L515) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
-| Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:565](src/app/components/showcase/OverlaysShowcase.tsx#L565) | `Calendar`, `Dialog`, `Popover` | 3 |
-| Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:652](src/app/components/showcase/OverlaysShowcase.tsx#L652) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
+| Sobreposições (overlays) › Menu suspenso (dropdown) (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:477](src/app/components/showcase/OverlaysShowcase.tsx#L477) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
+| Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:530](src/app/components/showcase/OverlaysShowcase.tsx#L530) | `Calendar`, `Dialog`, `Popover` | 3 |
+| Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:617](src/app/components/showcase/OverlaysShowcase.tsx#L617) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Header e menus › Logo no celular (`header#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
 | Painel lateral › Anatomia (`sidepanel#sidepanel-anatomy`) | [src/app/components/showcase/SidePanelShowcase.tsx:158](src/app/components/showcase/SidePanelShowcase.tsx#L158) |  | 3 |
 | Etapas (Stepper) › Demonstração (`stepper#stepper-demo`) | [src/app/components/showcase/StepperShowcase.tsx:26](src/app/components/showcase/StepperShowcase.tsx#L26) | `Button`, `Stepper` | 3 |
@@ -2353,6 +2363,8 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
 | [Comparação com referência](propostas/2026-11-30-comparacao-com-referencia.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
+| [Mais ações (BotaoMaisAcoes e JanelaDeAcoes)](propostas/2026-12-01-mais-acoes.md) | — | proposta |
+| [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 
 ## 6. Páginas e âncoras do site
 
@@ -2382,7 +2394,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Feedback** (`feedback`): `abas-contador` Abas com contador · `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `banner-promocional` Banner promocional · `toasts` Notificações (toast) · `progress` Progresso · `skeleton` Carregamento (skeleton) · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips filtráveis · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Círculos de avatares · `empty-states` Estados vazios · `listas-painel` Listas de atividade e ações · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-base` Base do ícone · `icon-library` Biblioteca · `icons-tokens` Tokens
-- **Sobreposições (overlays)** (`overlays`): `breadcrumb` Trilha de navegação (breadcrumb) · `pagination` Paginação · `menu-painel` Menu do painel · `barra-superior` Barra superior · `cabecalho-pagina-cards` · `dropdown` Menu suspenso (dropdown) · `dialogs` Diálogos · `accordion` Sanfona (accordion) · `overlays-tokens` Tokens · `cabecalho-pagina` Cabeçalho da página · `cabecalho-variacao-titulo` · `cabecalho-variacao-uma-acao` · `cabecalho-variacao-duas-acoes` · `cabecalho-variacao-secundaria` · `cabecalho-variacao-titulo-longo` · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Dica de contexto (tooltip) · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação)
+- **Sobreposições (overlays)** (`overlays`): `pagination` Paginação · `menu-painel` Menu do painel · `barra-superior` Barra superior · `cabecalho-pagina-cards` · `dropdown` Menu suspenso (dropdown) · `dialogs` Diálogos · `accordion` Sanfona (accordion) · `overlays-tokens` Tokens · `cabecalho-pagina` Cabeçalho da página · `cabecalho-variacao-titulo` · `cabecalho-variacao-uma-acao` · `cabecalho-variacao-duas-acoes` · `cabecalho-variacao-secundaria` · `cabecalho-variacao-titulo-longo` · `mais-acoes` Mais ações · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Dica de contexto (tooltip) · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha de navegação (breadcrumb)
 - **Header e menus** (`header`): `header-demo` Demonstração · `header-models` Modelos · `header-scroll` Comportamentos de rolagem · `header-mobile` Menus no celular · `header-backgrounds` Fundos por trás do header · `header-a11y` Checklist de acessibilidade · `header-usage` Uso · `header-tokens` Tokens · `header-logo-celular` Logo no celular
 - **Painel lateral** (`sidepanel`): `sidepanel-anatomy` Anatomia · `sidepanel-behavior` Comportamento · `sidepanel-store` Formulário em painel · `sidepanel-a11y` Checklist de acessibilidade · `sidepanel-usage` Uso · `sidepanel-tokens` Tokens
 - **Linha do tempo** (`timeline`): `timeline-demo` Demonstração · `timeline-anatomy` Anatomia · `timeline-motion` Movimento: indicador de etapas · `timeline-usage` Uso · `lista-de-passos` Lista de passos · `seletor-de-etapa` Seletor de etapa

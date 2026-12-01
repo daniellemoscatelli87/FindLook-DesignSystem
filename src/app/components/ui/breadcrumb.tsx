@@ -1,8 +1,9 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { ArrowLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 
 import { cn } from "./utils";
+import { Button } from "./button";
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="Caminho da página" data-slot="breadcrumb" {...props} />;
@@ -107,3 +108,99 @@ export {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 };
+
+/* ── Trilha (o breadcrumb montado a partir de uma lista) ─────────────────────────────────────── */
+type ItemDaTrilha = {
+  rotulo: string;
+  href?: string;
+  onClick?: () => void;
+};
+
+type TrilhaProps = {
+  /** Da página mais alta até a atual: a última é a página atual (sem link, com aria-current). */
+  itens: ItemDaTrilha[];
+  /**
+   * "trilha": a trilha inteira; "voltar": seta para a página de cima e o nome da página atual (celular e tablet);
+   * "auto" (padrão): trilha a partir de 1280 px de tela e "voltar" abaixo disso.
+   */
+  modo?: "auto" | "trilha" | "voltar";
+  /** Componente de link do roteador do produto (ex.: Link do Next.js). */
+  componenteDeLink?: React.ElementType;
+  /** Nome da trilha para leitores de tela (padrão: o do Breadcrumb). Dê um nome único se houver mais de uma na página. */
+  rotulo?: string;
+  textos?: { voltarPara?: string };
+  className?: string;
+};
+
+/** Link ou botão de um item da trilha (com href, o link do produto; sem href, um botão com onClick). */
+const DestinoDaTrilha = React.forwardRef<HTMLElement, { href?: string; onClick?: () => void; componenteDeLink?: React.ElementType; children: React.ReactNode } & Omit<React.HTMLAttributes<HTMLElement>, "onClick">>(
+  function DestinoDaTrilha({ href, onClick, componenteDeLink, children, ...props }, ref) {
+    if (href) {
+      const L = componenteDeLink ?? "a";
+      return <L ref={ref} href={href} onClick={onClick} {...props}>{children}</L>;
+    }
+    return <button ref={ref as React.Ref<HTMLButtonElement>} type="button" onClick={onClick} {...props}>{children}</button>;
+  },
+);
+
+/**
+ * Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras:
+ * - a última é a página atual: sem link, em --foreground, com aria-current="page";
+ * - os itens do meio longos são cortados com reticências (até 12rem) e mostram o nome inteiro no balão do navegador; o
+ *   primeiro e o último nunca são cortados;
+ * - celular e tablet (abaixo de 1280 px, no modo "auto"): a trilha vira "voltar": seta para a página de cima (nome
+ *   "Voltar para …") e o nome da página atual ao lado (escondido dos leitores de tela, que já leem o título);
+ * - é o que o CabecalhoDaPagina usa na primeira linha.
+ */
+function Trilha({ itens, modo = "auto", componenteDeLink, rotulo, textos, className }: TrilhaProps) {
+  if (!itens.length) return null;
+  const tx = { voltarPara: "Voltar para", ...textos };
+  const nome = rotulo ? { "aria-label": rotulo } : {};
+  const pai = itens.length > 1 ? itens[itens.length - 2] : undefined;
+  const atual = itens[itens.length - 1]!;
+
+  const inteira = (
+    <Breadcrumb data-slot="trilha" className={cn(modo === "auto" && "max-xl:hidden", modo !== "auto" && className)} {...nome}>
+      <BreadcrumbList>
+        {itens.map((item, i) => {
+          const ultimo = i === itens.length - 1;
+          const meio = i > 0 && !ultimo;
+          return (
+            <React.Fragment key={item.rotulo + i}>
+              {i > 0 && <BreadcrumbSeparator />}
+              <BreadcrumbItem className="min-w-0">
+                {ultimo ? (
+                  <BreadcrumbPage>{item.rotulo}</BreadcrumbPage>
+                ) : (
+                  <BreadcrumbLink asChild>
+                    <DestinoDaTrilha href={item.href} onClick={item.onClick} componenteDeLink={componenteDeLink} title={meio ? item.rotulo : undefined}>
+                      <span className={cn(meio && "block max-w-[12rem] truncate")}>{item.rotulo}</span>
+                    </DestinoDaTrilha>
+                  </BreadcrumbLink>
+                )}
+              </BreadcrumbItem>
+            </React.Fragment>
+          );
+        })}
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+
+  const voltar = pai ? (
+    <Breadcrumb data-slot="trilha-voltar" className={cn("-ml-3 flex min-h-11 items-center gap-2", modo === "auto" && "xl:hidden", modo !== "auto" && className)} {...nome}>
+      <Button asChild variant="ghost" size="icon-lg" className="shrink-0 text-foreground">
+        <DestinoDaTrilha href={pai.href} onClick={pai.onClick} componenteDeLink={componenteDeLink} aria-label={`${tx.voltarPara} ${pai.rotulo}`}>
+          <ArrowLeft aria-hidden className="size-5" />
+        </DestinoDaTrilha>
+      </Button>
+      <span aria-hidden className="min-w-0 truncate text-body-lg font-semibold text-foreground">{atual.rotulo}</span>
+    </Breadcrumb>
+  ) : null;
+
+  if (modo === "trilha") return inteira;
+  if (modo === "voltar") return voltar;
+  return <div data-slot="trilha-auto" className={className}>{inteira}{voltar}</div>;
+}
+
+export { Trilha };
+export type { ItemDaTrilha, TrilhaProps };

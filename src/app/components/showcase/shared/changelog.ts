@@ -17,6 +17,21 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Mais ações: um componente próprio do DS"),
+    desc: pt("Novo ui/mais-acoes.tsx, igual nos dois DS: BotaoMaisAcoes (o botão com os três pontinhos, em três formas: \"botao\" com texto, \"icone\" e \"redondo\" para barras flutuantes) e JanelaDeAcoes (a janela no estilo da busca do DS, Dialog + Command: centralizada no tablet e no computador, folha no pé da tela no celular; setas, Enter e Esc; foco preso e devolvido; destrutivas por último, com confirmação). É para as ações da página toda ou de uma área grande; o Botão de ações (BotaoDeAcoes) continua para as ações de um card ou de uma linha, e as duas seções dizem quando usar cada um. O CabecalhoDaPagina passa a usar o BotaoMaisAcoes. Seção Sobreposições › Mais ações."),
+    page: "overlays", anchor: "mais-acoes",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Trilha (breadcrumb): a Trilha e as regras"),
+    desc: pt("Nova Trilha em ui/breadcrumb.tsx, igual nos dois DS: a trilha montada a partir de uma lista de itens, com as regras do cabeçalho da página: o último item é a página atual (sem link, aria-current), os itens longos do meio são cortados a 12rem com o nome inteiro ao passar o mouse, e abaixo de 1280 px (modo \"auto\") a trilha vira \"voltar\" (seta para a página de cima e o nome da página atual). O CabecalhoDaPagina usa a Trilha. A seção Breadcrumb foi reescrita como Sobreposições › Trilha (breadcrumb)."),
+    page: "overlays", anchor: "breadcrumb",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Templates e abas seguem o novo cabeçalho da página"),
+    desc: pt("Os templates com cabeçalho de página usam o CabecalhoDaPagina com o modelo de ações (acaoPrincipal, acaoSecundaria, maisAcoes), e as molduras dos templates seguram a barra flutuante do celular. As regras das Abas ganham as abas da página (AbasDaPagina no cabeçalho, links quando cada aba é uma página, rolagem para o lado no celular com a aba escolhida à vista) e que aba nunca guarda ação."),
+    page: "templates",
+  },
+  {
     date: "Nov 2026", kind: "Updated", title: pt("Abas: pílula dentro de cards, sublinhadas no fundo da página"),
     desc: pt("Regra da dona do produto (30/11/2026), nos dois DS: \"Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas.\" O estilo sublinhado vira variante do componente Tabs: TabsList estilo=\"sublinhado\" (as TabsTrigger seguem), um desenho sublinhado só, igual ao das abas do cabeçalho da página (AbasDaPagina, com as mesmas classes, abasSublinhadas em tabs.tsx): linha divisória sutil na largura toda, a aba escolhida em --primary-text e seminegrito e um indicador de 2 px na cor da marca que desliza até ela. O AbasComContador estilo=\"pagina\" e \"sublinhado\" passa ao mesmo desenho (com a divisória). A seção Abas foi reescrita com a regra (quando usar cada estilo, a diferença para o Controle segmentado, que é campo e não aba), uma página de exemplo com os dois estilos e faça / não faça; Abas com contador explica a mesma regra. A quantidade das abas não escolhidas do AbasComContador passa a usar --foreground (o cinza ficava em 4,41:1 dentro do trilho da pílula)."),
     page: "feedback", anchor: "tabs",

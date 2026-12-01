@@ -130,7 +130,7 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         "A abertura de toda tela do painel e da área restrita: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório, e cada parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
-      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Breadcrumb", "Button", "Dialog", "Command", "Heading", "AlertDialog"]}
+      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}
       api={`import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
 
 <CabecalhoDaPagina
