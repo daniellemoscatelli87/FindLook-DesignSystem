@@ -21,6 +21,19 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha do topo: agora dá para tocar"),
+    desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
+    desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
+    page: "catalogo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Faixa da trilha: fundo sólido"),
+    desc: pt("A faixa da trilha no topo do site do DS ficou com fundo sólido: o texto que rola por baixo não aparece mais através dela."),
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Novidades: curtas, numa linha do tempo"),
     desc: pt("Cada novidade tem título, uma frase simples, o tipo, a data e o botão Visualizar; as mais antigas abrem em Ver mais."),
     page: "overview", anchor: "whats-new",
