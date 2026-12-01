@@ -1,5 +1,5 @@
 import React from "react";
-import { Ban, CheckCircle2, AlertCircle, Heart, MessageCircle } from "lucide-react";
+import { Ban, CheckCircle2, AlertCircle, ClipboardCheck, Heart, MapPin, MessageCircle, Store, Trophy } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { DoDont, Mono } from "./shared/Guidance";
 import { Card, CardContent } from "../ui/card";
@@ -8,6 +8,7 @@ import { ChipDeEstado } from "../ui/chip-de-estado";
 import { MapaCoropletico, LegendaDoMapa, BarrasHorizontais, corDoMapa, type FaixaDoMapa } from "../ui/graficos";
 import { CartaoDePecaDoPainel } from "../ui/cartao-de-peca-do-painel";
 import { CartaoSobreOMapa } from "../ui/cartao-sobre-o-mapa";
+import { FaixaDeDestaques, DestaqueDaFaixa } from "../ui/faixa-de-destaques";
 import { SectionBlock } from "./shared/SectionBlock";
 import { MolduraDeCelular, CabecalhoDaConversa, Conversa, BalaoDaConversa, CampoDeMensagem, type FotoDoCampo } from "../ui/conversa";
 
@@ -219,6 +220,92 @@ export function SecaoCartaoSobreOMapa() {
           ["Estados", "Normal (branco, borda fina, sombra média) e ativo (o mapa está no modo da ação: fundo e borda da marca, bem leves). Entra com um esmaecer; com menos movimento, aparece pronto."],
           ["Acessibilidade", "Região com o nome do título; o número também vai no texto; ações são Button do DS (44 px no toque). O mapa troca o aria-label junto com o modo, e a lista equivalente continua disponível."],
           ["Medidas", "Até 240 px de largura (no celular, a largura do mapa menos os botões de zoom); texto de 12 px; espaços de 4 e 8 px."],
+        ].map(([t, d]) => (
+          <div key={t} className="min-w-0"><dt className="font-semibold text-foreground">{t}</dt><dd className="m-0 mt-1 leading-relaxed text-muted-foreground">{d}</dd></div>
+        ))}
+      </dl>
+    </SectionBlock>
+  );
+}
+
+/* ── Faixa de destaques ── */
+
+export function SecaoFaixaDeDestaques() {
+  const [ligado, setLigado] = React.useState(false);
+  const [aviso, setAviso] = React.useState("Toque num destaque.");
+  return (
+    <SectionBlock
+      id="faixa-de-destaques"
+      titulo="Faixa de destaques"
+      quando="Uma faixa de ponta a ponta, no rosa claro de apoio, com dois ou três destaques curtos lado a lado (ícone, frase com a parte importante na cor da marca e, se preciso, uma linha de apoio). Fica no topo de um card, acima do mapa ou do gráfico que resume, para mostrar primeiro o que importa. Um destaque pode ligar um modo do conteúdo (por exemplo, mostrar no mapa só as empresas novas) ou levar a um ponto dele. Não use para números que são o foco da página (Card de indicador) nem para avisos (Alerta)."
+      arquivo="ui/faixa-de-destaques.tsx"
+      nomes={["FaixaDeDestaques", "DestaqueDaFaixa"]}
+      api={`import { FaixaDeDestaques, DestaqueDaFaixa } from "@/app/components/ui/faixa-de-destaques";
+
+<FaixaDeDestaques
+  rotulo="Destaques do mapa"
+  itens={[
+    { id: "novas", icone: <ClipboardCheck />, ativo: soNovas, onClick: () => setSoNovas(!soNovas),
+      titulo: <><DestaqueDaFaixa>+12</DestaqueDaFaixa> empresas novas para conferir</>,
+      texto: soNovas ? "No mapa agora. Toque de novo para ver tudo." : undefined },
+    { id: "maior", icone: <Trophy />, onClick: () => escolher("Região 5"),
+      titulo: <>A <DestaqueDaFaixa>Região 5</DestaqueDaFaixa> é a que tem mais lojas</> },
+  ]}
+/>`}
+      faca={[
+        "Frases curtas, com uma só parte na cor da marca (o número ou o nome).",
+        "Um destaque com ação faz algo no conteúdo logo abaixo (ligar um modo, escolher uma região), e o texto de apoio diz o estado ligado.",
+        "Dois destaques lado a lado; três só quando as frases são bem curtas.",
+      ]}
+      naoFaca={[
+        "Não misture destaques com e sem ação na mesma faixa sem necessidade: a seta mostra quem se toca.",
+        "Não use a faixa como menu de navegação nem com mais de três destaques.",
+        "Não pinte a frase inteira de rosa: a cor marca só a parte importante.",
+      ]}
+    >
+      <Card>
+        <CardContent className="space-y-6 p-6">
+          <div data-demo="faixa-de-destaques">
+            <FaixaDeDestaques
+              rotulo="Destaques do mapa de exemplo"
+              itens={[
+                {
+                  id: "novas",
+                  icone: <ClipboardCheck />,
+                  ativo: ligado,
+                  onClick: () => { setLigado(!ligado); setAviso(ligado ? "O mapa voltou a mostrar todas as lojas." : "O mapa mostra só as 12 empresas novas."); },
+                  titulo: <><DestaqueDaFaixa>+12</DestaqueDaFaixa> empresas novas para conferir</>,
+                  texto: ligado ? "No mapa agora. Toque de novo para ver tudo." : undefined,
+                },
+                {
+                  id: "maior",
+                  icone: <Trophy />,
+                  onClick: () => setAviso("A Região 5 foi escolhida no mapa."),
+                  titulo: <>A <DestaqueDaFaixa>Região 5</DestaqueDaFaixa> é a que tem mais lojas</>,
+                },
+              ]}
+            />
+            <p aria-live="polite" className="m-0 mt-3 text-center text-body-sm text-muted-foreground">{aviso}</p>
+          </div>
+          <div>
+            <p className="m-0 mb-2 text-body-sm font-semibold text-foreground">Só informativa (sem ação), com três destaques</p>
+            <FaixaDeDestaques
+              rotulo="Resumo de exemplo"
+              itens={[
+                { id: "lojas", icone: <Store />, titulo: <><DestaqueDaFaixa>240</DestaqueDaFaixa> lojas</>, texto: "Em 9 regiões." },
+                { id: "regioes", icone: <MapPin />, titulo: <><DestaqueDaFaixa>3</DestaqueDaFaixa> regiões novas</>, texto: "Neste mês." },
+                { id: "conferir", icone: <ClipboardCheck />, titulo: <><DestaqueDaFaixa>+12</DestaqueDaFaixa> para conferir</>, texto: "Empresas de exemplo." },
+              ]}
+            />
+          </div>
+        </CardContent>
+      </Card>
+      <dl className="m-0 grid gap-x-6 gap-y-4 rounded-lg border border-border p-4 text-body-sm sm:grid-cols-2 sm:p-6">
+        {[
+          ["Variações", "Dois ou três destaques; com ação (onClick: botão; href: link; com ativo, botão de ligar e desligar) ou só informativos; com ou sem linha de apoio. A partir de 672 px de largura da faixa, lado a lado com a divisória vertical curta; abaixo disso, um embaixo do outro, com a divisória horizontal."],
+          ["Estados", "Parado (no rosa claro), hover (sobe para o branco do card com a sombra xs; a seta anda um pouco), foco pelo teclado (anel), pressionado (encolhe de leve) e ligado (branco com a borda da marca e o X no lugar da seta). Entra com um esmaecer; com menos movimento, sem animação nem deslocamento."],
+          ["Acessibilidade", "Lista com nome (rotulo); destaque com ação é botão ou link com o nome da frase; o modo ligado usa aria-pressed e o texto de apoio diz o estado; a cor nunca é o único sinal (seta e X); alvo de 44 px ou mais; texto da marca em --primary-text (4,5:1 ou mais sobre o rosa claro)."],
+          ["Medidas", "Faixa com 8 px de respiro e cantos de 16 px; destaque com 16 px de respiro (12 px em telas estreitas) e cantos de 12 px; ícone na base de 44 px; frase de 18 px (20 px lado a lado), em negrito; apoio de 14 px."],
         ].map(([t, d]) => (
           <div key={t} className="min-w-0"><dt className="font-semibold text-foreground">{t}</dt><dd className="m-0 mt-1 leading-relaxed text-muted-foreground">{d}</dd></div>
         ))}

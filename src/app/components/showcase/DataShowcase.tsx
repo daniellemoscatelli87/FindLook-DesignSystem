@@ -24,7 +24,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
-import { SecaoMapaComFaixas, SecaoCartaoSobreOMapa, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
+import { SecaoMapaComFaixas, SecaoCartaoSobreOMapa, SecaoFaixaDeDestaques, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -718,6 +718,7 @@ export function DataShowcase() {
         <SecaoGradeDeMiniaturas />
         <SecaoMapaComFaixas />
         <SecaoCartaoSobreOMapa />
+        <SecaoFaixaDeDestaques />
         <SecaoBarrasHorizontaisComLink />
       </div>
     </>
