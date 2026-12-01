@@ -6,12 +6,12 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 169,
-    "componentesExportados": 542,
+    "componentesExportados": 543,
     "templatesEPadroesSoEmDemonstracao": 106,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 331,
+    "ancoras": 332,
     "propostas": 71
   },
   "componentes": [
@@ -1191,7 +1191,7 @@
           "ancora": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 185,
+          "linha": 188,
           "uso": "direto",
           "exports": [
             "BotaoDeEnvio"
@@ -1970,7 +1970,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 172,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2379,6 +2379,18 @@
           "titulo": "Hero com a aba Saiba mais",
           "arquivo": "src/app/components/showcase/NavegacaoLandingShowcase.tsx",
           "linha": 224,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2799,7 +2811,7 @@
           "ancora": "campo-padrao",
           "titulo": "Campo (o campo padrão)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 74,
+          "linha": 75,
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
@@ -2840,7 +2852,7 @@
           "ancora": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 172,
+          "linha": 175,
           "uso": "direto",
           "exports": [
             "CaixaDeCodigo"
@@ -2921,7 +2933,7 @@
           "ancora": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 197,
+          "linha": 200,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -3091,7 +3103,7 @@
           "ancora": "campo-padrao",
           "titulo": "Campo (o campo padrão)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 74,
+          "linha": 75,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -3105,7 +3117,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 119,
+          "linha": 120,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3117,7 +3129,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3129,7 +3141,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 206,
+          "linha": 209,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3245,6 +3257,18 @@
             "Campo",
             "GradeDeCampos"
           ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MensagemDeErro"
+          ]
         }
       ]
     },
@@ -3353,7 +3377,7 @@
           "ancora": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 119,
+          "linha": 120,
           "uso": "direto",
           "exports": [
             "CampoDeBusca"
@@ -3440,7 +3464,7 @@
           "ancora": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 206,
+          "linha": 209,
           "uso": "direto",
           "exports": [
             "CampoDeEndereco"
@@ -5421,7 +5445,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 137,
+          "linha": 138,
           "uso": "direto",
           "exports": [
             "ChipFiltravel"
@@ -9545,7 +9569,7 @@
           "ancora": "campo-padrao",
           "titulo": "Campo (o campo padrão)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 74,
+          "linha": 75,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9557,7 +9581,19 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 137,
+          "linha": 138,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11459,7 +11495,7 @@
           "ancora": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 137,
+          "linha": 138,
           "uso": "direto",
           "exports": [
             "GrupoDeOpcoes",
@@ -12273,6 +12309,18 @@
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
           "linha": 492,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -16380,6 +16428,22 @@
             "className"
           ],
           "reexportaDe": null
+        },
+        {
+          "nome": "OpcaoDeRadio",
+          "tipo": "componente",
+          "linha": 60,
+          "descricao": "Opção de rádio com título e descrição (lista de opções simples): o rádio à esquerda, o título em seminegrito na linha do rádio e a descrição embaixo, em cinza; sem borda e sem cartão.",
+          "props": [
+            "valor",
+            "titulo",
+            "descricao",
+            "id",
+            "desabilitado",
+            "invalido",
+            "className"
+          ],
+          "reexportaDe": null
         }
       ],
       "tipos": [],
@@ -16408,6 +16472,19 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "RadioGroup",
+            "OpcaoDeRadio"
           ]
         }
       ]
@@ -17222,7 +17299,7 @@
           "ancora": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158,
+          "linha": 161,
           "uso": "direto",
           "exports": [
             "SeletorDeQuantidade"
@@ -18818,7 +18895,7 @@
           "ancora": "campo-padrao",
           "titulo": "Campo (o campo padrão)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 74,
+          "linha": 75,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -18830,7 +18907,7 @@
           "ancora": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 127,
+          "linha": 128,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -28417,55 +28494,61 @@
           "id": "campo-padrao",
           "titulo": "Campo (o campo padrão)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 74
+          "linha": 75
         },
         {
           "id": "campo-de-busca",
           "titulo": "Campo de busca",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 119
+          "linha": 120
         },
         {
           "id": "campo-texto-longo",
           "titulo": "Texto longo com contador",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 127
+          "linha": 128
         },
         {
           "id": "grupo-de-opcoes",
           "titulo": "Grupo de opções e interruptor",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 137
+          "linha": 138
+        },
+        {
+          "id": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 159
         },
         {
           "id": "seletor-de-quantidade",
           "titulo": "Seletor de quantidade",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 158
+          "linha": 161
         },
         {
           "id": "caixa-de-codigo",
           "titulo": "Caixa de código",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 172
+          "linha": 175
         },
         {
           "id": "botao-de-envio",
           "titulo": "Botão de envio",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 185
+          "linha": 188
         },
         {
           "id": "calendario",
           "titulo": "Seletor de data (Calendar)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 197
+          "linha": 200
         },
         {
           "id": "campo-de-endereco",
           "titulo": "Endereço com sugestões (CampoDeEndereco)",
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
-          "linha": 206
+          "linha": 209
         },
         {
           "id": "campo-com-prefixo",
