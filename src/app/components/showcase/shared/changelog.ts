@@ -25,6 +25,10 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Logo e trilha levam à página inicial"),
+    desc: pt("O logo do cabeçalho e a marca da trilha são links para a página inicial do DS: levam ao início, voltam ao topo e abrem em outra aba com Ctrl ou Cmd."),
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha encolhe, as ações nunca descem"),
     desc: pt("Sem espaço, a trilha passa de 3 para 2 e para 1 nível; se nem assim couber, vem o desenho do celular, com as ações no pé da tela."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Os botões nunca são jogados para baixo, quem comprime nesse caso é o breadcrumb, ou seja, se tem 3 níveis, fica dois, fica um, e aí fica igual ao padrão do smartphone, botões no footer.\" CabecalhoDaPagina: trilha e ações sempre na mesma linha, a 60 px; na ordem, \"Mais ações\" vira os três pontinhos, a trilha baixa para 2 e 1 nível (Trilha aceita maximo 1) e, sem espaço para 1 nível, o desenho compacto pela largura que sobra (modo auto). Exemplo com controle de largura; o Slider passa o nome para a alça."),

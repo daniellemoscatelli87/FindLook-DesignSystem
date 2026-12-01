@@ -910,10 +910,16 @@ function AppShell() {
   // leitor de tela continuarem dali.
   const conteudoRef = useRef<HTMLDivElement>(null);
   const focarConteudo = () => setTimeout(() => conteudoRef.current?.focus({ preventScroll: true }), 0);
+  // Página inicial do DS, pelo logo do cabeçalho e pela marca da trilha: a mesma navegação do menu lateral (navigateTo,
+  // que troca a página, fecha a gaveta do celular e marca o item "Início"), volta ao topo e põe o foco no começo do
+  // conteúdo. São links de verdade (href da raiz do site): Ctrl/Cmd + clique, clique do meio e Shift abrem como um
+  // link comum, em outra aba ou janela.
   const irParaInicio = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigateTo("overview");
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
     focarConteudo();
   };
   const irAoTopo = () => {
@@ -997,7 +1003,14 @@ function AppShell() {
           /* Busca e menu (30/11/2026): a seção aberta por âncora para abaixo do cabeçalho e da trilha fixos (como o scroll-mt-32 das seções novas) */
           main section[id] { scroll-margin-top: 8rem; }
         `}</style>
-        <button type="button" onClick={() => navigateTo("overview")} aria-label={tl("Home")} className="flex items-center gap-2 min-w-0 text-left">
+        {/* Logo do cabeçalho: link para a página inicial do DS (a mesma navegação da marca da trilha). 44 px de altura para o
+            toque, sem mudar o cabeçalho (64 px); anel de foco do DS. */}
+        <a
+          href={import.meta.env.BASE_URL}
+          onClick={irParaInicio}
+          aria-label={t("FindLook Design System, página inicial", "FindLook Design System, página inicial")}
+          className="flex min-h-11 items-center gap-2 min-w-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
           <img src={logoSimbolo} alt="" className="h-[34px] w-auto object-contain shrink-0" />
           {/* Celular: abaixo de 640 px, só o símbolo, como no DS Dani Moscatelli;
               o nome e "| Design System" aparecem a partir de 640 px (não encostam na busca em nenhuma largura). */}
@@ -1024,7 +1037,7 @@ function AppShell() {
               </span>
             </span>
           </div>
-        </button>
+        </a>
 
         <div className="flex-1" />
 
