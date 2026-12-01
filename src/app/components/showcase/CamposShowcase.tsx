@@ -105,12 +105,12 @@ function CamposShowcaseBase() {
         <DataTable
           head={["Token ou estado", "Valor", "Onde"]}
           rows={[
-            [<Mono>--input-borda</Mono>, "grafite 100, #E9E9EC (claro) · grafite 800 (escuro)", "Campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, valor, quantidade, campo com botão, código, opção e caixa de marcar. Classe border-input-borda."],
+            [<Mono>--input-borda</Mono>, "grafite 100, #E9E9EC (claro) · grafite 800 (escuro)", "Só campos de formulário: campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, valor, código, caixa de marcar, opção (radio) e o campo do campo com botão. Classe border-input-borda."],
             [<Mono>--input-borda-largura</Mono>, "2 px", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura)."],
             ["Foco", "Borda em --ring e anel de 2 px por fora", "Foco pelo teclado, sem mudança."],
             ["Erro", "Borda de 2 px em --error, fundo de erro e mensagem", "aria-invalid; a mensagem diz como corrigir."],
             ["Desativado", "Borda --border-strong e opacidade de 50%", "O campo não pode ser usado."],
-            [<Mono>--input</Mono>, "grafite 400", "Botão de contorno, chip, alternador e interruptor desligado (não são campos)."],
+            [<Mono>--input</Mono>, "grafite 400", "Botão de contorno, chip, alternador e interruptor desligado (não são campos). Cards, menus, botões, o seletor de quantidade, caixas de opções (escala de notas, escolha ordenada) e a cápsula do campo com botão continuam com o próprio contorno."],
           ]}
         />
         <p className="text-body-sm text-muted-foreground"><span className="font-semibold text-foreground">Acessibilidade. </span>O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, o anel de foco e o estado de erro são fortes e o erro nunca depende só da cor (tem mensagem).</p>

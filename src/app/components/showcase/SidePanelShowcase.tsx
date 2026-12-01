@@ -96,7 +96,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
               <input className={field} aria-invalid={!!invalid.loja} placeholder="Nome da loja ou brechó *" aria-label="Nome da loja ou brechó" autoComplete="organization" value={values.loja} onChange={set("loja")} />
               <input className={field} aria-invalid={!!invalid.whatsapp} type="tel" placeholder="WhatsApp da loja *" aria-label="WhatsApp da loja" autoComplete="tel" value={values.whatsapp} onChange={set("whatsapp")} />
               <input className={field} aria-invalid={!!invalid.bairro} placeholder="Bairro e cidade *" aria-label="Bairro e cidade" autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} />
-              <fieldset className={`rounded-md border-(length:--input-borda-largura) bg-input-background p-3 ${invalid.tipo ? "border-error" : "border-input-borda"}`}>
+              <fieldset className={`rounded-md border bg-muted/40 p-3 ${invalid.tipo ? "border-error" : "border-border"}`}>
                 <legend className="px-1 text-label font-semibold text-foreground">Tipo *</legend>
                 <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
                   {["Loja", "Brechó", "Loja e brechó"].map(op => (

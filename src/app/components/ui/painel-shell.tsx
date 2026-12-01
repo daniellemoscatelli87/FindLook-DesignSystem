@@ -620,7 +620,7 @@ function CampoDeBuscaGlobal({ placeholder = "Buscar no painel (produtos, pedidos
       onClick={onAbrir}
       aria-keyshortcuts={atalho === "Ctrl + K" ? "Control+K" : undefined}
       className={cn(
-        "flex h-10 w-full items-center gap-3 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card px-3 text-left text-body-sm text-muted-foreground transition-colors hover:bg-muted/60",
+        "flex h-10 w-full items-center gap-3 rounded-md border border-input bg-card px-3 text-left text-body-sm text-muted-foreground transition-colors hover:bg-muted/60",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
