@@ -17,6 +17,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de depoimento: a animação do card com luz"),
+    desc: pt("Pedido da dona do produto (01/12/2026), nos dois DS: \"Não gostei da animação de borda. Deixe a animação igual à dos cards da seção 'escopo de atuação' da página Projeto Piloto, só que na versão light mode.\" Sai o brilho do Shine Border na borda. O CardDeDepoimento passa a usar as peças do card com luz (LuzDoCursor / .ds-com-luz + .ds-luz-cursor), as mesmas do card de frente: no hover com mouse, uma luz suave na cor da marca segue o cursor (8% no tema claro), o card sobe 6 px com a sombra --shadow-xl, sem contorno aceso (revisão do mesmo dia: sem borda adicionada no hover; opção contorno: false da luz, classe .ds-com-luz--sem-contorno). Foco pelo teclado num link dentro dele acende a luz parada; com menos movimento, o card não sobe e a luz fica parada. Mesma altura, cargo em até duas linhas e aspas em cinza continuam. Em HTML puro: acrescente ds-com-luz e o span ds-luz-cursor e chame ligarLuzDoCursor(). Num carrossel, a trilha deixa 16 px em cima e 80 px embaixo, para a subida e a sombra não serem cortadas."),
+    page: "site", anchor: "site-depoimentos",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Trilha do topo: agora dá para tocar"),
     desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
   },
