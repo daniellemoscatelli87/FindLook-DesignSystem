@@ -14,7 +14,9 @@ import { cn } from "./utils";
  * Uma fonte só do desenho: as classes .ds-com-luz (no card) e .ds-luz-cursor (a luz), do theme.css (bloco
  * "@ds-css-puro:card-com-luz"). Este arquivo só monta a luz e liga o movimento:
  *   - LuzDoCursor: a camada da luz (decorativa, aria-hidden), primeiro filho do card;
- *   - useLuzDoCursor(): as props do card (a classe ds-com-luz e o onPointerMove que leva a luz até o mouse).
+ *   - useLuzDoCursor(): as props do card (a classe ds-com-luz e o onPointerMove que leva a luz até o mouse). Com
+ *     { contorno: false }, o contorno não acende (classe ds-com-luz--sem-contorno): só a luz, como no card de
+ *     depoimento.
  * O conteúdo do card fica acima da luz com position: relative (o CardDeFrente já faz isso).
  *
  * Só com mouse: no toque não há luz nem contorno aceso. Com "menos movimento", a luz não segue o cursor: aparece
@@ -28,8 +30,13 @@ function LuzDoCursor({ className, ...props }: LuzDoCursorProps) {
   return <span aria-hidden data-slot="luz-do-cursor" className={cn("ds-luz-cursor", className)} {...props} />;
 }
 
+export type OpcoesDaLuz = {
+  /** O contorno acende no hover e no foco (padrão: sim). false: só a luz, a borda não muda. */
+  contorno?: boolean;
+};
+
 /** Props do card que recebe a luz: a classe ds-com-luz e o onPointerMove. Passe o seu onPointerMove para somar. */
-function useLuzDoCursor<T extends HTMLElement = HTMLElement>(onPointerMove?: React.PointerEventHandler<T>) {
+function useLuzDoCursor<T extends HTMLElement = HTMLElement>(onPointerMove?: React.PointerEventHandler<T>, { contorno = true }: OpcoesDaLuz = {}) {
   const aoMover = React.useCallback(
     (e: React.PointerEvent<T>) => {
       aoMoverOCursor(e);
@@ -37,7 +44,7 @@ function useLuzDoCursor<T extends HTMLElement = HTMLElement>(onPointerMove?: Rea
     },
     [onPointerMove],
   );
-  return { className: "ds-com-luz", onPointerMove: aoMover };
+  return { className: contorno ? "ds-com-luz" : "ds-com-luz ds-com-luz--sem-contorno", onPointerMove: aoMover };
 }
 
 export { LuzDoCursor, useLuzDoCursor };
