@@ -101,7 +101,7 @@ export function SelecaoEmGrupos({ grupos, valor, onChange, rotulo, maxResumo = 8
         <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <label htmlFor={`${id}-busca`} className="sr-only">{`${t.buscar} ${rotulo}`}</label>
         <input id={`${id}-busca`} type="search" value={busca} disabled={disabled} onChange={(e) => setBusca(e.target.value)} placeholder={`${t.buscar} ${rotulo}`}
-          className="h-11 w-full rounded-md border border-input bg-input-background pl-9 pr-3 text-[0.9375rem] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
+          className="h-11 w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background pl-9 pr-3 text-[0.9375rem] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
       </div>
 
       <div className="overflow-hidden rounded-md border border-border">
