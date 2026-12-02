@@ -1,9 +1,11 @@
 import React from "react";
-import { MapPin, Phone } from "lucide-react";
+import { Building2, MapPin, Phone } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { SectionBlock } from "./SectionBlock";
 import { CardComBarraLateral } from "../../ui/card-com-barra-lateral";
 import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
+import { FaixaDeEstado } from "../../ui/painel-dados";
+import { ChipDeEstado } from "../../ui/chip-de-estado";
 
 /* Card com barra lateral: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português). */
 export function SecaoCardComBarraLateral() {
@@ -26,7 +28,10 @@ export function SecaoCardComBarraLateral() {
       api={`<CardComBarraLateral tom="marca" className="p-4">
   <DetalhesDaLinha variante="blocos" itens={[{ rotulo: "Cidade", valor: "Recife", icone: <MapPin /> }]} />
 </CardComBarraLateral>
-/* tom: "marca" (padrão) | "neutro" | "sucesso" | "aviso" | "erro" | "info"; as: o elemento (padrão div). */`}
+/* tom: "marca" (padrão) | "neutro" | "sucesso" | "aviso" | "erro" | "info"; as: o elemento (padrão div). */
+
+/* A Faixa de estado no mesmo card: */
+<FaixaDeEstado moldura="barra-lateral" tom="neutro" estado={<ChipDeEstado …/>} titulo="…" texto="…" />`}
       faca={[
         t("Use para um conteúdo que pende de algo acima dele, como uma linha aberta.", "Use para um conteúdo que pende de algo acima dele, como uma linha aberta."),
         t("Escreva o que o card é: a cor da barra só soma às palavras.", "Escreva o que o card é: a cor da barra só soma às palavras."),
@@ -53,6 +58,16 @@ export function SecaoCardComBarraLateral() {
           ]}
         />
       </CardComBarraLateral>
+      <div className="space-y-2">
+        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Faixa de estado no card com barra lateral", "Faixa de estado no card com barra lateral")}</p>
+        <FaixaDeEstado
+          moldura="barra-lateral"
+          tom="neutro"
+          estado={<ChipDeEstado tom="info" icone={<Building2 />}>{t("Fonte pública", "Fonte pública")}</ChipDeEstado>}
+          titulo={t("Base de dados de exemplo", "Base de dados de exemplo")}
+          texto={t("1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}
+        />
+      </div>
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">
         <li>• {t("Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.", "Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.")}</li>
         <li>• {t("Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.", "Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.")}</li>

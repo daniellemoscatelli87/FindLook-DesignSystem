@@ -127,6 +127,7 @@ export type TextosDaTabelaMestre = {
   foraDaTela: string;
   limparSelecao: string;
   acoesEmLote: string;
+  linhasDe: string;
 };
 
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -173,6 +174,7 @@ export const TEXTOS_DA_TABELA_MESTRE: TextosDaTabelaMestre = {
   foraDaTela: "Nesta largura ficam de fora:",
   limparSelecao: "Limpar seleção",
   acoesEmLote: "Ações para os selecionados",
+  linhasDe: "Linhas de",
 };
 
 export type TabelaMestreProps<T> = {
@@ -240,6 +242,18 @@ export type TabelaMestreProps<T> = {
   linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
   /** Uma linha com botão no fim da tabela, na largura toda (por exemplo, "Adicionar registro"). */
   ultimaLinha?: React.ReactNode;
+  /**
+   * Em estudo (para decisão): onde fica o balão das ações em lote numa lista longa. "no-topo" (padrão): logo acima da
+   * tabela, rola com ela. "acompanha": fica preso no alto da tela enquanto a tabela rola, sempre à vista.
+   */
+  balaoDasAcoes?: "no-topo" | "acompanha";
+  /** Com balaoDasAcoes="acompanha": a distância do alto da tela, em px (a altura de um cabeçalho fixo da página). */
+  distanciaDoTopo?: number;
+  /**
+   * Em estudo (para decisão): altura máxima da área das linhas, em px. Com ela, as linhas rolam dentro da tabela;
+   * o balão e os títulos das colunas ficam parados acima.
+   */
+  alturaMaxima?: number;
   /** Mostra o total de registros em cima (padrão: sim). Desligue só em tabelas de leitura de números (resumos). */
   mostrarTotal?: boolean;
   /** Uma linha só em cada célula, com reticências e dica (padrão: sim). Uma coluna pode pedir truncar: false. */
@@ -361,6 +375,9 @@ export function TabelaMestre<T>({
   ultimaLinha,
   umaLinha = true,
   mostrarTotal = true,
+  balaoDasAcoes = "no-topo",
+  distanciaDoTopo = 0,
+  alturaMaxima,
   somenteLeitura = false,
   rodape,
   paginar = true,
@@ -616,7 +633,11 @@ export function TabelaMestre<T>({
   );
   // Com seleção: o balão das ações em lote, com a seta apontando para a caixa "selecionar todas".
   const balao = podeSelecionar && selecionadas.size > 0 && (
-    <div className={cn(LADOS, "pb-4 pt-1")} data-slot="tabela-mestre-lote">
+    <div
+      className={cn(LADOS, "pb-4 pt-1", balaoDasAcoes === "acompanha" && "sticky z-20")}
+      style={balaoDasAcoes === "acompanha" ? { top: distanciaDoTopo } : undefined}
+      data-slot="tabela-mestre-lote"
+    >
       <BalaoDeAcoesEmLote
         seta={26}
         selecionados={selecionadas.size}
@@ -721,9 +742,18 @@ export function TabelaMestre<T>({
         </div>
       ) : (
         <div className={LADOS}>
+        <div
+          data-slot="tabela-mestre-area-das-linhas"
+          className={cn(alturaMaxima && "overflow-y-auto overscroll-contain rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
+          style={alturaMaxima ? { maxHeight: alturaMaxima } : undefined}
+          tabIndex={alturaMaxima ? 0 : undefined}
+          role={alturaMaxima ? "region" : undefined}
+          aria-label={alturaMaxima ? `${tx.linhasDe} ${legenda ?? titulo ?? item.plural}` : undefined}
+        >
         <TabelaAdaptavel
           moldura="nenhuma"
           aparencia="limpa"
+          cabecalhoFixo={!!alturaMaxima}
           distribuir
           colunas={colunasMostradas}
           linhas={daPagina}
@@ -756,6 +786,7 @@ export function TabelaMestre<T>({
           larguraDaLista={larguraDaLista}
           textos={{ selecionarTodas: tx.selecionarTodas, selecionar: tx.selecionar, verDetalhes: tx.verDetalhes, esconderDetalhes: tx.esconderDetalhes, detalhes: tx.detalhes, foraDaTela: tx.foraDaTela }}
         />
+        </div>
         </div>
       )}
 
@@ -815,7 +846,8 @@ export function TabelaMestre<T>({
       data-somente-leitura={leitura || undefined}
       aria-labelledby={titulo ? `${idBase}-titulo` : undefined}
       aria-label={titulo ? undefined : legenda ?? item.plural}
-      className={cn("@container min-w-0 overflow-hidden rounded-xl border border-border bg-card", className)}
+      /* overflow-clip (e não hidden): corta nos cantos sem criar uma área de rolagem, então o balão pode ficar preso no alto. */
+      className={cn("@container min-w-0 overflow-clip rounded-xl border border-border bg-card", className)}
     >
       {(titulo || descricao || acaoDoCabecalho) && (
         <div className={cn(LADOS, "flex flex-col gap-3 pb-4 pt-6 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-4 @3xl:pt-8")}>

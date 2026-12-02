@@ -1078,7 +1078,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "direto",
           "exports": [
             "BalaoDeAcoesEmLote"
@@ -1919,7 +1919,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2399,7 +2399,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3429,7 +3429,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3441,7 +3441,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4557,7 +4557,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 20,
+          "linha": 22,
           "uso": "direto",
           "exports": [
             "CardComBarraLateral"
@@ -5567,6 +5567,18 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-barra-lateral",
+          "titulo": "Card com barra lateral",
+          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
+          "linha": 22,
+          "uso": "direto",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "etiqueta-de-estado",
@@ -5633,6 +5645,18 @@
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 121,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-evitar",
+          "titulo": "O que evitar",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1574,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -7361,6 +7385,23 @@
             "DropdownMenuItem",
             "DropdownMenuLabel",
             "DropdownMenuSeparator"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "tabela-mestre",
+          "titulo": "Tabela mestre",
+          "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
+          "linha": 663,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "DropdownMenu",
+            "DropdownMenuTrigger",
+            "DropdownMenuContent",
+            "DropdownMenuRadioGroup",
+            "DropdownMenuRadioItem",
+            "DropdownMenuLabel"
           ]
         }
       ]
@@ -9381,7 +9422,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 20,
+          "linha": 22,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9525,7 +9566,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12872,7 +12913,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -15091,7 +15132,7 @@
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 55,
+          "linha": 56,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -15099,7 +15140,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 60,
+          "linha": 61,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -15107,7 +15148,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 66,
+          "linha": 67,
           "descricao": "",
           "props": [
             "tom",
@@ -15121,7 +15162,7 @@
         {
           "nome": "superficieDoCard",
           "tipo": "utilitário",
-          "linha": 89,
+          "linha": 90,
           "descricao": "Superfície dos cards Padrão \"Só borda\" do DS (card parado): borda de 1 px (border-border), fundo branco e nenhuma sombra em repouso. Sombra fica só no que abre por cima da tela.",
           "props": [],
           "reexportaDe": null
@@ -15129,7 +15170,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 94,
+          "linha": 95,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -15137,7 +15178,7 @@
         {
           "nome": "formatarPreco",
           "tipo": "utilitário",
-          "linha": 95,
+          "linha": 96,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -15145,7 +15186,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 97,
+          "linha": 98,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -15153,7 +15194,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 103,
+          "linha": 104,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -15165,7 +15206,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 119,
+          "linha": 120,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -15176,7 +15217,7 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 182,
+          "linha": 183,
           "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone com base à direita e variação embaixo. Ícone pela regra dos três estados: card parado, informativo (colorido na base cinza);",
           "props": [
             "icone",
@@ -15202,7 +15243,7 @@
         {
           "nome": "GraficoDeDesempenho",
           "tipo": "componente",
-          "linha": 244,
+          "linha": 245,
           "descricao": "",
           "props": [
             "dados",
@@ -15219,7 +15260,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 318,
+          "linha": 319,
           "descricao": "Até duas iniciais do nome, sem palavras de ligação (\"Loja da Ana\" → \"LA\"; \"Brechó\" → \"BR\").",
           "props": [],
           "reexportaDe": null
@@ -15227,7 +15268,7 @@
         {
           "nome": "ItemDeAtividade",
           "tipo": "componente",
-          "linha": 331,
+          "linha": 332,
           "descricao": "Item de atividade. icone: o ícone do tipo de evento; ou iniciais (o nome de quem aparece na lista), quando o título do card já diz o tipo e o ícone repetido não ajuda a diferenciar os itens.",
           "props": [
             "icone",
@@ -15242,7 +15283,7 @@
         {
           "nome": "ItemDeAcao",
           "tipo": "componente",
-          "linha": 354,
+          "linha": 355,
           "descricao": "Ícone pela regra dos três estados: o item com link ou clique é clicável (ícone colorido na base colorida); sem `href` e sem `onClick`, o item é só informativo (ícone colorido na base cinza, sem seta e sem estado de clique;",
           "props": [
             "midia",
@@ -15259,7 +15300,7 @@
         {
           "nome": "ListaDeTendencias",
           "tipo": "componente",
-          "linha": 406,
+          "linha": 407,
           "descricao": "Lista de tendências",
           "props": [
             "itens",
@@ -15270,7 +15311,7 @@
         {
           "nome": "ItemDeChecklist",
           "tipo": "componente",
-          "linha": 423,
+          "linha": 424,
           "descricao": "estado: \"ok\" (em dia, check verde) e \"atencao\" (triângulo) para pendências do painel; \"feito\" (check cheio na cor da marca) e \"pendente\" (círculo vazio) para listas do que fazer, como \"Como evoluir\". Com onClick, vira botão.",
           "props": [
             "estado",
@@ -15284,7 +15325,7 @@
         {
           "nome": "faixaDaPontuacao",
           "tipo": "utilitário",
-          "linha": 445,
+          "linha": 446,
           "descricao": "Anel de pontuação",
           "props": [],
           "reexportaDe": null
@@ -15292,7 +15333,7 @@
         {
           "nome": "AnelDePontuacao",
           "tipo": "componente",
-          "linha": 451,
+          "linha": 452,
           "descricao": "",
           "props": [
             "valor",
@@ -15305,7 +15346,7 @@
         {
           "nome": "CarrosselDeDicas",
           "tipo": "componente",
-          "linha": 486,
+          "linha": 487,
           "descricao": "Carrossel de dicas: a dica num card; embaixo dela, alinhados à esquerda com a borda do card da dica, os controles (anterior, \"1 de 3\", próxima). O botão de fechar fica no canto superior direito da dica, onde se espera um \"fechar\".",
           "props": [
             "dicas",
@@ -15317,7 +15358,7 @@
         {
           "nome": "FaixaDeBeneficios",
           "tipo": "componente",
-          "linha": 518,
+          "linha": 519,
           "descricao": "tom \"marca\" (padrão): fundo rosa claro. tom \"neutro\": card branco com borda, para fechar uma página com um convite. variante \"linha\" (com tom neutro): tudo numa linha só, separado por divisores, sem caixas nos itens, com o título grande ao …",
           "props": [
             "icone",
@@ -15336,7 +15377,7 @@
         {
           "nome": "CardDeResumo",
           "tipo": "componente",
-          "linha": 596,
+          "linha": 597,
           "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
           "props": [
             "partes",
@@ -15348,7 +15389,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 635,
+          "linha": 636,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -15367,7 +15408,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 685,
+          "linha": 686,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -15381,7 +15422,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 709,
+          "linha": 710,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -15393,7 +15434,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 727,
+          "linha": 728,
           "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo; tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
@@ -15408,7 +15449,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 741,
+          "linha": 742,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -15425,7 +15466,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 765,
+          "linha": 766,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
             "className"
@@ -15435,7 +15476,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 793,
+          "linha": 794,
           "descricao": "",
           "props": [
             "icone",
@@ -15459,7 +15500,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 832,
+          "linha": 833,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -15478,7 +15519,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 912,
+          "linha": 913,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -15494,7 +15535,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 938,
+          "linha": 942,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -15502,6 +15543,7 @@
             "texto",
             "complemento",
             "tom",
+            "moldura",
             "className"
           ],
           "reexportaDe": null
@@ -15509,7 +15551,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 957,
+          "linha": 973,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -15522,7 +15564,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 977,
+          "linha": 993,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -15533,7 +15575,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1025,
+          "linha": 1041,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -15551,7 +15593,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1073,
+          "linha": 1089,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -15671,6 +15713,18 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-barra-lateral",
+          "titulo": "Card com barra lateral",
+          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
+          "linha": 22,
+          "uso": "direto",
+          "exports": [
+            "FaixaDeEstado"
+          ]
+        },
+        {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
           "ancora": "grafico-anel",
@@ -15689,7 +15743,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "direto",
           "exports": [
             "LinkVerTudo"
@@ -15854,12 +15908,24 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-evitar",
+          "titulo": "O que evitar",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1574,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "FaixaDeEstado"
+          ]
+        },
+        {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Variacao",
@@ -16947,7 +17013,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Progress"
@@ -17775,7 +17841,7 @@
           "ancora": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 269,
+          "linha": 271,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17787,7 +17853,7 @@
           "ancora": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 271,
+          "linha": 273,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17799,7 +17865,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17811,7 +17877,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -18073,7 +18139,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -18089,7 +18155,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -19344,7 +19410,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19397,7 +19463,7 @@
         {
           "nome": "TextoCortado",
           "tipo": "componente",
-          "linha": 172,
+          "linha": 174,
           "descricao": "Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).",
           "props": [
             "children"
@@ -19407,7 +19473,7 @@
         {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 227,
+          "linha": 229,
           "descricao": "",
           "props": [
             "colunas",
@@ -19438,6 +19504,7 @@
             "linhaDeTotal",
             "ultimaLinha",
             "aparencia",
+            "cabecalhoFixo",
             "className"
           ],
           "reexportaDe": null
@@ -19445,7 +19512,7 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 588,
+          "linha": 591,
           "descricao": "`inicio` (opcional): o que fica à esquerda (por exemplo, o total \"48 registros\"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.",
           "props": [
             "busca",
@@ -19459,7 +19526,7 @@
         {
           "nome": "DetalhesDaLinha",
           "tipo": "componente",
-          "linha": 620,
+          "linha": 623,
           "descricao": "DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).",
           "props": [
             "itens",
@@ -19496,7 +19563,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 20,
+          "linha": 22,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -19508,7 +19575,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -19568,7 +19635,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273,
+          "linha": 275,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DetalhesDaLinha"
@@ -19585,7 +19652,7 @@
         {
           "nome": "TEXTOS_DA_TABELA_MESTRE",
           "tipo": "utilitário",
-          "linha": 134,
+          "linha": 135,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19593,7 +19660,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 336,
+          "linha": 350,
           "descricao": "",
           "props": [
             "linhas",
@@ -19623,6 +19690,9 @@
             "ultimaLinha",
             "umaLinha",
             "mostrarTotal",
+            "balaoDasAcoes",
+            "distanciaDoTopo",
+            "alturaMaxima",
             "somenteLeitura",
             "rodape",
             "paginar",
@@ -19641,7 +19711,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 909,
+          "linha": 941,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",
@@ -19668,7 +19738,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573,
+          "linha": 663,
           "uso": "direto",
           "exports": [
             "TabelaMestre",
@@ -23880,7 +23950,7 @@
       "nome": "BalaoSozinho",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-      "linha": 332,
+      "linha": 334,
       "descricao": "O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias.",
       "pagina": "data",
       "paginaRotulo": "Exibição de dados",
@@ -23891,7 +23961,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573
+          "linha": 663
         }
       ],
       "usaComponentes": [
@@ -28940,7 +29010,7 @@
           "id": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 20
+          "linha": 22
         }
       ]
     },
@@ -29153,25 +29223,25 @@
           "id": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 269
+          "linha": 271
         },
         {
           "id": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 271
+          "linha": 273
         },
         {
           "id": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 273
+          "linha": 275
         },
         {
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 573
+          "linha": 663
         }
       ]
     },

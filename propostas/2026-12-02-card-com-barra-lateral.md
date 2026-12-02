@@ -10,10 +10,12 @@
 No redesenho da tabela mestre, os detalhes da linha aberta ficam num card com uma barra colorida à esquerda. O pedido: "card com cantos arredondados, exceto no lado esquerdo, onde está a barra vertical colorida, para que a barra se encaixe perfeitamente no card". Nenhum card do catálogo tem essa forma (o Card, o CardComCabecalho e os alertas têm os quatro cantos iguais).
 
 ## Tela de origem
-Tabela mestre (Exibição de dados › Tabela mestre): os detalhes da linha aberta.
+Tabela mestre (Exibição de dados › Tabela mestre): os detalhes da linha aberta. Depois, o card "Atualização do Modelo de Card": "O card que está em anexo deve ser alterado para o modelo de card branco que tem uma linha vertical colorida na esquerda, o mesmo que aparece na tabela quando a linha é expandida. Esse card precisa virar um componente, ou novo modelo de card." O card do anexo é o aviso de onde vêm os dados de uma tela da área administrativa (etiqueta à esquerda, divisória, título e descrição, num fundo cinza).
 
 ## API
 `<CardComBarraLateral tom="marca" as="div" className="p-4">…</CardComBarraLateral>`. `tom`: "marca" (padrão), "neutro", "sucesso", "aviso", "erro", "info". Demais atributos HTML repassados (id, role, aria-label).
+
+Na Faixa de estado (`ui/painel-dados.tsx`): `moldura="barra-lateral"` põe a mesma faixa (chip, divisória, título e texto) dentro deste card, com a divisória e o texto nos tons neutros. Padrão: `moldura="faixa"` (como antes).
 
 ## Variações e estados
 Seis tons. Sem hover nem clique próprios. Tema claro e escuro (fundo --card, borda --border, barra no token do tom).

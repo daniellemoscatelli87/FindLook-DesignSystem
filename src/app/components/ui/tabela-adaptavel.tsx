@@ -121,6 +121,8 @@ export type TabelaAdaptavelProps<T> = {
   ultimaLinha?: React.ReactNode;
   /** "padrao" ou "limpa" (cabeçalho em barra arredondada, sem linhas sobrando; o da tabela mestre). */
   aparencia?: "padrao" | "limpa";
+  /** Títulos das colunas presos no alto quando as linhas rolam dentro de uma área com altura limitada. */
+  cabecalhoFixo?: boolean;
   /**
    * "card": a tabela no próprio card (borda, cantos de 12 px e fundo branco); "nenhuma": sem moldura, para ficar dentro
    * de um card que já existe. Padrão: "nenhuma".
@@ -253,6 +255,7 @@ export function TabelaAdaptavel<T>({
   linhaDeTotal,
   ultimaLinha,
   aparencia = "padrao",
+  cabecalhoFixo = false,
   className,
 }: TabelaAdaptavelProps<T>) {
   const limpa = aparencia === "limpa";
@@ -475,7 +478,7 @@ export function TabelaAdaptavel<T>({
               {acoes && <col style={{ width: larguraDasAcoes }} />}
             </colgroup>
             <thead>
-              <tr className={limpa ? "[&>th]:bg-muted [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg" : "border-b border-border bg-muted"}>
+              <tr className={cn(limpa ? "[&>th]:bg-muted [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg" : "border-b border-border bg-muted", cabecalhoFixo && "[&>th]:sticky [&>th]:top-0 [&>th]:z-10 [&>th]:bg-muted")}>
                 {selecionavel && (
                   <th scope="col" className={cn("px-4 text-left", limpa ? "py-1.5" : "py-2")}>
                     <CaixaDeSelecao marcada={todas ? true : algumas ? "indeterminate" : false} onMarcadaChange={marcarTodas} rotulo={tx.selecionarTodas} />

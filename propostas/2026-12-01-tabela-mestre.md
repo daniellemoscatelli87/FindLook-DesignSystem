@@ -88,3 +88,7 @@ Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das intera
 - Balão das ações em lote: "Deixe só o excluir na cor rosa": Enviar e-mail e Arquivar na cor do texto (mesmo link sublinhado, com ícone); Excluir na cor da marca.
 - Busca: "deixe todos os botões de busca, inclusive o do grid, como está no DS": a tabela usa o `CampoDeBusca` padrão; a opção `forma="pilula"` saiu do DS (nada a usava). O campo padrão já tem a altura dos botões ao lado (40 px; 44 px no toque).
 
+## Quinta rodada (cenários em estudo)
+- Celular: a tabela de hoje (todas as informações) ao lado da sugestão (3 informações, Ver detalhes e o botão Ordenar), só como demonstração em "Cenários em estudo"; o componente não mudou.
+- Balão das ações numa lista longa: `balaoDasAcoes="acompanha"` (com `distanciaDoTopo`) e `alturaMaxima` (linhas rolando dentro da tabela, títulos das colunas presos, balão parado). Opções novas, em estudo; o padrão continua o mesmo.
+

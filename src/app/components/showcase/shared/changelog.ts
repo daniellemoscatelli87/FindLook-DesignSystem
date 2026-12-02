@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: cenários em estudo"),
+    desc: pt("Três cenários para decidir: a lista do celular mais curta com Ordenar e o balão das ações que acompanha a rolagem ou fica parado."),
+    detalhes: pt("Pedido da dona do produto (02/12/2026): \"Me mande um print pra eu entender a situação\" (celular) e \"Simule o balão acompanhando o movimento e outro cenário onde tem rolagem no grid e o balão fica fixo.\" Na seção Tabela mestre, \"Cenários em estudo\" mostra: no celular, a tabela de hoje e a sugestão (3 informações, Ver detalhes e o botão Ordenar, montado com DropdownMenu); e o balão das ações em lote numa lista longa, em dois jeitos: balaoDasAcoes=\"acompanha\" (fica preso no alto da tela, com distanciaDoTopo) e alturaMaxima (as linhas rolam dentro da tabela, com os títulos das colunas presos e o balão parado acima). As duas opções são novas e ficam em estudo: o padrão não muda. O card da tabela passa a cortar com overflow-clip (sem criar área de rolagem), para o balão poder ficar preso."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: novo modelo de card"),
+    desc: pt("O card branco com a barra colorida à esquerda vira modelo de card para avisos que se destacam sem pesar. A Faixa de estado pode ficar dentro dele (moldura=\"barra-lateral\")."),
+    detalhes: pt("Pedido da dona do produto (02/12/2026), card \"Atualização do Modelo de Card\": \"O card que está em anexo deve ser alterado para o modelo de card branco que tem uma linha vertical colorida na esquerda, o mesmo que aparece na tabela quando a linha é expandida. Esse card precisa virar um componente, ou novo modelo de card.\" O CardComBarraLateral ganha o exemplo de aviso (etiqueta, divisória, título e texto) em Cards › Card com barra lateral. Na Faixa de estado (ui/painel-dados.tsx), a nova opção moldura=\"barra-lateral\" põe a faixa dentro do card branco com a barra da marca, com a divisória e o texto nos tons neutros; o padrão continua moldura=\"faixa\"."),
+    page: "cards", anchor: "card-barra-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: situação como no DS, só o Excluir em rosa e busca padrão"),
     desc: pt("Na tabela mestre, a situação volta ao chip do DS, só o Excluir do balão fica na cor da marca e a busca é o campo padrão."),
     detalhes: pt("Respostas da dona do produto (02/12/2026): situação em maiúsculas: \"Mantém como está no DS\" (o ChipDeEstado sem maiúsculas, também na tabela); cor do Excluir no balão: \"Deixe só o excluir na cor rosa\" (Enviar e-mail e Arquivar na cor do texto, com o mesmo link sublinhado e ícone; Excluir na cor da marca); forma da busca: \"Não, deixe todos os botões de busca, inclusive o do grid, como está no DS\" (a tabela usa o CampoDeBusca padrão; a opção forma=\"pilula\" saiu, pois nada a usava; o campo padrão já tem 40 px, 44 px no toque, a mesma altura dos botões Filtros e Colunas)."),
