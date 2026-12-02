@@ -1965,6 +1965,45 @@
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
 
+  /* ── Card de depoimento horizontal (igual nos dois DS): textos longos numa lista ──
+     <figure class="ds-card-depoimento ds-card-depoimento--horizontal ds-com-luz ds-com-luz--sem-contorno">
+       <span class="ds-luz-cursor" aria-hidden="true"></span>
+       <div class="ds-card-depoimento__corpo">
+         <blockquote class="ds-card-depoimento__texto">…</blockquote>
+         <figcaption class="ds-card-depoimento__pessoa">…</figcaption>
+       </div>
+     </figure>
+     As mesmas partes do card vertical, dentro do __corpo. O card mede a própria largura (container): a partir de 36rem
+     (576 px) a pessoa vai para uma coluna à esquerda (15rem, presa no alto) e o texto fica à direita, separados por um
+     divisor vertical; abaixo disso, é o card vertical de sempre, com a pessoa embaixo. A ordem no HTML não muda (o
+     depoimento primeiro, depois quem escreveu), então os leitores de tela leem igual nos dois. */
+  .ds-card-depoimento--horizontal { container-type: inline-size; min-height: 0; }
+  /* Numa lista, um card embaixo do outro, não há divisores a alinhar entre cards: a pessoa não reserva a altura de
+     duas linhas para o nome e o cargo. */
+  .ds-card-depoimento--horizontal .ds-card-depoimento__quem,
+  .ds-card-depoimento--horizontal .ds-card-depoimento__cargo { min-height: 0; }
+  .ds-card-depoimento__corpo { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  @container (min-width: 36rem) {
+    .ds-card-depoimento--horizontal .ds-card-depoimento__corpo {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .ds-card-depoimento--horizontal .ds-card-depoimento__pessoa {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: stretch;
+      align-items: flex-start;
+      padding: 0 var(--space-6) 0 0;
+      border-top: 0;
+      border-right: 1px solid var(--border);
+    }
+    .ds-card-depoimento--horizontal .ds-card-depoimento__texto { grid-column: 2; grid-row: 1; padding-left: var(--space-6); }
+    .ds-card-depoimento--horizontal .ds-card-depoimento__quem { justify-content: flex-start; }
+    :is(.dark .ds-card-depoimento--horizontal, .ds-card-depoimento--horizontal.dark) .ds-card-depoimento__pessoa { border-right-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  }
+
   /* ── Carrossel de depoimentos (igual nos dois DS): os cards de depoimento lado a lado, com as setas embaixo ──
      <div class="ds-carrossel-depoimentos">
        <div class="ds-carrossel-depoimentos__trilha" id="depoimentos-trilha" role="region" aria-label="Depoimentos" tabindex="0">

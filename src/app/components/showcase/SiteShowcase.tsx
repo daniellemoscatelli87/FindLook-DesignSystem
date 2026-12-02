@@ -4,7 +4,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { Callout, DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
 import { SecaoCarrosselDeDepoimentos } from "./shared/SecaoCarrosselDeDepoimentos";
-import { SecaoBotaoWhatsApp, SecaoCardDeDepoimento, SecaoLinkDeRedeSocial, SecaoPilulaDeDestaque } from "./shared/SecoesRedesEDestaques";
+import { SecaoBotaoWhatsApp, SecaoCardDeDepoimento, SecaoCardDeDepoimentoHorizontal, SecaoLinkDeRedeSocial, SecaoPilulaDeDestaque } from "./shared/SecoesRedesEDestaques";
 import { CabecalhoDoSite, type ItemDoCabecalho } from "../ui/cabecalho-do-site";
 import { RodapeDoSite } from "../ui/rodape-do-site";
 import { MolduraDeConta } from "../ui/moldura-de-conta";
@@ -288,6 +288,7 @@ export function SiteShowcase() {
       </section>
 
       <SecaoCardDeDepoimento />
+      <SecaoCardDeDepoimentoHorizontal />
       <SecaoCarrosselDeDepoimentos />
 
       <SecaoLinkDeRedeSocial />

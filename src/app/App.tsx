@@ -640,6 +640,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "site-links",     label: "Links de texto",              sectionId: "site" },
           { id: "site-prosa",     label: "Prosa (textos longos)",       sectionId: "site" },
           { id: "site-depoimentos", label: "Card de depoimento",         sectionId: "site" },
+          { id: "site-depoimento-horizontal", label: "Card de depoimento horizontal", sectionId: "site" },
           { id: "site-carrossel-depoimentos", label: "Carrossel de depoimentos", sectionId: "site" },
           { id: "site-redes-sociais", label: "Links de redes sociais",   sectionId: "site" },
           { id: "site-botao-whatsapp", label: "Botão do WhatsApp",       sectionId: "site" },

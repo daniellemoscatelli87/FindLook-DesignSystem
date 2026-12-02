@@ -228,6 +228,86 @@ export function SecaoCardDeDepoimento() {
   );
 }
 
+const AVATARES = [1, 2, 3].map((i) => `${import.meta.env.BASE_URL}avatares/avatar-${i}.svg`);
+const RELATO_LONGO = "Feedback de exemplo mais longo: a pessoa conta, com as próprias palavras, como procurou a peça, como foi o atendimento da loja e o que poderia ser melhor na próxima vez. Fala do tempo de resposta, da reserva e de como gostaria de ficar sabendo das novidades. No produto, este texto vem do feedback real, com autorização de quem escreveu.";
+
+export function SecaoCardDeDepoimentoHorizontal() {
+  const exemplos = [
+    { nome: "Pessoa de exemplo", cargo: "Cliente em Curitiba", foto: AVATARES[0], perfil: "consumidor" as const, nota: 5, texto: RELATO_LONGO },
+    { nome: "Lojista de exemplo", cargo: "Proprietária", loja: "Loja de exemplo", foto: AVATARES[1], perfil: "lojista" as const, nota: 4, texto: "Feedback de exemplo de tamanho médio: duas ou três frases sobre o que funcionou bem e uma sugestão do que poderia melhorar." },
+    { nome: "Outra pessoa de exemplo", cargo: "Cliente em Curitiba", foto: AVATARES[2], perfil: "consumidor" as const, texto: "Feedback curto de exemplo." },
+  ];
+  return (
+    <SectionBlock
+      id="site-depoimento-horizontal"
+      titulo="Card de depoimento horizontal"
+      quando="Para textos longos numa lista, um card embaixo do outro: feedbacks, relatos de uma pesquisa, comentários. A pessoa fica numa coluna à esquerda, presa no alto, e o texto à direita, com um divisor vertical entre os dois: o texto corrido ganha a largura e cada card fica mais baixo, o que facilita ler vários em sequência. Quem decide é a largura do próprio card, não a da tela: abaixo de 576 px (36rem), ele volta ao card vertical de sempre, com a pessoa embaixo. Mesmo hover do card vertical (luz e subida, só com mouse; parado com menos movimento). Não use lado a lado nem no carrossel: lá, o vertical. Os exemplos abaixo são fictícios."
+      arquivo="ui/card-de-depoimento.tsx · styles/theme.css (.ds-card-depoimento--horizontal)"
+      nomes={["CardDeDepoimento"]}
+      api={`<ul className="grid gap-4" aria-label="Feedbacks">
+  <li>
+    <CardDeDepoimento orientacao="horizontal" nome="…" cargo="Cliente em Curitiba" perfil="consumidor" nota={5}>
+      “Texto longo do feedback.”
+    </CardDeDepoimento>
+  </li>
+</ul>`}
+      faca={[
+        "Use para textos longos lidos um depois do outro (uma lista), no máximo um card por linha.",
+        "Ponha os cards numa lista (ul/li) com nome (aria-label), 16 px entre eles, e diga acima quantos são e em que ordem.",
+        "Só feedback real, com autorização; nos exemplos, deixe claro que é fictício.",
+      ]}
+      naoFaca={[
+        "Pôr dois cards horizontais lado a lado ou no carrossel: lá, use o card vertical.",
+        "Cortar o texto com reticências: o card existe para mostrá-lo inteiro.",
+        "Pôr o card dentro de outro card.",
+        "Refazer à mão (colunas, divisor e pessoa) na página.",
+      ]}
+    >
+      <div className="space-y-3" data-demo="depoimento-horizontal">
+        <SubTitle>Lista de feedbacks (exemplo)</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">3 feedbacks, do mais recente para o mais antigo.</p>
+        <ul className="m-0 grid max-w-4xl list-none gap-4 p-0" aria-label="Feedbacks de exemplo">
+          {exemplos.map((e) => (
+            <li key={e.nome}>
+              <CardDeDepoimento orientacao="horizontal" nome={e.nome} cargo={e.cargo} loja={e.loja} foto={e.foto} perfil={e.perfil} nota={e.nota}>
+                “{e.texto}”
+              </CardDeDepoimento>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="space-y-3" data-demo="depoimento-horizontal-estreito">
+        <SubTitle>Num espaço estreito (como no celular)</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">O mesmo card, com 360 px de largura: ele volta sozinho ao desenho vertical, com a pessoa embaixo.</p>
+        <div className="max-w-90">
+          <CardDeDepoimento orientacao="horizontal" nome="Pessoa de exemplo" cargo="Cliente em Curitiba" foto={AVATARES[0]} perfil="consumidor" nota={5}>
+            “{RELATO_LONGO}”
+          </CardDeDepoimento>
+        </div>
+      </div>
+      <DataTable
+        head={["Prop", "O que faz"]}
+        rows={[
+          [<Mono>orientacao</Mono>, "\"vertical\" (padrão): a pessoa embaixo, para grades e carrossel. \"horizontal\": a pessoa à esquerda e o texto à direita, para textos longos numa lista; abaixo de 36rem de largura do card, volta ao vertical."],
+          [<Mono>nome · cargo · foto · perfil · loja · nota</Mono>, "Os mesmos do card vertical. A nota fica no alto do texto, à direita; o selo do perfil, embaixo do nome."],
+          [<Mono>.ds-card-depoimento--horizontal · __corpo</Mono>, "O mesmo desenho em HTML puro: a classe modificadora na figure e o texto e a pessoa dentro de um .ds-card-depoimento__corpo."],
+        ]}
+      />
+      <div className="space-y-2">
+        <SubTitle>Acessibilidade</SubTitle>
+        <p className="m-0 text-body-sm text-muted-foreground">A ordem no HTML não muda (o texto primeiro, depois quem escreveu), então os leitores de tela leem do mesmo jeito nos dois desenhos. O texto continua com 4,5:1 ou mais; o divisor é decorativo. Nada depende do hover.</p>
+        <CodeBlock>{`<figure class="ds-card-depoimento ds-card-depoimento--horizontal ds-com-luz ds-com-luz--sem-contorno">
+  <span class="ds-luz-cursor" aria-hidden="true"></span>
+  <div class="ds-card-depoimento__corpo">
+    <blockquote class="ds-card-depoimento__texto">…</blockquote>
+    <figcaption class="ds-card-depoimento__pessoa">…</figcaption>
+  </div>
+</figure>`}</CodeBlock>
+      </div>
+    </SectionBlock>
+  );
+}
+
 export function SecaoBotaoWhatsApp() {
   const [chave, setChave] = React.useState(0);
   const aviso = {

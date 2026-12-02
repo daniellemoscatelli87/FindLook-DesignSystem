@@ -32,6 +32,13 @@ import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
  * - loja: o nome da loja, na linha do cargo. nota: a nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e
  *   número), no alto à direita.
  * - Não invente depoimentos nem notas: o conteúdo vem do produto, com autorização de quem escreveu.
+ *
+ * Variante horizontal (`orientacao="horizontal"`): para textos longos numa lista, um card embaixo do outro (relatos de
+ * uma pesquisa, respostas abertas, comentários). A pessoa fica numa coluna à esquerda, presa no alto, e o texto à
+ * direita, separados por um divisor vertical; o texto corrido ganha a largura e o card fica mais baixo. Quem decide é a
+ * largura do próprio card (não a da tela): abaixo de 36rem (576 px) ele volta a ser o card vertical de sempre, com a
+ * pessoa embaixo. Não use lado a lado nem no carrossel (lá, o vertical). Mesmo hover, mesmas partes e mesma ordem para
+ * leitores de tela (o depoimento primeiro, depois quem escreveu).
  */
 
 export type PerfilDoDepoimento = "consumidor" | "lojista";
@@ -49,6 +56,11 @@ export type CardDeDepoimentoProps = Omit<React.ComponentProps<"figure">, "childr
   loja?: string;
   /** Nota de 1 a 5 dada pela pessoa (Avaliacao do DS). */
   nota?: number;
+  /**
+   * "vertical" (padrão): a pessoa embaixo, para grades e carrossel. "horizontal": a pessoa à esquerda e o texto à
+   * direita, para textos longos numa lista; abaixo de 36rem de largura do card, volta ao vertical.
+   */
+  orientacao?: "vertical" | "horizontal";
   children: React.ReactNode;
 };
 
@@ -56,12 +68,12 @@ const SELO_DO_PERFIL: Record<PerfilDoDepoimento, string> = { consumidor: "Client
 
 const iniciais = (nome: string) => nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
 
-function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, children, className, onPointerMove, ...props }: CardDeDepoimentoProps) {
+function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, orientacao = "vertical", children, className, onPointerMove, ...props }: CardDeDepoimentoProps) {
   const linha = [cargo, loja].filter(Boolean).join(" · ");
   const luz = useLuzDoCursor<HTMLElement>(onPointerMove, { contorno: false });
-  return (
-    <figure data-slot="card-de-depoimento" {...props} className={cn("ds-card-depoimento", luz.className, className)} onPointerMove={luz.onPointerMove}>
-      <LuzDoCursor />
+  const horizontal = orientacao === "horizontal";
+  const conteudo = (
+    <>
       <blockquote className="ds-card-depoimento__texto">
         <span className="ds-card-depoimento__topo">
           <Quote aria-hidden="true" className="ds-card-depoimento__aspas" />
@@ -87,6 +99,13 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, child
           )}
         </span>
       </figcaption>
+    </>
+  );
+  return (
+    <figure data-slot="card-de-depoimento" data-orientacao={horizontal ? "horizontal" : undefined} {...props} className={cn("ds-card-depoimento", horizontal && "ds-card-depoimento--horizontal", luz.className, className)} onPointerMove={luz.onPointerMove}>
+      <LuzDoCursor />
+      {/* Horizontal: o card mede a própria largura (container) e o __corpo vira duas colunas quando cabe. */}
+      {horizontal ? <div className="ds-card-depoimento__corpo">{conteudo}</div> : conteudo}
     </figure>
   );
 }

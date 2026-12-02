@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Card de depoimento horizontal"),
+    desc: pt("Uma versão horizontal do card de depoimento para textos longos numa lista: a pessoa à esquerda e o texto à direita."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026), card \"Tabela padrão: texto longo na linha\" (relatos longos em Pesquisas › Dados, na área restrita do estúdio): \"Poderíamos fazer para esse caso uma versão horizontal do card depoimentos. Faça e me traga a proposta para avaliação.\" CardDeDepoimento ganhou orientacao=\"horizontal\" (arquivo idêntico nos dois DS): o texto e a pessoa dentro de .ds-card-depoimento__corpo; o card é um container e, a partir de 36rem de largura, vira duas colunas (pessoa com 15rem, presa no alto, divisor vertical, texto à direita, nota no alto do texto); abaixo disso, o card vertical de sempre. Mesmas partes, mesmo hover, mesma ordem no HTML. Nova seção Site › Card de depoimento horizontal. Proposta em propostas/2026-12-02-depoimento-horizontal.md."),
+    page: "site", anchor: "site-depoimento-horizontal", icone: "depoimento",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: menu na vertical, ferramentas em link e abas que deslizam"),
     desc: pt("O menu da linha usa os 3 pontinhos na vertical, na primeira linha; Filtros, Colunas e Ordenar viram links com divisórias; no celular, as abas deslizam para o lado."),
     detalhes: pt("Correção da dona do produto (02/12/2026): \"Botão 3 pontinhos fica sempre na primeira linha do grid no canto direito. Mude para os 3 pontinhos vertical tanto no desk quanto no mobile. Mude os botões colunas, filtros e ordenação para button link tanto no desk quanto no mobile. Separados por um divider vertical. As abas no mobile são carrossel, ou seja, elas não quebram linha, elas deslizam para o lado.\" Menu da linha com MoreVertical, na altura da primeira linha (no celular, no topo do registro, à direita do nome). Filtros, Colunas e Ordenar em Button variant=\"link\" com Separator vertical entre eles. As abas da tabela passam a ser as AbasDaPagina (deslizam para o lado quando não cabem); antes eram a TabsList estilo=\"sublinhado\", que quebra de linha. Regras de Abas e Guidelines atualizadas com a exceção."),

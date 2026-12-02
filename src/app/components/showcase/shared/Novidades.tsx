@@ -88,7 +88,7 @@ const PELA_SECAO: Record<string, IconeDaNovidade> = {
   "produto-busca": "busca", "produto-cadastro": "cadastro", "produto-vitrine": "vitrine", "secoes-beneficios": "beneficios",
   "site-beneficios": "beneficios", "secoes-botao-whatsapp": "whatsapp", "site-botao-whatsapp": "whatsapp",
   "secoes-card-rede-social": "rede", "secoes-redes-sociais": "rede", "site-redes-sociais": "rede", "secoes-convite": "convite",
-  "secoes-depoimentos": "depoimento", "site-depoimentos": "depoimento", "secoes-pilares": "passos",
+  "secoes-depoimentos": "depoimento", "site-depoimentos": "depoimento", "site-depoimento-horizontal": "depoimento", "secoes-pilares": "passos",
   "secoes-pilulas-destaque": "pilula", "site-pilulas-destaque": "pilula", "site-frentes": "cardComLuz",
   "site-card-com-luz": "cardComLuz", "site-rodape": "rodape", "site-cabecalho": "barra", "site-erro": "erro",
   "sidepanel-anatomy": "painelLateral", "sidepanel-faixas": "painelLateral", "stepper-anatomy": "passos",

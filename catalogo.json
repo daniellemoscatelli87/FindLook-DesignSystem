@@ -11,8 +11,8 @@
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 346,
-    "propostas": 77
+    "ancoras": 347,
+    "propostas": 78
   },
   "componentes": [
     {
@@ -1424,7 +1424,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 242,
+          "linha": 322,
           "uso": "direto",
           "exports": [
             "BotaoWhatsApp",
@@ -2100,7 +2100,7 @@
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 242,
+          "linha": 322,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4616,7 +4616,7 @@
         {
           "nome": "CardDeDepoimento",
           "tipo": "componente",
-          "linha": 59,
+          "linha": 71,
           "descricao": "",
           "props": [
             "nome",
@@ -4626,6 +4626,7 @@
             "perfil",
             "loja",
             "nota",
+            "orientacao",
             "children",
             "className",
             "onPointerMove"
@@ -4646,6 +4647,18 @@
           "titulo": "Card de depoimento",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
           "linha": 161,
+          "uso": "direto",
+          "exports": [
+            "CardDeDepoimento"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
+          "ancora": "site-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 241,
           "uso": "direto",
           "exports": [
             "CardDeDepoimento"
@@ -10113,10 +10126,22 @@
         {
           "pagina": "site",
           "paginaRotulo": "Moldura do site",
+          "ancora": "site-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 241,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "site",
+          "paginaRotulo": "Moldura do site",
           "ancora": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 242,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -25648,7 +25673,7 @@
       "ancora": "site-botao-whatsapp",
       "titulo": "Botão do WhatsApp",
       "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-      "linha": 242,
+      "linha": 322,
       "elementosFeitosAMao": 10,
       "usaComponentes": [
         "AvisoDoWhatsApp",
@@ -27892,6 +27917,12 @@
       "componente": "CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx"
     },
     {
+      "arquivo": "propostas/2026-12-02-depoimento-horizontal.md",
+      "titulo": "Card de depoimento horizontal",
+      "status": "proposta",
+      "componente": "CardDeDepoimento com orientacao=\"horizontal\" em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento--horizontal e .ds-card-depoimento__corpo no bloco @ds-css-puro do theme.css (igual nos dois DS)"
+    },
+    {
       "arquivo": "propostas/2026-12-02-folha-de-opcoes.md",
       "titulo": "Folha de opções",
       "status": "proposta",
@@ -29961,10 +29992,16 @@
           "linha": 161
         },
         {
+          "id": "site-depoimento-horizontal",
+          "titulo": "Card de depoimento horizontal",
+          "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
+          "linha": 241
+        },
+        {
           "id": "site-botao-whatsapp",
           "titulo": "Botão do WhatsApp",
           "arquivo": "src/app/components/showcase/shared/SecoesRedesEDestaques.tsx",
-          "linha": 242
+          "linha": 322
         }
       ]
     },
