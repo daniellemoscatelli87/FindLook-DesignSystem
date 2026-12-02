@@ -77,8 +77,14 @@ Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das intera
 ## Terceira rodada (redesenho da dona do produto)
 - **Desenho limpo:** `TabelaAdaptavel aparencia="limpa"`: títulos das colunas numa barra cinza de cantos arredondados, sem linhas; sem fio entre as linhas da tabela (só um fio suave na lista do celular); seta de abrir na cor da marca; detalhes num `CardComBarraLateral` (novo), da seta até o fim da linha, com os blocos numa linha só quando há espaço; `DetalhesDaLinha variante="blocos"` (ícone, rótulo e valor em blocos bem claros).
 - **Cabeçalho:** respiro de 32 px dos lados a partir do tablet; título maior em negrito; quantidade da aba escolhida em `Badge` cheio (cor da marca), as outras em `Badge` cinza.
-- **Barra de ferramentas:** sem linha embaixo; `CampoDeBusca forma="pilula"` (nova opção), na mesma forma e altura dos botões Filtros e Colunas.
+- **Barra de ferramentas:** sem linha embaixo; o `CampoDeBusca` padrão do DS, na mesma altura dos botões Filtros e Colunas (40 px; 44 px no toque).
 - **Balão das ações em lote:** branco, sombra difusa (`--shadow-lg`), sem borda; contagem na cor da marca; ações em links sublinhados com ícone, separados por `Separator` vertical; o X no fim. O `Tooltip` do DS não serve aqui (borda fina, sombra curta, feito para textos curtos). As versões cinza e rosa saíram.
 - **Rodapé:** intervalo à esquerda, "Por página:" no meio e as páginas à direita, com um fio só em cima.
-- **Situação:** `ChipDeEstado` em maiúsculas, como no desenho.
+- **Situação:** o `ChipDeEstado` como ele é no DS (decisão da dona do produto: sem maiúsculas).
 - **Todos os modelos** (visualização de dados, comparação, relatório, Mostrar mais, Adicionar, lista administrativa, prévia, acordeão, lista simples) seguem o mesmo desenho, porque todos são a tabela mestre.
+
+## Quarta rodada (respostas da dona do produto)
+- Situação: "Mantém como está no DS": o `ChipDeEstado` sem maiúsculas, também na tabela.
+- Balão das ações em lote: "Deixe só o excluir na cor rosa": Enviar e-mail e Arquivar na cor do texto (mesmo link sublinhado, com ícone); Excluir na cor da marca.
+- Busca: "deixe todos os botões de busca, inclusive o do grid, como está no DS": a tabela usa o `CampoDeBusca` padrão; a opção `forma="pilula"` saiu do DS (nada a usava). O campo padrão já tem a altura dos botões ao lado (40 px; 44 px no toque).
+

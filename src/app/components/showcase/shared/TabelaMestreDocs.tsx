@@ -76,7 +76,7 @@ function rotuloDaSituacao(s: Situacao, t: T) {
 function ChipDaSituacao({ s, t }: { s: Situacao; t: T }) {
   const tom = s === "ativo" ? "sucesso" : s === "pausado" ? "aviso" : "neutro";
   const icone = s === "ativo" ? <CircleCheck /> : s === "pausado" ? <CirclePause /> : <Archive />;
-  return <ChipDeEstado tom={tom} icone={icone} className="uppercase tracking-[0.06em]">{rotuloDaSituacao(s, t)}</ChipDeEstado>;
+  return <ChipDeEstado tom={tom} icone={icone}>{rotuloDaSituacao(s, t)}</ChipDeEstado>;
 }
 
 function colunasDeExemplo(t: T): ColunaDaTabelaMestre<RegistroDeExemplo>[] {

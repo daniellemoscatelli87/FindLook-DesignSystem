@@ -1047,7 +1047,7 @@
         {
           "nome": "BalaoDeAcoesEmLote",
           "tipo": "componente",
-          "linha": 47,
+          "linha": 48,
           "descricao": "",
           "props": [
             "selecionados",
@@ -3550,7 +3550,7 @@
         {
           "nome": "CampoDeBusca",
           "tipo": "componente",
-          "linha": 38,
+          "linha": 33,
           "descricao": "",
           "props": [
             "valor",
@@ -3561,7 +3561,6 @@
             "resultados",
             "textos",
             "rotuloVisivel",
-            "forma",
             "placeholder",
             "className",
             "id"
@@ -19642,7 +19641,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 910,
+          "linha": 909,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",

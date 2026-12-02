@@ -674,7 +674,6 @@ export function TabelaMestre<T>({
           inicio={contagem || undefined}
           busca={buscarEm && (
             <CampoDeBusca
-              forma="pilula"
               id={`${idBase}-busca-${aba}`}
               rotulo={tx.buscar}
               placeholder={textoDaBusca}

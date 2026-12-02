@@ -16,8 +16,9 @@ import { Dica, SetaDoBalao } from "./tooltip";
  * celular).
  *
  * - À esquerda, quantos itens estão selecionados, com o número e o nome na cor da marca ("2 registros selecionados").
- * - À direita, as ações como links de texto com ícone (cor da marca, sublinhados, o mesmo sinal do LinkDeTexto),
- *   separados por divisórias verticais finas, e o X que limpa a seleção.
+ * - À direita, as ações como links de texto sublinhados com ícone, separados por divisórias verticais finas, e o X que
+ *   limpa a seleção. As ações ficam na cor do texto; só a de excluir (`destrutiva`) fica na cor da marca, para se
+ *   destacar das outras.
  * - `seta`: distância, em px, do começo do balão até o centro da seta (padrão 26: a caixa do cabeçalho da tabela).
  * - Tablet e computador: tudo numa linha. Celular: a contagem e o X em cima; as ações numa linha própria embaixo,
  *   alinhadas à esquerda, sem as divisórias.
@@ -89,7 +90,7 @@ function BalaoDeAcoesEmLote({
               size="sm"
               disabled={a.desabilitada}
               onClick={a.onClick}
-              className="px-2 font-semibold underline decoration-1 underline-offset-[3px] hover:decoration-2"
+              className={cn("px-2 font-semibold underline decoration-1 underline-offset-[3px] hover:decoration-2", !a.destrutiva && "text-foreground hover:text-foreground")}
             >
               {a.icone}
               {a.rotulo}
