@@ -19,8 +19,9 @@ import { AcoesDoCard } from "./acoes-do-card";
  * Fundo de card com um brilho suave na cor primária no canto, como o hero do site.
  * Números (`numeros`, opcional): dois ou três números grandes lado a lado, separados por uma divisória, com o rótulo
  * embaixo (por exemplo, "240 lojas" e "+12 novas"); o número em destaque fica no tom do lenço (texto grande).
- * Ação (`cta.variante`): "principal" (pílula cheia, padrão) ou "secundaria" (contorno), para quando outra ação cheia
- * já está na mesma área. `divisorDaAcao={false}` tira a linha acima da ação (card curto, em que a ação já fica
+ * Ação (`cta.variante`): "principal" (pílula cheia, padrão); "contorno-rosa" (contorno na cor da marca, o botão deste
+ * card quando ele destaca um número ou um lugar e outra ação cheia já está na mesma área, como no mapa de bairros);
+ * "secundaria" (o contorno cinza do DS, para uma ação neutra, sem destaque da marca). `divisorDaAcao={false}` tira a linha acima da ação (card curto, em que a ação já fica
  * separada pelo respiro, como o destaque com números).
  */
 type Size = "p" | "m" | "g";
@@ -33,8 +34,9 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Título; destaque entre **asteriscos**. */
   title: string;
   description?: React.ReactNode;
-  /** Ação principal. `variante` "secundaria": o botão de contorno do DS, quando já há outra ação cheia na área. */
-  cta: { label: string; href?: string; onClick?: () => void; variante?: "principal" | "secundaria" };
+  /** Ação principal. `variante`: "principal" (cheia), "contorno-rosa" (contorno na cor da marca, o deste card ao lado de
+   *  outra ação cheia) ou "secundaria" (o contorno cinza do DS, ação neutra). */
+  cta: { label: string; href?: string; onClick?: () => void; variante?: "principal" | "contorno-rosa" | "secundaria"; /** Ação indisponível (só sem href): o botão desabilitado do DS. */ desabilitado?: boolean };
   /** Dois ou três números lado a lado, com o rótulo embaixo; `destaque` pinta o número no tom do lenço. */
   numeros?: { valor: React.ReactNode; rotulo: React.ReactNode; destaque?: boolean }[];
   /** Linha acima da ação (padrão: sim). false: só o respiro separa a ação do conteúdo. */
@@ -119,7 +121,22 @@ export function PartnerCard({
                 {secondary.href ? <a href={secondary.href}>{secondary.label}</a> : secondary.label}
               </Button>
             )}
-            <Button asChild={!!cta.href} variant={cta.variante === "secundaria" ? "secondary" : "default"} size={tamanhoDoBotao[size]} onClick={cta.href ? undefined : cta.onClick} type={cta.href ? undefined : "button"} className={cn("group", dark && "focus-visible:ring-offset-[var(--graphite-950)]")}>
+            <Button
+              asChild={!!cta.href}
+              variant={cta.variante === "secundaria" || cta.variante === "contorno-rosa" ? "secondary" : "default"}
+              size={tamanhoDoBotao[size]}
+              onClick={cta.href ? undefined : cta.onClick}
+              type={cta.href ? undefined : "button"}
+              disabled={!cta.href && cta.desabilitado ? true : undefined}
+              data-variante={cta.variante ?? "principal"}
+              className={cn(
+                "group",
+                // Contorno rosa: borda e texto em --primary-text (pink-600 no claro, 6,4:1 sobre o branco; pink-300 no escuro),
+                // fundo transparente; hover e toque no rosa de destaque (--primary-muted, 5,2:1); desabilitado, o do DS.
+                cta.variante === "contorno-rosa" && "border-[var(--primary-text)] text-[var(--primary-text)] hover:bg-[var(--primary-muted)] hover:text-[var(--primary-text)] active:bg-[var(--primary-muted)] dark:border-[var(--primary-text)] dark:bg-transparent dark:hover:bg-[var(--primary-muted)]",
+                dark && "focus-visible:ring-offset-[var(--graphite-950)]",
+              )}
+            >
               {cta.href ? (
                 <a href={cta.href}>{cta.label}<ArrowRight className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /></a>
               ) : (

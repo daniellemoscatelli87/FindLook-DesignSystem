@@ -829,7 +829,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1836,7 +1836,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262,
+          "linha": 1278,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1848,7 +1848,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2328,7 +2328,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1350,
+          "linha": 1366,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2340,7 +2340,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3959,7 +3959,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262,
+          "linha": 1278,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3971,7 +3971,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329,
+          "linha": 1345,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3983,7 +3983,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1350,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3995,7 +3995,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1364,
+          "linha": 1380,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4007,7 +4007,7 @@
           "ancora": "card-vidro",
           "titulo": "Card de vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1414,
+          "linha": 1430,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4019,7 +4019,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521,
+          "linha": 1537,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4031,7 +4031,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1583,
+          "linha": 1599,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4043,7 +4043,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1674,
+          "linha": 1690,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4055,7 +4055,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1688,
+          "linha": 1704,
           "uso": "direto",
           "exports": [
             "Card"
@@ -6235,7 +6235,7 @@
           "ancora": "card-vidro",
           "titulo": "Card de vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1414,
+          "linha": 1430,
           "uso": "direto",
           "exports": [
             "AA"
@@ -6247,7 +6247,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416,
+          "linha": 1432,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6260,7 +6260,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454,
+          "linha": 1470,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6273,7 +6273,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6928,7 +6928,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416,
+          "linha": 1432,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6940,7 +6940,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454,
+          "linha": 1470,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6952,7 +6952,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6964,7 +6964,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -7998,7 +7998,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262,
+          "linha": 1278,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -8265,7 +8265,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "direto",
           "exports": [
             "GlassCard",
@@ -8278,7 +8278,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521,
+          "linha": 1537,
           "uso": "direto",
           "exports": [
             "GlassCard"
@@ -8290,7 +8290,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1583,
+          "linha": 1599,
           "uso": "direto",
           "exports": [
             "GlassCard"
@@ -8314,7 +8314,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416,
+          "linha": 1432,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8327,7 +8327,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454,
+          "linha": 1470,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8340,7 +8340,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8692,7 +8692,8 @@
           "linha": 1218,
           "uso": "direto",
           "exports": [
-            "GradeDeCards"
+            "GradeDeCards",
+            "ItemDaGrade"
           ]
         },
         {
@@ -8701,7 +8702,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262,
+          "linha": 1278,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8713,7 +8714,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329,
+          "linha": 1345,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8726,7 +8727,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1364,
+          "linha": 1380,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8738,7 +8739,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416,
+          "linha": 1432,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8751,7 +8752,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454,
+          "linha": 1470,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8764,7 +8765,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8776,7 +8777,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521,
+          "linha": 1537,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8788,7 +8789,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1583,
+          "linha": 1599,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9303,7 +9304,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9315,7 +9316,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1674,
+          "linha": 1690,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13692,7 +13693,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521,
+          "linha": 1537,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -15578,7 +15579,7 @@
           "ancora": "faixa-beneficios",
           "titulo": "Faixa de benefícios",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1389,
+          "linha": 1405,
           "uso": "direto",
           "exports": [
             "FaixaDeBeneficios"
@@ -15662,7 +15663,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1364,
+          "linha": 1380,
           "uso": "direto",
           "exports": [
             "CardDoPainel",
@@ -15833,7 +15834,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1350,
+          "linha": 1366,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CarrosselDeDicas",
@@ -16340,7 +16341,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329,
+          "linha": 1345,
           "uso": "direto",
           "exports": [
             "CardDePlano"
@@ -16517,7 +16518,7 @@
         {
           "nome": "PartnerCard",
           "tipo": "componente",
-          "linha": 60,
+          "linha": 62,
           "descricao": "",
           "props": [
             "orientation",
@@ -16876,7 +16877,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262,
+          "linha": 1278,
           "uso": "direto",
           "exports": [
             "ProductCard"
@@ -17726,7 +17727,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17956,7 +17957,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -18909,7 +18910,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
@@ -20743,7 +20744,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521,
+          "linha": 1537,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20755,7 +20756,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1688,
+          "linha": 1704,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21260,7 +21261,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416,
+          "linha": 1432,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21272,7 +21273,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454,
+          "linha": 1470,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21284,7 +21285,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479,
+          "linha": 1495,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21296,7 +21297,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577,
+          "linha": 1593,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22900,7 +22901,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577
+          "linha": 1593
         }
       ],
       "usaComponentes": [
@@ -22927,7 +22928,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416
+          "linha": 1432
         },
         {
           "pagina": "cards",
@@ -22935,7 +22936,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454
+          "linha": 1470
         },
         {
           "pagina": "cards",
@@ -22943,7 +22944,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479
+          "linha": 1495
         },
         {
           "pagina": "cards",
@@ -22951,7 +22952,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577
+          "linha": 1593
         }
       ],
       "usaComponentes": [
@@ -22975,7 +22976,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416
+          "linha": 1432
         },
         {
           "pagina": "cards",
@@ -22983,7 +22984,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454
+          "linha": 1470
         },
         {
           "pagina": "cards",
@@ -22991,7 +22992,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577
+          "linha": 1593
         }
       ],
       "usaComponentes": [
@@ -23014,7 +23015,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577
+          "linha": 1593
         }
       ],
       "usaComponentes": [
@@ -23048,7 +23049,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1350
+          "linha": 1366
         }
       ],
       "usaComponentes": [
@@ -25046,7 +25047,7 @@
       "ancora": "card-glass-escuro",
       "titulo": "Vidro no tema escuro",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 1521,
+      "linha": 1537,
       "elementosFeitosAMao": 6,
       "usaComponentes": [
         "Card",
@@ -26856,7 +26857,7 @@
         "titulo": "O que evitar",
         "resumo": "Card: o que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1583
+        "linha": 1599
       },
       {
         "ancora": "alerts",
@@ -27040,7 +27041,7 @@
         "ancora": "card-evitar",
         "titulo": "O que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1582
+        "linha": 1598
       },
       {
         "pagina": "sidepanel",
@@ -28572,100 +28573,100 @@
           "id": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1262
+          "linha": 1278
         },
         {
           "id": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329
+          "linha": 1345
         },
         {
           "id": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1350
+          "linha": 1366
         },
         {
           "id": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1364
+          "linha": 1380
         },
         {
           "id": "faixa-beneficios",
           "titulo": "Faixa de benefícios",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1389
+          "linha": 1405
         },
         {
           "id": "card-vidro",
           "titulo": "Card de vidro",
           "tituloEn": "Glass card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1414
+          "linha": 1430
         },
         {
           "id": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1416
+          "linha": 1432
         },
         {
           "id": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1454
+          "linha": 1470
         },
         {
           "id": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1479
+          "linha": 1495
         },
         {
           "id": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1521
+          "linha": 1537
         },
         {
           "id": "card-testar",
           "titulo": "Testar o vidro",
           "tituloEn": "Test the glass",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1576
+          "linha": 1592
         },
         {
           "id": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1577
+          "linha": 1593
         },
         {
           "id": "card-evitar",
           "titulo": "O que evitar",
           "tituloEn": "What to avoid",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1582
+          "linha": 1598
         },
         {
           "id": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1583
+          "linha": 1599
         },
         {
           "id": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1674
+          "linha": 1690
         },
         {
           "id": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1688
+          "linha": 1704
         },
         {
           "id": "card-acao",

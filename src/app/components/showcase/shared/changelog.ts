@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Card de convite: ação de contorno rosa"),
+    desc: pt("O PartnerCard ganha cta.variante \"contorno-rosa\" (borda e texto na cor da marca) e cta.desabilitado, com quando usar o rosa ou o cinza."),
+    detalhes: pt("Pedido da dona do produto: \"Crie um botão de contorno rosa associado ao uso desse modelo de card e leve isso para a documentação desse card.\" contorno-rosa: borda e texto em --primary-text, fundo transparente, hover e toque em --primary-muted, foco com o anel do DS, desabilitado do DS; fica no PartnerCard (não é uma variante nova do Button, que continua com um só secundário cinza). Documentado em Cards › Card de convite ao parceiro: rosa, cinza e desabilitado, e quando usar cada um."),
+    page: "cards", anchor: "card-partner",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Card de convite: ação sem a linha acima"),
     desc: pt("O PartnerCard ganha divisorDaAcao={false}: a ação fica separada só pelo respiro, sem a linha acima dela."),
     detalhes: pt("Correção no destaque do mapa de bairros da FindLook: \"No card destaque, remova o divider horizontal acima do botão.\" divisorDaAcao (padrão true) passa para a linha da ação (AcoesDoCard divisor). Documentado em Cards › Card de convite ao parceiro, no exemplo com números."),

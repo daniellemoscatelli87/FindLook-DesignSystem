@@ -1229,11 +1229,27 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             </div>
           </div>
           <div>
-            <SubTitle>{t("With numbers and an outline action", "Com números e ação de contorno")}</SubTitle>
-            <div className="max-w-[300px]">
-              <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Conferir lojas da região", href: "#", variante: "secundaria" }} divisorDaAcao={false} />
-            </div>
-            <p className="mt-3 max-w-prose text-body-sm text-muted-foreground">{t("numeros: two or three big numbers side by side, with a divider and the label below; destaque paints the number in the brand tone (large text only). cta.variante \"secundaria\": the outline button, when another filled action is already in the same area. divisorDaAcao={false}: no line above the action (short card; the spacing already separates it).", "numeros: dois ou três números grandes lado a lado, com divisória e o rótulo embaixo; destaque pinta o número no tom do lenço (só texto grande). cta.variante \"secundaria\": o botão de contorno, quando outra ação cheia já está na mesma área. divisorDaAcao={false}: sem a linha acima da ação (card curto; o respiro já separa a ação).")}</p>
+            <SubTitle>{t("With numbers and the pink outline action", "Com números e a ação de contorno rosa")}</SubTitle>
+            <GradeDeCards className="gap-5 md:grid-cols-3">
+              <ItemDaGrade>
+                <Rotulo>{t("Pink outline (default of this model)", "Contorno rosa (o padrão deste modelo)")}</Rotulo>
+                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Conferir lojas da região", href: "#", variante: "contorno-rosa" }} divisorDaAcao={false} />
+              </ItemDaGrade>
+              <ItemDaGrade>
+                <Rotulo>{t("Grey outline (neutral action)", "Contorno cinza (ação neutra)")}</Rotulo>
+                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Ver detalhes", href: "#", variante: "secundaria" }} divisorDaAcao={false} />
+              </ItemDaGrade>
+              <ItemDaGrade>
+                <Rotulo>{t("Disabled", "Desabilitado")}</Rotulo>
+                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+0", rotulo: "novas lojas" }]} cta={{ label: "Conferir lojas da região", variante: "contorno-rosa", desabilitado: true }} divisorDaAcao={false} />
+              </ItemDaGrade>
+            </GradeDeCards>
+            <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 text-body-sm text-muted-foreground">
+              <li>{t("numeros: two or three big numbers side by side, with a divider and the label below; destaque paints the number in the brand tone (large text only).", "numeros: dois ou três números grandes lado a lado, com divisória e o rótulo embaixo; destaque pinta o número no tom do lenço (só texto grande).")}</li>
+              <li>{t("cta.variante \"contorno-rosa\": the action of this card when it highlights a number or a place and another filled action is already in the same area (for example, the selected-region card of a map). Border and text in --primary-text (6.4:1 on white; pink-300 in the dark theme), transparent background; hover and touch in --primary-muted (5.2:1); keyboard focus with the DS ring; disabled is the DS disabled button.", "cta.variante \"contorno-rosa\": a ação deste card quando ele destaca um número ou um lugar e outra ação cheia já está na mesma área (por exemplo, o cartão da região escolhida de um mapa). Borda e texto em --primary-text (6,4:1 sobre o branco; pink-300 no tema escuro), fundo transparente; hover e toque em --primary-muted (5,2:1); foco do teclado com o anel do DS; desabilitado é o botão desabilitado do DS.")}</li>
+              <li>{t("Pink or grey: pink when the action continues the highlight (\"check the stores of this region\"); grey (\"secundaria\") for a neutral action that should not compete with the brand. Filled (\"principal\") only when the card is the only call to action of the area.", "Rosa ou cinza: rosa quando a ação continua o destaque (\"conferir as lojas desta região\"); cinza (\"secundaria\") para uma ação neutra, que não deve competir com a marca. Cheia (\"principal\") só quando o card é a única chamada da área.")}</li>
+              <li>{t("divisorDaAcao={false}: no line above the action (short card; the spacing already separates it).", "divisorDaAcao={false}: sem a linha acima da ação (card curto; o respiro já separa a ação).")}</li>
+            </ul>
           </div>
           <div>
             <SubTitle>{t("Horizontal — sizes S, M and L", "Horizontal — tamanhos P, M e G")}</SubTitle>
@@ -1255,7 +1271,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
           <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { PartnerCard } from "@/app/components/ui/partner-card";
 <PartnerCard orientation="horizontal" size="m" eyebrow="…" title="… **destaque** …" description="…" cta={{ label: "…", href: "/…" }} />
 <PartnerCard size="p" visual={<Store />} title="… **destaque** …" numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas", destaque: true }]}
-  cta={{ label: "…", href: "/…", variante: "secundaria" }} divisorDaAcao={false} />`}</code></pre>
+  cta={{ label: "…", href: "/…", variante: "contorno-rosa" }} divisorDaAcao={false} />`}</code></pre>
         </div>
       </section>
 
