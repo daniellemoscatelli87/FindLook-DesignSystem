@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Archive, Download, FileSpreadsheet, Link2, Plus, Send, Trash2 } from "lucide-react";
+import { Archive, Download, FileSpreadsheet, Link2, Pause, Play, Plus, Send, Trash2 } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { CabecalhoDaPagina, AbasDaPagina, type AcaoDoMenuDaPagina } from "../../ui/painel-cabecalho";
 import { Card, CardContent } from "../../ui/card";
 import { Slider } from "../../ui/slider";
+import { Button } from "../../ui/button";
+import { BotaoMaisAcoes } from "../../ui/mais-acoes";
+import { ListaDePassos, PassoDaLista } from "../../ui/lista-de-passos";
+import { VejaEm } from "./VejaEm";
 import { cn } from "../../ui/utils";
 import { SectionBlock } from "./SectionBlock";
 import { DataTable, Mono } from "./Guidance";
@@ -36,6 +40,8 @@ function useExemplo(marca: Marca, t: Tr) {
       ],
       longo: "Como a sua loja aparece para quem procura peças parecidas com as suas na **região**",
       modulo: "Central de inteligência",
+      trilhaLonga: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Coleções", onClick: () => {} }, { rotulo: "Outono e inverno", onClick: () => {} }, { rotulo: "Vestidos de festa", onClick: () => {} }, { rotulo: "Vestido" }],
+      tituloLongo: "Vestido midi de linho",
     };
   }
   return {
@@ -57,6 +63,8 @@ function useExemplo(marca: Marca, t: Tr) {
     ],
     longo: t("How the people who answered the research describe their experience at the **reception**", "Como as pessoas que responderam à pesquisa descrevem a experiência na **recepção**"),
     modulo: t("Market intelligence", "Central de inteligência"),
+    trilhaLonga: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Surveys", "Pesquisas"), onClick: () => {} }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: () => {} }, { rotulo: t("Reception interviews", "Entrevistas da recepção"), onClick: () => {} }, { rotulo: "" }],
+    tituloLongo: t("Interview 12", "Entrevista 12"),
   };
 }
 
@@ -65,21 +73,64 @@ function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="mb-3 text-caption font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
 }
 
-/** Fundo da página do painel, onde o cabeçalho fica (sem card em volta). */
+/**
+ * Fundo da página do painel, onde o cabeçalho fica (sem card em volta). É também o lugar da barra de ações do celular
+ * e do tablet (data-destino-da-barra, com o próprio contexto de posição): cada exemplo segue a largura como uma tela de
+ * verdade, e a barra fica no pé dele, com o espaço reservado embaixo.
+ */
 function FundoDaPagina({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
-  return <div id={id} className={cn("rounded-xl border border-border bg-background p-5 sm:p-8", className)}>{children}</div>;
+  return (
+    <div data-destino-da-barra className="relative isolate overflow-hidden rounded-xl border border-border bg-background [transform:translateZ(0)]">
+      <div id={id} className={cn("p-5 sm:p-8", className)}>{children}</div>
+    </div>
+  );
+}
+
+/** Em que ponto do ajuste o cabeçalho está (lido do próprio cabeçalho), em palavras simples. */
+function useEstagioDoCabecalho(raiz: React.RefObject<HTMLElement | null>) {
+  const { t } = useI18n();
+  const [texto, setTexto] = useState("");
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || typeof MutationObserver === "undefined") return;
+    const ler = () => {
+      const cab = el.querySelector<HTMLElement>("[data-slot=cabecalho-da-pagina]");
+      const topo = el.querySelector<HTMLElement>("[data-slot=cabecalho-da-pagina-topo]");
+      if (!cab || !topo) return;
+      const niveis = topo.dataset.niveis;
+      setTexto(
+        cab.dataset.compacto !== undefined
+          ? t("No room even for 1 level: \"back\" and the actions in the bar at the foot.", "Sem espaço nem para 1 nível: \"voltar\" e as ações na barra do pé.")
+          : niveis === "1"
+            ? t("The trail shows 1 level; the earlier ones are in the \"…\".", "A trilha mostra 1 nível; os anteriores estão no \"…\".")
+            : niveis === "2"
+              ? t("The trail shows 2 levels.", "A trilha mostra 2 níveis.")
+              : topo.dataset.maisSoIcone !== undefined
+                ? t("\"More actions\" became the three dots; the trail still shows 3 levels.", "\"Mais ações\" virou os três pontinhos; a trilha ainda mostra 3 níveis.")
+                : t("Everything whole: trail with 3 levels and both buttons.", "Tudo inteiro: trilha com 3 níveis e os dois botões."),
+      );
+    };
+    ler();
+    const mo = new MutationObserver(ler);
+    mo.observe(el, { attributes: true, subtree: true, attributeFilter: ["data-niveis", "data-mais-so-icone", "data-compacto"] });
+    return () => mo.disconnect();
+  }, [raiz, t]);
+  return texto;
 }
 
 /**
  * Moldura de largura ajustável (demonstração): no computador, o controle estreita a área do cabeçalho, para ver a ordem
  * em que a linha de cima se ajusta (três pontinhos, trilha com 3, 2 e 1 nível e, por fim, o desenho compacto, com a
- * barra no pé da moldura). Abaixo de 1280 px de tela o cabeçalho já é compacto, e o controle some.
+ * barra no pé da moldura). "Ver encolher" faz o caminho sozinho, de ponta a ponta; com "menos movimento", em degraus.
+ * A legenda diz em que ponto o cabeçalho está. Abaixo de 1280 px de tela o cabeçalho já é compacto, e o controle some.
  */
 function MolduraAjustavel({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const fora = useRef<HTMLDivElement>(null);
   const [maximo, setMaximo] = useState(0);
   const [largura, setLargura] = useState<number | null>(null);
+  const [tocando, setTocando] = useState(false);
+  const estagio = useEstagioDoCabecalho(fora);
   useEffect(() => {
     const el = fora.current;
     if (!el || typeof ResizeObserver === "undefined") return;
@@ -89,18 +140,97 @@ function MolduraAjustavel({ children }: { children: React.ReactNode }) {
   }, []);
   const minimo = 400;
   const atual = Math.max(minimo, Math.min(largura ?? maximo, maximo));
+  // "Ver encolher": da largura toda até a mínima em cerca de 8 s (ou em degraus de 80 px, com "menos movimento").
+  useEffect(() => {
+    if (!tocando || maximo <= minimo) return;
+    const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let fim = false;
+    if (reduzir) {
+      let w = maximo;
+      setLargura(w);
+      const id = window.setInterval(() => {
+        w = Math.max(minimo, w - 80);
+        setLargura(w);
+        if (w === minimo) { window.clearInterval(id); setTocando(false); }
+      }, 700);
+      return () => window.clearInterval(id);
+    }
+    const inicio = performance.now();
+    const duracao = 8000;
+    let raf = 0;
+    const passo = (agora: number) => {
+      if (fim) return;
+      const p = Math.min(1, (agora - inicio) / duracao);
+      setLargura(Math.round(maximo - (maximo - minimo) * p));
+      if (p < 1) raf = requestAnimationFrame(passo);
+      else setTocando(false);
+    };
+    raf = requestAnimationFrame(passo);
+    return () => { fim = true; cancelAnimationFrame(raf); };
+  }, [tocando, maximo]);
   return (
     <div ref={fora} className="space-y-4">
       {maximo > minimo && (
-        <div data-slot="controle-de-largura" className="flex items-center gap-4 max-xl:hidden">
+        <div data-slot="controle-de-largura" className="flex flex-wrap items-center gap-x-4 gap-y-3 max-xl:hidden">
           <span className="w-36 shrink-0 text-body-sm tabular-nums text-muted-foreground">{t("Width", "Largura")}: {atual} px</span>
-          <Slider aria-label={t("Width of the header area", "Largura da área do cabeçalho")} min={minimo} max={maximo} step={4} value={[atual]} onValueChange={([v]) => setLargura(v ?? null)} className="max-w-sm" />
+          <Slider aria-label={t("Width of the header area", "Largura da área do cabeçalho")} min={minimo} max={maximo} step={4} value={[atual]} onValueChange={([v]) => { setTocando(false); setLargura(v ?? null); }} className="max-w-sm flex-1" />
+          <Button type="button" variant="secondary" size="sm" onClick={() => setTocando((v) => !v)} aria-pressed={tocando}>
+            {tocando ? <Pause aria-hidden /> : <Play aria-hidden />}
+            {tocando ? t("Pause", "Pausar") : t("Watch it shrink", "Ver encolher")}
+          </Button>
         </div>
       )}
       <div data-destino-da-barra className="relative isolate overflow-hidden rounded-xl border border-border bg-background [transform:translateZ(0)]" style={largura !== null ? { maxWidth: atual } : undefined}>
         {children}
       </div>
+      {maximo > minimo && estagio && (
+        <p aria-live="polite" data-slot="legenda-do-ajuste" className="text-body-sm font-semibold text-foreground max-xl:hidden">{estagio}</p>
+      )}
     </div>
+  );
+}
+
+/**
+ * Miniatura de uma largura (demonstração): o cabeçalho montado numa largura fixa, como numa tela daquele tamanho, e
+ * reduzido para caber no espaço da página. O cabeçalho mede a largura dele mesmo (a redução não muda a medida), então
+ * cada miniatura mostra o passo que aquela largura provoca. A moldura recebe a barra do pé quando ela aparece.
+ */
+function MiniaturaDeLargura({ largura, children, rotulo }: { largura: number; children: React.ReactNode; rotulo: string }) {
+  const fora = useRef<HTMLDivElement>(null);
+  const dentro = useRef<HTMLDivElement>(null);
+  const [escala, setEscala] = useState(1);
+  const [altura, setAltura] = useState<number | null>(null);
+  useEffect(() => {
+    const f = fora.current;
+    const d = dentro.current;
+    if (!f || !d || typeof ResizeObserver === "undefined") return;
+    const medir = () => {
+      const e = Math.min(1, f.clientWidth / largura);
+      setEscala(e);
+      setAltura(d.offsetHeight * e);
+    };
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(f);
+    // border-box: o espaço da barra (padding embaixo) também muda a altura.
+    ro.observe(d, { box: "border-box" });
+    return () => ro.disconnect();
+  }, [largura]);
+  return (
+    <figure className="m-0 space-y-2">
+      <div ref={fora} className="w-full max-w-full overflow-hidden" style={altura !== null ? { height: altura } : undefined}>
+        <div
+          ref={dentro}
+          data-destino-da-barra
+          data-largura-da-miniatura={largura}
+          className="relative isolate overflow-hidden rounded-xl border border-border bg-background"
+          style={{ width: largura, transform: `scale(${escala})`, transformOrigin: "top left" }}
+        >
+          {children}
+        </div>
+      </div>
+      <figcaption className="text-caption tabular-nums text-muted-foreground">{rotulo}</figcaption>
+    </figure>
   );
 }
 
@@ -125,13 +255,13 @@ function ConteudoDaAba({ idBase, aba, rotulo }: { idBase: string; aba: string; r
  * Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com
  * data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela.
  */
-function TelaDeExemplo({ marca, modo, idBase, altura, nome, className }: { marca: Marca; modo: "auto" | "compacto"; idBase: string; altura: string; nome: string; className?: string }) {
+function TelaDeExemplo({ marca, modo, idBase, altura, nome, aparelho, className }: { marca: Marca; modo: "auto" | "compacto"; idBase: string; altura: string; nome: string; aparelho?: "celular" | "tablet"; className?: string }) {
   const { t } = useI18n();
   const x = useExemplo(marca, t);
   const [aba, setAba] = useState("todas");
   const rotuloAba = x.abas.find(a => a.valor === aba)?.rotulo ?? "";
   return (
-    <div data-destino-da-barra className={cn("relative isolate overflow-hidden rounded-xl border border-border bg-background [transform:translateZ(0)]", className)}>
+    <div data-destino-da-barra={aparelho ?? ""} className={cn("relative isolate overflow-hidden rounded-xl border border-border bg-background [transform:translateZ(0)]", className)}>
       <div className={cn("overflow-y-auto overscroll-contain p-4 sm:p-6 xl:p-8", altura)}>
         <CabecalhoDaPagina
           modo={modo}
@@ -152,11 +282,27 @@ function TelaDeExemplo({ marca, modo, idBase, altura, nome, className }: { marca
   );
 }
 
+/** Larguras dos passos do ajuste (px), por marca: cada uma fica dentro da faixa em que aquele passo vale. */
+const LARGURAS_DOS_PASSOS: Record<"fl" | "dm-pt" | "dm-en", [number, number, number, number, number]> = {
+  fl: [1000, 820, 700, 560, 420],
+  "dm-pt": [1000, 860, 720, 540, 400],
+  "dm-en": [1000, 800, 680, 520, 400],
+};
+
 export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const x = useExemplo(marca, t);
   const [abaVariacao, setAbaVariacao] = useState("todas");
   const textos = { maisAcoes: t("More actions", "Mais ações"), voltarPara: t("Back to", "Voltar para"), acoesDaPagina: t("Page actions", "Ações da página"), cancelar: t("Cancel", "Cancelar"), dicaDaJanela: t("↑ ↓ to move · Enter to choose · Esc to close", "↑ ↓ para andar · Enter para escolher · Esc para fechar"), niveisAnteriores: t("Earlier levels", "Níveis anteriores") };
+  // Os passos do ajuste, cada um numa largura que o provoca (medidas com os textos de cada marca).
+  const lg = LARGURAS_DOS_PASSOS[marca === "fl" ? "fl" : lang === "en" ? "dm-en" : "dm-pt"];
+  const larguras = [
+    { largura: lg[0], titulo: t("Room to spare: everything whole", "Espaço de sobra: tudo inteiro"), texto: t("The trail on the left with up to 3 levels, the actions on the right, at least 60 px apart.", "A trilha à esquerda com até 3 níveis, as ações à direita, a pelo menos 60 px uma da outra.") },
+    { largura: lg[1], titulo: t("\"More actions\" becomes the three dots", "\"Mais ações\" vira os três pontinhos"), texto: t("The same button and the same window, only smaller; the name shows on hover and to screen readers.", "O mesmo botão e a mesma janela, só menor; o nome aparece ao passar o mouse e para leitores de tela.") },
+    { largura: lg[2], titulo: t("The trail goes from 3 to 2 levels", "A trilha passa de 3 para 2 níveis"), texto: t("The earlier levels go into the \"…\" menu, in order.", "Os níveis anteriores vão para o menu do \"…\", na ordem.") },
+    { largura: lg[3], titulo: t("The trail shows only 1 level", "A trilha mostra só 1 nível"), texto: t("Only the current page stays in view, with the \"…\" before it.", "Só a página atual fica à vista, com o \"…\" antes dela.") },
+    { largura: lg[4], titulo: t("Not even 1 level fits: \"back\" and the bar at the foot", "Nem 1 nível cabe: \"voltar\" e a barra no pé"), texto: t("The phone and tablet layout, also on a computer screen: an arrow back to the page above and the actions in the bar at the foot.", "O desenho do celular e do tablet, também em tela de computador: seta de voltar para a página de cima e as ações na barra do pé.") },
+  ];
 
   return (
     <SectionBlock
@@ -210,8 +356,71 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         t("A \"back\" link or a title made by hand above or below the header: the trail and the title are the header's.", "Link de \"voltar\" ou título feitos à mão acima ou abaixo do cabeçalho: a trilha e o título são do cabeçalho."),
       ]}
     >
+      {/* Não confundir com a barra do topo do site. */}
+      <VejaEm
+        secao="header"
+        ancora="header-demo"
+        titulo={t("Not the same as \"Header & menus\"", "Não é o mesmo que \"Header e menus\"")}
+        texto={t(
+          "The page header opens each screen of the panel, under the top bar: where the person is, what the page is for and its actions. \"Header & menus\" is the bar at the top of the site, with the logo and the main menu, the same on every page.",
+          "O cabeçalho da página abre cada tela do painel, embaixo da barra do topo: onde a pessoa está, para que serve a página e as ações dela. \"Header e menus\" é a barra do topo do site, com o logo e o menu principal, igual em todas as páginas.",
+        )}
+        rotuloBotao={t("See Header & menus", "Ver Header e menus")}
+      />
+
+      {/* Como o cabeçalho se ajusta à largura: os passos, cada um com a miniatura da largura que o provoca. */}
+      <div id="cabecalho-ajuste" className="scroll-mt-32 space-y-4">
+        <div className="space-y-2">
+          <h3 className="text-body font-semibold text-foreground">{t("How it adjusts to the width", "Como ele se ajusta à largura")}</h3>
+          <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it.",
+              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela.",
+            )}
+          </p>
+        </div>
+        <ListaDePassos>
+          {larguras.map((l) => (
+            <PassoDaLista key={l.largura} titulo={l.titulo} rotuloDoPasso={t("Step", "Passo")}>
+              <p className="mb-3 max-w-[65ch] leading-relaxed">{l.texto}</p>
+              <MiniaturaDeLargura largura={l.largura} rotulo={`${t("Width", "Largura")}: ${l.largura} px`}>
+                <div className="p-6">
+                  <CabecalhoDaPagina
+                    modo="computador" nivel={4} trilha={x.trilhaLonga} titulo={x.tituloLongo}
+                    acaoPrincipal={x.principal} maisAcoes={x.mais}
+                    textos={{ ...textos, acoesDaPagina: t(`Page actions (${l.largura} px)`, `Ações da página (${l.largura} px)`), trilha: t(`Trail (${l.largura} px)`, `Trilha (${l.largura} px)`) }}
+                  />
+                </div>
+              </MiniaturaDeLargura>
+            </PassoDaLista>
+          ))}
+        </ListaDePassos>
+        <div className="pt-6">
+          <Rotulo>{t("Try it: long trail and two actions", "Experimente: trilha longa e duas ações")}</Rotulo>
+          {/* Segue a largura (da janela ou do controle): a moldura recebe a barra do pé quando nem 1 nível cabe com as ações;
+              a altura acompanha o conteúdo, sem espaço vazio embaixo do título. */}
+          <MolduraAjustavel>
+            <div id="cabecalho-variacao-trilha-longa" className="p-5 sm:p-8">
+            <CabecalhoDaPagina
+              modo="auto" nivel={3}
+              trilha={x.trilhaLonga}
+              titulo={x.tituloLongo}
+              acaoPrincipal={x.principal} maisAcoes={x.mais}
+              textos={{ ...textos, acoesDaPagina: t("Page actions (long trail)", "Ações da página (trilha longa)"), trilha: t("Trail (long)", "Trilha (longa)") }}
+            />
+            </div>
+          </MolduraAjustavel>
+          <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "The same steps, live: on the computer, drag the width control or press \"Watch it shrink\"; the line below the example says which step the header is at. On smaller screens the header is already in the phone and tablet layout.",
+              "Os mesmos passos, ao vivo: no computador, arraste o controle de largura ou toque em \"Ver encolher\"; a linha embaixo do exemplo diz em que passo o cabeçalho está. Em telas menores, o cabeçalho já está no desenho do celular e do tablet.",
+            )}
+          </p>
+        </div>
+      </div>
+
       {/* Exemplo completo: segue a largura da tela (computador a partir de 1280 px). */}
-      <div className="space-y-3">
+      <div id="cabecalho-exemplo-completo" className="scroll-mt-32 space-y-3">
         <Rotulo>{t("Complete example (follows the screen width)", "Exemplo completo (segue a largura da tela)")}</Rotulo>
         <TelaDeExemplo marca={marca} modo="auto" idBase="cabecalho-exemplo" altura="h-[40rem]" nome={t("complete example", "exemplo completo")} className="cabecalho-exemplo-completo" />
         <p className="text-body-sm leading-relaxed text-muted-foreground">
@@ -222,64 +431,49 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         </p>
       </div>
 
-      {/* Variações (desenho do computador). */}
-      <div className="space-y-6">
-        <h3 className="text-body font-semibold text-foreground">{t("Variations", "Variações")}</h3>
+      {/* Variações: cada uma segue a largura, como uma tela de verdade. */}
+      <div id="cabecalho-variacoes" className="scroll-mt-32 space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-body font-semibold text-foreground">{t("Variations", "Variações")}</h3>
+          <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "Each variation follows the width like a real screen: from 1280 px, the computer layout; below that, or when not even 1 trail level fits next to the actions, \"back\" and the bar at the foot of the example.",
+              "Cada variação segue a largura como uma tela de verdade: a partir de 1280 px, o desenho do computador; abaixo disso, ou quando nem 1 nível da trilha cabe ao lado das ações, \"voltar\" e a barra no pé do exemplo.",
+            )}
+          </p>
+        </div>
         <div>
           <Rotulo>{t("The minimum: trail and title (first-level page: area and page)", "O mínimo: trilha e título (página de primeiro nível: área e página)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo">
-            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} titulo={x.titulo} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
+            <CabecalhoDaPagina nivel={3} trilha={x.trilhaCurta} titulo={x.titulo} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
           </FundoDaPagina>
         </div>
         <div>
-          <Rotulo>{t("Pre-title, description and one action (it stays on the right)", "Pré-título, descrição e uma ação (fica à direita)")}</Rotulo>
+          <Rotulo>{t("Pre-title, description and one action (on the right, on the computer)", "Pré-título, descrição e uma ação (à direita, no computador)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-uma-acao">
-            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilhaCurta} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} textos={{ ...textos, trilha: t("Trail (one action)", "Trilha (uma ação)") }} />
+            <CabecalhoDaPagina nivel={3} trilha={x.trilhaCurta} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} textos={{ ...textos, trilha: t("Trail (one action)", "Trilha (uma ação)") }} />
           </FundoDaPagina>
         </div>
         <div>
           <Rotulo>{t("Trail, two actions and \"More actions\" (the secondary goes into the menu)", "Trilha, duas ações e \"Mais ações\" (a secundária entra no menu)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-duas-acoes">
             <CabecalhoDaPagina
-              modo="computador" nivel={3} trilha={x.trilha} titulo={x.titulo} descricao={x.descricao}
+              nivel={3} trilha={x.trilha} titulo={x.titulo} descricao={x.descricao}
               acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} maisAcoes={x.mais} textos={{ ...textos, trilha: t("Trail (two actions)", "Trilha (duas ações)") }}
             />
           </FundoDaPagina>
         </div>
         <div>
-          <Rotulo>{t("Long trail and two actions: the actions never go down", "Trilha longa e duas ações: as ações nunca descem")}</Rotulo>
-          {/* Segue a largura (da janela ou do controle): a moldura recebe a barra do pé quando nem 1 nível cabe com as ações. */}
-          <MolduraAjustavel>
-            <div id="cabecalho-variacao-trilha-longa" className="h-[20rem] overflow-y-auto overscroll-contain p-5 sm:p-8">
-            <CabecalhoDaPagina
-              modo="auto" nivel={3}
-              trilha={marca === "fl"
-                ? [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Coleções", onClick: () => {} }, { rotulo: "Outono e inverno", onClick: () => {} }, { rotulo: "Vestidos de festa", onClick: () => {} }, { rotulo: "Vestido" }]
-                : [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Surveys", "Pesquisas"), onClick: () => {} }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: () => {} }, { rotulo: t("Reception interviews", "Entrevistas da recepção"), onClick: () => {} }, { rotulo: "" }]}
-              titulo={marca === "fl" ? "Vestido midi de linho" : t("Interview 12", "Entrevista 12")}
-              acaoPrincipal={x.principal} maisAcoes={x.mais}
-              textos={{ ...textos, acoesDaPagina: t("Page actions (long trail)", "Ações da página (trilha longa)"), trilha: t("Trail (long)", "Trilha (longa)") }}
-            />
-            </div>
-          </MolduraAjustavel>
-          <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">
-            {t(
-              "The actions always stay on the trail's line, at least 60 px from it. When space runs short, first \"More actions\" becomes the three dots (the same name and the \"More actions\" hint); then the trail shrinks from 3 to 2 and to 1 level (the earlier ones go into the \"…\" menu); if not even 1 level fits, the header switches to the phone and tablet layout: \"back\" and the actions in the bar at the foot of the screen. Resize the window, or on the computer use the width control above the example.",
-              "As ações ficam sempre na linha da trilha, a pelo menos 60 px dela. Quando falta espaço, primeiro \"Mais ações\" vira os três pontinhos (mesmo nome e a dica \"Mais ações\"); depois a trilha encolhe, de 3 para 2 e para 1 nível (os anteriores vão para o menu do \"…\"); se nem 1 nível couber, o cabeçalho passa ao desenho do celular e do tablet: \"voltar\" e as ações na barra do pé da tela. Mude a largura da janela ou, no computador, use o controle de largura acima do exemplo.",
-            )}
-          </p>
-        </div>
-        <div>
           <Rotulo>{t("Secondary and main action, without menu", "Ação secundária e principal, sem menu")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-secundaria">
-            <CabecalhoDaPagina modo="computador" nivel={3} trilha={x.trilha} titulo={x.titulo} acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} textos={{ ...textos, trilha: t("Trail (secondary action)", "Trilha (ação secundária)") }} />
+            <CabecalhoDaPagina nivel={3} trilha={x.trilha} titulo={x.titulo} acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} textos={{ ...textos, trilha: t("Trail (secondary action)", "Trilha (ação secundária)") }} />
           </FundoDaPagina>
         </div>
         <div>
           <Rotulo>{t("Long title: wraps naturally, never cut", "Título longo: quebra a linha, nunca é cortado")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo-longo">
             <CabecalhoDaPagina
-              modo="computador" nivel={3} trilha={x.trilha} preTitulo={x.pre} titulo={x.longo} descricao={x.descricao}
+              nivel={3} trilha={x.trilha} preTitulo={x.pre} titulo={x.longo} descricao={x.descricao}
               acaoPrincipal={x.principal} textos={{ ...textos, trilha: t("Trail (long title)", "Trilha (título longo)") }}
               abas={<AbasDaPagina idBase="cabecalho-variacao" rotulo={t("Sections of the page (example)", "Seções da página (exemplo)")} abas={x.abas.slice(0, 4)} valor={abaVariacao} onChange={setAbaVariacao} />}
             />
@@ -289,18 +483,47 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       </div>
 
       {/* Celular e tablet (o desenho compacto, fixo, para ver em qualquer tela). */}
-      <div className="space-y-3">
+      <div id="cabecalho-celular-tablet" className="scroll-mt-32 space-y-3">
         <h3 className="text-body font-semibold text-foreground">{t("Phone and tablet", "Celular e tablet")}</h3>
+        <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
+          {t(
+            "The trail becomes \"back\" and the actions go to a bar at the foot of the screen, within reach of the thumb. On the phone, the bar takes the whole width: the round \"More actions\" button on the left and the main action growing to the right edge. On the tablet, both buttons on the right.",
+            "A trilha vira \"voltar\" e as ações vão para uma barra no pé da tela, ao alcance do polegar. No celular, a barra ocupa a largura toda: o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita. No tablet, os dois botões à direita.",
+          )}
+        </p>
         <div className="flex flex-wrap items-start gap-6">
           <div className="w-full max-w-[24.375rem]">
             <Rotulo>{t("Phone (390 px)", "Celular (390 px)")}</Rotulo>
-            <TelaDeExemplo marca={marca} modo="compacto" idBase="cabecalho-celular" altura="h-[42rem]" nome={t("phone", "celular")} />
+            <TelaDeExemplo marca={marca} modo="compacto" aparelho="celular" idBase="cabecalho-celular" altura="h-[42rem]" nome={t("phone", "celular")} />
           </div>
           <div className="min-w-0 flex-1 basis-[32rem]">
             <Rotulo>{t("Tablet (up to 1279 px)", "Tablet (até 1279 px)")}</Rotulo>
-            <TelaDeExemplo marca={marca} modo="compacto" idBase="cabecalho-tablet" altura="h-[42rem]" nome="tablet" />
+            <TelaDeExemplo marca={marca} modo="compacto" aparelho="tablet" idBase="cabecalho-tablet" altura="h-[42rem]" nome="tablet" />
           </div>
         </div>
+      </div>
+
+
+      {/* "Mais ações": a janela no estilo da busca. */}
+      <div id="cabecalho-mais-acoes" className="scroll-mt-32 space-y-3">
+        <h3 className="text-body font-semibold text-foreground">{t("\"More actions\" opens a window", "\"Mais ações\" abre uma janela")}</h3>
+        <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
+          {t(
+            "The extra actions open in a window in the style of the search: one row per action, with its icon; the arrows move, Enter chooses and Esc closes. Destructive actions come last, in red, and ask for confirmation. On the phone, the window rises from the foot of the screen.",
+            "As ações a mais abrem numa janela no estilo da busca: uma linha por ação, com o ícone; as setas andam, Enter escolhe e Esc fecha. As destrutivas ficam por último, em vermelho, e pedem confirmação. No celular, a janela sobe do pé da tela.",
+          )}
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <BotaoMaisAcoes acoes={x.mais} rotulo={t("More actions", "Mais ações")} descricao={t("Page actions (example)", "Ações da página (exemplo)")} textos={{ dica: textos.dicaDaJanela, cancelar: textos.cancelar }} />
+          <span className="text-body-sm text-muted-foreground">{t("Try it: open the window.", "Experimente: abra a janela.")}</span>
+        </div>
+        <VejaEm
+          secao="overlays"
+          ancora="mais-acoes"
+          titulo={t("\"More actions\" is a component of its own", "\"Mais ações\" é um componente próprio")}
+          texto={t("BotaoMaisAcoes and JanelaDeAcoes also serve a large area of a page, outside the header.", "O BotaoMaisAcoes e a JanelaDeAcoes servem também a uma área grande da página, fora do cabeçalho.")}
+          rotuloBotao={t("See More actions", "Ver Mais ações")}
+        />
       </div>
 
       <DataTable

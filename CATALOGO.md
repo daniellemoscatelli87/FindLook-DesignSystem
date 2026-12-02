@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 173 arquivos de componentes em `src/app/components/ui/` com 549 componentes exportados · 108 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 340 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
+**Resumo:** 173 arquivos de componentes em `src/app/components/ui/` com 549 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 39 páginas e 345 âncoras no site (https://designsystem.findlook.com.br) · 75 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -139,7 +139,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Badge` (props: `className`, `variant`, `asChild`): forwardRef: funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).
 - **Funções e constantes:** `badgeVariants`
 - **Variantes:** `variant` = `default` · `secondary` · `destructive` · `outline` · `marca` · `neutro` · `sucesso` · `aviso` · `erro` · `info`
-- **Onde ver:** Rótulos › (`badges#badges`) · Rótulos › Contadores (Badge) (`badges#badge-contador`) · Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · e mais 8 seções (ver `catalogo.json`)
+- **Onde ver:** Rótulos › Contadores (Badge) (`badges#badge-contador`) · Rótulos › (`badges#badges`) · Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · e mais 8 seções (ver `catalogo.json`)
 
 ### barra-fixa-celular
 
@@ -219,7 +219,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 67 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 69 seções (ver `catalogo.json`)
 
 ### cabecalho-com-ilustracao
 
@@ -296,7 +296,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`): Telefone com DDD; teclado numérico no celular.
   - `CampoDeCnpj` (props: `valor`, `onValorChange`, `placeholder`): CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.
 - **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`
-- **Onde ver:** Campos e formulários › Campo (o campo padrão) (`campos#campo-padrao`) · Campos e formulários › Campo de busca (`campos#campo-de-busca`) · Campos e formulários › Texto longo com contador (`campos#campo-texto-longo`) · e mais 11 seções (ver `catalogo.json`)
+- **Onde ver:** Campos e formulários › Campo (o campo padrão) (`campos#campo-padrao`) · Campos e formulários › Campo de busca (`campos#campo-de-busca`) · Campos e formulários › Endereço com sugestões (CampoDeEndereco) (`campos#campo-de-endereco`) · e mais 11 seções (ver `catalogo.json`)
 
 ### campo-com-botao
 
@@ -346,7 +346,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardAction` (props: `className`)
   - `CardContent` (props: `className`)
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).
-- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 47 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · Cards › Botões em cards (`cards#card-actions`) · e mais 48 seções (ver `catalogo.json`)
 
 ### card-de-depoimento
 
@@ -389,7 +389,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `ResumoDeResultado` (props: `rotulo`, `valor`, `formato`, `formatar`, `apoio`, `icone`, `className`): Resumo de resultado: o CardIndicador do DS com o recheio do "resumo" (rótulo do que se mede, o número grande e a resposta).
   - `CardDeResultado` (props: `rotulo`, `titulo`, `respostas`, `contexto`, `resumo`, `itens`, `formatar`, `ordenar`, `destaque`, `children`, `notas`, `extra`, `dados`, `recolherNoCelular`, `expandido`, `vazio`, `carregando`, `nivel`, `rotulos`, `className`, `id`): Card de resultado: cabeçalho (rótulo, título, quantos responderam), o resumo em destaque (ResumoDeResultado), o gráfico (barras ou children), notas e "Ver números". Card do DS só de borda; o resumo é um CardIndicador dentro dele.
-- **Onde ver:** Gráficos › Card de resultado (`graficos#card-de-resultado`) · Gráficos › Resumo de resultado (`graficos#resumo-de-resultado`)
+- **Onde ver:** Gráficos › Resumo de resultado (`graficos#resumo-de-resultado`) · Gráficos › Card de resultado (`graficos#card-de-resultado`)
 
 ### card-frente
 
@@ -703,7 +703,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `EstadoVazio` (props: `icone`, `titulo`, `descricao`, `acoes`, `tom`, `tamanho`, `variante`, `nivel`, `ilustracao`, `moldura`, `className`)
   - `EstadoFinal` (props: `tom`, `icone`, `titulo`, `descricao`, `acoes`, `nivel`, `focarAoAparecer`, `comemorar`, `children`, `className`)
   - `PaginaDeErro` (props: `codigo`, `ilustracao`, `titulo`, `descricao`, `acoes`, `telaCheia`, `moldura`, `selo`, `abaixoDoCabecalho`, `elemento`, `className`)
-- **Onde ver:** Moldura do site › Página de erro (404) (`site#site-erro`) · Chips e estados › Estado vazio (`chips-e-estados#estado-vazio`) · Feedback › Confete na conquista (`feedback#confete`) · e mais 6 seções (ver `catalogo.json`)
+- **Onde ver:** Chips e estados › Estado vazio (`chips-e-estados#estado-vazio`) · Moldura do site › Página de erro (404) (`site#site-erro`) · Feedback › Confete na conquista (`feedback#confete`) · e mais 6 seções (ver `catalogo.json`)
 
 ### etiqueta
 
@@ -1037,7 +1037,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `NumeroDoPasso` (props: `n`, `tamanho`, `feito`, `className`): Círculo numerado de destaque. É decorativo (aria-hidden): diga o número em texto perto dele, se ele importar.
   - `PassoDaLista` (props: `titulo`, `children`, `numero`, `feito`, `nivel`, `rotuloDoPasso`, `textoFeito`, `className`)
   - `ListaDePassos` (props: `inicio`, `className`, `children`)
-- **Onde ver:** Linha do tempo › Lista de passos (`timeline#lista-de-passos`)
+- **Onde ver:** Linha do tempo › Lista de passos (`timeline#lista-de-passos`) · Cabeçalho da página › Como ele se ajusta à largura (`cabecalho-da-pagina#cabecalho-ajuste`)
 
 ### lista-de-progresso
 
@@ -1094,7 +1094,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `JanelaDeAcoes` (props: `aberta`, `onAbertaChange`, `acoes`, `titulo`, `descricao`, `componenteDeLink`, `gatilho`, `textos`)
   - `BotaoMaisAcoes` (props: `acoes`, `rotulo`, `forma`, `titulo`, `descricao`, `componenteDeLink`, `desabilitado`, `textos`, `className`)
-- **Onde ver:** Sobreposições (overlays) › Mais ações (`overlays#mais-acoes`)
+- **Onde ver:** Sobreposições (overlays) › Mais ações (`overlays#mais-acoes`) · Cabeçalho da página › Mais ações (`cabecalho-da-pagina#cabecalho-mais-acoes`) · Cabeçalho da página › Como usar (`cabecalho-da-pagina#cabecalho-pagina`)
 
 ### mapa-lojas
 
@@ -1226,15 +1226,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### painel-cabecalho
 
 - **Arquivo:** [src/app/components/ui/painel-cabecalho.tsx](src/app/components/ui/painel-cabecalho.tsx)
-- **Quando usar:** Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa).
+- **Quando usar:** Cabeçalho da página (CabecalhoDaPagina): o cabeçalho único das telas administrativas, o mesmo componente e a mesma API nos dois design systems; só os tokens mudam. Um componente modular: só o título é obrigatório, e cada parte que falta sai sem deixar espaço vazio. Fica fora de qualquer card, direto no fundo da página; o conteúdo vem embaixo.
 - **Componentes:**
-  - `CabecalhoDaPagina` (props: `titulo`, `preTitulo`, `saudacao`, `descricao`, `trilha`, `acaoPrincipal`, `acaoSecundaria`, `maisAcoes`, `acoes`, `abas`, `componenteDeLink`, `barraNoCelular`, `modo`, `nivel`, `idDoTitulo`, `textos`, `className`): Cabeçalho
+  - `CabecalhoDaPagina` (props: `titulo`, `preTitulo`, `saudacao`, `descricao`, `trilha`, `acaoPrincipal`, `acaoSecundaria`, `maisAcoes`, `acoes`, `abas`, `componenteDeLink`, `barraNoCelular`, `modo`, `nivel`, `idDoTitulo`, `textos`, `className`): CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;
   - `AbasDaPagina` (props: `abas`, `valor`, `onChange`, `rotulo`, `idBase`, `componenteDeLink`, `className`): AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo="sublinhado" (as classes abasSublinhadas de tabs.tsx).
   - `SeletorDePeriodo` (props: `valor`, `onChange`, `periodos`, `className`)
   - `BotaoDividido` (props: `rotulo`, `icone`, `onClick`, `acoes`, `rotuloMenu`, `className`)
   - `BannerPromocional` (props: `titulo`, `texto`, `acao`, `onAcao`, `onFechar`, `imagem`, `className`)
 - **Funções e constantes:** `destacar`, `periodosPadrao`
-- **Onde ver:** Botões › Botão dividido (`buttons#botao-dividido`) · Botões › Seletor de período (`buttons#seletor-periodo`) · Feedback › Banner promocional (`feedback#banner-promocional`) · e mais 10 seções (ver `catalogo.json`)
+- **Onde ver:** Cabeçalho da página › Como usar (`cabecalho-da-pagina#cabecalho-pagina`) · Cabeçalho da página › Página com abas e cards (`cabecalho-da-pagina#cabecalho-pagina-cards`) · Cabeçalho da página › Como ele se ajusta à largura (`cabecalho-da-pagina#cabecalho-ajuste`) · e mais 13 seções (ver `catalogo.json`)
 
 ### painel-dados
 
@@ -1283,7 +1283,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `BarraDeAcoesEmLote` (props: `selecionados`, `onLimpar`, `acoes`, `className`, `itemNoSingular`, `itemNoPlural`, `selecionadaNoFeminino`, `textoDaContagem`, `rotuloDaRegiao`, `rotuloLimpar`, `children`)
   - `TabelaDeProdutos` (props: `produtos`, `titulo`, `descricao`, `total`, `limite`, `selecionavel`, `estiloAbas`, `contagens`, `onVerTodos`, `className`)
 - **Funções e constantes:** `statusInfo`
-- **Onde ver:** Estados de informação › Status de publicação (`states#states-publicacao`) · Exibição de dados › Tabela de produtos (`data#tabela-produtos`) · Feedback › Abas com contador (`feedback#abas-contador`) · e mais 3 seções (ver `catalogo.json`)
+- **Onde ver:** Feedback › Abas com contador (`feedback#abas-contador`) · Estados de informação › Status de publicação (`states#states-publicacao`) · Exibição de dados › Tabela de produtos (`data#tabela-produtos`) · e mais 3 seções (ver `catalogo.json`)
 
 ### painel-shell
 
@@ -1634,7 +1634,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Controle deslizante para escolher um valor ou intervalo.
 - **Componentes:**
   - `Slider` (props: `className`, `defaultValue`, `value`, `min`, `max`)
-- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`)
+- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Cabeçalho da página › Como ele se ajusta à largura (`cabecalho-da-pagina#cabecalho-ajuste`)
 
 ### sonner
 
@@ -1818,7 +1818,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/utils.ts](src/app/components/ui/utils.ts)
 - **Quando usar:** O tailwind-merge precisa conhecer os tokens de tamanho de texto do DS (text-body, text-caption etc.); sem isso, ele os confundiria com cores (text-primary) e jogaria um deles fora ao juntar as classes.
 - **Funções e constantes:** `cn`
-- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 15 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 16 seções (ver `catalogo.json`)
 
 ### vitrine-da-loja
 
@@ -1853,11 +1853,11 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `AuthTemplate`<br>3. Entrar e criar conta (loja parceira) | Templates › Entrar e criar conta (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:354](src/app/components/showcase/TemplatesShowcase.tsx#L354) | `Button`, `Campo`, `Checkbox`, `EstadoFinal`, `LinkDeTexto`, `ListaDeVantagens`, `MolduraDeConta` | 0 |
 | `TeamTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:466](src/app/components/showcase/TemplatesShowcase.tsx#L466) | `CabecalhoDaPagina`, `CardComCabecalho`, `Dica`, `SegmentedControl` | 15 |
 | `InboxTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:730](src/app/components/showcase/TemplatesShowcase.tsx#L730) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho` | 10 |
-| `PricingTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:908](src/app/components/showcase/TemplatesShowcase.tsx#L908) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 3 |
-| `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1005](src/app/components/showcase/TemplatesShowcase.tsx#L1005) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
-| `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1397](src/app/components/showcase/TemplatesShowcase.tsx#L1397) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
+| `PricingTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:907](src/app/components/showcase/TemplatesShowcase.tsx#L907) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 3 |
+| `ContactTemplate` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1004](src/app/components/showcase/TemplatesShowcase.tsx#L1004) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
+| `LandingTemplate` | Templates › Landing page para lojistas (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1396](src/app/components/showcase/TemplatesShowcase.tsx#L1396) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
-### 2.2 Padrões nas páginas de componentes (67)
+### 2.2 Padrões nas páginas de componentes (68)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1869,7 +1869,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `PrototipoDoPainel` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:254](src/app/components/showcase/PainelTemplates.tsx#L254) | `AnelDePontuacao`, `BannerPromocional`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `CardDePlano`, `CardDoPainel` +38 | 7 |
 | `PaginaInicio`<br>Páginas | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:366](src/app/components/showcase/PainelTemplates.tsx#L366) | `AnelDePontuacao`, `BannerPromocional`, `CabecalhoDaPagina`, `CardDoPainel`, `CardIndicador`, `CarrosselDeDicas`, `FaixaDeBeneficios`, `GradeDeCards` +10 | 1 |
 | `PaginaEmBreve` | Templates › Painel da loja (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/PainelTemplates.tsx:582](src/app/components/showcase/PainelTemplates.tsx#L582) | `CabecalhoDaPagina` | 3 |
-| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1169](src/app/components/showcase/TemplatesShowcase.tsx#L1169) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
+| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1168](src/app/components/showcase/TemplatesShowcase.tsx#L1168) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
 | `AberturaDeDesempenho`<br>Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto. | Padrões do produto › Performance page opening (`produto#produto-abertura-desempenho`) | [src/app/components/showcase/AberturaDeDesempenho.tsx:14](src/app/components/showcase/AberturaDeDesempenho.tsx#L14) | `BadgeDeFaixa`, `Button`, `CabecalhoComIlustracao`, `CardComCabecalho`, `CardDeInformacao`, `CardDeNota`, `FaixaDeBeneficios`, `IconeEstrela` +4 | 6 |
 | `CadastroEmEtapasDemo`<br>Demonstração | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:179](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L179) | `Alert`, `AlertDescription`, `AlertTitle`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `CardDePreco`, `CartaoDeEscolha` +17 | 2 |
 | `CombinacoesDoCadastro` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:750](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L750) | `GradeDeCards` | 4 |
@@ -1906,17 +1906,18 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `RegraDoIconeComBase` | Ícones › Base do ícone (`icons#icon-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:26](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L26) | `Card`, `GradeDeCards`, `IconeComBase` | 1 |
 | `DrawerDemo`<br>Drawer | Sobreposições (overlays) | [src/app/components/showcase/OverlaysShowcase.tsx:113](src/app/components/showcase/OverlaysShowcase.tsx#L113) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 2 |
 | `ExemploMenuRecolhivel`<br>Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão "≡ Menu" no topo, que recolhe e expande. | Sobreposições (overlays) › Menu do painel (`overlays#menu-painel`) | [src/app/components/showcase/OverlaysShowcase.tsx:173](src/app/components/showcase/OverlaysShowcase.tsx#L173) | `BarraSuperiorDoPainel`, `GatilhoDaConta`, `GrupoDoMenu`, `ItemDoMenu`, `MenuLateral`, `MenuLateralProvider`, `NavDoMenu`, `TopoDoMenu` | 4 |
-| `ExemploOpcaoA`<br>Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. | Sobreposições (overlays) › (`overlays#cabecalho-pagina-cards`) | [src/app/components/showcase/OverlaysShowcase.tsx:222](src/app/components/showcase/OverlaysShowcase.tsx#L222) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `Switch` | 1 |
-| `DataNaJanela`<br>Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. | Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:298](src/app/components/showcase/OverlaysShowcase.tsx#L298) | `Button`, `Calendar`, `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogTitle`, `Popover` +2 | 1 |
-| `FundoDaPagina`<br>Fundo da página do painel, onde o cabeçalho fica (sem card em volta). | Sobreposições (overlays) › (`overlays#cabecalho-variacao-titulo`) (+4) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:69](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L69) |  | 1 |
-| `MolduraAjustavel`<br>Moldura de largura ajustável (demonstração): no computador, o controle estreita a área do cabeçalho, para ver a ordem em que a linha de cima se ajusta (três pontinhos, trilha com 3, 2 e 1 nível e, por fim, o desenho compacto, com a barra … | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:78](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L78) | `Slider` | 1 |
-| `ConteudoDaAba`<br>Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa). | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:108](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L108) | `Card`, `CardContent` | 3 |
-| `TelaDeExemplo`<br>Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela. | Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:128](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L128) | `AbasDaPagina`, `CabecalhoDaPagina`, `Card`, `CardContent` | 1 |
+| `DataNaJanela`<br>Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. | Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:297](src/app/components/showcase/OverlaysShowcase.tsx#L297) | `Button`, `Calendar`, `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogTitle`, `Popover` +2 | 1 |
 | `Ficha`<br>Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição. | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) (+6) | [src/app/components/showcase/shared/TooltipsDocs.tsx:27](src/app/components/showcase/shared/TooltipsDocs.tsx#L27) |  | 1 |
 | `Palco` | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) (+3) | [src/app/components/showcase/shared/TooltipsDocs.tsx:40](src/app/components/showcase/shared/TooltipsDocs.tsx#L40) |  | 1 |
 | `DemoCurta`<br>1. Dica curta | Sobreposições (overlays) › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
 | `DemoInformacional`<br>3. Tooltip informacional | Sobreposições (overlays) › 3. Tooltip informacional (`overlays#tooltip-informacional`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:105](src/app/components/showcase/shared/TooltipsDocs.tsx#L105) | `Button`, `TooltipInformacional` | 2 |
 | `DemoValidacao`<br>Mensagem abaixo (validação) | Sobreposições (overlays) › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:244](src/app/components/showcase/shared/TooltipsDocs.tsx#L244) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
+| `ExemploOpcaoA`<br>Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias. | Cabeçalho da página › Página com abas e cards (`cabecalho-da-pagina#cabecalho-pagina-cards`) | [src/app/components/showcase/OverlaysShowcase.tsx:222](src/app/components/showcase/OverlaysShowcase.tsx#L222) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `Switch` | 1 |
+| `FundoDaPagina`<br>Fundo da página do painel, onde o cabeçalho fica (sem card em volta). É também o lugar da barra de ações do celular e do tablet (data-destino-da-barra, com o próprio contexto de posição): cada exemplo segue a largura como uma tela de … | Cabeçalho da página › (`cabecalho-da-pagina#cabecalho-variacao-titulo`) (+4) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:81](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L81) |  | 1 |
+| `MolduraAjustavel`<br>Moldura de largura ajustável (demonstração): no computador, o controle estreita a área do cabeçalho, para ver a ordem em que a linha de cima se ajusta (três pontinhos, trilha com 3, 2 e 1 nível e, por fim, o desenho compacto, com a barra … | Cabeçalho da página › Como ele se ajusta à largura (`cabecalho-da-pagina#cabecalho-ajuste`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:127](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L127) | `Button`, `Slider` | 1 |
+| `MiniaturaDeLargura`<br>Miniatura de uma largura (demonstração): o cabeçalho montado numa largura fixa, como numa tela daquele tamanho, e reduzido para caber no espaço da página. | Cabeçalho da página › Como ele se ajusta à largura (`cabecalho-da-pagina#cabecalho-ajuste`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:198](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L198) |  | 1 |
+| `ConteudoDaAba`<br>Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa). | Cabeçalho da página › Exemplo completo (`cabecalho-da-pagina#cabecalho-exemplo-completo`) (+1) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:238](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L238) | `Card`, `CardContent` | 3 |
+| `TelaDeExemplo`<br>Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela. | Cabeçalho da página › Exemplo completo (`cabecalho-da-pagina#cabecalho-exemplo-completo`) (+1) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:258](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L258) | `AbasDaPagina`, `CabecalhoDaPagina`, `Card`, `CardContent` | 1 |
 | `Segmentado`<br>Controles da demonstração com os componentes do DS: até 3 opções, Controle segmentado; mais que isso, lista de seleção (Select), que cabe em qualquer largura. O interruptor é o Switch. | Header e menus › Demonstração (`header#header-demo`) | [src/app/components/showcase/HeaderShowcase.tsx:104](src/app/components/showcase/HeaderShowcase.tsx#L104) | `Select`, `SelectContent`, `SelectItem`, `SelectTrigger`, `SelectValue` | 1 |
 | `Capa`<br>Fundos por trás do header | Header e menus › Demonstração (`header#header-demo`) | [src/app/components/showcase/HeaderShowcase.tsx:151](src/app/components/showcase/HeaderShowcase.tsx#L151) |  | 4 |
 | `DemoHeader`<br>Demonstração: janela com rolagem própria | Header e menus › Demonstração (`header#header-demo`) | [src/app/components/showcase/HeaderShowcase.tsx:175](src/app/components/showcase/HeaderShowcase.tsx#L175) |  | 39 |
@@ -2003,7 +2004,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:1039](src/app/components/showcase/MotionShowcase.tsx#L1039) |  | 6 |
 | Movimento › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1323](src/app/components/showcase/MotionShowcase.tsx#L1323) |  | 7 |
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1669](src/app/components/showcase/MotionShowcase.tsx#L1669) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:154](src/app/components/showcase/CatalogoShowcase.tsx#L154) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:155](src/app/components/showcase/CatalogoShowcase.tsx#L155) | `Input` | 5 |
 | Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:336](src/app/components/showcase/ProdutoShowcase.tsx#L336) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
 | Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:168](src/app/components/showcase/FormShowcase.tsx#L168) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
@@ -2022,9 +2023,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:559](src/app/components/showcase/FeedbackShowcase.tsx#L559) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:124](src/app/components/showcase/IconsShowcase.tsx#L124) |  | 8 |
-| Sobreposições (overlays) › Menu suspenso (dropdown) (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:483](src/app/components/showcase/OverlaysShowcase.tsx#L483) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
-| Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:536](src/app/components/showcase/OverlaysShowcase.tsx#L536) | `Calendar`, `Dialog`, `Popover` | 3 |
-| Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:623](src/app/components/showcase/OverlaysShowcase.tsx#L623) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
+| Sobreposições (overlays) › Menu suspenso (dropdown) (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:469](src/app/components/showcase/OverlaysShowcase.tsx#L469) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
+| Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:522](src/app/components/showcase/OverlaysShowcase.tsx#L522) | `Calendar`, `Dialog`, `Popover` | 3 |
+| Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:609](src/app/components/showcase/OverlaysShowcase.tsx#L609) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Header e menus › Logo no celular (`header#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
 | Etapas (Stepper) › Demonstração (`stepper#stepper-demo`) | [src/app/components/showcase/StepperShowcase.tsx:26](src/app/components/showcase/StepperShowcase.tsx#L26) | `Button`, `Stepper` | 3 |
 | Moldura do site › Botão do WhatsApp (`site#site-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:242](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L242) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
@@ -2424,7 +2425,8 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Feedback** (`feedback`): `abas-contador` Abas com contador · `alerts` Alertas · `titulo-e-descricao` Mensagem do alerta · `alerta-com-acao` Alerta com ação · `banner-promocional` Banner promocional · `toasts` Notificações (toast) · `progress` Progresso · `skeleton` Carregamento (skeleton) · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips filtráveis · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Círculos de avatares · `empty-states` Estados vazios · `listas-painel` Listas de atividade e ações · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-base` Base do ícone · `icon-library` Biblioteca · `icons-tokens` Tokens
-- **Sobreposições (overlays)** (`overlays`): `pagination` Paginação · `menu-painel` Menu do painel · `barra-superior` Barra superior · `cabecalho-pagina-cards` · `dropdown` Menu suspenso (dropdown) · `dialogs` Diálogos · `accordion` Sanfona (accordion) · `overlays-tokens` Tokens · `cabecalho-pagina` Cabeçalho da página · `cabecalho-variacao-titulo` · `cabecalho-variacao-uma-acao` · `cabecalho-variacao-duas-acoes` · `cabecalho-variacao-secundaria` · `cabecalho-variacao-titulo-longo` · `mais-acoes` Mais ações · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Dica de contexto (tooltip) · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha de navegação (breadcrumb)
+- **Sobreposições (overlays)** (`overlays`): `pagination` Paginação · `menu-painel` Menu do painel · `barra-superior` Barra superior · `dropdown` Menu suspenso (dropdown) · `dialogs` Diálogos · `accordion` Sanfona (accordion) · `overlays-tokens` Tokens · `mais-acoes` Mais ações · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Dica de contexto (tooltip) · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha de navegação (breadcrumb)
+- **Cabeçalho da página** (`cabecalho-da-pagina`): `cabecalho-pagina-cards` Página com abas e cards · `cabecalho-pagina` Como usar · `cabecalho-ajuste` Como ele se ajusta à largura · `cabecalho-exemplo-completo` Exemplo completo · `cabecalho-variacoes` Variações · `cabecalho-variacao-titulo` · `cabecalho-variacao-uma-acao` · `cabecalho-variacao-duas-acoes` · `cabecalho-variacao-secundaria` · `cabecalho-variacao-titulo-longo` · `cabecalho-celular-tablet` Celular e tablet · `cabecalho-mais-acoes` Mais ações
 - **Header e menus** (`header`): `header-demo` Demonstração · `header-models` Modelos · `header-scroll` Comportamentos de rolagem · `header-mobile` Menus no celular · `header-backgrounds` Fundos por trás do header · `header-a11y` Checklist de acessibilidade · `header-usage` Uso · `header-tokens` Tokens · `header-logo-celular` Logo no celular
 - **Painel lateral** (`sidepanel`): `sidepanel-anatomy` Anatomia · `sidepanel-behavior` Comportamento · `sidepanel-store` Formulário em painel · `sidepanel-faixas` Faixas do cabeçalho e da ação · `sidepanel-qual-usar` Qual painel usar · `sidepanel-a11y` Checklist de acessibilidade · `sidepanel-usage` Uso · `sidepanel-tokens` Tokens
 - **Linha do tempo** (`timeline`): `timeline-demo` Demonstração · `timeline-anatomy` Anatomia · `timeline-motion` Movimento: indicador de etapas · `timeline-usage` Uso · `lista-de-passos` Lista de passos · `seletor-de-etapa` Seletor de etapa

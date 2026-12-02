@@ -7,7 +7,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home, MessageCircle, BadgeCheck,
-  PanelRight, PanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
+  PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
   AppWindow, TextCursorInput, Tags, SquareKanban, Sparkles,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
@@ -36,6 +36,7 @@ import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowca
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
 import { HeaderShowcase } from "./components/showcase/HeaderShowcase";
+import { CabecalhoDaPaginaShowcase } from "./components/showcase/CabecalhoDaPaginaShowcase";
 import { GridShowcase } from "./components/showcase/GridShowcase";
 import { TimelineShowcase } from "./components/showcase/TimelineShowcase";
 import { StepperShowcase } from "./components/showcase/StepperShowcase";
@@ -554,7 +555,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "menu-painel",      label: "Menu do painel",       sectionId: "overlays" },
           { id: "barra-superior",   label: "Barra superior",       sectionId: "overlays" },
           { id: "menu-da-conta",    label: "Menu da conta",        sectionId: "overlays" },
-          { id: "cabecalho-pagina", label: "Cabeçalho da página",  sectionId: "overlays" },
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
@@ -564,6 +564,17 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "accordion",        label: "Accordion",  sectionId: "overlays" },
           { id: "overlays-tokens",  label: "Tokens",     sectionId: "overlays" },
           { id: "janelas-e-cabecalho", label: "Janela, busca e cabeçalho sem itens", sectionId: "overlays" },
+        ],
+      },
+      { id: "cabecalho-da-pagina", label: "Cabeçalho da página", icon: LayoutPanelTop,
+        items: [
+          { id: "cabecalho-pagina",          label: "Como usar",                       sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-ajuste",          label: "Como ele se ajusta à largura",    sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-exemplo-completo", label: "Exemplo completo",               sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-variacoes",       label: "Variações",                       sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-celular-tablet",  label: "Celular e tablet",                sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-mais-acoes",      label: "Mais ações",                      sectionId: "cabecalho-da-pagina" },
+          { id: "cabecalho-pagina-cards",    label: "Página com abas e cards",         sectionId: "cabecalho-da-pagina" },
         ],
       },
       { id: "header", label: "Header e menus", icon: PanelTop,
@@ -736,6 +747,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
   header:    <HeaderShowcase />,
+  "cabecalho-da-pagina": <CabecalhoDaPaginaShowcase />,
   grid:      <GridShowcase />,
   sidepanel: <SidePanelShowcase />,
   timeline:  <TimelineShowcase />,
@@ -775,6 +787,7 @@ const sectionLabels: Record<string, string> = {
   icons:     "Icons",
   overlays:  "Overlays & Navigation",
   header:    "Header e menus",
+  "cabecalho-da-pagina": "Cabeçalho da página",
   grid:      "Grid e espaçamento",
   sidepanel: "Painel lateral",
   timeline:  "Linha do tempo",
@@ -790,6 +803,15 @@ const sectionLabels: Record<string, string> = {
   "painel-e-admin":  "Quadro, conversa e tabela",
   demonstracoes:     "Demonstrações animadas",
 };
+
+/**
+ * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. O Cabeçalho da página
+ * saiu de Sobreposições e ganhou página própria em Componentes, com as mesmas âncoras.
+ */
+function paginaAtualDaAncora(pagina: string, ancora?: string) {
+  if (pagina === "overlays" && ancora && /^cabecalho-(pagina|variacao|exemplo|ajuste|celular|mais-acoes)/.test(ancora)) return "cabecalho-da-pagina";
+  return pagina;
+}
 
 function AppShell() {
   const { lang, t } = useI18n();
@@ -815,6 +837,7 @@ function AppShell() {
     icons:     false,
     overlays:  false,
     header:    false,
+    "cabecalho-da-pagina": false,
     grid:      false,
     sidepanel: false,
     upload:    false,
@@ -882,7 +905,8 @@ function AppShell() {
   };
 
   // Click on a sub-item: switch to its parent section then scroll to anchor
-  const handleSubItemClick = (sectionId: string, anchorId: string) => {
+  const handleSubItemClick = (secaoPedida: string, anchorId: string) => {
+    const sectionId = paginaAtualDaAncora(secaoPedida, anchorId);
     setMobileSidebarOpen(false);
     if (activeSection !== sectionId) {
       // Section needs to switch first; scroll happens via useEffect
@@ -895,7 +919,8 @@ function AppShell() {
     }
   };
 
-  const navigateTo = (id: string, anchor?: string) => {
+  const navigateTo = (idPedido: string, anchor?: string) => {
+    const id = paginaAtualDaAncora(idPedido, anchor);
     const owner = navGroups.find(g => g.items.some(i => i.id === id));
     const target = owner?.items.find(i => i.id === id);
     setOpenGroups(owner && owner.items.length > 1 ? { [owner.group]: true } : {});

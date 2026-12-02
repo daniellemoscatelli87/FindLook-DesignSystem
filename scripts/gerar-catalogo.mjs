@@ -865,8 +865,16 @@ for (const c of componentes) {
     if (!direto && !indireto) continue;
     const alvo = normalizar(a.id) + "|" + normalizar(a.titulo || "");
     const fala = nomesNorm.some((n) => n.length > 2 && alvo.includes(n));
+    // A seção do componente principal do arquivo (o primeiro exportado) vem antes das seções das peças secundárias.
+    const principal = c.exports.find((e) => e.tipo === "componente");
+    const nomeDoPrincipal = principal ? normalizar(principal.nome) : "";
+    const paginaDaAncora = paginaPorId[a.pagina];
+    // Página com o nome do componente principal (ex.: "Cabeçalho da página" para CabecalhoDaPagina): a primeira seção
+    // dela vem antes de tudo, as outras logo depois.
+    const paginaDoPrincipal = nomeDoPrincipal.length > 2 && normalizar(paginaDaAncora?.rotulo || "") === nomeDoPrincipal;
+    const falaDoPrincipal = nomeDoPrincipal.length > 2 && normalizar(a.titulo || "").includes(nomeDoPrincipal);
     const exportsUsados = c.exports.filter((e) => a.ui.has(`${c.arquivo}#${e.nome}`)).map((e) => e.nome);
-    lista.push({ ...refAncora(a), relevancia: fala ? 0 : direto ? 1 : 2, uso: direto ? "direto" : "dentro de outro exemplo", exports: exportsUsados });
+    lista.push({ ...refAncora(a), relevancia: paginaDoPrincipal ? (paginaDaAncora.itens[0]?.id === a.id ? -3 : -2) : falaDoPrincipal ? -1 : fala ? 0 : direto ? 1 : 2, uso: direto ? "direto" : "dentro de outro exemplo", exports: exportsUsados });
   }
   for (const a of foraDasSecoes) {
     if (lista.some((x) => x.pagina === a.pagina)) continue;

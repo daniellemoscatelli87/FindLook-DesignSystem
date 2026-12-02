@@ -748,7 +748,6 @@ function InboxTemplate() {
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
           acaoSecundaria={{ rotulo: "Marcar todas como lidas", icone: <CheckCheck />, desabilitada: unread === 0, onClick: () => setItems(prev => prev.map(n => ({ ...n, lida: true }))) }}
-          barraNoCelular={false}
           abas={
             <AbasDaPagina
               idBase={pre}

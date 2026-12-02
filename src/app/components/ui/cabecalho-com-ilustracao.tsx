@@ -9,8 +9,9 @@ import { Trilha, type ItemDaTrilha } from "./breadcrumb";
  * As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.
  * Trilha (trilha): a mesma do CabecalhoDaPagina, acima do título. Aparece sempre numa tela administrativa: no computador
  * (a partir de 1280 px), o caminho até a página, com no máximo 3 níveis; abaixo disso, vira "voltar" (seta para a
- * página de cima e o nome da página atual). Como o título pode ser um elemento (uma marca, por exemplo), o último item
- * da trilha é passado com o nome da página, igual ao título.
+ * página de cima e o nome da página atual). O último nível tem sempre o nome da página: com o título em texto, o
+ * componente usa o próprio título no último item (e, sem a prop trilha, mostra só ele, para a trilha nunca faltar); com o
+ * título em elemento (uma marca, por exemplo), passe o último item com o nome da página.
  * fundo "nenhum": sem degradê, sobre o fundo padrão da página.
  * fundo "pagina": o degradê rosa se espalha pela largura toda da área de conteúdo e desce por trás dos primeiros cards,
  * como uma abertura de página. Precisa de um contêiner com `isolate` (contexto de empilhamento) e `overflow-x: hidden`
@@ -34,6 +35,11 @@ export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustraca
   className?: string;
 }) {
   const Titulo = `h${nivel}` as "h1" | "h2";
+  // Trilha sempre à vista e o último nível com o nome do título (quando o título é texto).
+  const nomeDaPagina = typeof titulo === "string" ? titulo.replace(/\*\*/g, "") : undefined;
+  const itensDaTrilha: ItemDaTrilha[] | undefined = trilha?.length
+    ? nomeDaPagina ? [...trilha.slice(0, -1), { ...trilha[trilha.length - 1]!, rotulo: nomeDaPagina }] : trilha
+    : nomeDaPagina ? [{ rotulo: nomeDaPagina }] : undefined;
   return (
     <div data-slot="cabecalho-com-ilustracao" data-fundo={fundo} className={cn("@container relative space-y-4", className)}>
       {fundo === "pagina" && (
@@ -47,9 +53,9 @@ export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustraca
           }}
         />
       )}
-      {trilha?.length ? (
+      {itensDaTrilha?.length ? (
         // 24 px até o título, como no CabecalhoDaPagina (8 px aqui + os 16 px do espaço entre as partes).
-        <Trilha itens={trilha} componenteDeLink={componenteDeLink} rotulo={textos?.trilha} textos={{ voltarPara: textos?.voltarPara, niveisAnteriores: textos?.niveisAnteriores }} className="relative pb-2" />
+        <Trilha itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={textos?.trilha} textos={{ voltarPara: textos?.voltarPara, niveisAnteriores: textos?.niveisAnteriores }} className="relative pb-2" />
       ) : null}
       <header className={cn("relative rounded-xl px-1 py-2 @3xl:py-3", fundo === "suave" && "isolate overflow-hidden")}>
         {/* Degradê suave da marca, à direita, atrás da ilustração */}

@@ -8,6 +8,11 @@ import { abasSublinhadas } from "./tabs";
 import { Button } from "./button";
 import { Trilha, type ItemDaTrilha } from "./breadcrumb";
 import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
+// Só para as peças do FindLook no fim do arquivo (seletor de período, botão dividido, banner).
+import { CalendarDays, ChevronDown, X, ArrowRight } from "lucide-react";
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel,
+} from "./dropdown-menu";
 
 /**
  * Cabeçalho da página (CabecalhoDaPagina): o cabeçalho único das telas administrativas, o mesmo componente e a mesma
@@ -37,17 +42,22 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * dois botões. Ações destrutivas ficam por último e pedem confirmação (confirmacao). Sem ações complementares, o botão
  * não aparece. A trilha é a Trilha do DS (ui/breadcrumb.tsx).
  *
- * Celular e tablet (abaixo de 1280 px de tela, ou quando nem 1 nível da trilha cabe com as ações): a trilha vira "voltar" (seta para a página de cima e o nome da página
- * atual; numa página sem página de cima, só o nome da página
- * atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para uma barra
- * flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No tablet (768 a 1279 px), os
- * dois à direita; no celular (abaixo de 768 px), a barra ocupa a largura toda: o botão redondo à esquerda e a pílula
- * crescendo até a borda direita.
+ * Celular e tablet (abaixo de 1280 px de tela, ou, em qualquer tela, quando nem 1 nível da trilha cabe com as ações):
+ * a trilha vira "voltar" (seta para a página de cima e o nome da página atual; numa página sem página de cima, só o
+ * nome da página atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para
+ * uma barra flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No celular (tela
+ * abaixo de 768 px), a barra ocupa a largura toda: o botão redondo à esquerda e a pílula crescendo até a borda direita;
+ * no tablet e no computador (a partir de 768 px), os dois à direita.
  * A barra respeita a área segura do aparelho e reserva espaço no fim da rolagem, para não cobrir o conteúdo.
  *
  * A barra é desenhada no fim do <body> (portal); dentro de um elemento marcado com data-destino-da-barra (moldura de
  * demonstração), vai para ele, e essa moldura precisa criar o próprio contexto de posição (contain: layout ou
- * transform), para a barra ficar no pé dela. modo fixa um dos dois desenhos, para demonstrações.
+ * transform), para a barra ficar no pé dela; sem rolagem própria, a moldura ganha o espaço da barra embaixo.
+ * data-destino-da-barra="celular" ou "tablet" fixa o desenho da barra numa moldura que imita um aparelho; sem valor, o
+ * desenho segue a largura da tela, como na página de verdade.
+ * modo "compacto" fixa o desenho do celular e do tablet; modo "computador" mostra o desenho do computador em qualquer
+ * tela, mas, como no modo "auto", passa ao desenho compacto quando nem 1 nível da trilha cabe com as ações: nenhum
+ * modo deixa as ações descerem ou saírem da área do cabeçalho.
  */
 
 /* ── Tipos ───────────────────────────────────────────────────── */
@@ -109,7 +119,11 @@ type CabecalhoDaPaginaProps = {
   componenteDeLink?: React.ElementType;
   /** Ações na barra flutuante no celular e no tablet. Padrão: true. Com false, ficam na linha de cima em toda largura. */
   barraNoCelular?: boolean;
-  /** "auto" (padrão) segue a largura da tela; "computador" e "compacto" fixam um desenho, para demonstrações. */
+  /**
+   * "auto" (padrão): o desenho do computador a partir de 1280 px de tela, enquanto a linha de cima couber na largura do
+   * cabeçalho. "computador": o mesmo, em qualquer tela (demonstrações). "compacto": sempre o desenho do celular e do
+   * tablet. Em "auto" e "computador", sem espaço nem para 1 nível da trilha com as ações, vale o desenho compacto.
+   */
   modo?: "auto" | "computador" | "compacto";
   /** Nível do título (padrão h1; use 2 ou 3 quando já houver um h1 na página). */
   nivel?: 1 | 2 | 3;
@@ -162,8 +176,9 @@ function areaDeRolagem(el: HTMLElement | null, limite: HTMLElement): HTMLElement
     const oy = getComputedStyle(p).overflowY;
     if (oy === "auto" || oy === "scroll") return p;
   }
-  // Na página de verdade, quem rola é a própria página; numa moldura de demonstração sem rolagem, nada a reservar.
-  return limite === document.body ? document.body : null;
+  // Na página de verdade, quem rola é a própria página; numa moldura de demonstração sem rolagem própria, a própria
+  // moldura ganha o espaço embaixo, para a barra nunca cobrir o fim do conteúdo.
+  return limite;
 }
 
 /** Distância mínima entre a trilha e os botões, na linha de cima do computador (60 px). */
@@ -176,7 +191,11 @@ const DISTANCIA_DA_TRILHA = 60;
  */
 type Estagio = 0 | 1 | 2 | 3 | 4;
 
-/* ── Cabeçalho ───────────────────────────────────────────────── */
+/**
+ * CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem
+ * encolhe é a trilha), pré-título, título, descrição e abas sublinhadas; no celular e no tablet, "voltar" e a barra de
+ * ações no pé da tela.
+ */
 function CabecalhoDaPagina({
   titulo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
   barraNoCelular = true, modo = "auto", nivel = 1, idDoTitulo, textos, className,
@@ -204,9 +223,9 @@ function CabecalhoDaPagina({
   const temEstruturadas = !!(acaoPrincipal || acaoSecundaria || itensDoMenu.length);
   const temAcoes = temEstruturadas || !!acoes;
   const naBarra = barraNoCelular && temEstruturadas;
-  // Sem espaço nem para 1 nível da trilha com as ações: o desenho compacto, pela largura que sobra (só no modo "auto";
-  // no modo "computador", fixo para demonstrações, a trilha de 1 nível encolhe no lugar, com reticências no fim).
-  const compactoPelaLargura = modo === "auto" && naBarra && estagio === 4;
+  // Sem espaço nem para 1 nível da trilha com as ações: o desenho compacto, pela largura que sobra no cabeçalho (nos
+  // modos "auto" e "computador"), para as ações nunca descerem nem passarem da borda.
+  const compactoPelaLargura = modo !== "compacto" && naBarra && estagio === 4;
   const compacto = compactoPelaTela || compactoPelaLargura;
   const modoEfetivo = compactoPelaLargura ? "compacto" : modo;
   const maisSoIcone = estagio >= 1;
@@ -217,6 +236,20 @@ function CabecalhoDaPagina({
     setDestino((raiz.current?.closest("[data-destino-da-barra]") as HTMLElement | null) ?? document.body);
   }, []);
   const mostrarBarra = naBarra && compacto && !!destino;
+
+  // Desenho da barra pela largura da tela: abaixo de 768 px, celular (largura toda); a partir de 768 px, tablet e
+  // computador (botões à direita). Numa moldura que imita um aparelho, data-destino-da-barra="celular" ou "tablet" fixa.
+  const [larguraDaBarra, setLarguraDaBarra] = React.useState<number | null>(null);
+  useLayoutSeguro(() => {
+    if (!mostrarBarra) return;
+    const medir = () => setLarguraDaBarra(window.innerWidth);
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [mostrarBarra]);
+  const aparelho = destino?.dataset.destinoDaBarra;
+  const barraDeCelular = aparelho === "celular" || (aparelho !== "tablet" && (larguraDaBarra ?? 0) < 768);
+  const barraEstreita = aparelho === "celular" || (aparelho !== "tablet" && (larguraDaBarra ?? 0) < 640);
 
   // Espaço no fim da rolagem: a barra (48 px), a distância da base (16 px ou a área segura) e 24 px de folga.
   React.useEffect(() => {
@@ -293,12 +326,22 @@ function CabecalhoDaPagina({
       {acaoPrincipal && botao(acaoPrincipal, "default")}
     </>
   );
-  // Com a barra no pé da tela, as ações nunca descem (a linha não quebra). No modo "computador" (demonstrações), sem
-  // espaço nem para 1 nível, a trilha encolhe no lugar. Sem a barra (forma antiga), as ações descem como último recurso.
+  // Com a barra no pé da tela, as ações nunca descem (a linha não quebra): sem espaço nem para 1 nível, o desenho
+  // compacto. Sem a barra (forma antiga ou barraNoCelular={false}), as ações descem como último recurso.
   const linhaQuebra = !naBarra;
   const acoesComputador = temAcoes && (
-    // Celular (abaixo de 640 px), quando as ações ficam aqui: uma por linha, na largura toda.
-    <div data-slot="acoes-da-pagina" className={cn("ml-auto flex max-w-full items-center justify-end gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*]:w-full", linhaQuebra ? "flex-wrap" : "shrink-0 flex-nowrap", naBarra && so("computador"))}>
+    <div
+      data-slot="acoes-da-pagina"
+      className={cn(
+        "ml-auto flex max-w-full items-center justify-end gap-2",
+        linhaQuebra
+          // Sem a barra, no celular (abaixo de 640 px): uma ação por linha, na largura toda; o botão só com os três
+          // pontinhos fica no tamanho dele, à direita (nunca uma pílula larga e vazia).
+          ? "flex-wrap max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*:not([aria-label])]:w-full max-sm:[&>[aria-label]]:justify-self-end"
+          : "shrink-0 flex-nowrap",
+        naBarra && so("computador"),
+      )}
+    >
       {temEstruturadas ? botoesDaLinha(maisSoIcone) : acoes}
     </div>
   );
@@ -351,12 +394,18 @@ function CabecalhoDaPagina({
           role="group"
           aria-label={tx.acoesDaPagina}
           data-slot="barra-de-acoes-da-pagina"
+          data-desenho={barraDeCelular ? "celular" : "tablet"}
           className={cn(
-            "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-end gap-3 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]",
-            "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]",
-            // Celular (abaixo de 768 px): a barra ocupa a largura toda; o botão redondo fica à esquerda e a pílula cresce
-            // até a borda direita. Uma faixa do fundo da página sobe por trás dos botões, para eles lerem bem sobre o conteúdo.
-            "max-md:justify-start max-md:bg-gradient-to-t max-md:from-background max-md:via-background/85 max-md:to-transparent max-md:[&>[data-pilula]]:flex-1",
+            "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]",
+            barraEstreita
+              ? "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+              : "pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))]",
+            // Celular (até 767 px de largura): a barra ocupa a largura toda; o botão redondo fica à esquerda e a pílula
+            // cresce até a borda direita. Uma faixa do fundo da página sobe por trás dos botões, para eles lerem bem sobre o
+            // conteúdo. Tablet: os dois botões à direita.
+            barraDeCelular
+              ? "justify-start bg-gradient-to-t from-background via-background/85 to-transparent [&>[data-pilula]]:flex-1"
+              : "justify-end",
             "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-[var(--duration-slow)]",
           )}
         >
@@ -544,10 +593,6 @@ export type { CabecalhoDaPaginaProps, AbasDaPaginaProps, AbaDaPagina, AcaoDaPagi
 /* ════════════════════════════════════════════════════════════
    Peças só do FindLook (fora da parte comum aos dois design systems, que vai até aqui)
    ════════════════════════════════════════════════════════════ */
-import { CalendarDays, ChevronDown, X, ArrowRight } from "lucide-react";
-import {
-  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel,
-} from "./dropdown-menu";
 
 /** Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa). */
 function destacar(texto: string) {

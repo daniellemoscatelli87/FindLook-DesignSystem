@@ -19,7 +19,6 @@ import {
 } from "../ui/painel-shell";
 import logoFindLook from "../../../imports/findlook/findlook-horizontal-sobre-claro.png";
 import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
-import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
@@ -40,6 +39,7 @@ import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
 import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
+import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -236,7 +236,6 @@ function ExemploOpcaoA() {
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
       <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações da loja" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
         nivel={3}
-        modo="computador"
         titulo="Configurações da loja"
         descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
         abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil da loja" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
@@ -454,27 +453,14 @@ function OverlaysShowcaseBase() {
       {/* ── MENU DA CONTA ── */}
       <MenuDaContaDocs />
 
-      {/* ── CABEÇALHO DA PÁGINA ── */}
-      <SecaoCabecalhoDaPagina marca="fl" />
-
-      {/* ── PÁGINA COM ABAS E CARDS ── */}
-      <section id="cabecalho-pagina-cards">
-        <SubSection title="Página com abas e cards">
-          <ShowcaseCard>
-            <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
-              <ExemploOpcaoA />
-              <ul className="space-y-3">
-                {regrasOpcaoA.map(r => (
-                  <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
-                    <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
-                    {r.texto}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      {/* ── CABEÇALHO DA PÁGINA: tem página própria no menu Componentes ── */}
+      <VejaEm
+        secao="cabecalho-da-pagina"
+        ancora="cabecalho-pagina"
+        titulo="O Cabeçalho da página tem página própria"
+        texto="A abertura das telas do painel (trilha, título, ações e abas) e a página com abas e cards ficam em Componentes › Cabeçalho da página."
+        rotuloBotao="Ver Cabeçalho da página"
+      />
 
       {/* ── TOOLTIPS: o padrão único dos balões ── */}
       <TooltipsDocs />
@@ -861,5 +847,28 @@ export function OverlaysShowcase() {
         <SecaoJanelasECabecalho />
       </div>
     </>
+  );
+}
+
+/** Página com abas e cards: o cabeçalho da página fora do card e o conteúdo em cards (mostrada em Cabeçalho da página). */
+export function SecaoPaginaComAbasECards() {
+  return (
+        <section id="cabecalho-pagina-cards">
+          <SubSection title="Página com abas e cards">
+            <ShowcaseCard>
+              <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
+                <ExemploOpcaoA />
+                <ul className="space-y-3">
+                  {regrasOpcaoA.map(r => (
+                    <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
+                      <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
+                      {r.texto}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ShowcaseCard>
+          </SubSection>
+        </section>
   );
 }
