@@ -1473,7 +1473,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
-- **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · e mais 14 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · e mais 16 seções (ver `catalogo.json`)
 
 ### selecao-em-grupos
 
@@ -1634,7 +1634,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Controle deslizante para escolher um valor ou intervalo.
 - **Componentes:**
   - `Slider` (props: `className`, `defaultValue`, `value`, `min`, `max`)
-- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`) · Etapas (Stepper) › Modelos (`stepper#stepper-modelos`)
+- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Sobreposições (overlays) › Cabeçalho da página (`overlays#cabecalho-pagina`)
 
 ### sonner
 
@@ -2029,7 +2029,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Sobreposições (overlays) › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:536](src/app/components/showcase/OverlaysShowcase.tsx#L536) | `Calendar`, `Dialog`, `Popover` | 3 |
 | Sobreposições (overlays) › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:623](src/app/components/showcase/OverlaysShowcase.tsx#L623) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Header e menus › Logo no celular (`header#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
-| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:529](src/app/components/showcase/StepperShowcase.tsx#L529) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
+| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:537](src/app/components/showcase/StepperShowcase.tsx#L537) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
 | Moldura do site › Botão do WhatsApp (`site#site-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:242](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L242) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
 | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:166](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L166) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:356](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L356) | `CurvaSecao` | 4 |

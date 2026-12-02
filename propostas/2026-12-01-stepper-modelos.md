@@ -21,8 +21,8 @@ Etapas (Stepper) › Demonstração (imagem enviada com Voltar à esquerda e Con
 
 ## Variações e estados
 - Modelos: abas numeradas (padrão), trilha com ícones, barra de progresso, lista lateral com resumo e acordeão.
-- Estados, iguais em todos e só com a paleta da marca e os cinzas do DS: próxima/bloqueada (contorno cinza, o da Timeline), atual (cheia na primária), feita (contorno na primária com check ou número na cor de texto da primária; hover com halo rosa claro e nome na cor de texto da primária, sem fundo), precisa de atenção (rosa claro de erro, contorno tracejado e "!"), todas feitas e compacto ("Etapa X de N · nome").
-- Movimento da Timeline nos modelos ícones e vertical: a linha vai até a próxima etapa e só então o marcador dela acende e cresce. Abas com sublinhado que desliza; barra com a parte atual pela metade.
+- Estados, iguais em todos e só com a paleta da marca e os cinzas do DS: próxima/bloqueada (contorno cinza, o da Timeline), atual (cheia na primária, a única forte), feita (círculo rosa claro --primary-muted com check ou número na cor de texto da primária; linhas na primária a 40%; hover com contorno rosa e nome na cor de texto da primária, sem fundo), precisa de atenção (o mesmo rosa claro da feita com "!" e frase em cinza), todas feitas e compacto ("Etapa X de N · nome").
+- Movimento da Timeline nos modelos ícones e vertical: a linha vai até a próxima etapa e só então o marcador dela acende e cresce. Abas com sublinhado que desliza; barra fina (4 px) com só a parte atual forte.
 - Movimento com os tokens do DS (`--duration-normal`, `--duration-slow`, `--ease-snappy`, `--ease-back`): linhas que se preenchem, check que entra com um pequeno salto, sublinhado e etapa aberta que entram suavemente. Tudo parado com "menos movimento".
 
 ## Acessibilidade
@@ -36,3 +36,17 @@ Vídeos e capturas da entrega na pasta de trabalho (`stepper/videos/` e `stepper
 
 ## Revisão (rodada 2, 2026-12-01)
 Pedido: cores dos estados dentro da paleta, etapas feitas mais leves, um modelo com a animação da Timeline, hover sem bloco de fundo e documentação mais organizada. Feito: estados refeitos (ver Variações e estados); hover só muda a cor dos elementos; movimento da Timeline nos modelos ícones e vertical; página reorganizada em visão geral, estados, modelos (cada um com experimente, estados e largura juntos), controles, conteúdo, acessibilidade e uso. Mesmos testes da primeira entrega, de novo.
+
+## Revisão (rodada 3, 2026-12-02)
+| Pedido | O que mudou | Onde ver |
+|---|---|---|
+| Cores dos estados dentro da paleta | Só primária, rosa claro da marca (--primary-muted), cor de texto da primária e os cinzas do DS; saiu o vermelho de erro tracejado | Estados: o que cada um significa |
+| Etapa feita leve (menos a barra) | Feita = círculo rosa claro com check; linhas feitas na primária a 40%; barra fina (4 px) com só a parte atual forte | Estados e cada modelo (Estados e largura neste modelo) |
+| "Precisa de atenção" sem confundir com erro ou atual | O mesmo rosa claro da feita, com "!" no lugar do check e frase em cinza | Estados; cada modelo |
+| Animação no estilo da Timeline | Trilha com ícones e lista lateral: a linha vai até a próxima etapa e só então ela acende e cresce; abas com sublinhado que desliza | Modelo 1 e Modelo 3 (Experimente) |
+| Documentação organizada | Visão geral com as palavras; estados; modelos com experimente, estados e largura juntos; controle de largura agora é o Controle segmentado (Celular, Tablet, Computador), que não parece a barra | Página Etapas (Stepper) |
+| Hover sem bloco | Contorno rosa no marcador e nome em vermelho | Visão geral (passe o mouse na etapa feita) |
+| Abas com a mesma largura | Grade de colunas iguais (mantido) | Padrão: abas numeradas |
+| Voltar e Continuar no canto inferior direito, fixos em formulário longo | BarraDaEtapa (mantido) | Voltar e Continuar |
+| Responsividade definida | Tabela por modelo e prévia Celular, Tablet, Computador | Cada modelo |
+| Área de conteúdo | Regras e combinações (mantido) | Área de conteúdo |
