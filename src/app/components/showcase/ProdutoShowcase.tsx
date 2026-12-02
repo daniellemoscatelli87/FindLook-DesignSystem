@@ -326,6 +326,10 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
           )}
         />
         <AberturaDeDesempenho />
+        <Callout title={t("Trail in the opening", "Trilha na abertura")}>{t(
+          "On an administrative page, the header with illustration takes the trail (trilha), the same as the page header: on the computer, the path to the page; on the tablet and the phone, “back” and the name of the page. The last item has the same name as the title. Nothing made by hand above the header.",
+          "Numa tela administrativa, o cabeçalho com ilustração recebe a trilha (trilha), a mesma do cabeçalho da página: no computador, o caminho até a página; no tablet e no celular, “voltar” e o nome da página. O último item tem o mesmo nome do título. Nada feito à mão acima do cabeçalho.",
+        )}</Callout>
       </section>
 
       {/* ── Termômetro, selo de reconhecimento e relato ── */}

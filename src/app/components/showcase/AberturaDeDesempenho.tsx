@@ -18,6 +18,8 @@ export function AberturaDeDesempenho() {
       <CabecalhoComIlustracao
         nivel={2}
         fundo="pagina"
+        trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Programa Destaque" }]}
+        textos={{ trilha: "Trilha (abertura de desempenho)" }}
         titulo={<>Programa <span className="text-[var(--primary-text,var(--primary))]">Destaque</span></>}
         subtitulo={<>Seu desempenho, de <strong>forma simples e transparente.</strong></>}
         descricao="Acompanhe sua nota, entenda o que influencia o resultado e saiba como evoluir."

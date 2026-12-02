@@ -1,18 +1,29 @@
 import * as React from "react";
 import { cn } from "./utils";
+import { Trilha, type ItemDaTrilha } from "./breadcrumb";
 
 /**
  * Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números
  * (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita,
  * uma ilustração sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto.
  * As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.
+ * Trilha (trilha): a mesma do CabecalhoDaPagina, acima do título. Aparece sempre numa tela administrativa: no computador
+ * (a partir de 1280 px), o caminho até a página, com no máximo 3 níveis; abaixo disso, vira "voltar" (seta para a
+ * página de cima e o nome da página atual). Como o título pode ser um elemento (uma marca, por exemplo), o último item
+ * da trilha é passado com o nome da página, igual ao título.
  * fundo "nenhum": sem degradê, sobre o fundo padrão da página.
  * fundo "pagina": o degradê rosa se espalha pela largura toda da área de conteúdo e desce por trás dos primeiros cards,
  * como uma abertura de página. Precisa de um contêiner com `isolate` (contexto de empilhamento) e `overflow-x: hidden`
  * na área de rolagem, para o degradê ficar atrás dos cards e não criar rolagem lateral.
  */
-export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustracao, abas, nivel = 1, fundo = "suave", className }: {
+export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustracao, abas, trilha, componenteDeLink, textos, nivel = 1, fundo = "suave", className }: {
   titulo: React.ReactNode;
+  /** Da página mais alta até a atual; o último item é a página atual, com o mesmo nome do título. */
+  trilha?: ItemDaTrilha[];
+  /** Componente de link do roteador do produto (ex.: Link do Next.js), para a trilha. */
+  componenteDeLink?: React.ElementType;
+  /** Nome da trilha para leitores de tela, começo do nome do "voltar" e nome do "…" dos níveis anteriores. */
+  textos?: { trilha?: string; voltarPara?: string; niveisAnteriores?: string };
   /** Frase de apoio; use <strong> para destacar um trecho. */
   subtitulo?: React.ReactNode;
   descricao?: React.ReactNode;
@@ -36,6 +47,10 @@ export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustraca
           }}
         />
       )}
+      {trilha?.length ? (
+        // 24 px até o título, como no CabecalhoDaPagina (8 px aqui + os 16 px do espaço entre as partes).
+        <Trilha itens={trilha} componenteDeLink={componenteDeLink} rotulo={textos?.trilha} textos={{ voltarPara: textos?.voltarPara, niveisAnteriores: textos?.niveisAnteriores }} className="relative pb-2" />
+      ) : null}
       <header className={cn("relative rounded-xl px-1 py-2 @3xl:py-3", fundo === "suave" && "isolate overflow-hidden")}>
         {/* Degradê suave da marca, à direita, atrás da ilustração */}
         {fundo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}

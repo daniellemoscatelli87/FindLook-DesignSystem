@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: com a trilha"),
+    desc: pt("O cabeçalho com ilustração recebe a mesma trilha do cabeçalho da página: o caminho no computador e o voltar no celular."),
+    detalhes: pt("Mesma correção (02/12/2026): as páginas do painel abertas com o CabecalhoComIlustracao não tinham trilha, e as de segundo nível usavam um botão \"Voltar\" feito à mão. CabecalhoComIlustracao ganha trilha (ItemDaTrilha[], a mesma Trilha do CabecalhoDaPagina: até 3 níveis no computador, \"voltar\" abaixo de 1280 px), componenteDeLink e textos (trilha, voltarPara, niveisAnteriores). Como o título pode ser um elemento (a marca, por exemplo), o último item da trilha é passado com o nome da página. 24 px entre a trilha e o título, como no CabecalhoDaPagina. Exemplo da Abertura de página de desempenho com a trilha e a regra na seção. Proposta em propostas/2026-12-02-cabecalho-com-ilustracao-trilha.md."),
+    page: "produto", anchor: "produto-abertura-desempenho",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: onde ficam filtros, abas e ações"),
+    desc: pt("Abas sempre no cabeçalho; filtros e alternadores logo abaixo dele, fora das ações; botões só nas ações da página."),
+    detalhes: pt("Correção da dona do produto (02/12/2026), nos dois DS: \"Inconsistência no Header que já foi publicado — o header não está se comportando da forma que foi validada por mim e publicada.\" Telas usavam a forma antiga acoes do CabecalhoDaPagina para o que não é ação (o controle segmentado Lojista/Consumidora do simulador, uma etiqueta de cidade) e para botões, que assim não vão para a barra do pé no celular e no tablet; outras punham as abas da página fora do cabeçalho ou um \"voltar\" feito à mão. A seção Sobreposições › Cabeçalho da página ganha as regras: abas da página sempre na prop abas (AbasDaPagina); controle que muda o conteúdo fica fora do cabeçalho, logo abaixo dele e acima do conteúdo (ou dentro do card que filtra); acoes é só para botões e a forma nova (acaoPrincipal, acaoSecundaria, maisAcoes) é a que leva as ações para a barra do pé; nada de voltar ou título feitos à mão. Os comentários das props acoes e abas dizem o mesmo. O componente não muda."),
+    page: "overlays", anchor: "cabecalho-pagina",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Alertas: o título diz o que aconteceu, a descrição diz o que fazer"),
     desc: pt("Toda mensagem de alerta tem um título curto em negrito (o que aconteceu) e uma descrição regular (o que fazer)."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS, sobre o alerta de erro do login do FindLook: \"Era pra ser algo como: 'Sem conexão com o servidor' - seria título em negrito. 'Confira sua internet e tente novamente' - seria a descrição. Isso deve servir de padrão para outras coisas.\" Padrão de toda mensagem de alerta: título curto, em negrito, com o que aconteceu (AlertTitle) e descrição em peso regular com o que a pessoa pode fazer (AlertDescription). Nova seção \"Mensagem: título e descrição\" em Feedback › Alertas (no menu, \"Mensagem do alerta\"); a antiga \"Alerta só com descrição\" vira \"Exceções: só título, só descrição\" (só o título quando não há nada a fazer; só a descrição para nota de apoio). Exemplos dos DS separados em título e descrição. O Alert centraliza o título na altura do ícone quando não há descrição; a API não muda. EtapaDoCadastro ganha tituloDoErro (com ele, erro vira a descrição)."),
