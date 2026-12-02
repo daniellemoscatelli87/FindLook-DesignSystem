@@ -12,7 +12,7 @@
     "tokens": 197,
     "paginas": 38,
     "ancoras": 340,
-    "propostas": 74
+    "propostas": 75
   },
   "componentes": [
     {
@@ -2500,7 +2500,7 @@
         {
           "nome": "CabecalhoComIlustracao",
           "tipo": "componente",
-          "linha": 14,
+          "linha": 19,
           "descricao": "",
           "props": [
             "titulo",
@@ -2508,6 +2508,9 @@
             "descricao",
             "ilustracao",
             "abas",
+            "trilha",
+            "componenteDeLink",
+            "textos",
             "nivel",
             "fundo",
             "className"
@@ -8088,7 +8091,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "FormularioDeRelato"
@@ -13711,7 +13714,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "MarcaFind"
@@ -14608,7 +14611,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 176,
+          "linha": 180,
           "descricao": "Cabeçalho",
           "props": [
             "titulo",
@@ -14634,7 +14637,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 401,
+          "linha": 405,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -14650,7 +14653,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 549,
+          "linha": 553,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -14658,7 +14661,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 556,
+          "linha": 560,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -14666,7 +14669,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 563,
+          "linha": 567,
           "descricao": "",
           "props": [
             "valor",
@@ -14679,7 +14682,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 592,
+          "linha": 596,
           "descricao": "",
           "props": [
             "rotulo",
@@ -14694,7 +14697,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 630,
+          "linha": 634,
           "descricao": "",
           "props": [
             "titulo",
@@ -14787,7 +14790,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 226,
+          "linha": 230,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14799,7 +14802,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 232,
+          "linha": 236,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14811,7 +14814,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 238,
+          "linha": 242,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14823,7 +14826,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 270,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14835,7 +14838,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 276,
+          "linha": 280,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -15419,7 +15422,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "CardIndicador"
@@ -16691,7 +16694,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Store showcase",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 405,
+          "linha": 409,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ProductCard"
@@ -16831,7 +16834,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "ProgressoDeRequisitos"
@@ -17947,7 +17950,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "SeloDeReconhecimento"
@@ -19439,7 +19442,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "faixaDoValor",
@@ -21118,7 +21121,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 226,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21130,7 +21133,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 232,
+          "linha": 236,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21142,7 +21145,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 238,
+          "linha": 242,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21154,7 +21157,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 270,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21166,7 +21169,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 276,
+          "linha": 280,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21225,7 +21228,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Store showcase",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 405,
+          "linha": 409,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaVitrine",
@@ -22627,7 +22630,7 @@
       "nome": "VitrineDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 423,
+      "linha": 427,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -22638,7 +22641,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Store showcase",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 405
+          "linha": 409
         }
       ],
       "usaComponentes": [
@@ -23703,7 +23706,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 226
+          "linha": 230
         },
         {
           "pagina": "overlays",
@@ -23711,7 +23714,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 232
+          "linha": 236
         },
         {
           "pagina": "overlays",
@@ -23719,7 +23722,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 238
+          "linha": 242
         },
         {
           "pagina": "overlays",
@@ -23727,7 +23730,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 270
+          "linha": 274
         },
         {
           "pagina": "overlays",
@@ -23735,7 +23738,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 276
+          "linha": 280
         }
       ],
       "usaComponentes": [],
@@ -24708,7 +24711,7 @@
       "ancora": "produto-termometro",
       "titulo": "Termômetro, selo e relato",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 332,
+      "linha": 336,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "BadgeDeFaixa",
@@ -27261,6 +27264,12 @@
       "titulo": "Trilha (breadcrumb)",
       "status": "proposta",
       "componente": "Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-cabecalho-com-ilustracao-trilha.md",
+      "titulo": "Cabeçalho com ilustração: trilha (CabecalhoComIlustracao)",
+      "status": "proposta",
+      "componente": "CabecalhoComIlustracao (evolução), em src/app/components/ui/cabecalho-com-ilustracao.tsx. Só no FindLook Design System (o DS Dani Moscatelli não tem este componente)."
     }
   ],
   "paginas": [
@@ -28073,13 +28082,13 @@
           "id": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 332
+          "linha": 336
         },
         {
           "id": "produto-vitrine",
           "titulo": "Store showcase",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 405
+          "linha": 409
         }
       ]
     },
@@ -28872,31 +28881,31 @@
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 226
+          "linha": 230
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 232
+          "linha": 236
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 238
+          "linha": 242
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 270
+          "linha": 274
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 276
+          "linha": 280
         },
         {
           "id": "mais-acoes",

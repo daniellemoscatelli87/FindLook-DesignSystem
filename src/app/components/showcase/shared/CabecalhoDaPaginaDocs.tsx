@@ -196,6 +196,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
         t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
         t("Page tabs follow the tabs rule (Feedback › Tabs): AbasDaPagina has the same underlined design as TabsList estilo=\"sublinhado\"; pills only inside cards.", "As abas da página seguem a regra das abas (Feedback › Abas): as AbasDaPagina têm o mesmo desenho sublinhado da TabsList estilo=\"sublinhado\"; pílula só dentro de cards."),
+        t("Page tabs always go in the abas prop, as AbasDaPagina, right below the description: never after a notice, a chip or a card.", "As abas da página vão sempre na prop abas, como AbasDaPagina, logo abaixo da descrição: nunca depois de um aviso, de uma etiqueta ou de um card."),
+        t("A control that changes what the page shows (segmented control, filter chips, period) is part of the content, not an action: it goes outside the header, right below it and above the content it changes, or inside the card it filters.", "Um controle que muda o que a página mostra (controle segmentado, chips de filtro, período) faz parte do conteúdo, não é ação: fica fora do cabeçalho, logo abaixo dele e acima do conteúdo que muda, ou dentro do card que filtra."),
       ]}
       naoFaca={[
         t("Buttons only to fill the space, or a \"More actions\" menu with nothing extra.", "Botões só para preencher o espaço, ou um menu \"Mais ações\" sem nada a mais."),
@@ -204,6 +206,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         t("Pushing the actions to the line below: the trail is what shrinks (3 → 2 → 1 level), and then the phone layout.", "Jogar as ações para a linha de baixo: quem encolhe é a trilha (3 → 2 → 1 nível) e, depois, vem o desenho do celular."),
         t("Cut the title with an ellipsis or shrink it to fit the actions.", "Cortar o título com reticências ou diminuí-lo para caber ao lado das ações."),
         t("Pill tabs or a header inside a card: the page tabs are always the underlined ones.", "Abas em pílula ou cabeçalho dentro de um card: as abas da página são sempre as sublinhadas."),
+        t("Putting in the old acoes prop a segmented control, a filter or an information label: acoes is only for buttons, and in that old form they do not go to the bar at the foot of the screen. Use acaoPrincipal, acaoSecundaria and maisAcoes.", "Pôr na prop antiga acoes um controle segmentado, um filtro ou uma etiqueta de informação: acoes é só para botões, e nessa forma antiga eles não vão para a barra do pé da tela. Use acaoPrincipal, acaoSecundaria e maisAcoes."),
+        t("A \"back\" link or a title made by hand above or below the header: the trail and the title are the header's.", "Link de \"voltar\" ou título feitos à mão acima ou abaixo do cabeçalho: a trilha e o título são do cabeçalho."),
       ]}
     >
       {/* Exemplo completo: segue a largura da tela (computador a partir de 1280 px). */}

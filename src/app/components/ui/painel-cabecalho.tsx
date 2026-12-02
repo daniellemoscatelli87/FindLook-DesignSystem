@@ -97,9 +97,13 @@ type CabecalhoDaPaginaProps = {
   acaoSecundaria?: AcaoDaPagina;
   /** Ações complementares, no menu "Mais ações". */
   maisAcoes?: AcaoDoMenuDaPagina[];
-  /** Forma antiga: ações livres (botões do DS). Prefira acaoPrincipal, acaoSecundaria e maisAcoes. */
+  /**
+   * Forma antiga: ações livres (só botões do DS). Prefira acaoPrincipal, acaoSecundaria e maisAcoes, que vão para a barra do
+   * pé da tela no celular e no tablet. Um controle que muda o conteúdo (controle segmentado, filtro, período) não é ação:
+   * fica fora do cabeçalho, logo abaixo dele e acima do conteúdo que muda.
+   */
   acoes?: React.ReactNode;
-  /** Abas da página: use AbasDaPagina. */
+  /** Abas da página: use AbasDaPagina (sempre aqui, nunca soltas depois do cabeçalho). */
   abas?: React.ReactNode;
   /** Componente de link do roteador do produto (ex.: Link do Next.js), para a trilha e as ações com href. */
   componenteDeLink?: React.ElementType;
