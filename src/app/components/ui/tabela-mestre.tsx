@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { ArrowUpDown, Check, ChevronDown, ChevronRight, Columns3, Copy, Inbox, MoreHorizontal, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
+import { ArrowUpDown, Check, ChevronDown, ChevronRight, Columns3, Copy, Inbox, MoreVertical, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
 import { cn } from "./utils";
 import { TabelaAdaptavel, BarraDeFerramentasDaTabela, TextoCortado, type ColunaDaTabela, type OrdemDaTabela } from "./tabela-adaptavel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { AbasDaPagina } from "./painel-cabecalho";
+import { Separator } from "./separator";
 import { Badge } from "./badge";
 import { Button } from "./button";
 import { CampoDeBusca } from "./campo-de-busca";
@@ -36,16 +37,18 @@ import { AcoesDoCard } from "./acoes-do-card";
  * FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:
  *
  * - título e descrição no topo, com uma ação do cabeçalho opcional (por exemplo, "Novo registro");
- * - abas sublinhadas (Tabs estilo="sublinhado": a exceção da regra das abas, porque na tabela a aba sublinhada fica mais
- *   harmoniosa) com a quantidade de cada uma; a busca e os filtros ficam DENTRO da aba, e cada aba guarda a própria
+ * - abas sublinhadas (AbasDaPagina: a exceção da regra das abas, porque na tabela a aba sublinhada fica mais
+ *   harmoniosa) com a quantidade de cada uma; quando não cabem (no celular), deslizam para o lado, como um carrossel,
+ *   com o canto esmaecido mostrando que há mais e a aba escolhida sempre à vista; a busca e os filtros ficam DENTRO da aba, e cada aba guarda a própria
  *   busca e os próprios filtros;
  * - busca (CampoDeBusca), filtros num menu (DropdownMenu) com os filtros aplicados em chips (ChipFiltravel) e
  *   "Limpar filtros", e o menu "Colunas" para mostrar ou esconder colunas (BarraDeFerramentasDaTabela);
  * - o total antes e depois dos filtros ("12 de 48 registros") à esquerda da busca, anunciado aos leitores de tela;
- *   busca, Filtros e Colunas com a mesma altura;
+ *   Filtros, Colunas e Ordenar como botões link do DS (variant="link"), separados por divisórias verticais
+ *   (Separator), no computador e no celular;
  * - seleção com o balão de ações em lote (BalaoDeAcoesEmLote: branco, sombra difusa, ações em links), com "Selecionar os 48 registros"
  *   quando a página inteira está marcada;
- * - ações de cada linha no botão de 3 pontinhos (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
+ * - ações de cada linha no botão de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
  * - tocar na linha faz UMA de duas coisas, nunca as duas: abre os detalhes (acordeão, `expandir`) ou leva à página do
  *   item (`abrirLinha`). Os detalhes mostram só o que ainda não está na linha: no computador, num card com a barra da
@@ -344,7 +347,7 @@ function MenuDaLinha({ rotulo, opcoes }: { rotulo: string; opcoes: OpcaoDeAcao[]
       <Dica texto={rotulo} abrirNoToque={false}>
         <DropdownMenuTrigger asChild>
           <Button type="button" variant="ghost" size="icon" aria-label={rotulo} className="text-muted-foreground hover:text-foreground">
-            <MoreHorizontal aria-hidden />
+            <MoreVertical aria-hidden />
           </Button>
         </DropdownMenuTrigger>
       </Dica>
@@ -570,7 +573,7 @@ export function TabelaMestre<T>({
   const botaoFiltros = filtros && filtros.length > 0 && (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline">
+        <Button type="button" variant="link" size="sm">
           <SlidersHorizontal aria-hidden /> {tx.filtros}
           {quantosFiltros > 0 && <Badge className="tabular-nums">{quantosFiltros}<span className="sr-only"> {tx.filtrosAtivos}</span></Badge>}
         </Button>
@@ -604,7 +607,7 @@ export function TabelaMestre<T>({
   );
 
   const botaoOrdenar = ordens.length > 0 && (
-    <Button type="button" variant="outline" className="sm:hidden" onClick={() => setFolhaDeOrdem(true)} aria-haspopup="dialog">
+    <Button type="button" variant="link" size="sm" onClick={() => setFolhaDeOrdem(true)} aria-haspopup="dialog">
       <ArrowUpDown aria-hidden /> {tx.ordenar}
     </Button>
   );
@@ -612,7 +615,7 @@ export function TabelaMestre<T>({
   const botaoColunas = escolherColunas && (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline"><Columns3 aria-hidden /> {tx.colunas}</Button>
+        <Button type="button" variant="link" size="sm"><Columns3 aria-hidden /> {tx.colunas}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel>{tx.colunasQueAparecem}</DropdownMenuLabel>
@@ -759,9 +762,21 @@ export function TabelaMestre<T>({
           )}
           filtrosAtivos={chipsDosFiltros || undefined}
         >
-          {botaoFiltros}
-          {botaoColunas}
-          {botaoOrdenar}
+          {(botaoFiltros || botaoColunas || botaoOrdenar) && (
+            // Filtros, Colunas e Ordenar: links do DS, separados por divisórias verticais finas (Ordenar só no celular).
+            <div data-slot="tabela-mestre-ferramentas" className="flex flex-wrap items-center gap-x-1">
+              {[
+                { chave: "filtros", no: botaoFiltros, celular: false },
+                { chave: "colunas", no: botaoColunas, celular: false },
+                { chave: "ordenar", no: botaoOrdenar, celular: true },
+              ].filter((b) => b.no).map((b, i) => (
+                <div key={b.chave} className={cn("flex items-center gap-x-1", b.celular && "sm:hidden")}>
+                  {i > 0 && <Separator orientation="vertical" className="h-5 data-[orientation=vertical]:h-5" />}
+                  {b.no}
+                </div>
+              ))}
+            </div>
+          )}
         </BarraDeFerramentasDaTabela>
         </div>
       ) : contagem ? (
@@ -918,28 +933,22 @@ export function TabelaMestre<T>({
       )}
 
       {abas && abas.length > 0 ? (
-        <Tabs value={aba} onValueChange={(v) => { setAba(v); limparSelecao(); }}>
-          {/* Na tabela, as abas são sublinhadas (exceção da regra das abas): a linha delas fecha o topo da tabela. */}
+        <>
+          {/* Na tabela, as abas são sublinhadas (exceção da regra das abas): a linha delas fecha o topo da tabela. São as
+              AbasDaPagina do DS: quando não cabem (no celular), deslizam para o lado, com a aba escolhida sempre à vista. */}
           <div className={cn(LADOS, !(titulo || descricao || acaoDoCabecalho) && "pt-4")}>
-            <TabsList estilo="sublinhado" aria-label={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : undefined}>
-              {abas.map((a) => {
-                const n = a.filtro ? linhas.filter(a.filtro).length : linhas.length;
-                return (
-                  <TabsTrigger key={a.valor} value={a.valor}>
-                    {a.rotulo}
-                    {/* A quantidade: cheia na cor da marca na aba escolhida; cinza clara nas outras. */}
-                    <Badge variant={a.valor === aba ? "default" : "secondary"} className="ml-2 tabular-nums">{fmt(n)}</Badge>
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
+            <AbasDaPagina
+              idBase={`${idBase}-abas`}
+              rotulo={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : tx.filtros}
+              valor={aba}
+              onChange={(v) => { setAba(v); limparSelecao(); }}
+              abas={abas.map((a) => ({ valor: a.valor, rotulo: a.rotulo, quantidade: a.filtro ? linhas.filter(a.filtro).length : linhas.length }))}
+            />
           </div>
-          {abas.map((a) => (
-            <TabsContent key={a.valor} value={a.valor} className="mt-0 focus-visible:outline-none">
-              {a.valor === aba && corpo}
-            </TabsContent>
-          ))}
-        </Tabs>
+          <div role="tabpanel" id={`${idBase}-abas-painel`} aria-labelledby={`${idBase}-abas-aba-${aba}`} className="focus-visible:outline-none">
+            {corpo}
+          </div>
+        </>
       ) : (
         corpo
       )}

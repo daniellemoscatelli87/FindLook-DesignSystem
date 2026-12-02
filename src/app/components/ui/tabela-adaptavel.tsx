@@ -410,7 +410,13 @@ export function TabelaAdaptavel<T>({
                 >
                   {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
-                    {titulo && <div className="min-w-0 text-body-sm font-semibold text-foreground">{titulo.celula(l)}</div>}
+                    {limpa && acoes ? (
+                      // Aparência limpa: o menu do registro no topo, à direita do nome (na altura da primeira linha).
+                      <div className="flex items-start gap-2">
+                        <div className="min-w-0 flex-1 text-body-sm font-semibold text-foreground">{titulo?.celula(l)}</div>
+                        <div data-slot="acoes-do-registro" className="-my-3 -mr-2 shrink-0">{acoes(l)}</div>
+                      </div>
+                    ) : titulo && <div className="min-w-0 text-body-sm font-semibold text-foreground">{titulo.celula(l)}</div>}
                     {resto.length > 0 && (
                       <dl className={cn("m-0 mt-2 grid gap-x-3 gap-y-1.5 text-body-sm", limpa ? GRADE_DA_LISTA : "grid-cols-[auto_minmax(0,1fr)]")}>
                         {resto.map((c) => (
@@ -431,7 +437,6 @@ export function TabelaAdaptavel<T>({
                             <ContextoDosDetalhes.Provider value="sanfona">{detalhesDe(l)}</ContextoDosDetalhes.Provider>
                           </AccordionContent>
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                            {acoes?.(l)}
                             <AccordionTrigger
                               semTitulo
                               semIcone
@@ -446,10 +451,10 @@ export function TabelaAdaptavel<T>({
                       </Accordion>
                     ) : (
                     <>
-                    {(acoes || detalhesDe(l) != null) && (
+                    {((acoes && !limpa) || detalhesDe(l) != null) && (
                       // Ações e "Ver detalhes" numa linha só, alinhadas à borda esquerda do texto (regra das linhas no celular).
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        {acoes?.(l)}
+                        {!limpa && acoes?.(l)}
                         {detalhesDe(l) != null && (
                           <button
                             type="button"
@@ -551,7 +556,10 @@ export function TabelaAdaptavel<T>({
                         {conteudoDaCelula(c, l)}
                       </td>
                     ))}
-                    {acoes && <td className={cn("px-2 text-right align-middle", py)}>{acoes(l)}</td>}
+                    {acoes && (
+                      // Aparência limpa: o menu da linha fica sempre na altura da primeira linha do registro, no canto direito.
+                      <td className={cn("px-2 text-right", limpa ? cn("align-top pb-1", densidade === "compacta" ? "pt-0" : "pt-1") : cn("align-middle", py))}>{acoes(l)}</td>
+                    )}
                   </tr>
                   {aberta && (
                     <tr data-detalhes className={cn("border-b last:border-b-0", fio, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "")}>

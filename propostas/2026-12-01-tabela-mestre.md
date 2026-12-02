@@ -110,3 +110,10 @@ Resposta da dona do produto: "Não gostei... acho que no mobile o exibir/esconde
 - `AccordionTrigger` ganhou `semTitulo`: o gatilho fica fora de um título (h3), para não criar um título por registro para os leitores de tela.
 - Acessibilidade: o gatilho diz "Ver detalhes: <nome>" ou "Esconder detalhes: <nome>", com aria-expanded; a região aberta é ligada a ele; alvo de 44 px no toque; "menos movimento" tira a animação de altura.
 - Documentação: Tabela mestre › "Responsividade: no celular", com a regra e um exemplo de 390 px para tocar.
+
+## Menu na vertical, ferramentas em link e abas em carrossel (rodada 10, 02/12/2026)
+Correção da dona do produto: "Botão 3 pontinhos fica sempre na primeira linha do grid no canto direito. Mude para os 3 pontinhos vertical tanto no desk quanto no mobile. Mude os botões colunas, filtros e ordenação para button link tanto no desk quanto no mobile. Separados por um divider vertical. As abas no mobile são carrossel, ou seja, elas não quebram linha, elas deslizam para o lado."
+- Menu da linha: ícone MoreVertical (3 pontinhos na vertical), no computador e no celular. No computador, a célula do menu fica alinhada ao topo, na altura da primeira linha do registro; no celular, o menu sai da linha de baixo e vai para o topo do registro, à direita do nome.
+- Filtros, Colunas e Ordenar: `Button variant="link" size="sm"` (o botão link do DS, 44 px no toque), separados por `Separator orientation="vertical"`; Ordenar continua só no celular.
+- Abas: a tabela usa as `AbasDaPagina` do DS (o mesmo desenho sublinhado), que deslizam para o lado quando não cabem, com o canto esmaecido e a aba escolhida sempre à vista; o conteúdo fica num `tabpanel` ligado à aba. A quantidade de cada aba passa a ter o desenho das AbasDaPagina (rosa claro na escolhida, cinza nas outras).
+- Por que as abas quebravam de linha: desde a rodada 2 (01/12/2026), a tabela usava a `TabsList estilo="sublinhado"`, cuja regra no DS é quebrar de linha; o deslizar para o lado estava documentado só para as AbasDaPagina. As regras de Abas e as Guidelines passam a citar a tabela mestre como exceção.

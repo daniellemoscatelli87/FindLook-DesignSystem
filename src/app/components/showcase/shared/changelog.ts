@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: menu na vertical, ferramentas em link e abas que deslizam"),
+    desc: pt("O menu da linha usa os 3 pontinhos na vertical, na primeira linha; Filtros, Colunas e Ordenar viram links com divisórias; no celular, as abas deslizam para o lado."),
+    detalhes: pt("Correção da dona do produto (02/12/2026): \"Botão 3 pontinhos fica sempre na primeira linha do grid no canto direito. Mude para os 3 pontinhos vertical tanto no desk quanto no mobile. Mude os botões colunas, filtros e ordenação para button link tanto no desk quanto no mobile. Separados por um divider vertical. As abas no mobile são carrossel, ou seja, elas não quebram linha, elas deslizam para o lado.\" Menu da linha com MoreVertical, na altura da primeira linha (no celular, no topo do registro, à direita do nome). Filtros, Colunas e Ordenar em Button variant=\"link\" com Separator vertical entre eles. As abas da tabela passam a ser as AbasDaPagina (deslizam para o lado quando não cabem); antes eram a TabsList estilo=\"sublinhado\", que quebra de linha. Regras de Abas e Guidelines atualizadas com a exceção."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: base do ícone mais visível"),
     desc: pt("No card com barra lateral, a base cinza do ícone que só informa ficou um tom mais forte, para aparecer sobre o branco do card."),
     detalhes: pt("Resposta da dona do produto (02/12/2026): \"Pode manter assim (o tamanho), mas achei o fundo cinza do ícone muito claro, não sei se é o print ou se está realmente muito claro.\" Medido no navegador: era a cor (--muted sobre o branco do card: #F6F6F7 no FindLook, 1,08:1; #E8EDF3 no Dani Moscatelli, 1,17:1). No card com barra lateral, a base do ícone informativo passa para --secondary (#E9E9EC no FindLook; #E4E9F0 no Dani Moscatelli). Também: o exemplo interativo da tabela mestre começa ordenado pelo nome, então a folha do Ordenar já abre com a ordem atual marcada."),
