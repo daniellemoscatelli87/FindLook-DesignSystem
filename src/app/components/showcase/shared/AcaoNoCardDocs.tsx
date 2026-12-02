@@ -136,20 +136,20 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("The action in the card", "A ação no card")}
         description={t(
-          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones, two buttons take the whole width, one below the other; on tablets and computers, side by side when there is room.",
-          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular, dois botões ocupam a largura toda, um embaixo do outro; no tablet e no computador, lado a lado, quando há espaço.",
+          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones and in small cards, the buttons take the whole width: two buttons share the line when both labels fit, and only go one below the other when they do not; on tablets and computers, side by side on the right.",
+          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a linha quando os dois rótulos cabem, e só ficam um embaixo do outro quando não cabem; no tablet e no computador, lado a lado, à direita.",
         )}
       />
       <div className="space-y-8">
         <Callout title={t("The rule, step by step", "A regra, passo a passo")}>
           <ol className="mt-1 list-decimal space-y-1 pl-5">
             <li>{t("The action goes at the bottom of the card, after a divider, on the RIGHT side of the line. Supporting information (reading time, date, price) goes on the left of the same line.", "A ação fica embaixo, depois de um divisor, no lado DIREITO da linha. A informação de apoio (tempo de leitura, data, preço) fica à esquerda, na mesma linha.")}</li>
-            <li>{t("On phones (screens under 640 px), buttons take the whole width of the card. With two buttons, one goes below the other, the main one on top.", "No celular (tela com menos de 640 px), os botões ocupam a largura toda do card. Com dois botões, um fica embaixo do outro, o principal em cima.")}</li>
+            <li>{t("On phones (screens under 640 px), buttons take the whole width of the card. Two buttons share the same line, each with its part of the width and a gap between them, when both labels fit whole; only when they do not fit, one goes below the other, the main one on top.", "No celular (tela com menos de 640 px), os botões ocupam a largura toda do card. Dois botões dividem a mesma linha, cada um com a sua parte da largura e um respiro entre eles, quando os dois rótulos cabem inteiros; só quando não cabem, um fica embaixo do outro, o principal em cima.")}</li>
             <li>{t("On tablets and computers, when there is room, the two buttons sit side by side, on the right, with the main one at the far end.", "No tablet e no computador, se houver espaço, os dois botões ficam lado a lado, à direita, com o principal na ponta.")}</li>
             <li>{t(`Which button: the main action is the filled pill (${corPrincipal}); the secondary is the link button. When both actions really matter, the secondary becomes the outline button.`, `Qual botão: a ação principal é a pílula preenchida (${corPrincipal}); a secundária é o botão link. Quando as duas ações importam de verdade, a secundária vira o botão de contorno.`)}</li>
             <li>{t("More than two actions: the main one stays in sight and the others go in the Actions button. If no action is the main one, only the Actions button.", "Mais de duas ações: a principal fica à vista e as outras vão para o botão Ações. Se nenhuma for a principal, só o botão Ações.")}</li>
             <li>{t("A text link (\"View →\") also stays on the right and never takes the whole width.", "Um link de texto (\"Visualizar →\") também fica à direita e nunca ocupa a largura toda.")}</li>
-            <li>{t("Small cards (action line up to 24rem, on any screen): buttons one below the other, centred and full width, the main one on top.", "Cards pequenos (linha da ação com até 24rem, em qualquer tela): botões um embaixo do outro, centralizados e na largura toda, o principal em cima.")}</li>
+            <li>{t("Small cards (action line up to 24rem, on any screen) follow the same rule as phones.", "Cards pequenos (linha da ação com até 24rem, em qualquer tela) seguem a mesma regra do celular.")}</li>
             <li>{t("The secondary action can be an icon button (Button size=\"icon\", with an accessible name): it stays beside the main one, which takes the rest of the line, also on phones.", "A ação secundária pode ser um botão ícone (Button size=\"icon\", com nome acessível): ele fica ao lado da principal, que ocupa o resto da linha, também no celular.")}</li>
             <li>{t("Never two link buttons in the same card: one link alone, or one link + one pill, following the hierarchy (the pill is the main action).", "Nunca dois botões link no mesmo card: um link sozinho, ou um link + uma pílula, respeitando a hierarquia (a pílula é a ação principal).")}</li>
           </ol>
@@ -222,7 +222,7 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
 
         <div>
           <h3 className={`${display} mb-1 text-body font-semibold text-foreground`}>{t("How it looks on a phone or in a small card", "Como fica no celular ou num card pequeno")}</h3>
-          <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t("The same cards as above, at phone width: the buttons take the whole width and the main one goes on top. With the Actions button, the main action and the three dots share the line.", "Os mesmos cards de cima, na largura do celular: os botões ocupam a largura toda e o principal fica em cima. Com o botão Ações, a ação principal e os três pontinhos dividem a linha.")}</p>
+          <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t("The same cards as above, at phone width: the buttons take the whole width, side by side when the labels fit; with long labels, one below the other, the main one on top. With the Actions button, the main action and the three dots share the line.", "Os mesmos cards de cima, na largura do celular: os botões ocupam a largura toda, lado a lado quando os rótulos cabem; com rótulos longos, um embaixo do outro, o principal em cima. Com o botão Ações, a ação principal e os três pontinhos dividem a linha.")}</p>
           <div className="flex flex-wrap gap-5">
             <NoCelular rotulo={t("Default pair", "Par padrão")}>
               <CardExemplo titulo={x.padrao.titulo} texto={x.padrao.texto}>
@@ -237,6 +237,14 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
                 <AcoesDoCard>
                   <Button variant="outline" size="sm">{x.importante.secundaria}</Button>
                   <Button size="sm">{x.importante.principal}</Button>
+                </AcoesDoCard>
+              </CardExemplo>
+            </NoCelular>
+            <NoCelular rotulo={t("Long labels: one below the other", "Rótulos longos: um embaixo do outro")}>
+              <CardExemplo titulo={x.importante.titulo} texto={t("When the two labels do not fit whole on the same line, the main one goes on top.", "Quando os dois rótulos não cabem inteiros na mesma linha, o principal vai para cima.")}>
+                <AcoesDoCard>
+                  <Button variant="outline" size="sm">{t("Save and finish later", "Salvar e terminar depois")}</Button>
+                  <Button size="sm">{t("Publish it right now", "Publicar agora mesmo")}</Button>
                 </AcoesDoCard>
               </CardExemplo>
             </NoCelular>
@@ -327,7 +335,7 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
               ]}
               donts={[
                 t("Buttons on the left, or centred under the text.", "Botões à esquerda, ou centralizados embaixo do texto."),
-                t("Two buttons squeezed side by side on a phone.", "Dois botões espremidos lado a lado no celular."),
+                t("Two buttons squeezed side by side on a phone, with labels cut or broken.", "Dois botões espremidos lado a lado no celular, com o rótulo cortado ou quebrado."),
                 t("Two filled buttons in the same card.", "Dois botões preenchidos no mesmo card."),
                 t("A loose link alone below the button.", "Um link solto, sozinho, embaixo do botão."),
                 t("Two link buttons in the same card.", "Dois botões link no mesmo card."),
@@ -340,11 +348,11 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
           head={[t("Situation", "Situação"), t("Phone (under 640 px)", "Celular (menos de 640 px)"), t("Tablet and computer", "Tablet e computador")]}
           rows={[
             [t("One button", "Um botão"), t("Whole width", "Largura toda"), t("On the right", "À direita")],
-            [t("Two buttons", "Dois botões"), t("Whole width, one below the other, the main one on top", "Largura toda, um embaixo do outro, o principal em cima"), t("Side by side, on the right; the main one at the far end", "Lado a lado, à direita; o principal na ponta")],
+            [t("Two buttons", "Dois botões"), t("Side by side, dividing the whole width, when both labels fit; otherwise one below the other, the main one on top", "Lado a lado, dividindo a largura toda, quando os dois rótulos cabem; senão, um embaixo do outro, o principal em cima"), t("Side by side, on the right; the main one at the far end", "Lado a lado, à direita; o principal na ponta")],
             [t("Three or more", "Três ou mais"), t("Main action + three dots, on the same line", "Ação principal + três pontinhos, na mesma linha"), t("Main action + \"Actions ⌄\", on the right", "Ação principal + \"Ações ⌄\", à direita")],
             [t("Text link", "Link de texto"), t("On the right", "À direita"), t("On the right", "À direita")],
             [t("Secondary as an icon button", "Secundária em botão ícone"), t("Beside the main one, which takes the rest of the line", "Ao lado da principal, que ocupa o resto da linha"), t("Beside the main one, on the right", "Ao lado da principal, à direita")],
-            [t("Small card (action line up to 24rem)", "Card pequeno (linha da ação até 24rem)"), t("Stacked, centred, full width", "Empilhados, centralizados, largura toda"), t("Stacked, centred, full width (also on large screens)", "Empilhados, centralizados, largura toda (também em telas grandes)")],
+            [t("Small card (action line up to 24rem)", "Card pequeno (linha da ação até 24rem)"), t("Same as the phone", "Igual ao celular"), t("Same as the phone (also on large screens)", "Igual ao celular (também em telas grandes)")],
             [t("Information (time, date, price)", "Informação (tempo, data, preço)"), t("Its own line, on top, on the left", "Numa linha só dela, em cima, à esquerda"), t("On the left of the action line", "À esquerda da linha da ação")],
           ]}
         />
@@ -479,7 +487,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
   textos={{ ler: "${p.ler}" }}       // padrão: "Visualizar"
   novaAba nivel={3}
 />
-${marca === "dm" ? `// CardDeArtigo (ui/card-de-artigo.tsx) é o mesmo card, com "Ler artigo".\n` : ""}
+${marca === "dm" ? `// CardDeArtigo (ui/card-de-artigo.tsx) é o mesmo card, com o mesmo "Visualizar".\n` : ""}
 // HTML puro (páginas sem React): htmlDoCardDePublicacao({ … }) devolve o HTML com as classes
 // .ds-card-publicacao (--destaque | --horizontal | --vertical), __cartao, __midia, __foto, __selo, __corpo,
 // __meta, __categoria, __titulo, __link, __resumo, __acao e .ds-acoes-do-card no rodapé (theme.css, bloco "@ds-css-puro:cards-acao").`}</CodeBlockSimples>

@@ -7,7 +7,7 @@ import {
   Store, Shirt, ChevronUp, ChevronDown,
   ChevronsUpDown, ExternalLink, MoreHorizontal, Filter, Download,
   Eye, Heart, MessageCircle, Search, Send, Ban, Trash2, ScanSearch, MapPinned, FileText, PhoneCall, Sparkle,
-  PauseCircle, RefreshCw, MapPin, CircleDashed, ListTree,
+  PauseCircle, RefreshCw, MapPin, CircleDashed, ListTree, Database, Building2, PlusCircle, MinusCircle, CheckCircle2,
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { ChipDeEstado } from "../ui/chip-de-estado";
@@ -644,35 +644,64 @@ export function UsoComLimite() {
   );
 }
 
-/** Andamento de uma tarefa longa (FaixaDeEstado + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. */
+/**
+ * Andamento de uma tarefa longa, no exemplo "Atualização mensal da base de lojas" (dados fictícios), usado na página
+ * Cards. Só peças do DS: CardDoPainel (cabeçalho com ícone), FaixaDeEstado com o ChipDeEstado (o que acontece e o que vem
+ * depois), ProgressoRotulado, ResumoEmLinha (números com ícone informativo) e AcoesDoCard (um link + uma pílula de
+ * contorno). Dois momentos da mesma tarefa: em andamento e concluída.
+ */
 export function AndamentoDeTarefa() {
   return (
-    <div className="@container max-w-3xl">
+    <div className="@container grid max-w-3xl gap-5">
       <CardDoPainel
-        icone={<Search />}
-        titulo="Busca de lojas"
-        descricao="Coleta de lojas no Google por todos os bairros."
-        acao={<Button size="sm" disabled><RefreshCw aria-hidden /> Buscar lojas agora</Button>}
+        icone={<Database />}
+        titulo="Atualização mensal da base de lojas"
+        descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
+      >
+        <div className="space-y-5">
+          {/* Faixa cinza nos dois momentos: a cor do estado fica só no chip (aviso: em andamento; sucesso: concluída). */}
+          <FaixaDeEstado
+            tom="neutro"
+            estado={<ChipDeEstado tom="aviso" icone={<RefreshCw />}>Atualizando</ChipDeEstado>}
+            titulo="Atualização de dezembro em andamento"
+            texto="Começou hoje às 3h e termina sozinha. Você pode continuar usando o painel enquanto isso."
+          />
+          <ProgressoRotulado rotulo="Empresas conferidas" pct={64} />
+          <ResumoEmLinha
+            itens={[
+              { icone: <Building2 />, valor: "7.990 de 12.480", rotulo: "empresas conferidas" },
+              { icone: <PlusCircle />, valor: "42", rotulo: "empresas novas até agora" },
+              { icone: <MinusCircle />, valor: "6", rotulo: "saíram da base" },
+            ]}
+          />
+          <AcoesDoCard>
+            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver atualizações anteriores</a></Button>
+            <Button variant="outline" size="sm" disabled>Conferir empresas novas</Button>
+          </AcoesDoCard>
+        </div>
+      </CardDoPainel>
+      <CardDoPainel
+        icone={<Database />}
+        titulo="Atualização mensal da base de lojas"
+        descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
       >
         <div className="space-y-5">
           <FaixaDeEstado
-            estado={<ChipDeEstado tom="aviso" icone={<PauseCircle />}>Pausada</ChipDeEstado>}
-            titulo="Pausa por limite do Google"
-            texto="A busca continua sozinha em 01/12/2026, de onde parou."
+            tom="neutro"
+            estado={<ChipDeEstado tom="sucesso" icone={<CheckCircle2 />}>Concluída</ChipDeEstado>}
+            titulo="Base de novembro atualizada"
+            texto="A próxima atualização começa sozinha no mês que vem."
           />
-          <ProgressoRotulado rotulo="Progresso da busca" pct={41.7} />
           <ResumoEmLinha
             itens={[
-              { icone: <MapPin />, valor: "48 de 75", rotulo: "bairros pesquisados" },
-              { icone: <Store />, valor: "3.329", rotulo: "lojas encontradas" },
-              { icone: <CircleDashed />, valor: "27", rotulo: "bairros restantes" },
+              { icone: <Building2 />, valor: "12.480", rotulo: "empresas na base" },
+              { icone: <PlusCircle />, valor: "86", rotulo: "empresas novas para conferir" },
+              { icone: <MinusCircle />, valor: "14", rotulo: "saíram da base" },
             ]}
           />
-          {/* Linha da ação (AcoesDoCard): divisor suave, o link de apoio e a pílula de contorno na ponta direita. Um só
-              botão link por card; o botão cheio da área já é o do cabeçalho. */}
           <AcoesDoCard>
-            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver todas as buscas</a></Button>
-            <Button variant="outline" size="sm" onClick={() => {}}><ListTree aria-hidden /> Ver resultados por bairro</Button>
+            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver atualizações anteriores</a></Button>
+            <Button variant="outline" size="sm" onClick={() => {}}><ListTree aria-hidden /> Conferir empresas novas</Button>
           </AcoesDoCard>
         </div>
       </CardDoPainel>

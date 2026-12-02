@@ -1241,7 +1241,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -3841,8 +3841,8 @@
         {
           "nome": "CardFooter",
           "tipo": "componente",
-          "linha": 154,
-          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).",
+          "linha": 155,
+          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os rótulos cabem, e só quando não cabem um fica …",
           "props": [
             "className",
             "children"
@@ -4918,7 +4918,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -9059,7 +9059,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -29030,7 +29030,7 @@
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 427
+          "linha": 435
         },
         {
           "id": "card-perfil-loja",

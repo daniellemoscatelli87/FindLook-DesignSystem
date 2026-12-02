@@ -540,7 +540,7 @@ export function SecaoResponsividadeDosCards({ marca }: { marca: Marca }) {
               <Card className="border-border">
                 <CardHeader>
                   <CardTitle className={`${display} text-body font-semibold`}>{t("Proposal sent (example)", "Proposta enviada (exemplo)")}</CardTitle>
-                  <CardDescription className="text-body-sm">{t("Up to 24rem of action line, the buttons stack, centred and full width, the main one on top.", "Até 24rem de linha da ação, os botões se empilham, centralizados e na largura toda, o principal em cima.")}</CardDescription>
+                  <CardDescription className="text-body-sm">{t("Up to 24rem of action line, the buttons take the whole width: side by side when the labels fit, one below the other when they do not.", "Até 24rem de linha da ação, os botões ocupam a largura toda: lado a lado quando os rótulos cabem, um embaixo do outro quando não cabem.")}</CardDescription>
                 </CardHeader>
                 <CardFooter>
                   <Button size="sm" variant="outline">{t("Ask for changes", "Pedir ajustes")}</Button>
@@ -554,7 +554,7 @@ export function SecaoResponsividadeDosCards({ marca }: { marca: Marca }) {
           head={[t("Type or model", "Tipo ou modelo"), t("Tablet and computer", "Tablet e computador"), t("Phone (under 640 px)", "Celular (abaixo de 640 px)")]}
           rows={[
             [<Mono key="c">Card</Mono>, t("Vertical or horizontal (photo on the left, full height; footer in the text column).", "Vertical ou horizontal (foto à esquerda, na altura inteira; rodapé na coluna do texto)."), t("Always vertical; photo on top (160 px high), full width.", "Sempre vertical; foto em cima (160 px de altura), na largura toda.")],
-            [t("Action line", "Linha da ação"), t("On the right, side by side; up to 24rem of card, stacked.", "À direita, lado a lado; até 24rem de card, empilhados."), t("Stacked, full width, main on top; icon button stays beside the main one.", "Empilhados, largura toda, principal em cima; o botão ícone fica ao lado do principal.")],
+            [t("Action line", "Linha da ação"), t("On the right, side by side; up to 24rem of card, the phone rule.", "À direita, lado a lado; até 24rem de card, a regra do celular."), t("Whole width: side by side when the labels fit, else one below the other, main on top; icon button beside the main one.", "Largura toda: lado a lado quando os rótulos cabem, senão um embaixo do outro, o principal em cima; o botão ícone ao lado do principal.")],
             [<Mono key="g">GradeDeCards</Mono>, t("Columns by the container; same height in the row; becomes a list when heights differ too much.", "Colunas pelo contêiner; mesma altura na linha; vira lista quando as alturas diferem demais."), t("One card per row.", "Um card por linha.")],
             [<Mono key="p">CardDePublicacao</Mono>, t("Highlight side by side from 48rem of card; horizontal from 26rem.", "Destaque lado a lado a partir de 48rem de card; horizontal a partir de 26rem."), t("Photo on top (16:10).", "Foto em cima (16:10).")],
             [<Mono key="pr">CardDePromocao</Mono>, t("Thumbnails 2 per row from 22rem of card.", "Miniaturas 2 por linha a partir de 22rem de card."), t("Thumbnails one per row, photo of 64 px on the left.", "Miniaturas uma por linha, foto de 64 px à esquerda.")],
