@@ -33,6 +33,14 @@ const buttonVariants = cva(
         // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
         suave:
           "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
+        // Contorno rosa (contorno da marca): borda de 1 px e texto em --primary-text, fundo transparente. Para a ação de um
+        // card de destaque da marca (o card de convite) quando já existe outro botão cheio na mesma área: mantém a cor da
+        // marca sem competir com o botão cheio. Hover: a primária a 6% no fundo; toque (active): a 12%. Foco, desabilitado
+        // e carregando seguem as regras de todos os botões. Contraste do texto e da borda: AA no claro e no escuro
+        // (--primary-text sobre o card). Para uma ação secundária neutra, ao lado da principal, use o contorno cinza
+        // (variant="secondary"); nunca o contorno rosa ao lado de um botão rosa cheio no mesmo card.
+        "contorno-marca":
+          "border border-[var(--primary-text)] bg-transparent text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] active:bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] dark:hover:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] dark:active:bg-[color-mix(in_srgb,var(--primary)_22%,transparent)]",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 disabled:bg-transparent disabled:hover:bg-transparent dark:disabled:bg-transparent",
         link: "text-primary-text underline-offset-4 hover:underline disabled:bg-transparent disabled:hover:bg-transparent disabled:no-underline",
@@ -149,6 +157,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     <Comp
       ref={ref}
       data-slot="button"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       {...props}
       data-carregando={ocupado || undefined}
       aria-busy={ocupado ? true : props["aria-busy"]}

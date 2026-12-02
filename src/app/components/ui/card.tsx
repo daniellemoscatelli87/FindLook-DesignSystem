@@ -9,8 +9,10 @@ import { DivisorDoCard } from "./divisor-do-card";
 /*
  * Card vertical (padrão) ou horizontal. Dentro de uma GradeDeCards que virou lista, o Card fica
  * horizontal sozinho; a prop orientacao fixa a orientação. Horizontal: mídia ou ícone (CardMidia) à esquerda, cabeçalho
- * e conteúdo ocupando o resto da largura e, embaixo, numa linha de largura inteira, o rodapé com o divisor do card
- * (DivisorDoCard) e as ações no canto inferior direito (card com ação: divisor e botão no canto inferior direito).
+ * e conteúdo ocupando o resto da largura e, embaixo, o rodapé com o divisor do card (DivisorDoCard, que some antes das
+ * laterais) e as ações no canto inferior direito. Com foto, a foto ocupa a altura inteira do card e o rodapé fica só na
+ * coluna do texto: o divisor nunca atravessa a foto. Com ícone, o rodapé ocupa a largura inteira.
+ * O título (CardTitle) tem no máximo duas linhas; o que passar termina em reticências.
  * No celular (abaixo de 640 px), o horizontal vira vertical. Cards dentro do card não
  * herdam a orientação.
  */
@@ -20,14 +22,17 @@ const horizontal = [
   // qualquer filho vai para a coluna do conteúdo; mídia à esquerda, rodapé embaixo
   "sm:data-[orientacao=horizontal]:*:col-start-2",
   // mídia: coluna da esquerda, ao lado do cabeçalho e do conteúdo
-  "sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:col-start-1 sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:row-span-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:row-start-1 sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:mb-0",
-  "sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:h-auto sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:w-44 lg:data-[orientacao=horizontal]:*:data-[tipo=imagem]:w-56 sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:rounded-none sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:rounded-tl-[inherit]",
-  "sm:data-[orientacao=horizontal]:*:data-[tipo=icone]:pr-0 sm:data-[orientacao=horizontal]:*:data-[tipo=icone]:pb-6",
+  "sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:col-start-1 sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:row-start-1 sm:data-[orientacao=horizontal]:*:data-[slot=card-midia]:mb-0",
+  // foto: a altura inteira do card (cabeçalho, conteúdo e rodapé), de ponta a ponta à esquerda; o divisor do rodapé
+  // fica só na coluna do texto e nunca atravessa a foto
+  "sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:row-span-3 sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:h-auto sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:min-h-40 sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:w-44 lg:data-[orientacao=horizontal]:*:data-[tipo=imagem]:w-56 sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:rounded-none sm:data-[orientacao=horizontal]:*:data-[tipo=imagem]:rounded-l-[inherit]",
+  "sm:data-[orientacao=horizontal]:*:data-[tipo=icone]:row-span-2 sm:data-[orientacao=horizontal]:*:data-[tipo=icone]:pr-0 sm:data-[orientacao=horizontal]:*:data-[tipo=icone]:pb-6",
   // cabeçalho e conteúdo: o resto da largura, com o respiro do card
   "sm:data-[orientacao=horizontal]:*:data-[slot=card-header]:col-start-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-header]:pb-6",
   "sm:data-[orientacao=horizontal]:*:data-[slot=card-content]:col-start-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-content]:pb-6",
-  // rodapé: linha de largura inteira embaixo; divisor em cima e ações no canto inferior direito
-  "sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:col-[1/-1] sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:mt-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:flex-wrap sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:justify-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:gap-x-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:border-t-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:pt-0",
+  // rodapé: embaixo, com o divisor em cima e as ações no canto inferior direito. Com foto, só na coluna do texto (a foto
+  // ocupa a altura inteira à esquerda); com ícone ou sem mídia, na largura inteira do card
+  "sm:data-[orientacao=horizontal]:not-has-[>[data-tipo=imagem]]:*:data-[slot=card-footer]:col-[1/-1] sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:self-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:mt-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:flex-wrap sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:justify-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:gap-x-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:border-t-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:pt-0",
   "sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:block sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:mb-4 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:basis-full",
 ].join(" ");
 
@@ -101,7 +106,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <h4
       data-slot="card-title"
-      className={cn("leading-none", className)}
+      className={cn("line-clamp-2 leading-snug [overflow-wrap:anywhere]", className)}
       {...props}
     />
   );

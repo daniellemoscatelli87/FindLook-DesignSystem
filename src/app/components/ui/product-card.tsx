@@ -108,12 +108,14 @@ export function ProductCard({
       {...props}
     >
       {/* Imagem: a área em preto e branco quando esgotada; o favorito fica fora dela e mantém a cor */}
-      <div className={cn("relative shrink-0", horizontal ? (compacto ? "w-28 sm:w-36" : "w-36 sm:w-48") : "w-full")}>
-        <div className={cn("flex h-full items-center justify-center bg-[var(--surface-tint,var(--muted))]", horizontal ? "min-h-full" : compacto ? "aspect-[4/3]" : "aspect-square", esgotado && "grayscale")}>
+      {/* Horizontal: a foto ocupa 2/5 da largura (1/3 no compacto), entre 7 e 12rem, na altura inteira do card; o texto fica
+          com o resto, sem sobra de espaço entre o preço e o estoque. */}
+      <div className={cn("relative shrink-0", horizontal ? (compacto ? "w-1/3 min-w-28 max-w-36" : "w-2/5 min-w-28 max-w-48") : "w-full")}>
+        <div className={cn("flex h-full items-center justify-center bg-[var(--surface-tint,var(--muted))]", horizontal ? "min-h-40" : compacto ? "aspect-[4/3]" : "aspect-square", esgotado && "grayscale")}>
           {imagem ? (
             <img src={imagem.src} alt={imagem.alt} className="h-full w-full object-cover" loading="lazy" />
           ) : (
-            <IconeModa nome={icone} size={compacto || horizontal ? 56 : 88} strokeWidth={1.5} className="text-[var(--primary-text,var(--primary))] opacity-80" titulo={nome} />
+            <IconeModa nome={icone} size={compacto ? 48 : horizontal ? 64 : 88} strokeWidth={1.5} className="text-[var(--primary-text,var(--primary))] opacity-80" titulo={nome} />
           )}
           {!horizontal && tagEstoque && <span className="absolute left-3 top-3">{tagEstoque}</span>}
           {novo && <span className="absolute bottom-3 left-3"><EtiquetaComMarcador tamanho="pequena">Novo</EtiquetaComMarcador></span>}
@@ -135,11 +137,12 @@ export function ProductCard({
 
       {/* Conteúdo */}
       <div className={cn("flex min-w-0 flex-1 flex-col", compacto ? "gap-2 p-4" : horizontal ? "gap-2 p-4 sm:p-5" : "gap-3 p-5")}>
-        <div className={cn("flex min-w-0 flex-1 flex-col", compacto || horizontal ? "gap-2" : "gap-3", esgotado && "grayscale")}>
+        <div className={cn("flex min-w-0 flex-col", !horizontal && "flex-1", compacto || horizontal ? "gap-2" : "gap-3", esgotado && "grayscale")}>
           <div>
             {horizontal && tagEstoque && <div className="mb-2">{tagEstoque}</div>}
-            {/* Nome inteiro, quebrando a linha: cortar com reticências escondia o resto num title do navegador. */}
-            <h3 className={cn("font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
+            {/* Nome em até duas linhas (regra dos títulos nos cards); o que passar termina em reticências. O nome inteiro
+                continua no texto (leitores de tela) e no title (quem usa o mouse). */}
+            <h3 title={nome} className={cn("line-clamp-2 font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
             <p className="mt-1 truncate text-body-sm text-muted-foreground">{loja}{estilo ? ` · ${estilo}` : ""}</p>
           </div>
           <div>
@@ -153,7 +156,7 @@ export function ProductCard({
               )}
             </p>
           </div>
-          <div className="mt-auto flex flex-col gap-1 text-label text-muted-foreground">
+          <div className={cn("flex flex-col gap-1 text-label text-muted-foreground", !horizontal && "mt-auto")}>
             <span className={cn("inline-flex items-center gap-1 font-semibold", esgotado ? "text-muted-foreground" : escasso ? "text-[var(--primary-text,var(--primary))]" : "text-foreground")}>
               <PackageCheck className={cn("h-3.5 w-3.5", !esgotado && !escasso && "text-[var(--success)]")} aria-hidden />
               {esgotado ? "Sem peças no momento" : estoque.texto ?? (estoque.quantidade === 1 ? "1 disponível" : `${estoque.quantidade} disponíveis`)}
@@ -163,7 +166,7 @@ export function ProductCard({
         </div>
         {/* Linha da ação (regra da ação nos cards): divisor e os botões à direita; no celular, na largura toda.
             "Marcar" (secundária) vem antes de "Ver peça" (principal), que fica na ponta direita (e em cima, no celular). */}
-        <AcoesDoCard className={horizontal ? "pt-3" : undefined}>
+        <AcoesDoCard className={horizontal ? "mt-auto pt-3" : undefined}>
           {selecao && !esgotado && (
             <button
               type="button"
@@ -181,7 +184,7 @@ export function ProductCard({
               {selecao.rotulo ?? (selecao.marcada ? "Marcada" : "Marcar")}
             </button>
           )}
-          <Button asChild size={compacto || horizontal ? "sm" : "default"} variant={esgotado ? "outline" : "default"} className={cn("whitespace-nowrap rounded-full px-5", esgotado && "border-primary text-[var(--primary-text,var(--primary))] hover:bg-accent hover:text-[var(--primary-text,var(--primary))]")}>
+          <Button asChild size={compacto || horizontal ? "sm" : "default"} variant={esgotado ? "contorno-marca" : "default"} className="whitespace-nowrap rounded-full px-5">
             <Cta {...(cta?.href ? { href: cta.href } : { type: "button", onClick: cta?.onClick })}>
               {esgotado && <Bell aria-hidden />}{!esgotado && cta?.icone}{ctaLabel}{!esgotado && !cta?.icone && <ChevronRight aria-hidden />}
             </Cta>

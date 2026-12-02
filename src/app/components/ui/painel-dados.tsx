@@ -767,7 +767,7 @@ function DivisorSuave({ className }: { className?: string }) {
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]", className)}
+      className={cn("h-px w-full bg-[linear-gradient(to_right,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]", className)}
     />
   );
 }
@@ -931,17 +931,18 @@ function LinkVerTudo({ children = "Ver tudo", href, rotulo, onClick, tom = "marc
 
 /**
  * Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o
- * que vem depois. tom="marca" (padrão, rosa claro: o estado é o foco do card) ou
+ * que vem depois. tom="marca" (padrão, o rosa mais claro do DS, --surface-tint: o estado é o foco do card) ou
  * tom="neutro" (cinza, quando o estado é só registro). No celular, o texto desce para baixo do chip.
- * No rosa claro, o texto de apoio usa --muted-foreground com 15% de --foreground (6,1:1; o cinza puro dava 4,35:1).
+ * O chip do estado é o ChipDeEstado no tom do sentido (aviso para pausa ou espera, sucesso para concluído), nunca o
+ * chip cinza sobre o rosa. No rosa claro, o texto de apoio usa --muted-foreground com 15% de --foreground.
  */
 function FaixaDeEstado({ estado, titulo, texto, complemento, tom = "marca", className, ...props }: { estado: React.ReactNode; titulo: string; texto?: React.ReactNode; /** À direita (embaixo, em telas estreitas): progresso, botão ou link. Uso: cabeçalho de uma tarefa longa. */ complemento?: React.ReactNode; tom?: "marca" | "neutro"; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "title">) {
   return (
-    <div data-slot="faixa-de-estado" data-tom={tom} className={cn("@container rounded-lg border p-4", tom === "marca" ? "border-primary/20 bg-[var(--primary-muted)]" : "border-border bg-muted/40", className)} {...props}>
+    <div data-slot="faixa-de-estado" data-tom={tom} className={cn("@container rounded-lg border p-4", tom === "marca" ? "border-primary/15 bg-[var(--surface-tint,var(--primary-suave))]" : "border-border bg-muted/40", className)} {...props}>
       <div className="flex flex-col gap-3 @3xl:flex-row @3xl:items-center @3xl:gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-3 @md:flex-row @md:items-center @md:gap-4">
           <div className="shrink-0">{estado}</div>
-          <span aria-hidden className={cn("hidden h-10 w-px shrink-0 @md:block", tom === "marca" ? "bg-primary/20" : "bg-border")} />
+          <span aria-hidden className={cn("hidden h-10 w-px shrink-0 @md:block", tom === "marca" ? "bg-primary/15" : "bg-border")} />
           <div className="min-w-0">
             <p className={`${display} text-body font-bold leading-snug text-foreground`}>{titulo}</p>
             {texto && <p className={cn("mt-1 text-body-sm leading-relaxed", tom === "marca" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{texto}</p>}

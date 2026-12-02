@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive } from "lucide-react";
+import { Check, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive, Heart } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui/card";
 import { Button } from "../../ui/button";
@@ -148,7 +148,10 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
             <li>{t("On tablets and computers, when there is room, the two buttons sit side by side, on the right, with the main one at the far end.", "No tablet e no computador, se houver espaço, os dois botões ficam lado a lado, à direita, com o principal na ponta.")}</li>
             <li>{t(`Which button: the main action is the filled pill (${corPrincipal}); the secondary is the link button. When both actions really matter, the secondary becomes the outline button.`, `Qual botão: a ação principal é a pílula preenchida (${corPrincipal}); a secundária é o botão link. Quando as duas ações importam de verdade, a secundária vira o botão de contorno.`)}</li>
             <li>{t("More than two actions: the main one stays in sight and the others go in the Actions button. If no action is the main one, only the Actions button.", "Mais de duas ações: a principal fica à vista e as outras vão para o botão Ações. Se nenhuma for a principal, só o botão Ações.")}</li>
-            <li>{t("A text link (\"Read article →\") also stays on the right and never takes the whole width.", "Um link de texto (\"Ler artigo →\") também fica à direita e nunca ocupa a largura toda.")}</li>
+            <li>{t("A text link (\"View →\") also stays on the right and never takes the whole width.", "Um link de texto (\"Visualizar →\") também fica à direita e nunca ocupa a largura toda.")}</li>
+            <li>{t("Small cards (action line up to 24rem, on any screen): buttons one below the other, centred and full width, the main one on top.", "Cards pequenos (linha da ação com até 24rem, em qualquer tela): botões um embaixo do outro, centralizados e na largura toda, o principal em cima.")}</li>
+            <li>{t("The secondary action can be an icon button (Button size=\"icon\", with an accessible name): it stays beside the main one, which takes the rest of the line, also on phones.", "A ação secundária pode ser um botão ícone (Button size=\"icon\", com nome acessível): ele fica ao lado da principal, que ocupa o resto da linha, também no celular.")}</li>
+            <li>{t("Never two link buttons in the same card: one link alone, or one link + one pill, following the hierarchy (the pill is the main action).", "Nunca dois botões link no mesmo card: um link sozinho, ou um link + uma pílula, respeitando a hierarquia (a pílula é a ação principal).")}</li>
           </ol>
         </Callout>
 
@@ -194,6 +197,15 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
             </CardExemplo>
           </ItemDaGrade>
           <ItemDaGrade>
+            <Rotulo>{t("Secondary as an icon button", "Secundária em botão ícone")}</Rotulo>
+            <CardExemplo titulo={x.uma.titulo} texto={t("A short, well-known secondary action (save, share) can be an icon button with an accessible name.", "Uma ação secundária curta e conhecida (salvar, compartilhar) pode ser um botão ícone com nome acessível.")}>
+              <AcoesDoCard>
+                <Button variant="outline" size="icon" aria-label={t("Save to favourites", "Salvar nos favoritos")}><Heart aria-hidden /></Button>
+                <Button>{x.uma.acao}</Button>
+              </AcoesDoCard>
+            </CardExemplo>
+          </ItemDaGrade>
+          <ItemDaGrade>
             <Rotulo>{t("With the Card's own footer", "Com o rodapé do próprio Card")}</Rotulo>
             <Card className="h-full gap-0 border-border">
               <CardHeader className="gap-1 pb-4">
@@ -209,7 +221,7 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
         </GradeDeCards>
 
         <div>
-          <h3 className={`${display} mb-1 text-body font-semibold text-foreground`}>{t("How it looks on a phone", "Como fica no celular")}</h3>
+          <h3 className={`${display} mb-1 text-body font-semibold text-foreground`}>{t("How it looks on a phone or in a small card", "Como fica no celular ou num card pequeno")}</h3>
           <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{t("The same cards as above, at phone width: the buttons take the whole width and the main one goes on top. With the Actions button, the main action and the three dots share the line.", "Os mesmos cards de cima, na largura do celular: os botões ocupam a largura toda e o principal fica em cima. Com o botão Ações, a ação principal e os três pontinhos dividem a linha.")}</p>
           <div className="flex flex-wrap gap-5">
             <NoCelular rotulo={t("Default pair", "Par padrão")}>
@@ -225,6 +237,14 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
                 <AcoesDoCard>
                   <Button variant="outline" size="sm">{x.importante.secundaria}</Button>
                   <Button size="sm">{x.importante.principal}</Button>
+                </AcoesDoCard>
+              </CardExemplo>
+            </NoCelular>
+            <NoCelular rotulo={t("Main + icon button", "Principal + botão ícone")}>
+              <CardExemplo titulo={x.uma.titulo} texto={x.uma.texto}>
+                <AcoesDoCard>
+                  <Button variant="outline" size="icon" aria-label={t("Save to favourites", "Salvar nos favoritos")}><Heart aria-hidden /></Button>
+                  <Button>{x.uma.acao}</Button>
                 </AcoesDoCard>
               </CardExemplo>
             </NoCelular>
@@ -262,6 +282,24 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
             </div>
             <div className="min-w-0">
               <SeloCerto certo />
+              <CardExemplo titulo={x.padrao.titulo} texto={t("One link button and one pill: the pill is the main action, at the far right.", "Um botão link e uma pílula: a pílula é a ação principal, na ponta direita.")}>
+                <AcoesDoCard>
+                  <Button variant="link" size="sm">{x.padrao.secundaria}</Button>
+                  <Button size="sm">{x.padrao.principal}</Button>
+                </AcoesDoCard>
+              </CardExemplo>
+            </div>
+            <div className="min-w-0" data-cards-ignorar data-acao-ignorar>
+              <SeloCerto certo={false} />
+              <CardExemplo titulo={x.padrao.titulo} texto={t("Two link buttons in the same card: no hierarchy, and they read as one sentence.", "Dois botões link no mesmo card: sem hierarquia, e parecem uma frase só.")}>
+                <AcoesDoCard>
+                  <Button variant="link" size="sm">{x.padrao.secundaria}</Button>
+                  <Button variant="link" size="sm">{x.padrao.principal}</Button>
+                </AcoesDoCard>
+              </CardExemplo>
+            </div>
+            <div className="min-w-0">
+              <SeloCerto certo />
               <CardExemplo titulo={x.mais.titulo} texto={t("Three or more actions: the main one and the Actions menu.", "Três ações ou mais: a principal e o menu Ações.")}>
                 <AcoesDoCard>
                   <BotaoDeAcoes opcoes={x.mais.opcoes} />
@@ -292,6 +330,7 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
                 t("Two buttons squeezed side by side on a phone.", "Dois botões espremidos lado a lado no celular."),
                 t("Two filled buttons in the same card.", "Dois botões preenchidos no mesmo card."),
                 t("A loose link alone below the button.", "Um link solto, sozinho, embaixo do botão."),
+                t("Two link buttons in the same card.", "Dois botões link no mesmo card."),
               ]}
             />
           </div>
@@ -304,6 +343,8 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
             [t("Two buttons", "Dois botões"), t("Whole width, one below the other, the main one on top", "Largura toda, um embaixo do outro, o principal em cima"), t("Side by side, on the right; the main one at the far end", "Lado a lado, à direita; o principal na ponta")],
             [t("Three or more", "Três ou mais"), t("Main action + three dots, on the same line", "Ação principal + três pontinhos, na mesma linha"), t("Main action + \"Actions ⌄\", on the right", "Ação principal + \"Ações ⌄\", à direita")],
             [t("Text link", "Link de texto"), t("On the right", "À direita"), t("On the right", "À direita")],
+            [t("Secondary as an icon button", "Secundária em botão ícone"), t("Beside the main one, which takes the rest of the line", "Ao lado da principal, que ocupa o resto da linha"), t("Beside the main one, on the right", "Ao lado da principal, à direita")],
+            [t("Small card (action line up to 24rem)", "Card pequeno (linha da ação até 24rem)"), t("Stacked, centred, full width", "Empilhados, centralizados, largura toda"), t("Stacked, centred, full width (also on large screens)", "Empilhados, centralizados, largura toda (também em telas grandes)")],
             [t("Information (time, date, price)", "Informação (tempo, data, preço)"), t("Its own line, on top, on the left", "Numa linha só dela, em cima, à esquerda"), t("On the left of the action line", "À esquerda da linha da ação")],
           ]}
         />
@@ -344,18 +385,18 @@ function usePublicacoes(marca: Marca, foto: string, alt: string) {
       destaque: { selo: "Mais recente", categoria: "Novidades da plataforma", data: "28/11/2026", titulo: "Título de exemplo: uma novidade da plataforma", resumo: "Resumo de exemplo: uma ou duas frases que contam o que mudou e por que vale a pena ler a publicação inteira.", info: "3 min de leitura", imagem: foto, alt },
       horizontal: [
         { categoria: "Moda", data: "20/11/2026", titulo: "Título de exemplo: tendências da estação", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "5 min de leitura", imagem: foto, alt },
-        { categoria: "Promoções", data: "18/11/2026", titulo: "Título de exemplo: uma promoção das lojas participantes", resumo: "Resumo curto de exemplo. Promoções reais trazem a regra e o prazo na própria publicação.", info: "Até 30/11 (exemplo)", imagem: foto, alt },
+        { categoria: "Guia de estilo", data: "18/11/2026", titulo: "Título de exemplo: como montar um look com peças de brechó", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "4 min de leitura", imagem: foto, alt },
       ],
       semFoto: [
         { categoria: "Novidades da plataforma", data: "10/11/2026", titulo: "Título de exemplo sem foto", resumo: "Sem foto, o card mostra só o texto: categoria, data, título, resumo e a linha da ação.", info: "2 min de leitura" },
-        { categoria: "Promoções", data: "08/11/2026", titulo: "Título de exemplo de aviso curto", resumo: "Bom para avisos rápidos, quando não há uma foto que ajude a contar a história.", info: "Até 10/12 (exemplo)" },
+        { categoria: "Avisos", data: "08/11/2026", titulo: "Título de exemplo de aviso curto", resumo: "Bom para avisos rápidos, quando não há uma foto que ajude a contar a história.", info: "1 min de leitura" },
       ],
       vertical: [
         { categoria: "Novidades da plataforma", data: "10/11/2026", titulo: "Título de exemplo: o que mudou no painel", resumo: "O formato vertical, com a foto em cima, para grades de 2 ou 3 colunas.", info: "2 min de leitura", imagem: foto, alt },
         { categoria: "Moda", data: "05/11/2026", titulo: "Título de exemplo com foto em cima", resumo: "O formato vertical, com a foto em cima, para grades de 3 colunas.", info: "4 min de leitura", imagem: foto, alt },
-        { categoria: "Promoções", data: "01/11/2026", titulo: "Título de exemplo de promoção", resumo: "Resumo curto de exemplo.", info: "Até 15/12 (exemplo)", imagem: foto, alt },
+        { categoria: "Guia de estilo", data: "01/11/2026", titulo: "Título de exemplo de guia", resumo: "Resumo curto de exemplo.", info: "3 min de leitura", imagem: foto, alt },
       ],
-      ler: "Ler publicação",
+      ler: "Visualizar",
     };
   }
   return {
@@ -373,7 +414,7 @@ function usePublicacoes(marca: Marca, foto: string, alt: string) {
       { categoria: t("Strategy", "Estratégia"), data: "02/08/26", titulo: t("Example article with the photo on top", "Artigo de exemplo com a foto em cima"), resumo: t("The vertical format, photo on top, for 3-column grids.", "O formato vertical, com a foto em cima, para grades de 3 colunas."), info: t("4 min read", "4 min de leitura"), imagem: foto, alt },
       { categoria: t("Experience", "Experiência"), data: "20/07/26", titulo: t("Example article 3", "Artigo de exemplo 3"), resumo: t("Short example summary.", "Resumo curto de exemplo."), info: t("3 min read", "3 min de leitura"), imagem: foto, alt },
     ],
-    ler: t("Read article", "Ler artigo"),
+    ler: t("View", "Visualizar"),
   };
 }
 
@@ -387,8 +428,8 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
       <SectionHeader
         title={t("Ready-made component: publication card", "Componente pronto: card de publicação")}
         description={marca === "fl"
-          ? "Para publicações da FindLook: novidades da plataforma, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
-          : t("For articles, insights and news (the home page \"Insights & articles\"). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (os \"Insights & artigos\" da página inicial). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
+          ? "Para publicações da FindLook: novidades da plataforma, moda, guias e avisos (promoção de produtos tem card próprio: o card de promoção). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação."
+          : t("For articles, insights and news (the home page \"Insights & articles\"). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"View →\" on the right. The whole card opens the publication. Promoting products has its own card: the promotion card.", "Para artigos, insights e notícias. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação. Promoção de produtos tem card próprio: o card de promoção.")}
       />
       <div className="space-y-6">
         <div>
@@ -421,7 +462,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
             t("A badge on the photo only for what is new (\"Most recent\").", "Selo na foto só para o que é novo (\"Mais recente\")."),
           ]}
           donts={[
-            t("\"Read article\" on the left and the reading time on the right.", "\"Ler artigo\" à esquerda e o tempo de leitura à direita."),
+            t("\"View\" on the left and the reading time on the right.", "\"Visualizar\" à esquerda e o tempo de leitura à direita."),
             t("Two links in the card (title and action) pointing to the same place.", "Dois links no card (título e ação) apontando para o mesmo lugar."),
             t("A shadow on the resting card: only border.", "Sombra no card parado: só borda."),
             t("A summary that runs past the line limit.", "Resumo que passa do limite de linhas."),
@@ -435,7 +476,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
   imagem="…" alt="…" selo="Mais recente"
   categoria="${marca === "fl" ? "Novidades da plataforma" : "Business design"}" data="${marca === "fl" ? "28/11/2026" : "01/09/2026"}"
   tempoDeLeitura="${marca === "fl" ? "3 min de leitura" : "10–12 min de leitura"}"   // ou info={…}
-  textos={{ ler: "${p.ler}" }}       // padrão: "Ler publicação"
+  textos={{ ler: "${p.ler}" }}       // padrão: "Visualizar"
   novaAba nivel={3}
 />
 ${marca === "dm" ? `// CardDeArtigo (ui/card-de-artigo.tsx) é o mesmo card, com "Ler artigo".\n` : ""}

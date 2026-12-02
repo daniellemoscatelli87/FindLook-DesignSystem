@@ -25,6 +25,102 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Cards page reorganised", pt: "Página Cards reorganizada" },
+    desc: { en: "The page now separates foundations, visual models, card types, states, behaviours and animations, with a map at the top.", pt: "A página agora separa fundamentos, modelos visuais, tipos de card, estados, comportamentos e animações, com um mapa no topo." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-mapa", icone: "documentacao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Soft divider in every card", pt: "Divisor suave em todos os cards" },
+    desc: { en: "No divider touches the sides of a card: the line fades out before the edges.", pt: "Nenhum divisor encosta nas laterais do card: a linha some antes das bordas." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). DivisorDoCard usa o DivisorSuave nos dois DS; .ds-acoes-do-card troca a borda de cima por um degradê de 1 px (--ds-divisor-cor opcional).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). DivisorDoCard usa o DivisorSuave nos dois DS; .ds-acoes-do-card troca a borda de cima por um degradê de 1 px (--ds-divisor-cor opcional)." },
+    page: "cards", anchor: "card-divisor", icone: "documentacao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Card actions: small cards, icon button and one link", pt: "Ação no card: card pequeno, botão ícone e um link só" },
+    desc: { en: "Small cards stack the buttons, centred and full width; the secondary can be an icon button; never two link buttons in a card.", pt: "Cards pequenos empilham os botões, centralizados e na largura toda; a secundária pode ser botão ícone; nunca dois botões link no card." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). Consulta de contêiner acoes-do-card (até 24rem). Button ganhou data-variant e data-size.", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). Consulta de contêiner acoes-do-card (até 24rem). Button ganhou data-variant e data-size." },
+    page: "cards", anchor: "card-acao", icone: "acao",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Pink outline button", pt: "Botão de contorno rosa" },
+    desc: { en: "A new button for the action of a brand highlight card when the area already has a filled button.", pt: "Novo botão para a ação de um card de destaque da marca quando a área já tem um botão cheio." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). Button variant=\"contorno-marca\"; PartnerCard cta.variante (\"principal\" | \"contorno-marca\" | \"secundaria\").", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). Button variant=\"contorno-marca\"; PartnerCard cta.variante (\"principal\" | \"contorno-marca\" | \"secundaria\")." },
+    page: "cards", anchor: "card-partner", icone: "botao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Horizontal card: photo on the whole height", pt: "Card horizontal: foto na altura inteira" },
+    desc: { en: "With a photo, the horizontal card keeps the photo on the whole height and the divider only in the text column.", pt: "Com foto, o card horizontal mantém a foto na altura inteira e o divisor só na coluna do texto." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-orientacao", icone: "grade",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Titles up to two lines", pt: "Títulos até duas linhas" },
+    desc: { en: "Titles and names in cards take at most two lines, then an ellipsis.", pt: "Títulos e nomes nos cards ocupam no máximo duas linhas, depois reticências." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-titulos", icone: "documentacao",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Icons in cards", pt: "Ícones nos cards" },
+    desc: { en: "When to use an icon in a card, its base, size, colour and alignment.", pt: "Quando usar ícone no card, a base, o tamanho, a cor e o alinhamento." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-icones", icone: "iconeComBase",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Publication card: View", pt: "Card de publicação: Visualizar" },
+    desc: { en: "The action of the publication card now says View.", pt: "A ação do card de publicação agora diz Visualizar." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-publicacao", icone: "documentacao",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Promotion card", pt: "Card de promoção" },
+    desc: { en: "Its own card to present one or more products for sale, with price and deadline.", pt: "Card próprio para apresentar um ou mais produtos à venda, com preço e prazo." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). CardDePromocao (ui/card-de-promocao.tsx), igual nos dois DS.", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). CardDePromocao (ui/card-de-promocao.tsx), igual nos dois DS." },
+    page: "cards", anchor: "card-promocao", icone: "produto",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Cards with charts and mini chart", pt: "Cards com gráfico e minigráfico" },
+    desc: { en: "Composition rules for charts in cards and the official mini chart (line, area, bars) with entry animation.", pt: "Regras de composição de gráficos nos cards e o minigráfico oficial (linha, área, barras) com animação de entrada." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). MiniGrafico (ui/mini-grafico.tsx); CardIndicador do DS Dani Moscatelli ganhou a prop grafico.", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). MiniGrafico (ui/mini-grafico.tsx); CardIndicador do DS Dani Moscatelli ganhou a prop grafico." },
+    page: "cards", anchor: "card-graficos", icone: "grafico",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Card skeleton", pt: "Esqueleto do card" },
+    desc: { en: "Loading placeholders with the anatomy of each card and a soft sheen.", pt: "Carregamento com a anatomia de cada card e um brilho suave." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). EsqueletoDoCard (ui/esqueleto-do-card.tsx): padrao, midia, horizontal, indicador, peca, lista.", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). EsqueletoDoCard (ui/esqueleto-do-card.tsx): padrao, midia, horizontal, indicador, peca, lista." },
+    page: "cards", anchor: "card-carregando", icone: "carregando",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Card responsiveness", pt: "Responsividade dos cards" },
+    desc: { en: "How each type and model behaves on phone, tablet and computer.", pt: "Como cada tipo e modelo se comporta no celular, no tablet e no computador." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-responsivo", icone: "celular",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Invitation card: icon at the top", pt: "Card de convite: ícone no topo" },
+    desc: { en: "In the horizontal invitation card, the icon is aligned to the top of the tag.", pt: "No card de convite horizontal, o ícone fica alinhado ao topo da etiqueta." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-partner", icone: "convite",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: { en: "Store profile card", pt: "Card de perfil da loja" },
+    desc: { en: "Anatomy, required and optional parts, variations and behaviour of the store card, now with photo and horizontal layout.", pt: "Anatomia, partes obrigatórias e opcionais, variações e comportamento do card de loja, agora com foto e versão horizontal." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). CardDeLoja ganhou foto, info e orientacao.", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026). CardDeLoja ganhou foto, info e orientacao." },
+    page: "cards", anchor: "card-perfil-loja", icone: "vitrine",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Item card: balanced horizontal layout", pt: "Card de peça: horizontal equilibrado" },
+    desc: { en: "In the horizontal item card the photo takes 2/5 of the width and the text has no extra gaps; names up to two lines.", pt: "No card de peça horizontal, a foto ocupa 2/5 da largura e o texto fica sem sobras; nomes até duas linhas." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-produto", icone: "produto",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Long task card: lighter tone and one link", pt: "Andamento de tarefa: tom mais leve e um link só" },
+    desc: { en: "The state band uses the lightest pink, the state chip has its own tone and the action line has one link and one outline pill.", pt: "A faixa de estado usa o rosa mais claro, o chip de estado tem o próprio tom e a linha da ação tem um link e uma pílula de contorno." },
+    detalhes: { en: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026).", pt: "Revisão e padronização dos cards (quadro de ajustes da dona do produto, 02/12/2026)." },
+    page: "cards", anchor: "card-andamento", icone: "kpi",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Alertas: o título diz o que aconteceu, a descrição diz o que fazer"),
     desc: pt("Toda mensagem de alerta tem um título curto em negrito (o que aconteceu) e uma descrição regular (o que fazer)."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS, sobre o alerta de erro do login do FindLook: \"Era pra ser algo como: 'Sem conexão com o servidor' - seria título em negrito. 'Confira sua internet e tente novamente' - seria a descrição. Isso deve servir de padrão para outras coisas.\" Padrão de toda mensagem de alerta: título curto, em negrito, com o que aconteceu (AlertTitle) e descrição em peso regular com o que a pessoa pode fazer (AlertDescription). Nova seção \"Mensagem: título e descrição\" em Feedback › Alertas (no menu, \"Mensagem do alerta\"); a antiga \"Alerta só com descrição\" vira \"Exceções: só título, só descrição\" (só o título quando não há nada a fazer; só a descrição para nota de apoio). Exemplos dos DS separados em título e descrição. O Alert centraliza o título na altura do ícone quando não há descrição; a API não muda. EtapaDoCadastro ganha tituloDoErro (com ele, erro vira a descrição)."),

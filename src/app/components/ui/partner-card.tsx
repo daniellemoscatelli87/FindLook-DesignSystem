@@ -29,7 +29,12 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   title: string;
   description?: React.ReactNode;
   /** Ação principal. */
-  cta: { label: string; href?: string; onClick?: () => void };
+  /**
+   * Ação principal. `variante`: "principal" (pílula cheia, padrão); "contorno-marca" (contorno rosa: a ação continua com a
+   * cor da marca quando já há outro botão cheio na mesma área, como no mapa); "secundaria" (contorno cinza do DS, para
+   * uma ação neutra).
+   */
+  cta: { label: string; href?: string; onClick?: () => void; variante?: "principal" | "contorno-marca" | "secundaria" };
   /** Link secundário discreto. */
   secondary?: { label: string; href?: string; onClick?: () => void };
   /** Ícone, símbolo ou imagem (ocupa a área visual). */
@@ -63,7 +68,8 @@ export function PartnerCard({
         surface === "tint" && "border-primary/15 bg-[var(--surface-tint,var(--primary-muted))] text-foreground",
         dark && "border-white/10 bg-[var(--graphite-950)] text-white shadow-[var(--shadow-md)]",
         pad[size],
-        horizontal ? "flex flex-col gap-6 sm:flex-row sm:items-center" : "flex flex-col gap-5",
+        // horizontal: o ícone fica alinhado ao topo da etiqueta (início do conteúdo), nunca centralizado na altura
+        horizontal ? "flex flex-col gap-6 sm:flex-row sm:items-start" : "flex flex-col gap-5",
         className,
       )}
       {...props}
@@ -94,13 +100,13 @@ export function PartnerCard({
             ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
             toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
         <div className={cn("mt-auto", size === "p" ? "pt-4" : "pt-6")}>
-          <AcoesDoCard className={dark ? "border-white/10" : undefined}>
+          <AcoesDoCard className={dark ? "[--ds-divisor-cor:rgb(255_255_255/0.16)]" : undefined}>
             {secondary && (
               <Button asChild={!!secondary.href} variant="link" size={tamanhoDoBotao[size]} onClick={secondary.href ? undefined : secondary.onClick} type={secondary.href ? undefined : "button"} className={dark ? "text-white/85 hover:text-white" : undefined}>
                 {secondary.href ? <a href={secondary.href}>{secondary.label}</a> : secondary.label}
               </Button>
             )}
-            <Button asChild={!!cta.href} size={tamanhoDoBotao[size]} onClick={cta.href ? undefined : cta.onClick} type={cta.href ? undefined : "button"} className={cn("group", dark && "focus-visible:ring-offset-[var(--graphite-950)]")}>
+            <Button asChild={!!cta.href} variant={cta.variante === "contorno-marca" ? "contorno-marca" : cta.variante === "secundaria" ? "secondary" : "default"} size={tamanhoDoBotao[size]} onClick={cta.href ? undefined : cta.onClick} type={cta.href ? undefined : "button"} className={cn("group", dark && "focus-visible:ring-offset-[var(--graphite-950)]")}>
               {cta.href ? (
                 <a href={cta.href}>{cta.label}<ArrowRight className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /></a>
               ) : (

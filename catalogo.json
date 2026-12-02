@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 173,
-    "componentesExportados": 549,
+    "arquivosDeComponentes": 176,
+    "componentesExportados": 552,
     "templatesEPadroesSoEmDemonstracao": 108,
-    "secoesComMarcacaoAMao": 53,
+    "secoesComMarcacaoAMao": 56,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 340,
-    "propostas": 74
+    "ancoras": 351,
+    "propostas": 79
   },
   "componentes": [
     {
@@ -188,6 +188,42 @@
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
           "linha": 135,
           "uso": "direto",
+          "exports": [
+            "AcoesDoCard"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
+          "uso": "direto",
+          "exports": [
+            "AcoesDoCard"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "AcoesDoCard"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-andamento",
+          "titulo": "Andamento de tarefa",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 752,
+          "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
           ]
@@ -829,7 +865,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -994,7 +1030,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
+          "linha": 1431,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1013,12 +1049,24 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Badge"
+          ]
+        },
+        {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495,
+          "linha": 498,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1193,7 +1241,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 427,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1590,7 +1638,7 @@
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 115,
+          "linha": 123,
           "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
@@ -1598,7 +1646,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 133,
+          "linha": 141,
           "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
@@ -1623,6 +1671,7 @@
           "secondary",
           "outline",
           "suave",
+          "contorno-marca",
           "ghost",
           "link"
         ],
@@ -1751,31 +1800,7 @@
           "ancora": "card-anatomy",
           "titulo": "Anatomia do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 610,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-orientacao",
-          "titulo": "Vertical e horizontal",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 738,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mesma-altura",
-          "titulo": "Mesma altura ou um por linha",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
+          "linha": 612,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1787,7 +1812,7 @@
           "ancora": "card-actions",
           "titulo": "Botões em cards",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 907,
+          "linha": 663,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1799,43 +1824,7 @@
           "ancora": "card-ia",
           "titulo": "Arquitetura de informação",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-states",
-          "titulo": "Estados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-produto",
-          "titulo": "Card de peça",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253,
+          "linha": 734,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1847,7 +1836,67 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-variants",
+          "titulo": "Foto e botão",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1074,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-produto",
+          "titulo": "Card de peça",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1172,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-states",
+          "titulo": "Estados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1325,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-orientacao",
+          "titulo": "Vertical e horizontal",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1394,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1431,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1860,6 +1909,54 @@
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
           "linha": 135,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-titulos",
+          "titulo": "Títulos: até duas linhas",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 140,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2288,22 +2385,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-fundos",
-          "titulo": "Por fundo",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
           "ancora": "card-andamento",
           "titulo": "Andamento de tarefa",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 996,
+          "linha": 752,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2312,10 +2397,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-dica",
-          "titulo": "Card de dica",
+          "ancora": "card-fundos",
+          "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1341,
+          "linha": 822,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2327,7 +2412,31 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-partner",
+          "titulo": "Card de convite ao parceiro",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1130,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-dica",
+          "titulo": "Card de dica",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1260,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3652,13 +3761,13 @@
     {
       "arquivo": "src/app/components/ui/card.tsx",
       "nome": "card",
-      "quandoUsar": "Card vertical (padrão) ou horizontal. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho; a prop orientacao fixa a orientação. Horizontal: mídia ou ícone (CardMidia) à esquerda, cabeçalho e conteúdo ocupando o resto da largura e, embaixo, numa linha de largura inteira, o rodapé com o divisor do card (DivisorDoCard) e as ações no canto inferior direito (card com ação: divisor e botão no canto …",
+      "quandoUsar": "Card vertical (padrão) ou horizontal. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho; a prop orientacao fixa a orientação. Horizontal: mídia ou ícone (CardMidia) à esquerda, cabeçalho e conteúdo ocupando o resto da largura e, embaixo, o rodapé com o divisor do card (DivisorDoCard, que some antes das laterais) e as ações no canto inferior direito.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Card",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 40,
           "descricao": "forwardRef: o card pode ser o filho de um Radix com asChild (HoverCardTrigger, CollapsibleTrigger).",
           "props": [
             "className",
@@ -3670,7 +3779,7 @@
         {
           "nome": "CardMidia",
           "tipo": "componente",
-          "linha": 69,
+          "linha": 74,
           "descricao": "",
           "props": [
             "className",
@@ -3682,7 +3791,7 @@
         {
           "nome": "CardHeader",
           "tipo": "componente",
-          "linha": 87,
+          "linha": 92,
           "descricao": "",
           "props": [
             "className"
@@ -3692,7 +3801,7 @@
         {
           "nome": "CardTitle",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 105,
           "descricao": "",
           "props": [
             "className"
@@ -3702,7 +3811,7 @@
         {
           "nome": "CardDescription",
           "tipo": "componente",
-          "linha": 110,
+          "linha": 115,
           "descricao": "",
           "props": [
             "className"
@@ -3712,7 +3821,7 @@
         {
           "nome": "CardAction",
           "tipo": "componente",
-          "linha": 120,
+          "linha": 125,
           "descricao": "",
           "props": [
             "className"
@@ -3722,7 +3831,7 @@
         {
           "nome": "CardContent",
           "tipo": "componente",
-          "linha": 133,
+          "linha": 138,
           "descricao": "",
           "props": [
             "className"
@@ -3732,7 +3841,7 @@
         {
           "nome": "CardFooter",
           "tipo": "componente",
-          "linha": 149,
+          "linha": 154,
           "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).",
           "props": [
             "className",
@@ -3750,19 +3859,7 @@
           "ancora": "card-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 587,
-          "uso": "direto",
-          "exports": [
-            "Card"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-solido",
-          "titulo": "Card sólido",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 608,
+          "linha": 592,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3774,7 +3871,7 @@
           "ancora": "card-anatomy",
           "titulo": "Anatomia do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 610,
+          "linha": 612,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -3789,69 +3886,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-fundos",
-          "titulo": "Por fundo",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655,
-          "uso": "direto",
-          "exports": [
-            "Card"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-layout",
-          "titulo": "Borda, sombra e raio",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670,
-          "uso": "direto",
-          "exports": [
-            "Card"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-orientacao",
-          "titulo": "Vertical e horizontal",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 738,
-          "uso": "direto",
-          "exports": [
-            "Card",
-            "CardMidia",
-            "CardHeader",
-            "CardTitle",
-            "CardDescription",
-            "CardFooter"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mesma-altura",
-          "titulo": "Mesma altura ou um por linha",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
-          "uso": "direto",
-          "exports": [
-            "Card",
-            "CardMidia",
-            "CardHeader",
-            "CardTitle",
-            "CardDescription",
-            "CardContent",
-            "CardFooter"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
           "ancora": "card-actions",
           "titulo": "Botões em cards",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 907,
+          "linha": 663,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -3869,7 +3907,7 @@
           "ancora": "card-ia",
           "titulo": "Arquitetura de informação",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978,
+          "linha": 734,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -3884,55 +3922,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-states",
-          "titulo": "Estados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
-          "uso": "direto",
-          "exports": [
-            "Card",
-            "CardHeader",
-            "CardTitle",
-            "CardDescription",
-            "CardFooter"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-animacao",
-          "titulo": "Animação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1100,
-          "uso": "direto",
-          "exports": [
-            "Card"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139,
-          "uso": "direto",
-          "exports": [
-            "Card",
-            "CardHeader",
-            "CardTitle",
-            "CardDescription",
-            "CardContent",
-            "CardFooter"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
           "ancora": "card-nested",
           "titulo": "Cards aninhados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1184,
+          "linha": 786,
           "uso": "direto",
           "exports": [
             "Card",
@@ -3943,10 +3936,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-produto",
-          "titulo": "Card de peça",
+          "ancora": "card-solido",
+          "titulo": "Card sólido",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253,
+          "linha": 820,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3955,10 +3948,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-plano",
-          "titulo": "Card de plano",
+          "ancora": "card-fundos",
+          "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1320,
+          "linha": 822,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3967,22 +3960,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-dica",
-          "titulo": "Card de dica",
+          "ancora": "card-layout",
+          "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1341,
-          "uso": "direto",
-          "exports": [
-            "Card"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mostrar-mais",
-          "titulo": "Card com Mostrar mais",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 837,
           "uso": "direto",
           "exports": [
             "Card"
@@ -3994,7 +3975,7 @@
           "ancora": "card-vidro",
           "titulo": "Card de vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1405,
+          "linha": 905,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4006,7 +3987,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512,
+          "linha": 1012,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4015,10 +3996,139 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
+          "ancora": "card-parte-tipos",
+          "titulo": "Tipos de card",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1072,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-variants",
+          "titulo": "Foto e botão",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1074,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardAction",
+            "CardContent",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-produto",
+          "titulo": "Card de peça",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1172,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-plano",
+          "titulo": "Card de plano",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1239,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-dica",
+          "titulo": "Card de dica",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1260,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mostrar-mais",
+          "titulo": "Card com Mostrar mais",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1274,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-states",
+          "titulo": "Estados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1325,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-orientacao",
+          "titulo": "Vertical e horizontal",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1394,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardMidia",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1431,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardMidia",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardContent",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574,
+          "linha": 1597,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4030,7 +4140,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1665,
+          "linha": 1687,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4042,7 +4152,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1679,
+          "linha": 1701,
           "uso": "direto",
           "exports": [
             "Card"
@@ -4062,6 +4172,97 @@
             "CardTitle",
             "CardDescription",
             "CardContent",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mapa",
+          "titulo": "Como esta página se organiza",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 58,
+          "uso": "direto",
+          "exports": [
+            "Card"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardContent",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-titulos",
+          "titulo": "Títulos: até duas linhas",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 140,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-icones",
+          "titulo": "Ícones nos cards",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 192,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardMidia"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
+            "CardContent",
+            "CardFooter"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
+          "uso": "direto",
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardTitle",
+            "CardDescription",
             "CardFooter"
           ]
         },
@@ -4597,9 +4798,79 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/card-de-promocao.tsx",
+      "nome": "card-de-promocao",
+      "quandoUsar": "CardDePromocao (a apresentação comercial de um ou mais produtos): Categoria própria, separada do card de publicação: a publicação conta uma novidade e leva a um texto; a promoção mostra o que está à venda, o preço e o prazo, e leva à compra ou à lista de produtos. A anatomia, de cima para baixo:",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CardDePromocao",
+          "tipo": "componente",
+          "linha": 99,
+          "descricao": "",
+          "props": [
+            "titulo",
+            "produtos",
+            "acao",
+            "secundaria",
+            "selo",
+            "prazo",
+            "descricao",
+            "formatarPreco",
+            "nivel",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CardDePromocaoProps",
+        "ProdutoDaPromocao"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-promocao",
+          "titulo": "Card de promoção",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 290,
+          "uso": "direto",
+          "exports": [
+            "CardDePromocao"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-titulos",
+          "titulo": "Títulos: até duas linhas",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 140,
+          "uso": "direto",
+          "exports": [
+            "CardDePromocao"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
+          "uso": "direto",
+          "exports": [
+            "CardDePromocao"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/card-de-publicacao.tsx",
       "nome": "card-de-publicacao",
-      "quandoUsar": "CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS",
+      "quandoUsar": "CardDePublicacao (artigo, novidade, notícia) — o card de publicação do DS. Promoção de produtos tem card próprio: CardDePromocao (ui/card-de-promocao.tsx).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4647,7 +4918,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 427,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -4822,12 +5093,15 @@
         {
           "nome": "CardDeLoja",
           "tipo": "componente",
-          "linha": 40,
+          "linha": 64,
           "descricao": "",
           "props": [
             "nome",
             "estilo",
             "bairro",
+            "foto",
+            "info",
+            "orientacao",
             "exemplo",
             "rotuloExemplo",
             "acao",
@@ -4839,7 +5113,7 @@
         {
           "nome": "ItemDeLoja",
           "tipo": "componente",
-          "linha": 89,
+          "linha": 128,
           "descricao": "",
           "props": [
             "nome",
@@ -4866,6 +5140,18 @@
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 153,
+          "uso": "direto",
+          "exports": [
+            "CardDeLoja"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-perfil-loja",
+          "titulo": "Card de perfil da loja",
+          "arquivo": "src/app/components/showcase/shared/CardDePerfilDaLojaDocs.tsx",
+          "linha": 26,
           "uso": "direto",
           "exports": [
             "CardDeLoja"
@@ -5370,7 +5656,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495,
+          "linha": 498,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5485,6 +5771,18 @@
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 121,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-andamento",
+          "titulo": "Andamento de tarefa",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 752,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6142,7 +6440,7 @@
           "ancora": "card-vidro",
           "titulo": "Card de vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1405,
+          "linha": 905,
           "uso": "direto",
           "exports": [
             "AA"
@@ -6154,7 +6452,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407,
+          "linha": 907,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6167,7 +6465,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445,
+          "linha": 945,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6180,7 +6478,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AA",
@@ -6728,7 +7026,7 @@
           "ancora": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 214,
+          "linha": 217,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -6764,13 +7062,13 @@
     {
       "arquivo": "src/app/components/ui/divisor-do-card.tsx",
       "nome": "divisor-do-card",
-      "quandoUsar": "Divisor do rodapé do card: o mesmo divisor que separa o cabeçalho do conteúdo nos cards do painel (DivisorSuave, que some nas laterais). O Card horizontal mostra este divisor acima das ações (card com ação: divisor e botão no canto inferior direito). Cada design system aponta para o próprio divisor.",
+      "quandoUsar": "Divisor do rodapé do card: o mesmo divisor que separa o cabeçalho do conteúdo nos cards do painel (DivisorSuave, que some antes de chegar às laterais: nenhum divisor encosta nas bordas do card). O Card horizontal mostra este divisor acima das ações (card com ação: divisor e botão no canto inferior direito). Cada design system aponta para o próprio divisor.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "DivisorDoCard",
           "tipo": "componente",
-          "linha": 10,
+          "linha": 11,
           "descricao": "",
           "props": [
             "className"
@@ -6835,7 +7133,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407,
+          "linha": 907,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6847,7 +7145,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445,
+          "linha": 945,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6859,7 +7157,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -6871,7 +7169,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DoodleTexture"
@@ -7328,6 +7626,59 @@
           "uso": "direto",
           "exports": [
             "EscolhaOrdenada"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/esqueleto-do-card.tsx",
+      "nome": "esqueleto-do-card",
+      "quandoUsar": "EsqueletoDoCard (o card enquanto o conteúdo carrega): O lugar de cada parte do card, desenhado antes do conteúdo chegar: a pessoa já vê a forma do que vai aparecer e a tela não pula quando os dados chegam. Cada modelo repete a anatomia de um tipo de card do DS:",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "EsqueletoDoCard",
+          "tipo": "componente",
+          "linha": 61,
+          "descricao": "",
+          "props": [
+            "modelo",
+            "linhas",
+            "comAcao",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "EsqueletoDoCardProps",
+        "ModeloDoEsqueleto"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-states",
+          "titulo": "Estados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1325,
+          "uso": "direto",
+          "exports": [
+            "EsqueletoDoCard"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
+          "uso": "direto",
+          "exports": [
+            "EsqueletoDoCard"
           ]
         }
       ]
@@ -7905,7 +8256,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253,
+          "linha": 1172,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -8172,7 +8523,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
           "uso": "direto",
           "exports": [
             "GlassCard",
@@ -8185,7 +8536,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512,
+          "linha": 1012,
           "uso": "direto",
           "exports": [
             "GlassCard"
@@ -8197,7 +8548,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574,
+          "linha": 1597,
           "uso": "direto",
           "exports": [
             "GlassCard"
@@ -8221,7 +8572,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407,
+          "linha": 907,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8234,7 +8585,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445,
+          "linha": 945,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8247,7 +8598,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -8457,7 +8808,44 @@
           "ancora": "card-anatomy",
           "titulo": "Anatomia do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 610,
+          "linha": 612,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-actions",
+          "titulo": "Botões em cards",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 663,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-ia",
+          "titulo": "Arquitetura de informação",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 734,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-nested",
+          "titulo": "Cards aninhados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 786,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8469,7 +8857,7 @@
           "ancora": "card-fundos",
           "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655,
+          "linha": 822,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8482,145 +8870,7 @@
           "ancora": "card-layout",
           "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-orientacao",
-          "titulo": "Vertical e horizontal",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 738,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mesma-altura",
-          "titulo": "Mesma altura ou um por linha",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
-          "uso": "direto",
-          "exports": [
-            "LIMITE_DE_DIFERENCA",
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-actions",
-          "titulo": "Botões em cards",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 907,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-ia",
-          "titulo": "Arquitetura de informação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-states",
-          "titulo": "Estados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-nested",
-          "titulo": "Cards aninhados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1184,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-partner",
-          "titulo": "Card de convite ao parceiro",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1218,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-produto",
-          "titulo": "Card de peça",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-plano",
-          "titulo": "Card de plano",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1320,
-          "uso": "direto",
-          "exports": [
-            "GradeDeCards",
-            "ItemDaGrade"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mostrar-mais",
-          "titulo": "Card com Mostrar mais",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 837,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8632,7 +8882,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407,
+          "linha": 907,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8645,7 +8895,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445,
+          "linha": 945,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -8658,7 +8908,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8670,9 +8920,111 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512,
+          "linha": 1012,
           "uso": "direto",
           "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-variants",
+          "titulo": "Foto e botão",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1074,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-partner",
+          "titulo": "Card de convite ao parceiro",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1130,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-produto",
+          "titulo": "Card de peça",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1172,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-plano",
+          "titulo": "Card de plano",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1239,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mostrar-mais",
+          "titulo": "Card com Mostrar mais",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1274,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-states",
+          "titulo": "Estados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1325,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-orientacao",
+          "titulo": "Vertical e horizontal",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1394,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1431,
+          "uso": "direto",
+          "exports": [
+            "LIMITE_DE_DIFERENCA",
             "GradeDeCards"
           ]
         },
@@ -8682,7 +9034,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574,
+          "linha": 1597,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8707,7 +9059,83 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 427,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-perfil-loja",
+          "titulo": "Card de perfil da loja",
+          "arquivo": "src/app/components/showcase/shared/CardDePerfilDaLojaDocs.tsx",
+          "linha": 26,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-titulos",
+          "titulo": "Títulos: até duas linhas",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 140,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-icones",
+          "titulo": "Ícones nos cards",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 192,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-promocao",
+          "titulo": "Card de promoção",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 290,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards",
+            "ItemDaGrade"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -8805,7 +9233,7 @@
           "ancora": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 320,
+          "linha": 323,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9197,7 +9625,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9209,7 +9637,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1665,
+          "linha": 1687,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9317,7 +9745,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495,
+          "linha": 498,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10372,7 +10800,7 @@
           "ancora": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 320,
+          "linha": 323,
           "uso": "direto",
           "exports": [
             "Rosca",
@@ -11564,6 +11992,19 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "GraficoDeRosca",
+            "BarrasOrdenadas"
+          ]
+        },
+        {
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
           "ancora": "graficos-cores",
@@ -12676,7 +13117,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
+          "linha": 1431,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -12864,7 +13305,7 @@
           "ancora": "card-layout",
           "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670,
+          "linha": 837,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -12876,7 +13317,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495,
+          "linha": 498,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -13525,7 +13966,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512,
+          "linha": 1012,
           "uso": "direto",
           "exports": [
             "LuzesDifusas"
@@ -14117,6 +14558,72 @@
       "tipos": [],
       "variantes": {},
       "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/mini-grafico.tsx",
+      "nome": "mini-grafico",
+      "quandoUsar": "MiniGrafico (o gráfico pequeno de dentro de um card): O minigráfico oficial do DS para cards de indicador (CardIndicador, prop grafico) e cards de resumo: mostra só a forma da série (subiu, caiu, ficou parada), sem eixos, sem grade e sem números. O número que importa já está escrito no card; o minigráfico nunca é a única forma de ler o dado.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "MiniGrafico",
+          "tipo": "componente",
+          "linha": 41,
+          "descricao": "",
+          "props": [
+            "valores",
+            "tipo",
+            "tom",
+            "rotulo",
+            "pontoFinal",
+            "animar",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "MiniGraficoProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "MiniGrafico"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
+          "uso": "direto",
+          "exports": [
+            "MiniGrafico"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-ia",
+          "titulo": "Arquitetura de informação",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 734,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MiniGrafico"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/miniatura-do-painel.tsx",
@@ -15298,7 +15805,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 938,
+          "linha": 939,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -15313,7 +15820,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 957,
+          "linha": 958,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -15326,7 +15833,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 977,
+          "linha": 978,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -15337,7 +15844,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1025,
+          "linha": 1026,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -15355,7 +15862,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1073,
+          "linha": 1074,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -15383,7 +15890,7 @@
           "ancora": "faixa-beneficios",
           "titulo": "Faixa de benefícios",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1380,
+          "linha": 1299,
           "uso": "direto",
           "exports": [
             "FaixaDeBeneficios"
@@ -15395,7 +15902,7 @@
           "ancora": "grafico-desempenho",
           "titulo": "Gráfico de desempenho",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 308,
+          "linha": 311,
           "uso": "direto",
           "exports": [
             "GraficoDeDesempenho"
@@ -15455,7 +15962,7 @@
           "ancora": "card-layout",
           "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670,
+          "linha": 837,
           "uso": "direto",
           "exports": [
             "DivisorSuave"
@@ -15467,11 +15974,60 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1274,
           "uso": "direto",
           "exports": [
             "CardDoPainel",
             "ConteudoRecolhivel"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
+          "uso": "direto",
+          "exports": [
+            "DivisorSuave"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-icones",
+          "titulo": "Ícones nos cards",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 192,
+          "uso": "direto",
+          "exports": [
+            "IconeComBase"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "IconeComBase",
+            "CardIndicador"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452,
+          "uso": "direto",
+          "exports": [
+            "CardIndicador"
           ]
         },
         {
@@ -15480,7 +16036,7 @@
           "ancora": "grafico-anel",
           "titulo": "Gráfico de anel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 372,
+          "linha": 375,
           "uso": "direto",
           "exports": [
             "ItemDeChecklist",
@@ -15597,7 +16153,7 @@
           "ancora": "card-ia",
           "titulo": "Arquitetura de informação",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978,
+          "linha": 734,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardIndicador"
@@ -15609,7 +16165,7 @@
           "ancora": "card-uso",
           "titulo": "Uso com limite",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 992,
+          "linha": 748,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PainelDeUso",
@@ -15622,11 +16178,10 @@
           "ancora": "card-andamento",
           "titulo": "Andamento de tarefa",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 996,
+          "linha": 752,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDoPainel",
-            "LinkVerTudo",
             "FaixaDeEstado",
             "ProgressoRotulado",
             "ResumoEmLinha"
@@ -15638,7 +16193,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1341,
+          "linha": 1260,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CarrosselDeDicas",
@@ -15820,7 +16375,7 @@
           "ancora": "tabela-produtos",
           "titulo": "Tabela de produtos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 507,
+          "linha": 510,
           "uso": "direto",
           "exports": [
             "TabelaDeProdutos"
@@ -16145,7 +16700,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1320,
+          "linha": 1239,
           "uso": "direto",
           "exports": [
             "CardDePlano"
@@ -16322,7 +16877,7 @@
         {
           "nome": "PartnerCard",
           "tipo": "componente",
-          "linha": 51,
+          "linha": 56,
           "descricao": "",
           "props": [
             "orientation",
@@ -16350,7 +16905,7 @@
           "ancora": "card-ia",
           "titulo": "Arquitetura de informação",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978,
+          "linha": 734,
           "uso": "direto",
           "exports": [
             "PartnerCard"
@@ -16362,7 +16917,7 @@
           "ancora": "card-partner",
           "titulo": "Card de convite ao parceiro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1218,
+          "linha": 1130,
           "uso": "direto",
           "exports": [
             "PartnerCard"
@@ -16679,7 +17234,7 @@
           "ancora": "card-produto",
           "titulo": "Card de peça",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253,
+          "linha": 1172,
           "uso": "direto",
           "exports": [
             "ProductCard"
@@ -17368,6 +17923,18 @@
           ]
         },
         {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363,
+          "uso": "direto",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
           "pagina": "data",
           "paginaRotulo": "Exibição de dados",
           "ancora": "grade-de-miniaturas",
@@ -17514,22 +18081,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-animacao",
-          "titulo": "Animação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1100,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "SegmentedControl"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17747,7 +18302,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
+          "linha": 1325,
           "uso": "direto",
           "exports": [
             "Select"
@@ -17759,7 +18314,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -18187,28 +18742,28 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
+          "ancora": "card-states",
+          "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139,
+          "linha": 1325,
           "uso": "direto",
           "exports": [
-            "shinePresets",
-            "ShineBorder",
-            "BrilhoDeSelecionado"
+            "BrilhoDeSelecionado",
+            "molduraDoSelecionavel"
           ]
         },
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-states",
-          "titulo": "Estados",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
+          "linha": 1431,
           "uso": "direto",
           "exports": [
-            "BrilhoDeSelecionado",
-            "molduraDoSelecionavel"
+            "shinePresets",
+            "ShineBorder",
+            "BrilhoDeSelecionado"
           ]
         }
       ]
@@ -18657,18 +19212,6 @@
           ]
         },
         {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-states",
-          "titulo": "Estados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030,
-          "uso": "direto",
-          "exports": [
-            "Skeleton"
-          ]
-        },
-        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": null,
@@ -18712,7 +19255,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
@@ -19018,7 +19561,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
+          "linha": 1431,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -20546,7 +21089,7 @@
           "ancora": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512,
+          "linha": 1012,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20558,7 +21101,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1679,
+          "linha": 1701,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20570,7 +21113,7 @@
           "ancora": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 513,
+          "linha": 516,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -20986,7 +21529,7 @@
           "ancora": "card-layout",
           "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670,
+          "linha": 837,
           "uso": "direto",
           "exports": [
             "cn"
@@ -21022,19 +21565,7 @@
           "ancora": "card-fundos",
           "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "cn"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-mesma-altura",
-          "titulo": "Mesma altura ou um por linha",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775,
+          "linha": 822,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21046,7 +21577,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407,
+          "linha": 907,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21058,7 +21589,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445,
+          "linha": 945,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21070,7 +21601,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470,
+          "linha": 970,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21082,7 +21613,19 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568,
+          "linha": 1068,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1431,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21095,6 +21638,18 @@
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
           "linha": 135,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21858,6 +22413,20 @@
       "elementosFeitosAMao": 3
     },
     {
+      "nome": "CanvasRevealCard",
+      "tipo": "demonstração de conceito",
+      "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
+      "linha": 498,
+      "descricao": "Cards com revelação em canvas (usado na página Cards › Animação).",
+      "pagina": "backgrounds",
+      "paginaRotulo": "Fundos",
+      "onde": [],
+      "usaComponentes": [
+        "SegmentedControl"
+      ],
+      "elementosFeitosAMao": 4
+    },
+    {
       "nome": "BigBangCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
@@ -22093,6 +22662,18 @@
         "DicaDeAvatar"
       ],
       "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "WobbleCardConteudo",
+      "tipo": "demonstração de conceito",
+      "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
+      "linha": 1892,
+      "descricao": "Card com wobble: demonstração com controles (usada na página Cards).",
+      "pagina": "motion",
+      "paginaRotulo": "Movimento",
+      "onde": [],
+      "usaComponentes": [],
+      "elementosFeitosAMao": 5
     },
     {
       "nome": "MolduraDoPainel",
@@ -22649,33 +23230,10 @@
       "elementosFeitosAMao": 3
     },
     {
-      "nome": "CanvasRevealCard",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 498,
-      "descricao": "Cards com revelação em canvas (usado na página Cards › Animação).",
-      "pagina": "cards",
-      "paginaRotulo": "Cards",
-      "onde": [
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-animacao",
-          "titulo": "Animação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1100
-        }
-      ],
-      "usaComponentes": [
-        "SegmentedControl"
-      ],
-      "elementosFeitosAMao": 4
-    },
-    {
       "nome": "EscolhaEmLista",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 52,
+      "linha": 54,
       "descricao": "Escolha com mais de 3 opções nas demonstrações: rótulo em cima e a lista de seleção do DS (Select).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22686,7 +23244,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568
+          "linha": 1068
         }
       ],
       "usaComponentes": [
@@ -22702,7 +23260,7 @@
       "nome": "CenaDoVidro",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 139,
+      "linha": 141,
       "descricao": "Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene).",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22713,7 +23271,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407
+          "linha": 907
         },
         {
           "pagina": "cards",
@@ -22721,7 +23279,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445
+          "linha": 945
         },
         {
           "pagina": "cards",
@@ -22729,7 +23287,7 @@
           "ancora": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470
+          "linha": 970
         },
         {
           "pagina": "cards",
@@ -22737,7 +23295,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568
+          "linha": 1068
         }
       ],
       "usaComponentes": [
@@ -22750,7 +23308,7 @@
       "nome": "GlassTestCard",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 201,
+      "linha": 203,
       "descricao": "Card de teste: título e subtítulo reais sobre o vidro, com avaliação de contraste (WCAG AA) e alerta dentro do card quando a configuração compromete a acessibilidade.",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22761,7 +23319,7 @@
           "ancora": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407
+          "linha": 907
         },
         {
           "pagina": "cards",
@@ -22769,7 +23327,7 @@
           "ancora": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445
+          "linha": 945
         },
         {
           "pagina": "cards",
@@ -22777,7 +23335,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568
+          "linha": 1068
         }
       ],
       "usaComponentes": [
@@ -22789,7 +23347,7 @@
       "nome": "GlassFinishPicker",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 239,
+      "linha": 241,
       "descricao": "",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22800,7 +23358,7 @@
           "ancora": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568
+          "linha": 1068
         }
       ],
       "usaComponentes": [
@@ -22823,7 +23381,7 @@
       "nome": "DemoCarrosselDeDicas",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 348,
+      "linha": 350,
       "descricao": "",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22834,7 +23392,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1341
+          "linha": 1260
         }
       ],
       "usaComponentes": [
@@ -22848,7 +23406,7 @@
       "nome": "CardPorFundo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 391,
+      "linha": 393,
       "descricao": "",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22859,7 +23417,7 @@
           "ancora": "card-fundos",
           "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655
+          "linha": 822
         }
       ],
       "usaComponentes": [
@@ -22872,7 +23430,7 @@
       "nome": "DemoMesmaAltura",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 416,
+      "linha": 418,
       "descricao": "Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha.",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22883,7 +23441,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775
+          "linha": 1431
         }
       ],
       "usaComponentes": [
@@ -22906,7 +23464,7 @@
       "nome": "CardDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 488,
+      "linha": 490,
       "descricao": "Card pequeno dos exemplos certo e errado.",
       "pagina": "cards",
       "paginaRotulo": "Cards",
@@ -22917,7 +23475,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775
+          "linha": 1431
         }
       ],
       "usaComponentes": [
@@ -22931,55 +23489,6 @@
       "elementosFeitosAMao": 1
     },
     {
-      "nome": "AndamentoDeTarefa",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 648,
-      "descricao": "Andamento de uma tarefa longa (FaixaDeEstado + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo.",
-      "pagina": "cards",
-      "paginaRotulo": "Cards",
-      "onde": [
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-andamento",
-          "titulo": "Andamento de tarefa",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 996
-        }
-      ],
-      "usaComponentes": [
-        "Button",
-        "CardDoPainel",
-        "FaixaDeEstado",
-        "LinkVerTudo",
-        "ProgressoRotulado",
-        "ResumoEmLinha"
-      ],
-      "elementosFeitosAMao": 3
-    },
-    {
-      "nome": "WobbleCardConteudo",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
-      "linha": 1892,
-      "descricao": "Card com wobble: demonstração com controles (usada na página Cards).",
-      "pagina": "cards",
-      "paginaRotulo": "Cards",
-      "onde": [
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-animacao",
-          "titulo": "Animação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1100
-        }
-      ],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 5
-    },
-    {
       "nome": "ShineBorderConteudo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
@@ -22991,10 +23500,10 @@
         {
           "pagina": "cards",
           "paginaRotulo": "Cards",
-          "ancora": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
+          "ancora": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139
+          "linha": 1431
         }
       ],
       "usaComponentes": [
@@ -23028,6 +23537,32 @@
         "CardTitle"
       ],
       "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "ContornoRosaNoConvite",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+      "linha": 574,
+      "descricao": "Card de convite: ação em contorno rosa",
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "onde": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-partner",
+          "titulo": "Card de convite ao parceiro",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1130
+        }
+      ],
+      "usaComponentes": [
+        "Button",
+        "GradeDeCards",
+        "ItemDaGrade",
+        "PartnerCard"
+      ],
+      "elementosFeitosAMao": 5
     },
     {
       "nome": "RoscaAntiga",
@@ -23267,7 +23802,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         }
       ],
       "usaComponentes": [
@@ -23290,7 +23825,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         }
       ],
       "usaComponentes": [],
@@ -23311,7 +23846,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         }
       ],
       "usaComponentes": [
@@ -23336,7 +23871,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         }
       ],
       "usaComponentes": [
@@ -23359,7 +23894,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         }
       ],
       "usaComponentes": [
@@ -24736,46 +25271,10 @@
     {
       "pagina": "cards",
       "paginaRotulo": "Cards",
-      "ancora": "card-layout",
-      "titulo": "Borda, sombra e raio",
-      "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 670,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": [
-        "Card",
-        "DivisorSuave",
-        "GradeDeCards"
-      ]
-    },
-    {
-      "pagina": "cards",
-      "paginaRotulo": "Cards",
-      "ancora": "card-states",
-      "titulo": "Estados",
-      "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 1030,
-      "elementosFeitosAMao": 3,
-      "usaComponentes": [
-        "BrilhoDeSelecionado",
-        "Button",
-        "Card",
-        "CardDescription",
-        "CardFooter",
-        "CardHeader",
-        "CardTitle",
-        "GradeDeCards",
-        "ItemDaGrade",
-        "Select",
-        "Skeleton"
-      ]
-    },
-    {
-      "pagina": "cards",
-      "paginaRotulo": "Cards",
       "ancora": "card-nested",
       "titulo": "Cards aninhados",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 1184,
+      "linha": 786,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Card",
@@ -24787,16 +25286,49 @@
     {
       "pagina": "cards",
       "paginaRotulo": "Cards",
+      "ancora": "card-layout",
+      "titulo": "Borda, sombra e raio",
+      "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+      "linha": 837,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "Card",
+        "DivisorSuave",
+        "GradeDeCards"
+      ]
+    },
+    {
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
       "ancora": "card-glass-escuro",
       "titulo": "Vidro no tema escuro",
       "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-      "linha": 1512,
+      "linha": 1012,
       "elementosFeitosAMao": 6,
       "usaComponentes": [
         "Card",
         "GlassCard",
         "GradeDeCards",
         "LuzesDifusas"
+      ]
+    },
+    {
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "ancora": "card-variants",
+      "titulo": "Foto e botão",
+      "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+      "linha": 1074,
+      "elementosFeitosAMao": 4,
+      "usaComponentes": [
+        "Button",
+        "Card",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle",
+        "GradeDeCards",
+        "ItemDaGrade"
       ]
     },
     {
@@ -24817,6 +25349,61 @@
         "CardHeader",
         "CardTitle",
         "GradeDeCards",
+        "ItemDaGrade"
+      ]
+    },
+    {
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "ancora": "card-divisor",
+      "titulo": "O divisor",
+      "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+      "linha": 85,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "AcoesDoCard",
+        "Button",
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle",
+        "DivisorSuave"
+      ]
+    },
+    {
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "ancora": "card-titulos",
+      "titulo": "Títulos: até duas linhas",
+      "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+      "linha": 140,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "Button",
+        "Card",
+        "CardDePromocao",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle",
+        "GradeDeCards"
+      ]
+    },
+    {
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "ancora": "card-icones",
+      "titulo": "Ícones nos cards",
+      "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+      "linha": 192,
+      "elementosFeitosAMao": 4,
+      "usaComponentes": [
+        "Card",
+        "CardMidia",
+        "GradeDeCards",
+        "IconeComBase",
         "ItemDaGrade"
       ]
     },
@@ -24882,7 +25469,7 @@
       "ancora": "charts",
       "titulo": "Gráficos",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 214,
+      "linha": 217,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "ConteudoDaDicaDeGrafico"
@@ -24894,7 +25481,7 @@
       "ancora": "table",
       "titulo": "Tabela",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 397,
+      "linha": 400,
       "elementosFeitosAMao": 10,
       "usaComponentes": []
     },
@@ -26582,7 +27169,7 @@
         "titulo": "Como escolher",
         "resumo": "Como escolher o card: pelo fundo, com borda ou com sombra",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 587
+        "linha": 592
       },
       {
         "ancora": "card-layout",
@@ -26591,7 +27178,7 @@
         "titulo": "Borda, sombra e raio",
         "resumo": "Card: borda, sombra e raio",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 670
+        "linha": 837
       },
       {
         "ancora": "card-guidelines",
@@ -26600,7 +27187,7 @@
         "titulo": "O que evitar",
         "resumo": "Card: o que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1574
+        "linha": 1597
       },
       {
         "ancora": "alerts",
@@ -26776,7 +27363,7 @@
         "ancora": "card-uso",
         "titulo": "Uso com limite",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 992
+        "linha": 748
       },
       {
         "pagina": "cards",
@@ -26784,7 +27371,7 @@
         "ancora": "card-evitar",
         "titulo": "O que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1573
+        "linha": 1595
       },
       {
         "pagina": "sidepanel",
@@ -27261,6 +27848,36 @@
       "titulo": "Trilha (breadcrumb)",
       "status": "proposta",
       "componente": "Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-botao-contorno-marca.md",
+      "titulo": "Botão de contorno rosa",
+      "status": "proposta",
+      "componente": "Button variant=\"contorno-marca\" em src/app/components/ui/button.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-card-de-perfil-da-loja.md",
+      "titulo": "Card de perfil da loja (ampliação do CardDeLoja)",
+      "status": "proposta",
+      "componente": "CardDeLoja em src/app/components/ui/card-loja.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-card-de-promocao.md",
+      "titulo": "Card de promoção",
+      "status": "proposta",
+      "componente": "CardDePromocao em src/app/components/ui/card-de-promocao.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-esqueleto-do-card.md",
+      "titulo": "Esqueleto do card",
+      "status": "proposta",
+      "componente": "EsqueletoDoCard em src/app/components/ui/esqueleto-do-card.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-mini-grafico.md",
+      "titulo": "Minigráfico",
+      "status": "proposta",
+      "componente": "MiniGrafico em src/app/components/ui/mini-grafico.tsx"
     }
   ],
   "paginas": [
@@ -28186,200 +28803,222 @@
       "grupo": "Componentes",
       "ancoras": [
         {
+          "id": "card-parte-fundamentos",
+          "titulo": "Fundamentos",
+          "tituloEn": "Foundations",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 590
+        },
+        {
           "id": "card-escolher",
           "titulo": "Como escolher",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 587
+          "linha": 592
+        },
+        {
+          "id": "card-anatomy",
+          "titulo": "Anatomia do card",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 612
+        },
+        {
+          "id": "card-actions",
+          "titulo": "Botões em cards",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 663
+        },
+        {
+          "id": "card-ia",
+          "titulo": "Arquitetura de informação",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 734
+        },
+        {
+          "id": "card-uso",
+          "titulo": "Uso com limite",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 748
+        },
+        {
+          "id": "card-andamento",
+          "titulo": "Andamento de tarefa",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 752
+        },
+        {
+          "id": "card-nested",
+          "titulo": "Cards aninhados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 786
         },
         {
           "id": "card-solido",
           "titulo": "Card sólido",
           "tituloEn": "Solid card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 608
-        },
-        {
-          "id": "card-anatomy",
-          "titulo": "Anatomia do card",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 610
+          "linha": 820
         },
         {
           "id": "card-fundos",
           "titulo": "Por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 655
+          "linha": 822
         },
         {
           "id": "card-layout",
           "titulo": "Borda, sombra e raio",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 670
-        },
-        {
-          "id": "card-orientacao",
-          "titulo": "Vertical e horizontal",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 738
-        },
-        {
-          "id": "card-mesma-altura",
-          "titulo": "Mesma altura ou um por linha",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 775
-        },
-        {
-          "id": "card-actions",
-          "titulo": "Botões em cards",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 907
-        },
-        {
-          "id": "card-ia",
-          "titulo": "Arquitetura de informação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 978
-        },
-        {
-          "id": "card-uso",
-          "titulo": "Uso com limite",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 992
-        },
-        {
-          "id": "card-andamento",
-          "titulo": "Andamento de tarefa",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 996
-        },
-        {
-          "id": "card-states",
-          "titulo": "Estados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1030
-        },
-        {
-          "id": "card-animacao",
-          "titulo": "Animação",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1100
-        },
-        {
-          "id": "card-shine",
-          "titulo": "Borda brilhante (shine border)",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1139
-        },
-        {
-          "id": "card-nested",
-          "titulo": "Cards aninhados",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1184
-        },
-        {
-          "id": "card-partner",
-          "titulo": "Card de convite ao parceiro",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1218
-        },
-        {
-          "id": "card-produto",
-          "titulo": "Card de peça",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1253
-        },
-        {
-          "id": "card-plano",
-          "titulo": "Card de plano",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1320
-        },
-        {
-          "id": "card-dica",
-          "titulo": "Card de dica",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1341
-        },
-        {
-          "id": "card-mostrar-mais",
-          "titulo": "Card com Mostrar mais",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355
-        },
-        {
-          "id": "faixa-beneficios",
-          "titulo": "Faixa de benefícios",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1380
+          "linha": 837
         },
         {
           "id": "card-vidro",
           "titulo": "Card de vidro",
           "tituloEn": "Glass card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1405
+          "linha": 905
         },
         {
           "id": "card-glass",
           "titulo": "Vidro: acabamentos",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1407
+          "linha": 907
         },
         {
           "id": "card-glass-fundos",
           "titulo": "Vidro por fundo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1445
+          "linha": 945
         },
         {
           "id": "card-glass-conteudo",
           "titulo": "Vidro com conteúdo",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1470
+          "linha": 970
         },
         {
           "id": "card-glass-escuro",
           "titulo": "Vidro no tema escuro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1512
+          "linha": 1012
         },
         {
           "id": "card-testar",
           "titulo": "Testar o vidro",
           "tituloEn": "Test the glass",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1567
+          "linha": 1066
         },
         {
           "id": "card-glass-teste",
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1568
+          "linha": 1068
+        },
+        {
+          "id": "card-parte-tipos",
+          "titulo": "Tipos de card",
+          "tituloEn": "Card types",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1072
+        },
+        {
+          "id": "card-variants",
+          "titulo": "Foto e botão",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1074
+        },
+        {
+          "id": "card-partner",
+          "titulo": "Card de convite ao parceiro",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1130
+        },
+        {
+          "id": "card-produto",
+          "titulo": "Card de peça",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1172
+        },
+        {
+          "id": "card-plano",
+          "titulo": "Card de plano",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1239
+        },
+        {
+          "id": "card-dica",
+          "titulo": "Card de dica",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1260
+        },
+        {
+          "id": "card-mostrar-mais",
+          "titulo": "Card com Mostrar mais",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1274
+        },
+        {
+          "id": "faixa-beneficios",
+          "titulo": "Faixa de benefícios",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1299
+        },
+        {
+          "id": "card-parte-estados",
+          "titulo": "Estados",
+          "tituloEn": "States",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1323
+        },
+        {
+          "id": "card-states",
+          "titulo": "Estados",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1325
+        },
+        {
+          "id": "card-parte-comportamentos",
+          "titulo": "Comportamentos",
+          "tituloEn": "Behaviours",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1392
+        },
+        {
+          "id": "card-orientacao",
+          "titulo": "Vertical e horizontal",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1394
+        },
+        {
+          "id": "card-mesma-altura",
+          "titulo": "Mesma altura ou um por linha",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 1431
         },
         {
           "id": "card-evitar",
           "titulo": "O que evitar",
           "tituloEn": "What to avoid",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1573
+          "linha": 1595
         },
         {
           "id": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574
+          "linha": 1597
         },
         {
           "id": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1665
+          "linha": 1687
         },
         {
           "id": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1679
+          "linha": 1701
         },
         {
           "id": "card-acao",
@@ -28391,7 +29030,55 @@
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386
+          "linha": 427
+        },
+        {
+          "id": "card-perfil-loja",
+          "titulo": "Card de perfil da loja",
+          "arquivo": "src/app/components/showcase/shared/CardDePerfilDaLojaDocs.tsx",
+          "linha": 26
+        },
+        {
+          "id": "card-mapa",
+          "titulo": "Como esta página se organiza",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 58
+        },
+        {
+          "id": "card-divisor",
+          "titulo": "O divisor",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 85
+        },
+        {
+          "id": "card-titulos",
+          "titulo": "Títulos: até duas linhas",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 140
+        },
+        {
+          "id": "card-icones",
+          "titulo": "Ícones nos cards",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 192
+        },
+        {
+          "id": "card-promocao",
+          "titulo": "Card de promoção",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 290
+        },
+        {
+          "id": "card-graficos",
+          "titulo": "Cards com gráfico",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 363
+        },
+        {
+          "id": "card-carregando",
+          "titulo": "Carregando (esqueleto)",
+          "arquivo": "src/app/components/showcase/shared/RevisaoDosCardsDocs.tsx",
+          "linha": 452
         }
       ]
     },
@@ -28532,61 +29219,61 @@
           "titulo": "Cards de KPI",
           "tituloEn": "KPI Cards",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 201
+          "linha": 204
         },
         {
           "id": "kpi-painel",
           "titulo": "Indicador do painel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 208
+          "linha": 211
         },
         {
           "id": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 214
+          "linha": 217
         },
         {
           "id": "grafico-desempenho",
           "titulo": "Gráfico de desempenho",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 308
+          "linha": 311
         },
         {
           "id": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 320
+          "linha": 323
         },
         {
           "id": "grafico-anel",
           "titulo": "Gráfico de anel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 372
+          "linha": 375
         },
         {
           "id": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 397
+          "linha": 400
         },
         {
           "id": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 495
+          "linha": 498
         },
         {
           "id": "tabela-produtos",
           "titulo": "Tabela de produtos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 507
+          "linha": 510
         },
         {
           "id": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 513
+          "linha": 516
         },
         {
           "id": "mapa-com-faixas",

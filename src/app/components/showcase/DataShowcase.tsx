@@ -10,13 +10,16 @@ import {
   PauseCircle, RefreshCw, MapPin, CircleDashed, ListTree,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { ChipDeEstado } from "../ui/chip-de-estado";
+import { AcoesDoCard } from "../ui/acoes-do-card";
+import { MiniGrafico } from "../ui/mini-grafico";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip as RechartTooltip,
   ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
-import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, FaixaDeEstado, LinkVerTudo, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
+import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, FaixaDeEstado, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
 import { Rosca, BarrasHorizontais, MapaCoropletico } from "../ui/graficos";
 import { TabelaDeProdutos, CelulaDeProduto, MedidorDeDesempenho, BarraDeAcoesEmLote } from "../ui/painel-produtos";
 import { produtosExemplo, dadosDesempenho, contagensExemplo } from "./PainelTemplates";
@@ -567,14 +570,17 @@ function getDataTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 ];
 }
 
-/** Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards). */
+/** Os três tipos do MiniGrafico, um por card, para mostrar as tipologias (linha, área, barras). */
+const TIPOS_DO_MINIGRAFICO = ["linha", "area", "barras", "linha"] as const;
+
+/** Cards de KPI: métrica, ícone, minigráfico (MiniGrafico do DS) e tendência (usados na página Cards). */
 export function CardsDeKpi() {
   const { t } = useI18n();
   // CardIndicador do DS com o minigráfico (antes, montado à mão)
   const numero = (v: string) => Number(v.replace(/\./g, "").replace(",", "."));
   return (
     <GradeDeCards className="sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {kpis.map((kpi) => {
+      {kpis.map((kpi, i) => {
         const Icon = kpi.icon;
         return (
           <CardIndicador
@@ -584,13 +590,7 @@ export function CardsDeKpi() {
             rotulo={t(kpi.label, kpi.pt)}
             variacao={numero(kpi.delta.replace("%", "").replace("+", ""))}
             comparacao={t("vs last month", "vs. mês passado")}
-            grafico={
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={kpi.sparkData.map((v, i) => ({ v, i }))}>
-                  <Line type="monotone" dataKey="v" stroke={kpi.trend === "up" ? "var(--chart-1)" : "var(--chart-6)"} strokeWidth={1.5} dot={false} isAnimationActive={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            }
+            grafico={<MiniGrafico valores={kpi.sparkData} tipo={TIPOS_DO_MINIGRAFICO[i % TIPOS_DO_MINIGRAFICO.length]} tom={kpi.trend === "up" ? "destaque" : "contexto"} />}
           />
         );
       })}
@@ -656,11 +656,7 @@ export function AndamentoDeTarefa() {
       >
         <div className="space-y-5">
           <FaixaDeEstado
-            estado={
-              <span className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-muted px-2 text-label font-semibold text-foreground">
-                <PauseCircle aria-hidden className="h-3.5 w-3.5 text-muted-foreground" /> Pausada
-              </span>
-            }
+            estado={<ChipDeEstado tom="aviso" icone={<PauseCircle />}>Pausada</ChipDeEstado>}
             titulo="Pausa por limite do Google"
             texto="A busca continua sozinha em 01/12/2026, de onde parou."
           />
@@ -672,11 +668,12 @@ export function AndamentoDeTarefa() {
               { icone: <CircleDashed />, valor: "27", rotulo: "bairros restantes" },
             ]}
           />
-          {/* Linha da ação à direita (regra da ação nos cards) */}
-          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border pt-4">
-            <LinkVerTudo icone={<ListTree />} onClick={() => {}}>Ver resultados por bairro</LinkVerTudo>
-            <LinkVerTudo tom="neutro" href="#card-andamento">Ver todas as buscas</LinkVerTudo>
-          </div>
+          {/* Linha da ação (AcoesDoCard): divisor suave, o link de apoio e a pílula de contorno na ponta direita. Um só
+              botão link por card; o botão cheio da área já é o do cabeçalho. */}
+          <AcoesDoCard>
+            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver todas as buscas</a></Button>
+            <Button variant="outline" size="sm" onClick={() => {}}><ListTree aria-hidden /> Ver resultados por bairro</Button>
+          </AcoesDoCard>
         </div>
       </CardDoPainel>
     </div>
