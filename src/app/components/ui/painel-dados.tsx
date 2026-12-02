@@ -4,7 +4,6 @@ import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronRight as Seta, Clock, Info, Lock, TriangleAlert, X, AlertCircle } from "lucide-react";
 import { cn } from "./utils";
-import { CardComBarraLateral } from "./card-com-barra-lateral";
 import { Dica } from "./tooltip";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "./dica-de-grafico";
 import { Progress } from "./progress";
@@ -935,36 +934,21 @@ function LinkVerTudo({ children = "Ver tudo", href, rotulo, onClick, tom = "marc
  * que vem depois. tom="marca" (padrão, rosa claro: o estado é o foco do card) ou
  * tom="neutro" (cinza, quando o estado é só registro). No celular, o texto desce para baixo do chip.
  * No rosa claro, o texto de apoio usa --muted-foreground com 15% de --foreground (6,1:1; o cinza puro dava 4,35:1).
- * moldura="barra-lateral": a mesma faixa num card branco com a barra da marca à esquerda (CardComBarraLateral), para
- * um aviso que se destaca na página sem pesar (por exemplo, de onde vêm os dados de uma tela). Nela, a divisória e o
- * texto de apoio ficam nos tons neutros, sobre o branco.
  */
-function FaixaDeEstado({ estado, titulo, texto, complemento, tom = "marca", moldura = "faixa", className, ...props }: { estado: React.ReactNode; titulo: string; texto?: React.ReactNode; /** À direita (embaixo, em telas estreitas): progresso, botão ou link. Uso: cabeçalho de uma tarefa longa. */ complemento?: React.ReactNode; tom?: "marca" | "neutro"; /** "faixa" (padrão: fundo do tom) ou "barra-lateral" (card branco com a barra da marca à esquerda). */ moldura?: "faixa" | "barra-lateral"; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "title">) {
-  const branco = moldura === "barra-lateral";
-  const marca = tom === "marca" && !branco;
-  const corpo = (
-    <div className="flex flex-col gap-3 @3xl:flex-row @3xl:items-center @3xl:gap-6">
-      <div className="flex min-w-0 flex-1 flex-col gap-3 @md:flex-row @md:items-center @md:gap-4">
-        <div className="shrink-0">{estado}</div>
-        <span aria-hidden className={cn("hidden h-10 w-px shrink-0 @md:block", marca ? "bg-primary/20" : "bg-border")} />
-        <div className="min-w-0">
-          <p className={`${display} text-body font-bold leading-snug text-foreground`}>{titulo}</p>
-          {texto && <p className={cn("mt-1 text-body-sm leading-relaxed", marca ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{texto}</p>}
-        </div>
-      </div>
-      {complemento && <div className="flex shrink-0 flex-wrap items-center gap-3 @3xl:max-w-[50%]">{complemento}</div>}
-    </div>
-  );
-  if (branco) {
-    return (
-      <CardComBarraLateral data-slot="faixa-de-estado" data-tom={tom} data-moldura="barra-lateral" className={cn("@container p-4", className)} {...props}>
-        {corpo}
-      </CardComBarraLateral>
-    );
-  }
+function FaixaDeEstado({ estado, titulo, texto, complemento, tom = "marca", className, ...props }: { estado: React.ReactNode; titulo: string; texto?: React.ReactNode; /** À direita (embaixo, em telas estreitas): progresso, botão ou link. Uso: cabeçalho de uma tarefa longa. */ complemento?: React.ReactNode; tom?: "marca" | "neutro"; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "title">) {
   return (
     <div data-slot="faixa-de-estado" data-tom={tom} className={cn("@container rounded-lg border p-4", tom === "marca" ? "border-primary/20 bg-[var(--primary-muted)]" : "border-border bg-muted/40", className)} {...props}>
-      {corpo}
+      <div className="flex flex-col gap-3 @3xl:flex-row @3xl:items-center @3xl:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 @md:flex-row @md:items-center @md:gap-4">
+          <div className="shrink-0">{estado}</div>
+          <span aria-hidden className={cn("hidden h-10 w-px shrink-0 @md:block", tom === "marca" ? "bg-primary/20" : "bg-border")} />
+          <div className="min-w-0">
+            <p className={`${display} text-body font-bold leading-snug text-foreground`}>{titulo}</p>
+            {texto && <p className={cn("mt-1 text-body-sm leading-relaxed", tom === "marca" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{texto}</p>}
+          </div>
+        </div>
+        {complemento && <div className="flex shrink-0 flex-wrap items-center gap-3 @3xl:max-w-[50%]">{complemento}</div>}
+      </div>
     </div>
   );
 }

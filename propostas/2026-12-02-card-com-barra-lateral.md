@@ -13,9 +13,7 @@ No redesenho da tabela mestre, os detalhes da linha aberta ficam num card com um
 Tabela mestre (Exibição de dados › Tabela mestre): os detalhes da linha aberta. Depois, o card "Atualização do Modelo de Card": "O card que está em anexo deve ser alterado para o modelo de card branco que tem uma linha vertical colorida na esquerda, o mesmo que aparece na tabela quando a linha é expandida. Esse card precisa virar um componente, ou novo modelo de card." O card do anexo é o aviso de onde vêm os dados de uma tela da área administrativa (etiqueta à esquerda, divisória, título e descrição, num fundo cinza).
 
 ## API
-`<CardComBarraLateral tom="marca" as="div" className="p-4">…</CardComBarraLateral>`. `tom`: "marca" (padrão), "neutro", "sucesso", "aviso", "erro", "info". Demais atributos HTML repassados (id, role, aria-label).
-
-Na Faixa de estado (`ui/painel-dados.tsx`): `moldura="barra-lateral"` põe a mesma faixa (chip, divisória, título e texto) dentro deste card, com a divisória e o texto nos tons neutros. Padrão: `moldura="faixa"` (como antes).
+`<CardComBarraLateral tom="marca" as="div" className="p-4">…</CardComBarraLateral>` (livre) ou `<CardComBarraLateral icone={<Building2 />} titulo="…" descricao="…" />` (aviso com ícone: `IconeComBase` tamanho "lg" à esquerda, alinhado ao topo do título, sem divisória; `tomDoIcone` padrão "informativo"; `nivelDoTitulo` 2, 3 ou 4). `tom`: "marca" (padrão), "neutro", "sucesso", "aviso", "erro", "info". Demais atributos HTML repassados (id, role, aria-label).
 
 ## Variações e estados
 Seis tons. Sem hover nem clique próprios. Tema claro e escuro (fundo --card, borda --border, barra no token do tom).
@@ -28,3 +26,6 @@ A barra é decorativa (pseudo-elemento); o tom sempre aparece também nas palavr
 
 ## Capturas
 Capturas da sessão: `card-barra-lateral` (seção) e a linha aberta da tabela mestre.
+
+## Correção (aviso com ícone)
+"Troque a tag 'receita federal' por um ícone grande alinhado ao conteúdo que está à direita do card. Remova o divider vertical." O aviso passa a ser uma opção do próprio card (`icone`, `titulo`, `descricao`), sem etiqueta e sem divisória. A opção `moldura="barra-lateral"` da `FaixaDeEstado` saiu.

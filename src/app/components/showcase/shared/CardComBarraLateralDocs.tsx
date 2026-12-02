@@ -4,8 +4,6 @@ import { useI18n } from "../../../i18n";
 import { SectionBlock } from "./SectionBlock";
 import { CardComBarraLateral } from "../../ui/card-com-barra-lateral";
 import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
-import { FaixaDeEstado } from "../../ui/painel-dados";
-import { ChipDeEstado } from "../../ui/chip-de-estado";
 
 /* Card com barra lateral: a documentação (igual nos dois DS; no DS FindLook, o en de t() repete o português). */
 export function SecaoCardComBarraLateral() {
@@ -30,8 +28,8 @@ export function SecaoCardComBarraLateral() {
 </CardComBarraLateral>
 /* tom: "marca" (padrão) | "neutro" | "sucesso" | "aviso" | "erro" | "info"; as: o elemento (padrão div). */
 
-/* A Faixa de estado no mesmo card: */
-<FaixaDeEstado moldura="barra-lateral" tom="neutro" estado={<ChipDeEstado …/>} titulo="…" texto="…" />`}
+/* Aviso com ícone: ícone grande à esquerda, alinhado ao topo do título; título e texto à direita, sem divisória */
+<CardComBarraLateral icone={<Building2 />} titulo="Base de dados de exemplo" descricao="1.234 registros vieram de uma fonte pública." />`}
       faca={[
         t("Use para um conteúdo que pende de algo acima dele, como uma linha aberta.", "Use para um conteúdo que pende de algo acima dele, como uma linha aberta."),
         t("Escreva o que o card é: a cor da barra só soma às palavras.", "Escreva o que o card é: a cor da barra só soma às palavras."),
@@ -58,14 +56,12 @@ export function SecaoCardComBarraLateral() {
           ]}
         />
       </CardComBarraLateral>
-      <div className="space-y-2">
-        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Faixa de estado no card com barra lateral", "Faixa de estado no card com barra lateral")}</p>
-        <FaixaDeEstado
-          moldura="barra-lateral"
-          tom="neutro"
-          estado={<ChipDeEstado tom="info" icone={<Building2 />}>{t("Fonte pública", "Fonte pública")}</ChipDeEstado>}
+      <div className="space-y-2" data-demo-aviso-com-icone>
+        <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Aviso com ícone: de onde vêm os dados", "Aviso com ícone: de onde vêm os dados")}</p>
+        <CardComBarraLateral
+          icone={<Building2 />}
           titulo={t("Base de dados de exemplo", "Base de dados de exemplo")}
-          texto={t("1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}
+          descricao={t("1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.", "1.234 registros fictícios vieram de uma fonte pública. A base é atualizada todo mês.")}
         />
       </div>
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">

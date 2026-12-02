@@ -2,18 +2,28 @@
 
 import * as React from "react";
 import { cn } from "./utils";
+import { IconeComBase, type TomDaBase } from "./painel-dados";
 
 /**
  * CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).
  *
- * Um card que pertence a outra coisa ou a destaca: os detalhes de uma linha aberta da tabela, um aviso dentro de uma
- * ficha, um trecho citado. À esquerda, uma barra vertical de 4 px na cor do tom, na altura toda; os cantos são
- * arredondados só do lado direito, e o lado esquerdo é reto, para a barra se encaixar no card sem sobrar canto.
+ * Um card que pertence a outra coisa ou a destaca: os detalhes de uma linha aberta da tabela, um aviso de onde vêm os
+ * dados de uma tela, uma nota dentro de uma ficha, um trecho citado. À esquerda, uma barra vertical de 4 px na cor do
+ * tom, na altura toda; os cantos são arredondados só do lado direito, e o lado esquerdo é reto, para a barra se
+ * encaixar no card sem sobrar canto.
  *
- * - `tom`: "marca" (padrão: a cor da marca), "neutro" (cinza), "sucesso", "aviso", "erro" ou "info". A barra nunca é o
+ * Dois jeitos de usar:
+ * - livre: o conteúdo que você quiser em `children` (por exemplo, os DetalhesDaLinha da tabela);
+ * - aviso com ícone: `icone`, `titulo` e `descricao`. O ícone fica grande (IconeComBase tamanho "lg"), à esquerda,
+ *   alinhado ao topo do título; o título em negrito e o texto ficam à direita, sem divisória entre eles. O ícone segue
+ *   a regra da base do ícone: num card que só informa, `tomDoIcone="informativo"` (o padrão). `children`, se houver,
+ *   vem embaixo do texto.
+ *
+ * - `tom`: a cor da barra: "marca" (padrão), "neutro" (cinza), "sucesso", "aviso", "erro" ou "info". A barra nunca é o
  *   único sinal: o conteúdo diz o que é (título, rótulo ou ícone).
  * - Fundo do card (--card), borda fina (--border) em cima, à direita e embaixo, e cantos de 12 px (--radius-md) à direita.
- * - `as`: o elemento (padrão div; use "section" ou "aside" quando fizer sentido).
+ * - `as`: o elemento (padrão div; use "section" ou "aside" quando fizer sentido). `nivelDoTitulo`: 2, 3 ou 4 para o
+ *   título ser um título da página (padrão: um parágrafo em negrito).
  */
 
 type TomDaBarra = "marca" | "neutro" | "sucesso" | "aviso" | "erro" | "info";
@@ -27,26 +37,48 @@ const BARRA: Record<TomDaBarra, string> = {
   info: "before:bg-info",
 };
 
-export type CardComBarraLateralProps = React.HTMLAttributes<HTMLElement> & {
+export type CardComBarraLateralProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   tom?: TomDaBarra;
   as?: React.ElementType;
+  /** Aviso com ícone: o ícone (Lucide), mostrado grande na base do DS. */
+  icone?: React.ReactNode;
+  /** Tom da base do ícone (regra da base do ícone). Padrão: "informativo" (card que só informa). */
+  tomDoIcone?: TomDaBase;
+  titulo?: React.ReactNode;
+  descricao?: React.ReactNode;
+  nivelDoTitulo?: 2 | 3 | 4;
 };
 
-function CardComBarraLateral({ tom = "marca", as: Comp = "div", className, children, ...props }: CardComBarraLateralProps) {
+function CardComBarraLateral({ tom = "marca", as: Comp = "div", icone, tomDoIcone = "informativo", titulo, descricao, nivelDoTitulo, className, children, ...props }: CardComBarraLateralProps) {
+  const aviso = icone != null || titulo != null;
+  const Titulo = (nivelDoTitulo ? `h${nivelDoTitulo}` : "p") as React.ElementType;
   return (
     <Comp
       data-slot="card-com-barra-lateral"
       data-tom={tom}
+      data-variante={aviso ? "aviso" : undefined}
       className={cn(
         // A barra ocupa a borda esquerda inteira (de 1 px acima a 1 px abaixo), então o canto esquerdo fica reto e justo.
         "relative rounded-r-md border border-l-0 border-border bg-card pl-1",
         "before:pointer-events-none before:absolute before:-bottom-px before:-top-px before:left-0 before:w-1 before:content-['']",
         BARRA[tom],
+        aviso && "p-4 pl-5",
         className,
       )}
       {...props}
     >
-      {children}
+      {aviso ? (
+        <div className="flex items-start gap-4">
+          {icone != null && <IconeComBase tom={tomDoIcone} tamanho="lg">{icone}</IconeComBase>}
+          <div className="min-w-0 flex-1">
+            {titulo != null && <Titulo className="m-0 text-body font-bold leading-snug text-foreground">{titulo}</Titulo>}
+            {descricao != null && <p className="m-0 mt-1 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>}
+            {children}
+          </div>
+        </div>
+      ) : (
+        children
+      )}
     </Comp>
   );
 }

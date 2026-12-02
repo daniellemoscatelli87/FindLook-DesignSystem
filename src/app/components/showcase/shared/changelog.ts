@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: aviso com ícone, sem etiqueta e sem divisória"),
+    desc: pt("O card com barra lateral ganha a opção de aviso com ícone grande, título e texto, sem etiqueta e sem divisória vertical."),
+    detalhes: pt("Correção da dona do produto (02/12/2026), card \"Atualização do Modelo de Card\": \"Troque a tag 'receita federal' por um ícone grande alinhado ao conteúdo que está à direita do card. Remova o divider vertical.\" O CardComBarraLateral ganha icone, titulo, descricao, tomDoIcone (padrão \"informativo\", regra da base do ícone para um card que só informa) e nivelDoTitulo: o ícone fica na base do DS (IconeComBase tamanho \"lg\") à esquerda, alinhado ao topo do título, e o título em negrito e o texto à direita, sem divisória. Exemplo em Cards › Card com barra lateral. A opção moldura=\"barra-lateral\" da FaixaDeEstado, criada para o mesmo card, sai: o aviso com ícone a substitui."),
+    page: "cards", anchor: "card-barra-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: cenários em estudo"),
     desc: pt("Três cenários para decidir: a lista do celular mais curta com Ordenar e o balão das ações que acompanha a rolagem ou fica parado."),
     detalhes: pt("Pedido da dona do produto (02/12/2026): \"Me mande um print pra eu entender a situação\" (celular) e \"Simule o balão acompanhando o movimento e outro cenário onde tem rolagem no grid e o balão fica fixo.\" Na seção Tabela mestre, \"Cenários em estudo\" mostra: no celular, a tabela de hoje e a sugestão (3 informações, Ver detalhes e o botão Ordenar, montado com DropdownMenu); e o balão das ações em lote numa lista longa, em dois jeitos: balaoDasAcoes=\"acompanha\" (fica preso no alto da tela, com distanciaDoTopo) e alturaMaxima (as linhas rolam dentro da tabela, com os títulos das colunas presos e o balão parado acima). As duas opções são novas e ficam em estudo: o padrão não muda. O card da tabela passa a cortar com overflow-clip (sem criar área de rolagem), para o balão poder ficar preso."),

@@ -4534,11 +4534,16 @@
         {
           "nome": "CardComBarraLateral",
           "tipo": "componente",
-          "linha": 35,
+          "linha": 52,
           "descricao": "",
           "props": [
             "tom",
             "as",
+            "icone",
+            "tomDoIcone",
+            "titulo",
+            "descricao",
+            "nivelDoTitulo",
             "className",
             "children"
           ],
@@ -4557,7 +4562,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "direto",
           "exports": [
             "CardComBarraLateral"
@@ -5567,18 +5572,6 @@
           ]
         },
         {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-barra-lateral",
-          "titulo": "Card com barra lateral",
-          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
-          "uso": "direto",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "etiqueta-de-estado",
@@ -5645,18 +5638,6 @@
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 121,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-evitar",
-          "titulo": "O que evitar",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -9422,7 +9403,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -15132,7 +15113,7 @@
         {
           "nome": "resolverTomDoIcone",
           "tipo": "utilitário",
-          "linha": 56,
+          "linha": 55,
           "descricao": "Troca os nomes antigos pelos novos: marca vira clicavel; neutro vira informativo.",
           "props": [],
           "reexportaDe": null
@@ -15140,7 +15121,7 @@
         {
           "nome": "tomSemClique",
           "tipo": "utilitário",
-          "linha": 61,
+          "linha": 60,
           "descricao": "Tom de um ícone dentro de uma peça que não se toca (cabeçalho de card, estado vazio, item de registro): fica informativo, a não ser que a peça esteja desabilitada. Aceita os nomes antigos sem mudar o desenho para clicável.",
           "props": [],
           "reexportaDe": null
@@ -15148,7 +15129,7 @@
         {
           "nome": "IconeComBase",
           "tipo": "componente",
-          "linha": 67,
+          "linha": 66,
           "descricao": "",
           "props": [
             "tom",
@@ -15162,7 +15143,7 @@
         {
           "nome": "superficieDoCard",
           "tipo": "utilitário",
-          "linha": 90,
+          "linha": 89,
           "descricao": "Superfície dos cards Padrão \"Só borda\" do DS (card parado): borda de 1 px (border-border), fundo branco e nenhuma sombra em repouso. Sombra fica só no que abre por cima da tela.",
           "props": [],
           "reexportaDe": null
@@ -15170,7 +15151,7 @@
         {
           "nome": "formatarNumero",
           "tipo": "utilitário",
-          "linha": 95,
+          "linha": 94,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -15178,7 +15159,7 @@
         {
           "nome": "formatarPreco",
           "tipo": "utilitário",
-          "linha": 96,
+          "linha": 95,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -15186,7 +15167,7 @@
         {
           "nome": "formatarVariacao",
           "tipo": "utilitário",
-          "linha": 98,
+          "linha": 97,
           "descricao": "+18,6% / −4% (sinal sempre visível; vírgula decimal).",
           "props": [],
           "reexportaDe": null
@@ -15194,7 +15175,7 @@
         {
           "nome": "Variacao",
           "tipo": "componente",
-          "linha": 104,
+          "linha": 103,
           "descricao": "Variação (seta + texto; nunca só cor)",
           "props": [
             "valor",
@@ -15206,7 +15187,7 @@
         {
           "nome": "Explicacao",
           "tipo": "componente",
-          "linha": 120,
+          "linha": 119,
           "descricao": "Explicação acessível (toque, teclado e mouse): a Dica longa do DS",
           "props": [
             "termo",
@@ -15217,7 +15198,7 @@
         {
           "nome": "CardIndicador",
           "tipo": "componente",
-          "linha": 183,
+          "linha": 182,
           "descricao": "Mesma anatomia dos Cards de KPI do DS: rótulo, número, ícone com base à direita e variação embaixo. Ícone pela regra dos três estados: card parado, informativo (colorido na base cinza);",
           "props": [
             "icone",
@@ -15243,7 +15224,7 @@
         {
           "nome": "GraficoDeDesempenho",
           "tipo": "componente",
-          "linha": 245,
+          "linha": 244,
           "descricao": "",
           "props": [
             "dados",
@@ -15260,7 +15241,7 @@
         {
           "nome": "iniciais",
           "tipo": "utilitário",
-          "linha": 319,
+          "linha": 318,
           "descricao": "Até duas iniciais do nome, sem palavras de ligação (\"Loja da Ana\" → \"LA\"; \"Brechó\" → \"BR\").",
           "props": [],
           "reexportaDe": null
@@ -15268,7 +15249,7 @@
         {
           "nome": "ItemDeAtividade",
           "tipo": "componente",
-          "linha": 332,
+          "linha": 331,
           "descricao": "Item de atividade. icone: o ícone do tipo de evento; ou iniciais (o nome de quem aparece na lista), quando o título do card já diz o tipo e o ícone repetido não ajuda a diferenciar os itens.",
           "props": [
             "icone",
@@ -15283,7 +15264,7 @@
         {
           "nome": "ItemDeAcao",
           "tipo": "componente",
-          "linha": 355,
+          "linha": 354,
           "descricao": "Ícone pela regra dos três estados: o item com link ou clique é clicável (ícone colorido na base colorida); sem `href` e sem `onClick`, o item é só informativo (ícone colorido na base cinza, sem seta e sem estado de clique;",
           "props": [
             "midia",
@@ -15300,7 +15281,7 @@
         {
           "nome": "ListaDeTendencias",
           "tipo": "componente",
-          "linha": 407,
+          "linha": 406,
           "descricao": "Lista de tendências",
           "props": [
             "itens",
@@ -15311,7 +15292,7 @@
         {
           "nome": "ItemDeChecklist",
           "tipo": "componente",
-          "linha": 424,
+          "linha": 423,
           "descricao": "estado: \"ok\" (em dia, check verde) e \"atencao\" (triângulo) para pendências do painel; \"feito\" (check cheio na cor da marca) e \"pendente\" (círculo vazio) para listas do que fazer, como \"Como evoluir\". Com onClick, vira botão.",
           "props": [
             "estado",
@@ -15325,7 +15306,7 @@
         {
           "nome": "faixaDaPontuacao",
           "tipo": "utilitário",
-          "linha": 446,
+          "linha": 445,
           "descricao": "Anel de pontuação",
           "props": [],
           "reexportaDe": null
@@ -15333,7 +15314,7 @@
         {
           "nome": "AnelDePontuacao",
           "tipo": "componente",
-          "linha": 452,
+          "linha": 451,
           "descricao": "",
           "props": [
             "valor",
@@ -15346,7 +15327,7 @@
         {
           "nome": "CarrosselDeDicas",
           "tipo": "componente",
-          "linha": 487,
+          "linha": 486,
           "descricao": "Carrossel de dicas: a dica num card; embaixo dela, alinhados à esquerda com a borda do card da dica, os controles (anterior, \"1 de 3\", próxima). O botão de fechar fica no canto superior direito da dica, onde se espera um \"fechar\".",
           "props": [
             "dicas",
@@ -15358,7 +15339,7 @@
         {
           "nome": "FaixaDeBeneficios",
           "tipo": "componente",
-          "linha": 519,
+          "linha": 518,
           "descricao": "tom \"marca\" (padrão): fundo rosa claro. tom \"neutro\": card branco com borda, para fechar uma página com um convite. variante \"linha\" (com tom neutro): tudo numa linha só, separado por divisores, sem caixas nos itens, com o título grande ao …",
           "props": [
             "icone",
@@ -15377,7 +15358,7 @@
         {
           "nome": "CardDeResumo",
           "tipo": "componente",
-          "linha": 597,
+          "linha": 596,
           "descricao": "Card de resumo: duas ou três partes lado a lado, separadas por divisores (ex.: a classificação atual e o que já foi conquistado), e um destaque opcional à direita, em base rosa clara (ex.: o próximo objetivo ou uma tendência).",
           "props": [
             "partes",
@@ -15389,7 +15370,7 @@
         {
           "nome": "CardDeNivel",
           "tipo": "componente",
-          "linha": 636,
+          "linha": 635,
           "descricao": "Um nível de um programa (ex.: de vantagens): ícone, nome e requisito à esquerda; a lista de itens no meio (com check quando liberado, círculo vazio quando não); e a situação à direita (ex.: \"Conquistadas 3 de 3\" ou \"A conquistar\").",
           "props": [
             "icone",
@@ -15408,7 +15389,7 @@
         {
           "nome": "AnelDeProgresso",
           "tipo": "componente",
-          "linha": 686,
+          "linha": 685,
           "descricao": "Anel de progresso genérico: quantos de um total já foram cumpridos (ex.: \"1 de 4 requisitos cumpridos\"), na cor da marca, com o número no centro. Sem as faixas fixas do AnelDePontuacao.",
           "props": [
             "valor",
@@ -15422,7 +15403,7 @@
         {
           "nome": "ListaDeCondicoes",
           "tipo": "componente",
-          "linha": 710,
+          "linha": 709,
           "descricao": "Condições lado a lado, em cartões brancos de mesma largura, cada uma marcada como cumprida (check verde) ou não (relógio cinza). Em telas estreitas, uma embaixo da outra. Os textos e os prefixos lidos pelos leitores de tela vêm do produto.",
           "props": [
             "itens",
@@ -15434,7 +15415,7 @@
         {
           "nome": "CardDeInformacao",
           "tipo": "componente",
-          "linha": 728,
+          "linha": 727,
           "descricao": "Uma informação só, em destaque, com o ícone à esquerda (ex.: \"Próxima avaliação · 1 de dezembro\"). O card não se toca: ícone informativo; tom=\"desabilitado\" para uma informação indisponível.",
           "props": [
             "icone",
@@ -15449,7 +15430,7 @@
         {
           "nome": "CardDoPainel",
           "tipo": "componente",
-          "linha": 742,
+          "linha": 741,
           "descricao": "Card de seção do painel (título, descrição, ação)",
           "props": [
             "icone",
@@ -15466,7 +15447,7 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 766,
+          "linha": 765,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
             "className"
@@ -15476,7 +15457,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 794,
+          "linha": 793,
           "descricao": "",
           "props": [
             "icone",
@@ -15500,7 +15481,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 833,
+          "linha": 832,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -15519,7 +15500,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 913,
+          "linha": 912,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -15535,7 +15516,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 942,
+          "linha": 938,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -15543,7 +15524,6 @@
             "texto",
             "complemento",
             "tom",
-            "moldura",
             "className"
           ],
           "reexportaDe": null
@@ -15551,7 +15531,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 973,
+          "linha": 957,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -15564,7 +15544,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 993,
+          "linha": 977,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -15575,7 +15555,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1041,
+          "linha": 1025,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -15593,7 +15573,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1089,
+          "linha": 1073,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -15710,18 +15690,6 @@
           "exports": [
             "CardDoPainel",
             "ConteudoRecolhivel"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-barra-lateral",
-          "titulo": "Card com barra lateral",
-          "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
-          "uso": "direto",
-          "exports": [
-            "FaixaDeEstado"
           ]
         },
         {
@@ -15905,18 +15873,6 @@
           "exports": [
             "CarrosselDeDicas",
             "CardDoPainel"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-evitar",
-          "titulo": "O que evitar",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1574,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "FaixaDeEstado"
           ]
         },
         {
@@ -19563,7 +19519,7 @@
           "ancora": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22,
+          "linha": 20,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -29010,7 +28966,7 @@
           "id": "card-barra-lateral",
           "titulo": "Card com barra lateral",
           "arquivo": "src/app/components/showcase/shared/CardComBarraLateralDocs.tsx",
-          "linha": 22
+          "linha": 20
         }
       ]
     },
