@@ -27,11 +27,11 @@ import { cn } from "./utils";
  * - Atual: marcador cheio na primária, nome em negrito; aria-current="step". Na barra: parte rosa claro (--primary-muted)
  *   com contorno.
  * - Feita (já passou): verde claro (--success-muted, check ou número em --success-text). Com ícone, o check entra no lugar
- *   do ícone; com número, o número fica e ganha um selo verde com check no canto. Linhas e partes da barra em verde claro.
+ *   do ícone; com número, o número fica e ganha um selo verde com check no canto inferior direito. Linhas e partes da barra em verde claro.
  *   Com `onIrPara`, vira botão e reabre a etapa. Hover muda a cor dos elementos (contorno do marcador na cor do estado e
  *   nome sublinhado), nunca um bloco de fundo; anel de foco no teclado.
  * - Precisa de atenção (`comAtencao`): fundo rosa claro de erro (--error-muted) com contorno tracejado (--error-text).
- *   Com ícone, "!" no lugar do ícone; com número, o número fica e ganha um selo vermelho (--error-text) com "!". Texto
+ *   Com ícone, "!" no lugar do ícone; com número, o número fica e ganha, no canto inferior direito, um selo vermelho (--error-text) com "!". Texto
  *   "Precisa de atenção" em --error-text onde há espaço. Na barra: parte vermelha (--error). Também reabre com `onIrPara`.
  * - Todas feitas: `atual` igual ao número de etapas.
  *
@@ -151,7 +151,7 @@ const contornoNoHover: Partial<Record<Estado, string>> = { feita: "group-hover:b
 /**
  * Marcador redondo.
  * - Com ícone: o ícone; na feita, um check no lugar do ícone; na atenção, "!" no lugar do ícone.
- * - Sem ícone (números): o número fica sempre à vista; feita e atenção ganham um selo no canto (check verde ou "!"
+ * - Sem ícone (números): o número fica sempre à vista; feita e atenção ganham um selo no canto inferior direito, fora do número (check verde ou "!"
  *   vermelho), porque o número da etapa nunca pode sumir.
  * `timeline`: a etapa atual cresce e ganha sombra com curva de mola, depois que a linha chega até ela (o atraso é a
  * duração da linha), como o Step Indicator da Timeline.
@@ -167,7 +167,7 @@ function Marcador({ estado, indice, icone, tamanho, clicavel, timeline }: { esta
     <span
       key={estado}
       className={cn(
-        "absolute -right-1 -top-1 flex size-1/2 items-center justify-center rounded-full text-caption font-extrabold leading-none ring-2 ring-card",
+        "absolute -bottom-2 -right-2 flex size-1/2 items-center justify-center rounded-full text-caption font-extrabold leading-none ring-2 ring-card",
         // Selo "!" no vermelho de texto de erro com o fundo da página no sinal: 6:1 ou mais nos dois DS e nos dois temas
         // (o --error do FindLook com branco dá 3,98:1, pouco para um sinal pequeno).
         estado === "feita" ? "bg-success text-success-foreground" : "bg-error-text text-background",

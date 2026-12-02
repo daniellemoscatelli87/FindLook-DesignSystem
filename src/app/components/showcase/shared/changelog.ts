@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): selos no canto inferior direito"),
+    desc: pt("No stepper de números, os selos de check e de “!” ficam no canto inferior direito do círculo, sem cobrir o número."),
+    detalhes: pt('Rodada 5 (02/12/2026), resposta da dona do produto: "eu prefiro o badge no canto inferior direito do círculo". No stepper de números, os selos (check verde e "!" vermelho) passaram do canto superior para o canto inferior direito do círculo, deslocados para fora do número (não o cobrem). Borda tracejada no stepper de ícones confirmada. Contraste dos selos sem mudança: 4,55:1 a 9,21:1.'),
+    page: "stepper", anchor: "stepper-modelo-abas",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): verde para feita, vermelho para atenção"),
     desc: pt("Feitas em verde clarinho com check, atenção com tracejado vermelho e “!” (selo quando há número) e novas cores na barra."),
     detalhes: pt('Proposta da rodada 4 (02/12/2026), pedida pela dona do produto: com ícones, atenção = bolinha com borda tracejada (--error-text), "!" dentro e fundo rosa claro (--error-muted); com números, o número nunca some e a atenção ganha um selo vermelho com "!" (--error-text com --background); feita = verde clarinho (--success-muted, --success-text) com check (no lugar do ícone; com números, selo verde --success com check); linhas das etapas já passadas em verde claro (--success a 40%); barra: verde claro (passou, --success a 50%), cinza (ainda não chegou, --secondary), rosa claro com contorno (ativa, --primary-muted) e vermelho (erro, --error), com a frase em --error-text. Hover: contorno na cor do estado e nome sublinhado, sem fundo. Contraste medido de 4,5:1 a 9,2:1 nos dois DS e nos dois temas.'),
