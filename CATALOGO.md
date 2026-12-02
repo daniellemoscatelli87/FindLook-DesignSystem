@@ -218,7 +218,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
-- **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
+- **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `contorno-marca` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
 - **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 68 seções (ver `catalogo.json`)
 
 ### cabecalho-com-ilustracao
@@ -2407,7 +2407,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Mapa com zoom e região escolhida pintada de preto](propostas/2026-12-01-mapa-com-zoom.md) | `MapaCoropletico em src/app/components/ui/graficos.tsx (props zoom, dicas, rotulosDoZoom; escolhida pintada) · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx (props acompanhar, manterAbertoEm)` | em revisão |
 | [Cartão da região já no hover, fixo no clique](propostas/2026-12-01-previa-no-mapa.md) | `MapaCoropletico (props previa, onPrevia, teclado) em src/app/components/ui/graficos.tsx · TooltipInformacional (prop previa) em src/app/components/ui/tooltip-informacional.tsx (igual no DS Dani Moscatelli)` | em revisão |
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
-| [Mapa: nomes no zoom e ir até a região · Card de convite com números](propostas/2026-12-02-mapa-nomes-e-convite-com-numeros.md) | `MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, cta.variante) em src/app/components/ui/partner-card.tsx` | em revisão |
+| [Mapa: nomes no zoom e ir até a região · Card de convite com números](propostas/2026-12-02-mapa-nomes-e-convite-com-numeros.md) | `MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, divisorDaAcao, cta.variante, cta.desabilitado) em src/app/components/ui/partner-card.tsx · Button (variant contorno-marca, o mesmo da revisão dos cards) em src/app/components/ui/button.tsx` | em revisão |
 
 ## 6. Páginas e âncoras do site
 

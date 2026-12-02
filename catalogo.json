@@ -1591,7 +1591,7 @@
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 115,
+          "linha": 123,
           "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
@@ -1599,7 +1599,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 133,
+          "linha": 141,
           "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
@@ -1624,6 +1624,7 @@
           "secondary",
           "outline",
           "suave",
+          "contorno-marca",
           "ghost",
           "link"
         ],
@@ -16518,7 +16519,7 @@
         {
           "nome": "PartnerCard",
           "tipo": "componente",
-          "linha": 62,
+          "linha": 63,
           "descricao": "",
           "props": [
             "orientation",
@@ -27547,7 +27548,7 @@
       "arquivo": "propostas/2026-12-02-mapa-nomes-e-convite-com-numeros.md",
       "titulo": "Mapa: nomes no zoom e ir até a região · Card de convite com números",
       "status": "em revisão",
-      "componente": "MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, cta.variante) em src/app/components/ui/partner-card.tsx"
+      "componente": "MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, divisorDaAcao, cta.variante, cta.desabilitado) em src/app/components/ui/partner-card.tsx · Button (variant contorno-marca, o mesmo da revisão dos cards) em src/app/components/ui/button.tsx"
     }
   ],
   "paginas": [
