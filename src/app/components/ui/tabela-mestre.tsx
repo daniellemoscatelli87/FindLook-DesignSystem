@@ -42,7 +42,7 @@ import { AcoesDoCard } from "./acoes-do-card";
  *   "Limpar filtros", e o menu "Colunas" para mostrar ou esconder colunas (BarraDeFerramentasDaTabela);
  * - o total antes e depois dos filtros ("12 de 48 registros") à esquerda da busca, anunciado aos leitores de tela;
  *   busca, Filtros e Colunas com a mesma altura;
- * - seleção com o balão de ações em lote (BalaoDeAcoesEmLote, cinza ou rosa claro), com "Selecionar os 48 registros"
+ * - seleção com o balão de ações em lote (BalaoDeAcoesEmLote: branco, sombra difusa, ações em links), com "Selecionar os 48 registros"
  *   quando a página inteira está marcada;
  * - ações de cada linha no botão de 3 pontinhos (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
@@ -240,8 +240,6 @@ export type TabelaMestreProps<T> = {
   linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
   /** Uma linha com botão no fim da tabela, na largura toda (por exemplo, "Adicionar registro"). */
   ultimaLinha?: React.ReactNode;
-  /** Cor do balão de ações em lote: "cinza" (padrão) ou "rosa" (mais claro que a linha selecionada). */
-  tomDasAcoesEmLote?: "cinza" | "rosa";
   /** Mostra o total de registros em cima (padrão: sim). Desligue só em tabelas de leitura de números (resumos). */
   mostrarTotal?: boolean;
   /** Uma linha só em cada célula, com reticências e dica (padrão: sim). Uma coluna pode pedir truncar: false. */
@@ -274,6 +272,9 @@ export type TabelaMestreProps<T> = {
   textos?: Partial<TextosDaTabelaMestre>;
   className?: string;
 };
+
+/** Respiro dos lados do card, o mesmo em todas as faixas (título, abas, ferramentas, tabela e rodapé). */
+const LADOS = "px-4 @3xl:px-8";
 
 type EstadoDaAba = { busca: string; filtros: Record<string, string[]>; pagina: number };
 const estadoInicial = (): EstadoDaAba => ({ busca: "", filtros: {}, pagina: 1 });
@@ -358,7 +359,6 @@ export function TabelaMestre<T>({
   abrirLinha,
   linhaDeTotal,
   ultimaLinha,
-  tomDasAcoesEmLote = "cinza",
   umaLinha = true,
   mostrarTotal = true,
   somenteLeitura = false,
@@ -616,10 +616,9 @@ export function TabelaMestre<T>({
   );
   // Com seleção: o balão das ações em lote, com a seta apontando para a caixa "selecionar todas".
   const balao = podeSelecionar && selecionadas.size > 0 && (
-    <div className="px-2 pb-3 pt-3" data-slot="tabela-mestre-lote">
+    <div className={cn(LADOS, "pb-4 pt-1")} data-slot="tabela-mestre-lote">
       <BalaoDeAcoesEmLote
-        tom={tomDasAcoesEmLote}
-        seta={18}
+        seta={26}
         selecionados={selecionadas.size}
         onLimpar={limparSelecao}
         itemNoSingular={item.singular}
@@ -669,11 +668,13 @@ export function TabelaMestre<T>({
   const corpo = (
     <>
       {ferramentas ? (
+        <div className={LADOS}>
         <BarraDeFerramentasDaTabela
-          className={abas && abas.length > 0 ? "border-t-0" : "border-t"}
+          className="border-y-0 [&>div]:px-0"
           inicio={contagem || undefined}
           busca={buscarEm && (
             <CampoDeBusca
+              forma="pilula"
               id={`${idBase}-busca-${aba}`}
               rotulo={tx.buscar}
               placeholder={textoDaBusca}
@@ -686,15 +687,14 @@ export function TabelaMestre<T>({
           {botaoFiltros}
           {botaoColunas}
         </BarraDeFerramentasDaTabela>
+        </div>
       ) : contagem ? (
-        <div className={cn("border-b border-border px-4 py-3", !(abas && abas.length > 0) && "border-t")}>{contagem}</div>
-      ) : (
-        <div className="border-t border-border" />
-      )}
+        <div className={cn(LADOS, "py-4")}>{contagem}</div>
+      ) : null}
       {!carregando && ordenadas.length > 0 && balao}
 
       {carregando ? (
-        <div role="status" aria-busy="true" data-slot="tabela-mestre-carregando" className="divide-y divide-border">
+        <div role="status" aria-busy="true" data-slot="tabela-mestre-carregando" className={cn(LADOS, "divide-y divide-border/60 pb-2")}>
           <span className="sr-only">{tx.carregando}</span>
           {Array.from({ length: Math.min(porPagina, 5) }, (_, i) => (
             <div key={i} aria-hidden className="flex items-center gap-4 px-4 py-4">
@@ -707,11 +707,11 @@ export function TabelaMestre<T>({
           ))}
         </div>
       ) : linhas.length === 0 ? (
-        <div className="px-4 py-10">
+        <div className={cn(LADOS, "py-10")}>
           <EstadoVazio icone={<Inbox aria-hidden />} titulo={vazio?.titulo ?? tx.vazioTitulo} descricao={vazio?.descricao ?? tx.vazioTexto} acoes={vazio?.acao} nivel={Math.min(nivel + 1, 4) as 3 | 4} />
         </div>
       ) : ordenadas.length === 0 ? (
-        <div className="px-4 py-10">
+        <div className={cn(LADOS, "py-10")}>
           <EstadoVazio
             icone={<SearchX aria-hidden />}
             titulo={tx.semResultadoTitulo}
@@ -721,8 +721,10 @@ export function TabelaMestre<T>({
           />
         </div>
       ) : (
+        <div className={LADOS}>
         <TabelaAdaptavel
           moldura="nenhuma"
+          aparencia="limpa"
           distribuir
           colunas={colunasMostradas}
           linhas={daPagina}
@@ -755,16 +757,18 @@ export function TabelaMestre<T>({
           larguraDaLista={larguraDaLista}
           textos={{ selecionarTodas: tx.selecionarTodas, selecionar: tx.selecionar, verDetalhes: tx.verDetalhes, esconderDetalhes: tx.esconderDetalhes, detalhes: tx.detalhes, foraDaTela: tx.foraDaTela }}
         />
+        </div>
       )}
 
       {/* Rodapé: intervalo, "Por página" e páginas; ou a prévia com o rodapé (por exemplo, "Ver todos"). */}
       {!carregando && ordenadas.length > 0 && paginar === true && (ordenadas.length > Math.min(...(opcoesPorPagina.length ? opcoesPorPagina : [porPagina])) || totalDePaginas > 1) && (
-        <div data-slot="tabela-mestre-paginacao" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border px-4 py-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="m-0 text-body-sm tabular-nums text-muted-foreground">{tx.intervalo(inicio + 1, inicio + daPagina.length, ordenadas.length)}</p>
-            {opcoesPorPagina.length > 0 && (
+        // Três partes: o intervalo à esquerda, o "Por página" no meio e as páginas à direita (no celular, uma embaixo da outra).
+        <div data-slot="tabela-mestre-paginacao" className={cn(LADOS, "pb-5")}>
+          <div className="flex flex-col gap-3 border-t border-border/60 pt-4 @2xl:grid @2xl:grid-cols-[1fr_auto_1fr] @2xl:items-center @2xl:gap-6">
+            <p className="m-0 text-body-sm tabular-nums text-foreground">{tx.intervalo(inicio + 1, inicio + daPagina.length, ordenadas.length)}</p>
+            {opcoesPorPagina.length > 0 ? (
               <div className="flex items-center gap-2">
-                <span id={`${idBase}-por-pagina`} className="text-body-sm text-muted-foreground">{tx.porPagina}</span>
+                <span id={`${idBase}-por-pagina`} className="text-body-sm text-foreground">{tx.porPagina}:</span>
                 <Select value={String(porPagina)} onValueChange={(v) => { setPorPagina(Number(v)); setEstados((e) => Object.fromEntries(Object.entries(e).map(([k, x]) => [k, { ...x, pagina: 1 }]))); }}>
                   <SelectTrigger aria-labelledby={`${idBase}-por-pagina`} className="w-20 tabular-nums"><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -772,10 +776,9 @@ export function TabelaMestre<T>({
                   </SelectContent>
                 </Select>
               </div>
-            )}
-          </div>
-          {totalDePaginas > 1 && (
-            <Pagination aria-label={titulo ? `${tx.paginacao}: ${titulo}` : tx.paginacao} className="mx-0 w-auto justify-end">
+            ) : <span aria-hidden />}
+          {totalDePaginas > 1 ? (
+            <Pagination aria-label={titulo ? `${tx.paginacao}: ${titulo}` : tx.paginacao} className="mx-0 w-auto justify-start @2xl:justify-end">
               <PaginationContent>
                 <PaginationItem>
                   <PaginationPrevious href="#" onClick={irPara(pagina - 1)} aria-disabled={pagina === 1 || undefined} className={cn(pagina === 1 && "pointer-events-none opacity-50")} />
@@ -792,15 +795,16 @@ export function TabelaMestre<T>({
                 </PaginationItem>
               </PaginationContent>
             </Pagination>
-          )}
+          ) : <span aria-hidden />}
+          </div>
         </div>
       )}
       {!carregando && rodape && (
-        <div data-slot="tabela-mestre-rodape" className="border-t border-border px-4 py-3">
+        <div data-slot="tabela-mestre-rodape" className={cn(LADOS, "pb-5")}><div className="border-t border-border/60 pt-4">
           <AcoesDoCard divisor={false} info={!paginar && ordenadas.length > daPagina.length ? <span className="tabular-nums">{tx.intervalo(1, daPagina.length, ordenadas.length)}</span> : undefined}>
             {rodape}
           </AcoesDoCard>
-        </div>
+        </div></div>
       )}
     </>
   );
@@ -815,9 +819,9 @@ export function TabelaMestre<T>({
       className={cn("@container min-w-0 overflow-hidden rounded-xl border border-border bg-card", className)}
     >
       {(titulo || descricao || acaoDoCabecalho) && (
-        <div className="flex flex-col gap-3 px-4 pb-4 pt-5 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-4">
+        <div className={cn(LADOS, "flex flex-col gap-3 pb-4 pt-6 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-4 @3xl:pt-8")}>
           <div className="min-w-0 flex-1">
-            {titulo && <Titulo id={`${idBase}-titulo`} className="m-0 text-body font-semibold text-foreground">{titulo}</Titulo>}
+            {titulo && <Titulo id={`${idBase}-titulo`} className="m-0 text-h4 font-bold text-foreground">{titulo}</Titulo>}
             {descricao && <p className="m-0 mt-1 text-body-sm text-muted-foreground">{descricao}</p>}
           </div>
           {/* Celular: a ação embaixo do título, na largura toda (regra da ação nos cards). */}
@@ -828,14 +832,15 @@ export function TabelaMestre<T>({
       {abas && abas.length > 0 ? (
         <Tabs value={aba} onValueChange={(v) => { setAba(v); limparSelecao(); }}>
           {/* Na tabela, as abas são sublinhadas (exceção da regra das abas): a linha delas fecha o topo da tabela. */}
-          <div className={cn("px-4", !(titulo || descricao || acaoDoCabecalho) && "pt-2")}>
+          <div className={cn(LADOS, !(titulo || descricao || acaoDoCabecalho) && "pt-4")}>
             <TabsList estilo="sublinhado" aria-label={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : undefined}>
               {abas.map((a) => {
                 const n = a.filtro ? linhas.filter(a.filtro).length : linhas.length;
                 return (
                   <TabsTrigger key={a.valor} value={a.valor}>
                     {a.rotulo}
-                    <Badge variant="secondary" className="ml-2 tabular-nums">{fmt(n)}</Badge>
+                    {/* A quantidade: cheia na cor da marca na aba escolhida; cinza clara nas outras. */}
+                    <Badge variant={a.valor === aba ? "default" : "secondary"} className="ml-2 tabular-nums">{fmt(n)}</Badge>
                   </TabsTrigger>
                 );
               })}

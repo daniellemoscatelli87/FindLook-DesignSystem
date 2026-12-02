@@ -28,9 +28,14 @@ export type CampoDeBuscaProps = Omit<React.ComponentProps<"input">, "value" | "o
   textos?: { limpar?: string; resultado?: string; resultados?: string; nenhum?: string };
   /** O rótulo visível em cima do campo. */
   rotuloVisivel?: boolean;
+  /**
+   * "padrao" (cantos de 12 px, como os outros campos) ou "pilula" (pontas redondas, na mesma forma dos botões ao lado,
+   * como na barra de ferramentas da tabela mestre). Altura e borda não mudam.
+   */
+  forma?: "padrao" | "pilula";
 };
 
-function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Buscar", resultados, textos, rotuloVisivel = false, placeholder, className, id: idProp, ...props }: CampoDeBuscaProps) {
+function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Buscar", resultados, textos, rotuloVisivel = false, forma = "padrao", placeholder, className, id: idProp, ...props }: CampoDeBuscaProps) {
   const tx = { limpar: "Limpar busca", resultado: "resultado", resultados: "resultados", nenhum: "Nenhum resultado", ...textos };
   const autoId = React.useId();
   const id = idProp ?? autoId;
@@ -44,7 +49,7 @@ function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Bus
     <div data-slot="campo-de-busca" className={cn("w-full min-w-0", rotuloVisivel && "space-y-2", className)}>
       {rotuloVisivel && <label htmlFor={id} className="block text-body-sm font-semibold text-foreground">{rotulo}</label>}
       <div className="relative">
-        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search aria-hidden className={cn("pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-muted-foreground", forma === "pilula" ? "left-4" : "left-3")} />
         <input
           id={id}
           type="search"
@@ -59,9 +64,10 @@ function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Bus
             if (e.key === "Enter") e.preventDefault();
           }}
           className={cn(
-            "flex h-10 w-full min-w-0 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground transition-[color,box-shadow] outline-none placeholder:text-muted-foreground toque:h-11",
+            "flex h-10 w-full min-w-0 border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground transition-[color,box-shadow] outline-none placeholder:text-muted-foreground toque:h-11",
             "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             "[&::-webkit-search-cancel-button]:appearance-none",
+            forma === "pilula" ? "rounded-full pl-11" : "rounded-md",
           )}
           {...props}
         />
@@ -70,7 +76,7 @@ function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Bus
             type="button"
             aria-label={tx.limpar}
             onClick={() => { onValorChange(""); document.getElementById(id)?.focus(); }}
-            className="absolute right-0 top-0 flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-safe:animate-in motion-safe:fade-in toque:size-11"
+            className={cn("absolute right-0 top-0 flex size-10 items-center justify-center text-muted-foreground", forma === "pilula" ? "rounded-full" : "rounded-md", " transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-safe:animate-in motion-safe:fade-in toque:size-11")}
           >
             <X aria-hidden className="size-4" />
           </button>

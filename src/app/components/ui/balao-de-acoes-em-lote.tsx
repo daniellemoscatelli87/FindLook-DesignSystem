@@ -4,20 +4,23 @@ import * as React from "react";
 import { X } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
+import { Separator } from "./separator";
 import { Dica, SetaDoBalao } from "./tooltip";
 
 /**
  * BalaoDeAcoesEmLote (as ações para os itens selecionados, num balão): igual nos dois DS (Dani Moscatelli e FindLook).
  *
- * Aparece logo acima da tabela quando há itens selecionados, como um balão: a seta embaixo aponta para a caixa
- * "selecionar todas" do cabeçalho da tabela (ou da lista, no celular). Dentro: quantos itens estão selecionados, as
- * ações em botões de contorno (só borda e texto, sem fundo; a de excluir em vermelho) e o X que limpa a seleção.
+ * Aparece logo acima da tabela quando há itens selecionados: um balão branco que flutua, com sombra difusa e sem borda
+ * (a sombra --shadow-lg; o Tooltip do DS tem borda fina e sombra curta, feito para textos curtos, por isso este balão
+ * tem desenho próprio). A seta embaixo aponta para a caixa "selecionar todas" do cabeçalho da tabela (ou da lista, no
+ * celular).
  *
- * - `tom`: "cinza" (fundo cinza claro, --muted) ou "rosa" (um rosa mais claro que o da linha selecionada, para o balão
- *   não se confundir com as linhas marcadas). As duas versões ficam lado a lado na documentação para a escolha.
- * - `seta`: distância, em px, do começo do balão até o centro da seta (padrão 18: a caixa do cabeçalho da tabela).
- * - Tablet e computador: a contagem à esquerda, as ações à direita e o X no fim, numa linha. Celular: a contagem e o X
- *   em cima; as ações numa linha própria embaixo, alinhadas à esquerda.
+ * - À esquerda, quantos itens estão selecionados, com o número e o nome na cor da marca ("2 registros selecionados").
+ * - À direita, as ações como links de texto com ícone (cor da marca, sublinhados, o mesmo sinal do LinkDeTexto),
+ *   separados por divisórias verticais finas, e o X que limpa a seleção.
+ * - `seta`: distância, em px, do começo do balão até o centro da seta (padrão 26: a caixa do cabeçalho da tabela).
+ * - Tablet e computador: tudo numa linha. Celular: a contagem e o X em cima; as ações numa linha própria embaixo,
+ *   alinhadas à esquerda, sem as divisórias.
  * - A contagem é anunciada aos leitores de tela (aria-live) e o balão é uma região com nome. Entra com um esmaecimento
  *   curto (tokens de movimento); com "menos movimento", aparece sem animação.
  * - `children`: um link a mais depois da contagem (por exemplo, "Selecionar os 48 registros").
@@ -29,11 +32,11 @@ export type BalaoDeAcoesEmLoteProps = {
   selecionados: number;
   onLimpar: () => void;
   acoes: AcaoDoBalao[];
-  tom?: "cinza" | "rosa";
   seta?: number;
   itemNoSingular?: string;
   itemNoPlural?: string;
   selecionadaNoFeminino?: boolean;
+  /** A frase inteira; o trecho entre *asteriscos* fica em destaque (cor da marca). */
   textoDaContagem?: (n: number) => string;
   rotuloDaRegiao?: string;
   rotuloLimpar?: string;
@@ -41,21 +44,11 @@ export type BalaoDeAcoesEmLoteProps = {
   className?: string;
 };
 
-const TONS = {
-  cinza: { caixa: "border-border bg-muted", seta: "[&>span]:border-border [&>span]:bg-muted" },
-  // Rosa mais claro que o --primary-suave das linhas selecionadas: metade dele sobre o branco do card.
-  rosa: {
-    caixa: "border-primary/15 bg-[color-mix(in_srgb,var(--primary-suave)_50%,var(--card))]",
-    seta: "[&>span]:border-primary/15 [&>span]:bg-[color-mix(in_srgb,var(--primary-suave)_50%,var(--card))]",
-  },
-} as const;
-
 function BalaoDeAcoesEmLote({
   selecionados,
   onLimpar,
   acoes,
-  tom = "cinza",
-  seta = 18,
+  seta = 26,
   itemNoSingular = "item",
   itemNoPlural = "itens",
   selecionadaNoFeminino = false,
@@ -67,47 +60,52 @@ function BalaoDeAcoesEmLote({
 }: BalaoDeAcoesEmLoteProps) {
   if (!selecionados) return null;
   const sel = selecionadaNoFeminino ? "selecionada" : "selecionado";
-  const contagem = textoDaContagem ? textoDaContagem(selecionados) : `${selecionados.toLocaleString("pt-BR")} ${selecionados === 1 ? `${itemNoSingular} ${sel}` : `${itemNoPlural} ${sel}s`}`;
-  const t = TONS[tom];
+  const frase = textoDaContagem
+    ? textoDaContagem(selecionados)
+    : `*${selecionados.toLocaleString("pt-BR")} ${selecionados === 1 ? itemNoSingular : itemNoPlural}* ${selecionados === 1 ? sel : `${sel}s`}`;
+  const partes = frase.split("*");
   return (
     <div
       data-slot="balao-de-acoes-em-lote"
-      data-tom={tom}
       role="region"
       aria-label={rotuloDaRegiao ?? `Ações para os ${itemNoPlural} ${sel}s`}
       className={cn(
-        "relative flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border px-3 py-2 shadow-[var(--shadow-sm)]",
+        "relative flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-card px-4 py-3 shadow-[var(--shadow-lg)]",
         "animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:animate-none",
-        t.caixa,
         className,
       )}
     >
-      <p className="m-0 mr-auto flex flex-wrap items-center gap-x-3 text-body-sm font-semibold text-foreground" aria-live="polite">
-        {contagem}
+      <p className="m-0 mr-auto flex flex-wrap items-center gap-x-3 text-body-sm text-foreground" aria-live="polite">
+        <span>{partes.map((p, i) => (i % 2 === 1 ? <strong key={i} className="font-semibold text-primary-text">{p}</strong> : <React.Fragment key={i}>{p}</React.Fragment>))}</span>
         {children}
       </p>
-      <Dica texto={rotuloLimpar} abrirNoToque={false}>
-        <Button type="button" variant="ghost" size="icon" onClick={onLimpar} aria-label={rotuloLimpar} className="order-2 size-8 text-muted-foreground hover:text-foreground sm:order-3">
-          <X aria-hidden />
-        </Button>
-      </Dica>
-      <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-2 sm:w-auto">
-        {acoes.map((a) => (
-          <Button
-            key={a.rotulo}
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={a.desabilitada}
-            onClick={a.onClick}
-            className={cn("bg-transparent", a.destrutiva && "border-[var(--error-text)] text-error-text hover:bg-error-muted hover:text-error-text")}
-          >
-            {a.icone}
-            {a.rotulo}
-          </Button>
+      <div className="order-3 flex w-full flex-wrap items-center gap-x-2 gap-y-1 sm:order-2 sm:w-auto">
+        {acoes.map((a, i) => (
+          <React.Fragment key={a.rotulo}>
+            {i > 0 && <Separator orientation="vertical" className="hidden h-6 sm:block data-[orientation=vertical]:h-6" />}
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              disabled={a.desabilitada}
+              onClick={a.onClick}
+              className="px-2 font-semibold underline decoration-1 underline-offset-[3px] hover:decoration-2"
+            >
+              {a.icone}
+              {a.rotulo}
+            </Button>
+          </React.Fragment>
         ))}
       </div>
-      <SetaDoBalao className={cn("absolute top-[calc(100%-1px)]", t.seta)} style={{ left: seta - 8 }} />
+      <div className="order-2 flex items-center gap-2 sm:order-3">
+        <Separator orientation="vertical" className="hidden h-6 sm:block data-[orientation=vertical]:h-6" />
+        <Dica texto={rotuloLimpar} abrirNoToque={false}>
+          <Button type="button" variant="ghost" size="icon" onClick={onLimpar} aria-label={rotuloLimpar} className="size-8 text-muted-foreground hover:text-foreground">
+            <X aria-hidden />
+          </Button>
+        </Dica>
+      </div>
+      <SetaDoBalao className="absolute top-[calc(100%-1px)] [&>span]:border-transparent [&>span]:bg-card [&>span]:shadow-[var(--shadow-md)]" style={{ left: seta - 8 }} />
     </div>
   );
 }

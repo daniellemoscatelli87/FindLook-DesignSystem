@@ -468,6 +468,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "card-glass-conteudo", label: "Vidro com conteúdo",             sectionId: "cards" },
           { id: "card-glass-escuro",   label: "Vidro no tema escuro",           sectionId: "cards" },
           { id: "card-glass-teste",    label: "Testar o vidro",                 sectionId: "cards" },
+          { id: "card-barra-lateral",  label: "Card com barra lateral",         sectionId: "cards" },
           { id: "card-guidelines",     label: "O que evitar",                   sectionId: "cards" },
           { id: "card-accessibility",  label: "Card Accessibility",             sectionId: "cards" },
           { id: "card-tokens",         label: "Card Tokens",                    sectionId: "cards" },

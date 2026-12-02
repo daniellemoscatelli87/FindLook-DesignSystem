@@ -1,3 +1,4 @@
+import { SecaoCardComBarraLateral } from "./shared/CardComBarraLateralDocs";
 import React, { useState } from "react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { SecaoAcaoNoCard, SecaoCardDePublicacao } from "./shared/AcaoNoCardDocs";
@@ -1571,6 +1572,8 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
 
       {/* ═══ PARTE 4: O QUE EVITAR ═══ */}
       <Parte id="card-evitar" numero={t("Part 4", "Parte 4")} titulo={t("What to avoid", "O que evitar")} texto={t("Practices that are not recommended, gathered in one place.", "Práticas que não são recomendadas, reunidas num só lugar.")} />
+      <SecaoCardComBarraLateral />
+
       <section id="card-guidelines" className="scroll-mt-32 space-y-6">
         <div>
           <SubTitle>{t("Solid card", "Card sólido")}</SubTitle>

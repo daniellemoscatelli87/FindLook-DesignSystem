@@ -73,3 +73,12 @@ Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das intera
 - **Novas peças da TabelaAdaptavel:** `linhaDeTotal`, `ultimaLinha`, `destaque` e `alinhar: "centro"` na coluna, `onLinhaClick`. Na tabela mestre: `paginar="mais"`, `mostrarTotal`.
 - **Novos modelos:** visualização de dados (números, barra de participação com `Progress`, tendência com `Variacao` e linha de total), comparação (coluna em destaque e botões na última linha), botão na última linha (Mostrar mais e Adicionar), lista administrativa em que tocar na linha leva à página do item.
 - **Testes:** `pnpm build`, catálogo em dia, tipos sem erro, roteiro no navegador em 1280 e 390 px (busca e filtro mudam o total, aba, copiar, seleção nos dois balões, excluir em lote com confirmação e Desfazer, editar com validação, tocar na linha nos dois modos, por página, páginas, Mostrar mais, Adicionar, ordenar a tendência) e axe sem violações.
+
+## Terceira rodada (redesenho da dona do produto)
+- **Desenho limpo:** `TabelaAdaptavel aparencia="limpa"`: títulos das colunas numa barra cinza de cantos arredondados, sem linhas; fio suave entre as linhas; seta de abrir na cor da marca; detalhes num `CardComBarraLateral` (novo), da seta até antes das ações; `DetalhesDaLinha variante="blocos"` (ícone, rótulo e valor em blocos bem claros).
+- **Cabeçalho:** respiro de 32 px dos lados a partir do tablet; título maior em negrito; quantidade da aba escolhida em `Badge` cheio (cor da marca), as outras em `Badge` cinza.
+- **Barra de ferramentas:** sem linha embaixo; `CampoDeBusca forma="pilula"` (nova opção), na mesma forma e altura dos botões Filtros e Colunas.
+- **Balão das ações em lote:** branco, sombra difusa (`--shadow-lg`), sem borda; contagem na cor da marca; ações em links sublinhados com ícone, separados por `Separator` vertical; o X no fim. O `Tooltip` do DS não serve aqui (borda fina, sombra curta, feito para textos curtos). As versões cinza e rosa saíram.
+- **Rodapé:** intervalo à esquerda, "Por página:" no meio e as páginas à direita, com um fio só em cima.
+- **Situação:** `ChipDeEstado` em maiúsculas, como no desenho.
+- **Todos os modelos** (visualização de dados, comparação, relatório, Mostrar mais, Adicionar, lista administrativa, prévia, acordeão, lista simples) seguem o mesmo desenho, porque todos são a tabela mestre.

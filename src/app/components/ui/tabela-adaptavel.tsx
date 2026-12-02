@@ -5,6 +5,7 @@ import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { ArrowDown, ArrowUp, ArrowUpDown, CheckIcon, ChevronDown, EyeOff, MinusIcon } from "lucide-react";
 import { cn } from "./utils";
 import { Dica } from "./tooltip";
+import { CardComBarraLateral } from "./card-com-barra-lateral";
 
 /**
  * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem
@@ -37,6 +38,10 @@ import { Dica } from "./tooltip";
  * - `linhaDeTotal`: a última linha com os totais (rodapé da tabela). `ultimaLinha`: uma linha na largura toda depois
  *   da última (por exemplo, "Mostrar mais" ou "Adicionar"). `destaque` na coluna: a coluna em destaque (comparação).
  * Os detalhes da linha aberta ficam numa base cinza, alinhada à primeira coluna de dados; use DetalhesDaLinha dentro.
+ * - `aparencia="limpa"` (a da tabela mestre): sem linhas sobrando. O cabeçalho das colunas é uma barra cinza clara de
+ *   cantos arredondados, sem linhas; as linhas da tabela ficam separadas por um fio suave; a seta de abrir fica na cor
+ *   da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à esquerda), entre a seta e as
+ *   ações; o aviso das colunas de fora fica sem linha em cima.
  */
 
 export type ColunaDaTabela<T> = {
@@ -114,6 +119,8 @@ export type TabelaAdaptavelProps<T> = {
   linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
   /** Uma linha na largura toda depois da última (botão "Mostrar mais", "Adicionar"…). */
   ultimaLinha?: React.ReactNode;
+  /** "padrao" ou "limpa" (cabeçalho em barra arredondada, sem linhas sobrando; o da tabela mestre). */
+  aparencia?: "padrao" | "limpa";
   /**
    * "card": a tabela no próprio card (borda, cantos de 12 px e fundo branco); "nenhuma": sem moldura, para ficar dentro
    * de um card que já existe. Padrão: "nenhuma".
@@ -189,7 +196,7 @@ export function TextoCortado({ children }: { children: React.ReactNode }) {
 }
 
 /** Botão da seta que abre e fecha os detalhes de uma linha (44 px no toque). */
-function BotaoDeExpandir({ aberta, onClick, rotulo, controla }: { aberta: boolean; onClick: () => void; rotulo: string; controla: string }) {
+function BotaoDeExpandir({ aberta, onClick, rotulo, controla, marca }: { aberta: boolean; onClick: () => void; rotulo: string; controla: string; marca?: boolean }) {
   return (
     <button
       type="button"
@@ -197,7 +204,7 @@ function BotaoDeExpandir({ aberta, onClick, rotulo, controla }: { aberta: boolea
       aria-expanded={aberta}
       aria-controls={controla}
       aria-label={rotulo}
-      className={cn("-m-2 flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground toque:size-11", foco)}
+      className={cn("-m-2 flex size-9 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-accent toque:size-11", marca ? "text-primary-text" : "text-muted-foreground hover:text-foreground", foco)}
     >
       <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none", aberta && "rotate-180")} />
     </button>
@@ -245,8 +252,12 @@ export function TabelaAdaptavel<T>({
   onLinhaClick,
   linhaDeTotal,
   ultimaLinha,
+  aparencia = "padrao",
   className,
 }: TabelaAdaptavelProps<T>) {
+  const limpa = aparencia === "limpa";
+  // Fio entre as linhas: o normal no padrão; mais suave na aparência limpa.
+  const fio = limpa ? "border-border/60" : "border-border";
   const tx = { foraDaTela: "Nesta largura ficam de fora:", acoes: "Ações", ordenar: "Ordenar por", selecionarTodas: "Selecionar todas", selecionar: "Selecionar", verDetalhes: "Ver detalhes", esconderDetalhes: "Esconder detalhes", detalhes: "Detalhes", ...textos };
   // Linhas abertas (acordeão): controladas (expandidas + onExpandidasChange) ou da própria tabela.
   const [abertasProprias, setAbertasProprias] = React.useState<Set<string>>(() => new Set());
@@ -368,7 +379,7 @@ export function TabelaAdaptavel<T>({
         <>
           <p className={mostrarLegenda ? "m-0 px-4 pb-2 pt-4 text-body-sm font-semibold text-foreground" : "sr-only"}>{legenda}</p>
           {selecionavel && (
-            <div className="flex items-center gap-3 border-b border-border px-4 py-1">
+            <div className={cn("flex items-center gap-3 border-b px-4 py-1", limpa ? "rounded-lg border-transparent bg-muted py-2" : "border-border")}>
               <CaixaDeSelecao marcada={todas ? true : algumas ? "indeterminate" : false} onMarcadaChange={marcarTodas} rotulo={tx.selecionarTodas} />
               <span aria-hidden className="text-body-sm text-muted-foreground">{tx.selecionarTodas}</span>
             </div>
@@ -386,7 +397,7 @@ export function TabelaAdaptavel<T>({
                   data-atual={atual || undefined}
                   aria-current={atual ? "true" : undefined}
                   onClick={tocarNaLinha(l)}
-                  className={cn("flex gap-3 border-b border-border px-4 transition-colors last:border-b-0", py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
+                  className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fio, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
                 >
                   {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
@@ -421,9 +432,15 @@ export function TabelaAdaptavel<T>({
                       </div>
                     )}
                     {detalhesDe(l) != null && abertas.has(id) && (
+                      limpa ? (
+                        <CardComBarraLateral id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="mt-3 p-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                          {detalhesDe(l)}
+                        </CardComBarraLateral>
+                      ) : (
                       <div id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} data-slot="detalhes-da-linha-base" className="mt-3 rounded-lg bg-muted p-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                         {detalhesDe(l)}
                       </div>
+                      )
                     )}
                   </div>
                 </li>
@@ -456,9 +473,9 @@ export function TabelaAdaptavel<T>({
               {acoes && <col style={{ width: larguraDasAcoes }} />}
             </colgroup>
             <thead>
-              <tr className="border-b border-border bg-muted">
+              <tr className={limpa ? "[&>th]:bg-muted [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg" : "border-b border-border bg-muted"}>
                 {selecionavel && (
-                  <th scope="col" className="px-4 py-2 text-left">
+                  <th scope="col" className={cn("px-4 text-left", limpa ? "py-1.5" : "py-2")}>
                     <CaixaDeSelecao marcada={todas ? true : algumas ? "indeterminate" : false} onMarcadaChange={marcarTodas} rotulo={tx.selecionarTodas} />
                   </th>
                 )}
@@ -468,7 +485,7 @@ export function TabelaAdaptavel<T>({
                     key={c.id}
                     scope="col"
                     aria-sort={ordemAtual?.coluna === c.id ? (ordemAtual.direcao === "asc" ? "ascending" : "descending") : undefined}
-                    className={cn("px-4 py-2 text-label font-semibold uppercase tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
+                    className={cn("px-4 text-label font-semibold uppercase", limpa ? "py-1.5" : "py-2", " tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
                   >
                     {cabecalhoDaColuna(c)}
                   </th>
@@ -477,6 +494,8 @@ export function TabelaAdaptavel<T>({
               </tr>
             </thead>
             <tbody>
+              {/* Aparência limpa: um respiro de 8 px entre a barra do cabeçalho e a primeira linha. */}
+              {limpa && <tr aria-hidden="true" role="presentation"><td colSpan={totalDeColunas} className="h-2 p-0" /></tr>}
               {linhasNaOrdem.map((l) => {
                 const id = chave(l);
                 const marcada = selecionadas?.has(id) ?? false;
@@ -486,7 +505,7 @@ export function TabelaAdaptavel<T>({
                 const idDosDetalhes = `${idBase}-detalhes-${id}`;
                 return (
                   <React.Fragment key={id}>
-                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b border-border transition-colors last:border-b-0", aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
+                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b transition-colors last:border-b-0", fio, aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
                     {selecionavel && (
                       <td className={cn("px-4 align-middle", py)}>
                         <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} />
@@ -494,7 +513,7 @@ export function TabelaAdaptavel<T>({
                     )}
                     {expandir && (
                       <td className={cn("px-4 align-middle", py)}>
-                        {detalhes != null && <BotaoDeExpandir aberta={aberta} onClick={() => alternarAberta(id)} controla={idDosDetalhes} rotulo={`${aberta ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`} />}
+                        {detalhes != null && <BotaoDeExpandir marca={limpa} aberta={aberta} onClick={() => alternarAberta(id)} controla={idDosDetalhes} rotulo={`${aberta ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`} />}
                       </td>
                     )}
                     {mostradas.map((c) => (
@@ -505,28 +524,37 @@ export function TabelaAdaptavel<T>({
                     {acoes && <td className={cn("px-2 text-right align-middle", py)}>{acoes(l)}</td>}
                   </tr>
                   {aberta && (
-                    <tr data-detalhes className={cn("border-b border-border last:border-b-0", marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "")}>
-                      {/* A base cinza começa na borda da primeira coluna de dados; com o respiro de 16 px, o texto de dentro
-                          fica alinhado ao texto das colunas. */}
+                    <tr data-detalhes className={cn("border-b last:border-b-0", fio, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "")}>
+                      {limpa ? (
+                        // Aparência limpa: os detalhes num card com a barra da marca à esquerda, da seta até antes das ações.
+                        <td colSpan={totalDeColunas} className="pb-4 pt-0" style={{ paddingLeft: (selecionavel ? LARGURA_DA_SELECAO : 0) + 8, paddingRight: acoes ? larguraDasAcoes : 16 }}>
+                          <CardComBarraLateral id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="p-4 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                            {detalhes}
+                          </CardComBarraLateral>
+                        </td>
+                      ) : (
+                      /* A base cinza começa na borda da primeira coluna de dados; com o respiro de 16 px, o texto de dentro
+                          fica alinhado ao texto das colunas. */
                       <td colSpan={totalDeColunas} className="pb-4 pr-4 pt-0" style={{ paddingLeft: (selecionavel ? LARGURA_DA_SELECAO : 0) + LARGURA_DA_EXPANSAO }}>
                         <div id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} data-slot="detalhes-da-linha-base" className="rounded-lg bg-muted p-4 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                           {detalhes}
                         </div>
                       </td>
+                      )}
                     </tr>
                   )}
                   </React.Fragment>
                 );
               })}
               {ultimaLinha && (
-                <tr data-ultima-linha className="border-t border-border">
+                <tr data-ultima-linha className={cn("border-t", fio)}>
                   <td colSpan={totalDeColunas} className="px-4 py-2">{ultimaLinha}</td>
                 </tr>
               )}
             </tbody>
             {linhaDeTotal && (
               <tfoot>
-                <tr data-linha-de-total className="border-t border-border bg-muted">
+                <tr data-linha-de-total className={limpa ? "[&>*]:bg-muted [&>*:first-child]:rounded-l-lg [&>*:last-child]:rounded-r-lg" : "border-t border-border bg-muted"}>
                   {selecionavel && <td />}
                   {expandir && <td />}
                   {mostradas.map((c) => (
@@ -540,7 +568,7 @@ export function TabelaAdaptavel<T>({
             )}
           </table>
           {fora.length > 0 && (
-            <p className="m-0 flex items-start gap-1.5 border-t border-border px-4 py-3 text-label text-muted-foreground" data-colunas-fora>
+            <p className={cn("m-0 flex items-start gap-1.5 px-4 py-3 text-label text-muted-foreground", !limpa && "border-t border-border")} data-colunas-fora>
               <EyeOff aria-hidden className="mt-0.5 size-3.5 shrink-0" /> {tx.foraDaTela} {fora.join(", ")}.
             </p>
           )}
@@ -580,11 +608,26 @@ export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, ini
 
 /* ── Detalhes da linha ── */
 /**
- * DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta, em pares rótulo e valor alinhados (os rótulos numa
- * coluna, os valores na outra). Vai dentro da base cinza que a tabela desenha. Mostre só o que ainda não está na linha
- * (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).
+ * DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas
+ * `ocultas` que a tabela passa ao `expandir` e informações a mais).
+ * - variante "lista" (padrão): pares rótulo e valor alinhados (os rótulos numa coluna, os valores na outra).
+ * - variante "blocos" (a da tabela mestre): cada informação num bloco cinza bem claro, lado a lado e quebrando de linha
+ *   quando não cabe (cada bloco na largura do que tem dentro); em cada bloco, o ícone (opcional) e o rótulo em cinza
+ *   em cima e o valor embaixo.
  */
-export function DetalhesDaLinha({ itens, className }: { itens: { rotulo: string; valor: React.ReactNode }[]; className?: string }) {
+export function DetalhesDaLinha({ itens, variante = "lista", className }: { itens: { rotulo: string; valor: React.ReactNode; icone?: React.ReactNode }[]; variante?: "lista" | "blocos"; className?: string }) {
+  if (variante === "blocos") {
+    return (
+      <dl data-slot="detalhes-da-linha" data-variante="blocos" className={cn("m-0 flex flex-wrap gap-3 text-body-sm", className)}>
+        {itens.map((i) => (
+          <div key={i.rotulo} className="min-w-32 max-w-full rounded-md bg-muted/40 px-3 py-2">
+            <dt className="flex items-center gap-1.5 whitespace-nowrap text-muted-foreground">{i.icone && <span aria-hidden className="inline-flex [&>svg]:size-4">{i.icone}</span>}{i.rotulo}</dt>
+            <dd className="m-0 mt-1 min-w-0 text-foreground [overflow-wrap:break-word]">{i.valor}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl data-slot="detalhes-da-linha" className={cn("m-0 grid grid-cols-[minmax(0,max-content)_minmax(0,1fr)] gap-x-6 gap-y-2 text-body-sm", className)}>
       {itens.map((i) => (
