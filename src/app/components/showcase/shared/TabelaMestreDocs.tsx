@@ -392,6 +392,15 @@ function recursosDeExemplo(t: T): Recurso[] {
   ].map(([recurso, a, b, c], i) => ({ id: `rc${i}`, recurso: recurso as string, inclui: [a, b, c] as [boolean, boolean, boolean] }));
 }
 
+/** Planos de exemplo (fictícios) para a comparação com nome, preço e selo no título da coluna. */
+function planosDeExemplo(t: T): { nome: string; preco: string; selo?: string }[] {
+  return [
+    { nome: t("Essencial", "Essencial"), preco: "R$ 49,00" },
+    { nome: t("Profissional", "Profissional"), preco: "R$ 149,00", selo: t("Recomendado", "Recomendado") },
+    { nome: t("Equipe", "Equipe"), preco: "R$ 299,00" },
+  ];
+}
+
 function Inclui({ sim, t }: { sim: boolean; t: T }) {
   return sim
     ? <span className="inline-flex"><Check aria-hidden className="size-4 text-primary-text" strokeWidth={2.5} /><span className="sr-only">{t("Incluído", "Incluído")}</span></span>
@@ -496,6 +505,46 @@ function Derivadas() {
             rotulo: "",
             celulas: Object.fromEntries(opcoes.map((o, i) => [`o${i}`, <span key={o} className="flex justify-center"><Button size="sm" variant={i === 1 ? "default" : "outline"} aria-label={t(`Escolher ${o}`, `Escolher ${o}`)}>{t("Escolher", "Escolher")}</Button></span>])),
           }}
+        />
+      </div>
+
+      <div className="space-y-3" data-modelo="planos">
+        <SubTitle>{t("3.1 Comparação de planos: nome, preço e selo no título da coluna", "3.1 Comparação de planos: nome, preço e selo no título da coluna")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t(
+          "Com cabecalho na coluna, o título vira três partes, cada uma na sua linha: o selo em cima (só na opção em destaque, mas o espaço existe em todas), o nome e o preço. Assim os nomes, os preços e os selos das colunas ficam alinhados entre si, mesmo quando um nome quebra de linha. No celular, a comparação continua lado a lado, sem rolar para o lado: as opções em colunas iguais e cada recurso numa linha inteira, com a marca de cada opção embaixo.",
+          "Com cabecalho na coluna, o título vira três partes, cada uma na sua linha: o selo em cima (só na opção em destaque, mas o espaço existe em todas), o nome e o preço. Assim os nomes, os preços e os selos das colunas ficam alinhados entre si, mesmo quando um nome quebra de linha. No celular, a comparação continua lado a lado, sem rolar para o lado: as opções em colunas iguais e cada recurso numa linha inteira, com a marca de cada opção embaixo.",
+        )}</p>
+        <TabelaMestre<Recurso>
+          chave={(x) => x.id}
+          rotuloDaLinha={(x) => x.recurso}
+          item={{ singular: t("recurso", "recurso"), plural: t("recursos", "recursos") }}
+          textos={textosDaDemo(t)}
+          nivel={4}
+          linhas={recursosDeExemplo(t)}
+          titulo={t("Compare os planos", "Compare os planos")}
+          descricao={t("Planos e preços fictícios para o exemplo.", "Planos e preços fictícios para o exemplo.")}
+          legenda={t("Comparação dos planos", "Comparação dos planos")}
+          somenteLeitura
+          mostrarTotal={false}
+          paginar={false}
+          porPagina={10}
+          colunas={[
+            { id: "recurso", titulo: t("Recurso", "Recurso"), principal: true, celula: (x) => <span className="font-normal">{x.recurso}</span>, largura: 200 },
+            ...planosDeExemplo(t).map((o, i) => ({ id: `p${i}`, titulo: o.nome, cabecalho: { selo: o.selo, valor: o.preco, complemento: t("/mês", "/mês") }, celula: (x: Recurso) => <Inclui sim={x.inclui[i]!} t={t} />, truncar: false, alinhar: "centro" as const, destaque: Boolean(o.selo), prioridade: 1, largura: 140, larguraMaxima: 200 })),
+          ]}
+          linhaDeTotal={{
+            rotulo: "",
+            celulas: Object.fromEntries(planosDeExemplo(t).map((o, i) => [`p${i}`, <span key={o.nome} className="flex justify-center"><Button size="sm" variant={o.selo ? "default" : "outline"} aria-label={t(`Escolher o plano ${o.nome}`, `Escolher o plano ${o.nome}`)}>{t("Escolher", "Escolher")}</Button></span>])),
+          }}
+        />
+        <DataTable
+          head={[t("Na coluna", "Na coluna"), t("O que faz", "O que faz")]}
+          rows={[
+            ["cabecalho.selo", t("O selo em cima do nome (SeloDeDestaque, com a estrela), só na opção em destaque. As outras colunas guardam o mesmo espaço, então os nomes ficam na mesma linha.", "O selo em cima do nome (SeloDeDestaque, com a estrela), só na opção em destaque. As outras colunas guardam o mesmo espaço, então os nomes ficam na mesma linha.")],
+            ["titulo", t("O nome da opção, em negrito, dentro da barra dos títulos.", "O nome da opção, em negrito, dentro da barra dos títulos.")],
+            ["cabecalho.valor · cabecalho.complemento", t("O preço em destaque e o complemento menor (\"R$ 149,00\" e \"/mês\"), numa linha própria: os preços ficam alinhados mesmo quando um nome quebra de linha.", "O preço em destaque e o complemento menor (\"R$ 149,00\" e \"/mês\"), numa linha própria: os preços ficam alinhados mesmo quando um nome quebra de linha.")],
+            ["destaque", t("A faixa rosa da coluna, do título até o botão. Use junto com o selo.", "A faixa rosa da coluna, do título até o botão. Use junto com o selo.")],
+          ]}
         />
       </div>
 

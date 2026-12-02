@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 177 arquivos de componentes em `src/app/components/ui/` com 556 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 346 âncoras no site (https://designsystem.findlook.com.br) · 77 propostas de componente.
+**Resumo:** 178 arquivos de componentes em `src/app/components/ui/` com 557 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 346 âncoras no site (https://designsystem.findlook.com.br) · 78 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1548,6 +1548,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Selo` (props: `dot`, `icon`, `tone`, `size`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
+### selo-de-destaque
+
+- **Arquivo:** [src/app/components/ui/selo-de-destaque.tsx](src/app/components/ui/selo-de-destaque.tsx)
+- **Quando usar:** SeloDeDestaque: o selo que marca a opção em destaque numa escolha ("Recomendado", "Mais escolhido"). Pílula com a estrela, texto em maiúsculas no vermelho do texto da marca (--primary-text), fundo no rosa do nível 2 (--primary-suave, o dos selos e chips ativos) e borda rosa sutil.
+- **Componentes:**
+  - `SeloDeDestaque` (props: `children`, `icone`, `className`)
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
 ### selo-de-reconhecimento
 
 - **Arquivo:** [src/app/components/ui/selo-de-reconhecimento.tsx](src/app/components/ui/selo-de-reconhecimento.tsx)
@@ -2434,6 +2442,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 | [Card com barra lateral](propostas/2026-12-02-card-com-barra-lateral.md) | `CardComBarraLateral em src/app/components/ui/card-com-barra-lateral.tsx` | proposta |
 | [Folha de opções](propostas/2026-12-02-folha-de-opcoes.md) | `FolhaDeOpcoes em src/app/components/ui/folha-de-opcoes.tsx` | proposta |
+| [Tabela mestre: nome, preço e selo no título da coluna (comparação de planos)](propostas/2026-12-02-tabela-colunas-planos.md) | `opção cabecalho da coluna em TabelaAdaptavel (src/app/components/ui/tabela-adaptavel.tsx), que a TabelaMestre repassa; novo SeloDeDestaque em src/app/components/ui/selo-de-destaque.tsx` | proposta |
 
 ## 6. Páginas e âncoras do site
 

@@ -7,6 +7,7 @@ import { cn } from "./utils";
 import { Dica } from "./tooltip";
 import { CardComBarraLateral } from "./card-com-barra-lateral";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
+import { SeloDeDestaque } from "./selo-de-destaque";
 
 /**
  * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem
@@ -46,6 +47,15 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
  *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima. Na lista do celular,
  *   "Ver detalhes" é uma sanfona (Accordion do DS) dentro do próprio registro: as informações abrem logo abaixo das
  *   que já aparecem, na mesma régua de rótulo e valor, sem card em volta, e o botão vira "Esconder detalhes".
+ * - `cabecalho` na coluna (comparação de planos ou de opções): o título da coluna em partes, com um selo em cima
+ *   (SeloDeDestaque, só na opção em destaque), o nome e um valor embaixo (o preço, com o complemento, como "/mês").
+ *   Cada parte fica numa linha própria do cabeçalho, então as partes das colunas ficam alinhadas entre si: os selos
+ *   numa linha (o espaço do selo existe mesmo na coluna sem selo), os nomes noutra e os preços noutra, mesmo quando
+ *   um nome quebra de linha. Os selos ficam acima da barra dos títulos; nomes e preços, dentro dela. Na largura de
+ *   lista (celular), a comparação continua lado a lado, sem rolar para o lado: as opções em colunas iguais (a faixa da
+ *   coluna em destaque vai do título ao fim), cada recurso numa linha inteira e, embaixo dele, a marca de cada opção
+ *   alinhada à sua coluna; a linha de totais (os botões Escolher) fica no fim, nas mesmas colunas. Use com até 4
+ *   opções. Não use com seleção, ações da linha nem linhas que abrem.
  */
 
 export type ColunaDaTabela<T> = {
@@ -70,6 +80,12 @@ export type ColunaDaTabela<T> = {
   larguraMaxima?: number;
   /** Coluna em destaque (por exemplo, a opção recomendada numa comparação). Não use com seleção de linhas. */
   destaque?: boolean;
+  /**
+   * Título em partes (comparação de planos): `selo` em cima (o SeloDeDestaque, por exemplo "Recomendado"), o `titulo`
+   * da coluna e o `valor` embaixo (por exemplo "R$ 149,00"), com o `complemento` em letra menor (por exemplo "/mês").
+   * As partes das colunas ficam alinhadas entre si, cada uma na sua linha.
+   */
+  cabecalho?: { selo?: string; valor?: string; complemento?: string };
 };
 /** Nome antigo (FindLook), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
@@ -362,6 +378,22 @@ export function TabelaAdaptavel<T>({
   const nome = (l: T) => rotuloDaLinha?.(l) ?? chave(l);
   const detalhesDe = (l: T) => (expandir ? expandir(l, { ocultas }) : null);
   const totalDeColunas = mostradas.length + (selecionavel ? 1 : 0) + (acoes ? 1 : 0) + (expandir ? 1 : 0);
+  // Título em partes (comparação de planos): uma linha para os selos, uma para os nomes e uma para os valores.
+  const emPartes = colunas.some((c) => c.cabecalho);
+  const comSelo = colunas.some((c) => c.cabecalho?.selo);
+  const alinhamento = (c: ColunaDaTabela<T>) => (c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left");
+  // Na barra dos títulos em partes, cada célula pinta o próprio fundo (cinza, ou o rosa da coluna em destaque) e os
+  // cantos das pontas são arredondados (na aparência limpa).
+  const fundoDoTitulo = (c: ColunaDaTabela<T> | null) => (c?.destaque ? "bg-[var(--primary-suave)]" : "bg-muted");
+  // Coluna em destaque na aparência limpa: as linhas não levam o fio transparente, para a faixa rosa ser contínua do
+  // título ao botão (o fio transparente deixava frestas brancas entre as linhas).
+  const comDestaque = limpa && colunas.some((c) => c.destaque);
+  const cantos = (primeira: boolean, ultima: boolean, linha: "nomes" | "valores" | "as-duas") => {
+    if (!limpa) return "";
+    const e = linha === "as-duas" ? "rounded-l-lg" : linha === "nomes" ? "rounded-tl-lg" : "rounded-bl-lg";
+    const d = linha === "as-duas" ? "rounded-r-lg" : linha === "nomes" ? "rounded-tr-lg" : "rounded-br-lg";
+    return cn(primeira && e, ultima && d);
+  };
 
   const cabecalhoDaColuna = (c: ColunaAdaptavel<T>) => {
     if (!c.ordenavel) return c.titulo;
@@ -384,6 +416,8 @@ export function TabelaAdaptavel<T>({
     <div ref={ref} data-slot="tabela-adaptavel" data-modo={lista ? "lista" : "tabela"} className={cn("min-w-0", moldura === "card" && "overflow-hidden rounded-xl border border-border bg-card", className)}>
       {linhas.length === 0 && vazio ? (
         <div className="p-4">{vazio}</div>
+      ) : lista && emPartes ? (
+        <ComparacaoEmLista colunas={colunas} linhas={linhasNaOrdem} chave={chave} legenda={legenda} mostrarLegenda={mostrarLegenda} linhaDeTotal={linhaDeTotal} comSelo={comSelo} />
       ) : lista ? (
         <>
           <p className={mostrarLegenda ? "m-0 px-4 pb-2 pt-4 text-body-sm font-semibold text-foreground" : "sr-only"}>{legenda}</p>
@@ -508,29 +542,78 @@ export function TabelaAdaptavel<T>({
               {acoes && <col style={{ width: larguraDasAcoes }} />}
             </colgroup>
             <thead>
-              <tr className={cn(limpa ? "[&>th]:bg-muted [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg" : "border-b border-border bg-muted", cabecalhoFixo && "[&>th]:sticky [&>th]:top-0 [&>th]:z-10 [&>th]:bg-muted")}>
+              {emPartes && comSelo && (
+                // A linha dos selos, acima da barra dos títulos: o espaço existe em todas as colunas, com selo ou não.
+                <tr data-linha-dos-selos>
+                  {selecionavel && <td />}
+                  {expandir && <td />}
+                  {mostradas.map((c) => (
+                    <td key={c.id} className={cn("px-2 pb-2 align-bottom", alinhamento(c))}>
+                      {c.cabecalho?.selo && <SeloDeDestaque>{c.cabecalho.selo}</SeloDeDestaque>}
+                    </td>
+                  ))}
+                  {acoes && <td />}
+                </tr>
+              )}
+              <tr className={cn(emPartes ? (limpa ? "" : "bg-muted") : limpa ? "[&>th]:bg-muted [&>th:first-child]:rounded-l-lg [&>th:last-child]:rounded-r-lg" : "border-b border-border bg-muted", cabecalhoFixo && !emPartes && "[&>th]:sticky [&>th]:top-0 [&>th]:z-10 [&>th]:bg-muted")}>
                 {selecionavel && (
-                  <th scope="col" className={cn("px-4 text-left", limpa ? "py-1.5" : "py-2")}>
+                  <th scope="col" rowSpan={emPartes ? 2 : undefined} className={cn("px-4 text-left", limpa ? "py-1.5" : "py-2", emPartes && cn(fundoDoTitulo(null), cantos(true, false, "as-duas")))}>
                     <CaixaDeSelecao marcada={todas ? true : algumas ? "indeterminate" : false} onMarcadaChange={marcarTodas} rotulo={tx.selecionarTodas} />
                   </th>
                 )}
-                {expandir && <th scope="col" className="px-2 py-2"><span className="sr-only">{tx.detalhes}</span></th>}
-                {mostradas.map((c) => (
-                  <th
-                    key={c.id}
-                    scope="col"
-                    aria-sort={ordemAtual?.coluna === c.id ? (ordemAtual.direcao === "asc" ? "ascending" : "descending") : undefined}
-                    className={cn("px-4 text-label font-semibold uppercase", limpa ? "py-1.5" : "py-2", " tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
-                  >
-                    {cabecalhoDaColuna(c)}
-                  </th>
-                ))}
-                {acoes && <th scope="col" className="px-2 py-2"><span className="sr-only">{tx.acoes}</span></th>}
+                {expandir && <th scope="col" rowSpan={emPartes ? 2 : undefined} className={cn("px-2 py-2", emPartes && cn(fundoDoTitulo(null), cantos(!selecionavel, false, "as-duas")))}><span className="sr-only">{tx.detalhes}</span></th>}
+                {mostradas.map((c, i) => {
+                  const primeira = i === 0 && !selecionavel && !expandir;
+                  const ultima = i === mostradas.length - 1 && !acoes;
+                  if (emPartes && c.cabecalho) {
+                    // Título em partes: o nome nesta linha (o valor vem na linha de baixo, na mesma coluna).
+                    return (
+                      <th key={c.id} scope="col" className={cn("px-4 pb-1 pt-3 align-bottom text-body-sm font-bold text-foreground", alinhamento(c), fundoDoTitulo(c), cantos(primeira, ultima, "nomes"))}>
+                        {c.titulo}
+                      </th>
+                    );
+                  }
+                  return (
+                    <th
+                      key={c.id}
+                      scope="col"
+                      rowSpan={emPartes ? 2 : undefined}
+                      aria-sort={ordemAtual?.coluna === c.id ? (ordemAtual.direcao === "asc" ? "ascending" : "descending") : undefined}
+                      className={cn("px-4 text-label font-semibold uppercase", limpa ? "py-1.5" : "py-2", " tracking-[0.06em] text-muted-foreground", alinhamento(c), c.destaque && "bg-[var(--primary-suave)] text-primary-text", emPartes && cn("align-middle", fundoDoTitulo(c), cantos(primeira, ultima, "as-duas")))}
+                    >
+                      {cabecalhoDaColuna(c)}
+                    </th>
+                  );
+                })}
+                {acoes && <th scope="col" rowSpan={emPartes ? 2 : undefined} className={cn("px-2 py-2", emPartes && cn(fundoDoTitulo(null), cantos(false, true, "as-duas")))}><span className="sr-only">{tx.acoes}</span></th>}
               </tr>
+              {emPartes && (
+                // A linha dos valores (o preço): na mesma altura em todas as colunas, mesmo quando um nome quebra de linha.
+                <tr data-linha-dos-valores>
+                  {mostradas.map((c, i) => c.cabecalho ? (
+                    <td key={c.id} className={cn("px-4 pb-3 pt-0 align-top", alinhamento(c), fundoDoTitulo(c), cantos(i === 0 && !selecionavel && !expandir, i === mostradas.length - 1 && !acoes, "valores"))}>
+                      {c.cabecalho.valor && (
+                        <span className="inline-flex flex-wrap items-baseline justify-center gap-x-1 whitespace-nowrap">
+                          <span className="text-h4 font-black tabular-nums leading-tight tracking-[-0.02em] text-foreground">{c.cabecalho.valor}</span>
+                          {c.cabecalho.complemento && <span className="text-label font-normal text-muted-foreground">{c.cabecalho.complemento}</span>}
+                        </span>
+                      )}
+                    </td>
+                  ) : null)}
+                </tr>
+              )}
             </thead>
             <tbody>
               {/* Aparência limpa: um respiro de 8 px entre a barra do cabeçalho e a primeira linha. */}
-              {limpa && <tr aria-hidden="true" role="presentation"><td colSpan={totalDeColunas} className="h-2 p-0" /></tr>}
+              {limpa && (comDestaque ? (
+                // Com coluna em destaque, o respiro também é pintado nela, para a faixa rosa não ter fresta.
+                <tr aria-hidden="true" role="presentation">
+                  {selecionavel && <td className="h-2 p-0" />}
+                  {expandir && <td className="h-2 p-0" />}
+                  {mostradas.map((c) => <td key={c.id} className={cn("h-2 p-0", c.destaque && "bg-[var(--primary-suave)]")} />)}
+                  {acoes && <td className="h-2 p-0" />}
+                </tr>
+              ) : <tr aria-hidden="true" role="presentation"><td colSpan={totalDeColunas} className="h-2 p-0" /></tr>)}
               {linhasNaOrdem.map((l) => {
                 const id = chave(l);
                 const marcada = selecionadas?.has(id) ?? false;
@@ -540,7 +623,7 @@ export function TabelaAdaptavel<T>({
                 const idDosDetalhes = `${idBase}-detalhes-${id}`;
                 return (
                   <React.Fragment key={id}>
-                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b transition-colors last:border-b-0", fio, aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : aberta ? undefined : "hover:bg-[var(--row-hover)]")}>
+                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b transition-colors last:border-b-0", fio, (aberta || comDestaque) && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : aberta ? undefined : "hover:bg-[var(--row-hover)]")}>
                     {selecionavel && (
                       <td className={cn("px-4 align-middle", py)}>
                         <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} />
@@ -592,13 +675,13 @@ export function TabelaAdaptavel<T>({
             </tbody>
             {linhaDeTotal && (
               <tfoot>
-                <tr data-linha-de-total className={limpa ? "[&>*]:bg-muted [&>*:first-child]:rounded-l-lg [&>*:last-child]:rounded-r-lg" : "border-t border-border bg-muted"}>
+                <tr data-linha-de-total className={comDestaque ? "" : limpa ? "[&>*]:bg-muted [&>*:first-child]:rounded-l-lg [&>*:last-child]:rounded-r-lg" : "border-t border-border bg-muted"}>
                   {selecionavel && <td />}
                   {expandir && <td />}
                   {mostradas.map((c) => (
                     c.principal && linhaDeTotal.rotulo
-                      ? <th key={c.id} scope="row" className={cn("px-4 text-left font-semibold text-foreground", py)}>{linhaDeTotal.rotulo}</th>
-                      : <td key={c.id} className={cn("px-4 font-semibold text-foreground tabular-nums", py, c.alinhar === "fim" && "text-right", c.alinhar === "centro" && "text-center")}>{linhaDeTotal.celulas[c.id] ?? null}</td>
+                      ? <th key={c.id} scope="row" className={cn("px-4 text-left font-semibold text-foreground", py, comDestaque && cn(fundoDoTitulo(c), cantos(mostradas[0] === c && !selecionavel && !expandir, false, "as-duas")))}>{linhaDeTotal.rotulo}</th>
+                      : <td key={c.id} className={cn("px-4 font-semibold text-foreground tabular-nums", py, c.alinhar === "fim" && "text-right", c.alinhar === "centro" && "text-center", comDestaque && cn(fundoDoTitulo(c), cantos(mostradas[0] === c && !selecionavel && !expandir, mostradas[mostradas.length - 1] === c && !acoes, "as-duas")))}>{linhaDeTotal.celulas[c.id] ?? null}</td>
                   ))}
                   {acoes && <td />}
                 </tr>
@@ -612,6 +695,87 @@ export function TabelaAdaptavel<T>({
           )}
         </>
       )}
+    </div>
+  );
+}
+
+/* ── Comparação em lista (celular) ── */
+/**
+ * A comparação de planos na largura de lista: as opções em colunas iguais, lado a lado (nunca rola para o lado). Em
+ * cima, a linha dos selos e a barra com o nome e o valor de cada opção; embaixo, cada recurso numa linha inteira e a
+ * marca de cada opção alinhada à sua coluna; a faixa rosa da coluna em destaque vai da barra até o fim.
+ */
+function ComparacaoEmLista<T>({ colunas, linhas, chave, legenda, mostrarLegenda, linhaDeTotal, comSelo }: {
+  colunas: ColunaDaTabela<T>[];
+  linhas: T[];
+  chave: (linha: T) => string;
+  legenda: string;
+  mostrarLegenda: boolean;
+  linhaDeTotal?: { rotulo: string; celulas: Partial<Record<string, React.ReactNode>> };
+  comSelo: boolean;
+}) {
+  const principal = colunas.find((c) => c.principal);
+  const opcoes = colunas.filter((c) => !c.principal);
+  // 8 px entre as colunas: os preços e os botões de opções vizinhas nunca se encostam.
+  const grade: React.CSSProperties = { gridTemplateColumns: `repeat(${opcoes.length}, minmax(0, 1fr))`, columnGap: "var(--space-2)" };
+  return (
+    <div data-slot="comparacao-em-lista" className="px-4 pb-2">
+      <p className={mostrarLegenda ? "m-0 pb-2 pt-4 text-body-sm font-semibold text-foreground" : "sr-only"}>{legenda}</p>
+      {comSelo && (
+        // Os selos ficam acima da barra, centrados na coluna; o texto do selo também vai no título da opção (para
+        // leitores de tela), então esta linha é só visual.
+        <div aria-hidden className="grid pb-2" style={grade}>
+          {opcoes.map((c) => (
+            <div key={c.id} className="flex min-w-0 justify-center">{c.cabecalho?.selo && <SeloDeDestaque>{c.cabecalho.selo}</SeloDeDestaque>}</div>
+          ))}
+        </div>
+      )}
+      <div className="relative">
+        {/* A faixa da coluna em destaque, atrás de tudo, da barra dos títulos até o fim. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 grid" style={grade}>
+          {opcoes.map((c) => <div key={c.id} className={c.destaque ? "rounded-lg bg-[var(--primary-suave)]" : undefined} />)}
+        </div>
+        {/* Nomes e valores em duas linhas da grade (subgrid): os preços ficam alinhados mesmo quando um nome quebra. */}
+        <ul className="relative m-0 grid list-none p-0" style={{ ...grade, gridTemplateRows: "auto auto" }} aria-label={legenda}>
+          {opcoes.map((c, i) => (
+            <li key={c.id} className={cn("row-span-2 grid min-w-0 grid-rows-subgrid justify-items-center gap-y-1 px-1 pb-3 pt-3 text-center", !c.destaque && "bg-muted", i === 0 && "rounded-l-lg", i === opcoes.length - 1 && "rounded-r-lg")}>
+              <span className="self-end text-label font-bold leading-tight text-foreground [overflow-wrap:break-word]">
+                {c.cabecalho?.selo && <span className="sr-only">{c.cabecalho.selo}: </span>}
+                {c.titulo}
+              </span>
+              {c.cabecalho?.valor && (
+                <span className="flex flex-col items-center">
+                  <span className="text-body font-black tabular-nums leading-tight text-foreground">{c.cabecalho.valor}</span>
+                  {c.cabecalho.complemento && <span className="text-label text-muted-foreground">{c.cabecalho.complemento}</span>}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <ul className="relative m-0 list-none p-0" aria-label={principal?.titulo ?? legenda}>
+          {linhas.map((l) => (
+            <li key={chave(l)} className="border-b border-border/60 py-3 last:border-b-0">
+              {principal && <p className="m-0 px-2 text-body-sm font-medium text-foreground">{principal.celula(l)}</p>}
+              <dl className="m-0 mt-2 grid" style={grade}>
+                {opcoes.map((c) => (
+                  <div key={c.id} className="flex min-w-0 justify-center">
+                    <dt className="sr-only">{c.titulo}</dt>
+                    <dd className="m-0">{c.celula(l)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+          {linhaDeTotal && (
+            <li data-linha-de-total className="pb-1 pt-3">
+              {linhaDeTotal.rotulo && <p className="m-0 px-2 text-body-sm font-semibold text-foreground">{linhaDeTotal.rotulo}</p>}
+              <div className="grid" style={grade}>
+                {opcoes.map((c) => <div key={c.id} className="flex min-w-0 justify-center px-1">{linhaDeTotal.celulas[c.id] ?? null}</div>)}
+              </div>
+            </li>
+          )}
+        </ul>
+      </div>
     </div>
   );
 }

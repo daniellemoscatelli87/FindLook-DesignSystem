@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 177,
-    "componentesExportados": 556,
+    "arquivosDeComponentes": 178,
+    "componentesExportados": 557,
     "templatesEPadroesSoEmDemonstracao": 109,
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
     "ancoras": 346,
-    "propostas": 77
+    "propostas": 78
   },
   "componentes": [
     {
@@ -1079,7 +1079,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "direto",
           "exports": [
             "BalaoDeAcoesEmLote"
@@ -2412,7 +2412,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3454,7 +3454,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4706,7 +4706,7 @@
         {
           "nome": "ListaDeRecursos",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "ListaDeRecursos: a lista de recursos de um plano (incluído: check colorido na base cinza, o tom informativo; não incluído: traço cinza na base cinza, o tom desabilitado, e o texto em cinza), a mesma do CardDePreco.",
           "props": [
             "recursos",
@@ -4718,7 +4718,7 @@
         {
           "nome": "CardDePreco",
           "tipo": "componente",
-          "linha": 123,
+          "linha": 124,
           "descricao": "",
           "props": [
             "valor",
@@ -9595,7 +9595,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12954,7 +12954,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -15940,7 +15940,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Variacao",
@@ -17028,7 +17028,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Progress"
@@ -17892,7 +17892,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -18170,7 +18170,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -18301,6 +18301,29 @@
             "icon",
             "tone",
             "size"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/selo-de-destaque.tsx",
+      "nome": "selo-de-destaque",
+      "quandoUsar": "SeloDeDestaque: o selo que marca a opção em destaque numa escolha (\"Recomendado\", \"Mais escolhido\"). Pílula com a estrela, texto em maiúsculas no vermelho do texto da marca (--primary-text), fundo no rosa do nível 2 (--primary-suave, o dos selos e chips ativos) e borda rosa sutil.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "SeloDeDestaque",
+          "tipo": "componente",
+          "linha": 15,
+          "descricao": "",
+          "props": [
+            "children",
+            "icone",
+            "className"
           ],
           "reexportaDe": null
         }
@@ -19425,7 +19448,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19478,7 +19501,7 @@
         {
           "nome": "TextoCortado",
           "tipo": "componente",
-          "linha": 178,
+          "linha": 194,
           "descricao": "Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).",
           "props": [
             "children"
@@ -19488,7 +19511,7 @@
         {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 233,
+          "linha": 249,
           "descricao": "",
           "props": [
             "colunas",
@@ -19527,7 +19550,7 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 624,
+          "linha": 788,
           "descricao": "`inicio` (opcional): o que fica à esquerda (por exemplo, o total \"48 registros\"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.",
           "props": [
             "busca",
@@ -19541,7 +19564,7 @@
         {
           "nome": "DetalhesDaLinha",
           "tipo": "componente",
-          "linha": 660,
+          "linha": 824,
           "descricao": "DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).",
           "props": [
             "itens",
@@ -19590,7 +19613,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -19754,7 +19777,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783,
+          "linha": 832,
           "uso": "direto",
           "exports": [
             "TabelaMestre",
@@ -23977,7 +24000,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783
+          "linha": 832
         }
       ],
       "usaComponentes": [
@@ -27896,6 +27919,12 @@
       "titulo": "Folha de opções",
       "status": "proposta",
       "componente": "FolhaDeOpcoes em src/app/components/ui/folha-de-opcoes.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-02-tabela-colunas-planos.md",
+      "titulo": "Tabela mestre: nome, preço e selo no título da coluna (comparação de planos)",
+      "status": "proposta",
+      "componente": "opção cabecalho da coluna em TabelaAdaptavel (src/app/components/ui/tabela-adaptavel.tsx), que a TabelaMestre repassa; novo SeloDeDestaque em src/app/components/ui/selo-de-destaque.tsx"
     }
   ],
   "paginas": [
@@ -29263,7 +29292,7 @@
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 783
+          "linha": 832
         }
       ]
     },

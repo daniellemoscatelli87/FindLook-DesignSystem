@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { ArrowRight, Check, ChevronDown, Lightbulb, Minus, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Lightbulb, Minus } from "lucide-react";
 import { cn } from "./utils";
 import { BrilhoDeSelecionado, molduraDoSelecionavel } from "./shine-border";
 import { IconeComBase } from "./painel-dados";
+import { SeloDeDestaque } from "./selo-de-destaque";
 
 /**
  * Card de preço (CardDePreco), o card do template "Planos e assinatura" (Templates › Pricing), agora reaproveitável
@@ -159,10 +160,7 @@ export function CardDePreco({
       <div className="mb-4 flex items-center justify-between gap-2">
         <IconeComBase tom="informativo" tamanho="sm" redonda>{icone}</IconeComBase>
         {destaque && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-[var(--primary-suave)] px-2 py-1 text-caption font-bold uppercase tracking-[0.06em] text-[var(--primary-text,var(--primary))] whitespace-nowrap">
-            <Star aria-hidden className="h-3 w-3 fill-current" />
-            {tx.recomendado}
-          </span>
+          <SeloDeDestaque>{tx.recomendado}</SeloDeDestaque>
         )}
       </div>
 
