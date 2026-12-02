@@ -133,6 +133,7 @@ export type TextosDaTabelaMestre = {
   linhasDe: string;
   ordenar: string;
   ordenarPor: string;
+  carregandoMais: string;
   crescente: string;
   decrescente: string;
 };
@@ -184,6 +185,7 @@ export const TEXTOS_DA_TABELA_MESTRE: TextosDaTabelaMestre = {
   linhasDe: "Linhas de",
   ordenar: "Ordenar",
   ordenarPor: "Ordenar por",
+  carregandoMais: "carregando mais…",
   crescente: "crescente",
   decrescente: "decrescente",
 };
@@ -254,15 +256,16 @@ export type TabelaMestreProps<T> = {
   /** Uma linha com botão no fim da tabela, na largura toda (por exemplo, "Adicionar registro"). */
   ultimaLinha?: React.ReactNode;
   /**
-   * Em estudo (para decisão): onde fica o balão das ações em lote numa lista longa. "no-topo" (padrão): logo acima da
-   * tabela, rola com ela. "acompanha": fica preso no alto da tela enquanto a tabela rola, sempre à vista.
+   * Lista longa, modelo A: onde fica o balão das ações em lote. "no-topo" (padrão): logo acima da tabela, rola com ela.
+   * "acompanha": fica preso no alto da tela enquanto a página rola pela tabela, sempre à vista.
    */
   balaoDasAcoes?: "no-topo" | "acompanha";
   /** Com balaoDasAcoes="acompanha": a distância do alto da tela, em px (a altura de um cabeçalho fixo da página). */
   distanciaDoTopo?: number;
   /**
-   * Em estudo (para decisão): altura máxima da área das linhas, em px. Com ela, as linhas rolam dentro da tabela;
-   * o balão e os títulos das colunas ficam parados acima.
+   * Lista longa, modelo B: altura máxima da área das linhas, em px. Com ela, as linhas rolam dentro da tabela; os
+   * títulos das colunas ficam presos no alto da área e o balão das ações fica parado acima. É o modelo do
+   * carregamento infinito (paginar="infinito").
    */
   alturaMaxima?: number;
   /**
@@ -285,8 +288,10 @@ export type TabelaMestreProps<T> = {
   /**
    * true (padrão): páginas e "Por página". false: só as primeiras `porPagina` linhas (prévia, com Ver todos no rodapé).
    * "mais": as primeiras linhas e o botão "Mostrar mais" na última linha da tabela.
+   * "infinito": carregamento infinito; ao chegar ao fim das linhas, as próximas `porPagina` entram sozinhas. Use com
+   * `alturaMaxima` (as linhas rolam dentro da tabela, com os títulos das colunas presos).
    */
-  paginar?: boolean | "mais";
+  paginar?: boolean | "mais" | "infinito";
   porPagina?: number;
   /** Opções do "Por página" (padrão 10, 25 e 50); vazio esconde o seletor. */
   opcoesPorPagina?: number[];
@@ -467,7 +472,8 @@ export function TabelaMestre<T>({
   }, [filtradas, ordem, colunas]);
 
   const filtrado = termo.length > 0 || filtrosAtivos.length > 0;
-  const maisNoFim = paginar === "mais";
+  const maisNoFim = paginar === "mais" || paginar === "infinito";
+  const infinito = paginar === "infinito";
   const totalDePaginas = paginar ? Math.max(1, Math.ceil(ordenadas.length / porPagina)) : 1;
   const pagina = Math.min(estado.pagina, totalDePaginas);
   // "Mostrar mais": a página vira quantos blocos já apareceram (a lista cresce, não troca).
@@ -692,14 +698,32 @@ export function TabelaMestre<T>({
   );
   // "Mostrar mais": o botão na última linha da tabela.
   const restantes = ordenadas.length - daPagina.length;
-  const linhaDoMais = maisNoFim && restantes > 0 && (
+  const linhaDoMais = maisNoFim && restantes > 0 && (infinito ? (
+    // Carregamento infinito: a última linha diz quantas já apareceram; quando ela aparece na tela, as próximas entram.
+    <p className="m-0 py-1 text-body-sm tabular-nums text-muted-foreground" role="status" data-slot="tabela-mestre-carregando-mais">
+      {tx.mostrando(daPagina.length, ordenadas.length)} · {tx.carregandoMais}
+    </p>
+  ) : (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
       <span className="text-body-sm tabular-nums text-muted-foreground">{tx.mostrando(daPagina.length, ordenadas.length)}</span>
       <Button type="button" variant="ghost" size="sm" onClick={() => mudarEstado({ pagina: pagina + 1 })}>
         {tx.mostrarMais(Math.min(porPagina, restantes), restantes, item.plural)} <ChevronDown aria-hidden />
       </Button>
     </div>
-  );
+  ));
+
+  // Carregamento infinito: observa a última linha (dentro da área que rola, ou na página) e traz as próximas.
+  const areaRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (!infinito || restantes <= 0 || typeof IntersectionObserver === "undefined") return;
+    const raiz = alturaMaxima ? areaRef.current : null;
+    const alvo = areaRef.current?.querySelector("[data-slot=tabela-mestre-carregando-mais]");
+    if (!alvo) return;
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) mudarEstado({ pagina: pagina + 1 }); }, { root: raiz, rootMargin: "0px 0px 120px 0px" });
+    io.observe(alvo);
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [infinito, restantes, pagina, alturaMaxima, aba]);
 
   const [estreita, setEstreita] = React.useState(false);
   const caixaRef = React.useRef<HTMLElement>(null);
@@ -774,6 +798,7 @@ export function TabelaMestre<T>({
       ) : (
         <div className={LADOS}>
         <div
+          ref={areaRef}
           data-slot="tabela-mestre-area-das-linhas"
           className={cn(alturaMaxima && "overflow-y-auto overscroll-contain rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
           style={alturaMaxima ? { maxHeight: alturaMaxima } : undefined}

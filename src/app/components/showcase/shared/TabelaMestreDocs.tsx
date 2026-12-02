@@ -3,7 +3,8 @@ import { Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Pri
 import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
-import { SubTitle, DoDont, Callout } from "./Guidance";
+import { SubTitle, DoDont, Callout, DataTable } from "./Guidance";
+import { CodeBlock } from "./SectionBlock";
 import { TabelaMestre, CelulaCopiavel, type ColunaDaTabelaMestre, type TextosDaTabelaMestre } from "../../ui/tabela-mestre";
 import { DetalhesDaLinha } from "../../ui/tabela-adaptavel";
 import { BalaoDeAcoesEmLote } from "../../ui/balao-de-acoes-em-lote";
@@ -164,6 +165,7 @@ function textosDaDemo(t: T): Partial<TextosDaTabelaMestre> {
     linhasDe: t("Linhas de", "Linhas de"),
     ordenar: t("Ordenar", "Ordenar"),
     ordenarPor: t("Ordenar por", "Ordenar por"),
+    carregandoMais: t("carregando mais…", "carregando mais…"),
     crescente: t("crescente", "crescente"),
     decrescente: t("decrescente", "decrescente"),
   };
@@ -585,6 +587,91 @@ function Derivadas() {
   );
 }
 
+/* ── Listas longas: os dois modelos do balão das ações (e o carregamento infinito) ── */
+function ListasLongas() {
+  const { t } = useI18n();
+  const dados = React.useMemo(() => registrosDeExemplo(), []);
+  const cols = colunasDeExemplo(t);
+  const so = (...ids: string[]) => cols.filter((c) => ids.includes(c.id));
+  const comuns = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("registro", "registro"), plural: t("registros", "registros") }, textos: textosDaDemo(t), nivel: 4 as const };
+  return (
+    <div className="space-y-12" data-listas-longas>
+      <div className="space-y-4" data-modelo="lista-longa-a">
+        <SubTitle>{t("A. A página rola e o balão acompanha", "A. A página rola e o balão acompanha")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("Selecione algumas linhas e role a página: o balão fica no alto da tela enquanto a tabela está à vista.", "Selecione algumas linhas e role a página: o balão fica no alto da tela enquanto a tabela está à vista.")}</p>
+        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Lista longa", "Lista longa")} selecionavel
+          acoesEmLote={[{ rotulo: t("Enviar e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
+          exclusao={{ onExcluir: () => undefined }} porPagina={25} opcoesPorPagina={[]} balaoDasAcoes="acompanha" distanciaDoTopo={136} />
+      </div>
+
+      <div className="space-y-4" data-modelo="lista-longa-b">
+        <SubTitle>{t("B. A tabela rola sozinha, com os títulos das colunas fixos", "B. A tabela rola sozinha, com os títulos das colunas fixos")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("As linhas rolam dentro da tabela (altura limitada); o balão e os títulos das colunas ficam parados acima delas.", "As linhas rolam dentro da tabela (altura limitada); o balão e os títulos das colunas ficam parados acima delas.")}</p>
+        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Tabela com rolagem própria", "Tabela com rolagem própria")} selecionavel
+          acoesEmLote={[{ rotulo: t("Enviar e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
+          exclusao={{ onExcluir: () => undefined }} paginar={false} porPagina={48} alturaMaxima={420} />
+      </div>
+      <div className="space-y-4" data-modelo="lista-longa-c">
+        <SubTitle>{t("C. Carregamento infinito (o modelo B com linhas que continuam chegando)", "C. Carregamento infinito (o modelo B com linhas que continuam chegando)")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("Quando a última linha aparece, as próximas entram sozinhas; os títulos das colunas ficam fixos no alto da tabela.", "Quando a última linha aparece, as próximas entram sozinhas; os títulos das colunas ficam fixos no alto da tabela.")}</p>
+        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Carregamento infinito", "Carregamento infinito")} selecionavel
+          acoesEmLote={[{ rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
+          paginar="infinito" porPagina={10} alturaMaxima={420} />
+      </div>
+    </div>
+  );
+}
+
+/* ── Ligar e desligar cada parte (todas as tabelas usam a mestre: só deixam de ter certas partes) ── */
+function LigarEDesligar() {
+  const { t } = useI18n();
+  const linha = (parte: string, liga: string, desliga: string) => [parte, <code key="l" className="text-body-sm">{liga}</code>, <code key="d" className="text-body-sm">{desliga}</code>];
+  return (
+    <div className="space-y-6" data-ligar-desligar>
+      <DataTable
+        head={[t("Parte", "Parte"), t("Para ligar", "Para ligar"), t("Para desligar", "Para desligar")]}
+        rows={[
+          linha(t("Título e descrição", "Título e descrição"), 'titulo="…" descricao="…"', t("não passar", "não passar")),
+          linha(t("Botão no canto superior direito", "Botão no canto superior direito"), "acaoDoCabecalho={<Button …/>}", t("não passar", "não passar")),
+          linha(t("Abas", "Abas"), "abas={[…]}", t("não passar", "não passar")),
+          linha(t("Busca", "Busca"), "buscarEm={…}", t("não passar", "não passar")),
+          linha(t("Filtros", "Filtros"), "filtros={[…]}", t("não passar", "não passar")),
+          linha(t("Menu Colunas", "Menu Colunas"), "escolherColunas", t("não passar (desligado por padrão)", "não passar (desligado por padrão)")),
+          linha(t("Total de registros", "Total de registros"), t("ligado por padrão", "ligado por padrão"), "mostrarTotal={false}"),
+          linha(t("Caixas de seleção e ações em lote", "Caixas de seleção e ações em lote"), "selecionavel acoesEmLote={[…]}", t("não passar", "não passar")),
+          linha(t("Editar e excluir na linha", "Editar e excluir na linha"), "edicao={…} exclusao={…}", t("não passar, ou somenteLeitura", "não passar, ou somenteLeitura")),
+          linha(t("Linha que abre / leva a uma página", "Linha que abre / leva a uma página"), "expandir={…} | abrirLinha={…}", t("não passar", "não passar")),
+          linha(t("Páginas e por página", "Páginas e por página"), t("ligado por padrão", "ligado por padrão"), 'paginar={false} | paginar="mais" | paginar="infinito" | opcoesPorPagina={[]}'),
+          linha(t("Linhas rolando dentro da tabela", "Linhas rolando dentro da tabela"), "alturaMaxima={420}", t("não passar", "não passar")),
+          linha(t("Balão acompanhando a rolagem da página", "Balão acompanhando a rolagem da página"), 'balaoDasAcoes="acompanha"', t("não passar", "não passar")),
+          linha(t("Linha de total / botão na última linha", "Linha de total / botão na última linha"), "linhaDeTotal={…} ultimaLinha={…}", t("não passar", "não passar")),
+          linha(t("Botões no rodapé", "Botões no rodapé"), "rodape={…}", t("não passar", "não passar")),
+          linha(t("Ordenar no celular", "Ordenar no celular"), t("colunas com ordenavel (ou opcoesDeOrdem)", "colunas com ordenavel (ou opcoesDeOrdem)"), t("nenhuma coluna com ordenavel", "nenhuma coluna com ordenavel")),
+        ]}
+      />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="min-w-0 space-y-2">
+          <p className="m-0 text-body-sm font-semibold text-foreground">{t("Só leitura, sem caixa e sem botão", "Só leitura, sem caixa e sem botão")}</p>
+          <CodeBlock>{`<TabelaMestre titulo="Resumo" linhas={…} colunas={…}
+  somenteLeitura paginar={false} />`}</CodeBlock>
+        </div>
+        <div className="min-w-0 space-y-2">
+          <p className="m-0 text-body-sm font-semibold text-foreground">{t("Com paginação", "Com paginação")}</p>
+          <CodeBlock>{`<TabelaMestre titulo="Contatos" linhas={…} colunas={…}
+  buscarEm={…} porPagina={10} opcoesPorPagina={[10, 25, 50]} />`}</CodeBlock>
+        </div>
+        <div className="min-w-0 space-y-2">
+          <p className="m-0 text-body-sm font-semibold text-foreground">{t("Com rolagem própria", "Com rolagem própria")}</p>
+          <CodeBlock>{`<TabelaMestre titulo="Registros" linhas={…} colunas={…}
+  selecionavel acoesEmLote={[…]}
+  alturaMaxima={420} paginar="infinito" porPagina={20} />`}</CodeBlock>
+        </div>
+      </div>
+      <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("Toda tabela usa a tabela mestre e só deixa de ter o que não precisa. Quando uma tabela precisar de uma parte que a mestre não tem, a parte é criada primeiro na tabela mestre.", "Toda tabela usa a tabela mestre e só deixa de ter o que não precisa. Quando uma tabela precisar de uma parte que a mestre não tem, a parte é criada primeiro na tabela mestre.")}</p>
+    </div>
+  );
+}
+
 /* ── Cenários em estudo (para decisão; não são o padrão) ── */
 function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="m-0 mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
@@ -634,21 +721,6 @@ function CenariosEmEstudo() {
         </div>
       </div>
 
-      <div className="space-y-4" data-estudo="balao-acompanha">
-        <SubTitle>{t("Ações em lote numa lista longa (A): o balão acompanha a rolagem", "Ações em lote numa lista longa (A): o balão acompanha a rolagem")}</SubTitle>
-        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("Selecione algumas linhas e role a página: o balão fica no alto da tela enquanto a tabela está à vista.", "Selecione algumas linhas e role a página: o balão fica no alto da tela enquanto a tabela está à vista.")}</p>
-        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Lista longa", "Lista longa")} selecionavel
-          acoesEmLote={[{ rotulo: t("Enviar e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
-          exclusao={{ onExcluir: () => undefined }} porPagina={25} opcoesPorPagina={[]} balaoDasAcoes="acompanha" distanciaDoTopo={136} />
-      </div>
-
-      <div className="space-y-4" data-estudo="balao-fixo">
-        <SubTitle>{t("Ações em lote numa lista longa (B): a tabela rola e o balão fica parado acima dela", "Ações em lote numa lista longa (B): a tabela rola e o balão fica parado acima dela")}</SubTitle>
-        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("As linhas rolam dentro da tabela (altura limitada); o balão e os títulos das colunas ficam parados acima delas.", "As linhas rolam dentro da tabela (altura limitada); o balão e os títulos das colunas ficam parados acima delas.")}</p>
-        <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={so("nome", "email", "situacao", "valor")} titulo={t("Tabela com rolagem própria", "Tabela com rolagem própria")} selecionavel
-          acoesEmLote={[{ rotulo: t("Enviar e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined }, { rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: () => undefined }]}
-          exclusao={{ onExcluir: () => undefined }} paginar={false} porPagina={48} alturaMaxima={420} />
-      </div>
     </div>
   );
 }
@@ -717,7 +789,15 @@ export function SecaoTabelaMestre() {
         <Derivadas />
       </div>
       <div className="space-y-4">
-        <SubTitle>{t("Cenários em estudo (para decisão; não são o padrão)", "Cenários em estudo (para decisão; não são o padrão)")}</SubTitle>
+        <SubTitle>{t("Ligar e desligar cada parte", "Ligar e desligar cada parte")}</SubTitle>
+        <LigarEDesligar />
+      </div>
+      <div className="space-y-4">
+        <SubTitle>{t("Listas longas: dois modelos para o balão das ações", "Listas longas: dois modelos para o balão das ações")}</SubTitle>
+        <ListasLongas />
+      </div>
+      <div className="space-y-4">
+        <SubTitle>{t("Cenário em estudo (para decisão; não é o padrão)", "Cenário em estudo (para decisão; não é o padrão)")}</SubTitle>
         <CenariosEmEstudo />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">

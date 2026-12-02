@@ -17,6 +17,7 @@ import { CardComBarraLateral } from "./card-com-barra-lateral";
  * - abaixo de `larguraDaLista` (600 px de largura da própria tabela, padrão), vira lista: cada linha é um bloco com a
  *   coluna principal como título, as outras como "Rótulo: valor" embaixo, e as ações numa linha própria, alinhadas
  *   à borda esquerda do texto (regra das linhas no celular).
+ * Linha aberta (acordeão): fica na cor de sempre, sem o cinza do hover (o hover cinza claro vale para as outras).
  * Seleção (opcional): caixa de 44 px no celular (a caixa desenhada tem 20 px, como o Checkbox), "selecionar todas" no
  * cabeçalho; linha selecionada no rosa do selecionado (--primary-suave); hover da linha cinza (--row-hover), de ponta
  * a ponta e sem cantos. Linha atual (`linhaAtual`): o mesmo rosa, com aria-current, sem caixa. Ordenação (opcional): botão no título da coluna com a seta da direção e aria-sort.
@@ -402,7 +403,7 @@ export function TabelaAdaptavel<T>({
                   data-atual={atual || undefined}
                   aria-current={atual ? "true" : undefined}
                   onClick={tocarNaLinha(l)}
-                  className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fioDaLista, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
+                  className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fioDaLista, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : abertas.has(id) ? undefined : "hover:bg-[var(--row-hover)]")}
                 >
                   {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
@@ -510,7 +511,7 @@ export function TabelaAdaptavel<T>({
                 const idDosDetalhes = `${idBase}-detalhes-${id}`;
                 return (
                   <React.Fragment key={id}>
-                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b transition-colors last:border-b-0", fio, aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}>
+                  <tr onClick={tocarNaLinha(l)} data-selecionada={marcada || undefined} data-atual={atual || undefined} data-aberta={aberta || undefined} aria-current={atual ? "true" : undefined} className={cn("border-b transition-colors last:border-b-0", fio, aberta && "border-b-0", classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : aberta ? undefined : "hover:bg-[var(--row-hover)]")}>
                     {selecionavel && (
                       <td className={cn("px-4 align-middle", py)}>
                         <CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} />

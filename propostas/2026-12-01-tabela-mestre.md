@@ -94,3 +94,9 @@ Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das intera
 
 ## Ordenar no celular
 Abaixo de 640 px, o botão Ordenar abre a `FolhaDeOpcoes` (moldura "tela") com as ordens (`opcoesDeOrdem`, ou duas por coluna que ordena); a atual fica marcada; escolher reordena e fecha; Esc, o fundo e arrastar fecham.
+
+## Listas longas e ligar/desligar (respostas de 02/12/2026)
+- Os dois modelos do balão viram opções documentadas: A (`balaoDasAcoes="acompanha"`, a página rola e o balão fica à vista) e B (`alturaMaxima`, as linhas rolam dentro da tabela com os títulos das colunas fixos). Novo `paginar="infinito"` (carregamento infinito, usado com o modelo B).
+- Hover da linha em cinza claro (`--row-hover`); a linha aberta fica na cor de sempre, sem o cinza.
+- "Ligar e desligar cada parte": todas as tabelas usam a mestre e só deixam de ter o que não precisam; a documentação mostra a opção que liga e a que desliga cada parte, com três configurações de exemplo.
+

@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: listas longas e ligar e desligar cada parte"),
+    desc: pt("Dois modelos documentados para listas longas (balão que acompanha a rolagem, ou a tabela que rola com os títulos fixos), carregamento infinito e o guia para ligar e desligar cada parte."),
+    detalhes: pt("Respostas da dona do produto (02/12/2026): \"Acho que temos que ter os dois modelos no DS, pois vai ter situações que a nossa grid pode ter rolagem, e situações onde vai ser carregamento infinito, aí o cabeçalho do grid vai precisar ser fixo. Obs: Hover na linha da grid pode ser cinza claro, mas quando a linha é expandida, a linha permanece da cor original, sem esse cinza.\" e \"Todas passam a usar a tabela mestre, porém ela tem que sofrer alteração para cada caso — não uma nova versão, ela apenas pode deixar de ter certos elementos [...]\". balaoDasAcoes=\"acompanha\" e alturaMaxima saem de \"em estudo\" e viram opções documentadas (Listas longas: A e B); novo paginar=\"infinito\" (as próximas linhas entram sozinhas quando a última aparece; com alturaMaxima, os títulos das colunas ficam fixos). Na TabelaAdaptavel, a linha aberta fica na cor de sempre, sem o cinza do hover. Nova parte \"Ligar e desligar cada parte\": a tabela de cada parte com a opção que liga e a que desliga, e três configurações de exemplo."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: Ordenar no celular"),
     desc: pt("No celular, o botão Ordenar abre a folha de opções com as ordens possíveis; a atual fica marcada."),
     detalhes: pt("Resposta da dona do produto (02/12/2026): \"No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade. O botão ordenar abre aquela modal que sai do footer; ela já está sendo usada em algum dos produtos [...] se não for [parte do DS], precisa ser padronizada.\" Na TabelaMestre, abaixo de 640 px (onde não há títulos de coluna para tocar), a barra de ferramentas mostra o botão Ordenar, que abre a FolhaDeOpcoes (moldura \"tela\"); escolher reordena e fecha. Nova opção opcoesDeOrdem (rótulos claros, como \"Valor (maior primeiro)\"); sem ela, cada coluna que ordena vira duas opções (crescente e decrescente)."),

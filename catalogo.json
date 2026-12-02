@@ -1078,7 +1078,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "direto",
           "exports": [
             "BalaoDeAcoesEmLote"
@@ -1919,7 +1919,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2411,7 +2411,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3441,7 +3441,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3453,7 +3453,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -9582,7 +9582,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12941,7 +12941,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -15758,7 +15758,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "direto",
           "exports": [
             "LinkVerTudo"
@@ -15928,7 +15928,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Variacao",
@@ -17016,7 +17016,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Progress"
@@ -17844,7 +17844,7 @@
           "ancora": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 286,
+          "linha": 288,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17856,7 +17856,7 @@
           "ancora": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 288,
+          "linha": 290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17868,7 +17868,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -17880,7 +17880,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -18142,7 +18142,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -18158,7 +18158,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -19413,7 +19413,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19466,7 +19466,7 @@
         {
           "nome": "TextoCortado",
           "tipo": "componente",
-          "linha": 174,
+          "linha": 175,
           "descricao": "Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).",
           "props": [
             "children"
@@ -19476,7 +19476,7 @@
         {
           "nome": "TabelaAdaptavel",
           "tipo": "componente",
-          "linha": 229,
+          "linha": 230,
           "descricao": "",
           "props": [
             "colunas",
@@ -19515,7 +19515,7 @@
         {
           "nome": "BarraDeFerramentasDaTabela",
           "tipo": "componente",
-          "linha": 591,
+          "linha": 592,
           "descricao": "`inicio` (opcional): o que fica à esquerda (por exemplo, o total \"48 registros\"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.",
           "props": [
             "busca",
@@ -19529,7 +19529,7 @@
         {
           "nome": "DetalhesDaLinha",
           "tipo": "componente",
-          "linha": 623,
+          "linha": 624,
           "descricao": "DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).",
           "props": [
             "itens",
@@ -19578,7 +19578,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "direto",
           "exports": [
             "DetalhesDaLinha"
@@ -19638,7 +19638,7 @@
           "ancora": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290,
+          "linha": 292,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DetalhesDaLinha"
@@ -19655,7 +19655,7 @@
         {
           "nome": "TEXTOS_DA_TABELA_MESTRE",
           "tipo": "utilitário",
-          "linha": 142,
+          "linha": 143,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19663,7 +19663,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 366,
+          "linha": 371,
           "descricao": "",
           "props": [
             "linhas",
@@ -19715,7 +19715,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 990,
+          "linha": 1015,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",
@@ -19742,7 +19742,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659,
+          "linha": 731,
           "uso": "direto",
           "exports": [
             "TabelaMestre",
@@ -23954,7 +23954,7 @@
       "nome": "BalaoSozinho",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-      "linha": 350,
+      "linha": 352,
       "descricao": "O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias.",
       "pagina": "data",
       "paginaRotulo": "Exibição de dados",
@@ -23965,7 +23965,7 @@
           "ancora": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659
+          "linha": 731
         }
       ],
       "usaComponentes": [
@@ -29233,25 +29233,25 @@
           "id": "tm-toque",
           "titulo": "Ao tocar na linha",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 286
+          "linha": 288
         },
         {
           "id": "tm-estado",
           "titulo": "Estado",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 288
+          "linha": 290
         },
         {
           "id": "tm-largura",
           "titulo": "Largura da tabela",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 290
+          "linha": 292
         },
         {
           "id": "tabela-mestre",
           "titulo": "Tabela mestre",
           "arquivo": "src/app/components/showcase/shared/TabelaMestreDocs.tsx",
-          "linha": 659
+          "linha": 731
         }
       ]
     },
