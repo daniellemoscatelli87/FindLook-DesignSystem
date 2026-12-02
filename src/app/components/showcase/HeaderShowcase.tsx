@@ -628,8 +628,8 @@ export function HeaderShowcase() {
     },
     {
       id: "iconeAoRolar", rotulo: t("Logo becomes the icon", "Logo vira ícone ao rolar"), Icone: Minimize2,
-      desc: t("Compact version: when scrolling, the full logo gives way to the icon only. The pill and the phone header of the site always use the icon.", "Versão compacta: ao rolar, o logo completo dá lugar só ao ícone. A pílula e o header do modelo padrão no celular usam sempre o ícone."),
-      quando: t("Whenever the header stays on screen while scrolling.", "Sempre que o header fica na tela durante a rolagem."),
+      desc: t("Compact version: when scrolling, the full logo gives way to the icon only. The pill and the phone header of the site always use the icon.", "Versão compacta: ao rolar, o logo completo dá lugar só ao ícone. A pílula e o cabeçalho do modelo padrão no celular usam sempre o ícone."),
+      quando: t("Whenever the header stays on screen while scrolling.", "Sempre que o cabeçalho fica na tela durante a rolagem."),
     },
     {
       id: "someAoRolar", rotulo: t("Hides on scroll down", "Some ao descer e volta ao subir"), Icone: EyeOff,
@@ -656,7 +656,7 @@ export function HeaderShowcase() {
     },
     {
       id: "barra", rotulo: t("Bottom bar (app)", "Barra inferior (app)"), Icone: PanelBottom,
-      desc: t("Up to 5 destinations fixed at the bottom, with icon and name. With it, the header has no links and no menu button: the menu is in one place only.", "Até 5 destinos fixos no rodapé, com ícone e nome. Com ela, o header fica sem links e sem botão de menu: o menu fica em um lugar só."),
+      desc: t("Up to 5 destinations fixed at the bottom, with icon and name. With it, the header has no links and no menu button: the menu is in one place only.", "Até 5 destinos fixos no rodapé, com ícone e nome. Com ela, o cabeçalho fica sem links e sem botão de menu: o menu fica em um lugar só."),
       quando: t("Logged-in areas used every day (panels and apps).", "Áreas logadas de uso diário (painéis e apps)."),
     },
   ];
@@ -669,7 +669,7 @@ export function HeaderShowcase() {
     },
     {
       id: "foto", rotulo: t("Dark photo", "Foto escura"), Icone: ImageIcon,
-      desc: t("Photo with a dark veil (45% over the whole image and 60% more at the top, where the header is): logo version with light text and white links with a soft shadow.", "Foto com véu escuro (45% em toda a imagem e mais 60% no topo, onde fica o header): logo na versão de texto claro e links em branco com sombra suave."),
+      desc: t("Photo with a dark veil (45% over the whole image and 60% more at the top, where the header is): logo version with light text and white links with a soft shadow.", "Foto com véu escuro (45% em toda a imagem e mais 60% no topo, onde fica o cabeçalho): logo na versão de texto claro e links em branco com sombra suave."),
       quando: t("Covers with photos.", "Capas com foto de lojas e peças."),
     },
     {
@@ -686,7 +686,7 @@ export function HeaderShowcase() {
 
   const tokenGroups: TokenGroup[] = [
     {
-      group: t("Header — surfaces", "Header — superfícies"),
+      group: t("Header — surfaces", "Cabeçalho — superfícies"),
       tokens: [
         { name: t("Pill", "Pílula"), description: t("Card surface at 95%, border, rounded-full", "Superfície do card a 95%, borda, rounded-full"), light: "bg-card/95", dark: "bg-card/95" },
         { name: t("Pill shadow", "Sombra da pílula"), description: t("At rest / after scrolling", "Parada / depois de rolar"), light: "0 8px 24px -12px · 0 10px 30px -10px" },
@@ -696,7 +696,7 @@ export function HeaderShowcase() {
       ],
     },
     {
-      group: t("Header — sizes and motion", "Header — tamanhos e movimento"),
+      group: t("Header — sizes and motion", "Cabeçalho — tamanhos e movimento"),
       tokens: [
         { name: t("Height", "Altura"), description: t("Pill (with top space) / bar desktop / phone", "Pílula (com o respiro) / faixa desktop / celular"), light: "97px / 72px / 64px" },
         { name: t("Logo", "Logo"), description: t("Full desktop / full from 640 to 1023 px / symbol (below 640 px and on scroll)", "Completo desktop / completo de 640 a 1023 px / símbolo (abaixo de 640 px e ao rolar)"), light: "44px / 36px / 40px" },
@@ -738,7 +738,7 @@ export function HeaderShowcase() {
       </section>
 
       <section id="header-models">
-        <SectionHeader title={t("Models", "Modelos")} description={t("Two header models. Both follow the scroll options and the logo rule.", "Dois modelos de header. Os dois seguem as opções de rolagem e a regra do logo.")} />
+        <SectionHeader title={t("Models", "Modelos")} description={t("Two header models. Both follow the scroll options and the logo rule.", "Dois modelos de cabeçalho. Os dois seguem as opções de rolagem e a regra do logo.")} />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {opModelo.map(o => (
             <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} selo={o.selo} desc={o.desc} quando={o.quando} ativo={modelo === o.id} rotuloAcao={ver} onAcao={() => verNaDemo(() => setModelo(o.id))} />
@@ -756,7 +756,7 @@ export function HeaderShowcase() {
       </section>
 
       <section id="header-mobile">
-        <SectionHeader title={t("Phone menus", "Menus no celular")} description={t("On phones the links leave the header and go into the menu. The menu is in one place only: at the top (menu button in the header) or at the bottom (app bar), never both.", "No celular os links saem do header e vão para o menu. O menu fica em um lugar só: no topo (botão de menu no header) ou embaixo (barra de app), nunca nos dois.")} />
+        <SectionHeader title={t("Phone menus", "Menus no celular")} description={t("On phones the links leave the header and go into the menu. The menu is in one place only: at the top (menu button in the header) or at the bottom (app bar), never both.", "No celular os links saem do cabeçalho e vão para o menu. O menu fica em um lugar só: no topo (botão de menu no cabeçalho) ou embaixo (barra de app), nunca nos dois.")} />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {opMenu.map(o => (
             <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} selo={o.selo} desc={o.desc} quando={o.quando} ativo={tela === "celular" && menuCel === o.id} rotuloAcao={ver} onAcao={() => verNaDemo(() => { setTela("celular"); setMenuCel(o.id); })} />
@@ -766,7 +766,7 @@ export function HeaderShowcase() {
       </section>
 
       <section id="header-backgrounds">
-        <SectionHeader title={t("Backgrounds behind the header", "Fundos por trás do header")} description={t("What is behind the logo defines its version.", "O que está atrás do logo define a versão dele.")} />
+        <SectionHeader title={t("Backgrounds behind the header", "Fundos por trás do cabeçalho")} description={t("What is behind the logo defines its version.", "O que está atrás do logo define a versão dele.")} />
         <div className="mb-4">
           <Callout title={t("Full logo rule", "Regra do logo completo")}>
             {t(
@@ -791,7 +791,7 @@ export function HeaderShowcase() {
               t("When the menu opens, focus goes to the first link; Tab stays inside the menu.", "Ao abrir o menu, o foco vai para o primeiro link; o Tab fica dentro do menu."),
               t("Esc, the X and tapping outside close the menu, and focus returns to the menu button.", "Esc, o X e tocar fora fecham o menu, e o foco volta para o botão de menu."),
               t("The current page has aria-current=\"page\", in one place only.", "A página atual tem aria-current=\"page\", em um lugar só."),
-              t("A header that hides comes back at the top, with the menu open and when keyboard focus reaches it.", "O header que some volta no topo, com o menu aberto e quando o foco do teclado chega nele."),
+              t("A header that hides comes back at the top, with the menu open and when keyboard focus reaches it.", "O cabeçalho que some volta no topo, com o menu aberto e quando o foco do teclado chega nele."),
               t("Transitions are turned off with reduced motion.", "As transições são desligadas com movimento reduzido."),
               t("White text over a photo only with the veil (minimum contrast 4.5:1).", "Texto branco sobre foto só com o véu (contraste mínimo de 4,5:1)."),
               t("Bottom bar: icon always with a name.", "Barra inferior: ícone sempre com nome."),
@@ -810,14 +810,14 @@ export function HeaderShowcase() {
         <SectionHeader title={t("Usage", "Uso")} />
         <DoDont
           dos={[
-            t("Keep the menu in one place: header (top) or app bar (bottom).", "Mantenha o menu em um lugar só: header (topo) ou barra de app (embaixo)."),
+            t("Keep the menu in one place: header (top) or app bar (bottom).", "Mantenha o menu em um lugar só: cabeçalho (topo) ou barra de app (embaixo)."),
             t("Choose the logo version by what is behind it, every time the background changes.", "Escolha a versão do logo pelo que está atrás dele, toda vez que o fundo mudar."),
-            t("Keep the main action in the header and repeat it in the phone menu.", "Mantenha a ação principal no header e repita no menu do celular."),
+            t("Keep the main action in the header and repeat it in the phone menu.", "Mantenha a ação principal no cabeçalho e repita no menu do celular."),
           ]}
           donts={[
-            t("Do not show the menu button in the header and the bottom bar at the same time.", "Não mostre o botão de menu no header e a barra inferior ao mesmo tempo."),
+            t("Do not show the menu button in the header and the bottom bar at the same time.", "Não mostre o botão de menu no cabeçalho e a barra inferior ao mesmo tempo."),
             t("Do not put the full logo with light text on a light background, or with dark text on a dark one or on a photo.", "Não use o logo completo de texto claro sobre fundo claro, nem o de texto escuro sobre fundo escuro ou foto."),
-            t("Do not leave a transparent header over content after scrolling.", "Não deixe o header transparente sobre o conteúdo depois da rolagem."),
+            t("Do not leave a transparent header over content after scrolling.", "Não deixe o cabeçalho transparente sobre o conteúdo depois da rolagem."),
           ]}
         />
       </section>

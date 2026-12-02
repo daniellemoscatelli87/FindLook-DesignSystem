@@ -129,7 +129,7 @@
           "ancora": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 513,
+          "linha": 522,
           "uso": "direto",
           "exports": [
             "Accordion",
@@ -232,7 +232,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 768,
           "uso": "dentro de outro exemplo",
@@ -489,7 +489,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 746,
+          "linha": 755,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertDialog",
@@ -2363,7 +2363,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426,
+          "linha": 435,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3078,7 +3078,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "Calendar"
@@ -6662,7 +6662,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "Dialog",
@@ -7211,7 +7211,7 @@
           "ancora": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 373,
+          "linha": 382,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -7227,7 +7227,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 844,
+          "linha": 855,
           "uso": "direto",
           "exports": [
             "DropdownMenu",
@@ -12561,7 +12561,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 746,
+          "linha": 755,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Input"
@@ -13888,7 +13888,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 844,
+          "linha": 855,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -14663,7 +14663,7 @@
           "ancora": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 347,
+          "linha": 356,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Pagination",
@@ -14952,7 +14952,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": "Página com abas e cards",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 760,
+          "linha": 769,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -15752,7 +15752,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": "Página com abas e cards",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 760,
+          "linha": 769,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -16246,7 +16246,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu lateral",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 790,
+          "linha": 799,
           "uso": "direto",
           "exports": [
             "MenuLateralProvider",
@@ -16279,7 +16279,7 @@
           "ancora": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 844,
+          "linha": 855,
           "uso": "direto",
           "exports": [
             "CampoDeBuscaGlobal",
@@ -16713,7 +16713,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426,
+          "linha": 435,
           "uso": "direto",
           "exports": [
             "Popover",
@@ -18206,7 +18206,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 746,
+          "linha": 755,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Sheet",
@@ -19143,7 +19143,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": "Página com abas e cards",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 760,
+          "linha": 769,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -19628,7 +19628,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 746,
+          "linha": 755,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Textarea"
@@ -20707,7 +20707,7 @@
           "ancora": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 591,
+          "linha": 600,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23693,7 +23693,7 @@
       "nome": "DataNaJanela",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 297,
+      "linha": 306,
       "descricao": "Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições (overlays)",
@@ -23704,7 +23704,7 @@
           "ancora": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426
+          "linha": 435
         }
       ],
       "usaComponentes": [
@@ -24014,7 +24014,7 @@
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 768
         }
@@ -24097,7 +24097,7 @@
       "nome": "ExemploMenuRecolhivel",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 173,
+      "linha": 182,
       "descricao": "Exemplo da moldura do painel, igual à do site do design system: barra superior branca de ponta a ponta (logo à esquerda, perfil à direita); embaixo, o menu lateral com o botão \"≡ Menu\" no topo, que recolhe e expande.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24108,7 +24108,7 @@
           "ancora": "menu-painel",
           "titulo": "Menu lateral",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 790
+          "linha": 799
         }
       ],
       "usaComponentes": [
@@ -24127,7 +24127,7 @@
       "nome": "ExemploOpcaoA",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 222,
+      "linha": 231,
       "descricao": "Cabeçalho da página fora do card (título, descrição e abas); conteúdo em cards com cabeçalho de ícone, um card por assunto. Sem linhas desnecessárias.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24138,7 +24138,7 @@
           "ancora": "cabecalho-pagina-cards",
           "titulo": "Página com abas e cards",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 760
+          "linha": 769
         }
       ],
       "usaComponentes": [
@@ -25072,7 +25072,7 @@
       "ancora": "dropdown",
       "titulo": "Menu suspenso (dropdown)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 373,
+      "linha": 382,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "DropdownMenu",
@@ -25088,7 +25088,7 @@
       "ancora": "dialogs",
       "titulo": "Diálogos",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 426,
+      "linha": 435,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "Calendar",
@@ -25102,7 +25102,7 @@
       "ancora": "accordion",
       "titulo": "Sanfona (accordion)",
       "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-      "linha": 513,
+      "linha": 522,
       "elementosFeitosAMao": 8,
       "usaComponentes": [
         "Accordion",
@@ -28935,31 +28935,31 @@
           "id": "pagination",
           "titulo": "Paginação",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 347
+          "linha": 356
         },
         {
           "id": "dropdown",
           "titulo": "Menu suspenso (dropdown)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 373
+          "linha": 382
         },
         {
           "id": "dialogs",
           "titulo": "Diálogos",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 426
+          "linha": 435
         },
         {
           "id": "accordion",
           "titulo": "Sanfona (accordion)",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 513
+          "linha": 522
         },
         {
           "id": "overlays-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 591
+          "linha": 600
         },
         {
           "id": "mais-acoes",
@@ -29075,7 +29075,7 @@
         },
         {
           "id": "header-backgrounds",
-          "titulo": "Fundos por trás do header",
+          "titulo": "Fundos por trás do cabeçalho",
           "tituloEn": "Backgrounds behind the header",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
           "linha": 768
@@ -29110,19 +29110,19 @@
           "id": "cabecalho-pagina-cards",
           "titulo": "Página com abas e cards",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 760
+          "linha": 769
         },
         {
           "id": "menu-painel",
           "titulo": "Menu lateral",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 790
+          "linha": 799
         },
         {
           "id": "barra-superior",
           "titulo": "Barra superior",
           "arquivo": "src/app/components/showcase/OverlaysShowcase.tsx",
-          "linha": 844
+          "linha": 855
         },
         {
           "id": "site-cabecalho",
@@ -29182,7 +29182,7 @@
           "id": "cabecalhos-area-logada",
           "titulo": "Área logada (painéis)",
           "arquivo": "src/app/components/showcase/shared/CabecalhosEMenus.tsx",
-          "linha": 76
+          "linha": 75
         },
         {
           "id": "header-logo-celular",

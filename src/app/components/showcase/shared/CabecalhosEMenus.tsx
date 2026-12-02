@@ -26,12 +26,12 @@ export function ancoraDeCabecalhosEMenus(ancora?: string | null) {
   return parteDaAncora(ancora) !== null;
 }
 
-/** Abertura de cada parte: título (com a âncora da parte) e uma frase sobre quando usar. */
-function AberturaDaParte({ id, titulo, quando }: { id: string; titulo: string; quando: string }) {
+/** Abertura de cada parte, logo abaixo das abas: só a frase sobre quando usar (o nome já está na aba), com a âncora da parte. */
+function AberturaDaParte({ id, quando }: { id: string; quando: string }) {
   return (
-    <div id={id} className="scroll-mt-32">
-      <SectionHeader title={titulo} description={quando} />
-    </div>
+    <p id={id} className="mb-12 max-w-[65ch] scroll-mt-32 text-body leading-relaxed text-muted-foreground">
+      {quando}
+    </p>
   );
 }
 
@@ -47,7 +47,7 @@ export function PaginaCabecalhosEMenus({ ancora, site, areaLogada }: { ancora?: 
     { valor: "area-logada", rotulo: t("Logged-in area (panels)", "Área logada (painéis)") },
   ];
   return (
-    <div className="space-y-10 pb-16">
+    <div className="pb-16">
       <div className="space-y-6">
         <SectionHeader
           title={t("Headers & menus", "Cabeçalhos e menus")}
@@ -58,30 +58,28 @@ export function PaginaCabecalhosEMenus({ ancora, site, areaLogada }: { ancora?: 
         />
         <AbasDaPagina idBase="cabecalhos" rotulo={t("Parts of the page", "Partes da página")} abas={abas} valor={parte} onChange={(v) => setParte(v as ParteDosCabecalhos)} />
       </div>
-      <div id="cabecalhos-painel" role="tabpanel" aria-labelledby={`cabecalhos-aba-${parte}`} className="space-y-16 outline-none">
+      <div id="cabecalhos-painel" role="tabpanel" aria-labelledby={`cabecalhos-aba-${parte}`} className="mt-6 outline-none">
         {parte === "site" ? (
           <>
             <AberturaDaParte
               id="cabecalhos-site"
-              titulo={t("Site (landing pages)", "Site (landing pages)")}
               quando={t(
                 "For the public pages, before login: the site header, the phone menu and the menu of the sections of a long page.",
                 "Para as páginas públicas, antes do login: o cabeçalho do site, o menu do celular e o menu das seções de uma página longa.",
               )}
             />
-            {site}
+            <div className="space-y-16">{site}</div>
           </>
         ) : (
           <>
             <AberturaDaParte
               id="cabecalhos-area-logada"
-              titulo={t("Logged-in area (panels)", "Área logada (painéis)")}
               quando={t(
                 "For the screens of the panels, after login: the top bar, the side menu, the account menu and the header of each page.",
                 "Para as telas dos painéis, depois do login: a barra superior, o menu lateral, o menu da conta e o cabeçalho de cada página.",
               )}
             />
-            {areaLogada}
+            <div className="space-y-16">{areaLogada}</div>
           </>
         )}
       </div>

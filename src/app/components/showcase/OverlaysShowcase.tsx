@@ -157,6 +157,15 @@ function ListaDePartes({ itens, className = "" }: { itens: { nome: string; texto
   );
 }
 
+/** As partes do menu do painel, na ordem em que aparecem (exemplo da Anatomia do menu). */
+const partesDoMenu = [
+  { nome: "Troca de loja", texto: "No topo, a loja atual (SeletorDeLoja), com o selo de verificada. Quem cuida de mais de uma loja troca por aqui." },
+  { nome: "Páginas do dia a dia", texto: "O primeiro grupo (GrupoDoMenu), sem título: as páginas mais usadas. A página aberta fica no rosa de selecionado; o hover é cinza." },
+  { nome: "Contador", texto: "Ao lado de um item, o número de novidades daquela página (por exemplo, pedidos novos), também dito para leitores de tela." },
+  { nome: "Grupos por assunto", texto: "Os outros grupos têm título curto (\"Minha loja\") e juntam as páginas do mesmo assunto." },
+  { nome: "Plano no rodapé", texto: "No fim do menu, o plano atual e o preço (CardDePlano compacto), com o link para gerenciar o plano." },
+];
+
 const itensDoMenu = [
   { id: "inicio", rotulo: "Início", icone: <House /> },
   { id: "pedidos", rotulo: "Pedidos", icone: <ShoppingBag />, contador: 3 },
@@ -791,7 +800,8 @@ export function SecaoMenuEBarraDoPainel() {
           <SectionHeader title="Menu do painel" description="Menu lateral do painel da loja: troca de loja, páginas agrupadas por assunto e o plano atual no rodapé. Nas telas a partir de 1024 px, pode ficar expandido ou recolhido (só ícones)." />
           <SubSection title="Anatomia do menu">
             <ShowcaseCard>
-              <div>
+              {/* O menu e, ao lado, as partes dele (no celular, uma embaixo da outra). */}
+              <div className="grid gap-6 md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8">
                 <div className="w-64 max-w-full">
                   <nav aria-label="Menu do painel (exemplo)" className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
                     <SeletorDeLoja loja="Ateliê Aurora" />
@@ -812,6 +822,7 @@ export function SecaoMenuEBarraDoPainel() {
                     <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" className="mt-2" />
                   </nav>
                 </div>
+                <ListaDePartes itens={partesDoMenu} />
               </div>
             </ShowcaseCard>
           </SubSection>
