@@ -218,6 +218,9 @@ type EtapaDoCadastroProps = {
   obrigatorios?: string;
   /** Erro geral da etapa (por exemplo, falha ao salvar), num Alerta de erro. */
   erro?: React.ReactNode;
+  /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
+   *  descrição: o que a pessoa pode fazer. É o padrão de todo alerta (título + descrição). */
+  tituloDoErro?: React.ReactNode;
   /** Erros dos campos, para o resumo no topo. O resumo só aparece com 2 erros ou mais (com 1, basta o erro no campo). */
   resumoDeErros?: ErroDoResumo[];
   lateral?: React.ReactNode;
@@ -226,7 +229,7 @@ type EtapaDoCadastroProps = {
   children?: React.ReactNode;
 };
 
-function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
+function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
@@ -244,6 +247,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, re
           {erro && (
             <Alert variant="error" className="mt-5">
               <XCircle aria-hidden />
+              {tituloDoErro && <AlertTitle>{tituloDoErro}</AlertTitle>}
               <AlertDescription>{erro}</AlertDescription>
             </Alert>
           )}
