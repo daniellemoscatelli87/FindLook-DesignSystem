@@ -16,7 +16,7 @@ import {
   ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
-import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, FaixaDeEstado, LinkVerTudo, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
+import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, LinkVerTudo, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
 import { Rosca, BarrasHorizontais, MapaCoropletico } from "../ui/graficos";
 import { TabelaDeProdutos, CelulaDeProduto, MedidorDeDesempenho, BarraDeAcoesEmLote } from "../ui/painel-produtos";
 import { produtosExemplo, dadosDesempenho, contagensExemplo } from "./PainelTemplates";
@@ -25,6 +25,7 @@ import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
 import { SecaoTabelaMestre } from "./shared/TabelaMestreDocs";
+import { CardComBarraLateral } from "../ui/card-com-barra-lateral";
 import { SecaoMapaComFaixas, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -648,7 +649,7 @@ export function UsoComLimite() {
   );
 }
 
-/** Andamento de uma tarefa longa (FaixaDeEstado + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. */
+/** Andamento de uma tarefa longa (CardComBarraLateral + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. */
 export function AndamentoDeTarefa() {
   return (
     <div className="@container max-w-3xl">
@@ -659,14 +660,13 @@ export function AndamentoDeTarefa() {
         acao={<Button size="sm" disabled><RefreshCw aria-hidden /> Buscar lojas agora</Button>}
       >
         <div className="space-y-5">
-          <FaixaDeEstado
-            estado={
-              <span className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-muted px-2 text-label font-semibold text-foreground">
-                <PauseCircle aria-hidden className="h-3.5 w-3.5 text-muted-foreground" /> Pausada
-              </span>
-            }
+          {/* O estado num card com barra lateral: o ícone grande (pausada: base e ícone cinza, a regra da base do ícone para
+              o que está parado), o que acontece e o que vem depois. */}
+          <CardComBarraLateral
+            icone={<PauseCircle />}
+            tomDoIcone="desabilitado"
             titulo="Pausa por limite do Google"
-            texto="A busca continua sozinha em 01/12/2026, de onde parou."
+            descricao="Busca pausada. Ela continua sozinha em 01/12/2026, de onde parou."
           />
           <ProgressoRotulado rotulo="Progresso da busca" pct={41.7} />
           <ResumoEmLinha

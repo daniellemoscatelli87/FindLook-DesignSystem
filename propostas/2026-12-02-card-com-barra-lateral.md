@@ -32,3 +32,6 @@ Capturas da sessão: `card-barra-lateral` (seção) e a linha aberta da tabela m
 
 ## Responsividade
 No celular (abaixo de 640 px), a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo (a lógica do computador espelhada). Pedido: "No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade."
+
+## Levantamento (02/12/2026)
+"Altere esses casos que você trouxe para o novo modelo de card com a barra colorida e me traga para eu analisar cada caso como ficou." No exemplo Cards › Andamento de tarefa, o estado (antes, a faixa rosa com o chip "Pausada") passa a ser o card com barra lateral, com o ícone grande de pausa em base cinza (tom "desabilitado", a regra da base do ícone para o que está parado), o título e o texto. Capturas antes × depois em 1280 e 390 px.

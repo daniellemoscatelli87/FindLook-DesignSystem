@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Andamento de tarefa: o estado no card com barra lateral"),
+    desc: pt("No exemplo de andamento de uma tarefa, o estado passa a ser o card com barra lateral, com o ícone grande."),
+    detalhes: pt("Pedido da dona do produto (02/12/2026): \"Altere esses casos que você trouxe para o novo modelo de card com a barra colorida e me traga para eu analisar cada caso como ficou.\" No exemplo Cards › Andamento de tarefa, o estado (antes, a faixa rosa com o chip \"Pausada\") passa a ser o CardComBarraLateral com o ícone grande de pausa (base e ícone cinza, tom \"desabilitado\", a regra da base do ícone para o que está parado), o título e o texto, que diz que a busca está pausada."),
+    page: "cards", anchor: "card-andamento",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: listas longas e ligar e desligar cada parte"),
     desc: pt("Dois modelos documentados para listas longas (balão que acompanha a rolagem, ou a tabela que rola com os títulos fixos), carregamento infinito e o guia para ligar e desligar cada parte."),
     detalhes: pt("Respostas da dona do produto (02/12/2026): \"Acho que temos que ter os dois modelos no DS, pois vai ter situações que a nossa grid pode ter rolagem, e situações onde vai ser carregamento infinito, aí o cabeçalho do grid vai precisar ser fixo. Obs: Hover na linha da grid pode ser cinza claro, mas quando a linha é expandida, a linha permanece da cor original, sem esse cinza.\" e \"Todas passam a usar a tabela mestre, porém ela tem que sofrer alteração para cada caso — não uma nova versão, ela apenas pode deixar de ter certos elementos [...]\". balaoDasAcoes=\"acompanha\" e alturaMaxima saem de \"em estudo\" e viram opções documentadas (Listas longas: A e B); novo paginar=\"infinito\" (as próximas linhas entram sozinhas quando a última aparece; com alturaMaxima, os títulos das colunas ficam fixos). Na TabelaAdaptavel, a linha aberta fica na cor de sempre, sem o cinza do hover. Nova parte \"Ligar e desligar cada parte\": a tabela de cada parte com a opção que liga e a que desliga, e três configurações de exemplo."),

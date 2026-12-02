@@ -362,7 +362,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).
 - **Componentes:**
   - `CardComBarraLateral` (props: `tom`, `as`, `icone`, `tomDoIcone`, `titulo`, `descricao`, `nivelDoTitulo`, `className`, `children`)
-- **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Cards › O que evitar (`cards#card-evitar`)
+- **Onde ver:** Cards › Card com barra lateral (`cards#card-barra-lateral`) · Cards › Andamento de tarefa (`cards#card-andamento`) · Cards › O que evitar (`cards#card-evitar`)
 
 ### card-de-depoimento
 
@@ -1919,7 +1919,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `CardPorFundo` | Cards › Por fundo (`cards#card-fundos`) | [src/app/components/showcase/CardShowcase.tsx:392](src/app/components/showcase/CardShowcase.tsx#L392) | `Button`, `Card` | 2 |
 | `DemoMesmaAltura`<br>Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:417](src/app/components/showcase/CardShowcase.tsx#L417) | `Badge`, `Button`, `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardMidia` +4 | 2 |
 | `CardDeExemplo`<br>Card pequeno dos exemplos certo e errado. | Cards › Mesma altura ou um por linha (`cards#card-mesma-altura`) | [src/app/components/showcase/CardShowcase.tsx:489](src/app/components/showcase/CardShowcase.tsx#L489) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle` | 1 |
-| `AndamentoDeTarefa`<br>Andamento de uma tarefa longa (FaixaDeEstado + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. | Cards › Andamento de tarefa (`cards#card-andamento`) | [src/app/components/showcase/DataShowcase.tsx:652](src/app/components/showcase/DataShowcase.tsx#L652) | `Button`, `CardDoPainel`, `FaixaDeEstado`, `LinkVerTudo`, `ProgressoRotulado`, `ResumoEmLinha` | 3 |
+| `AndamentoDeTarefa`<br>Andamento de uma tarefa longa (CardComBarraLateral + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. | Cards › Andamento de tarefa (`cards#card-andamento`) | [src/app/components/showcase/DataShowcase.tsx:653](src/app/components/showcase/DataShowcase.tsx#L653) | `Button`, `CardComBarraLateral`, `CardDoPainel`, `LinkVerTudo`, `ProgressoRotulado`, `ResumoEmLinha` | 1 |
 | `WobbleCardConteudo`<br>Card com wobble: demonstração com controles (usada na página Cards). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/MotionShowcase.tsx:1892](src/app/components/showcase/MotionShowcase.tsx#L1892) |  | 5 |
 | `ShineBorderConteudo`<br>Shine Border: velocidades, combinações de cor, tokens e acessibilidade (usado na página Cards). | Cards › Borda brilhante (shine border) (`cards#card-shine`) | [src/app/components/showcase/MotionShowcase.tsx:1996](src/app/components/showcase/MotionShowcase.tsx#L1996) | `ShineBorder` | 5 |
 | `CardExemplo`<br>Card de exemplo da regra: título, texto e a linha da ação. | Cards › A ação no card (`cards#card-acao`) | [src/app/components/showcase/shared/AcaoNoCardDocs.tsx:47](src/app/components/showcase/shared/AcaoNoCardDocs.tsx#L47) | `Card`, `CardContent`, `CardDescription`, `CardHeader`, `CardTitle` | 1 |
@@ -2052,8 +2052,8 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Como escolher (`graficos#graficos-escolher`) | [src/app/components/showcase/GraficosShowcase.tsx:824](src/app/components/showcase/GraficosShowcase.tsx#L824) | `GradeDeCards` | 4 |
 | Gráficos › Insight card (`graficos#graficos-insight`) | [src/app/components/showcase/GraficosShowcase.tsx:915](src/app/components/showcase/GraficosShowcase.tsx#L915) | `BarrasOrdenadas`, `BlocoDoInsight`, `CardDeInsight` | 3 |
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1150](src/app/components/showcase/GraficosShowcase.tsx#L1150) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
-| Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:215](src/app/components/showcase/DataShowcase.tsx#L215) | `ConteudoDaDicaDeGrafico` | 3 |
-| Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:401](src/app/components/showcase/DataShowcase.tsx#L401) |  | 10 |
+| Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:216](src/app/components/showcase/DataShowcase.tsx#L216) | `ConteudoDaDicaDeGrafico` | 3 |
+| Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:402](src/app/components/showcase/DataShowcase.tsx#L402) |  | 10 |
 | Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:434](src/app/components/showcase/FeedbackShowcase.tsx#L434) |  | 4 |
 | Feedback › Carregamento (skeleton) (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:477](src/app/components/showcase/FeedbackShowcase.tsx#L477) | `Skeleton` | 7 |
 | Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:559](src/app/components/showcase/FeedbackShowcase.tsx#L559) |  | 4 |
