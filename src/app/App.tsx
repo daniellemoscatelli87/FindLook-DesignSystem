@@ -511,7 +511,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "tabs",              label: "Tabs",     sectionId: "feedback" },
           { id: "abas-contador",     label: "Abas com contador", sectionId: "feedback" },
           { id: "alerts",            label: "Alerts",   sectionId: "feedback" },
-          { id: "alerta-sem-titulo", label: "Alerta só com descrição", sectionId: "feedback" },
+          { id: "titulo-e-descricao", label: "Mensagem do alerta", sectionId: "feedback" },
           { id: "alerta-com-acao",   label: "Alerta com ação", sectionId: "feedback" },
           { id: "banner-promocional", label: "Banner promocional", sectionId: "feedback" },
           { id: "toasts",            label: "Toasts",   sectionId: "feedback" },
