@@ -39,9 +39,9 @@ import { CardComBarraLateral } from "./card-com-barra-lateral";
  *   da última (por exemplo, "Mostrar mais" ou "Adicionar"). `destaque` na coluna: a coluna em destaque (comparação).
  * Os detalhes da linha aberta ficam numa base cinza, alinhada à primeira coluna de dados; use DetalhesDaLinha dentro.
  * - `aparencia="limpa"` (a da tabela mestre): sem linhas sobrando. O cabeçalho das colunas é uma barra cinza clara de
- *   cantos arredondados, sem linhas; as linhas da tabela ficam separadas por um fio suave; a seta de abrir fica na cor
- *   da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à esquerda), entre a seta e as
- *   ações; o aviso das colunas de fora fica sem linha em cima.
+ *   cantos arredondados, sem linhas; as linhas da tabela não têm fio entre elas (só a lista do celular, um fio suave); a
+ *   seta de abrir fica na cor da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à
+ *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima.
  */
 
 export type ColunaDaTabela<T> = {
@@ -256,8 +256,10 @@ export function TabelaAdaptavel<T>({
   className,
 }: TabelaAdaptavelProps<T>) {
   const limpa = aparencia === "limpa";
-  // Fio entre as linhas: o normal no padrão; mais suave na aparência limpa.
-  const fio = limpa ? "border-border/60" : "border-border";
+  // Fio entre as linhas: o normal no padrão. Na aparência limpa, a tabela não tem fio entre as linhas (o respiro e o
+  // hover separam); na lista do celular, um fio suave.
+  const fio = limpa ? "border-transparent" : "border-border";
+  const fioDaLista = limpa ? "border-border/60" : "border-border";
   const tx = { foraDaTela: "Nesta largura ficam de fora:", acoes: "Ações", ordenar: "Ordenar por", selecionarTodas: "Selecionar todas", selecionar: "Selecionar", verDetalhes: "Ver detalhes", esconderDetalhes: "Esconder detalhes", detalhes: "Detalhes", ...textos };
   // Linhas abertas (acordeão): controladas (expandidas + onExpandidasChange) ou da própria tabela.
   const [abertasProprias, setAbertasProprias] = React.useState<Set<string>>(() => new Set());
@@ -397,7 +399,7 @@ export function TabelaAdaptavel<T>({
                   data-atual={atual || undefined}
                   aria-current={atual ? "true" : undefined}
                   onClick={tocarNaLinha(l)}
-                  className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fio, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
+                  className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fioDaLista, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "hover:bg-[var(--row-hover)]")}
                 >
                   {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
                   <div className="min-w-0 flex-1">
@@ -527,7 +529,7 @@ export function TabelaAdaptavel<T>({
                     <tr data-detalhes className={cn("border-b last:border-b-0", fio, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : "")}>
                       {limpa ? (
                         // Aparência limpa: os detalhes num card com a barra da marca à esquerda, da seta até antes das ações.
-                        <td colSpan={totalDeColunas} className="pb-4 pt-0" style={{ paddingLeft: (selecionavel ? LARGURA_DA_SELECAO : 0) + 8, paddingRight: acoes ? larguraDasAcoes : 16 }}>
+                        <td colSpan={totalDeColunas} className="pb-4 pt-0" style={{ paddingLeft: (selecionavel ? LARGURA_DA_SELECAO : 0) + 8, paddingRight: 8 }}>
                           <CardComBarraLateral id={idDosDetalhes} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="p-4 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                             {detalhes}
                           </CardComBarraLateral>
@@ -612,20 +614,24 @@ export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, ini
  * `ocultas` que a tabela passa ao `expandir` e informações a mais).
  * - variante "lista" (padrão): pares rótulo e valor alinhados (os rótulos numa coluna, os valores na outra).
  * - variante "blocos" (a da tabela mestre): cada informação num bloco cinza bem claro, lado a lado e quebrando de linha
- *   quando não cabe (cada bloco na largura do que tem dentro); em cada bloco, o ícone (opcional) e o rótulo em cinza
- *   em cima e o valor embaixo.
+ *   numa linha só quando há espaço e quebrando de linha nas larguras estreitas; em cada bloco, o ícone (opcional) e o
+ *   rótulo em cinza em cima e o valor embaixo.
  */
 export function DetalhesDaLinha({ itens, variante = "lista", className }: { itens: { rotulo: string; valor: React.ReactNode; icone?: React.ReactNode }[]; variante?: "lista" | "blocos"; className?: string }) {
   if (variante === "blocos") {
     return (
-      <dl data-slot="detalhes-da-linha" data-variante="blocos" className={cn("m-0 flex flex-wrap gap-3 text-body-sm", className)}>
+      // Numa linha só quando há espaço (a partir de 44rem de largura): os blocos dividem a largura na proporção do que
+      // têm dentro; mais estreito, quebram de linha.
+      <div className="@container">
+      <dl data-slot="detalhes-da-linha" data-variante="blocos" className={cn("m-0 flex flex-wrap gap-2 text-body-sm @[44rem]:flex-nowrap", className)}>
         {itens.map((i) => (
-          <div key={i.rotulo} className="min-w-32 max-w-full rounded-md bg-muted/40 px-3 py-2">
+          <div key={i.rotulo} className="min-w-32 max-w-full rounded-md bg-muted/40 px-2.5 py-2 @[44rem]:min-w-0 @[44rem]:flex-auto">
             <dt className="flex items-center gap-1.5 whitespace-nowrap text-muted-foreground">{i.icone && <span aria-hidden className="inline-flex [&>svg]:size-4">{i.icone}</span>}{i.rotulo}</dt>
             <dd className="m-0 mt-1 min-w-0 text-foreground [overflow-wrap:break-word]">{i.valor}</dd>
           </div>
         ))}
       </dl>
+      </div>
     );
   }
   return (
