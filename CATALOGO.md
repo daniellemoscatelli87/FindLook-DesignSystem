@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 174 arquivos de componentes em `src/app/components/ui/` com 550 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 343 âncoras no site (https://designsystem.findlook.com.br) · 79 propostas de componente.
+**Resumo:** 174 arquivos de componentes em `src/app/components/ui/` com 550 componentes exportados · 109 templates e padrões ainda só em demonstração · 53 seções com marcação feita à mão · 197 tokens · 38 páginas e 343 âncoras no site (https://designsystem.findlook.com.br) · 80 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -809,7 +809,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Rosca` (props: `partes`, `centro`, `rotuloCentro`, `rotulo`, `className`): Rosca A rosca do DS é a redesenhada (GraficoDeRosca, em graficos-inteligencia.tsx): anel fino, tons por importância (coresPorImportancia) da maior para a menor parte, "Outros" em cinza e por último, percentual escrito junto de cada parte.
   - `BarrasHorizontais` (props: `linhas`, `maximo`, `legenda`, `rotulo`, `comoLink`, `className`)
   - `LegendaDoMapa` (props: `faixas`, `pontas`, `semValor`, `rotulo`, `className`): Legenda do mapa: em lista, com as faixas fixas (um quadrado da cor e o texto de cada faixa); sem `faixas`, a escala contínua das 5 cores entre duas pontas (`pontas`, padrão "Menos" e "Mais"), a mesma do mapa sem faixas.
-  - `MapaCoropletico` (props: `viewBox`, `regioes`, `valores`, `rotulo`, `rotuloDoValor`, `escolhida`, `onEscolher`, `marcadores`, `nomesCurtos`, `legenda`, `faixas`, `mostrarLegenda`, `etiquetas`, `semDado`, `zoom`, `dicas`, `rotulosDoZoom`, `cartao`, `cantoDoCartao`, `previa`, `onPrevia`, `teclado`, `nomesNoZoom`, `escalaDosNomes`, `focar`, `className`)
+  - `MapaCoropletico` (props: `viewBox`, `regioes`, `valores`, `rotulo`, `rotuloDoValor`, `escolhida`, `onEscolher`, `marcadores`, `nomesCurtos`, `legenda`, `faixas`, `mostrarLegenda`, `etiquetas`, `semDado`, `zoom`, `dicas`, `rotulosDoZoom`, `cartao`, `cantoDoCartao`, `previa`, `onPrevia`, `teclado`, `nomesNoZoom`, `escalaDosNomes`, `focar`, `travado`, `onDestravar`, `avisoDaTrava`, `className`)
 - **Funções e constantes:** `faixaDoMapa`, `corDoMapa`
 - **Onde ver:** Exibição de dados › Rosca, barras e mapa (`data#grafico-participacao`) · Exibição de dados › Barras horizontais com link (`data#barras-horizontais-com-link`) · Exibição de dados › Mapa com faixas e números (`data#mapa-com-faixas`) · e mais 1 seções (ver `catalogo.json`)
 
@@ -1330,7 +1330,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/partner-card.tsx](src/app/components/ui/partner-card.tsx)
 - **Quando usar:** PartnerCard (card de convite ao parceiro): Card que convida ao cadastro: selo, título com destaque, texto curto, ação principal (no horizontal, o visual fica à esquerda, como a mídia do Card, e as ações na ponta direita) e link secundário opcional. Vertical ou horizontal; tamanhos p, m e g. Sem orientation, segue a GradeDeCards: horizontal quando a grade virou lista.
 - **Componentes:**
-  - `PartnerCard` (props: `orientation`, `size`, `eyebrow`, `title`, `description`, `cta`, `secondary`, `visual`, `surface`, `numeros`, `divisorDaAcao`, `className`)
+  - `PartnerCard` (props: `orientation`, `size`, `eyebrow`, `title`, `description`, `cta`, `secondary`, `visual`, `surface`, `numeros`, `divisorDaAcao`, `formato`, `className`)
 - **Onde ver:** Cards › Arquitetura de informação (`cards#card-ia`) · Cards › Card de convite ao parceiro (`cards#card-partner`)
 
 ### password-field
@@ -1479,7 +1479,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/segmented-control.tsx](src/app/components/ui/segmented-control.tsx)
 - **Quando usar:** SegmentedControl (controle segmentado): Opções acopladas, uma selecionada por vez, que se tocam como botões. Use para escolhas curtas e exclusivas (2 a 5 opções, rótulos de uma ou duas palavras): filtro, condição, período, modo de exibição. Sempre há uma opção selecionada. Teclado: setas movem a seleção; Tab entra e sai do grupo.
 - **Componentes:**
-  - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `className`)
+  - `SegmentedControl` (props: `options`, `value`, `defaultValue`, `onValueChange`, `variant`, `size`, `fullWidth`, `soIcone`, `className`)
 - **Funções e constantes:** `useEscolhaSegmentada`
 - **Onde ver:** Botões › Cartões de escolha (`buttons#cartoes-de-escolha`) · Exibição de dados › Grade de miniaturas (`data#grade-de-miniaturas`) · Linha do tempo › Demonstração (`timeline#timeline-demo`) · e mais 14 seções (ver `catalogo.json`)
 
@@ -2014,11 +2014,11 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1669](src/app/components/showcase/MotionShowcase.tsx#L1669) |  | 6 |
 | Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:154](src/app/components/showcase/CatalogoShowcase.tsx#L154) | `Input` | 5 |
 | Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:332](src/app/components/showcase/ProdutoShowcase.tsx#L332) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
-| Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:168](src/app/components/showcase/FormShowcase.tsx#L168) | `Button`, `Campo` | 5 |
+| Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:169](src/app/components/showcase/FormShowcase.tsx#L169) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:1030](src/app/components/showcase/CardShowcase.tsx#L1030) | `BrilhoDeSelecionado`, `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards` +3 | 3 |
 | Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1184](src/app/components/showcase/CardShowcase.tsx#L1184) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
-| Cards › Vidro no tema escuro (`cards#card-glass-escuro`) | [src/app/components/showcase/CardShowcase.tsx:1537](src/app/components/showcase/CardShowcase.tsx#L1537) | `Card`, `GlassCard`, `GradeDeCards`, `LuzesDifusas` | 6 |
+| Cards › Vidro no tema escuro (`cards#card-glass-escuro`) | [src/app/components/showcase/CardShowcase.tsx:1542](src/app/components/showcase/CardShowcase.tsx#L1542) | `Card`, `GlassCard`, `GradeDeCards`, `LuzesDifusas` | 6 |
 | Cards › A ação no card (`cards#card-acao`) | [src/app/components/showcase/shared/AcaoNoCardDocs.tsx:135](src/app/components/showcase/shared/AcaoNoCardDocs.tsx#L135) | `AcoesDoCard`, `BotaoDeAcoes`, `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle` +2 | 4 |
 | Gráficos › Cores dos gráficos (`graficos#graficos-cores`) | [src/app/components/showcase/GraficosShowcase.tsx:258](src/app/components/showcase/GraficosShowcase.tsx#L258) | `BarrasEmpilhadas100`, `BarrasOrdenadas`, `GradeDeCards`, `GraficoDeLinhas`, `GraficoDeRosca`, `MapaDeCalorMatricial` | 9 |
 | Gráficos › Como escolher (`graficos#graficos-escolher`) | [src/app/components/showcase/GraficosShowcase.tsx:824](src/app/components/showcase/GraficosShowcase.tsx#L824) | `GradeDeCards` | 4 |
@@ -2292,7 +2292,7 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Hierarquia de ações: principal, secundária e terciária** — Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · [src/app/components/showcase/UsabilityShowcase.tsx:284](src/app/components/showcase/UsabilityShowcase.tsx#L284)
 - **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:587](src/app/components/showcase/CardShowcase.tsx#L587)
 - **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670)
-- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1599](src/app/components/showcase/CardShowcase.tsx#L1599)
+- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1604](src/app/components/showcase/CardShowcase.tsx#L1604)
 - **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:279](src/app/components/showcase/FeedbackShowcase.tsx#L279)
 - **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:375](src/app/components/showcase/FeedbackShowcase.tsx#L375)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:141](src/app/components/showcase/GridShowcase.tsx#L141)
@@ -2407,6 +2407,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Mapa com zoom e região escolhida pintada de preto](propostas/2026-12-01-mapa-com-zoom.md) | `MapaCoropletico em src/app/components/ui/graficos.tsx (props zoom, dicas, rotulosDoZoom; escolhida pintada) · TooltipInformacional em src/app/components/ui/tooltip-informacional.tsx (props acompanhar, manterAbertoEm)` | em revisão |
 | [Cartão da região já no hover, fixo no clique](propostas/2026-12-01-previa-no-mapa.md) | `MapaCoropletico (props previa, onPrevia, teclado) em src/app/components/ui/graficos.tsx · TooltipInformacional (prop previa) em src/app/components/ui/tooltip-informacional.tsx (igual no DS Dani Moscatelli)` | em revisão |
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
+| [Mapa no celular: card enxuto, seletor só com ícones e mapa travado](propostas/2026-12-02-mapa-no-celular.md) | `PartnerCard (prop formato="enxuto") em src/app/components/ui/partner-card.tsx · SegmentedControl (prop soIcone) em src/app/components/ui/segmented-control.tsx · MapaCoropletico (props travado, onDestravar, avisoDaTrava) em src/app/components/ui/graficos.tsx` | em revisão |
 | [Mapa: nomes no zoom e ir até a região · Card de convite com números](propostas/2026-12-02-mapa-nomes-e-convite-com-numeros.md) | `MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, divisorDaAcao, cta.variante, cta.desabilitado) em src/app/components/ui/partner-card.tsx · Button (variant contorno-marca, o mesmo da revisão dos cards) em src/app/components/ui/button.tsx` | em revisão |
 
 ## 6. Páginas e âncoras do site

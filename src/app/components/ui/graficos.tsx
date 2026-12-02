@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Maximize2, Minus, Plus } from "lucide-react";
+import { Hand, Maximize2, Minus, Plus } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
 import { Dica } from "./tooltip";
@@ -378,6 +378,9 @@ function MapaCoropletico({
   nomesNoZoom = false,
   escalaDosNomes = 2,
   focar,
+  travado = false,
+  onDestravar,
+  avisoDaTrava = "Toque no mapa para usar",
   className,
 }: {
   viewBox: string;
@@ -433,9 +436,15 @@ function MapaCoropletico({
   escalaDosNomes?: number;
   /** Com zoom: leva o mapa até esta região (aproxima e centraliza), por exemplo a região achada numa busca. */
   focar?: string | null;
+  /** Mapa travado (celular): um aviso por cima do mapa e nada de arrastar nem de dar zoom, para a página rolar
+   *  normalmente. O primeiro toque no mapa chama onDestravar e já escolhe a região tocada; o produto também destrava
+   *  quando a pessoa vai ao mapa por outro caminho (um card que leva a uma região, a busca). */
+  travado?: boolean;
+  onDestravar?: () => void;
+  avisoDaTrava?: React.ReactNode;
   className?: string;
 }) {
-  const z = useZoomDoMapa(viewBox, zoom);
+  const z = useZoomDoMapa(viewBox, zoom && !travado);
   // Caixa de cada região, em unidades do mapa, para saber se o nome cabe nela (lida uma vez, depois de desenhar).
   const [caixas, setCaixas] = React.useState<Map<string, DOMRect>>(new Map());
   const [larguraNaTela, setLarguraNaTela] = React.useState(0);
@@ -501,7 +510,7 @@ function MapaCoropletico({
         role={teclado ? "group" : "img"}
         aria-label={rotulo}
         onPointerLeave={onPrevia ? (e) => { if (e.pointerType !== "touch") onPrevia(null); } : undefined}
-        style={zoom ? { touchAction: z.escala > 1 ? "none" : "pan-y" } : undefined}
+        style={zoom && !travado ? { touchAction: z.escala > 1 ? "none" : "pan-y" } : undefined}
         className={cn("mx-auto h-auto w-full motion-safe:transition-opacity motion-safe:duration-500", montado ? "opacity-100" : "opacity-0 motion-reduce:opacity-100", zoom && z.escala > 1 && "cursor-grab active:cursor-grabbing")}
       >
         {/* Dica do DS ao passar o mouse ou tocar numa região ("Mossunguê: 390 lojas"), no lugar do <title> do navegador. */}
@@ -615,7 +624,30 @@ function MapaCoropletico({
         })}
       </svg>
       {cartao && <div data-cartao-do-mapa="" data-canto={cantoDoCartao} className={cn("pointer-events-none absolute left-2 z-10 flex max-w-full", cantoDoCartao === "inferior" ? "bottom-2" : "top-2")}>{cartao}</div>}
-      {zoom && (
+      {travado && (
+        // O aviso trava o mapa: a página rola por cima dele; um toque destrava e escolhe a região tocada.
+        <button
+          type="button"
+          data-trava-do-mapa=""
+          onClick={(e) => {
+            const { clientX: x, clientY: y } = e;
+            onDestravar?.();
+            if (!onEscolher || (x === 0 && y === 0)) return;
+            requestAnimationFrame(() => {
+              const alvo = document.elementFromPoint(x, y);
+              const nome = alvo instanceof SVGElement ? alvo.getAttribute("data-regiao") : null;
+              if (nome) onEscolher(nome);
+            });
+          }}
+          className="absolute inset-0 z-20 flex items-start justify-center rounded-md bg-card/45 pt-4 outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--duration-normal)]"
+        >
+          <span className="inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-body-sm font-semibold text-foreground shadow-[var(--shadow-md)]">
+            <Hand aria-hidden className="size-4 shrink-0 text-[var(--primary-text,var(--primary))]" />
+            <span className="[text-wrap:balance]">{avisoDaTrava}</span>
+          </span>
+        </button>
+      )}
+      {zoom && !travado && (
         <div role="group" aria-label={rz.grupo} data-zoom-do-mapa="" className="absolute right-2 top-2 flex flex-col gap-2">
           <Dica texto={rz.aproximar} lado="left" abrirNoToque={false}>
             <Button type="button" variant="outline" size="icon" aria-label={rz.aproximar} disabled={z.escala >= ZOOM_MAXIMO - 0.01} onClick={z.aproximar} className="bg-card toque:size-11"><Plus aria-hidden /></Button>

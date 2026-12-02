@@ -67,6 +67,7 @@ export function SecaoMapaComFaixas() {
   const valores = new Map(dados.map(([n, v]) => [n, v]));
   const novas = new Map(dados.map(([n, , c]) => [n, c]));
   const [escolhida, setEscolhida] = React.useState<string | null>("Região 5");
+  const [travado, setTravado] = React.useState(true);
   // Prévia no hover (e no foco do teclado): o cartão da região abre já no hover e o clique o fixa.
   const [previa, setPrevia] = React.useState<string | null>(null);
   const bloco = React.useRef<HTMLDivElement>(null);
@@ -80,7 +81,7 @@ export function SecaoMapaComFaixas() {
         titulo="Mapa com faixas fixas e números"
         quando="O MapaCoropletico do mapa de bairros da Visão geral: faixas fixas (0–25, 26–75…) com legenda em lista, o total de cada região numa pílula, o “+N” das empresas para conferir no vermelho da marca, a região escolhida pintada de preto, uma cor para quem está fora dos dados e, com zoom, os botões + e −, a pinça e o arrasto para escolher uma região pequena no celular."
         arquivo="ui/graficos.tsx"
-        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda, zoom, dicas, cartao, previa, onPrevia, teclado, nomesNoZoom, focar)", "LegendaDoMapa (faixas ou pontas)", "corDoMapa", "TooltipInformacional (previa)"]}
+        nomes={["MapaCoropletico (faixas, etiquetas, semDado, mostrarLegenda, zoom, dicas, cartao, previa, onPrevia, teclado, nomesNoZoom, focar, travado)", "LegendaDoMapa (faixas ou pontas)", "corDoMapa", "TooltipInformacional (previa)"]}
       />
       <Card>
         <CardContent className="grid gap-6 p-6 md:grid-cols-[13rem_minmax(0,1fr)]">
@@ -99,6 +100,9 @@ export function SecaoMapaComFaixas() {
               onPrevia={setPrevia}
               teclado
               nomesNoZoom
+              travado={travado}
+              onDestravar={() => setTravado(false)}
+              avisoDaTrava="Toque numa região para ver as informações dela"
               dicas={false}
               mostrarLegenda={false}
               semDado="var(--accent)"
@@ -164,6 +168,7 @@ export function SecaoMapaComFaixas() {
         "Prévia (previa e onPrevia): com o mouse (ou a caneta) sobre uma região, ou com o foco do teclado nela, o produto abre o cartão da região (TooltipInformacional com previa: não recebe o ponteiro nem o foco e não tem o X) e a região ganha o contorno forte; o clique, o toque ou Enter fixam o cartão (a região fica preta). O toque não tem prévia. Fixado, o cartão só fecha no X, no Esc, num clique fora ou tocando de novo na região. Desligue as dicas curtas (um balão por vez).",
         "Nomes no zoom (nomesNoZoom, escalaDosNomes): com o mapa aproximado (padrão 2× ou mais), o nome de cada região aparece dentro dela, embaixo da pílula do número, só quando cabe inteiro na área; 12 px na tela, com contorno da cor do card para ler sobre qualquer faixa; entra com um esmaecer (com menos movimento, na hora).",
         "Ir até a região (focar): com zoom, leva o mapa até a região (aproxima até 3× e centraliza), por exemplo a região achada numa busca (CampoDeBusca ao lado do seletor Mapa/Lista).",
+        "Mapa travado (travado, onDestravar, avisoDaTrava): no celular, um aviso por cima do mapa (\"Toque em um bairro para ver as informações dele\") e nada de arrastar nem de zoom, para a página rolar normalmente; o primeiro toque destrava e já escolhe a região tocada. O produto também destrava quando a pessoa chega ao mapa por outro caminho (um card que leva a uma região, a busca). O aviso entra com um esmaecer; com menos movimento, aparece pronto.",
         "Teclado (teclado): uma parada de Tab no mapa; as setas levam à região vizinha naquela direção; Enter ou Espaço escolhem; cada região é um botão com o nome e o valor, e o foco tem o anel --ring.",
         "Zoom (zoom): botões + e − no canto do mapa (contorno, 44 px no toque, com a dica do nome), “Ver o mapa inteiro” quando aproximado, até 4×. Pinça com dois dedos; aproximado, um dedo arrasta o mapa (sem aproximação, o dedo rola a página). Um arrasto não escolhe região; o toque parado escolhe. Pílulas e linhas ficam do mesmo tamanho na tela. Os botões animam em 200 ms; com “menos movimento”, mudam na hora.",
       ]} />

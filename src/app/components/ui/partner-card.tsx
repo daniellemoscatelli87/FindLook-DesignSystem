@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { cn } from "./utils";
 import { EtiquetaComMarcador } from "./etiqueta";
 import { withHighlight } from "./heading";
 import { useOrientacaoDoCard } from "./grade-de-cards";
 import { Button } from "./button";
 import { AcoesDoCard } from "./acoes-do-card";
+import { IconeComBase } from "./painel-dados";
 
 /**
  * PartnerCard (card de convite ao parceiro)
@@ -21,6 +22,9 @@ import { AcoesDoCard } from "./acoes-do-card";
  * embaixo (por exemplo, "240 lojas" e "+12 novas"); o número em destaque fica no tom do lenço (texto grande).
  * `divisorDaAcao={false}` tira a linha acima da ação (card curto, em que a ação já fica separada pelo respiro, como o
  * destaque com números). `cta.desabilitado` (só sem href): a ação indisponível, com o botão desabilitado do DS.
+ * Formato enxuto (`formato="enxuto"`): a versão horizontal e curta, para telas estreitas: o card inteiro é a ação
+ * (link com `cta.href` ou botão com `cta.onClick`), com o ícone na base, o título em até duas linhas (o destaque na cor
+ * da marca) e a seta no fim; sem selo, descrição, números nem botão. O nome lido é o título e a ação (`cta.label`).
  */
 type Size = "p" | "m" | "g";
 
@@ -42,6 +46,8 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   numeros?: { valor: React.ReactNode; rotulo: React.ReactNode; destaque?: boolean }[];
   /** Linha acima da ação (padrão: sim). false: só o respiro separa a ação do conteúdo. */
   divisorDaAcao?: boolean;
+  /** "completo" (padrão) ou "enxuto": horizontal e curto, o card inteiro tocável (ícone, título em até 2 linhas e seta). */
+  formato?: "completo" | "enxuto";
   /** Link secundário discreto. */
   secondary?: { label: string; href?: string; onClick?: () => void };
   /** Ícone, símbolo ou imagem (ocupa a área visual). */
@@ -61,8 +67,9 @@ const visualBox: Record<Size, string> = { p: "h-12 w-12", m: "h-16 w-16", g: "h-
 const tamanhoDoBotao: Record<Size, "default" | "lg"> = { p: "default", m: "default", g: "lg" };
 
 export function PartnerCard({
-  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", numeros, divisorDaAcao = true, className, ...props
+  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", numeros, divisorDaAcao = true, formato = "completo", className, ...props
 }: PartnerCardProps) {
+  if (formato === "enxuto") return <PartnerCardEnxuto title={title} cta={cta} visual={visual} className={className} />;
   const daGrade = useOrientacaoDoCard();
   const horizontal = (orientacaoFixa ?? daGrade ?? "vertical") === "horizontal";
   const dark = surface === "dark";
@@ -134,5 +141,32 @@ export function PartnerCard({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Formato enxuto do PartnerCard: horizontal, o card inteiro é a ação (link ou botão). */
+function PartnerCardEnxuto({ title, cta, visual, className }: Pick<PartnerCardProps, "title" | "cta" | "visual" | "className">) {
+  const classe = cn(
+    "group relative isolate flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 text-left text-foreground",
+    "transition-[border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-xs)] active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    className,
+  );
+  const corpo = (
+    <>
+      {/* brilho na cor primária, no lado da seta */}
+      <span aria-hidden className="pointer-events-none absolute -right-10 top-1/2 -z-10 h-32 w-44 -translate-y-1/2 rounded-full bg-primary/10 blur-2xl" />
+      {visual && <IconeComBase tom="clicavel" tamanho="lg">{visual}</IconeComBase>}
+      <span className="min-w-0 flex-1 text-body leading-snug [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
+        {withHighlight(title, "font-bold text-primary-text")}
+        <span className="sr-only">. {cta.label}</span>
+      </span>
+      <ChevronRight aria-hidden className="size-5 shrink-0 text-[var(--primary-text,var(--primary))] transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none" />
+    </>
+  );
+  return cta.href ? (
+    <a href={cta.href} data-slot="partner-card" data-formato="enxuto" className={classe}>{corpo}</a>
+  ) : (
+    <button type="button" onClick={cta.onClick} disabled={cta.desabilitado} data-slot="partner-card" data-formato="enxuto" className={cn(classe, "disabled:cursor-not-allowed disabled:opacity-60")}>{corpo}</button>
   );
 }

@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa no celular: card enxuto, seletor só com ícones e mapa travado"),
+    desc: pt("PartnerCard formato \"enxuto\", SegmentedControl soIcone e MapaCoropletico travado (aviso por cima do mapa até o primeiro toque)."),
+    detalhes: pt("Versão responsiva do mapa de bairros da FindLook: \"Campo busca e seletor (mapa/lista) ficam um do lado do outro. O seletor fica só ícones\"; \"a versão enxuta e horizontal do card destaque (precisa ter essa versão no DS) ... cantos arredondados, ícone, texto em no máximo duas linhas e chevron\"; \"A informação 'Toque em um bairro...' ... acima do mapa, meio que travando o uso do mapa até a pessoa tocar no próprio mapa ou tocar no card destaque\". PartnerCard formato \"enxuto\" (o card inteiro é a ação, com hover, foco e toque), SegmentedControl soIcone (opções quadradas, nome para leitores de tela) e MapaCoropletico travado, onDestravar e avisoDaTrava (sem arrastar nem zoom enquanto travado; o primeiro toque destrava e escolhe a região). Documentado em Cards › Card de convite, Formulários › Controle segmentado e Exibição de dados › Mapa com faixas e números."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Conteúdo recolhível: sem \"Mostrar mais\" quando tudo cabe"),
     desc: pt("O ConteudoRecolhivel mede de novo quando a entrada animada do conteúdo termina: o botão não aparece mais sem nada escondido."),
     page: "cards", anchor: "card-mostrar-mais",

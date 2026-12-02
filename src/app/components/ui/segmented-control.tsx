@@ -14,6 +14,8 @@ import { cn } from "./utils";
  * Teclado: setas movem a seleção; Tab entra e sai do grupo.
  * O rótulo de cada opção nunca quebra de linha: com fullWidth, as opções dividem a largura igualmente e
  * o respiro lateral diminui no celular; no toque, cada opção tem 44 px de altura.
+ * soIcone: só os ícones à vista, opções quadradas (o nome continua para leitores de tela), para telas estreitas ao
+ * lado de um campo de busca.
  */
 export type SegmentedOption<T extends string = string> = {
   value: T;
@@ -35,6 +37,9 @@ export type SegmentedControlProps<T extends string = string> = Omit<
   size?: "sm" | "md" | "lg";
   /** Ocupa toda a largura, dividindo o espaço igualmente. */
   fullWidth?: boolean;
+  /** Só os ícones à vista (o nome de cada opção continua para leitores de tela). Para telas estreitas, ao lado de um
+   *  campo que precisa do espaço; toda opção precisa de ícone. */
+  soIcone?: boolean;
 };
 
 const sizes = {
@@ -92,6 +97,7 @@ export function SegmentedControl<T extends string = string>({
   variant = "suave",
   size = "md",
   fullWidth = false,
+  soIcone = false,
   className,
   ...props
 }: SegmentedControlProps<T>) {
@@ -110,6 +116,7 @@ export function SegmentedControl<T extends string = string>({
       }}
       data-slot="segmented-control"
       data-variant={variant}
+      data-so-icone={soIcone || undefined}
       className={cn(
         "inline-grid max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] items-stretch overflow-hidden border border-border bg-card p-0 shadow-[var(--shadow-xs)]",
         fullWidth && "grid w-full",
@@ -134,10 +141,12 @@ export function SegmentedControl<T extends string = string>({
             variant === "suave" && "data-[state=on]:bg-[var(--primary-suave)] data-[state=on]:text-[var(--primary-text,var(--primary))] data-[state=on]:hover:bg-[var(--primary-suave)] data-[state=on]:hover:text-[var(--primary-text,var(--primary))]",
             variant === "solida" && "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-[var(--primary-hover)]",
             s.item,
+            // Só ícone: opção quadrada (a altura do tamanho), com o mesmo respiro dos dois lados.
+            soIcone && "aspect-square px-0 first:pl-0 last:pr-0 max-sm:px-0 toque:min-w-11",
           )}
         >
           {opt.icon && <span aria-hidden className="shrink-0">{opt.icon}</span>}
-          <span>{opt.label}</span>
+          <span className={soIcone ? "sr-only" : undefined}>{opt.label}</span>
         </ToggleGroupPrimitive.Item>
       ))}
     </ToggleGroupPrimitive.Root>
