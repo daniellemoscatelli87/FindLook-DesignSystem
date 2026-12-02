@@ -367,56 +367,7 @@ export const CampoDeMensagem = React.forwardRef<HTMLInputElement, CampoDeMensage
 });
 
 /* ── Folha de opções ── */
-export type OpcaoDaFolha = { id: string; titulo: string; descricao?: string };
-
-export function FolhaDeOpcoes({ titulo, opcoes, aberta, onFechar, onEscolher }: { titulo: string; opcoes: OpcaoDaFolha[]; aberta: boolean; onFechar: () => void; onEscolher: (o: OpcaoDaFolha) => void }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const tid = React.useId();
-  React.useEffect(() => {
-    if (aberta) ref.current?.querySelector<HTMLButtonElement>("[data-opcao]")?.focus({ preventScroll: true });
-  }, [aberta]);
-  if (!aberta) return null;
-  return (
-    <div data-slot="folha-de-opcoes" className="absolute inset-0 z-10 flex items-end bg-sobreposicao motion-safe:animate-in motion-safe:fade-in" onClick={onFechar}>
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={tid}
-        className="max-h-[75%] w-full overflow-y-auto rounded-t-xl bg-card pb-3 shadow-[var(--shadow-lg)] motion-safe:animate-in motion-safe:slide-in-from-bottom motion-safe:duration-[var(--duration-slow)]"
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") onFechar();
-          if (e.key === "Tab") {
-            const focaveis = [...(ref.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
-            const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
-            if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo?.focus(); }
-            else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro?.focus(); }
-          }
-        }}
-      >
-        <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-border bg-card py-1 pl-4 pr-1">
-          <h3 id={tid} className="m-0 text-body font-bold text-foreground">{titulo}</h3>
-          <Button type="button" variant="ghost" size="icon" className="size-11 rounded-full" aria-label="Fechar" onClick={onFechar}>
-            <X aria-hidden />
-          </Button>
-        </div>
-        <ul className="m-0 list-none p-0">
-          {opcoes.map((o) => (
-            <li key={o.id}>
-              <button
-                type="button"
-                data-opcao
-                onClick={() => onEscolher(o)}
-                className={cn("flex min-h-14 w-full flex-col items-start justify-center px-4 py-2 text-left transition-colors hover:bg-muted", foco, "focus-visible:ring-inset focus-visible:ring-offset-0")}
-              >
-                <span className="text-body font-semibold text-foreground">{o.titulo}</span>
-                {o.descricao && <span className="text-body-sm text-muted-foreground">{o.descricao}</span>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
+// A folha de opções virou um componente próprio (ui/folha-de-opcoes.tsx), igual nos dois DS: a mesma API, mais a opção
+// atual marcada (selecionada) e a moldura "tela" (a folha da tela inteira, que também fecha arrastando).
+export { FolhaDeOpcoes } from "./folha-de-opcoes";
+export type { OpcaoDaFolha, FolhaDeOpcoesProps } from "./folha-de-opcoes";

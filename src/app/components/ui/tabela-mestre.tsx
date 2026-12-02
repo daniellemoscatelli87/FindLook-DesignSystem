@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Check, ChevronDown, ChevronRight, Columns3, Copy, Inbox, MoreHorizontal, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
+import { ArrowUpDown, Check, ChevronDown, ChevronRight, Columns3, Copy, Inbox, MoreHorizontal, Pencil, SearchX, SlidersHorizontal, Trash2 } from "lucide-react";
 import { cn } from "./utils";
 import { TabelaAdaptavel, BarraDeFerramentasDaTabela, TextoCortado, type ColunaDaTabela, type OrdemDaTabela } from "./tabela-adaptavel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
@@ -13,6 +13,7 @@ import { ChipFiltravel } from "./chip-filtravel";
 import type { OpcaoDeAcao } from "./botao-de-acoes";
 import { Dica } from "./tooltip";
 import { BalaoDeAcoesEmLote } from "./balao-de-acoes-em-lote";
+import { FolhaDeOpcoes } from "./folha-de-opcoes";
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
@@ -53,6 +54,8 @@ import { AcoesDoCard } from "./acoes-do-card";
  * - linha de totais e uma linha com botão no fim ("Mostrar mais" com paginar="mais", ou "Adicionar");
  * - modo somente leitura, com botões no rodapé (AcoesDoCard);
  * - "Por página" (Select) e paginação (Pagination); ou uma prévia com "Ver todos" no rodapé;
+ * - no celular (abaixo de 640 px), onde não há títulos de coluna para tocar, o botão Ordenar abre a folha que sobe da
+ *   base (FolhaDeOpcoes, moldura "tela") com as ordens possíveis; a atual fica marcada e escolher fecha a folha;
  * - estados: carregando (Skeleton), sem registros e sem resultado (EstadoVazio).
  *
  * Os dados ficam com quem usa: a tabela recebe as linhas, filtra, ordena e pagina; Editar e Excluir chamam
@@ -128,6 +131,10 @@ export type TextosDaTabelaMestre = {
   limparSelecao: string;
   acoesEmLote: string;
   linhasDe: string;
+  ordenar: string;
+  ordenarPor: string;
+  crescente: string;
+  decrescente: string;
 };
 
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -175,6 +182,10 @@ export const TEXTOS_DA_TABELA_MESTRE: TextosDaTabelaMestre = {
   limparSelecao: "Limpar seleção",
   acoesEmLote: "Ações para os selecionados",
   linhasDe: "Linhas de",
+  ordenar: "Ordenar",
+  ordenarPor: "Ordenar por",
+  crescente: "crescente",
+  decrescente: "decrescente",
 };
 
 export type TabelaMestreProps<T> = {
@@ -254,6 +265,11 @@ export type TabelaMestreProps<T> = {
    * o balão e os títulos das colunas ficam parados acima.
    */
   alturaMaxima?: number;
+  /**
+   * As ordens do botão Ordenar do celular, com rótulos claros ("Valor (maior primeiro)"). Sem isto, cada coluna que
+   * ordena vira duas opções: "<coluna> (crescente)" e "<coluna> (decrescente)".
+   */
+  opcoesDeOrdem?: { id: string; rotulo: string; ordem: OrdemDaTabela }[];
   /** Mostra o total de registros em cima (padrão: sim). Desligue só em tabelas de leitura de números (resumos). */
   mostrarTotal?: boolean;
   /** Uma linha só em cada célula, com reticências e dica (padrão: sim). Uma coluna pode pedir truncar: false. */
@@ -375,6 +391,7 @@ export function TabelaMestre<T>({
   ultimaLinha,
   umaLinha = true,
   mostrarTotal = true,
+  opcoesDeOrdem,
   balaoDasAcoes = "no-topo",
   distanciaDoTopo = 0,
   alturaMaxima,
@@ -532,7 +549,14 @@ export function TabelaMestre<T>({
   const limparFiltros = () => { mudarEstado({ filtros: {}, busca: "", pagina: 1 }); limparSelecao(); };
   const quantosFiltros = filtrosAtivos.reduce((a, [, v]) => a + v.length, 0);
 
-  const ferramentasLigadas = !!(buscarEm || (filtros && filtros.length > 0) || escolherColunas);
+  // Ordenar no celular: as opções (as que vieram ou duas por coluna que ordena) e a folha que sobe da base.
+  const ordens = opcoesDeOrdem ?? colunas.filter((c) => c.ordenavel).flatMap((c) => [
+    { id: `${c.id}-asc`, rotulo: `${c.titulo} (${tx.crescente})`, ordem: { coluna: c.id, direcao: "asc" as const } },
+    { id: `${c.id}-desc`, rotulo: `${c.titulo} (${tx.decrescente})`, ordem: { coluna: c.id, direcao: "desc" as const } },
+  ]);
+  const [folhaDeOrdem, setFolhaDeOrdem] = React.useState(false);
+  const ordemAtualId = ordem ? ordens.find((o) => o.ordem.coluna === ordem.coluna && o.ordem.direcao === ordem.direcao)?.id : undefined;
+  const ferramentasLigadas = !!(buscarEm || (filtros && filtros.length > 0) || escolherColunas || ordens.length > 0);
   const comAbrir = !!abrirLinha && !expandir;
   const ferramentas = ferramentasLigadas && !carregando && linhas.length > 0;
 
@@ -570,6 +594,12 @@ export function TabelaMestre<T>({
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+
+  const botaoOrdenar = ordens.length > 0 && (
+    <Button type="button" variant="outline" className="sm:hidden" onClick={() => setFolhaDeOrdem(true)} aria-haspopup="dialog">
+      <ArrowUpDown aria-hidden /> {tx.ordenar}
+    </Button>
   );
 
   const botaoColunas = escolherColunas && (
@@ -706,6 +736,7 @@ export function TabelaMestre<T>({
         >
           {botaoFiltros}
           {botaoColunas}
+          {botaoOrdenar}
         </BarraDeFerramentasDaTabela>
         </div>
       ) : contagem ? (
@@ -885,6 +916,24 @@ export function TabelaMestre<T>({
         </Tabs>
       ) : (
         corpo
+      )}
+
+      {/* Ordenar no celular: a folha que sobe da base */}
+      {ordens.length > 0 && (
+        <FolhaDeOpcoes
+          moldura="tela"
+          titulo={tx.ordenarPor}
+          aberta={folhaDeOrdem}
+          onFechar={() => setFolhaDeOrdem(false)}
+          selecionada={ordemAtualId}
+          opcoes={ordens.map((o) => ({ id: o.id, titulo: o.rotulo }))}
+          onEscolher={(o) => {
+            const escolhida = ordens.find((x) => x.id === o.id);
+            if (escolhida) { setOrdem(escolhida.ordem); mudarEstado({ pagina: 1 }); }
+            setFolhaDeOrdem(false);
+          }}
+          textos={{ fechar: tx.cancelar }}
+        />
       )}
 
       {/* Excluir: confirmação */}

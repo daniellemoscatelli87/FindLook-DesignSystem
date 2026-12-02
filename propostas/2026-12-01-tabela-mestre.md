@@ -92,3 +92,5 @@ Capturas da sessão em 390, 768 e 1280 px (claro e escuro) e o vídeo das intera
 - Celular: a tabela de hoje (todas as informações) ao lado da sugestão (3 informações, Ver detalhes e o botão Ordenar), só como demonstração em "Cenários em estudo"; o componente não mudou.
 - Balão das ações numa lista longa: `balaoDasAcoes="acompanha"` (com `distanciaDoTopo`) e `alturaMaxima` (linhas rolando dentro da tabela, títulos das colunas presos, balão parado). Opções novas, em estudo; o padrão continua o mesmo.
 
+## Ordenar no celular
+Abaixo de 640 px, o botão Ordenar abre a `FolhaDeOpcoes` (moldura "tela") com as ordens (`opcoesDeOrdem`, ou duas por coluna que ordena); a atual fica marcada; escolher reordena e fecha; Esc, o fundo e arrastar fecham.

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { SecaoFolhaDeOpcoes } from "./shared/FolhaDeOpcoesDocs";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
   X, ChevronRight, Trash2, Check,
@@ -349,6 +350,8 @@ function OverlaysShowcaseBase() {
       <SecaoTrilha marca="fl" />
 
       {/* ── PAGINATION ── */}
+      <SecaoFolhaDeOpcoes />
+
       <section id="pagination">
         <SectionHeader title={t("Pagination", "Paginação")} description={t("Navigate between pages with ellipsis for large page counts.", "Navegue entre páginas, com reticências para grandes quantidades de páginas.")} />
         <SubSection title={t("Pagination Controls", "Controles de paginação")}>

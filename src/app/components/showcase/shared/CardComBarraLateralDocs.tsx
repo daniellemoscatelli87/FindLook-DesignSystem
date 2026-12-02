@@ -67,6 +67,7 @@ export function SecaoCardComBarraLateral() {
       <ul className="m-0 list-none space-y-1 p-0 text-body-sm text-muted-foreground">
         <li>• {t("Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.", "Acessibilidade: a barra é decorativa; o tom também aparece nas palavras. Fundo --card, borda fina --border nos outros três lados.")}</li>
         <li>• {t("Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.", "Estados: sem hover nem clique próprios; dentro de uma área clicável, a área leva o hover.")}</li>
+        <li>• {t("Celular (abaixo de 640 px): a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo. O ícone do aviso continua ao lado do título.", "Celular (abaixo de 640 px): a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo. O ícone do aviso continua ao lado do título.")}</li>
       </ul>
     </SectionBlock>
   );

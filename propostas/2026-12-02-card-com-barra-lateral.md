@@ -29,3 +29,6 @@ Capturas da sessão: `card-barra-lateral` (seção) e a linha aberta da tabela m
 
 ## Correção (aviso com ícone)
 "Troque a tag 'receita federal' por um ícone grande alinhado ao conteúdo que está à direita do card. Remova o divider vertical." O aviso passa a ser uma opção do próprio card (`icone`, `titulo`, `descricao`), sem etiqueta e sem divisória. A opção `moldura="barra-lateral"` da `FaixaDeEstado` saiu.
+
+## Responsividade
+No celular (abaixo de 640 px), a barra vai para o topo do card, na largura toda; o lado de cima fica reto e os cantos arredondados vão para baixo (a lógica do computador espelhada). Pedido: "No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade."

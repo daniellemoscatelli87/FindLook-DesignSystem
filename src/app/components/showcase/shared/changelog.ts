@@ -25,6 +25,24 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: Ordenar no celular"),
+    desc: pt("No celular, o botão Ordenar abre a folha de opções com as ordens possíveis; a atual fica marcada."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade. O botão ordenar abre aquela modal que sai do footer; ela já está sendo usada em algum dos produtos [...] se não for [parte do DS], precisa ser padronizada.\" Na TabelaMestre, abaixo de 640 px (onde não há títulos de coluna para tocar), a barra de ferramentas mostra o botão Ordenar, que abre a FolhaDeOpcoes (moldura \"tela\"); escolher reordena e fecha. Nova opção opcoesDeOrdem (rótulos claros, como \"Valor (maior primeiro)\"); sem ela, cada coluna que ordena vira duas opções (crescente e decrescente)."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Folha de opções"),
+    desc: pt("Uma folha que sobe da base para uma escolha única no celular, com a opção atual marcada."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade. O botão ordenar abre aquela modal que sai do footer; ela já está sendo usada em algum dos produtos [...] se não for [parte do DS], precisa ser padronizada.\" A FolhaDeOpcoes sai de ui/conversa.tsx para um arquivo próprio (ui/folha-de-opcoes.tsx), igual nos dois DS; conversa.tsx continua exportando o mesmo nome. Mesma API, mais selecionada (a opção atual com o visto) e moldura \"tela\" (a folha da tela inteira, a gaveta do DS, que também fecha arrastando e com Esc); a moldura \"contida\" é a de antes (dentro da MolduraDeCelular). Documentação em Sobreposições › Folha de opções."),
+    page: "overlays", anchor: "folha-de-opcoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: no celular, a barra no topo"),
+    desc: pt("No celular, a barra colorida vai para o topo do card, com os cantos arredondados embaixo."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"No mobile, quando o usuário expande uma linha, no card que tem a borda colorida, a borda fica no topo do card, não mais na lateral. Isso serve como padrão para esse componente no DS na parte de responsividade. O botão ordenar abre aquela modal que sai do footer; ela já está sendo usada em algum dos produtos [...] se não for [parte do DS], precisa ser padronizada.\" CardComBarraLateral: abaixo de 640 px, a barra de 4 px fica no topo, na largura toda (de 1 px à esquerda a 1 px à direita); o lado de cima é reto, os cantos arredondados ficam embaixo e a borda fina à esquerda, à direita e embaixo. Vale para a linha aberta da tabela e para o aviso com ícone."),
+    page: "cards", anchor: "card-barra-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: aviso com ícone, sem etiqueta e sem divisória"),
     desc: pt("O card com barra lateral ganha a opção de aviso com ícone grande, título e texto, sem etiqueta e sem divisória vertical."),
     detalhes: pt("Correção da dona do produto (02/12/2026), card \"Atualização do Modelo de Card\": \"Troque a tag 'receita federal' por um ícone grande alinhado ao conteúdo que está à direita do card. Remova o divider vertical.\" O CardComBarraLateral ganha icone, titulo, descricao, tomDoIcone (padrão \"informativo\", regra da base do ícone para um card que só informa) e nivelDoTitulo: o ícone fica na base do DS (IconeComBase tamanho \"lg\") à esquerda, alinhado ao topo do título, e o título em negrito e o texto à direita, sem divisória. Exemplo em Cards › Card com barra lateral. A opção moldura=\"barra-lateral\" da FaixaDeEstado, criada para o mesmo card, sai: o aviso com ícone a substitui."),

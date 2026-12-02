@@ -22,6 +22,9 @@ import { IconeComBase, type TomDaBase } from "./painel-dados";
  * - `tom`: a cor da barra: "marca" (padrão), "neutro" (cinza), "sucesso", "aviso", "erro" ou "info". A barra nunca é o
  *   único sinal: o conteúdo diz o que é (título, rótulo ou ícone).
  * - Fundo do card (--card), borda fina (--border) em cima, à direita e embaixo, e cantos de 12 px (--radius-md) à direita.
+ * - Responsividade: no celular (abaixo de 640 px), a barra vai para o TOPO do card, na largura toda; a lógica fica
+ *   espelhada: o lado de cima é reto (para a barra se encaixar), os cantos arredondados ficam embaixo e a borda fina
+ *   fica à esquerda, à direita e embaixo. No aviso com ícone, o ícone continua à esquerda do título.
  * - `as`: o elemento (padrão div; use "section" ou "aside" quando fizer sentido). `nivelDoTitulo`: 2, 3 ou 4 para o
  *   título ser um título da página (padrão: um parágrafo em negrito).
  */
@@ -59,10 +62,12 @@ function CardComBarraLateral({ tom = "marca", as: Comp = "div", icone, tomDoIcon
       data-variante={aviso ? "aviso" : undefined}
       className={cn(
         // A barra ocupa a borda esquerda inteira (de 1 px acima a 1 px abaixo), então o canto esquerdo fica reto e justo.
-        "relative rounded-r-md border border-l-0 border-border bg-card pl-1",
-        "before:pointer-events-none before:absolute before:-bottom-px before:-top-px before:left-0 before:w-1 before:content-['']",
+        // No celular, o mesmo desenho girado: a barra no topo (de 1 px à esquerda a 1 px à direita), cantos embaixo.
+        "relative rounded-b-md border border-t-0 border-border bg-card pt-1 sm:rounded-b-none sm:rounded-r-md sm:border-l-0 sm:border-t sm:pl-1 sm:pt-0",
+        "before:pointer-events-none before:absolute before:-left-px before:-right-px before:top-0 before:h-1 before:content-['']",
+        "sm:before:-bottom-px sm:before:-top-px sm:before:left-0 sm:before:right-auto sm:before:h-auto sm:before:w-1",
         BARRA[tom],
-        aviso && "p-4 pl-5",
+        aviso && "p-4 pt-5 sm:pl-5 sm:pt-4",
         className,
       )}
       {...props}
