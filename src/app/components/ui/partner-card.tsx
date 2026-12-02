@@ -23,8 +23,8 @@ import { IconeComBase } from "./painel-dados";
  * `divisorDaAcao={false}` tira a linha acima da ação (card curto, em que a ação já fica separada pelo respiro, como o
  * destaque com números). `cta.desabilitado` (só sem href): a ação indisponível, com o botão desabilitado do DS.
  * Formato enxuto (`formato="enxuto"`): a versão horizontal e curta, para telas estreitas: o card inteiro é a ação
- * (link com `cta.href` ou botão com `cta.onClick`), com o ícone na base, o título em até duas linhas (o destaque na cor
- * da marca) e a seta no fim; sem selo, descrição, números nem botão. O nome lido é o título e a ação (`cta.label`).
+ * (link com `cta.href` ou botão com `cta.onClick`), com o ícone na base, o título em até duas linhas (14 px no celular,
+ * 16 px a partir de 640 px; o destaque na cor da marca) e a seta no fim; sem selo, descrição, números nem botão. O nome lido é o título e a ação (`cta.label`).
  */
 type Size = "p" | "m" | "g";
 
@@ -157,7 +157,7 @@ function PartnerCardEnxuto({ title, cta, visual, className }: Pick<PartnerCardPr
       {/* brilho na cor primária, no lado da seta */}
       <span aria-hidden className="pointer-events-none absolute -right-10 top-1/2 -z-10 h-32 w-44 -translate-y-1/2 rounded-full bg-primary/10 blur-2xl" />
       {visual && <IconeComBase tom="clicavel" tamanho="lg">{visual}</IconeComBase>}
-      <span className="min-w-0 flex-1 text-body leading-snug [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
+      <span className="min-w-0 flex-1 text-body-sm leading-snug sm:text-body [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
         {withHighlight(title, "font-bold text-primary-text")}
         <span className="sr-only">. {cta.label}</span>
       </span>

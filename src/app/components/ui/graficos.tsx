@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Hand, Maximize2, Minus, Plus } from "lucide-react";
+import { Maximize2, Minus, Plus, Pointer } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
 import { Dica } from "./tooltip";
@@ -380,7 +380,7 @@ function MapaCoropletico({
   focar,
   travado = false,
   onDestravar,
-  avisoDaTrava = "Toque no mapa para usar",
+  avisoDaTrava = "Toque no mapa para navegar",
   className,
 }: {
   viewBox: string;
@@ -437,7 +437,7 @@ function MapaCoropletico({
   /** Com zoom: leva o mapa até esta região (aproxima e centraliza), por exemplo a região achada numa busca. */
   focar?: string | null;
   /** Mapa travado (celular): um aviso por cima do mapa e nada de arrastar nem de dar zoom, para a página rolar
-   *  normalmente. O primeiro toque no mapa chama onDestravar e já escolhe a região tocada; o produto também destrava
+   *  normalmente; o aviso fica no centro do mapa, com o ícone de apontar (Pointer). O primeiro toque no mapa chama onDestravar e já escolhe a região tocada; o produto também destrava
    *  quando a pessoa vai ao mapa por outro caminho (um card que leva a uma região, a busca). */
   travado?: boolean;
   onDestravar?: () => void;
@@ -639,10 +639,10 @@ function MapaCoropletico({
               if (nome) onEscolher(nome);
             });
           }}
-          className="absolute inset-0 z-20 flex items-start justify-center rounded-md bg-card/45 pt-4 outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--duration-normal)]"
+          className="absolute inset-0 z-20 flex items-center justify-center rounded-md bg-card/45 outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--duration-normal)]"
         >
           <span className="inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-body-sm font-semibold text-foreground shadow-[var(--shadow-md)]">
-            <Hand aria-hidden className="size-4 shrink-0 text-[var(--primary-text,var(--primary))]" />
+            <Pointer aria-hidden className="size-4 shrink-0 text-[var(--primary-text,var(--primary))]" />
             <span className="[text-wrap:balance]">{avisoDaTrava}</span>
           </span>
         </button>

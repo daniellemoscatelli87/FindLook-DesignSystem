@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa travado: aviso no centro, com o ícone de apontar"),
+    desc: pt("O aviso do MapaCoropletico travado fica no centro do mapa, com o ícone Pointer; o PartnerCard enxuto usa 14 px no celular."),
+    detalhes: pt("Correção no mapa de bairros da FindLook: \"No mobile diminua um pouco a tipografia da frase do card\" e \"Mova a notificação ... e deixe bem no centro do mapa ... Mude o ícone da mãozinha pelo ícone 'pointer' do DS.\" MapaCoropletico: aviso centralizado, ícone Pointer (catálogo de ícones do DS) e texto padrão \"Toque no mapa para navegar\". PartnerCard formato enxuto: título em --text-body-sm abaixo de 640 px e --text-body a partir daí."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Mapa no celular: card enxuto, seletor só com ícones e mapa travado"),
     desc: pt("PartnerCard formato \"enxuto\", SegmentedControl soIcone e MapaCoropletico travado (aviso por cima do mapa até o primeiro toque)."),
     detalhes: pt("Versão responsiva do mapa de bairros da FindLook: \"Campo busca e seletor (mapa/lista) ficam um do lado do outro. O seletor fica só ícones\"; \"a versão enxuta e horizontal do card destaque (precisa ter essa versão no DS) ... cantos arredondados, ícone, texto em no máximo duas linhas e chevron\"; \"A informação 'Toque em um bairro...' ... acima do mapa, meio que travando o uso do mapa até a pessoa tocar no próprio mapa ou tocar no card destaque\". PartnerCard formato \"enxuto\" (o card inteiro é a ação, com hover, foco e toque), SegmentedControl soIcone (opções quadradas, nome para leitores de tela) e MapaCoropletico travado, onDestravar e avisoDaTrava (sem arrastar nem zoom enquanto travado; o primeiro toque destrava e escolhe a região). Documentado em Cards › Card de convite, Formulários › Controle segmentado e Exibição de dados › Mapa com faixas e números."),

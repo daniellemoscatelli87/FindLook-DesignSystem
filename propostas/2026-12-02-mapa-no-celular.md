@@ -18,7 +18,7 @@ FindLook › Mapeamento › card "Mapa dos bairros", no celular.
 - `MapaCoropletico`: `travado` (aviso por cima do mapa, sem arrastar nem zoom), `onDestravar` (o primeiro toque destrava e escolhe a região tocada) e `avisoDaTrava` (o texto do aviso).
 
 ## Variações e estados
-Card enxuto: parado, hover (borda e sombra xs, seta anda), foco (anel), toque (afunda de leve), desabilitado (sem href). Seletor: só ícones ou ícone e nome. Mapa: travado (véu claro e o aviso no alto) e livre; o aviso entra com esmaecer, sem animação com menos movimento.
+Card enxuto (título de 14 px no celular, 16 px a partir de 640 px): parado, hover (borda e sombra xs, seta anda), foco (anel), toque (afunda de leve), desabilitado (sem href). Seletor: só ícones ou ícone e nome. Mapa: travado (véu claro e o aviso no centro, com o ícone Pointer) e livre; o aviso entra com esmaecer, sem animação com menos movimento.
 
 ## Acessibilidade
 Card enxuto: link ou botão com o nome do título e da ação; alvo de 44 px ou mais. Seletor só com ícones: grupo de botões com o nome de cada opção para leitores de tela. Mapa travado: o aviso é um botão com o texto; Enter destrava; a lista equivalente continua.
