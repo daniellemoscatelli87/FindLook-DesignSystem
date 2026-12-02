@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { ChipDeEstado } from "../ui/chip-de-estado";
+import { CardComBarraLateral } from "../ui/card-com-barra-lateral";
 import { AcoesDoCard } from "../ui/acoes-do-card";
 import { MiniGrafico } from "../ui/mini-grafico";
 import {
@@ -646,9 +647,9 @@ export function UsoComLimite() {
 
 /**
  * Andamento de uma tarefa longa, no exemplo "Atualização mensal da base de lojas" (dados fictícios), usado na página
- * Cards. Só peças do DS: CardDoPainel (cabeçalho com ícone), FaixaDeEstado com o ChipDeEstado (o que acontece e o que vem
- * depois), ProgressoRotulado, ResumoEmLinha (números com ícone informativo) e AcoesDoCard (um link + uma pílula de
- * contorno). Dois momentos da mesma tarefa: em andamento e concluída.
+ * Cards. Só peças do DS: CardDoPainel (cabeçalho com ícone), CardComBarraLateral com ícone grande (o estado: a cor da
+ * barra e o ícone na base do tom; o que acontece e o que vem depois), ProgressoRotulado, ResumoEmLinha (números com ícone
+ * informativo) e AcoesDoCard (um link + uma pílula de contorno). Dois momentos da mesma tarefa: em andamento e concluída.
  */
 export function AndamentoDeTarefa() {
   return (
@@ -659,12 +660,14 @@ export function AndamentoDeTarefa() {
         descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
       >
         <div className="space-y-5">
-          {/* Faixa cinza nos dois momentos: a cor do estado fica só no chip (aviso: em andamento; sucesso: concluída). */}
-          <FaixaDeEstado
-            tom="neutro"
-            estado={<ChipDeEstado tom="aviso" icone={<RefreshCw />}>Atualizando</ChipDeEstado>}
+          {/* O estado no card com barra lateral: o ícone grande e a cor da barra dizem o estado (aviso: em andamento, com o
+              ícone girando devagar, parado com "menos movimento"); o título diz o mesmo em palavras. */}
+          <CardComBarraLateral
+            tom="aviso"
+            icone={<RefreshCw className="motion-safe:animate-spin motion-safe:[animation-duration:calc(var(--duration-xslow)*4)]" />}
+            tomDoIcone="aviso"
             titulo="Atualização de dezembro em andamento"
-            texto="Começou hoje às 3h e termina sozinha. Você pode continuar usando o painel enquanto isso."
+            descricao="Começou hoje às 3h e termina sozinha. Você pode continuar usando o painel enquanto isso."
           />
           <ProgressoRotulado rotulo="Empresas conferidas" pct={64} />
           <ResumoEmLinha
@@ -686,11 +689,12 @@ export function AndamentoDeTarefa() {
         descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
       >
         <div className="space-y-5">
-          <FaixaDeEstado
-            tom="neutro"
-            estado={<ChipDeEstado tom="sucesso" icone={<CheckCircle2 />}>Concluída</ChipDeEstado>}
+          <CardComBarraLateral
+            tom="sucesso"
+            icone={<CheckCircle2 />}
+            tomDoIcone="sucesso"
             titulo="Base de novembro atualizada"
-            texto="A próxima atualização começa sozinha no mês que vem."
+            descricao="A próxima atualização começa sozinha no mês que vem."
           />
           <ResumoEmLinha
             itens={[

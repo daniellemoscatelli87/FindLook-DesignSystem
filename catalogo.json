@@ -5,8 +5,8 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 176,
-    "componentesExportados": 552,
+    "arquivosDeComponentes": 177,
+    "componentesExportados": 553,
     "templatesEPadroesSoEmDemonstracao": 108,
     "secoesComMarcacaoAMao": 56,
     "tokens": 197,
@@ -1066,7 +1066,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -4631,6 +4631,51 @@
       ]
     },
     {
+      "arquivo": "src/app/components/ui/card-com-barra-lateral.tsx",
+      "nome": "card-com-barra-lateral",
+      "quandoUsar": "CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "CardComBarraLateral",
+          "tipo": "componente",
+          "linha": 55,
+          "descricao": "",
+          "props": [
+            "tom",
+            "as",
+            "icone",
+            "tomDoIcone",
+            "titulo",
+            "descricao",
+            "nivelDoTitulo",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "CardComBarraLateralProps",
+        "TomDaBarra"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-andamento",
+          "titulo": "Andamento de tarefa",
+          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
+          "linha": 752,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CardComBarraLateral"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/card-de-depoimento.tsx",
       "nome": "card-de-depoimento",
       "quandoUsar": "CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como \"Recomendação no LinkedIn\"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas de apresentação;",
@@ -5656,7 +5701,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5771,18 +5816,6 @@
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
           "linha": 121,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
-          "pagina": "cards",
-          "paginaRotulo": "Cards",
-          "ancora": "card-andamento",
-          "titulo": "Andamento de tarefa",
-          "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 752,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -7026,7 +7059,7 @@
           "ancora": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 217,
+          "linha": 218,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -9233,7 +9266,7 @@
           "ancora": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9745,7 +9778,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10800,7 +10833,7 @@
           "ancora": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 323,
+          "linha": 324,
           "uso": "direto",
           "exports": [
             "Rosca",
@@ -13317,7 +13350,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498,
+          "linha": 499,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaDeLista"
@@ -15902,7 +15935,7 @@
           "ancora": "grafico-desempenho",
           "titulo": "Gráfico de desempenho",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 311,
+          "linha": 312,
           "uso": "direto",
           "exports": [
             "GraficoDeDesempenho"
@@ -16036,7 +16069,7 @@
           "ancora": "grafico-anel",
           "titulo": "Gráfico de anel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 375,
+          "linha": 376,
           "uso": "direto",
           "exports": [
             "ItemDeChecklist",
@@ -16182,7 +16215,6 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDoPainel",
-            "FaixaDeEstado",
             "ProgressoRotulado",
             "ResumoEmLinha"
           ]
@@ -16375,7 +16407,7 @@
           "ancora": "tabela-produtos",
           "titulo": "Tabela de produtos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 510,
+          "linha": 511,
           "uso": "direto",
           "exports": [
             "TabelaDeProdutos"
@@ -21113,7 +21145,7 @@
           "ancora": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 516,
+          "linha": 517,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23802,7 +23834,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -23825,7 +23857,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [],
@@ -23846,7 +23878,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -23871,7 +23903,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -23894,7 +23926,7 @@
           "ancora": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         }
       ],
       "usaComponentes": [
@@ -25469,7 +25501,7 @@
       "ancora": "charts",
       "titulo": "Gráficos",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 217,
+      "linha": 218,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "ConteudoDaDicaDeGrafico"
@@ -25481,7 +25513,7 @@
       "ancora": "table",
       "titulo": "Tabela",
       "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-      "linha": 400,
+      "linha": 401,
       "elementosFeitosAMao": 10,
       "usaComponentes": []
     },
@@ -29219,61 +29251,61 @@
           "titulo": "Cards de KPI",
           "tituloEn": "KPI Cards",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 204
+          "linha": 205
         },
         {
           "id": "kpi-painel",
           "titulo": "Indicador do painel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 211
+          "linha": 212
         },
         {
           "id": "charts",
           "titulo": "Gráficos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 217
+          "linha": 218
         },
         {
           "id": "grafico-desempenho",
           "titulo": "Gráfico de desempenho",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 311
+          "linha": 312
         },
         {
           "id": "grafico-participacao",
           "titulo": "Rosca, barras e mapa",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 323
+          "linha": 324
         },
         {
           "id": "grafico-anel",
           "titulo": "Gráfico de anel",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 375
+          "linha": 376
         },
         {
           "id": "table",
           "titulo": "Tabela",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 400
+          "linha": 401
         },
         {
           "id": "linhas-colunas",
           "titulo": "Linhas com tags e ações",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 498
+          "linha": 499
         },
         {
           "id": "tabela-produtos",
           "titulo": "Tabela de produtos",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 510
+          "linha": 511
         },
         {
           "id": "data-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/DataShowcase.tsx",
-          "linha": 516
+          "linha": 517
         },
         {
           "id": "mapa-com-faixas",

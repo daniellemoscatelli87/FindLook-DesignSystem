@@ -39,7 +39,7 @@ export const changelog: ChangeEntry[] = [
   {
     date: "Dec 2026", kind: "Updated", title: { en: "Long task card: monthly update of the store base", pt: "Andamento de tarefa: atualização mensal da base de lojas" },
     desc: { en: "The long task example is now the monthly update of the store base, in progress and done.", pt: "O exemplo de tarefa longa agora é a atualização mensal da base de lojas, em andamento e concluída." },
-    detalhes: { en: "Revisão dos cards, respostas da dona do produto (02/12/2026). Só peças do DS: CardDoPainel, FaixaDeEstado + ChipDeEstado, ProgressoRotulado, ResumoEmLinha e AcoesDoCard.", pt: "Revisão dos cards, respostas da dona do produto (02/12/2026). Só peças do DS: CardDoPainel, FaixaDeEstado + ChipDeEstado, ProgressoRotulado, ResumoEmLinha e AcoesDoCard." },
+    detalhes: { en: "Revisão dos cards, respostas da dona do produto (02/12/2026). Só peças do DS: CardDoPainel, CardComBarraLateral com ícone grande (o estado pela cor da barra e pelo ícone), ProgressoRotulado, ResumoEmLinha e AcoesDoCard.", pt: "Revisão dos cards, respostas da dona do produto (02/12/2026). Só peças do DS: CardDoPainel, CardComBarraLateral com ícone grande (o estado pela cor da barra e pelo ícone), ProgressoRotulado, ResumoEmLinha e AcoesDoCard." },
     page: "cards", anchor: "card-andamento", icone: "kpi",
   },
   {

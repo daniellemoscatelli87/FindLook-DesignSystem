@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 176 arquivos de componentes em `src/app/components/ui/` com 552 componentes exportados · 108 templates e padrões ainda só em demonstração · 56 seções com marcação feita à mão · 197 tokens · 38 páginas e 351 âncoras no site (https://designsystem.findlook.com.br) · 79 propostas de componente.
+**Resumo:** 177 arquivos de componentes em `src/app/components/ui/` com 553 componentes exportados · 108 templates e padrões ainda só em demonstração · 56 seções com marcação feita à mão · 197 tokens · 38 páginas e 351 âncoras no site (https://designsystem.findlook.com.br) · 79 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -348,6 +348,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os rótulos cabem, e só quando não cabem um fica …
 - **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Anatomia do card (`cards#card-anatomy`) · Cards › Botões em cards (`cards#card-actions`) · e mais 53 seções (ver `catalogo.json`)
 
+### card-com-barra-lateral
+
+- **Arquivo:** [src/app/components/ui/card-com-barra-lateral.tsx](src/app/components/ui/card-com-barra-lateral.tsx)
+- **Quando usar:** CardComBarraLateral (card com a barra colorida à esquerda): igual nos dois DS (Dani Moscatelli e FindLook).
+- **Componentes:**
+  - `CardComBarraLateral` (props: `tom`, `as`, `icone`, `tomDoIcone`, `titulo`, `descricao`, `nivelDoTitulo`, `className`, `children`)
+- **Onde ver:** Cards › Andamento de tarefa (`cards#card-andamento`)
+
 ### card-de-depoimento
 
 - **Arquivo:** [src/app/components/ui/card-de-depoimento.tsx](src/app/components/ui/card-de-depoimento.tsx)
@@ -490,7 +498,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Chip de estado (a etiqueta de estado): o estado de um item (etapa da loja, situação da peça, cadastro) sempre em texto e com um ícone, no tom do estado. Mesma API do ChipDeEstado do design system Dani Moscatelli. Regra: estado nunca só por cor ou forma; o texto é obrigatório. Vai na coluna do fim de uma LinhaDeLista (tags e ações), que no celular desce para uma linha própria embaixo do texto.
 - **Componentes:**
   - `ChipDeEstado` (props: `tom`, `icone`, `tamanho`, `ponto`, `className`, `children`)
-- **Onde ver:** Chips e estados › Chip de estado (`chips-e-estados#chip-de-estado`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos e formulários › Item marcável (`campos#item-marcavel`) · e mais 7 seções (ver `catalogo.json`)
+- **Onde ver:** Chips e estados › Chip de estado (`chips-e-estados#chip-de-estado`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos e formulários › Item marcável (`campos#item-marcavel`) · e mais 6 seções (ver `catalogo.json`)
 
 ### chip-filtravel
 
@@ -2042,8 +2050,8 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Como escolher (`graficos#graficos-escolher`) | [src/app/components/showcase/GraficosShowcase.tsx:824](src/app/components/showcase/GraficosShowcase.tsx#L824) | `GradeDeCards` | 4 |
 | Gráficos › Insight card (`graficos#graficos-insight`) | [src/app/components/showcase/GraficosShowcase.tsx:915](src/app/components/showcase/GraficosShowcase.tsx#L915) | `BarrasOrdenadas`, `BlocoDoInsight`, `CardDeInsight` | 3 |
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1150](src/app/components/showcase/GraficosShowcase.tsx#L1150) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
-| Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:217](src/app/components/showcase/DataShowcase.tsx#L217) | `ConteudoDaDicaDeGrafico` | 3 |
-| Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:400](src/app/components/showcase/DataShowcase.tsx#L400) |  | 10 |
+| Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:218](src/app/components/showcase/DataShowcase.tsx#L218) | `ConteudoDaDicaDeGrafico` | 3 |
+| Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:401](src/app/components/showcase/DataShowcase.tsx#L401) |  | 10 |
 | Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:434](src/app/components/showcase/FeedbackShowcase.tsx#L434) |  | 4 |
 | Feedback › Carregamento (skeleton) (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:477](src/app/components/showcase/FeedbackShowcase.tsx#L477) | `Skeleton` | 7 |
 | Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:559](src/app/components/showcase/FeedbackShowcase.tsx#L559) |  | 4 |

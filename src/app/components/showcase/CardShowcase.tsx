@@ -750,7 +750,7 @@ export function CardShowcase() {
             <UsoComLimite />
           </div>
           <div id="card-andamento">
-            <Rotulo>{t("Progress of a long task (example: monthly update of the store base): state (chip → what is happening and what comes next) → progress → numbers with an informative icon → actions (one link + one outline pill)", "Andamento de uma tarefa longa (exemplo: atualização mensal da base de lojas): estado (chip → o que acontece e o que vem depois) → progresso → números com ícone informativo → ações (um link + uma pílula de contorno)")}</Rotulo>
+            <Rotulo>{t("Progress of a long task (example: monthly update of the store base): state (side-bar card: bar colour and large icon → what is happening and what comes next) → progress → numbers with an informative icon → actions (one link + one outline pill)", "Andamento de uma tarefa longa (exemplo: atualização mensal da base de lojas): estado (card com barra lateral: cor da barra e ícone grande → o que acontece e o que vem depois) → progresso → números com ícone informativo → ações (um link + uma pílula de contorno)")}</Rotulo>
             <AndamentoDeTarefa />
           </div>
           <GradeDeCards className="gap-5 lg:grid-cols-2">
