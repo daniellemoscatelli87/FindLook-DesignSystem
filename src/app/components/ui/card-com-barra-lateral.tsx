@@ -16,8 +16,8 @@ import { IconeComBase, type TomDaBase } from "./painel-dados";
  * - livre: o conteúdo que você quiser em `children` (por exemplo, os DetalhesDaLinha da tabela);
  * - aviso com ícone: `icone`, `titulo` e `descricao`. O ícone fica grande (IconeComBase tamanho "lg"), à esquerda,
  *   alinhado ao topo do título; o título em negrito e o texto ficam à direita, sem divisória entre eles. O ícone segue
- *   a regra da base do ícone: num card que só informa, `tomDoIcone="informativo"` (o padrão). `children`, se houver,
- *   vem embaixo do texto.
+ *   a regra da base do ícone: num card que só informa, `tomDoIcone="informativo"` (o padrão), com a base no cinza um
+ *   tom mais forte (--secondary) para aparecer sobre o branco do card. `children`, se houver, vem embaixo do texto.
  *
  * - `tom`: a cor da barra: "marca" (padrão), "neutro" (cinza), "sucesso", "aviso", "erro" ou "info". A barra nunca é o
  *   único sinal: o conteúdo diz o que é (título, rótulo ou ícone).
@@ -74,7 +74,11 @@ function CardComBarraLateral({ tom = "marca", as: Comp = "div", icone, tomDoIcon
     >
       {aviso ? (
         <div className="flex items-start gap-4">
-          {icone != null && <IconeComBase tom={tomDoIcone} tamanho="lg">{icone}</IconeComBase>}
+          {icone != null && (
+            // No branco do card, a base cinza do ícone que só informa usa o cinza um tom mais forte (--secondary), para a
+            // base aparecer; o ícone continua na cor da marca.
+            <IconeComBase tom={tomDoIcone} tamanho="lg" className={tomDoIcone === "informativo" || tomDoIcone === "neutro" ? "bg-secondary" : undefined}>{icone}</IconeComBase>
+          )}
           <div className="min-w-0 flex-1">
             {titulo != null && <Titulo className="m-0 text-body font-bold leading-snug text-foreground">{titulo}</Titulo>}
             {descricao != null && <p className="m-0 mt-1 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>}

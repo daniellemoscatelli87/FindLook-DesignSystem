@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: base do ícone mais visível"),
+    desc: pt("No card com barra lateral, a base cinza do ícone que só informa ficou um tom mais forte, para aparecer sobre o branco do card."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"Pode manter assim (o tamanho), mas achei o fundo cinza do ícone muito claro, não sei se é o print ou se está realmente muito claro.\" Medido no navegador: era a cor (--muted sobre o branco do card: #F6F6F7 no FindLook, 1,08:1; #E8EDF3 no Dani Moscatelli, 1,17:1). No card com barra lateral, a base do ícone informativo passa para --secondary (#E9E9EC no FindLook; #E4E9F0 no Dani Moscatelli). Também: o exemplo interativo da tabela mestre começa ordenado pelo nome, então a folha do Ordenar já abre com a ordem atual marcada."),
+    page: "cards", anchor: "card-barra-lateral",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: no celular, Ver detalhes em sanfona"),
+    desc: pt("No celular, Ver detalhes abre as informações numa sanfona dentro do próprio registro, sem card em volta."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"Não gostei... acho que no mobile o exibir/esconder detalhes poderia ser um accordion dentro do grid que traz consigo as informações que estão dentro, sem o card de barrinha colorida.\" Na lista do celular da tabela mestre, \"Ver detalhes\" virou uma sanfona (Accordion do DS) dentro do registro; DetalhesDaLinha, dentro dela, mostra rótulo e valor na régua do registro. No computador nada muda. Corrige a rodada 8: a barra no topo do card com barra lateral vale para os cards soltos, não para a tabela. O AccordionTrigger ganhou a opção semTitulo (gatilho fora de um título), usada no Ver detalhes."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Andamento de tarefa: o estado no card com barra lateral"),
     desc: pt("No exemplo de andamento de uma tarefa, o estado passa a ser o card com barra lateral, com o ícone grande."),
     detalhes: pt("Pedido da dona do produto (02/12/2026): \"Altere esses casos que você trouxe para o novo modelo de card com a barra colorida e me traga para eu analisar cada caso como ficou.\" No exemplo Cards › Andamento de tarefa, o estado (antes, a faixa rosa com o chip \"Pausada\") passa a ser o CardComBarraLateral com o ícone grande de pausa (base e ícone cinza, tom \"desabilitado\", a regra da base do ícone para o que está parado), o título e o texto, que diz que a busca está pausada."),

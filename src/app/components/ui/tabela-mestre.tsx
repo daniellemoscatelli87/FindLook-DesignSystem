@@ -48,7 +48,8 @@ import { AcoesDoCard } from "./acoes-do-card";
  * - ações de cada linha no botão de 3 pontinhos (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
  * - tocar na linha faz UMA de duas coisas, nunca as duas: abre os detalhes (acordeão, `expandir`) ou leva à página do
- *   item (`abrirLinha`). Os detalhes ficam numa base cinza e mostram só o que ainda não está na linha;
+ *   item (`abrirLinha`). Os detalhes mostram só o que ainda não está na linha: no computador, num card com a barra da
+ *   marca, logo abaixo da linha; no celular, numa sanfona dentro do próprio registro, sem card;
  * - uma linha só por célula, com reticências e dica; colunas que dividem o espaço sem se sobrepor, colunas que saem
  *   por importância com aviso e lista no celular (TabelaAdaptavel); CelulaCopiavel para e-mail, link ou código;
  * - linha de totais e uma linha com botão no fim ("Mostrar mais" com paginar="mais", ou "Adicionar");

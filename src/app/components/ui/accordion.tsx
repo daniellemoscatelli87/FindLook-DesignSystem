@@ -25,26 +25,38 @@ function AccordionItem({
   );
 }
 
+/**
+ * AccordionTrigger (a pergunta que abre e fecha)
+ * - `semIcone`: sem a seta do fim (quando a seta vem dentro do texto, por exemplo).
+ * - `semTitulo`: o gatilho não fica dentro de um título (h3). Use quando ele não é o título de uma seção, como o
+ *   "Ver detalhes" de cada registro de uma lista: assim os leitores de tela não listam um título por linha.
+ */
 function AccordionTrigger({
   className,
   children,
   semIcone = false,
+  semTitulo = false,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & { semIcone?: boolean }) {
-  return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className={cn(
-          "focus-visible:border-ring focus-visible:ring-ring flex flex-1 items-center justify-between gap-4 rounded-md py-4 text-left text-body font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        {!semIcone && <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 transition-transform duration-200" />}
-      </AccordionPrimitive.Trigger>
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & { semIcone?: boolean; semTitulo?: boolean }) {
+  const gatilho = (
+    <AccordionPrimitive.Trigger
+      data-slot="accordion-trigger"
+      className={cn(
+        "focus-visible:border-ring focus-visible:ring-ring flex flex-1 items-center justify-between gap-4 rounded-md py-4 text-left text-body font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      {!semIcone && <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 transition-transform duration-200" />}
+    </AccordionPrimitive.Trigger>
+  );
+  return semTitulo ? (
+    <AccordionPrimitive.Header asChild>
+      <div className="flex">{gatilho}</div>
     </AccordionPrimitive.Header>
+  ) : (
+    <AccordionPrimitive.Header className="flex">{gatilho}</AccordionPrimitive.Header>
   );
 }
 

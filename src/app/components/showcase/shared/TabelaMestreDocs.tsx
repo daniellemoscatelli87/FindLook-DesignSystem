@@ -299,6 +299,7 @@ function DemoInterativa() {
           key={`${r.somenteLeitura}-${r.paginacao}-${toque}`}
           linhas={linhas}
           colunas={colunasDeExemplo(t)}
+          ordemInicial={{ coluna: "nome", direcao: "asc" }}
           chave={(x) => x.id}
           rotuloDaLinha={(x) => x.nome}
           item={{ singular: t("registro", "registro"), plural: t("registros", "registros") }}
@@ -673,6 +674,54 @@ function LigarEDesligar() {
 }
 
 /* ── Cenários em estudo (para decisão; não são o padrão) ── */
+/** Responsividade: como a tabela fica no celular (a lista com "Ver detalhes" em sanfona e o botão Ordenar). */
+function Responsividade() {
+  const { t } = useI18n();
+  const dados = React.useMemo(() => registrosDeExemplo(), []);
+  const cols = colunasDeExemplo(t).filter((c) => ["nome", "situacao", "valor"].includes(c.id));
+  return (
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]" data-responsividade>
+      <ul className="m-0 list-none space-y-2 p-0 text-body-sm text-muted-foreground">
+        <li>• {t("No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.", "No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.")}</li>
+        <li>• {t("Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.", "Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.")}</li>
+        <li>• {t("No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.", "No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.")}</li>
+        <li>• {t("Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.", "Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.")}</li>
+        <li>• {t("O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.", "O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.")}</li>
+        <li>• {t("Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.", "Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.")}</li>
+      </ul>
+      <div className="mx-auto w-full max-w-[390px]" data-demo-celular-sanfona>
+        <Rotulo>{t("Celular: toque em Ver detalhes", "Celular: toque em Ver detalhes")}</Rotulo>
+        <TabelaMestre<RegistroDeExemplo>
+          chave={(x) => x.id}
+          rotuloDaLinha={(x) => x.nome}
+          item={{ singular: t("registro", "registro"), plural: t("registros", "registros") }}
+          textos={textosDaDemo(t)}
+          nivel={4}
+          linhas={dados}
+          colunas={cols}
+          titulo={t("Registros no celular", "Registros no celular")}
+          opcoesDeOrdem={ordensDeExemplo(t).filter((o) => o.ordem.coluna !== "cadastro")}
+          ordemInicial={{ coluna: "nome", direcao: "asc" }}
+          paginar={false}
+          porPagina={3}
+          expandir={(x) => (
+            <DetalhesDaLinha
+              variante="blocos"
+              itens={[
+                { rotulo: t("E-mail", "E-mail"), valor: <CelulaCopiavel valor={x.email} rotulo={t("Copiar e-mail", "Copiar e-mail")} copiado={t("E-mail copiado", "E-mail copiado")} />, icone: <Mail /> },
+                { rotulo: t("Cidade", "Cidade"), valor: x.cidade, icone: <MapPin /> },
+                { rotulo: t("Categoria", "Categoria"), valor: <span className="ds-etiqueta-tema">{x.categoria}</span>, icone: <Tag /> },
+                { rotulo: t("Cadastro", "Cadastro"), valor: <span className="tabular-nums">{data(x.cadastro)}</span>, icone: <CalendarDays /> },
+              ]}
+            />
+          )}
+          rodape={<LinkVerTudo onClick={() => undefined}>{t("Ver todos", "Ver todos")}</LinkVerTudo>}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="m-0 mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
 }
@@ -774,6 +823,10 @@ export function SecaoTabelaMestre() {
       ]}
     >
       <DemoInterativa />
+      <div className="space-y-4">
+        <SubTitle>{t("Responsividade: no celular", "Responsividade: no celular")}</SubTitle>
+        <Responsividade />
+      </div>
       <div className="space-y-4">
         <SubTitle>{t("Ações em lote: o balão", "Ações em lote: o balão")}</SubTitle>
         <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">

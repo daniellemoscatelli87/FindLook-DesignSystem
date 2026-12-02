@@ -100,3 +100,13 @@ Abaixo de 640 px, o botão Ordenar abre a `FolhaDeOpcoes` (moldura "tela") com a
 - Hover da linha em cinza claro (`--row-hover`); a linha aberta fica na cor de sempre, sem o cinza.
 - "Ligar e desligar cada parte": todas as tabelas usam a mestre e só deixam de ter o que não precisam; a documentação mostra a opção que liga e a que desliga cada parte, com três configurações de exemplo.
 
+
+## Responsividade: "Ver detalhes" em sanfona no celular (rodada 9, 02/12/2026)
+Resposta da dona do produto: "Não gostei... acho que no mobile o exibir/esconder detalhes poderia ser um accordion dentro do grid que traz consigo as informações que estão dentro, sem o card de barrinha colorida."
+- Na lista do celular (`aparencia="limpa"`), "Ver detalhes" é uma sanfona (`Accordion` do DS) dentro do próprio registro. As informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor (coluna dos rótulos com 7rem, a mesma nos dados do registro e nos detalhes), sem card em volta; o botão desce e vira "Esconder detalhes", com a seta girando.
+- `DetalhesDaLinha` sabe onde está: dentro da sanfona, mostra pares rótulo e valor na régua do registro (sem os blocos cinza nem ícones); fora dela, continua como antes.
+- No computador, a linha aberta continua igual (card com a barra da marca, logo abaixo da linha).
+- Corrige a rodada 8: a barra no topo do `CardComBarraLateral` no celular vale para os cards soltos, não para os detalhes da tabela.
+- `AccordionTrigger` ganhou `semTitulo`: o gatilho fica fora de um título (h3), para não criar um título por registro para os leitores de tela.
+- Acessibilidade: o gatilho diz "Ver detalhes: <nome>" ou "Esconder detalhes: <nome>", com aria-expanded; a região aberta é ligada a ele; alvo de 44 px no toque; "menos movimento" tira a animação de altura.
+- Documentação: Tabela mestre › "Responsividade: no celular", com a regra e um exemplo de 390 px para tocar.

@@ -35,3 +35,9 @@ No celular (abaixo de 640 px), a barra vai para o topo do card, na largura toda;
 
 ## Levantamento (02/12/2026)
 "Altere esses casos que você trouxe para o novo modelo de card com a barra colorida e me traga para eu analisar cada caso como ficou." No exemplo Cards › Andamento de tarefa, o estado (antes, a faixa rosa com o chip "Pausada") passa a ser o card com barra lateral, com o ícone grande de pausa em base cinza (tom "desabilitado", a regra da base do ícone para o que está parado), o título e o texto. Capturas antes × depois em 1280 e 390 px.
+
+## Correção (rodada 9, 02/12/2026)
+A barra no topo no celular continua valendo para os cards soltos (como o da base da Receita e os avisos). Na tabela mestre, os detalhes da linha aberta no celular deixaram de usar este card: resposta da dona do produto, "acho que no mobile o exibir/esconder detalhes poderia ser um accordion dentro do grid que traz consigo as informações que estão dentro, sem o card de barrinha colorida". Ver a proposta da tabela mestre.
+
+## Base do ícone mais visível (02/12/2026)
+Resposta da dona do produto: "Pode manter assim (o tamanho), mas achei o fundo cinza do ícone muito claro, não sei se é o print ou se está realmente muito claro." Medido no navegador: era a cor, não o print. A base informativa usa --muted, que no DS FindLook é #F6F6F7 sobre o card #FFFFFF (contraste 1,08:1, quase invisível) e no DS Dani Moscatelli é #E8EDF3 (1,17:1). No card com barra lateral, a base do ícone informativo passa para --secondary, o cinza um tom mais forte do próprio DS: #E9E9EC no FindLook (1,22:1) e #E4E9F0 no Dani Moscatelli (1,21:1). O ícone continua na cor da marca (contraste do ícone sobre a base: 5,3:1 no FindLook e 5,0:1 no Dani Moscatelli). As outras bases informativas (indicadores, títulos de card) não mudaram.

@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, CheckIcon, ChevronDown, EyeOff, MinusI
 import { cn } from "./utils";
 import { Dica } from "./tooltip";
 import { CardComBarraLateral } from "./card-com-barra-lateral";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 
 /**
  * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem
@@ -42,7 +43,9 @@ import { CardComBarraLateral } from "./card-com-barra-lateral";
  * - `aparencia="limpa"` (a da tabela mestre): sem linhas sobrando. O cabeçalho das colunas é uma barra cinza clara de
  *   cantos arredondados, sem linhas; as linhas da tabela não têm fio entre elas (só a lista do celular, um fio suave); a
  *   seta de abrir fica na cor da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à
- *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima.
+ *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima. Na lista do celular,
+ *   "Ver detalhes" é uma sanfona (Accordion do DS) dentro do próprio registro: as informações abrem logo abaixo das
+ *   que já aparecem, na mesma régua de rótulo e valor, sem card em volta, e o botão vira "Esconder detalhes".
  */
 
 export type ColunaDaTabela<T> = {
@@ -409,7 +412,7 @@ export function TabelaAdaptavel<T>({
                   <div className="min-w-0 flex-1">
                     {titulo && <div className="min-w-0 text-body-sm font-semibold text-foreground">{titulo.celula(l)}</div>}
                     {resto.length > 0 && (
-                      <dl className="m-0 mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-body-sm">
+                      <dl className={cn("m-0 mt-2 grid gap-x-3 gap-y-1.5 text-body-sm", limpa ? GRADE_DA_LISTA : "grid-cols-[auto_minmax(0,1fr)]")}>
                         {resto.map((c) => (
                           <React.Fragment key={c.id}>
                             <dt className="text-muted-foreground">{c.titulo}</dt>
@@ -418,6 +421,31 @@ export function TabelaAdaptavel<T>({
                         ))}
                       </dl>
                     )}
+                    {limpa && detalhesDe(l) != null ? (
+                      // Tabela mestre no celular: "Ver detalhes" é uma sanfona (Accordion do DS) dentro do próprio registro. As
+                      // informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta;
+                      // o botão desce e vira "Esconder detalhes".
+                      <Accordion type="single" collapsible value={abertas.has(id) ? "detalhes" : ""} onValueChange={(v) => { if ((v === "detalhes") !== abertas.has(id)) alternarAberta(id); }}>
+                        <AccordionItem value="detalhes" data-slot="detalhes-da-linha-sanfona" className="border-b-0">
+                          <AccordionContent classeDaRegiao="motion-reduce:animate-none" className="pb-0 pt-1.5">
+                            <ContextoDosDetalhes.Provider value="sanfona">{detalhesDe(l)}</ContextoDosDetalhes.Provider>
+                          </AccordionContent>
+                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                            {acoes?.(l)}
+                            <AccordionTrigger
+                              semTitulo
+                              semIcone
+                              aria-label={`${abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`}
+                              className={cn("-mx-2 min-h-9 flex-none justify-start gap-1 rounded-sm px-2 py-0 text-body-sm font-medium text-primary-text transition-colors hover:bg-accent focus-visible:ring-offset-0 toque:min-h-11", foco)}
+                            >
+                              {abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}
+                              <ChevronDown aria-hidden className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none" />
+                            </AccordionTrigger>
+                          </div>
+                        </AccordionItem>
+                      </Accordion>
+                    ) : (
+                    <>
                     {(acoes || detalhesDe(l) != null) && (
                       // Ações e "Ver detalhes" numa linha só, alinhadas à borda esquerda do texto (regra das linhas no celular).
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -438,15 +466,11 @@ export function TabelaAdaptavel<T>({
                       </div>
                     )}
                     {detalhesDe(l) != null && abertas.has(id) && (
-                      limpa ? (
-                        <CardComBarraLateral id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} className="mt-3 p-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
-                          {detalhesDe(l)}
-                        </CardComBarraLateral>
-                      ) : (
                       <div id={`${idBase}-detalhes-${id}`} role="region" aria-label={`${tx.detalhes}: ${nome(l)}`} data-slot="detalhes-da-linha-base" className="mt-3 rounded-lg bg-muted p-3 animate-in fade-in-0 slide-in-from-top-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                         {detalhesDe(l)}
                       </div>
-                      )
+                    )}
+                    </>
                     )}
                   </div>
                 </li>
@@ -613,6 +637,10 @@ export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, ini
 }
 
 /* ── Detalhes da linha ── */
+/** A régua de rótulo e valor da lista do celular na tabela mestre: a mesma nos dados do registro e nos detalhes abertos. */
+const GRADE_DA_LISTA = "grid-cols-[7rem_minmax(0,1fr)]";
+/** Onde os detalhes aparecem: "sanfona" é a lista do celular da tabela mestre (sem card, na régua do registro). */
+const ContextoDosDetalhes = React.createContext<"linha" | "sanfona">("linha");
 /**
  * DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas
  * `ocultas` que a tabela passa ao `expandir` e informações a mais).
@@ -622,6 +650,20 @@ export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, ini
  *   rótulo em cinza em cima e o valor embaixo.
  */
 export function DetalhesDaLinha({ itens, variante = "lista", className }: { itens: { rotulo: string; valor: React.ReactNode; icone?: React.ReactNode }[]; variante?: "lista" | "blocos"; className?: string }) {
+  const onde = React.useContext(ContextoDosDetalhes);
+  if (onde === "sanfona") {
+    // Na sanfona do celular: continua a lista do registro (rótulo em cinza, valor ao lado, na mesma régua), sem blocos.
+    return (
+      <dl data-slot="detalhes-da-linha" data-variante="sanfona" className={cn("m-0 grid gap-x-3 gap-y-1.5 text-body-sm", GRADE_DA_LISTA, className)}>
+        {itens.map((i) => (
+          <React.Fragment key={i.rotulo}>
+            <dt className="text-muted-foreground">{i.rotulo}</dt>
+            <dd className="m-0 min-w-0 text-foreground [overflow-wrap:anywhere]">{i.valor}</dd>
+          </React.Fragment>
+        ))}
+      </dl>
+    );
+  }
   if (variante === "blocos") {
     return (
       // Numa linha só quando há espaço (a partir de 44rem de largura): os blocos dividem a largura na proporção do que
