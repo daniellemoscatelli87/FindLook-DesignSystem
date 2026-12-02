@@ -16517,7 +16517,7 @@
         {
           "nome": "PartnerCard",
           "tipo": "componente",
-          "linha": 57,
+          "linha": 60,
           "descricao": "",
           "props": [
             "orientation",
@@ -16530,6 +16530,7 @@
             "visual",
             "surface",
             "numeros",
+            "divisorDaAcao",
             "className"
           ],
           "reexportaDe": null

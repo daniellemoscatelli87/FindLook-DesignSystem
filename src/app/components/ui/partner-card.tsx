@@ -20,7 +20,8 @@ import { AcoesDoCard } from "./acoes-do-card";
  * Números (`numeros`, opcional): dois ou três números grandes lado a lado, separados por uma divisória, com o rótulo
  * embaixo (por exemplo, "240 lojas" e "+12 novas"); o número em destaque fica no tom do lenço (texto grande).
  * Ação (`cta.variante`): "principal" (pílula cheia, padrão) ou "secundaria" (contorno), para quando outra ação cheia
- * já está na mesma área.
+ * já está na mesma área. `divisorDaAcao={false}` tira a linha acima da ação (card curto, em que a ação já fica
+ * separada pelo respiro, como o destaque com números).
  */
 type Size = "p" | "m" | "g";
 
@@ -36,6 +37,8 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   cta: { label: string; href?: string; onClick?: () => void; variante?: "principal" | "secundaria" };
   /** Dois ou três números lado a lado, com o rótulo embaixo; `destaque` pinta o número no tom do lenço. */
   numeros?: { valor: React.ReactNode; rotulo: React.ReactNode; destaque?: boolean }[];
+  /** Linha acima da ação (padrão: sim). false: só o respiro separa a ação do conteúdo. */
+  divisorDaAcao?: boolean;
   /** Link secundário discreto. */
   secondary?: { label: string; href?: string; onClick?: () => void };
   /** Ícone, símbolo ou imagem (ocupa a área visual). */
@@ -55,7 +58,7 @@ const visualBox: Record<Size, string> = { p: "h-12 w-12", m: "h-16 w-16", g: "h-
 const tamanhoDoBotao: Record<Size, "default" | "lg"> = { p: "default", m: "default", g: "lg" };
 
 export function PartnerCard({
-  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", numeros, className, ...props
+  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", numeros, divisorDaAcao = true, className, ...props
 }: PartnerCardProps) {
   const daGrade = useOrientacaoDoCard();
   const horizontal = (orientacaoFixa ?? daGrade ?? "vertical") === "horizontal";
@@ -110,7 +113,7 @@ export function PartnerCard({
           </dl>
         )}
         <div className={cn("mt-auto", size === "p" ? "pt-4" : "pt-6")}>
-          <AcoesDoCard className={dark ? "border-white/10" : undefined}>
+          <AcoesDoCard divisor={divisorDaAcao} className={dark ? "border-white/10" : undefined}>
             {secondary && (
               <Button asChild={!!secondary.href} variant="link" size={tamanhoDoBotao[size]} onClick={secondary.href ? undefined : secondary.onClick} type={secondary.href ? undefined : "button"} className={dark ? "text-white/85 hover:text-white" : undefined}>
                 {secondary.href ? <a href={secondary.href}>{secondary.label}</a> : secondary.label}

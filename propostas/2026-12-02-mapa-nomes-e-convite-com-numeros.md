@@ -14,7 +14,7 @@ FindLook › Mapeamento › card "Mapa dos bairros".
 
 ## API
 - `MapaCoropletico`: `nomesNoZoom` (nome dentro da região quando aproximado e quando cabe inteiro, embaixo da pílula do número), `escalaDosNomes` (padrão 2), `focar` (nome da região: aproxima até 3× e centraliza; precisa de `zoom`).
-- `PartnerCard`: `numeros` ([{ valor, rotulo, destaque }], dois ou três, com divisória) e `cta.variante` ("principal", padrão, ou "secundaria", o botão de contorno).
+- `PartnerCard`: `numeros` ([{ valor, rotulo, destaque }], dois ou três, com divisória), `cta.variante` ("principal", padrão, ou "secundaria", o botão de contorno) e `divisorDaAcao` (padrão true; false tira a linha acima da ação, pedido de 02/12: "remova o divider horizontal acima do botão").
 
 ## Variações e estados
 Nomes: só a partir da escala mínima e só nas regiões onde cabem; entram com esmaecer (sem animação com menos movimento). Ir até a região: animação de 200 ms do zoom (na hora com menos movimento). Card: com ou sem números; ação cheia ou de contorno.

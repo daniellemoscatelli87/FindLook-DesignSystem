@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de convite: ação sem a linha acima"),
+    desc: pt("O PartnerCard ganha divisorDaAcao={false}: a ação fica separada só pelo respiro, sem a linha acima dela."),
+    detalhes: pt("Correção no destaque do mapa de bairros da FindLook: \"No card destaque, remova o divider horizontal acima do botão.\" divisorDaAcao (padrão true) passa para a linha da ação (AcoesDoCard divisor). Documentado em Cards › Card de convite ao parceiro, no exemplo com números."),
+    page: "cards", anchor: "card-partner",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Mapa: nomes das regiões no zoom e ir até a região"),
     desc: pt("O MapaCoropletico escreve o nome de cada região quando o zoom deixa o nome caber (nomesNoZoom) e leva o mapa até uma região (focar)."),
     detalhes: pt("Nova proposta para o mapa de bairros da FindLook: \"quando a pessoa der bastante zoom no mapa, exibir o nome do bairro dentro da área, mas esse nome só aparece quando tiver bastante zoom para que ele caiba dentro da área\", e a busca ao lado do seletor Mapa/Lista. nomesNoZoom: a partir de escalaDosNomes (padrão 2×), o nome aparece embaixo da pílula do número só quando cabe inteiro na região (12 px na tela, contorno da cor do card, esmaecer na entrada). focar: aproxima (até 3×) e centraliza a região, por exemplo a achada no CampoDeBusca. Documentado em Exibição de dados › Mapa com faixas e números."),
