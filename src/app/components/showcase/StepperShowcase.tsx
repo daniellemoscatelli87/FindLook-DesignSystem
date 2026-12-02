@@ -12,7 +12,7 @@ import { Button } from "../ui/button";
 import { SegmentedControl } from "../ui/segmented-control";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { Callout, DataTable, DoDont, PrincipleGrid } from "./shared/Guidance";
+import { Callout, DataTable, DoDont, Mono, PrincipleGrid } from "./shared/Guidance";
 import { SectionHeader } from "./shared/SectionHeader";
 import { CodeBlock, ShowcaseCard } from "./shared/SectionBlock";
 import { MolduraCelular } from "./shared/MolduraCelular";
@@ -306,6 +306,9 @@ function CombinacoesDeConteudo() {
   );
 }
 
+/** Lista de tokens que não quebra no meio do nome. */
+const tokens = (lista: string) => <span className="flex flex-wrap gap-1">{lista.split(" · ").map((n) => <Mono key={n}>{n}</Mono>)}</span>;
+
 /* ── Página ───────────────────────────────────────────────────────── */
 type FichaDoModelo = {
   id: string;
@@ -331,10 +334,10 @@ export function StepperShowcase() {
       titulo: t("Numbered tabs", "Abas numeradas"),
       ideia: t("Numbered tabs side by side over a line, all with the same width. The underline of the current step slides from one tab to the next.", "Abas numeradas lado a lado sobre uma linha, todas com a mesma largura. O sublinhado da etapa atual desliza de uma aba para a outra."),
       estados: [
-        [t("Next", "Próxima"), t("Gray outline and gray number; gray name.", "Contorno cinza e número cinza; nome cinza.")],
+        [t("Next", "Próxima"), t("Gray outline, gray number and gray name.", "Contorno cinza, número cinza e nome cinza.")],
         [t("Current", "Atual"), t("Number in a red circle, dark bold name and the red underline.", "Número em círculo vermelho, nome em negrito escuro e o sublinhado vermelho.")],
-        [t("Done", "Feita"), t("Light pink circle with a red number; with the mouse over, a pink outline appears and the name turns red.", "Círculo rosa claro com o número vermelho; com o mouse em cima, aparece um contorno rosa e o nome fica vermelho.")],
-        [t("Needs attention", "Precisa de atenção"), t("The same light pink circle as done, with “!” instead of the number.", "O mesmo círculo rosa claro da feita, com “!” no lugar do número.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with the number in green and a small green badge with a check; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com o número em verde e um selo verde com check no canto; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline, the number always visible and a red badge with “!”.", "Círculo rosa claro com contorno tracejado vermelho, o número sempre à vista e um selo vermelho com “!”.")],
       ],
       larguras: [
         t("“Step X of N · name” above and only the 32 px numbers.", "“Etapa X de N · nome” em cima e só os números de 32 px."),
@@ -353,8 +356,8 @@ export function StepperShowcase() {
       estados: [
         [t("Next", "Próxima"), t("Gray outline with the gray icon; gray line.", "Contorno cinza com o ícone cinza; linha cinza.")],
         [t("Current", "Atual"), t("Red circle with the white icon, a little bigger and with a shadow.", "Círculo vermelho com o ícone branco, um pouco maior e com sombra.")],
-        [t("Done", "Feita"), t("Light pink circle with a red check; light red line up to the next step.", "Círculo rosa claro com check vermelho; linha vermelha clara até a próxima etapa.")],
-        [t("Needs attention", "Precisa de atenção"), t("The same light pink circle as done, with “!” instead of the check.", "O mesmo círculo rosa claro da feita, com “!” no lugar do check.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check; light green line up to the next step.", "Círculo verde clarinho com check verde; linha verde clara até a próxima etapa.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline and “!” inside.", "Círculo rosa claro com contorno tracejado vermelho e “!” dentro.")],
       ],
       larguras: [
         t("Only the 32 px icons and “Step X of N · name” above.", "Só os ícones de 32 px e “Etapa X de N · nome” em cima."),
@@ -368,12 +371,12 @@ export function StepperShowcase() {
     {
       id: "stepper-modelo-barra", modelo: "barra", selo: t("Model 2", "Modelo 2"),
       titulo: t("Progress bar", "Barra de progresso"),
-      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a thin bar split into equal parts. One line tall.", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra fina dividida em partes iguais. Uma linha de altura."),
+      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts: light green (passed), light pink (active), red (error), gray (not reached yet).", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais: verde claro (passou), rosa claro (ativa), vermelho (erro), cinza (ainda não chegou)."),
       estados: [
-        [t("Next", "Próxima"), t("Empty gray part.", "Parte cinza vazia.")],
-        [t("Current", "Atual"), t("The only strong part: filled in red, with the name above.", "A única parte forte: cheia de vermelho, com o nome em cima.")],
-        [t("Done", "Feita"), t("Part filled in light red.", "Parte cheia de vermelho claro.")],
-        [t("Needs attention", "Precisa de atenção"), t("The same light red part as done and the sentence “! Step 2 (…) needs attention” below, in gray.", "A mesma parte vermelha clara da feita e a frase “! Etapa 2 (…) precisa de atenção” embaixo, em cinza.")],
+        [t("Next", "Próxima"), t("Gray part (not reached yet).", "Parte cinza (ainda não chegou).")],
+        [t("Current", "Atual"), t("Light pink part with an outline, and the name above.", "Parte rosa clara com contorno, e o nome em cima.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Light green part.", "Parte verde clara.")],
+        [t("Error / needs attention", "Erro / precisa de atenção"), t("Red part and the sentence “! Step 2 (…) needs attention” below, in red.", "Parte vermelha e a frase “! Etapa 2 (…) precisa de atenção” embaixo, em vermelho.")],
       ],
       larguras: [
         t("The same; “Next” hides below 384 px.", "Igual; “Próxima” some abaixo de 384 px."),
@@ -382,7 +385,7 @@ export function StepperShowcase() {
       ],
       melhor: [t("Phones, drawers, dialogs and side panels.", "Celular, gavetas, janelas e painéis laterais.")],
       evite: [t("When the person needs to jump to a done step (the parts are not buttons). More than 7 steps.", "Quando a pessoa precisa pular para uma etapa feita (as partes não são botões). Mais de 7 etapas.")],
-      movimento: t("The part of the step that ends turns light, then the next one fills in red; the name rises a little when it changes.", "A parte da etapa que termina fica clara e depois a próxima se enche de vermelho; o nome sobe um pouco quando muda."),
+      movimento: t("The part of the step that ends turns light green, then the next one lights up in light pink; the name rises a little when it changes.", "A parte da etapa que termina fica verde clara e depois a próxima se acende em rosa claro; o nome sobe um pouco quando muda."),
     },
     {
       id: "stepper-modelo-lateral", modelo: "vertical", selo: t("Model 3", "Modelo 3"),
@@ -391,8 +394,8 @@ export function StepperShowcase() {
       estados: [
         [t("Next", "Próxima"), t("Gray outline with the gray icon; gray name and description.", "Contorno cinza com o ícone cinza; nome e descrição em cinza.")],
         [t("Current", "Atual"), t("Red circle, a little bigger, and the name in bold.", "Círculo vermelho, um pouco maior, e o nome em negrito.")],
-        [t("Done", "Feita"), t("Light pink circle with a red check and the summary of what was filled in; with the mouse over, a pink outline and the name in red.", "Círculo rosa claro com check vermelho e o resumo do que foi preenchido; com o mouse em cima, contorno rosa e o nome em vermelho.")],
-        [t("Needs attention", "Precisa de atenção"), t("The light pink circle of done with “!” and the text “! Needs attention” in gray.", "O círculo rosa claro da feita com “!” e o texto “! Precisa de atenção” em cinza.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check and the summary of what was filled in; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com check verde e o resumo do que foi preenchido; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline, “!” inside and the text “! Needs attention” in red.", "Círculo rosa claro com contorno tracejado vermelho, “!” dentro e o texto “! Precisa de atenção” em vermelho.")],
       ],
       larguras: [
         t("Becomes the progress bar on top.", "Vira a barra de progresso no topo."),
@@ -411,8 +414,8 @@ export function StepperShowcase() {
       estados: [
         [t("Next", "Próxima"), t("Closed card, gray outline marker and gray title.", "Card fechado, marcador de contorno cinza e título cinza.")],
         [t("Current", "Atual"), t("Open card with a slightly stronger border, red marker and the fields.", "Card aberto com borda um pouco mais forte, marcador vermelho e os campos.")],
-        [t("Done", "Feita"), t("Closed card, light pink circle with a red check, the summary and Edit.", "Card fechado, círculo rosa claro com check vermelho, o resumo e Editar.")],
-        [t("Needs attention", "Precisa de atenção"), t("The light pink circle of done with “!”, the text “! Needs attention” in gray and Edit.", "O círculo rosa claro da feita com “!”, o texto “! Precisa de atenção” em cinza e Editar.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Closed card, light green circle with a green check, the summary and Edit.", "Card fechado, círculo verde clarinho com check verde, o resumo e Editar.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline and “!”, the text “! Needs attention” in red and Edit.", "Círculo rosa claro com contorno tracejado vermelho e “!”, o texto “! Precisa de atenção” em vermelho e Editar.")],
       ],
       larguras: [
         t("Full width, one step under the other.", "Largura toda, uma etapa embaixo da outra."),
@@ -460,21 +463,24 @@ export function StepperShowcase() {
         <SectionHeader
           title={t("States: what each one means", "Estados: o que cada um significa")}
           description={t(
-            "The four states are the same in every model and use only the brand colors and the grays of the DS. Only the current step is strong (filled red); done steps are light pink, so the component stays light. Done and needs attention differ by the sign (check or “!”), never by a stronger color. The state never depends on color alone.",
-            "Os quatro estados são os mesmos em todos os modelos e usam só as cores da marca e os cinzas do DS. Só a etapa atual é forte (vermelho cheio); as feitas são rosa claro, e o componente fica leve. Feita e precisa de atenção se diferenciam pelo sinal (check ou “!”), nunca por uma cor mais forte. O estado nunca depende só da cor.",
+            "The four states are the same in every model and use only DS tokens. Green means the person already passed the step; red, that it needs attention; the filled brand color, where the person is; gray, what is still ahead. The state never depends on color alone: check, “!”, the number always visible and a sentence.",
+            "Os quatro estados são os mesmos em todos os modelos e usam só tokens do DS. Verde quer dizer que a pessoa já passou pela etapa; vermelho, que ela precisa de atenção; a cor da marca cheia, onde a pessoa está; cinza, o que ainda vem. O estado nunca depende só da cor: check, “!”, o número sempre à vista e uma frase.",
           )}
         />
-        <ShowcaseCard rotulo={t("The four states in the standard model", "Os quatro estados no modelo padrão")}>
-          <Stepper etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps showing the four states", "Etapas com os quatro estados")} />
+        <ShowcaseCard rotulo={t("The four states with numbers and with icons", "Os quatro estados com números e com ícones")}>
+          <div className="space-y-10">
+            <Stepper etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps with numbers showing the four states", "Etapas com números e os quatro estados")} />
+            <Stepper variante="icones" etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps with icons showing the four states", "Etapas com ícones e os quatro estados")} />
+            <Stepper variante="barra" etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} rotulo={t("Progress bar showing the four states", "Barra de progresso com os quatro estados")} />
+          </div>
         </ShowcaseCard>
         <DataTable
-          head={[t("State", "Estado"), t("What it means", "O que significa"), t("What the person can do", "O que a pessoa pode fazer"), t("DS color", "Cor do DS")]}
+          head={[t("State", "Estado"), t("What it means", "O que significa"), t("With numbers", "Com números"), t("With icons", "Com ícones"), t("Bar", "Barra"), t("DS tokens", "Tokens do DS")]}
           rows={[
-            [t("Next", "Próxima"), t("Still ahead. It is the disabled state: it opens after the previous ones.", "Ainda vem. É o estado desabilitado: abre depois das anteriores."), t("Nothing yet.", "Nada ainda."), t("Gray of the Timeline border and the muted text", "Cinza da borda da Timeline e o texto apagado")],
-            [t("Current", "Atual"), t("Where the person is now.", "Onde a pessoa está agora."), t("Fill in and press Continue.", "Preencher e apertar Continuar."), t("Primary, filled: the only strong color", "Primária cheia: a única cor forte")],
-            [t("Done", "Feita"), t("Completed.", "Preenchida.")
-              , t("Open it again (click, Enter or Space); with the mouse over, a pink outline and the name in red.", "Abrir de novo (clique, Enter ou Espaço); com o mouse em cima, contorno rosa e o nome em vermelho."), t("Light pink of the brand (primary muted), check or number in the primary text color; lines in light red", "Rosa claro da marca (primária suave), check ou número na cor de texto da primária; linhas em vermelho claro")],
-            [t("Needs attention", "Precisa de atenção"), t("Done, but something must be fixed (for example, the review found a missing field).", "Feita, mas algo precisa ser corrigido (por exemplo, a revisão encontrou um campo faltando)."), t("Open it and fix it.", "Abrir e corrigir."), t("The same light pink as done, with “!” and a gray sentence", "O mesmo rosa claro da feita, com “!” e uma frase em cinza")],
+            [t("Next", "Próxima"), t("Still ahead; it opens after the previous ones (disabled).", "Ainda vem; abre depois das anteriores (desabilitada)."), t("Gray outline, gray number", "Contorno cinza, número cinza"), t("Gray outline, gray icon", "Contorno cinza, ícone cinza"), t("Gray", "Cinza"), tokens("--graphite-200 · --muted-foreground · --secondary")],
+            [t("Current", "Atual"), t("Where the person is now.", "Onde a pessoa está agora."), t("Red circle, white number, underline", "Círculo vermelho, número branco, sublinhado"), t("Red circle, white icon, a little bigger", "Círculo vermelho, ícone branco, um pouco maior"), t("Light pink with outline", "Rosa claro com contorno"), tokens("--primary · --primary-foreground · --primary-muted")],
+            [t("Done (already passed)", "Feita (já passou)"), t("Completed; opens again with a click.", "Preenchida; abre de novo com um clique."), t("Light green, number kept, green check badge", "Verde clarinho, o número fica, selo verde com check"), t("Light green, check in place of the icon", "Verde clarinho, check no lugar do ícone"), t("Light green", "Verde claro"), tokens("--success-muted · --success-text · --success · --success-foreground")],
+            [t("Needs attention", "Precisa de atenção"), t("Passed, but something must be fixed.", "Já passou, mas algo precisa ser corrigido."), t("Light pink, dashed red outline, number kept, red “!” badge", "Rosa claro, contorno tracejado vermelho, o número fica, selo vermelho com “!”"), t("Light pink, dashed red outline, “!” in place of the icon", "Rosa claro, contorno tracejado vermelho, “!” no lugar do ícone"), t("Red, and the sentence in red", "Vermelho, e a frase em vermelho"), tokens("--error-muted · --error-text · --error · --background")],
           ]}
         />
       </section>
@@ -628,7 +634,7 @@ export function StepperShowcase() {
           <ul className="list-disc space-y-1 pl-5">
             <li>{t("A nav with a name (rotulo) and an ordered list: the order is the reading order.", "Uma navegação com nome (rotulo) e uma lista ordenada: a ordem é a da leitura.")}</li>
             <li>{t("Each step says its position and state in text for screen readers (“Step 2 of 5, Company (current step)”).", "Cada etapa diz a posição e o estado em texto para leitores de tela (“Etapa 2 de 5, Empresa (etapa atual)”).")}</li>
-            <li>{t("States differ by shape and text too: filled, outline only, check, “!” with a sentence, underline.", "Os estados também se diferenciam por forma e texto: cheio, só contorno, check, “!” com uma frase, sublinhado.")}</li>
+            <li>{t("States differ by shape and text too: filled, outline, dashed outline, check, “!”, the number always visible, a sentence and the underline.", "Os estados também se diferenciam por forma e texto: cheio, contorno, contorno tracejado, check, “!”, o número sempre à vista, uma frase e o sublinhado.")}</li>
             <li>{t("Done steps are buttons, reached with Tab, with a visible focus ring; future steps are not focusable.", "Etapas feitas são botões, alcançados com Tab, com anel de foco visível; as futuras não recebem foco.")}</li>
             <li>{t("On each change, the focus goes to the title of the step (the screen reader announces it).", "A cada troca, o foco vai para o título da etapa (o leitor de tela anuncia).")}</li>
             <li>{t("Touch targets of at least 44 px; the bar never covers a field (it has its own background) and respects the safe area.", "Alvos de toque de pelo menos 44 px; a barra nunca cobre um campo (tem fundo próprio) e respeita a área segura.")}</li>
@@ -674,9 +680,10 @@ export function StepperShowcase() {
         <DataTable
           head={[t("Token", "Token"), t("Use", "Uso")]}
           rows={[
-            ["--primary · --primary-foreground", t("Current marker, current part of the bar and the underline; at 40% for done lines and parts", "Marcador da atual, parte atual da barra e o sublinhado; a 40% nas linhas e partes feitas")],
-            ["--primary-text", t("Check or number of done steps · name on hover", "Check ou número das feitas · nome no hover")],
-            ["--primary-muted · --primary/40", t("Circle of done and needs attention · pink outline on hover", "Círculo da feita e da precisa de atenção · contorno rosa no hover")],
+            ["--primary · --primary-foreground", t("Current marker and the underline", "Marcador da atual e o sublinhado")],
+            ["--primary-muted · --primary/50", t("Current part of the bar and its outline", "Parte atual da barra e o contorno dela")],
+            ["--success-muted · --success-text · --success · --success-foreground · --success/40", t("Done: light green circle, check or number, the check badge, lines and parts of the bar", "Feita: círculo verde clarinho, check ou número, o selo com check, linhas e partes da barra")],
+            [tokens("--error-muted · --error-text · --error · --background"), t("Needs attention: light pink circle, dashed outline, the “!” badge, the red part of the bar and the sentence", "Precisa de atenção: círculo rosa claro, contorno tracejado, o selo com “!”, a parte vermelha da barra e a frase")],
             ["--graphite-200 · --graphite-700 (dark) · --muted-foreground", t("Next step: outline and number or icon (the same gray as the Timeline)", "Próxima etapa: contorno e número ou ícone (o mesmo cinza da Timeline)")],
             ["--border · --secondary · --ring", t("Empty line and base line · empty part of the bar · focus ring", "Linha vazia e linha de base · parte vazia da barra · anel de foco")],
             ["--duration-normal · --duration-slow · --ease-snappy · --ease-back", t("Color changes · lines traveling to the next step and the underline sliding · marker growing and check entering", "Troca de cor · linha indo até a próxima etapa e sublinhado deslizando · marcador crescendo e check entrando")],

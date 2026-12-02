@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): verde para feita, vermelho para atenção"),
+    desc: pt("Feitas em verde clarinho com check, atenção com tracejado vermelho e “!” (selo quando há número) e novas cores na barra."),
+    detalhes: pt('Proposta da rodada 4 (02/12/2026), pedida pela dona do produto: com ícones, atenção = bolinha com borda tracejada (--error-text), "!" dentro e fundo rosa claro (--error-muted); com números, o número nunca some e a atenção ganha um selo vermelho com "!" (--error-text com --background); feita = verde clarinho (--success-muted, --success-text) com check (no lugar do ícone; com números, selo verde --success com check); linhas das etapas já passadas em verde claro (--success a 40%); barra: verde claro (passou, --success a 50%), cinza (ainda não chegou, --secondary), rosa claro com contorno (ativa, --primary-muted) e vermelho (erro, --error), com a frase em --error-text. Hover: contorno na cor do estado e nome sublinhado, sem fundo. Contraste medido de 4,5:1 a 9,2:1 nos dois DS e nos dois temas.'),
+    page: "stepper", anchor: "stepper-estados",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): só a etapa atual é forte"),
     desc: pt("Feitas e com atenção em rosa claro (check ou “!”), linhas e barra fina mais leves, e a prévia de largura com o controle segmentado."),
     detalhes: pt('Rodada 3 (02/12/2026), a dona do produto: "As correções que eu pedi não foram feitas." Revisto item por item: só a etapa atual é forte (primária cheia); feita = círculo --primary-muted com check em --primary-text, sem contorno vermelho; linhas e partes da barra feitas na primária a 40%; barra de 8 para 4 px, com a parte atual na primária cheia; precisa de atenção = o mesmo rosa claro da feita com "!" e frase em cinza (sem tracejado nem vermelho de erro, para não confundir com erro nem com a atual); hover = contorno rosa (primária a 40%) no marcador e nome em --primary-text, sem fundo. Documentação: o controle de largura deixou de ser o Slider vermelho (parecia a barra de progresso) e passou a ser o SegmentedControl do DS (Celular, Tablet, Computador).'),

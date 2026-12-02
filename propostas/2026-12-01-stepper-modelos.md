@@ -50,3 +50,13 @@ Pedido: cores dos estados dentro da paleta, etapas feitas mais leves, um modelo 
 | Voltar e Continuar no canto inferior direito, fixos em formulário longo | BarraDaEtapa (mantido) | Voltar e Continuar |
 | Responsividade definida | Tabela por modelo e prévia Celular, Tablet, Computador | Cada modelo |
 | Área de conteúdo | Regras e combinações (mantido) | Área de conteúdo |
+
+## Proposta da rodada 4 (2026-12-02), para validar
+| Estado | Com ícones | Com números | Barra | Tokens |
+|---|---|---|---|---|
+| Próxima | Contorno cinza, ícone cinza | Contorno cinza, número cinza | Cinza | --graphite-200 (--graphite-700 no escuro), --muted-foreground, --secondary |
+| Atual | Vermelho cheio, ícone branco | Vermelho cheio, número branco, sublinhado | Rosa claro com contorno | --primary, --primary-foreground, --primary-muted, --primary a 50% |
+| Feita (já passou) | Verde clarinho, check no lugar do ícone | Verde clarinho, o número fica, selo verde com check | Verde claro | --success-muted, --success-text, --success, --success-foreground; linhas --success a 40% |
+| Precisa de atenção | Rosa claro, borda tracejada vermelha, "!" dentro | Rosa claro, borda tracejada vermelha, o número fica, selo vermelho com "!" | Vermelho e a frase em vermelho | --error-muted, --error-text, --error, --background |
+
+Contraste medido (texto e sinais sobre o próprio fundo): de 4,55:1 a 9,21:1 nos dois DS e nos dois temas. O selo "!" usa --error-text (e não --error) porque o --error do FindLook com branco dá 3,98:1.
