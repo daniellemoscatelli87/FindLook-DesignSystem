@@ -25,10 +25,16 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalhos e menus: um lugar só, com Site e Área logada"),
+    desc: pt("Cabeçalhos e menus ficam numa página só, em duas partes que não se misturam: Site (landing pages) e Área logada (painéis)."),
+    detalhes: pt("Correção da dona do produto (02/12/2026), nos dois DS: \"Não existe header e menus, ou seja, em categorias separadas. O que existe é header de landing page e header da área logada, ou seja, dos painéis administrativos. E tudo isso são cabeçalhos e menus em locais diferentes para finalidades diferentes e devem estar documentados no mesmo local dentro do Design System. Porém, sem se misturar, pois cada um tem um caso de uso específico.\" Nova página Componentes › Cabeçalhos e menus, no lugar de \"Header e menus\" e da página \"Cabeçalho da página\", com as abas da página (AbasDaPagina) Site (landing pages) e Área logada (painéis); cada parte abre com uma frase sobre quando usar. Site: cabeçalho do site e menu do celular (CabecalhoDoSite, antes em Moldura do site ou em Molduras e estados), modelos, rolagem, menus no celular, logo no celular e fundos (antes Header e menus), cabeçalho sem itens (antes junto da janela e da busca de comandos) e menu de âncoras (antes em Navegação de landing page). Área logada: barra superior e menu lateral do painel (antes em Sobreposições, no FindLook, ou em Templates › Peças do painel, no Dani Moscatelli), menu da conta (antes em Sobreposições) e o cabeçalho da página, com tudo o que já tinha. Os lugares antigos ficam só com um link para a página nova; os links antigos (página e âncora) levam ao ponto certo; os avisos que comparavam as duas partes saíram. Página inicial, catálogo e busca acompanham. No CabecalhoDaPagina, a medida da trilha e dos botões passa a usar a largura de layout, e o ajuste à largura fica certo também dentro de um elemento reduzido (como as miniaturas da documentação)."),
+    page: "cabecalhos-e-menus",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: página própria e as ações nunca descem"),
     desc: pt("O cabeçalho ganhou página própria em Componentes. Em qualquer largura, os botões nunca descem: a trilha encolhe até virar voltar, com a barra no pé."),
     detalhes: pt("Pedidos da dona do produto (02/12/2026), nos dois DS: no celular (390 px), as variações da documentação do cabeçalho tinham os botões descendo para baixo da trilha, um por linha, saindo do card pela direita, e o \"Mais ações\" como uma pílula larga e vazia; no computador, o exemplo do controle de largura tinha um espaço vazio embaixo do título; e a documentação ficava escondida em Sobreposições, com o catálogo descrevendo outra peça. Causa: as variações forçavam o desenho do computador (modo \"computador\"), que nunca passava ao desenho compacto; nesse modo, abaixo de 640 px, as ações viravam uma grade de uma coluna na largura toda (até o botão só com os três pontinhos), presa na linha da trilha. Correção no componente: os modos \"auto\" e \"computador\" passam ao desenho compacto (\"voltar\" e a barra no pé) quando nem 1 nível da trilha cabe com as ações, medido pela largura do próprio cabeçalho; a grade de uma coluna só vale sem a barra (barraNoCelular={false}) e nunca estica o botão de três pontinhos; o desenho da barra (celular: largura toda, redondo à esquerda, principal crescendo; tablet: à direita) segue a largura da tela, e data-destino-da-barra=\"celular\" ou \"tablet\" fixa o desenho nas molduras que imitam um aparelho; uma moldura sem rolagem própria ganha o espaço da barra embaixo. Documentação: página própria em Componentes › Cabeçalho da página (os links antigos de Sobreposições continuam levando para lá), com a diferença para Header e menus, os passos do ajuste à largura em miniaturas (3 → 2 → 1 nível → voltar e barra), o exemplo ao vivo com \"Ver encolher\" e a legenda do passo, a janela de \"Mais ações\" e as variações seguindo a largura como uma tela de verdade, cada uma com a barra no pé da própria moldura; o exemplo do controle de largura acompanha a altura do conteúdo. Abas ganham as regras das abas do cabeçalho; CabecalhoComIlustracao mostra a trilha sempre e usa o título (em texto) no último nível. Templates: Notificações (FindLook) e Caixa de entrada (no DS Dani Moscatelli) com as ações na barra do pé; o catálogo descreve o Cabeçalho da página e põe a página dele primeiro em \"Onde ver\"."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-ajuste",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-ajuste",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: com a trilha"),
@@ -40,7 +46,7 @@ export const changelog: ChangeEntry[] = [
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: onde ficam filtros, abas e ações"),
     desc: pt("Abas sempre no cabeçalho; filtros e alternadores logo abaixo dele, fora das ações; botões só nas ações da página."),
     detalhes: pt("Correção da dona do produto (02/12/2026), nos dois DS: \"Inconsistência no Header que já foi publicado — o header não está se comportando da forma que foi validada por mim e publicada.\" Telas usavam a forma antiga acoes do CabecalhoDaPagina para o que não é ação (o controle segmentado Lojista/Consumidora do simulador, uma etiqueta de cidade) e para botões, que assim não vão para a barra do pé no celular e no tablet; outras punham as abas da página fora do cabeçalho ou um \"voltar\" feito à mão. A seção Sobreposições › Cabeçalho da página ganha as regras: abas da página sempre na prop abas (AbasDaPagina); controle que muda o conteúdo fica fora do cabeçalho, logo abaixo dele e acima do conteúdo (ou dentro do card que filtra); acoes é só para botões e a forma nova (acaoPrincipal, acaoSecundaria, maisAcoes) é a que leva as ações para a barra do pé; nada de voltar ou título feitos à mão. Os comentários das props acoes e abas dizem o mesmo. O componente não muda."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Alertas: o título diz o que aconteceu, a descrição diz o que fazer"),
@@ -87,13 +93,13 @@ export const changelog: ChangeEntry[] = [
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: a trilha encolhe, as ações nunca descem"),
     desc: pt("Sem espaço, a trilha passa de 3 para 2 e para 1 nível; se nem assim couber, vem o desenho do celular, com as ações no pé da tela."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"Os botões nunca são jogados para baixo, quem comprime nesse caso é o breadcrumb, ou seja, se tem 3 níveis, fica dois, fica um, e aí fica igual ao padrão do smartphone, botões no footer.\" CabecalhoDaPagina: trilha e ações sempre na mesma linha, a 60 px; na ordem, \"Mais ações\" vira os três pontinhos, a trilha baixa para 2 e 1 nível (Trilha aceita maximo 1) e, sem espaço para 1 nível, o desenho compacto pela largura que sobra (modo auto). Exemplo com controle de largura; o Slider passa o nome para a alça."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Trilha com no máximo 3 níveis e 60 px até os botões do cabeçalho"),
     desc: pt("Até 3 níveis à vista (os anteriores no \"…\") e 60 px até os botões; sem espaço, \"Mais ações\" vira os três pontinhos."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS: \"O breadcrumb não pode passar de 3 níveis; se houver mais, usar reticências. Ex.: … > Página 1 > Página 2 > Página 3. Se o breadcrumb chegar muito perto dos botões, o botão 'Ações' (Mais ações) vira o botão de três pontinhos para melhorar o espaçamento, também no desktop. Mesmo assim, o breadcrumb precisa ficar a pelo menos 60 px dos botões.\" Trilha: no máximo 3 níveis à vista (prop maximo, padrão 3, contando a página atual); os anteriores entram num \"…\" no começo, um botão \"Níveis anteriores\" com a dica que abre um menu com os níveis escondidos, na ordem. CabecalhoDaPagina: pelo menos 60 px entre a trilha e os botões; quando falta espaço, \"Mais ações\" vira só os três pontinhos (mesmo nome e a dica \"Mais ações\"), medido com ResizeObserver; se ainda faltar, as ações descem para a linha de baixo. Exemplo novo em Cabeçalho da página (trilha longa e duas ações) e regra na Trilha."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: o último nível da trilha é o título da página"),
@@ -132,12 +138,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "Nov 2026", kind: "Updated", title: pt("Cabeçalho da página: barra na largura toda no celular e a janela de ações"),
     desc: pt("Correção da dona do produto (30/11/2026): \"No mobile, os botões ocupam 100% da largura da tela, sendo o botão principal se ajustando à largura e empurrando o botão mais ações pra ficar no canto esquerdo. Apenas no tablet o alinhamento dos botões é na direita. Quero colocar as opções do botão 'ações' abrindo em uma modal, estilo a modal da busca do DS.\" No CabecalhoDaPagina: no celular (abaixo de 768 px), a barra de ações ocupa a largura toda, com o botão redondo de mais ações à esquerda e a ação principal crescendo até a borda direita; no tablet (768 a 1279 px), os dois continuam à direita. As opções de \"Mais ações\" (botão do computador e botão redondo da barra) abrem numa janela no estilo da busca do DS (Dialog + Command): centralizada perto do alto no tablet e no computador, folha no pé da tela, na largura toda, no celular; uma linha de 48 px por ação, com o ícone; setas, Enter e Esc; foco preso na janela e devolvido ao botão; destrutivas por último, depois de uma linha, com a mesma confirmação. O botão \"Mais ações\" do computador passa a ser o botão secundário com os três pontinhos e abre a janela."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Nov 2026", kind: "Updated", title: pt("Cabeçalho da página: um componente para as telas administrativas"),
     desc: pt("Pedido da dona do produto (30/11/2026): padronizar o cabeçalho das telas administrativas nos dois sistemas, com \"um componente único, reutilizável, modular e configurável\". O CabecalhoDaPagina (ui/painel-cabecalho.tsx) evolui, com a mesma API nos dois DS: trilha (Breadcrumb) e ações da página na primeira linha; pré-título na cor da marca; título com o token de título da página, que quebra a linha e nunca é cortado; descrição no texto secundário, até cerca de 65 caracteres por linha; e as abas sublinhadas. Só o título é obrigatório. Ações: acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria e maisAcoes (o BotaoDeAcoes \"Mais ações\"); nunca mais de dois botões (com as três, a secundária entra no menu), destrutivas por último e com confirmação (AlertDialog). Novo AbasDaPagina: abas sublinhadas com o indicador que desliza, linha divisória sutil, setas do teclado, links com aria-current quando cada aba é uma página; quando não cabem, rolam para o lado com a aba ativa sempre à vista. Abaixo de 1280 px de tela (tablet e celular, como no modelo da dona do produto), a trilha vira \"voltar\" e as ações vão para uma barra flutuante no pé da tela: botão redondo com as outras ações e a principal em pílula, com área segura e espaço reservado no fim da rolagem. As props antigas (saudacao, acoes) continuam funcionando. Templates do painel passam a usar o novo cabeçalho."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Borda dos campos: só nos campos de formulário"),
@@ -364,7 +370,7 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "Updated", title: pt("Logo no celular: só o símbolo"),
     desc: pt("No celular, o cabeçalho mostra só o símbolo; o nome aparece em telas maiores."),
     detalhes: pt("Pedido da dona do produto (28/11/2026), a mesma regra nos dois DS: no celular (abaixo de 640 px), o cabeçalho mostra só o símbolo; o nome aparece a partir de 640 px. Documentado em Header e menus › Logo no celular, com exemplo ao vivo e faça/não faça; a demonstração do header passou a usar o símbolo no celular em qualquer modelo. O cabeçalho deste site passa a mostrar só o símbolo abaixo de 640 px (antes, \"FindLook\" aparecia ao lado), e o CabecalhoDoSite também, por padrão e sem prop nova (tela=\"celular\" mostra o símbolo; a partir de 640 px, o logo completo). O cabeçalho próprio do produto FindLook ainda não usa o CabecalhoDoSite."),
-    page: "header", anchor: "header-logo-celular",
+    page: "cabecalhos-e-menus", anchor: "header-logo-celular",
   },
   {
     date: "Nov 2026", kind: "New", title: pt("Botão do WhatsApp"),
@@ -695,7 +701,7 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "New", title: pt("Páginas do painel: novo modelo"),
     desc: pt("O título fica fora do card, e o conteúdo vem em cards, um por assunto."),
     detalhes: pt("Decisão da dona do produto (23/11/2026): cabeçalho da página fora do card (título, descrição e abas, no fundo da página); conteúdo em cards com cabeçalho de ícone, um card por assunto. O modelo antigo, com título e abas dentro do cabeçalho de um card grande, sai. Sem linhas desnecessárias: nada de linha entre o cabeçalho do card e o conteúdo, nem embaixo do título da página, nem linha de base nas abas (só a aba ativa tem o sublinhado); a linha fica só entre as linhas de listas e tabelas. Novos: CardComCabecalho (painel-dados: ícone de 40 px na base rosa clara, título, descrição e ação à direita, alinhada ao topo), AbasComContador estilo=\"pagina\" e idBase (liga cada aba ao painel) e CabecalhoDaPagina abas. Templates Configurações, Equipe, Notificações, Planos e assinatura e Ajuda e suporte refeitos assim; a tabela da Equipe não rola mais para o lado (colunas menos importantes ficam de fora em cards estreitos, com aviso). Ajustes da dona do produto (23/11/2026): o cabeçalho do CardComCabecalho fica numa faixa de cor, sem linha (cabecalho=\"faixa-neutra\", padrão, ou \"faixa-marca\"); a aba ativa da página mostra só o sublinhado e a cor (o anel de foco aparece só pelo teclado, colado ao rótulo); no CabecalhoDaPagina, o título e a descrição usam a largura disponível (descrição até ~65 caracteres) e as ações descem juntas para baixo do texto quando não cabem ao lado."),
-    page: "cabecalho-da-pagina", anchor: "cabecalho-pagina",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-pagina",
   },
   {
     date: "Nov 2026", kind: "New", title: pt("Menu lateral recolhível"),
@@ -893,13 +899,13 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "Updated", title: pt("Cabeçalho e menus: modelo do site"),
     desc: pt("O cabeçalho segue o do site do estúdio, com menu em folha que sobe no celular."),
     detalhes: pt("O padrão agora segue o header atual do site do estúdio Dani Moscatelli: pílula clara flutuando no desktop, faixa que fica grafite no celular e menu em folha inferior. A rolagem virou três chaves independentes (transparente no topo, logo vira ícone ao rolar, some ao descer e volta ao subir). A versão do logo completo é escolhida pelo que está atrás dele (claro, escuro ou foto). O menu fica em um lugar só: header ou barra inferior."),
-    page: "header", anchor: "header-demo",
+    page: "cabecalhos-e-menus", anchor: "header-demo",
   },
   {
     date: "Nov 2026", kind: "New", title: pt("Cabeçalho e menus"),
     desc: pt("Seção nova com o padrão de cabeçalho do site e seus jeitos de reagir à rolagem."),
     detalhes: pt("Nova seção com o padrão de header de site, com os links da landing “Para lojas”. Demonstração em uma janela com rolagem própria: três comportamentos de rolagem (transparente → sólido, some e volta, compacto ao rolar), três menus no celular (gaveta lateral, tela cheia e barra inferior com os itens do painel da loja) e quatro fundos por trás do header (fundo da página, foto escura com véu, gradiente da marca e modo escuro). Inclui checklist de acessibilidade, uso e tokens."),
-    page: "header", anchor: "header-demo",
+    page: "cabecalhos-e-menus", anchor: "header-demo",
   },
   {
     date: "Nov 2026", kind: "Updated", title: pt("Cards de preço: recursos recolhíveis"),

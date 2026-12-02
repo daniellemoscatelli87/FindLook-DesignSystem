@@ -1,3 +1,4 @@
+import { VejaEm } from "./shared/VejaEm";
 import React, { useRef } from "react";
 import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -134,8 +135,6 @@ export function NavegacaoLandingShowcase() {
   const caixaHeroPc = useRef<HTMLDivElement>(null);
   const caixaHeroCel = useRef<HTMLDivElement>(null);
   const caixaParallax = useRef<HTMLDivElement>(null);
-  const caixaMenu = useRef<HTMLDivElement>(null);
-  const caixaMenuVertical = useRef<HTMLDivElement>(null);
   const caixaProgresso = useRef<HTMLDivElement>(null);
   const artigo = useRef<HTMLElement>(null);
   const caixaFixa = useRef<HTMLDivElement>(null);
@@ -452,104 +451,14 @@ export function NavegacaoLandingShowcase() {
         </CaixaDeRolagem>
       </Bloco>
 
-      {/* 5. Menu de âncoras */}
-      <Bloco
-        id="nav-menu-ancoras"
-        titulo={t("Menu de âncoras", "Menu de âncoras")}
-        quando={t("Os links para as seções de uma página longa. Conforme a pessoa rola, o item da seção em leitura fica marcado: rosa de selecionado (--primary-suave), borda na cor da marca e aria-current, nunca só cor. Uma fileira de chips que quebra de linha (nunca rola para o lado); lista vertical no computador; no celular, se quiser, uma lista de seleção compacta. Fixo: gruda logo abaixo do cabeçalho do site, e as seções param abaixo dos dois.", "Os links para as seções de uma página longa. Conforme a pessoa rola, o item da seção em leitura fica marcado: rosa de selecionado (--primary-suave), borda na cor da marca e aria-current, nunca só cor. Uma fileira de chips que quebra de linha (nunca rola para o lado); lista vertical no computador; no celular, se quiser, uma lista de seleção compacta. Fixo: gruda logo abaixo do cabeçalho do site, e as seções param abaixo dos dois.")}
-        arquivo="ui/menu-de-ancoras.tsx"
-        nomes={["MenuDeAncoras", "useSecaoAtiva"]}
-        variacoes={t("Uma fileira de chips que quebra de linha (horizontal, padrão); uma lista vertical a partir de 1024 px (orientacao=\"vertical\", chips abaixo dessa largura); no celular e no tablet, se quiser, uma lista de seleção compacta (noCelular=\"seletor\"). Fixo (fixo): gruda abaixo do cabeçalho do site com fundo de vidro, como o do cabeçalho. Os dois jeitos estão acima.", "Uma fileira de chips que quebra de linha (horizontal, padrão); uma lista vertical a partir de 1024 px (orientacao=\"vertical\", chips abaixo dessa largura); no celular e no tablet, se quiser, uma lista de seleção compacta (noCelular=\"seletor\"). Fixo (fixo): gruda abaixo do cabeçalho do site com fundo de vidro, como o do cabeçalho. Os dois jeitos estão acima.")}
-        estados={[
-          [t("Em repouso", "Em repouso"), t("Chip com borda e texto cinza.", "Chip com borda e texto cinza.")],
-          [t("Hover", "Hover"), t("Cinza claro (--accent), nunca rosa.", "Cinza claro (--accent), nunca rosa.")],
-          [t("Atual (seção em leitura)", "Atual (seção em leitura)"), t("Rosa de selecionado (--primary-suave), borda em --primary e aria-current=\"true\"; na lista vertical, um traço de 3 px à esquerda no lugar da borda. Continua rosa com o mouse em cima.", "Rosa de selecionado (--primary-suave), borda em --primary e aria-current=\"true\"; na lista vertical, um traço de 3 px à esquerda no lugar da borda. Continua rosa com o mouse em cima.")],
-          [t("Foco pelo teclado", "Foco pelo teclado"), t("Contorno de 2 px em --primary, a 2 px de distância.", "Contorno de 2 px em --primary, a 2 px de distância.")],
-          [t("Tocado ou clicado", "Tocado ou clicado"), t("Rola até a seção (instantâneo com menos movimento), parando abaixo do cabeçalho e do menu fixo; o foco vai para a seção.", "Rola até a seção (instantâneo com menos movimento), parando abaixo do cabeçalho e do menu fixo; o foco vai para a seção.")],
-        ]}
-        acessibilidade={t("<nav> com nome (rotulo, padrão \"Nesta página\"). O item atual tem aria-current=\"true\" e também a borda (ou o traço à esquerda): nunca só cor. Os chips têm 44 px de altura; nada rola para o lado. A lista de seleção é o Select do DS, com o mesmo nome. As transições de cor são desligadas com menos movimento.", "<nav> com nome (rotulo, padrão \"Nesta página\"). O item atual tem aria-current=\"true\" e também a borda (ou o traço à esquerda): nunca só cor. Os chips têm 44 px de altura; nada rola para o lado. A lista de seleção é o Select do DS, com o mesmo nome. As transições de cor são desligadas com menos movimento.")}
-        props={[
-          [<Mono>itens</Mono>, t("{ id, rotulo }[]: as seções, na ordem da página.", "{ id, rotulo }[]: as seções, na ordem da página.")],
-          [<Mono>orientacao</Mono>, t("\"horizontal\" (padrão, chips) ou \"vertical\" (lista a partir de 1024 px, chips abaixo).", "\"horizontal\" (padrão, chips) ou \"vertical\" (lista a partir de 1024 px, chips abaixo).")],
-          [<Mono>noCelular</Mono>, t("\"chips\" (padrão) ou \"seletor\": uma lista de seleção compacta no celular e no tablet.", "\"chips\" (padrão) ou \"seletor\": uma lista de seleção compacta no celular e no tablet.")],
-          [<Mono>fixo</Mono>, t("Gruda abaixo do cabeçalho do site enquanto a página rola (fundo de vidro, como o do cabeçalho).", "Gruda abaixo do cabeçalho do site enquanto a página rola (fundo de vidro, como o do cabeçalho).")],
-          [<Mono>deslocamento</Mono>, t("Altura do cabeçalho fixo do site. \"auto\" (padrão) lê --altura-cabecalho ou o CabecalhoDoSite fixo.", "Altura do cabeçalho fixo do site. \"auto\" (padrão) lê --altura-cabecalho ou o CabecalhoDoSite fixo.")],
-          [<Mono>rotulo</Mono>, t("Nome para leitores de tela. Padrão: Nesta página.", "Nome para leitores de tela. Padrão: Nesta página.")],
-          [<Mono>aoMudar</Mono>, t("Chamada com o id da seção em leitura.", "Chamada com o id da seção em leitura.")],
-          [<Mono>tela</Mono>, t("Força o desenho de celular ou de computador (demonstrações).", "Força o desenho de celular ou de computador (demonstrações).")],
-        ]}
-        api={`<MenuDeAncoras fixo itens={[
-  { id: "sobre", rotulo: "Sobre" },
-  { id: "como-funciona", rotulo: "Como funciona" },
-  { id: "contato", rotulo: "Contato" },
-]} />`}
-        html={`<nav class="ds-menu-de-ancoras" data-fixo data-orientacao="horizontal" aria-label="Nesta página">
-  <ul class="ds-menu-de-ancoras-lista">
-    <li><a class="ds-menu-de-ancoras-item" href="#sobre" aria-current="true">Sobre</a></li>
-    <li><a class="ds-menu-de-ancoras-item" href="#como-funciona">Como funciona</a></li>
-  </ul>
-</nav>
-<section id="sobre" class="ds-alvo-de-ancora">…</section>
-<!-- Em HTML, o script da página troca o aria-current conforme a rolagem (a mesma regra do useSecaoAtiva). -->`}
-        faca={[
-          t("Use rótulos curtos, iguais aos títulos das seções.", "Use rótulos curtos, iguais aos títulos das seções."),
-          t("Mantenha entre 3 e 7 itens.", "Mantenha entre 3 e 7 itens."),
-        ]}
-        naoFaca={[
-          t("Não deixe a fileira de chips rolar para o lado: ela quebra de linha ou vira a lista de seleção no celular.", "Não deixe a fileira de chips rolar para o lado: ela quebra de linha ou vira a lista de seleção no celular."),
-          t("Não marque o item atual só com cor nem use rosa no hover.", "Não marque o item atual só com cor nem use rosa no hover."),
-        ]}
-      >
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Fileira de chips fixa", "Fileira de chips fixa")}</p>
-            <CaixaDeRolagem refCaixa={caixaMenu} rotulo={t("Menu de âncoras (rola por dentro)", "Menu de âncoras (rola por dentro)")} altura="h-120">
-              <div className="px-6 pb-4 pt-8 sm:px-10">
-                <p className="text-body font-semibold text-foreground">{t("Topo da página de exemplo", "Topo da página de exemplo")}</p>
-              </div>
-              <MenuDeAncoras raiz={caixaMenu} fixo itens={[
-                { id: "ma-sobre", rotulo: t("Sobre", "Sobre") },
-                { id: "ma-como", rotulo: t("Como funciona", "Como funciona") },
-                { id: "ma-etapas", rotulo: t("Etapas", "Etapas") },
-                { id: "ma-contato", rotulo: t("Contato", "Contato") },
-              ]} rotulo={t("Nesta página (exemplo com chips)", "Nesta página (exemplo com chips)")} className="px-6 sm:px-10" />
-              {[["ma-sobre", t("Sobre", "Sobre")], ["ma-como", t("Como funciona", "Como funciona")], ["ma-etapas", t("Etapas", "Etapas")], ["ma-contato", t("Contato", "Contato")]].map(([id, nome]) => (
-                <div key={id} id={id} className="border-b border-border px-6 py-8 sm:px-10">
-                  <h3 className="text-h4 font-bold text-foreground">{nome}</h3>
-                  <div aria-hidden className="mt-4 space-y-3">
-                    {[0, 1, 2].map(i => <div key={i} className="h-12 rounded-lg border border-border bg-card" />)}
-                  </div>
-                </div>
-              ))}
-            </CaixaDeRolagem>
-          </div>
-          <div className="space-y-2">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Vertical no computador, lista de seleção no celular", "Vertical no computador, lista de seleção no celular")}</p>
-            <CaixaDeRolagem refCaixa={caixaMenuVertical} rotulo={t("Menu de âncoras vertical (rola por dentro)", "Menu de âncoras vertical (rola por dentro)")} altura="h-120">
-              <div className="grid gap-6 px-6 py-6 sm:px-10 lg:grid-cols-[12rem_minmax(0,1fr)]">
-                <div className="lg:sticky lg:top-6 lg:self-start">
-                  <MenuDeAncoras raiz={caixaMenuVertical} orientacao="vertical" noCelular="seletor" deslocamento={0} itens={[
-                    { id: "mv-visao", rotulo: t("Visão geral", "Visão geral") },
-                    { id: "mv-metodo", rotulo: t("Método", "Método") },
-                    { id: "mv-resultados", rotulo: t("Resultados", "Resultados") },
-                    { id: "mv-duvidas", rotulo: t("Dúvidas", "Dúvidas") },
-                  ]} rotulo={t("Nesta página (exemplo vertical)", "Nesta página (exemplo vertical)")} />
-                </div>
-                <div>
-                  {[["mv-visao", t("Visão geral", "Visão geral")], ["mv-metodo", t("Método", "Método")], ["mv-resultados", t("Resultados", "Resultados")], ["mv-duvidas", t("Dúvidas", "Dúvidas")]].map(([id, nome]) => (
-                    <div key={id} id={id} className="border-b border-border py-6">
-                      <h3 className="text-h4 font-bold text-foreground">{nome}</h3>
-                      <div aria-hidden className="mt-4 space-y-3">
-                        {[0, 1, 2].map(i => <div key={i} className="h-12 rounded-lg border border-border bg-card" />)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </CaixaDeRolagem>
-          </div>
-        </div>
-      </Bloco>
+      {/* 5. Menu de âncoras: fica em Cabeçalhos e menus › Site (landing pages). */}
+      <VejaEm
+        secao="cabecalhos-e-menus"
+        ancora="nav-menu-ancoras"
+        titulo={"Menu de âncoras"}
+        texto={"O menu das seções de uma página longa fica em Componentes › Cabeçalhos e menus, na parte Site (landing pages)."}
+        rotuloBotao={"Ver Cabeçalhos e menus"}
+      />
 
       {/* 6. Progresso de leitura */}
       <Bloco
@@ -714,5 +623,111 @@ export function NavegacaoLandingShowcase() {
         />
       </section>
     </div>
+  );
+}
+
+/** Menu de âncoras das páginas longas (mostrado em Cabeçalhos e menus › Site). */
+export function SecaoMenuDeAncoras() {
+  const { t } = useI18n();
+  const caixaMenu = useRef<HTMLDivElement>(null);
+  const caixaMenuVertical = useRef<HTMLDivElement>(null);
+  return (
+        <Bloco
+          id="nav-menu-ancoras"
+          titulo={t("Menu de âncoras", "Menu de âncoras")}
+          quando={t("Os links para as seções de uma página longa. Conforme a pessoa rola, o item da seção em leitura fica marcado: rosa de selecionado (--primary-suave), borda na cor da marca e aria-current, nunca só cor. Uma fileira de chips que quebra de linha (nunca rola para o lado); lista vertical no computador; no celular, se quiser, uma lista de seleção compacta. Fixo: gruda logo abaixo do cabeçalho do site, e as seções param abaixo dos dois.", "Os links para as seções de uma página longa. Conforme a pessoa rola, o item da seção em leitura fica marcado: rosa de selecionado (--primary-suave), borda na cor da marca e aria-current, nunca só cor. Uma fileira de chips que quebra de linha (nunca rola para o lado); lista vertical no computador; no celular, se quiser, uma lista de seleção compacta. Fixo: gruda logo abaixo do cabeçalho do site, e as seções param abaixo dos dois.")}
+          arquivo="ui/menu-de-ancoras.tsx"
+          nomes={["MenuDeAncoras", "useSecaoAtiva"]}
+          variacoes={t("Uma fileira de chips que quebra de linha (horizontal, padrão); uma lista vertical a partir de 1024 px (orientacao=\"vertical\", chips abaixo dessa largura); no celular e no tablet, se quiser, uma lista de seleção compacta (noCelular=\"seletor\"). Fixo (fixo): gruda abaixo do cabeçalho do site com fundo de vidro, como o do cabeçalho. Os dois jeitos estão acima.", "Uma fileira de chips que quebra de linha (horizontal, padrão); uma lista vertical a partir de 1024 px (orientacao=\"vertical\", chips abaixo dessa largura); no celular e no tablet, se quiser, uma lista de seleção compacta (noCelular=\"seletor\"). Fixo (fixo): gruda abaixo do cabeçalho do site com fundo de vidro, como o do cabeçalho. Os dois jeitos estão acima.")}
+          estados={[
+            [t("Em repouso", "Em repouso"), t("Chip com borda e texto cinza.", "Chip com borda e texto cinza.")],
+            [t("Hover", "Hover"), t("Cinza claro (--accent), nunca rosa.", "Cinza claro (--accent), nunca rosa.")],
+            [t("Atual (seção em leitura)", "Atual (seção em leitura)"), t("Rosa de selecionado (--primary-suave), borda em --primary e aria-current=\"true\"; na lista vertical, um traço de 3 px à esquerda no lugar da borda. Continua rosa com o mouse em cima.", "Rosa de selecionado (--primary-suave), borda em --primary e aria-current=\"true\"; na lista vertical, um traço de 3 px à esquerda no lugar da borda. Continua rosa com o mouse em cima.")],
+            [t("Foco pelo teclado", "Foco pelo teclado"), t("Contorno de 2 px em --primary, a 2 px de distância.", "Contorno de 2 px em --primary, a 2 px de distância.")],
+            [t("Tocado ou clicado", "Tocado ou clicado"), t("Rola até a seção (instantâneo com menos movimento), parando abaixo do cabeçalho e do menu fixo; o foco vai para a seção.", "Rola até a seção (instantâneo com menos movimento), parando abaixo do cabeçalho e do menu fixo; o foco vai para a seção.")],
+          ]}
+          acessibilidade={t("<nav> com nome (rotulo, padrão \"Nesta página\"). O item atual tem aria-current=\"true\" e também a borda (ou o traço à esquerda): nunca só cor. Os chips têm 44 px de altura; nada rola para o lado. A lista de seleção é o Select do DS, com o mesmo nome. As transições de cor são desligadas com menos movimento.", "<nav> com nome (rotulo, padrão \"Nesta página\"). O item atual tem aria-current=\"true\" e também a borda (ou o traço à esquerda): nunca só cor. Os chips têm 44 px de altura; nada rola para o lado. A lista de seleção é o Select do DS, com o mesmo nome. As transições de cor são desligadas com menos movimento.")}
+          props={[
+            [<Mono>itens</Mono>, t("{ id, rotulo }[]: as seções, na ordem da página.", "{ id, rotulo }[]: as seções, na ordem da página.")],
+            [<Mono>orientacao</Mono>, t("\"horizontal\" (padrão, chips) ou \"vertical\" (lista a partir de 1024 px, chips abaixo).", "\"horizontal\" (padrão, chips) ou \"vertical\" (lista a partir de 1024 px, chips abaixo).")],
+            [<Mono>noCelular</Mono>, t("\"chips\" (padrão) ou \"seletor\": uma lista de seleção compacta no celular e no tablet.", "\"chips\" (padrão) ou \"seletor\": uma lista de seleção compacta no celular e no tablet.")],
+            [<Mono>fixo</Mono>, t("Gruda abaixo do cabeçalho do site enquanto a página rola (fundo de vidro, como o do cabeçalho).", "Gruda abaixo do cabeçalho do site enquanto a página rola (fundo de vidro, como o do cabeçalho).")],
+            [<Mono>deslocamento</Mono>, t("Altura do cabeçalho fixo do site. \"auto\" (padrão) lê --altura-cabecalho ou o CabecalhoDoSite fixo.", "Altura do cabeçalho fixo do site. \"auto\" (padrão) lê --altura-cabecalho ou o CabecalhoDoSite fixo.")],
+            [<Mono>rotulo</Mono>, t("Nome para leitores de tela. Padrão: Nesta página.", "Nome para leitores de tela. Padrão: Nesta página.")],
+            [<Mono>aoMudar</Mono>, t("Chamada com o id da seção em leitura.", "Chamada com o id da seção em leitura.")],
+            [<Mono>tela</Mono>, t("Força o desenho de celular ou de computador (demonstrações).", "Força o desenho de celular ou de computador (demonstrações).")],
+          ]}
+          api={`<MenuDeAncoras fixo itens={[
+    { id: "sobre", rotulo: "Sobre" },
+    { id: "como-funciona", rotulo: "Como funciona" },
+    { id: "contato", rotulo: "Contato" },
+  ]} />`}
+          html={`<nav class="ds-menu-de-ancoras" data-fixo data-orientacao="horizontal" aria-label="Nesta página">
+    <ul class="ds-menu-de-ancoras-lista">
+      <li><a class="ds-menu-de-ancoras-item" href="#sobre" aria-current="true">Sobre</a></li>
+      <li><a class="ds-menu-de-ancoras-item" href="#como-funciona">Como funciona</a></li>
+    </ul>
+  </nav>
+  <section id="sobre" class="ds-alvo-de-ancora">…</section>
+  <!-- Em HTML, o script da página troca o aria-current conforme a rolagem (a mesma regra do useSecaoAtiva). -->`}
+          faca={[
+            t("Use rótulos curtos, iguais aos títulos das seções.", "Use rótulos curtos, iguais aos títulos das seções."),
+            t("Mantenha entre 3 e 7 itens.", "Mantenha entre 3 e 7 itens."),
+          ]}
+          naoFaca={[
+            t("Não deixe a fileira de chips rolar para o lado: ela quebra de linha ou vira a lista de seleção no celular.", "Não deixe a fileira de chips rolar para o lado: ela quebra de linha ou vira a lista de seleção no celular."),
+            t("Não marque o item atual só com cor nem use rosa no hover.", "Não marque o item atual só com cor nem use rosa no hover."),
+          ]}
+        >
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Fileira de chips fixa", "Fileira de chips fixa")}</p>
+              <CaixaDeRolagem refCaixa={caixaMenu} rotulo={t("Menu de âncoras (rola por dentro)", "Menu de âncoras (rola por dentro)")} altura="h-120">
+                <div className="px-6 pb-4 pt-8 sm:px-10">
+                  <p className="text-body font-semibold text-foreground">{t("Topo da página de exemplo", "Topo da página de exemplo")}</p>
+                </div>
+                <MenuDeAncoras raiz={caixaMenu} fixo itens={[
+                  { id: "ma-sobre", rotulo: t("Sobre", "Sobre") },
+                  { id: "ma-como", rotulo: t("Como funciona", "Como funciona") },
+                  { id: "ma-etapas", rotulo: t("Etapas", "Etapas") },
+                  { id: "ma-contato", rotulo: t("Contato", "Contato") },
+                ]} rotulo={t("Nesta página (exemplo com chips)", "Nesta página (exemplo com chips)")} className="px-6 sm:px-10" />
+                {[["ma-sobre", t("Sobre", "Sobre")], ["ma-como", t("Como funciona", "Como funciona")], ["ma-etapas", t("Etapas", "Etapas")], ["ma-contato", t("Contato", "Contato")]].map(([id, nome]) => (
+                  <div key={id} id={id} className="border-b border-border px-6 py-8 sm:px-10">
+                    <h3 className="text-h4 font-bold text-foreground">{nome}</h3>
+                    <div aria-hidden className="mt-4 space-y-3">
+                      {[0, 1, 2].map(i => <div key={i} className="h-12 rounded-lg border border-border bg-card" />)}
+                    </div>
+                  </div>
+                ))}
+              </CaixaDeRolagem>
+            </div>
+            <div className="space-y-2">
+              <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Vertical no computador, lista de seleção no celular", "Vertical no computador, lista de seleção no celular")}</p>
+              <CaixaDeRolagem refCaixa={caixaMenuVertical} rotulo={t("Menu de âncoras vertical (rola por dentro)", "Menu de âncoras vertical (rola por dentro)")} altura="h-120">
+                <div className="grid gap-6 px-6 py-6 sm:px-10 lg:grid-cols-[12rem_minmax(0,1fr)]">
+                  <div className="lg:sticky lg:top-6 lg:self-start">
+                    <MenuDeAncoras raiz={caixaMenuVertical} orientacao="vertical" noCelular="seletor" deslocamento={0} itens={[
+                      { id: "mv-visao", rotulo: t("Visão geral", "Visão geral") },
+                      { id: "mv-metodo", rotulo: t("Método", "Método") },
+                      { id: "mv-resultados", rotulo: t("Resultados", "Resultados") },
+                      { id: "mv-duvidas", rotulo: t("Dúvidas", "Dúvidas") },
+                    ]} rotulo={t("Nesta página (exemplo vertical)", "Nesta página (exemplo vertical)")} />
+                  </div>
+                  <div>
+                    {[["mv-visao", t("Visão geral", "Visão geral")], ["mv-metodo", t("Método", "Método")], ["mv-resultados", t("Resultados", "Resultados")], ["mv-duvidas", t("Dúvidas", "Dúvidas")]].map(([id, nome]) => (
+                      <div key={id} id={id} className="border-b border-border py-6">
+                        <h3 className="text-h4 font-bold text-foreground">{nome}</h3>
+                        <div aria-hidden className="mt-4 space-y-3">
+                          {[0, 1, 2].map(i => <div key={i} className="h-12 rounded-lg border border-border bg-card" />)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CaixaDeRolagem>
+            </div>
+          </div>
+        </Bloco>
   );
 }

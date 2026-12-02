@@ -19,6 +19,7 @@ import { Button } from "../ui/button";
 import { Heading } from "../ui/heading";
 import { SecaoBeneficiosDosDoisLados } from "./shared/SecaoBeneficiosDosDoisLados";
 import { CardComLuzDocs, type ContrasteMedido, type ExemploDeFrente } from "./shared/CardComLuzDocs";
+import { VejaEm } from "./shared/VejaEm";
 
 /* Moldura do site: as peças das páginas públicas do produto, promovidas a componentes. */
 
@@ -57,52 +58,16 @@ const EXEMPLO_CARD_COM_LUZ: ExemploDeFrente[] = [
 const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "10,4:1" };
 
 export function SiteShowcase() {
-  const palco = useRef<HTMLDivElement>(null);
   return (
     <div className="space-y-16 pb-16">
-      <section id="site-cabecalho" className="scroll-mt-32 space-y-6">
-        <SectionHeader
-          title="Cabeçalho do site e menu do celular"
-          description="O padrão Header e menus (modelo Faixa inteira) como componente, com o comportamento das páginas públicas: transparente sobre a capa, ganha o fundo ao rolar, o logo vira o símbolo, some ao descer e volta ao subir. No celular, os links ficam no menu em folha inferior."
-        />
-        <Panel className="overflow-hidden p-0">
-          <div ref={palco} className="relative h-112 overflow-y-auto overscroll-contain" tabIndex={0} aria-label="Demonstração do cabeçalho: role esta área">
-            <CabecalhoDoSite
-              raiz={palco}
-              itens={itens}
-              atual="como-funciona"
-              inicioHref="#site-cabecalho"
-              transparenteNoTopo
-              telaLarga="xl"
-              acaoSecundaria={{ rotulo: "Sou Lojista", href: "#site-cabecalho", icone: <Store aria-hidden /> }}
-              acao={{ rotulo: "Entrar", href: "#site-cabecalho", icone: <LogIn aria-hidden /> }}
-            />
-            <div className="-mt-16 bg-gradient-to-b from-muted to-accent px-4 pb-16 pt-28 sm:px-8 xl:-mt-18">
-              <Heading level={3} size="section">Diga o que procura. A gente mostra **onde encontrar**.</Heading>
-              <p className="mt-3 max-w-xl text-body text-muted-foreground">Role esta área para ver o cabeçalho ganhar o fundo, trocar o logo pelo símbolo, sumir ao descer e voltar ao subir.</p>
-            </div>
-            <div className="space-y-4 px-4 py-10 sm:px-8">
-              {Array.from({ length: 8 }, (_, i) => <div key={i} aria-hidden className="h-6 rounded-sm bg-muted" />)}
-            </div>
-          </div>
-        </Panel>
-        <DataTable
-          head={["Prop", "O que faz"]}
-          rows={[
-            [<Mono>itens · atual</Mono>, "Itens do menu ({ id, rotulo, href }) e o id do atual, que fica no rosa do selecionado, com aria-current."],
-            [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). No FindLook, acaoSecundaria é a pílula de contorno (\"Sou Lojista\")."],
-            [<Mono>esconderAoRolar</Mono>, "Some ao descer e volta ao subir (padrão: sim). No FindLook, também transparenteNoTopo e iconeAoRolar."],
-            [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). No FindLook, telaLarga: lg (1024 px) ou xl (1280 px)."],
-            [<Mono>superficie</Mono>, "\"escura\" na página do lojista (logo da versão sobre grafite)."],
-            [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e, no FindLook, comoLink (Next.js)."],
-            [<Mono>logo</Mono>, "Logo no celular (padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Header e menus › Logo no celular."],
-          ]}
-        />
-        <DoDont
-          dos={["Uma ação principal só (Entrar) e uma secundária (Sou Lojista).", "Itens curtos, de uma ou duas palavras.", "Na página com capa, use transparenteNoTopo e comece a capa por baixo do cabeçalho."]}
-          donts={["Mais de sete links no menu.", "Hover rosa nos links: o hover é cinza; o rosa é só do item atual.", "Montar o cabeçalho à mão no produto."]}
-        />
-      </section>
+      {/* O cabeçalho do site e o menu do celular ficam em Cabeçalhos e menus › Site (landing pages). */}
+      <VejaEm
+        secao="cabecalhos-e-menus"
+        ancora="site-cabecalho"
+        titulo="Cabeçalho do site e menu do celular"
+        texto="Ficam em Componentes › Cabeçalhos e menus, na parte Site (landing pages)."
+        rotuloBotao="Ver Cabeçalhos e menus"
+      />
 
       <section id="site-rodape" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Rodapé do site" description="O rodapé do protótipo das páginas públicas: marca e slogan, colunas de links (duas lado a lado no celular), o card de convite ao lojista, a faixa de privacidade, a linha final e os créditos." />
@@ -296,5 +261,55 @@ export function SiteShowcase() {
 
       <SecaoPilulaDeDestaque />
     </div>
+  );
+}
+
+/** Cabeçalho do site e menu do celular (mostrado em Cabeçalhos e menus › Site). */
+export function SecaoCabecalhoDoSite() {
+  const palco = useRef<HTMLDivElement>(null);
+  return (
+        <section id="site-cabecalho" className="scroll-mt-32 space-y-6">
+          <SectionHeader
+            title="Cabeçalho do site e menu do celular"
+            description="O cabeçalho das páginas públicas (modelo Faixa inteira) como componente: transparente sobre a capa, ganha o fundo ao rolar, o logo vira o símbolo, some ao descer e volta ao subir. No celular, os links ficam no menu em folha inferior."
+          />
+          <Panel className="overflow-hidden p-0">
+            <div ref={palco} className="relative h-112 overflow-y-auto overscroll-contain" tabIndex={0} aria-label="Demonstração do cabeçalho: role esta área">
+              <CabecalhoDoSite
+                raiz={palco}
+                itens={itens}
+                atual="como-funciona"
+                inicioHref="#site-cabecalho"
+                transparenteNoTopo
+                telaLarga="xl"
+                acaoSecundaria={{ rotulo: "Sou Lojista", href: "#site-cabecalho", icone: <Store aria-hidden /> }}
+                acao={{ rotulo: "Entrar", href: "#site-cabecalho", icone: <LogIn aria-hidden /> }}
+              />
+              <div className="-mt-16 bg-gradient-to-b from-muted to-accent px-4 pb-16 pt-28 sm:px-8 xl:-mt-18">
+                <Heading level={3} size="section">Diga o que procura. A gente mostra **onde encontrar**.</Heading>
+                <p className="mt-3 max-w-xl text-body text-muted-foreground">Role esta área para ver o cabeçalho ganhar o fundo, trocar o logo pelo símbolo, sumir ao descer e voltar ao subir.</p>
+              </div>
+              <div className="space-y-4 px-4 py-10 sm:px-8">
+                {Array.from({ length: 8 }, (_, i) => <div key={i} aria-hidden className="h-6 rounded-sm bg-muted" />)}
+              </div>
+            </div>
+          </Panel>
+          <DataTable
+            head={["Prop", "O que faz"]}
+            rows={[
+              [<Mono>itens · atual</Mono>, "Itens do menu ({ id, rotulo, href }) e o id do atual, que fica no rosa do selecionado, com aria-current."],
+              [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). No FindLook, acaoSecundaria é a pílula de contorno (\"Sou Lojista\")."],
+              [<Mono>esconderAoRolar</Mono>, "Some ao descer e volta ao subir (padrão: sim). No FindLook, também transparenteNoTopo e iconeAoRolar."],
+              [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). No FindLook, telaLarga: lg (1024 px) ou xl (1280 px)."],
+              [<Mono>superficie</Mono>, "\"escura\" na página do lojista (logo da versão sobre grafite)."],
+              [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e, no FindLook, comoLink (Next.js)."],
+              [<Mono>logo</Mono>, "Logo no celular (padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Logo no celular, mais abaixo nesta parte."],
+            ]}
+          />
+          <DoDont
+            dos={["Uma ação principal só (Entrar) e uma secundária (Sou Lojista).", "Itens curtos, de uma ou duas palavras.", "Na página com capa, use transparenteNoTopo e comece a capa por baixo do cabeçalho."]}
+            donts={["Mais de sete links no menu.", "Hover rosa nos links: o hover é cinza; o rosa é só do item atual.", "Montar o cabeçalho à mão no produto."]}
+          />
+        </section>
   );
 }

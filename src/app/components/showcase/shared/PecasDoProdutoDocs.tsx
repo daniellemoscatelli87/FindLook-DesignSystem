@@ -533,10 +533,10 @@ export function SecaoJanelasECabecalho() {
   return (
     <section id="janelas-e-cabecalho" className="scroll-mt-32 space-y-6">
       <Cabecalho
-        titulo="Janela, busca de comandos e cabeçalho sem itens"
-        quando="O X de fechar das janelas tem 44 px de área no toque; a busca de comandos tem o título dentro da janela e as props de busca do Command; o cabeçalho do site sem itens não tem o botão Menu no celular."
-        arquivo="ui/dialog.tsx · ui/command.tsx · ui/cabecalho-do-site.tsx"
-        nomes={["DialogContent (fechar)", "CommandDialog (filter, shouldFilter, loop, value, onValueChange)", "CabecalhoDoSite (itens vazios)"]}
+        titulo="Janela e busca de comandos"
+        quando="O X de fechar das janelas tem 44 px de área no toque; a busca de comandos tem o título dentro da janela e as props de busca do Command."
+        arquivo="ui/dialog.tsx · ui/command.tsx"
+        nomes={["DialogContent (fechar)", "CommandDialog (filter, shouldFilter, loop, value, onValueChange)"]}
       />
       <Card>
         <CardContent className="grid gap-6 p-6">
@@ -564,28 +564,49 @@ export function SecaoJanelasECabecalho() {
               </CommandGroup>
             </CommandList>
           </CommandDialog>
-          <div className="border-t border-border pt-5">
-            <h3 className="mb-3 text-body-sm font-semibold text-foreground">Cabeçalho sem itens, no celular</h3>
-            <div className="max-w-sm overflow-hidden rounded-lg border border-border" data-cards-ignorar>
-              <CabecalhoDoSite itens={[]} tela="celular" posicao="sticky" esconderAoRolar={false} inicioHref="#janelas-e-cabecalho" acao={{ rotulo: "Entrar", href: "#janelas-e-cabecalho", icone: <LogIn aria-hidden /> }} />
-            </div>
-          </div>
         </CardContent>
       </Card>
       <ComoUsar>{`<CommandDialog open={aberta} onOpenChange={setAberta} title="Buscar cidade"
   shouldFilter={false} // a lista já vem filtrada (do servidor)
   filter={(valor, busca) => …} // ou um filtro próprio
->…</CommandDialog>
-
-<CabecalhoDoSite itens={[]} acao={{ rotulo: "Entrar", href: "/entrar" }} /> // sem botão Menu`}</ComoUsar>
+>…</CommandDialog>`}</ComoUsar>
       <Regras itens={[
         "Fechar das janelas: desenho de 24 px; no toque, um ::after invisível de 44 × 44 px centralizado (data-alvo-compacto evita que a regra global aumente o desenho).",
         "CommandDialog: título e descrição dentro da janela, escondidos na tela e lidos por leitores de tela (o Radix pede o DialogTitle dentro do conteúdo).",
-        "CabecalhoDoSite sem itens: no celular, nada de botão Menu (abriria uma folha vazia); as ações ficam na faixa, ao lado do logo.",
       ]} />
       <DoDont
-        dos={["Use shouldFilter={false} quando a busca for feita fora (no servidor).", "Deixe o cabeçalho sem itens nas telas de entrar e de cadastro."]}
-        donts={["Não crie um botão de fechar próprio: o da janela já tem a área de toque certa.", "Não mostre o botão Menu sem nada para mostrar."]}
+        dos={["Use shouldFilter={false} quando a busca for feita fora (no servidor)."]}
+        donts={["Não crie um botão de fechar próprio: o da janela já tem a área de toque certa."]}
+      />
+    </section>
+  );
+}
+
+/** Cabeçalho do site sem itens (telas de entrar e de cadastro): mostrado em Cabeçalhos e menus › Site. */
+export function SecaoCabecalhoSemItens() {
+  return (
+    <section id="cabecalho-sem-itens" className="scroll-mt-32 space-y-6">
+      <Cabecalho
+        titulo="Cabeçalho sem itens"
+        quando="Nas telas de entrar e de cadastro, o cabeçalho do site fica só com o logo e a ação: sem itens, o celular não mostra o botão Menu."
+        arquivo="ui/cabecalho-do-site.tsx"
+        nomes={["CabecalhoDoSite (itens vazios)"]}
+      />
+      <Card>
+        <CardContent className="p-6">
+          <h3 className="mb-3 text-body-sm font-semibold text-foreground">No celular</h3>
+          <div className="max-w-sm overflow-hidden rounded-lg border border-border" data-cards-ignorar>
+            <CabecalhoDoSite itens={[]} tela="celular" posicao="sticky" esconderAoRolar={false} inicioHref="#cabecalho-sem-itens" acao={{ rotulo: "Entrar", href: "#cabecalho-sem-itens", icone: <LogIn aria-hidden /> }} />
+          </div>
+        </CardContent>
+      </Card>
+      <ComoUsar>{`<CabecalhoDoSite itens={[]} acao={{ rotulo: "Entrar", href: "/entrar" }} /> // sem botão Menu`}</ComoUsar>
+      <Regras itens={[
+        "Sem itens, o celular não mostra o botão Menu (abriria uma folha vazia); as ações ficam na faixa, ao lado do logo.",
+      ]} />
+      <DoDont
+        dos={["Deixe o cabeçalho sem itens nas telas de entrar e de cadastro."]}
+        donts={["Não mostre o botão Menu sem nada para mostrar."]}
       />
     </section>
   );

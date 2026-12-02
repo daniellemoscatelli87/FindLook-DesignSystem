@@ -356,18 +356,6 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
         t("A \"back\" link or a title made by hand above or below the header: the trail and the title are the header's.", "Link de \"voltar\" ou título feitos à mão acima ou abaixo do cabeçalho: a trilha e o título são do cabeçalho."),
       ]}
     >
-      {/* Não confundir com a barra do topo do site. */}
-      <VejaEm
-        secao="header"
-        ancora="header-demo"
-        titulo={t("Not the same as \"Header & menus\"", "Não é o mesmo que \"Header e menus\"")}
-        texto={t(
-          "The page header opens each screen of the panel, under the top bar: where the person is, what the page is for and its actions. \"Header & menus\" is the bar at the top of the site, with the logo and the main menu, the same on every page.",
-          "O cabeçalho da página abre cada tela do painel, embaixo da barra do topo: onde a pessoa está, para que serve a página e as ações dela. \"Header e menus\" é a barra do topo do site, com o logo e o menu principal, igual em todas as páginas.",
-        )}
-        rotuloBotao={t("See Header & menus", "Ver Header e menus")}
-      />
-
       {/* Como o cabeçalho se ajusta à largura: os passos, cada um com a miniatura da largura que o provoca. */}
       <div id="cabecalho-ajuste" className="scroll-mt-32 space-y-4">
         <div className="space-y-2">

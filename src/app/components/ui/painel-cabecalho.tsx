@@ -275,9 +275,11 @@ function CabecalhoDaPagina({
     const medir = () => {
       const cs = getComputedStyle(r);
       const largura = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-      const w = (nome: string) => m.querySelector<HTMLElement>(`[data-medida="${nome}"]`)?.getBoundingClientRect().width ?? 0;
+      // Largura de layout (offsetWidth), que não muda quando um ancestral está reduzido ou ampliado (transform).
+      const w = (nome: string) => m.querySelector<HTMLElement>(`[data-medida="${nome}"]`)?.offsetWidth ?? 0;
       const [t3, t2, t1, cheias, icone] = [w("trilha-3"), w("trilha-2"), w("trilha-1"), w("acoes-cheias"), w("acoes-icone")];
-      const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + acoesW <= largura + 0.5;
+      // offsetWidth arredonda: 1 px de folga garante os 60 px mesmo com larguras fracionadas.
+      const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + acoesW + 1 <= largura;
       const novo: Estagio = cabe(t3, cheias) ? 0 : cabe(t3, icone) ? 1 : cabe(t2, icone) ? 2 : cabe(t1, icone) ? 3 : 4;
       setEstagio((antes) => (antes === novo ? antes : novo));
     };

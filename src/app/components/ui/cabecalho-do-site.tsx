@@ -9,7 +9,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } fr
 
 /**
  * CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system
- * Dani Moscatelli, no modelo Faixa inteira do padrão "Header e menus" (o modelo do
+ * Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo do
  * FindLook; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
  * Comportamento (o mesmo do produto):
  * - transparenteNoTopo (FindLook): transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com

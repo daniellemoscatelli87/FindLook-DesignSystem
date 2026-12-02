@@ -1821,7 +1821,7 @@ export function BackgroundsShowcase() {
   );
 }
 
-/* Gradiente da marca pronto para reuso (ex.: fundo por trás do header na seção Header e menus) */
+/* Gradiente da marca pronto para reuso (ex.: fundo por trás do header em Cabeçalhos e menus › Site) */
 export function FundoGradienteDaMarca({ dark, children }: { dark: boolean; children: React.ReactNode }) {
   const palette = dark ? DARK_PALETTE : LIGHT_PALETTE;
   const blobColors = (dark ? DEFAULT_DARK : DEFAULT_LIGHT)

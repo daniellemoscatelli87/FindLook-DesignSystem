@@ -20,7 +20,7 @@ import { Switch } from "../ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
 /* ─────────────────────────────────────────────────────────────
-   Header e menus
+   Cabeçalho do site: modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
    Modelo padrão: o mesmo do cabeçalho atual do site do estúdio Dani
    Moscatelli (pílula clara flutuando no desktop, faixa grafite ao rolar
    no celular, logo que vira ícone, some ao descer e volta ao subir,
@@ -712,10 +712,10 @@ export function HeaderShowcase() {
     <div className="space-y-16">
       <section id="header-demo" ref={demoRef} className="scroll-mt-24">
         <SectionHeader
-          title={t("Header & menus", "Header e menus")}
+          title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
           description={t(
             "Site header pattern. The default is the current header of the studio site (Home, Projeto Piloto and Rede de Parceiros). Scroll inside the window and combine the options.",
-            "Padrão de header de site. O padrão segue o header atual do site do estúdio Dani Moscatelli, com os links da landing “Para lojas”. Role dentro da janela e combine as opções.",
+            "Padrão do cabeçalho do site. O padrão segue o cabeçalho atual do site do estúdio Dani Moscatelli, com os links da landing “Para lojas”. Role dentro da janela e combine as opções.",
           )}
         />
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-4">
