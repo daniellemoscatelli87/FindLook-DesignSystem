@@ -19,7 +19,7 @@ import { EscalaDeNotas, GrupoDeEscalas } from "../../ui/escala-de-notas";
 
 /*
  * Documentação destas peças, igual nos dois design systems (FindLook e Dani Moscatelli): RecorteDeFoto,
- * Confete e EstadoFinal comemorar, Input com prefixo e sufixo, Label obrigatorio, campos desabilitados, Button quebra,
+ * Confete e EstadoFinal comemorar, Input com prefixo e sufixo, Label obrigatorio, campos desabilitados, texto do Button numa linha só,
  * AvatarCircles decorativo, BarrasOrdenadas destaque e Funil, EscolhaOrdenada, EscalaDeNotas e GrupoDeEscalas. Cada página monta a seção que lhe cabe.
  */
 
@@ -179,14 +179,14 @@ export function SecaoCamposComAfixo() {
   );
 }
 
-/* ── Button: texto que quebra no celular ── */
+/* ── Button: uma linha só, texto curto ── */
 
 export function SecaoBotaoQuebra() {
   return (
     <section id="botao-quebra" className="scroll-mt-32 space-y-6">
       <Cabecalho
-        titulo="Texto longo no botão, no celular"
-        quando="No celular (abaixo de 640 px), um texto que não cabe na largura quebra em mais de uma linha, centralizado, e o botão cresce para baixo, sem passar da borda (mínimo de 44 px). Com texto curto nada muda. É automático (quebra=“celular”); quebra=“nunca” mantém uma linha (botões de uma barra), quebra=“sempre” deixa quebrar em qualquer tela."
+        titulo="Texto do botão: uma linha só"
+        quando="O texto de um botão nunca quebra em duas linhas, em nenhuma tela. Escreva curto: um verbo e, se preciso, o objeto (Cadastrar peça, Ver detalhes, Enviar). O que precisar de explicação vai no texto em volta do botão. No celular, o botão pode ocupar a largura toda, com o mesmo texto curto."
         arquivo="ui/button.tsx"
         nomes={["Button"]}
       />
@@ -194,18 +194,17 @@ export function SecaoBotaoQuebra() {
         <CardContent className="grid gap-4 p-6">
           <div data-aud-ignorar className="grid max-w-xs gap-3 rounded-md border border-dashed border-border p-3">
             <p className="m-0 text-label text-muted-foreground">Espaço de 320 px (como um celular pequeno):</p>
-            <Button type="button" className="w-full">Quero receber a proposta do Projeto Piloto por e-mail</Button>
-            <Button type="button" variant="outline" quebra="sempre" className="w-full">Ver todas as especialidades da Rede de Parceiros</Button>
-            <Button type="button" variant="outline" className="w-full">Curto</Button>
+            <p className="m-0 text-body-sm text-muted-foreground">Receba a proposta do Projeto Piloto no seu e-mail.</p>
+            <Button type="button" className="w-full">Receber proposta</Button>
+            <Button type="button" variant="outline" className="w-full">Ver especialidades</Button>
           </div>
         </CardContent>
       </Card>
-      <ComoUsar>{`<Button className="w-full">Texto longo que pode quebrar no celular</Button>   // quebra="celular" (padrão)
-<Button quebra="nunca">Ação da barra</Button>
-<Button quebra="sempre" className="w-full">Quebra em qualquer tela</Button>`}</ComoUsar>
+      <ComoUsar>{`<p>Receba a proposta do Projeto Piloto no seu e-mail.</p>
+<Button className="w-full">Receber proposta</Button>   // uma linha só; o contexto fica no texto acima`}</ComoUsar>
       <DoDont
-        dos={["Escreva o texto do botão curto; a quebra é a rede de segurança.", "Dê largura total ao botão no celular quando o texto for longo."]}
-        donts={["Não diminua a fonte para caber.", "Não use quebra=“nunca” num botão de largura total com texto longo."]}
+        dos={["Escreva o texto do botão curto: um verbo e, se preciso, o objeto.", "Ponha a explicação no texto em volta do botão.", "No celular, dê largura total ao botão quando ele for a ação da área, com o mesmo texto curto."]}
+        donts={["Não diminua a fonte para caber.", "Não escreva frases no botão (\"Quero receber a proposta do Projeto Piloto por e-mail\").", "Não conte com o texto quebrando em duas linhas: ele não quebra."]}
       />
     </section>
   );

@@ -466,7 +466,7 @@ function HoverSection() {
 
   return (
     <Section id="hover" title={t("Hover Interactions", "Interações de hover")} sub={t("Pointer-driven micro-animations for interactive surfaces.", "Microanimações guiadas pelo ponteiro para superfícies interativas.")}>
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
 
         {/* Lift */}
         <div className="rounded-lg border border-border bg-card p-4 space-y-3">
@@ -654,7 +654,7 @@ function MicroInteractions() {
 
   return (
     <Section id="micro" title={t("Micro-interactions", "Microinterações")} sub={t("Delight in the details — small animations that confirm user actions.", "Encante nos detalhes — pequenas animações que confirmam as ações do usuário.")}>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
         {/* Like */}
         <div className="rounded-lg border border-border bg-card p-5 flex flex-col items-center gap-4">

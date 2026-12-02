@@ -37,7 +37,7 @@ export function CabecalhosEMenusShowcase({ ancora }: { ancora?: string | null })
             ancora="produto-abertura-desempenho"
             titulo="Cabeçalho com ilustração"
             texto="A abertura de uma página que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista) fica em Padrões do produto › Abertura de página de desempenho."
-            rotuloBotao="Ver Abertura de página de desempenho"
+            rotuloBotao="Ver abertura"
           />
         </>
       }

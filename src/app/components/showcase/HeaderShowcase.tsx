@@ -581,7 +581,7 @@ function CardOpcao({ Icone, titulo, selo, desc, quando, ativo, rotuloAcao, onAca
           type="button"
           aria-pressed={ativo}
           onClick={onAcao}
-          className={`ds-acoes-do-card__botao inline-flex h-9 items-center justify-center gap-1 rounded-md border border-primary px-3 text-body-sm font-semibold transition-colors ${foco}
+          className={`ds-acoes-do-card__botao inline-flex h-9 whitespace-nowrap items-center justify-center gap-1 rounded-md border border-primary px-3 text-body-sm font-semibold transition-colors ${foco}
             ${ativo ? "bg-primary text-primary-foreground" : `bg-card ${textoMarca} hover:bg-accent`}`}
         >
           {ativo ? <Check aria-hidden className="h-4 w-4" /> : <Eye aria-hidden className="h-4 w-4" />}
@@ -601,7 +601,7 @@ export function HeaderShowcase() {
   const [opcoes, setOpcoes] = useState<Opcoes>({ transparenteNoTopo: true, iconeAoRolar: true, someAoRolar: true });
   const demoRef = useRef<HTMLDivElement>(null);
   const verNaDemo = (f: () => void) => { f(); demoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const ver: [string, string] = [t("See in the demo", "Ver na demonstração"), t("In the demo", "Na demonstração")];
+  const ver: [string, string] = [t("Show", "Mostrar"), t("Showing", "Mostrando")];
   const atual = t("Default", "Padrão");
 
   const opModelo: { id: Modelo; rotulo: string; Icone: React.ElementType; selo?: string; desc: string; quando: string }[] = [
@@ -750,7 +750,7 @@ export function HeaderShowcase() {
         <SectionHeader title={t("Scroll behaviours", "Comportamentos de rolagem")} description={t("Three independent options: turn each one on or off according to the page. In the site, all three are on.", "Três opções independentes: ligue ou desligue cada uma conforme a página. No modelo padrão, as três ficam ligadas.")} />
         <GradeDeCards className="gap-4 lg:grid-cols-3">
           {opRolagem.map(o => (
-            <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} desc={o.desc} quando={o.quando} ativo={opcoes[o.id]} rotuloAcao={[t("Turn on in the demo", "Ligar na demonstração"), t("On in the demo", "Ligado na demonstração")]} onAcao={() => verNaDemo(() => setOpcoes(p => ({ ...p, [o.id]: !p[o.id] })))} />
+            <CardOpcao key={o.id} Icone={o.Icone} titulo={o.rotulo} desc={o.desc} quando={o.quando} ativo={opcoes[o.id]} rotuloAcao={[t("Turn on", "Ligar"), t("On", "Ligado")]} onAcao={() => verNaDemo(() => setOpcoes(p => ({ ...p, [o.id]: !p[o.id] })))} />
           ))}
         </GradeDeCards>
       </section>

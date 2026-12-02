@@ -841,7 +841,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 219,
+          "linha": 218,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1590,7 +1590,7 @@
         {
           "nome": "classeDoCarregando",
           "tipo": "utilitário",
-          "linha": 115,
+          "linha": 105,
           "descricao": "Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de opacidade, sem receber clique nem passar o …",
           "props": [],
           "reexportaDe": null
@@ -1598,7 +1598,7 @@
         {
           "nome": "Button",
           "tipo": "componente",
-          "linha": 133,
+          "linha": 123,
           "descricao": "forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …",
           "props": [
             "className",
@@ -1737,7 +1737,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto longo no botão",
+          "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "direto",
@@ -2063,7 +2063,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 289,
+          "linha": 288,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2075,7 +2075,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 337,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2190,6 +2190,18 @@
           ]
         },
         {
+          "pagina": "colors",
+          "paginaRotulo": "Fundamentos",
+          "ancora": "spacing",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
+          "linha": 549,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "grid",
           "paginaRotulo": "Grid e espaçamento",
           "ancora": "grid-cabecalho",
@@ -2228,6 +2240,18 @@
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
+          "ancora": "canvas-reveal-bg",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
+          "linha": 1645,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "backgrounds",
+          "paginaRotulo": "Fundos",
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
@@ -2240,10 +2264,46 @@
         {
           "pagina": "motion",
           "paginaRotulo": "Movimento",
+          "ancora": "hover",
+          "titulo": "Interações de hover",
+          "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
+          "linha": 468,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "motion",
+          "paginaRotulo": "Movimento",
           "ancora": "loaders",
           "titulo": "Loaders e progresso",
           "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
           "linha": 815,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "motion",
+          "paginaRotulo": "Movimento",
+          "ancora": "wobble-card",
+          "titulo": "Card com wobble",
+          "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
+          "linha": 1989,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "motion",
+          "paginaRotulo": "Movimento",
+          "ancora": "shine-border",
+          "titulo": "Shine Border",
+          "arquivo": "src/app/components/showcase/MotionShowcase.tsx",
+          "linha": 2086,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2277,7 +2337,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -2346,12 +2406,72 @@
           ]
         },
         {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
+          "ancora": "graficos-inteligencia",
+          "titulo": "Design de inteligência",
+          "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
+          "linha": 1150,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "kpi-cards",
+          "titulo": "Cards de KPI",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 201,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "kpi-painel",
+          "titulo": "Indicador do painel",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 208,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "data",
+          "paginaRotulo": "Exibição de dados",
+          "ancora": "charts",
+          "titulo": "Gráficos",
+          "arquivo": "src/app/components/showcase/DataShowcase.tsx",
+          "linha": 214,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
           "linha": 525,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": "rotulos-timeline",
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 552,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2411,7 +2531,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360,
+          "linha": 362,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2490,6 +2610,18 @@
           ]
         },
         {
+          "pagina": "chips-e-estados",
+          "paginaRotulo": "Chips e estados",
+          "ancora": "chip-de-estado",
+          "titulo": "Chip de estado",
+          "arquivo": "src/app/components/showcase/ChipsEstadosShowcase.tsx",
+          "linha": 27,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "demonstracoes",
           "paginaRotulo": "Demonstrações animadas",
           "ancora": "cursor-de-demonstracao",
@@ -2549,7 +2681,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -4129,7 +4261,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto longo no botão",
+          "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "direto",
@@ -4144,7 +4276,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 250,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4224,7 +4356,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 219,
+          "linha": 218,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4342,7 +4474,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 289,
+          "linha": 288,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4549,7 +4681,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -7308,7 +7440,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 337,
+          "linha": 336,
           "uso": "direto",
           "exports": [
             "EscalaDeNotas",
@@ -7364,7 +7496,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 289,
+          "linha": 288,
           "uso": "direto",
           "exports": [
             "EscolhaOrdenada"
@@ -9223,7 +9355,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto longo no botão",
+          "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "dentro de outro exemplo",
@@ -9333,7 +9465,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 250,
+          "linha": 249,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9441,7 +9573,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 219,
+          "linha": 218,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10046,7 +10178,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 289,
+          "linha": 288,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10058,7 +10190,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 337,
+          "linha": 336,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11580,6 +11712,20 @@
         {
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
+          "ancora": "graficos-insight",
+          "titulo": "Card de insight",
+          "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
+          "linha": 915,
+          "uso": "direto",
+          "exports": [
+            "CardDeInsight",
+            "BlocoDoInsight",
+            "BarrasOrdenadas"
+          ]
+        },
+        {
+          "pagina": "graficos",
+          "paginaRotulo": "Gráficos",
           "ancora": "graficos-inteligencia",
           "titulo": "Design de inteligência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
@@ -11596,7 +11742,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 250,
+          "linha": 249,
           "uso": "direto",
           "exports": [
             "BarrasOrdenadas",
@@ -11647,20 +11793,6 @@
         {
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
-          "ancora": "graficos-insight",
-          "titulo": "Insight card",
-          "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
-          "linha": 915,
-          "uso": "direto",
-          "exports": [
-            "CardDeInsight",
-            "BlocoDoInsight",
-            "BarrasOrdenadas"
-          ]
-        },
-        {
-          "pagina": "graficos",
-          "paginaRotulo": "Gráficos",
           "ancora": "graficos-recomendados",
           "titulo": "Gráficos recomendados",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
@@ -11685,7 +11817,7 @@
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
           "ancora": "graficos-comparacao",
-          "titulo": "Comparison with reference",
+          "titulo": "Comparação com referência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
           "linha": 1134,
           "uso": "direto",
@@ -12483,7 +12615,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -13295,7 +13427,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360,
+          "linha": 362,
           "uso": "direto",
           "exports": [
             "PassoDaLista",
@@ -13333,7 +13465,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -14864,7 +14996,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360,
+          "linha": 362,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14876,7 +15008,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 437,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14888,7 +15020,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 441,
+          "linha": 443,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14900,7 +15032,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 447,
+          "linha": 449,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14912,7 +15044,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 456,
+          "linha": 458,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -14924,7 +15056,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 462,
+          "linha": 464,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -15656,7 +15788,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -16778,7 +16910,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-vitrine",
-          "titulo": "Store showcase",
+          "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 409,
           "uso": "dentro de outro exemplo",
@@ -17862,7 +17994,7 @@
           "pagina": "graficos",
           "paginaRotulo": "Gráficos",
           "ancora": "graficos-comparacao",
-          "titulo": "Comparison with reference",
+          "titulo": "Comparação com referência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
           "linha": 1134,
           "uso": "dentro de outro exemplo",
@@ -18813,7 +18945,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360,
+          "linha": 362,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
@@ -19541,7 +19673,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320,
           "uso": "dentro de outro exemplo",
@@ -21207,7 +21339,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 437,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21219,7 +21351,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 441,
+          "linha": 443,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21231,7 +21363,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 447,
+          "linha": 449,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21243,7 +21375,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 456,
+          "linha": 458,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21255,7 +21387,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 462,
+          "linha": 464,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21312,7 +21444,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-vitrine",
-          "titulo": "Store showcase",
+          "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 409,
           "uso": "dentro de outro exemplo",
@@ -22621,7 +22753,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320
         }
@@ -22725,7 +22857,7 @@
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-vitrine",
-          "titulo": "Store showcase",
+          "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 409
         }
@@ -24164,7 +24296,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 437
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24172,7 +24304,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 441
+          "linha": 443
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24180,7 +24312,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 447
+          "linha": 449
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24188,7 +24320,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 456
+          "linha": 458
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24196,7 +24328,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 462
+          "linha": 464
         }
       ],
       "usaComponentes": [],
@@ -24217,7 +24349,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360
+          "linha": 362
         }
       ],
       "usaComponentes": [
@@ -24241,7 +24373,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360
+          "linha": 362
         }
       ],
       "usaComponentes": [],
@@ -24964,7 +25096,7 @@
       "pagina": "graficos",
       "paginaRotulo": "Gráficos",
       "ancora": "graficos-insight",
-      "titulo": "Insight card",
+      "titulo": "Card de insight",
       "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
       "linha": 915,
       "elementosFeitosAMao": 3,
@@ -28182,7 +28314,7 @@
         },
         {
           "id": "produto-abertura-desempenho",
-          "titulo": "Performance page opening",
+          "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 320
         },
@@ -28194,7 +28326,7 @@
         },
         {
           "id": "produto-vitrine",
-          "titulo": "Store showcase",
+          "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 409
         }
@@ -28291,7 +28423,7 @@
         },
         {
           "id": "botao-quebra",
-          "titulo": "Texto longo no botão",
+          "titulo": "Texto do botão: uma linha",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186
         }
@@ -28579,7 +28711,7 @@
         },
         {
           "id": "graficos-insight",
-          "titulo": "Insight card",
+          "titulo": "Card de insight",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
           "linha": 915
         },
@@ -28591,7 +28723,7 @@
         },
         {
           "id": "graficos-comparacao",
-          "titulo": "Comparison with reference",
+          "titulo": "Comparação com referência",
           "arquivo": "src/app/components/showcase/GraficosShowcase.tsx",
           "linha": 1134
         },
@@ -28629,7 +28761,7 @@
           "id": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 250
+          "linha": 249
         },
         {
           "id": "barras-com-link",
@@ -28794,7 +28926,7 @@
           "id": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 219
+          "linha": 218
         }
       ]
     },
@@ -29140,37 +29272,37 @@
           "id": "cabecalho-ajuste",
           "titulo": "Ajuste à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 360
+          "linha": 362
         },
         {
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 437
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 441
+          "linha": 443
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 447
+          "linha": 449
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 456
+          "linha": 458
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 462
+          "linha": 464
         },
         {
           "id": "cabecalhos-site",
@@ -29579,13 +29711,13 @@
           "id": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 289
+          "linha": 288
         },
         {
           "id": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 337
+          "linha": 336
         },
         {
           "id": "item-marcavel",
