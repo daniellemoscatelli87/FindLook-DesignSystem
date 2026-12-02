@@ -349,7 +349,7 @@ function useZoomDoMapa(viewBox: string, ativo: boolean) {
   }, [ativo, W, H, limitar]);
 
   const viewBoxAtual = vista.s === 1 ? viewBox : `${vista.cx - W / vista.s / 2} ${vista.cy - H / vista.s / 2} ${W / vista.s} ${H / vista.s}`;
-  return { svgRef, escala: vista.s, viewBoxAtual, aproximar, afastar, voltar };
+  return { svgRef, escala: vista.s, viewBoxAtual, aproximar, afastar, voltar, irPara, larguraDaVista: W / vista.s };
 }
 
 function MapaCoropletico({
@@ -375,6 +375,9 @@ function MapaCoropletico({
   previa,
   onPrevia,
   teclado = false,
+  nomesNoZoom = false,
+  escalaDosNomes = 2,
+  focar,
   className,
 }: {
   viewBox: string;
@@ -424,9 +427,41 @@ function MapaCoropletico({
   /** Regiões pelo teclado: uma parada de Tab no mapa; as setas vão para a região vizinha naquela direção, Enter ou
    *  Espaço escolhem (ou tiram a escolha) e o foco avisa a prévia. O mapa passa a ser um grupo de botões com nome. */
   teclado?: boolean;
+  /** Com zoom: escreve o nome de cada região dentro dela quando o mapa está aproximado (escalaDosNomes, padrão 2×) e o
+   *  nome cabe inteiro na área (embaixo da pílula do número). Aparece com um esmaecer; com menos movimento, na hora. */
+  nomesNoZoom?: boolean;
+  escalaDosNomes?: number;
+  /** Com zoom: leva o mapa até esta região (aproxima e centraliza), por exemplo a região achada numa busca. */
+  focar?: string | null;
   className?: string;
 }) {
   const z = useZoomDoMapa(viewBox, zoom);
+  // Caixa de cada região, em unidades do mapa, para saber se o nome cabe nela (lida uma vez, depois de desenhar).
+  const [caixas, setCaixas] = React.useState<Map<string, DOMRect>>(new Map());
+  const [larguraNaTela, setLarguraNaTela] = React.useState(0);
+  React.useEffect(() => {
+    const svg = z.svgRef.current;
+    if (!svg || (!nomesNoZoom && !focar)) return;
+    const m = new Map<string, DOMRect>();
+    svg.querySelectorAll<SVGPathElement>("path[data-regiao]").forEach((el) => { try { m.set(el.dataset.regiao!, el.getBBox()); } catch { /* sem caixa */ } });
+    setCaixas(m);
+    const medir = () => setLarguraNaTela(svg.getBoundingClientRect().width);
+    medir();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(medir) : null;
+    ro?.observe(svg);
+    return () => ro?.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regioes, nomesNoZoom, !!focar]);
+  // Buscar e ir até a região: aproxima até ela caber com folga (no máximo 3×) e a põe no centro.
+  const irParaVista = z.irPara;
+  React.useEffect(() => {
+    if (!zoom || !focar) return;
+    const c = caixas.get(focar);
+    if (!c) return;
+    const [, , W, H] = viewBox.trim().split(/[\s,]+/).map(Number);
+    const s = Math.max(1, Math.min(3, (W / Math.max(1, c.width)) * 0.35, (H / Math.max(1, c.height)) * 0.35));
+    irParaVista({ s, cx: c.x + c.width / 2, cy: c.y + c.height / 2 });
+  }, [focar, caixas, zoom, viewBox, irParaVista]);
   const [focoDoTeclado, setFocoDoTeclado] = React.useState<string | null>(null);
   const paradaDoTab = focoDoTeclado ?? escolhida ?? regioes[0]?.nome ?? null;
   const irPara = (de: RegiaoDoMapa, tecla: string) => {
@@ -545,6 +580,26 @@ function MapaCoropletico({
             })}
           </g>
         )}
+        {nomesNoZoom && zoom && z.escala >= escalaDosNomes && larguraNaTela > 0 && (() => {
+          const px = larguraNaTela / z.larguraDaVista; // pixels na tela por unidade do mapa
+          const fonte = 12 / px;
+          return (
+            <g aria-hidden pointerEvents="none" data-nomes-das-regioes="" fontFamily="var(--font-sans)" fontWeight={600} textAnchor="middle" dominantBaseline="central" className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--duration-normal)]">
+              {regioes.map((r) => {
+                const c = caixas.get(r.nome);
+                if (!c || r.cx === undefined || r.cy === undefined) return null;
+                const temPilula = !!etiquetas?.(r.nome, valores.get(r.nome) ?? 0);
+                const y = temPilula ? r.cy + 20 * k + 4 / px + fonte * 0.6 : r.cy;
+                const larguraDoNome = (r.nome.length * 12 * 0.58 + 8) / px;
+                const cabe = larguraDoNome <= c.width * 0.85 && y + fonte * 0.6 <= c.y + c.height - 2 / px && y - fonte * 0.6 >= c.y;
+                if (!cabe) return null;
+                return (
+                  <text key={`n-${r.nome}`} data-nome-da-regiao={r.nome} x={r.cx} y={y} fontSize={fonte} fill="var(--foreground)" stroke="var(--card)" strokeWidth={3 / px} strokeLinejoin="round" paintOrder="stroke">{r.nome}</text>
+                );
+              })}
+            </g>
+          );
+        })()}
         {marcadores.map((nome) => {
           const r = regioes.find((x) => x.nome === nome);
           if (!r || r.cx === undefined || r.cy === undefined) return null;

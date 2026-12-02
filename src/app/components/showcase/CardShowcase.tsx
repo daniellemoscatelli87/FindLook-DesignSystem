@@ -1229,6 +1229,13 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             </div>
           </div>
           <div>
+            <SubTitle>{t("With numbers and an outline action", "Com números e ação de contorno")}</SubTitle>
+            <div className="max-w-[300px]">
+              <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Conferir lojas da região", href: "#", variante: "secundaria" }} />
+            </div>
+            <p className="mt-3 max-w-prose text-body-sm text-muted-foreground">{t("numeros: two or three big numbers side by side, with a divider and the label below; destaque paints the number in the brand tone (large text only). cta.variante \"secundaria\": the outline button, when another filled action is already in the same area.", "numeros: dois ou três números grandes lado a lado, com divisória e o rótulo embaixo; destaque pinta o número no tom do lenço (só texto grande). cta.variante \"secundaria\": o botão de contorno, quando outra ação cheia já está na mesma área.")}</p>
+          </div>
+          <div>
             <SubTitle>{t("Horizontal — sizes S, M and L", "Horizontal — tamanhos P, M e G")}</SubTitle>
             <div className="space-y-5">
               <PartnerCard orientation="horizontal" size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
@@ -1246,7 +1253,9 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             ))}
           </GradeDeCards>
           <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { PartnerCard } from "@/app/components/ui/partner-card";
-<PartnerCard orientation="horizontal" size="m" eyebrow="…" title="… **destaque** …" description="…" cta={{ label: "…", href: "/…" }} />`}</code></pre>
+<PartnerCard orientation="horizontal" size="m" eyebrow="…" title="… **destaque** …" description="…" cta={{ label: "…", href: "/…" }} />
+<PartnerCard size="p" visual={<Store />} title="… **destaque** …" numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas", destaque: true }]}
+  cta={{ label: "…", href: "/…", variante: "secundaria" }} />`}</code></pre>
         </div>
       </section>
 

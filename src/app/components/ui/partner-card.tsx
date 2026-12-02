@@ -17,6 +17,10 @@ import { AcoesDoCard } from "./acoes-do-card";
  * e link secundário opcional. Vertical ou horizontal; tamanhos p, m e g. Sem orientation, segue a GradeDeCards:
  * horizontal quando a grade virou lista.
  * Fundo de card com um brilho suave na cor primária no canto, como o hero do site.
+ * Números (`numeros`, opcional): dois ou três números grandes lado a lado, separados por uma divisória, com o rótulo
+ * embaixo (por exemplo, "240 lojas" e "+12 novas"); o número em destaque fica no tom do lenço (texto grande).
+ * Ação (`cta.variante`): "principal" (pílula cheia, padrão) ou "secundaria" (contorno), para quando outra ação cheia
+ * já está na mesma área.
  */
 type Size = "p" | "m" | "g";
 
@@ -28,8 +32,10 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Título; destaque entre **asteriscos**. */
   title: string;
   description?: React.ReactNode;
-  /** Ação principal. */
-  cta: { label: string; href?: string; onClick?: () => void };
+  /** Ação principal. `variante` "secundaria": o botão de contorno do DS, quando já há outra ação cheia na área. */
+  cta: { label: string; href?: string; onClick?: () => void; variante?: "principal" | "secundaria" };
+  /** Dois ou três números lado a lado, com o rótulo embaixo; `destaque` pinta o número no tom do lenço. */
+  numeros?: { valor: React.ReactNode; rotulo: React.ReactNode; destaque?: boolean }[];
   /** Link secundário discreto. */
   secondary?: { label: string; href?: string; onClick?: () => void };
   /** Ícone, símbolo ou imagem (ocupa a área visual). */
@@ -49,7 +55,7 @@ const visualBox: Record<Size, string> = { p: "h-12 w-12", m: "h-16 w-16", g: "h-
 const tamanhoDoBotao: Record<Size, "default" | "lg"> = { p: "default", m: "default", g: "lg" };
 
 export function PartnerCard({
-  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", className, ...props
+  orientation: orientacaoFixa, size = "m", eyebrow, title, description, cta, secondary, visual, surface = "card", numeros, className, ...props
 }: PartnerCardProps) {
   const daGrade = useOrientacaoDoCard();
   const horizontal = (orientacaoFixa ?? daGrade ?? "vertical") === "horizontal";
@@ -93,6 +99,16 @@ export function PartnerCard({
         {/* Ações (regra da ação nos cards): divisor e a linha da ação (AcoesDoCard), com a
             ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
             toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
+        {numeros && numeros.length > 0 && (
+          <dl data-slot="numeros-do-convite" className={cn("m-0 grid divide-x", numeros.length >= 3 ? "grid-cols-3" : "grid-cols-2", size === "p" ? "mt-4" : "mt-6", dark ? "divide-white/15" : "divide-border")}>
+            {numeros.map((n, i) => (
+              <div key={i} className="flex min-w-0 flex-col-reverse items-center px-2 text-center">
+                <dt className={cn("text-body-sm", dark ? "text-white/70" : "text-muted-foreground")}>{n.rotulo}</dt>
+                <dd className={cn("m-0 font-extrabold leading-tight tabular-nums tracking-[-0.02em]", size === "p" ? "text-h3" : "text-h2", n.destaque ? "text-primary-destaque" : dark ? "text-white" : "text-foreground")} style={{ fontFamily: "var(--font-sans)" }}>{n.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className={cn("mt-auto", size === "p" ? "pt-4" : "pt-6")}>
           <AcoesDoCard className={dark ? "border-white/10" : undefined}>
             {secondary && (
@@ -100,7 +116,7 @@ export function PartnerCard({
                 {secondary.href ? <a href={secondary.href}>{secondary.label}</a> : secondary.label}
               </Button>
             )}
-            <Button asChild={!!cta.href} size={tamanhoDoBotao[size]} onClick={cta.href ? undefined : cta.onClick} type={cta.href ? undefined : "button"} className={cn("group", dark && "focus-visible:ring-offset-[var(--graphite-950)]")}>
+            <Button asChild={!!cta.href} variant={cta.variante === "secundaria" ? "secondary" : "default"} size={tamanhoDoBotao[size]} onClick={cta.href ? undefined : cta.onClick} type={cta.href ? undefined : "button"} className={cn("group", dark && "focus-visible:ring-offset-[var(--graphite-950)]")}>
               {cta.href ? (
                 <a href={cta.href}>{cta.label}<ArrowRight className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /></a>
               ) : (

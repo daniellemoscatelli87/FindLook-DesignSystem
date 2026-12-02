@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa: nomes das regiões no zoom e ir até a região"),
+    desc: pt("O MapaCoropletico escreve o nome de cada região quando o zoom deixa o nome caber (nomesNoZoom) e leva o mapa até uma região (focar)."),
+    detalhes: pt("Nova proposta para o mapa de bairros da FindLook: \"quando a pessoa der bastante zoom no mapa, exibir o nome do bairro dentro da área, mas esse nome só aparece quando tiver bastante zoom para que ele caiba dentro da área\", e a busca ao lado do seletor Mapa/Lista. nomesNoZoom: a partir de escalaDosNomes (padrão 2×), o nome aparece embaixo da pílula do número só quando cabe inteiro na região (12 px na tela, contorno da cor do card, esmaecer na entrada). focar: aproxima (até 3×) e centraliza a região, por exemplo a achada no CampoDeBusca. Documentado em Exibição de dados › Mapa com faixas e números."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de convite: números e ação de contorno"),
+    desc: pt("O PartnerCard ganha numeros (dois ou três números grandes com divisória) e cta.variante \"secundaria\" (botão de contorno)."),
+    detalhes: pt("Nova proposta para o mapa de bairros da FindLook: o destaque \"O bairro X é o bairro com mais lojas\" com os números (lojas e novas lojas) e a ação de contorno \"Conferir lojas\", desenhado a partir do card de convite. numeros: valor grande (24 px no tamanho P, 30 px nos outros), rótulo embaixo, divisória entre eles, destaque no tom do lenço (só texto grande). cta.variante \"secundaria\": o botão de contorno do DS, para quando outra ação cheia já está na área. Documentado em Cards › Card de convite ao parceiro."),
+    page: "cards", anchor: "card-partner",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Alertas: o título diz o que aconteceu, a descrição diz o que fazer"),
     desc: pt("Toda mensagem de alerta tem um título curto em negrito (o que aconteceu) e uma descrição regular (o que fazer)."),
     detalhes: pt("Correção da dona do produto (01/12/2026), nos dois DS, sobre o alerta de erro do login do FindLook: \"Era pra ser algo como: 'Sem conexão com o servidor' - seria título em negrito. 'Confira sua internet e tente novamente' - seria a descrição. Isso deve servir de padrão para outras coisas.\" Padrão de toda mensagem de alerta: título curto, em negrito, com o que aconteceu (AlertTitle) e descrição em peso regular com o que a pessoa pode fazer (AlertDescription). Nova seção \"Mensagem: título e descrição\" em Feedback › Alertas (no menu, \"Mensagem do alerta\"); a antiga \"Alerta só com descrição\" vira \"Exceções: só título, só descrição\" (só o título quando não há nada a fazer; só a descrição para nota de apoio). Exemplos dos DS separados em título e descrição. O Alert centraliza o título na altura do ícone quando não há descrição; a API não muda. EtapaDoCadastro ganha tituloDoErro (com ele, erro vira a descrição)."),
