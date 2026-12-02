@@ -3149,3 +3149,8 @@
   from { opacity: 0; transform: translateY(var(--space-1)); }
   to { opacity: 1; transform: none; }
 }
+
+/* Pulso das bolinhas: o mesmo da Lista de pilares do DS Dani Moscatelli (um halo que cresce por fora e se apaga). Usado
+   pelo Stepper na etapa que precisa de atenção, com --ds-pilares-halo (largura) e --ds-pilares-pulso (cor) definidos no
+   próprio elemento. Só roda sem "menos movimento" (variante motion-safe de quem usa). */
+@keyframes ds-pilares-pulso { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 var(--ds-pilares-halo) var(--ds-pilares-pulso); } }

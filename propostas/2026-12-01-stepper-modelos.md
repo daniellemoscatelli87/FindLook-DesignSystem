@@ -63,3 +63,15 @@ Contraste medido (texto e sinais sobre o próprio fundo): de 4,55:1 a 9,21:1 nos
 
 ## Rodada 5 (2026-12-02)
 Selos do stepper de números (check verde e "!" vermelho) no canto inferior direito do círculo, fora do número. Borda tracejada da atenção no stepper de ícones confirmada.
+
+## Rodada 6 (2026-12-02)
+| Estado | Com ícones | Com números | Barra |
+|---|---|---|---|
+| Próxima | Contorno cinza, ícone cinza | Contorno cinza, número cinza | Cinza |
+| Atual | Vermelho cheio, ícone branco | Vermelho cheio, número branco, sublinhado | Rosa claro (--primary-muted), sem contorno |
+| Feita | Verde clarinho, check no lugar do ícone | Verde clarinho, check no lugar do número | Verde claro (--success a 40%) |
+| Precisa de atenção | Rosa claro, tracejado vermelho, "!" no lugar do ícone, pulsando | Rosa claro, tracejado vermelho, "!" no lugar do número, pulsando | Vermelho (--error) com o sinal de alerta no meio, pulsando |
+
+- Abas numeradas: legenda "Etapa N" (text-caption, o menor tamanho do DS) embaixo do nome; os selos saíram.
+- Pulso: a animação `ds-pilares-pulso` da Lista de pilares (as bolinhas da seção do Programa Projeto Piloto), 2,8 s, no vermelho de erro (22%), halo de 6 px; parada com "menos movimento". No FindLook, a mesma animação foi acrescentada ao `theme.css`.
+- Barra conforme a imagem de referência, sem a frase embaixo (o estado continua para leitores de tela).

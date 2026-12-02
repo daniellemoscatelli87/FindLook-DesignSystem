@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): check e “!” no lugar do número, com pulso"),
+    desc: pt("Sem selos: check ou “!” no lugar do número, “Etapa N” embaixo do nome, o pulso das bolinhas na etapa com problema e a barra nova."),
+    detalhes: pt('Rodada 6 (02/12/2026), pedido da dona do produto: "Vamos tirar os badges do stepper de números e substituir o número pelo ícone check no caso de etapas já concluídas com sucesso e a exclamação no caso de etapas que tiveram algum problema. Também vamos incluir o Etapa 1, Etapa 2... em fonte bem pequena abaixo do nome da etapa. [...] uma animação na etapa com problema: [...] igual ao que tem nas bolinhas do componente da seção programa projeto piloto." Feito: sem selos; check no lugar do número (feita) e "!" no lugar do número (atenção); legenda "Etapa N" em text-caption embaixo do nome nas abas; pulso da etapa com problema reaproveita a animação ds-pilares-pulso da Lista de pilares (bolinhas do Projeto Piloto), 2,8 s, no vermelho de erro, parada com "menos movimento" (no FindLook, a mesma animação foi acrescentada ao theme.css). Barra de progresso conforme a imagem de referência: verde claro (passou), parte vermelha com o sinal de alerta no meio, pulsando (erro), rosa claro sem contorno (ativa), cinza (ainda vem); sem a frase embaixo.'),
+    page: "stepper", anchor: "stepper-estados",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Etapas (Stepper): selos no canto inferior direito"),
     desc: pt("No stepper de números, os selos de check e de “!” ficam no canto inferior direito do círculo, sem cobrir o número."),
     detalhes: pt('Rodada 5 (02/12/2026), resposta da dona do produto: "eu prefiro o badge no canto inferior direito do círculo". No stepper de números, os selos (check verde e "!" vermelho) passaram do canto superior para o canto inferior direito do círculo, deslocados para fora do número (não o cobrem). Borda tracejada no stepper de ícones confirmada. Contraste dos selos sem mudança: 4,55:1 a 9,21:1.'),
