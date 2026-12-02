@@ -15478,7 +15478,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 916,
+          "linha": 924,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -15494,7 +15494,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 942,
+          "linha": 950,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -15509,7 +15509,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 961,
+          "linha": 969,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -15522,7 +15522,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 981,
+          "linha": 989,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -15533,7 +15533,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1029,
+          "linha": 1037,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -15551,7 +15551,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1077,
+          "linha": 1085,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",

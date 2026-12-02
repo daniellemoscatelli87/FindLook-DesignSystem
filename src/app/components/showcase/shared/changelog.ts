@@ -25,6 +25,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Conteúdo recolhível: sem \"Mostrar mais\" quando tudo cabe"),
+    desc: pt("O ConteudoRecolhivel mede de novo quando a entrada animada do conteúdo termina: o botão não aparece mais sem nada escondido."),
+    page: "cards", anchor: "card-mostrar-mais",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Card de convite: ação de contorno rosa"),
     desc: pt("O PartnerCard ganha cta.variante \"contorno-rosa\" (borda e texto na cor da marca) e cta.desabilitado, com quando usar o rosa ou o cinza."),
     detalhes: pt("Pedido da dona do produto: \"Crie um botão de contorno rosa associado ao uso desse modelo de card e leve isso para a documentação desse card.\" contorno-rosa: borda e texto em --primary-text, fundo transparente, hover e toque em --primary-muted, foco com o anel do DS, desabilitado do DS; fica no PartnerCard (não é uma variante nova do Button, que continua com um só secundário cinza). Documentado em Cards › Card de convite ao parceiro: rosa, cinza e desabilitado, e quando usar cada um."),

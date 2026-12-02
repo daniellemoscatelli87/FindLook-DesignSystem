@@ -868,7 +868,15 @@ function ConteudoRecolhivel({
     const ro = new ResizeObserver(medir);
     ro.observe(el);
     ro.observe(dentro);
-    return () => ro.disconnect();
+    // Uma entrada animada (deslizar) passa da área só durante a animação: mede de novo quando ela termina, para o
+    // "Mostrar mais" não ficar à vista sem nada escondido.
+    dentro.addEventListener("animationend", medir);
+    dentro.addEventListener("transitionend", medir);
+    return () => {
+      ro.disconnect();
+      dentro.removeEventListener("animationend", medir);
+      dentro.removeEventListener("transitionend", medir);
+    };
   }, [aberto]);
 
   return (
