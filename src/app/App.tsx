@@ -192,7 +192,7 @@ const ptLabels: Record<string, string> = {
   "Result summary": "Resumo de resultado",
   "Chart components": "Componentes e props",
   "Chart accessibility": "Acessibilidade dos gráficos",
-  "Overlays": "Sobreposições (overlays)",
+  "Overlays": "Sobreposições",
   "Breadcrumb": "Trilha de navegação (breadcrumb)",
   "Pagination": "Paginação",
   "Tooltips": "Dica de contexto (tooltip)",
@@ -202,7 +202,6 @@ const ptLabels: Record<string, string> = {
   "Accordion": "Sanfona (accordion)",
   "Feedback & Status": "Feedback e status",
   "Labels & Patterns": "Rótulos e padrões",
-  "Overlays & Navigation": "Overlays e navegação",
   "Avatar Circles": "Círculos de avatares",
   "Movimento: Step Indicator": "Movimento: indicador de etapas",
 };
@@ -414,7 +413,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "produto-loja-mapa", label: "Store card and map", sectionId: "produto" },
           { id: "produto-cadastro",  label: "Store registration", sectionId: "produto" },
           { id: "produto-vitrine",   label: "Vitrine da loja",    sectionId: "produto" },
-          { id: "produto-abertura-desempenho", label: "Abertura de página de desempenho", sectionId: "produto" },
           { id: "produto-termometro", label: "Thermometer, seal and report", sectionId: "produto" },
         ],
       },
@@ -431,6 +429,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "botao-dividido", label: "Botão dividido",      sectionId: "buttons" },
           { id: "seletor-periodo", label: "Seletor de período",  sectionId: "buttons" },
           { id: "botao-quebra", label: "Texto do botão: uma linha", sectionId: "buttons" },
+          { id: "mais-acoes",   label: "More actions",              sectionId: "buttons" },
           { id: "linha-interruptor", label: "Linha com interruptor", sectionId: "buttons" },
           { id: "grade-semanal",     label: "Grade semanal",         sectionId: "buttons" },
           { id: "selecao-em-grupos", label: "Seleção em grupos",     sectionId: "buttons" },
@@ -556,7 +555,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
           { id: "botao-de-acoes",   label: "Actions button", sectionId: "overlays" },
-          { id: "mais-acoes",       label: "More actions", sectionId: "overlays" },
           { id: "dialogs",          label: "Dialogs",    sectionId: "overlays" },
           { id: "accordion",        label: "Accordion",  sectionId: "overlays" },
           { id: "overlays-tokens",  label: "Tokens",     sectionId: "overlays" },
@@ -565,20 +563,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       },
       { id: "cabecalhos-e-menus", label: "Cabeçalhos e menus", icon: PanelTop,
         items: [
-          { id: "cabecalhos-site",        label: "Site (landing pages)",       sectionId: "cabecalhos-e-menus" },
-          { id: "site-cabecalho",         label: "Cabeçalho do site",          sectionId: "cabecalhos-e-menus" },
-          { id: "header-demo",            label: "Modelos e rolagem",          sectionId: "cabecalhos-e-menus" },
-          { id: "header-mobile",          label: "Menus no celular",           sectionId: "cabecalhos-e-menus" },
-          { id: "header-logo-celular",    label: "Logo no celular",            sectionId: "cabecalhos-e-menus" },
-          { id: "cabecalho-sem-itens",    label: "Cabeçalho sem itens",        sectionId: "cabecalhos-e-menus" },
-          { id: "nav-menu-ancoras",       label: "Menu de âncoras",            sectionId: "cabecalhos-e-menus" },
-          { id: "cabecalhos-area-logada", label: "Área logada (painéis)",      sectionId: "cabecalhos-e-menus" },
-          { id: "menu-painel",            label: "Menu lateral",               sectionId: "cabecalhos-e-menus" },
-          { id: "barra-superior",         label: "Barra superior",             sectionId: "cabecalhos-e-menus" },
-          { id: "menu-da-conta",          label: "Menu da conta",              sectionId: "cabecalhos-e-menus" },
-          { id: "cabecalho-pagina",       label: "Cabeçalho da página",        sectionId: "cabecalhos-e-menus" },
-          { id: "cabecalho-ajuste",       label: "Ajuste à largura",           sectionId: "cabecalhos-e-menus" },
-          { id: "cabecalho-pagina-cards", label: "Página com abas e cards",    sectionId: "cabecalhos-e-menus" },
+          { id: "cabecalhos-e-menus", label: "Tipos", sectionId: "cabecalhos-e-menus" },
         ],
       },
       { id: "sidepanel", label: "Painel lateral", icon: PanelRight,
@@ -650,6 +635,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "nav-hero-aba",      label: "Hero com a aba Saiba mais",        sectionId: "navegacao-landing" },
           { id: "nav-curva",         label: "Curva entre seções",               sectionId: "navegacao-landing" },
           { id: "nav-parallax",      label: "Parallax",                         sectionId: "navegacao-landing" },
+          { id: "nav-menu-ancoras",  label: "Menu de âncoras",                  sectionId: "navegacao-landing" },
           { id: "nav-progresso",     label: "Progresso de leitura",             sectionId: "navegacao-landing" },
           { id: "nav-secao-fixa",    label: "Seção fixa",                       sectionId: "navegacao-landing" },
           { id: "nav-surgir",        label: "Surgir ao rolar e voltar ao topo", sectionId: "navegacao-landing" },
@@ -772,7 +758,7 @@ const sectionLabels: Record<string, string> = {
   feedback:  "Feedback & Status",
   badges:    "Tags & labels",
   icons:     "Icons",
-  overlays:  "Overlays & Navigation",
+  overlays:  "Overlays",
   "cabecalhos-e-menus": "Cabeçalhos e menus",
   grid:      "Grid e espaçamento",
   sidepanel: "Painel lateral",
@@ -792,9 +778,14 @@ const sectionLabels: Record<string, string> = {
 
 /**
  * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. Os cabeçalhos e os
- * menus ficam todos em Cabeçalhos e menus (Site e Área logada), com as mesmas âncoras.
+ * menus ficam todos em Cabeçalhos e menus › Tipos (Sites e landing pages, Painel administrativo e Páginas temáticas),
+ * com as mesmas âncoras; a antiga abertura de página de desempenho (Padrões do produto) é o Cabeçalho com ilustração,
+ * em Páginas temáticas; "Mais ações" fica em Botões e o menu de âncoras, em Navegação de landing page.
  */
 function destinoAtual(pagina: string, ancora?: string): { pagina: string; ancora?: string } {
+  if (ancora === "produto-abertura-desempenho") return { pagina: "cabecalhos-e-menus", ancora: "cabecalho-com-ilustracao" };
+  if (ancora === "mais-acoes" && pagina !== "buttons") return { pagina: "buttons", ancora };
+  if (ancora === "nav-menu-ancoras" && pagina !== "navegacao-landing") return { pagina: "navegacao-landing", ancora };
   if (pagina === "header") return { pagina: "cabecalhos-e-menus", ancora: ancora ?? "cabecalhos-site" };
   if (pagina === "cabecalho-da-pagina") return { pagina: "cabecalhos-e-menus", ancora: ancora ?? "cabecalho-pagina" };
   if (pagina !== "cabecalhos-e-menus" && ancoraDeCabecalhosEMenus(ancora)) return { pagina: "cabecalhos-e-menus", ancora };

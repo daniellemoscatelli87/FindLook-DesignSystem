@@ -37,7 +37,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
-import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
 import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
@@ -366,12 +365,12 @@ function OverlaysShowcaseBase() {
         </SubSection>
       </section>
 
-      {/* ── Barra superior, menu do painel, menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Área logada ── */}
+      {/* ── Barra superior, menu do painel, menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo ── */}
       <VejaEm
         secao="cabecalhos-e-menus"
         ancora="cabecalhos-area-logada"
         titulo="Barra superior, menu do painel, menu da conta e cabeçalho da página"
-        texto="Ficam em Componentes › Cabeçalhos e menus, na parte Área logada (painéis)."
+        texto="Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo."
         rotuloBotao="Ver Cabeçalhos e menus"
       />
 
@@ -427,9 +426,6 @@ function OverlaysShowcaseBase() {
       </section>
 
       <SecaoBotaoDeAcoes marca="fl" />
-
-      {/* ── MAIS AÇÕES ── */}
-      <SecaoMaisAcoes marca="fl" />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">
@@ -787,7 +783,7 @@ export function SecaoPaginaComAbasECards() {
 }
 
 /**
- * Menu lateral e barra superior do painel (mostrados em Cabeçalhos e menus › Área logada). Exemplo com dados fictícios.
+ * Menu lateral e barra superior do painel (mostrados em Cabeçalhos e menus › Tipos › Painel administrativo). Exemplo com dados fictícios.
  */
 export function SecaoMenuEBarraDoPainel() {
   const [itemAtivo, setItemAtivo] = useState("pedidos");

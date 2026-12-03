@@ -60,12 +60,12 @@ const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "10,4:
 export function SiteShowcase() {
   return (
     <div className="space-y-16 pb-16">
-      {/* O cabeçalho do site e o menu do celular ficam em Cabeçalhos e menus › Site (landing pages). */}
+      {/* O cabeçalho do site e o menu do celular ficam em Cabeçalhos e menus › Tipos › Sites e landing pages. */}
       <VejaEm
         secao="cabecalhos-e-menus"
         ancora="site-cabecalho"
         titulo="Cabeçalho do site e menu do celular"
-        texto="Ficam em Componentes › Cabeçalhos e menus, na parte Site (landing pages)."
+        texto="Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Sites e landing pages."
         rotuloBotao="Ver Cabeçalhos e menus"
       />
 

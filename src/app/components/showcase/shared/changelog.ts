@@ -25,6 +25,30 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Sobreposições: um nome só"),
+    desc: pt("A seção Sobreposições tem o mesmo nome no menu lateral, no caminho do topo da página, na busca e no catálogo."),
+    detalhes: pt("Pedido da dona do produto (03/12/2026): o menu lateral dizia \"Sobreposições (overlays)\" e o caminho do topo da página dizia \"Overlays e navegação\", em inglês. O nome passa a ser \"Sobreposições\" nos dois, na busca, na página inicial e em \"Onde ver\" do catálogo. O conteúdo da página e o endereço da seção (overlays) não mudam, então os links antigos continuam funcionando."),
+    page: "overlays",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Ícones: nome numa linha, inteiro na dica"),
+    desc: pt("Na biblioteca de ícones, o nome fica numa linha só, cortado com reticências; o nome inteiro aparece na dica ao passar o mouse ou com o teclado."),
+    detalhes: pt("Pedido da dona do produto (03/12/2026): nomes longos (como FileChartColumnIncreasing) quebravam em duas linhas embaixo do ícone. Agora ficam numa linha, cortados com reticências, e o nome inteiro aparece na Dica do DS no mouse e no foco do teclado; o botão continua com o nome inteiro para leitores de tela. No toque, o botão copia o nome, como antes (a dica não abre no toque, para não atrapalhar a cópia)."),
+    page: "icons", anchor: "icon-library",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mais ações: seção própria em Botões"),
+    desc: pt("O botão Mais ações e a janela de ações ganham seção própria em Botões. O cabeçalho da página só aponta para lá."),
+    detalhes: pt("Pedido da dona do produto (03/12/2026): BotaoMaisAcoes e JanelaDeAcoes saem de Sobreposições e passam a ter seção em Botões › Mais ações, com o mesmo conteúdo. A documentação do cabeçalho da página só menciona o botão, com o atalho \"Ver Mais ações\" para Botões. O link antigo (overlays#mais-acoes) leva para a seção nova. Catálogo, busca e menu acompanham. A Trilha continua em Sobreposições."),
+    page: "buttons", anchor: "mais-acoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalhos e menus: Tipos, em três abas"),
+    desc: pt("A página vira Cabeçalhos e menus › Tipos, com as abas Sites e landing pages, Painel administrativo e Páginas temáticas."),
+    detalhes: pt("Pedidos da dona do produto (03/12/2026). Menu: Componentes › Cabeçalhos e menus › Tipos. Abas: \"Sites e landing pages\" (antes Site (landing pages)), \"Painel administrativo\" (antes Área logada (painéis)) e a nova \"Páginas temáticas\", que recebe o cabeçalho com ilustração e a página de exemplo dele (antes em Padrões do produto › Abertura de página de desempenho; o link antigo leva para a aba nova, e o aviso que apontava para Padrões do produto saiu da aba do painel). Os links antigos (cabecalhos-site, cabecalhos-area-logada, cabecalho-pagina e os demais do cabeçalho) continuam abrindo a aba certa. O menu de âncoras volta para Navegação de landing page, como antes, e sai da aba Sites e landing pages. Cabeçalho da página: quando fica estreito demais numa tela de computador (1280 px ou mais), a barra do pé é a mesma do celular: na largura toda, com Mais ações redondo à esquerda e a ação principal crescendo até a borda direita; no tablet (768 a 1279 px), os botões continuam à direita. Passo 5 do ajuste à largura, tabelas de partes e de ações, Celular e tablet e Faça e Não faça acompanham. As miniaturas dos passos do ajuste à largura abrem ampliadas numa janela (Dialog do DS), no tamanho de verdade, com o botão Ampliar (lupa) e arrastar para os lados quando não cabe; fecha no X, no Esc ou tocando fora, e o foco volta para a miniatura."),
+    page: "cabecalhos-e-menus",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Botões: uma linha só, sempre"),
     desc: pt("Nenhum botão quebra o texto em duas linhas, em nenhuma tela: o texto do botão é curto e a explicação fica em volta dele."),
     detalhes: pt("Decisão da dona do produto (02/12/2026): “Pode mudar, nenhum botão quebra linha.” No Button, a prop quebra continua aceita por compatibilidade, mas “celular”, “sempre” e “nunca” dão o mesmo resultado: uma linha só (sem a altura automática de antes). Botões › Texto do botão: uma linha (antes Texto longo no botão) diz a regra: texto curto, explicação em volta do botão, sem diminuir a fonte. O aviso de conteúdo em outra página (VejaEm) usa o Button do DS, secundário, com rótulo curto (“Ver abertura”). Varredura de todas as páginas em 390, 768 e 1280 px: textos de botão encurtados nas demonstrações (Mostrar, Ligar, Resumo) e grades das microinterações que não cabiam no celular. Cabeçalho da página: as regras do destaque no título e da ação principal entram no faça; a tabela de acessibilidade volta a dizer <header>. No FindLook, os itens do menu que estavam em inglês passam ao português (Abertura de página de desempenho, Vitrine da loja, Card de insight, Comparação com referência)."),
@@ -46,7 +70,7 @@ export const changelog: ChangeEntry[] = [
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: com a trilha"),
     desc: pt("O cabeçalho com ilustração recebe a mesma trilha do cabeçalho da página: o caminho no computador e o voltar no celular."),
     detalhes: pt("Mesma correção (02/12/2026): as páginas do painel abertas com o CabecalhoComIlustracao não tinham trilha, e as de segundo nível usavam um botão \"Voltar\" feito à mão. CabecalhoComIlustracao ganha trilha (ItemDaTrilha[], a mesma Trilha do CabecalhoDaPagina: até 3 níveis no computador, \"voltar\" abaixo de 1280 px), componenteDeLink e textos (trilha, voltarPara, niveisAnteriores). Como o título pode ser um elemento (a marca, por exemplo), o último item da trilha é passado com o nome da página. 24 px entre a trilha e o título, como no CabecalhoDaPagina. Exemplo da Abertura de página de desempenho com a trilha e a regra na seção. Proposta em propostas/2026-12-02-cabecalho-com-ilustracao-trilha.md."),
-    page: "produto", anchor: "produto-abertura-desempenho",
+    page: "cabecalhos-e-menus", anchor: "cabecalho-com-ilustracao",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho da página: onde ficam filtros, abas e ações"),

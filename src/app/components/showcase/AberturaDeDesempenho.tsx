@@ -8,6 +8,9 @@ import { CardComCabecalho, CardDeInformacao, FaixaDeBeneficios, ItemDeAcao, Item
 import { BadgeDeFaixa } from "@/app/components/ui/termometro";
 import { Button } from "@/app/components/ui/button";
 import seloEstrela from "../../../imports/findlook/findstar-selo-3d.webp";
+import { useI18n } from "../../i18n";
+import { SectionHeader } from "./shared/SectionHeader";
+import { Callout } from "./shared/Guidance";
 
 /* Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada
    programa vêm do produto. */
@@ -83,5 +86,30 @@ export function AberturaDeDesempenho() {
         acao={<Button variant="outline" className="h-11 rounded-full border-primary/50 px-5 text-[var(--primary-text,var(--primary))]">Ver critérios <ArrowRight aria-hidden /></Button>}
       />
     </div>
+  );
+}
+
+/**
+ * Cabeçalho com ilustração (ui/cabecalho-com-ilustracao.tsx), em Cabeçalhos e menus › Tipos › Páginas temáticas: a
+ * abertura das páginas de desempenho, mostrada numa página de exemplo inteira (card de nota, lista de progresso,
+ * checklist de ações e faixa de benefícios).
+ */
+export function SecaoCabecalhoComIlustracao() {
+  const { t } = useI18n();
+  return (
+    <section id="cabecalho-com-ilustracao" className="scroll-mt-32 space-y-6">
+      <SectionHeader
+        title={t("Header with illustration", "Cabeçalho com ilustração")}
+        description={t(
+          "The opening of a performance page: large title, a supporting phrase, a short description and the illustration (animated star). Below, a whole example page: score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
+          "A abertura de uma página de desempenho: título grande, frase de apoio, descrição curta e a ilustração (estrela animada). Abaixo, uma página de exemplo inteira: card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
+        )}
+      />
+      <AberturaDeDesempenho />
+      <Callout title={t("Trail in the opening", "Trilha na abertura")}>{t(
+        "On an administrative page, the header with illustration takes the trail (trilha), the same as the page header: on the computer, the path to the page; on the tablet and the phone, “back” and the name of the page. The last item has the same name as the title. Nothing made by hand above the header.",
+        "Numa tela administrativa, o cabeçalho com ilustração recebe a trilha (trilha), a mesma do cabeçalho da página: no computador, o caminho até a página; no tablet e no celular, “voltar” e o nome da página. O último item tem o mesmo nome do título. Nada feito à mão acima do cabeçalho.",
+      )}</Callout>
+    </section>
   );
 }

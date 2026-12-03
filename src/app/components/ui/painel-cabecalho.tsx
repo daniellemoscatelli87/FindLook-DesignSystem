@@ -46,8 +46,9 @@ import {
  * a trilha vira "voltar" (seta para a página de cima e o nome da página atual; numa página sem página de cima, só o
  * nome da página atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para
  * uma barra flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No celular (tela
- * abaixo de 768 px), a barra ocupa a largura toda: o botão redondo à esquerda e a pílula crescendo até a borda direita;
- * no tablet e no computador (a partir de 768 px), os dois à direita.
+ * abaixo de 768 px) e numa tela de computador (a partir de 1280 px, quando o cabeçalho fica estreito demais), a barra
+ * ocupa a largura toda: o botão redondo à esquerda e a pílula crescendo até a borda direita; no tablet (768 a 1279 px
+ * de tela), os dois à direita.
  * A barra respeita a área segura do aparelho e reserva espaço no fim da rolagem, para não cobrir o conteúdo.
  *
  * A barra é desenhada no fim do <body> (portal); dentro de um elemento marcado com data-destino-da-barra (moldura de
@@ -237,8 +238,9 @@ function CabecalhoDaPagina({
   }, []);
   const mostrarBarra = naBarra && compacto && !!destino;
 
-  // Desenho da barra pela largura da tela: abaixo de 768 px, celular (largura toda); a partir de 768 px, tablet e
-  // computador (botões à direita). Numa moldura que imita um aparelho, data-destino-da-barra="celular" ou "tablet" fixa.
+  // Desenho da barra pela largura da tela: no tablet (768 a 1279 px), os botões à direita; no celular (abaixo de 768 px)
+  // e no computador (a partir de 1280 px, onde a barra só aparece quando o cabeçalho fica estreito demais), a barra do
+  // celular, na largura toda. Numa moldura que imita um aparelho, data-destino-da-barra="celular" ou "tablet" fixa.
   const [larguraDaBarra, setLarguraDaBarra] = React.useState<number | null>(null);
   useLayoutSeguro(() => {
     if (!mostrarBarra) return;
@@ -248,7 +250,7 @@ function CabecalhoDaPagina({
     return () => window.removeEventListener("resize", medir);
   }, [mostrarBarra]);
   const aparelho = destino?.dataset.destinoDaBarra;
-  const barraDeCelular = aparelho === "celular" || (aparelho !== "tablet" && (larguraDaBarra ?? 0) < 768);
+  const barraDeCelular = aparelho === "celular" || (aparelho !== "tablet" && ((larguraDaBarra ?? 0) < 768 || (larguraDaBarra ?? 0) >= 1280));
   const barraEstreita = aparelho === "celular" || (aparelho !== "tablet" && (larguraDaBarra ?? 0) < 640);
 
   // Espaço no fim da rolagem: a barra (48 px), a distância da base (16 px ou a área segura) e 24 px de folga.
@@ -390,7 +392,7 @@ function CabecalhoDaPagina({
 
       {abas && <div data-slot="abas-da-pagina-lugar" className="mt-6">{abas}</div>}
 
-      {/* Barra flutuante do celular e do tablet. */}
+      {/* Barra flutuante do desenho compacto (celular, tablet e computador com o cabeçalho estreito demais). */}
       {mostrarBarra && destino && createPortal(
         <div
           role="group"
@@ -402,9 +404,9 @@ function CabecalhoDaPagina({
             barraEstreita
               ? "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
               : "pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))]",
-            // Celular (até 767 px de largura): a barra ocupa a largura toda; o botão redondo fica à esquerda e a pílula
-            // cresce até a borda direita. Uma faixa do fundo da página sobe por trás dos botões, para eles lerem bem sobre o
-            // conteúdo. Tablet: os dois botões à direita.
+            // Celular (até 767 px de largura) e computador (a partir de 1280 px, com o cabeçalho estreito demais): a barra
+            // ocupa a largura toda; o botão redondo fica à esquerda e a pílula cresce até a borda direita. Uma faixa do
+            // fundo da página sobe por trás dos botões, para eles lerem bem sobre o conteúdo. Tablet: os dois à direita.
             barraDeCelular
               ? "justify-start bg-gradient-to-t from-background via-background/85 to-transparent [&>[data-pilula]]:flex-1"
               : "justify-end",

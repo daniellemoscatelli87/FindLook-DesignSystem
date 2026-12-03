@@ -24,6 +24,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { DoDont } from "./shared/Guidance";
 import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigatoriaDemo";
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
+import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
@@ -733,6 +734,7 @@ export function FormShowcase() {
       {(
         <div className="mt-20 space-y-20">
         <SecaoBotaoQuebra />
+        <SecaoMaisAcoes marca="fl" />
         </div>
       )}
     </>

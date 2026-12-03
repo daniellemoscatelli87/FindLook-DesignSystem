@@ -25,7 +25,6 @@ import { ProgressoDeRequisitos } from "../ui/progresso-de-requisitos";
 import { FormularioDeRelato } from "../ui/formulario-de-relato";
 import { CardIndicador } from "../ui/painel-dados";
 import { Gauge } from "lucide-react";
-import { AberturaDeDesempenho } from "./AberturaDeDesempenho";
 
 /* Termômetro de exemplo (fictício): faixas genéricas, só para demonstrar o componente. */
 const FAIXAS_EXEMPLO: FaixaDoTermometro[] = [
@@ -315,22 +314,6 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
       </section>
 
 
-
-      {/* ── Abertura de página de desempenho ── */}
-      <section id="produto-abertura-desempenho" className="scroll-mt-32 space-y-6">
-        <SectionHeader
-          title={t("Performance page opening", "Abertura de página de desempenho")}
-          description={t(
-            "Header with illustration (animated star), score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
-            "Cabeçalho com ilustração (estrela animada), card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
-          )}
-        />
-        <AberturaDeDesempenho />
-        <Callout title={t("Trail in the opening", "Trilha na abertura")}>{t(
-          "On an administrative page, the header with illustration takes the trail (trilha), the same as the page header: on the computer, the path to the page; on the tablet and the phone, “back” and the name of the page. The last item has the same name as the title. Nothing made by hand above the header.",
-          "Numa tela administrativa, o cabeçalho com ilustração recebe a trilha (trilha), a mesma do cabeçalho da página: no computador, o caminho até a página; no tablet e no celular, “voltar” e o nome da página. O último item tem o mesmo nome do título. Nada feito à mão acima do cabeçalho.",
-        )}</Callout>
-      </section>
 
       {/* ── Termômetro, selo de reconhecimento e relato ── */}
       <section id="produto-termometro" className="scroll-mt-32 space-y-10">

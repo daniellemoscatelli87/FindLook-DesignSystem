@@ -20,7 +20,7 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
   const [largura, setLargura] = useState<"celular" | "maior">("celular");
   const celular = largura === "celular";
   return (
-    <div id="header-logo-celular" className="mt-8 scroll-mt-32">
+    <section id="header-logo-celular" className="mt-8 scroll-mt-32">
       <h3 className="font-[family-name:var(--font-display)] text-body font-semibold tracking-[-0.01em] text-foreground mb-1">
         {t("Logo on phones", "Logo no celular")}
       </h3>
@@ -74,6 +74,6 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
           ]}
         />
       </div>
-    </div>
+    </section>
   );
 }

@@ -686,6 +686,33 @@ function resolverNome(arquivo, nome) {
 }
 const ehDoDS = (arquivo) => (nome) => resolverNome(arquivo, nome)?.tipo === "ui";
 
+// Seções feitas num arquivo e mostradas por outra página: um componente local exportado que o próprio arquivo não mostra
+// e que outros arquivos mostram (todos na mesma página) pertence à página que o mostra. Ex.: a página Cabeçalhos e menus
+// monta seções que ficam em outros arquivos (barra superior, menu lateral), sem um item do menu para cada uma.
+const paginaDeQuemMostra = {}; // "arquivo#Nome" -> Set de páginas
+const mostradoNoProprioArquivo = new Set();
+for (const [arquivo, f] of Object.entries(fontes)) {
+  for (const t of tagsDeComponente(f.mascarado)) {
+    const r = resolverNome(arquivo, t.nome);
+    if (!r || r.tipo !== "local") continue;
+    const l = locais[r.chave];
+    if (!l?.exportado) continue;
+    if (l.arquivo === arquivo) {
+      if (t.pos < l.inicio || t.pos >= l.fim) mostradoNoProprioArquivo.add(r.chave);
+      continue;
+    }
+    const pg = (paginasDoArquivo[arquivo] || [])[0]?.pagina;
+    if (pg) (paginaDeQuemMostra[r.chave] ??= new Set()).add(pg);
+  }
+}
+function paginaDoLocal(l) {
+  if (!l) return null;
+  const chave = `${l.arquivo}#${l.nome}`;
+  const quem = paginaDeQuemMostra[chave];
+  if (!quem || quem.size !== 1 || mostradoNoProprioArquivo.has(chave)) return null;
+  return [...quem][0];
+}
+
 // Âncoras: <section id="x">, componentes da documentação com id="x" (PageSection, Parte...) e itens do menu.
 const ancoras = []; // { id, arquivo, pagina, titulo, inicio, fim, linha }
 for (const [arquivo, f] of Object.entries(fontes)) {
@@ -727,7 +754,9 @@ for (const [arquivo, f] of Object.entries(fontes)) {
     let titulo = itemDoMenu[a.id]?.rotulo || textoPt(atributo(a.tag, "title")) || textoPt(atributo(a.tag, "titulo"));
     let tituloEn = itemDoMenu[a.id] ? null : textoEn(atributo(a.tag, "title")) || textoEn(atributo(a.tag, "titulo"));
     if (!titulo) {
-      const sh = inicioDoCorpo.match(/<(SectionHeader|TemplateLabel|PageHeader|Titulo\w*)\s[\s\S]*?(\/>|>)/);
+      // Título num componente da documentação: SectionHeader e afins em qualquer ponto do começo; SubSection e Cabecalho só
+      // quando abrem a seção (logo depois da tag), para não tomar o título de uma parte de dentro.
+      const sh = inicioDoCorpo.match(/<(SectionHeader|TemplateLabel|PageHeader|Titulo\w*)\s[\s\S]*?(\/>|>)/) || inicioDoCorpo.match(/^\s*<(SubSection|Cabecalho)\s[\s\S]*?(\/>|>)/);
       if (sh) {
         titulo = textoPt(atributo(sh[0], "title")) || textoPt(atributo(sh[0], "label")) || textoPt(atributo(sh[0], "titulo"));
         tituloEn = textoEn(atributo(sh[0], "title")) || textoEn(atributo(sh[0], "label")) || textoEn(atributo(sh[0], "titulo"));
@@ -738,7 +767,7 @@ for (const [arquivo, f] of Object.entries(fontes)) {
       if (h) { titulo = h[1].trim(); const he = inicioDoCorpo.match(/<h[234][^>]*>\s*\{\s*t\(\s*"([^"]*)"\s*,/); tituloEn = he ? he[1].trim() : null; }
     }
     // Página: menu; senão a parte do arquivo (FeedbackShowcase parte="rotulos"); senão a página do arquivo.
-    let pagina = itemDoMenu[a.id]?.pagina || null;
+    let pagina = itemDoMenu[a.id]?.pagina || paginaDoLocal(dono) || null;
     if (!pagina) {
       const opcoes = paginasDoArquivo[arquivo] || [];
       if (opcoes.length > 1) {

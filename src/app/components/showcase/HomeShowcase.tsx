@@ -44,7 +44,7 @@ const explore: { label: string; items: CardItem[] }[] = [
       { icon: Wind, title: "Motion", desc: "Presets, easing, física de spring e tokens de movimento.", target: { page: "motion" } },
       { icon: Component, title: "Componentes", desc: "Botões, cards, exibição de dados, feedback, rótulos, ícones e overlays.", target: { page: "buttons" } },
       { icon: AppWindow, title: "Componentes do produto", desc: "Moldura do site (com card de depoimento, links de redes sociais e pílulas de destaque), campos, chips e estados, quadro, conversa, tabela adaptável e demonstrações animadas.", target: { page: "site" } },
-      { icon: PanelTop, title: "Cabeçalhos e menus", desc: "Site (landing pages): cabeçalho do site, menu do celular e menu de âncoras. Área logada (painéis): barra superior, menu lateral, menu da conta e cabeçalho da página.", target: { page: "cabecalhos-e-menus" } },
+      { icon: PanelTop, title: "Cabeçalhos e menus", desc: "Tipos de cabeçalho e menu, em três abas. Sites e landing pages: cabeçalho do site e menu do celular. Painel administrativo: barra superior, menu lateral, menu da conta e cabeçalho da página. Páginas temáticas: cabeçalho com ilustração.", target: { page: "cabecalhos-e-menus" } },
       { icon: Mouse, title: "Navegação de landing page", desc: "Hero com a aba Saiba mais, curvas, parallax, barra de leitura e seção fixa.", target: { page: "navegacao-landing" } },
       { icon: LayoutTemplate, title: "Templates", desc: "Dashboard, autenticação, configurações, lista e landing page.", target: { page: "templates" } },
     ],
