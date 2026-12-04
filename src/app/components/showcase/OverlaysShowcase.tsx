@@ -161,7 +161,7 @@ const partesDoMenu = [
   { nome: "Troca de loja", texto: "No topo, a loja atual (SeletorDeLoja), com o selo de verificada. Quem cuida de mais de uma loja troca por aqui." },
   { nome: "Páginas do dia a dia", texto: "O primeiro grupo (GrupoDoMenu), sem título: as páginas mais usadas. A página aberta fica no rosa de selecionado; o hover é cinza." },
   { nome: "Contador", texto: "Ao lado de um item, o número de novidades daquela página (por exemplo, pedidos novos), também dito para leitores de tela." },
-  { nome: "Grupos por assunto", texto: "Os outros grupos têm título curto (\"Minha loja\") e juntam as páginas do mesmo assunto." },
+  { nome: "Grupos por assunto", texto: "Os outros grupos têm título curto (\"Minha empresa\") e juntam as páginas do mesmo assunto." },
   { nome: "Plano no rodapé", texto: "No fim do menu, o plano atual e o preço (CardDePlano compacto), com o link para gerenciar o plano." },
 ];
 
@@ -172,7 +172,7 @@ const itensDoMenu = [
   { id: "relatorios", rotulo: "Relatórios", icone: <ChartColumn /> },
 ];
 const itensDaLoja = [
-  { id: "perfil", rotulo: "Perfil da loja", icone: <Store /> },
+  { id: "perfil", rotulo: "Perfil da empresa", icone: <Store /> },
   { id: "equipe", rotulo: "Equipe", icone: <Users /> },
 ];
 
@@ -198,7 +198,7 @@ function ExemploMenuRecolhivel() {
               <TopoDoMenu />
               <NavDoMenu aria-label="Menu do painel (exemplo recolhível)">
                 <GrupoDoMenu>{itensDoMenu.map(item)}</GrupoDoMenu>
-                <GrupoDoMenu expansivel padraoAberto titulo="Minha loja" icone={<Store />} className="mt-1">{itensDaLoja.map(item)}</GrupoDoMenu>
+                <GrupoDoMenu expansivel padraoAberto titulo="Minha empresa" icone={<Store />} className="mt-1">{itensDaLoja.map(item)}</GrupoDoMenu>
               </NavDoMenu>
             </div>
           </MenuLateral>
@@ -242,19 +242,19 @@ function ExemploOpcaoA() {
   return (
     <div className="space-y-3">
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações da loja" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
+      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
         nivel={3}
-        titulo="Configurações da loja"
-        descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
-        abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil da loja" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
+        titulo="Configurações"
+        descricao="Essas informações aparecem no seu perfil público."
+        abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
       />
       <div id="exemplo-opcao-a-painel" role="tabpanel" aria-labelledby={`exemplo-opcao-a-aba-${aba}`} className="space-y-4">
         {aba === "notificacoes" ? (
           <>
-            <CardComCabecalho nivel={4} icone={<Bell />} titulo="O que avisar" descricao="Escolha quais movimentos da sua vitrine geram aviso.">
+            <CardComCabecalho nivel={4} icone={<Bell />} titulo="O que avisar" descricao="Escolha quais movimentos da sua conta geram aviso.">
               <div className="divide-y divide-border">
-                {linha("reservas", "Pedido de reserva", "Quando alguém pede para a loja separar uma peça.")}
-                {linha("buscas", "Busca compatível", "Quando alguém da região procura uma peça parecida.")}
+                {linha("reservas", "Pedido de reserva", "Quando alguém pede para separar um item.")}
+                {linha("buscas", "Busca compatível", "Quando alguém da região procura um item parecido.")}
               </div>
             </CardComCabecalho>
             <CardComCabecalho nivel={4} icone={<Send />} titulo="Onde avisar" descricao="Os avisos ficam sempre no painel; e-mail e WhatsApp são opcionais.">
@@ -265,7 +265,7 @@ function ExemploOpcaoA() {
             </CardComCabecalho>
           </>
         ) : (
-          <CardComCabecalho nivel={4} icone={aba === "perfil" ? <Store /> : <UserRound />} titulo={aba === "perfil" ? "Identidade da loja" : "Sua conta"} descricao="Exemplo: troque de aba para ver o conteúdo mudar embaixo do cabeçalho." />
+          <CardComCabecalho nivel={4} icone={aba === "perfil" ? <Store /> : <UserRound />} titulo={aba === "perfil" ? "Identidade da empresa" : "Sua conta"} descricao="Exemplo: troque de aba para ver o conteúdo mudar embaixo do cabeçalho." />
         )}
       </div>
     </div>
@@ -808,7 +808,7 @@ export function SecaoMenuEBarraDoPainel() {
                         </ItemDoMenu>
                       ))}
                     </GrupoDoMenu>
-                    <GrupoDoMenu titulo="Minha loja">
+                    <GrupoDoMenu titulo="Minha empresa">
                       {itensDaLoja.map(item => (
                         <ItemDoMenu key={item.id} href="#" icone={item.icone} ativo={itemAtivo === item.id} onClick={e => { e.preventDefault(); setItemAtivo(item.id); }}>
                           {item.rotulo}
@@ -873,7 +873,7 @@ export function SecaoMenuEBarraDoPainel() {
                 <MenuDaConta nome="Ana Oliveira" papel="Proprietária" detalhe="Proprietária · Ateliê Aurora" classeDoGatilho="shrink-0" sideOffset={6}>
                   <ItemDaConta icone={<UserRound />}>Meu perfil</ItemDaConta>
                   <ItemDaConta icone={<Settings />}>Configurações da conta</ItemDaConta>
-                  <ItemDaConta icone={<ArrowLeftRight />}>Trocar de loja</ItemDaConta>
+                  <ItemDaConta icone={<ArrowLeftRight />}>Trocar de empresa</ItemDaConta>
                   <SeparadorDaConta />
                   <ItemDaConta icone={<LogOut />}>Sair</ItemDaConta>
                 </MenuDaConta>

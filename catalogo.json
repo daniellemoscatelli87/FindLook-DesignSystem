@@ -8,10 +8,10 @@
     "arquivosDeComponentes": 173,
     "componentesExportados": 549,
     "templatesEPadroesSoEmDemonstracao": 110,
-    "secoesComMarcacaoAMao": 53,
+    "secoesComMarcacaoAMao": 54,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 348,
+    "ancoras": 351,
     "propostas": 75
   },
   "componentes": [
@@ -198,7 +198,7 @@
           "ancora": "header-models",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 740,
+          "linha": 739,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -210,7 +210,7 @@
           "ancora": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 749,
+          "linha": 748,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -222,7 +222,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 758,
+          "linha": 757,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -234,7 +234,7 @@
           "ancora": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 768,
+          "linha": 767,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AcoesDoCard"
@@ -663,7 +663,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 758,
+          "linha": 757,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -2531,7 +2531,19 @@
           "ancora": "cabecalho-com-ilustracao",
           "titulo": "Cabeçalho com ilustração",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 109,
+          "linha": 168,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2668,7 +2680,7 @@
         {
           "nome": "CabecalhoComIlustracao",
           "tipo": "componente",
-          "linha": 20,
+          "linha": 21,
           "descricao": "",
           "props": [
             "titulo",
@@ -2677,6 +2689,7 @@
             "ilustracao",
             "abas",
             "trilha",
+            "modoDaTrilha",
             "componenteDeLink",
             "textos",
             "nivel",
@@ -2695,7 +2708,19 @@
           "ancora": "cabecalho-com-ilustracao",
           "titulo": "Cabeçalho com ilustração",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 109,
+          "linha": 168,
+          "uso": "direto",
+          "exports": [
+            "CabecalhoComIlustracao"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoComIlustracao"
@@ -6861,6 +6886,23 @@
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Dialog",
+            "DialogTrigger",
+            "DialogContent",
+            "DialogHeader",
+            "DialogTitle",
+            "DialogDescription"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
@@ -9092,7 +9134,7 @@
           "ancora": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 749,
+          "linha": 748,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9845,10 +9887,22 @@
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao",
+          "titulo": "Cabeçalho com ilustração",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 168,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 758,
+          "linha": 757,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9860,7 +9914,7 @@
           "ancora": "header-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 809,
+          "linha": 808,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12666,6 +12720,42 @@
       "variantes": {},
       "ondeVer": [
         {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao",
+          "titulo": "Cabeçalho com ilustração",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 168,
+          "uso": "direto",
+          "exports": [
+            "IlustracaoEstrela"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ilustracao",
+          "titulo": "A ilustração",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 257,
+          "uso": "direto",
+          "exports": [
+            "IlustracaoEstrela"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-props",
+          "titulo": "Propriedades",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 275,
+          "uso": "direto",
+          "exports": [
+            "IlustracaoEstrela"
+          ]
+        },
+        {
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-abertura-desempenho",
@@ -12681,10 +12771,10 @@
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 109,
+          "linha": 232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IlustracaoEstrela"
@@ -13483,6 +13573,19 @@
           "uso": "direto",
           "exports": [
             "NumeroDoPasso",
+            "PassoDaLista",
+            "ListaDePassos"
+          ]
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232,
+          "uso": "direto",
+          "exports": [
             "PassoDaLista",
             "ListaDePassos"
           ]
@@ -18091,7 +18194,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713,
+          "linha": 712,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Select",
@@ -19342,7 +19445,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713,
+          "linha": 712,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -20942,7 +21045,7 @@
           "ancora": "header-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 825,
+          "linha": 824,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22847,7 +22950,7 @@
       "nome": "AberturaDeDesempenho",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-      "linha": 35,
+      "linha": 39,
       "descricao": "Abertura de uma página de desempenho: página de exemplo inteira, com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto.",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -24147,7 +24250,7 @@
       "nome": "Segmentado",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 104,
+      "linha": 103,
       "descricao": "Controles da demonstração com os componentes do DS: até 3 opções, Controle segmentado; mais que isso, lista de seleção (Select), que cabe em qualquer largura. O interruptor é o Switch.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24158,7 +24261,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713
+          "linha": 712
         }
       ],
       "usaComponentes": [
@@ -24174,7 +24277,7 @@
       "nome": "Capa",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 151,
+      "linha": 150,
       "descricao": "Fundos por trás do header",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24185,7 +24288,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713
+          "linha": 712
         }
       ],
       "usaComponentes": [],
@@ -24195,7 +24298,7 @@
       "nome": "DemoHeader",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 175,
+      "linha": 174,
       "descricao": "Demonstração: janela com rolagem própria",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24206,7 +24309,7 @@
           "ancora": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713
+          "linha": 712
         }
       ],
       "usaComponentes": [],
@@ -24216,7 +24319,7 @@
       "nome": "CardOpcao",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-      "linha": 562,
+      "linha": 561,
       "descricao": "Cards de explicação, com atalho para a demonstração",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24227,7 +24330,7 @@
           "ancora": "header-models",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 740
+          "linha": 739
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24235,7 +24338,7 @@
           "ancora": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 749
+          "linha": 748
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24243,7 +24346,7 @@
           "ancora": "header-mobile",
           "titulo": "Menus no celular",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 758
+          "linha": 757
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24251,7 +24354,7 @@
           "ancora": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 768
+          "linha": 767
         }
       ],
       "usaComponentes": [
@@ -24404,6 +24507,14 @@
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232
+        },
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
@@ -24430,6 +24541,14 @@
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
       "onde": [
+        {
+          "pagina": "cabecalhos-e-menus",
+          "paginaRotulo": "Cabeçalhos e menus",
+          "ancora": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232
+        },
         {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
@@ -25389,6 +25508,19 @@
         "AccordionContent",
         "AccordionItem",
         "AccordionTrigger"
+      ]
+    },
+    {
+      "pagina": "cabecalhos-e-menus",
+      "paginaRotulo": "Cabeçalhos e menus",
+      "ancora": "cabecalho-com-ilustracao",
+      "titulo": "Cabeçalho com ilustração",
+      "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+      "linha": 168,
+      "elementosFeitosAMao": 3,
+      "usaComponentes": [
+        "CabecalhoComIlustracao",
+        "IlustracaoEstrela"
       ]
     },
     {
@@ -27117,7 +27249,7 @@
         "titulo": "Uso",
         "resumo": "Cabeçalho: uso",
         "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-        "linha": 809
+        "linha": 808
       }
     ],
     "outras": [
@@ -29332,62 +29464,83 @@
           "titulo": "Cabeçalho com ilustração",
           "tituloEn": "Header with illustration",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 109
+          "linha": 168
+        },
+        {
+          "id": "cabecalho-com-ilustracao-ajuste",
+          "titulo": "Como ele se ajusta à largura",
+          "tituloEn": "How it adjusts to the width",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 232
+        },
+        {
+          "id": "cabecalho-com-ilustracao-ilustracao",
+          "titulo": "A ilustração",
+          "tituloEn": "The illustration",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 257
+        },
+        {
+          "id": "cabecalho-com-ilustracao-props",
+          "titulo": "Propriedades",
+          "tituloEn": "Properties",
+          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+          "linha": 275
         },
         {
           "id": "header-demo",
           "titulo": "Modelos, rolagem e menus no celular",
           "tituloEn": "Models, scroll and phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 713
+          "linha": 712
         },
         {
           "id": "header-models",
           "titulo": "Modelos",
           "tituloEn": "Models",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 740
+          "linha": 739
         },
         {
           "id": "header-scroll",
           "titulo": "Comportamentos de rolagem",
           "tituloEn": "Scroll behaviours",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 749
+          "linha": 748
         },
         {
           "id": "header-mobile",
           "titulo": "Menus no celular",
           "tituloEn": "Phone menus",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 758
+          "linha": 757
         },
         {
           "id": "header-backgrounds",
           "titulo": "Fundos por trás do cabeçalho",
           "tituloEn": "Backgrounds behind the header",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 768
+          "linha": 767
         },
         {
           "id": "header-a11y",
           "titulo": "Checklist de acessibilidade",
           "tituloEn": "Accessibility checklist",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 785
+          "linha": 784
         },
         {
           "id": "header-usage",
           "titulo": "Uso",
           "tituloEn": "Usage",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 809
+          "linha": 808
         },
         {
           "id": "header-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
-          "linha": 825
+          "linha": 824
         },
         {
           "id": "cabecalho-pagina-cards",

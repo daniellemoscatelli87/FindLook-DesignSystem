@@ -21,10 +21,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 
 /* ─────────────────────────────────────────────────────────────
    Cabeçalho do site: modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
-   Modelo padrão: o mesmo do cabeçalho atual do site do estúdio Dani
-   Moscatelli (pílula clara flutuando no desktop, faixa grafite ao rolar
-   no celular, logo que vira ícone, some ao descer e volta ao subir,
-   menu do celular em folha inferior), com os links da landing "Para lojas".
+   Modelo padrão: pílula clara flutuando no desktop, faixa grafite ao
+   rolar no celular, logo que vira ícone, some ao descer e volta ao subir,
+   menu do celular em folha inferior. Os exemplos são fictícios.
    ───────────────────────────────────────────────────────────── */
 
 type L = { en: string; pt: string };
@@ -35,8 +34,8 @@ const MARCA = {
   logoSobreClaro,
   logoSobreEscuro,
   logoIcone,
-  endereco: "FindLook · Para lojas",
-  // Links, Entrar, ação e textos da landing "Para lojas" (Templates): são seções da mesma página
+  endereco: "exemplo.com.br",
+  // Links, Entrar, ação e textos de uma landing de exemplo: são seções da mesma página
   tipoLinks: "secoes" as "paginas" | "secoes",
   links: [
     { id: "como-funciona", rotulo: { en: "Como funciona", pt: "Como funciona" } },
@@ -46,15 +45,15 @@ const MARCA = {
   ] as { id: string; rotulo: L }[],
   atualInicial: null as string | null,
   entrar: { en: "Entrar", pt: "Entrar" } as L | null,
-  acao: { en: "Cadastrar minha loja", pt: "Cadastrar minha loja" } as L,
+  acao: { en: "Cadastrar empresa", pt: "Cadastrar empresa" } as L,
   acaoIcone: Store as React.ElementType,
   heroTitulo: {
-    en: "Sua loja encontrada por quem já procura o que você vende",
-    pt: "Sua loja encontrada por quem já procura o que você vende",
+    en: "Sua empresa encontrada por quem já procura o que você oferece",
+    pt: "Sua empresa encontrada por quem já procura o que você oferece",
   } as L,
   heroTexto: {
-    en: "Publique suas peças na FindLook e apareça para pessoas da região que buscam por foto ou descrição.",
-    pt: "Publique suas peças na FindLook e apareça para pessoas da região que buscam por foto ou descrição.",
+    en: "Mostre o que você oferece e apareça para pessoas da região que buscam por foto ou descrição.",
+    pt: "Mostre o que você oferece e apareça para pessoas da região que buscam por foto ou descrição.",
   } as L,
   foto: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=70&auto=format&fit=crop",
   // Itens do menu do painel da loja (protótipo em Templates); "Pedidos e reservas" encurtado para caber na barra

@@ -25,8 +25,8 @@ import { VejaEm } from "./shared/VejaEm";
 
 const itens: ItemDoCabecalho[] = [
   { id: "como-funciona", rotulo: "Como funciona", href: "#site-cabecalho" },
-  { id: "lojas-locais", rotulo: "Lojas locais", href: "#site-cabecalho" },
-  { id: "novas-e-usadas", rotulo: "Novas e usadas", href: "#site-cabecalho" },
+  { id: "recursos", rotulo: "Recursos", href: "#site-cabecalho" },
+  { id: "planos", rotulo: "Planos", href: "#site-cabecalho" },
   { id: "duvidas", rotulo: "Dúvidas", href: "#site-cabecalho" },
 ];
 
@@ -282,11 +282,11 @@ export function SecaoCabecalhoDoSite() {
                 inicioHref="#site-cabecalho"
                 transparenteNoTopo
                 telaLarga="xl"
-                acaoSecundaria={{ rotulo: "Sou Lojista", href: "#site-cabecalho", icone: <Store aria-hidden /> }}
+                acaoSecundaria={{ rotulo: "Para empresas", href: "#site-cabecalho", icone: <Store aria-hidden /> }}
                 acao={{ rotulo: "Entrar", href: "#site-cabecalho", icone: <LogIn aria-hidden /> }}
               />
               <div className="-mt-16 bg-gradient-to-b from-muted to-accent px-4 pb-16 pt-28 sm:px-8 xl:-mt-18">
-                <Heading level={3} size="section">Diga o que procura. A gente mostra **onde encontrar**.</Heading>
+                <Heading level={3} size="section">Encontre o que procura, **perto de você**.</Heading>
                 <p className="mt-3 max-w-xl text-body text-muted-foreground">Role esta área para ver o cabeçalho ganhar o fundo, trocar o logo pelo símbolo, sumir ao descer e voltar ao subir.</p>
               </div>
               <div className="space-y-4 px-4 py-10 sm:px-8">
@@ -298,7 +298,7 @@ export function SecaoCabecalhoDoSite() {
             head={["Prop", "O que faz"]}
             rows={[
               [<Mono>itens · atual</Mono>, "Itens do menu ({ id, rotulo, href }) e o id do atual, que fica no rosa do selecionado, com aria-current."],
-              [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). acaoSecundaria é a pílula de contorno (\"Sou Lojista\")."],
+              [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). acaoSecundaria é a pílula de contorno (\"Para empresas\")."],
               [<Mono>esconderAoRolar</Mono>, "Some ao descer e volta ao subir (padrão: sim). Também transparenteNoTopo e iconeAoRolar."],
               [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). telaLarga: lg (1024 px) ou xl (1280 px)."],
               [<Mono>superficie</Mono>, "\"escura\" nas páginas de fundo escuro (logo da versão sobre grafite)."],
@@ -307,7 +307,7 @@ export function SecaoCabecalhoDoSite() {
             ]}
           />
           <DoDont
-            dos={["Uma ação principal só (Entrar) e uma secundária (Sou Lojista).", "Itens curtos, de uma ou duas palavras.", "Na página com capa, use transparenteNoTopo e comece a capa por baixo do cabeçalho."]}
+            dos={["Uma ação principal só (Entrar) e uma secundária (Para empresas).", "Itens curtos, de uma ou duas palavras.", "Na página com capa, use transparenteNoTopo e comece a capa por baixo do cabeçalho."]}
             donts={["Mais de sete links no menu.", "Hover rosa nos links: o hover é cinza; o rosa é só do item atual.", "Montar o cabeçalho à mão no produto."]}
           />
         </section>

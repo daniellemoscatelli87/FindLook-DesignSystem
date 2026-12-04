@@ -14,7 +14,7 @@ import { DataTable, Mono } from "./Guidance";
 
 /*
  * Documentação do Cabeçalho da página (CabecalhoDaPagina e AbasDaPagina). O mesmo arquivo nos dois design systems;
- * marca escolhe os exemplos (estúdio ou FindLook). Os exemplos são fictícios.
+ * marca escolhe um dos dois conjuntos de exemplos. Os exemplos são fictícios e genéricos.
  */
 export type Marca = "dm" | "fl";
 type Tr = (en: string, pt: string) => string;
@@ -22,34 +22,34 @@ type Tr = (en: string, pt: string) => string;
 function useExemplo(marca: Marca, t: Tr) {
   if (marca === "fl") {
     return {
-      trilha: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças da loja" }],
-      trilhaCurta: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Peças da loja" }],
+      trilha: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Itens do catálogo" }],
+      trilhaCurta: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Itens do catálogo" }],
       pre: "Olá, Ana! 👋",
-      titulo: "Peças da loja",
-      descricao: "Todas as peças cadastradas na sua loja. Busque, filtre e abra uma peça para editar as fotos, o preço e a disponibilidade.",
-      principal: { rotulo: "Cadastrar peça", icone: <Plus /> },
+      titulo: "Itens do catálogo",
+      descricao: "Todos os itens cadastrados no catálogo. Busque, filtre e abra um item para editar as fotos, o preço e a disponibilidade.",
+      principal: { rotulo: "Cadastrar item", icone: <Plus /> },
       secundaria: { rotulo: "Exportar lista", icone: <Download /> },
       mais: [
         { rotulo: "Importar planilha", icone: <FileSpreadsheet /> },
-        { rotulo: "Arquivar esgotadas", icone: <Archive /> },
+        { rotulo: "Arquivar esgotados", icone: <Archive /> },
         { rotulo: "Excluir rascunhos", icone: <Trash2 />, destrutiva: true, confirmacao: { titulo: "Excluir os rascunhos?", descricao: "Os rascunhos somem da sua lista e não podem ser recuperados.", confirmar: "Excluir rascunhos" } },
       ] as AcaoDoMenuDaPagina[],
       abas: [
-        { valor: "todas", rotulo: "Todas" }, { valor: "publicadas", rotulo: "Publicadas" }, { valor: "rascunhos", rotulo: "Rascunhos" },
-        { valor: "reservadas", rotulo: "Reservadas" }, { valor: "esgotadas", rotulo: "Esgotadas" }, { valor: "arquivadas", rotulo: "Arquivadas" },
+        { valor: "todas", rotulo: "Todos" }, { valor: "publicadas", rotulo: "Publicados" }, { valor: "rascunhos", rotulo: "Rascunhos" },
+        { valor: "reservadas", rotulo: "Reservados" }, { valor: "esgotadas", rotulo: "Esgotados" }, { valor: "arquivadas", rotulo: "Arquivados" },
       ],
-      longo: "Como a sua loja aparece para quem procura peças parecidas com as suas na **região**",
+      longo: "Como o seu catálogo aparece para quem procura itens parecidos com os seus na **região**",
       modulo: "Central de inteligência",
       trilhaLonga: [{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Coleções", onClick: () => {} }, { rotulo: "Outono e inverno", onClick: () => {} }, { rotulo: "Vestidos de festa", onClick: () => {} }, { rotulo: "Vestido" }],
       tituloLongo: "Vestido midi de linho",
     };
   }
   return {
-    trilha: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner network", "Rede de parceiros"), onClick: () => {} }, { rotulo: t("Partner applications", "Candidaturas de parceiros") }],
-    trilhaCurta: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Partner applications", "Candidaturas de parceiros") }],
+    trilha: [{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Community", "Comunidade"), onClick: () => {} }, { rotulo: t("Applications received", "Inscrições recebidas") }],
+    trilhaCurta: [{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Applications received", "Inscrições recebidas") }],
     pre: t("Hello, Ana! 👋", "Olá, Ana! 👋"),
-    titulo: t("Partner **applications**", "Candidaturas de **parceiros**"),
-    descricao: t("Everyone who applied to the Partner network. Search, filter and open an application to review the profile and answer.", "Todas as pessoas que se candidataram à Rede de parceiros. Busque, filtre e abra uma candidatura para ver o perfil e responder."),
+    titulo: t("Applications **received**", "Inscrições **recebidas**"),
+    descricao: t("Everyone who applied. Search, filter and open an application to review the profile and answer.", "Todas as pessoas que se inscreveram. Busque, filtre e abra uma inscrição para ver o perfil e responder."),
     principal: { rotulo: t("New announcement", "Novo comunicado"), icone: <Send /> },
     secundaria: { rotulo: t("Export", "Exportar"), icone: <Download /> },
     mais: [
@@ -63,7 +63,7 @@ function useExemplo(marca: Marca, t: Tr) {
     ],
     longo: t("How the people who answered the research describe their experience at the **reception**", "Como as pessoas que responderam à pesquisa descrevem a experiência na **recepção**"),
     modulo: t("Market intelligence", "Central de inteligência"),
-    trilhaLonga: [{ rotulo: t("Restricted area", "Área restrita"), onClick: () => {} }, { rotulo: t("Surveys", "Pesquisas"), onClick: () => {} }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: () => {} }, { rotulo: t("Reception interviews", "Entrevistas da recepção"), onClick: () => {} }, { rotulo: "" }],
+    trilhaLonga: [{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Surveys", "Pesquisas"), onClick: () => {} }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: () => {} }, { rotulo: t("Reception interviews", "Entrevistas da recepção"), onClick: () => {} }, { rotulo: "" }],
     tituloLongo: t("Interview 12", "Entrevista 12"),
   };
 }
@@ -202,7 +202,7 @@ function MolduraAjustavel({ children }: { children: React.ReactNode }) {
  * cantos arredondados, borda e sombra difusa, e reage ao toque. O botão continua para o teclado e o leitor de tela
  * (aparece ao receber o foco).
  */
-function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }: { largura: number; children: React.ReactNode; rotulo: string; passo: number; titulo: string }) {
+export function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }: { largura: number; children: React.ReactNode; rotulo: string; passo: number; titulo: string }) {
   const { t } = useI18n();
   const fora = useRef<HTMLDivElement>(null);
   const dentro = useRef<HTMLDivElement>(null);
@@ -394,30 +394,30 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       api={`import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
 
 <CabecalhoDaPagina
-  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Peças da loja" }]}   // a última é a página atual (mostra o título)
+  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Itens do catálogo" }]}   // a última é a página atual (mostra o título)
   preTitulo="Olá, Ana! 👋"                                                // opcional, na cor da marca
-  titulo="Peças da **loja**"                                              // o único obrigatório; ** ** = destaque
-  descricao="Todas as peças cadastradas na sua loja."
-  acaoPrincipal={{ rotulo: "Cadastrar peça", icone: <Plus />, href: "/painel/pecas/nova" }}
+  titulo="Itens do **catálogo**"                                          // o único obrigatório; ** ** = destaque
+  descricao="Todos os itens cadastrados no catálogo."
+  acaoPrincipal={{ rotulo: "Cadastrar item", icone: <Plus />, href: "/painel/itens/novo" }}
   acaoSecundaria={{ rotulo: "Exportar lista", icone: <Download />, onClick: exportar }}
   maisAcoes={[
     { rotulo: "Importar planilha", icone: <FileSpreadsheet />, onSelect: importar },
     { rotulo: "Excluir rascunhos", icone: <Trash2 />, destrutiva: true, onSelect: excluir,
       confirmacao: { titulo: "Excluir os rascunhos?", descricao: "Não dá para desfazer.", confirmar: "Excluir" } },
   ]}
-  abas={<AbasDaPagina idBase="pecas" abas={abas} valor={aba} onChange={setAba} />}
+  abas={<AbasDaPagina idBase="itens" abas={abas} valor={aba} onChange={setAba} />}
   componenteDeLink={Link}                                                 // Link do roteador do produto
 />
-<div id="pecas-painel" role="tabpanel" aria-labelledby={\`pecas-aba-\${aba}\`}>…</div>
+<div id="itens-painel" role="tabpanel" aria-labelledby={\`itens-aba-\${aba}\`}>…</div>
 
 // Abas que trocam de página (uma rota por aba): dê href a cada uma; viram links numa <nav>, com aria-current.
-<AbasDaPagina abas={[{ valor: "todas", rotulo: "Todas", href: "/pecas" }, …]} valor="todas" componenteDeLink={Link} />`}
+<AbasDaPagina abas={[{ valor: "todos", rotulo: "Todos", href: "/itens" }, …]} valor="todas" componenteDeLink={Link} />`}
       faca={[
-        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Pieces\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Peças\". Deixe de fora as outras partes que a página não precisa."),
-        t("The last level of the trail always has the same name as the page title (\"Pieces of the store\" in the trail when the title is \"Pieces of the store\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Peças da loja\" na trilha quando o título é \"Peças da loja\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
+        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Items\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Itens\". Deixe de fora as outras partes que a página não precisa."),
+        t("The last level of the trail always has the same name as the page title (\"Catalogue items\" in the trail when the title is \"Catalogue items\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Itens do catálogo\" na trilha quando o título é \"Itens do catálogo\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
         t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
         t("Main action: the filled button in the brand colour, with icon and text (the icon is optional; the text never is).", "Ação principal: botão cheio na cor da marca, com ícone e texto (o ícone é opcional; o texto, nunca)."),
-        t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Pieces of the **store**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Peças da **loja**\"; nunca o título inteiro."),
+        t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Catalogue **items**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Itens do **catálogo**\"; nunca o título inteiro."),
         t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
         t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
         t("Page tabs follow the tabs rule (Feedback › Tabs): AbasDaPagina has the same underlined design as TabsList estilo=\"sublinhado\"; pills only inside cards.", "As abas da página seguem a regra das abas (Feedback › Abas): as AbasDaPagina têm o mesmo desenho sublinhado da TabsList estilo=\"sublinhado\"; pílula só dentro de cards."),

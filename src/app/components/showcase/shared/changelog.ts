@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: regras de uso, ajuste à largura e fundos"),
+    desc: pt("A aba Páginas temáticas documenta como o cabeçalho com ilustração se ajusta à largura, onde fica a ilustração em cada tamanho, os três fundos, as propriedades e o que fazer e não fazer."),
+    detalhes: pt("Correção da dona do produto (04/12/2026, card do cabeçalho): a documentação era pobre, sem redimensionamento, posição da ilustração, fundo e regras de uso. Agora: exemplo ao vivo com a escolha do fundo (Suave, Página, Nenhum) e dois cards embaixo para ver até onde o degradê vai; \"Como ele se ajusta à largura\" em 3 passos com imagens (a partir de 768 px de largura do cabeçalho, ilustração à direita; de 576 a 767 px, ilustração em cima, título de 44 px; abaixo de 576 px, ilustração em cima encolhendo com a mesma proporção, título de 32 px); tabela da ilustração; propriedades; como usar; faça e não faça. O CabecalhoComIlustracao ganha a prop modoDaTrilha (\"auto\", \"trilha\" ou \"voltar\"), para as demonstrações; o padrão não muda. Os exemplos desta aba usam o desenho da estrela (IlustracaoEstrela), no lugar da imagem do selo com o nome do produto; o texto alternativo da imagem na página de exemplo deixa de citar esse nome."),
+    page: "cabecalhos-e-menus", anchor: "cabecalho-com-ilustracao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalhos e menus: exemplos genéricos"),
+    desc: pt("Os exemplos das demonstrações de Cabeçalhos e menus usam nomes genéricos, sem os do produto."),
+    detalhes: pt("Resposta da dona do produto (04/12/2026, card do cabeçalho, p4): \"Deixe genérico também.\" Antes → depois: \"FindLook · Para lojas\" → \"exemplo.com.br\"; \"Cadastrar minha loja\" → \"Cadastrar empresa\"; os textos da capa da landing de lojistas → textos genéricos; \"Lojas locais\" e \"Novas e usadas\" → \"Recursos\" e \"Planos\"; \"Sou Lojista\" → \"Para empresas\"; a frase do hero da página inicial → \"Encontre o que procura, perto de você.\"; \"Peças da loja\" → \"Itens do catálogo\" (com \"Cadastrar item\" e as abas no masculino); \"Minha loja\" e \"Perfil da loja\" → \"Minha empresa\" e \"Perfil da empresa\"; \"Configurações da loja\" e \"vitrine da sua loja na FindLook\" → \"Configurações\" e \"seu perfil público\"; \"Trocar de loja\" → \"Trocar de empresa\"; \"papel, loja\" → \"papel, empresa\" (Menu da conta). A revisão do resto do DS fica num card próprio."),
+    page: "cabecalhos-e-menus", anchor: "cabecalhos-e-menus",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalhos e menus: textos genéricos e imagens dos passos sem o botão Ampliar no celular"),
     desc: pt("As explicações de Cabeçalhos e menus valem para qualquer página, sem citar produtos. No celular, a imagem de cada passo abre ao toque."),
     detalhes: pt("Resposta da dona do produto (04/12/2026, card do cabeçalho, p3): o DS não menciona o produto. Saíram das explicações: \"o mesmo modelo do site do estúdio Dani Moscatelli\" e \"com os links da landing Para lojas\" (Modelos, rolagem e menus no celular e Pílula flutuante), \"No FindLook\" na tabela de props do cabeçalho do site, \"página do lojista\" (superficie), \"painel da loja\" e \"troca de loja\" (Menu do painel), \"área restrita\" (Cabeçalho da página) e o nome da marca na Logo no celular. Card vinculado (Remoção do botão Ampliar, versão responsiva): abaixo de 768 px, a imagem de cada passo de \"Como ele se ajusta à largura\" tem cantos arredondados, borda e sombra difusa (shadow-md) e reage ao toque; o botão Ampliar sai da vista e continua para o teclado e o leitor de tela."),

@@ -12,15 +12,18 @@ import { Trilha, type ItemDaTrilha } from "./breadcrumb";
  * página de cima e o nome da página atual). O último nível tem sempre o nome da página: com o título em texto, o
  * componente usa o próprio título no último item (e, sem a prop trilha, mostra só ele, para a trilha nunca faltar); com o
  * título em elemento (uma marca, por exemplo), passe o último item com o nome da página.
+ * modoDaTrilha: "auto" (padrão) segue a tela; "trilha" ou "voltar" fixam um dos desenhos (demonstrações).
  * fundo "nenhum": sem degradê, sobre o fundo padrão da página.
  * fundo "pagina": o degradê rosa se espalha pela largura toda da área de conteúdo e desce por trás dos primeiros cards,
  * como uma abertura de página. Precisa de um contêiner com `isolate` (contexto de empilhamento) e `overflow-x: hidden`
  * na área de rolagem, para o degradê ficar atrás dos cards e não criar rolagem lateral.
  */
-export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustracao, abas, trilha, componenteDeLink, textos, nivel = 1, fundo = "suave", className }: {
+export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustracao, abas, trilha, modoDaTrilha = "auto", componenteDeLink, textos, nivel = 1, fundo = "suave", className }: {
   titulo: React.ReactNode;
   /** Da página mais alta até a atual; o último item é a página atual, com o mesmo nome do título. */
   trilha?: ItemDaTrilha[];
+  /** "auto" (padrão): a trilha a partir de 1280 px de tela e "voltar" abaixo disso; "trilha" ou "voltar" fixam um dos dois. */
+  modoDaTrilha?: "auto" | "trilha" | "voltar";
   /** Componente de link do roteador do produto (ex.: Link do Next.js), para a trilha. */
   componenteDeLink?: React.ElementType;
   /** Nome da trilha para leitores de tela, começo do nome do "voltar" e nome do "…" dos níveis anteriores. */
@@ -55,7 +58,7 @@ export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustraca
       )}
       {itensDaTrilha?.length ? (
         // 24 px até o título, como no CabecalhoDaPagina (8 px aqui + os 16 px do espaço entre as partes).
-        <Trilha itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={textos?.trilha} textos={{ voltarPara: textos?.voltarPara, niveisAnteriores: textos?.niveisAnteriores }} className="relative pb-2" />
+        <Trilha itens={itensDaTrilha} modo={modoDaTrilha} componenteDeLink={componenteDeLink} rotulo={textos?.trilha} textos={{ voltarPara: textos?.voltarPara, niveisAnteriores: textos?.niveisAnteriores }} className="relative pb-2" />
       ) : null}
       <header className={cn("relative rounded-xl px-1 py-2 @3xl:py-3", fundo === "suave" && "isolate overflow-hidden")}>
         {/* Degradê suave da marca, à direita, atrás da ilustração */}
