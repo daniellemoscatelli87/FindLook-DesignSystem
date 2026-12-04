@@ -2674,13 +2674,13 @@
     {
       "arquivo": "src/app/components/ui/cabecalho-com-ilustracao.tsx",
       "nome": "cabecalho-com-ilustracao",
-      "quandoUsar": "Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita, uma ilustração sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto. As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.",
+      "quandoUsar": "Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita, uma ilustração sobre um degradê suave da marca. Celular (cabeçalho abaixo de 576 px): ilustração centralizada acima do texto, 20% menor.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "CabecalhoComIlustracao",
           "tipo": "componente",
-          "linha": 21,
+          "linha": 22,
           "descricao": "",
           "props": [
             "titulo",

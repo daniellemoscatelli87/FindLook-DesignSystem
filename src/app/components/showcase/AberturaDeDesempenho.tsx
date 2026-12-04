@@ -149,18 +149,18 @@ export function SecaoCabecalhoComIlustracao() {
     },
     {
       largura: 680, trilha: "voltar" as const,
-      titulo: t("Medium: illustration on top", "Médio: ilustração em cima"),
+      titulo: t("Medium: same line, smaller title", "Médio: mesma linha, título menor"),
       texto: t(
-        "From 576 to 767 px: the illustration goes up, above the text, aligned to the right and at its own size. The title stays at 44 px.",
-        "De 576 a 767 px: a ilustração sobe para cima do texto, alinhada à direita e no tamanho dela. O título continua com 44 px.",
+        "From 576 to 767 px: the illustration stays on the right, as on the computer, with up to 40% of the width. The title goes to 32 px and the supporting phrase to 17 px, so everything fits on the same line.",
+        "De 576 a 767 px: a ilustração continua à direita, como no computador, com até 40% da largura. O título passa a 32 px e a frase de apoio a 17 px, para tudo caber na mesma linha.",
       ),
     },
     {
       largura: 360, trilha: "voltar" as const,
-      titulo: t("Narrow: one column and smaller title", "Estreito: uma coluna e título menor"),
+      titulo: t("Narrow: one column, illustration centred", "Estreito: uma coluna, ilustração no centro"),
       texto: t(
-        "Below 576 px: the illustration stays on top; a ready image (src) wider than the space shrinks to fit, without changing its proportion. The title goes to 32 px and the supporting phrase to 17 px.",
-        "Abaixo de 576 px: a ilustração continua em cima; a imagem pronta (src) mais larga que o espaço encolhe para caber, sem mudar a proporção. O título passa a 32 px e a frase de apoio a 17 px.",
+        "Below 576 px: the illustration goes above the text, centred and 20% smaller, without changing its proportion. Title at 32 px.",
+        "Abaixo de 576 px: a ilustração vai para cima do texto, centralizada e 20% menor, sem mudar a proporção. Título com 32 px.",
       ),
     },
   ];
@@ -260,8 +260,8 @@ import { IlustracaoEstrela } from "@/components/ui/ilustracao-estrela";
           head={[t("Header width", "Largura do cabeçalho"), t("Where it goes", "Onde fica"), t("Size", "Tamanho")]}
           rows={[
             [t("768 px or more", "768 px ou mais"), t("On the right of the text, centred on its height", "À direita do texto, centralizada na altura dele"), t("Its own size (tamanho; 180 px in the example)", "O tamanho dela (tamanho; 180 px no exemplo)")],
-            [t("576 to 767 px", "576 a 767 px"), t("Above the text, aligned to the right", "Acima do texto, alinhada à direita"), t("Its own size", "O tamanho dela")],
-            [t("Below 576 px", "Abaixo de 576 px"), t("Above the text, aligned to the right", "Acima do texto, alinhada à direita"), t("A ready image shrinks to fit the width, same proportion; the drawing keeps its size", "A imagem pronta encolhe para caber na largura, com a mesma proporção; o desenho mantém o tamanho")],
+            [t("576 to 767 px", "576 a 767 px"), t("On the right of the text, as on the computer", "À direita do texto, como no computador"), t("Up to 40% of the width; smaller if it does not fit", "Até 40% da largura; menor, se não couber")],
+            [t("Below 576 px", "Abaixo de 576 px"), t("Above the text, centred", "Acima do texto, centralizada"), t("20% smaller (than its size, or the width available), same proportion", "20% menor (que o tamanho dela, ou que a largura disponível), com a mesma proporção")],
           ]}
         />
         <ul className="m-0 max-w-[65ch] list-disc space-y-2 pl-5 text-body-sm leading-relaxed text-muted-foreground">

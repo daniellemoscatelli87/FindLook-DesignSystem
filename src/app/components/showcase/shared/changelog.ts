@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: celular e tablet"),
+    desc: pt("No celular, a ilustração fica centralizada acima do texto e 20% menor. No tablet, ela continua à direita, como no computador, e o título diminui para tudo caber na mesma linha."),
+    detalhes: pt("Proposta pedida pela dona do produto (04/12/2026, card do cabeçalho, p7). Abaixo de 576 px de largura do cabeçalho: ilustração acima do texto, centralizada e 20% menor (que o tamanho dela, ou que a largura disponível), com a mesma proporção; título de 32 px. De 576 a 767 px: ilustração à direita, com até 40% da largura, título de 32 px e frase de apoio de 17 px. A partir de 768 px: como antes (ilustração à direita no tamanho dela, título de 44 px). A documentação (passos, tabela da ilustração) acompanha. Imagens dos passos de \"Como ele se ajusta à largura\" no celular com cantos de 12 px (resposta p6, opção C)."),
+    page: "cabecalhos-e-menus", anchor: "cabecalho-com-ilustracao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: regras de uso, ajuste à largura e fundos"),
     desc: pt("A aba Páginas temáticas documenta como o cabeçalho com ilustração se ajusta à largura, onde fica a ilustração em cada tamanho, os três fundos, as propriedades e o que fazer e não fazer."),
     detalhes: pt("Correção da dona do produto (04/12/2026, card do cabeçalho): a documentação era pobre, sem redimensionamento, posição da ilustração, fundo e regras de uso. Agora: exemplo ao vivo com a escolha do fundo (Suave, Página, Nenhum) e dois cards embaixo para ver até onde o degradê vai; \"Como ele se ajusta à largura\" em 3 passos com imagens (a partir de 768 px de largura do cabeçalho, ilustração à direita; de 576 a 767 px, ilustração em cima, título de 44 px; abaixo de 576 px, ilustração em cima encolhendo com a mesma proporção, título de 32 px); tabela da ilustração; propriedades; como usar; faça e não faça. O CabecalhoComIlustracao ganha a prop modoDaTrilha (\"auto\", \"trilha\" ou \"voltar\"), para as demonstrações; o padrão não muda. Os exemplos desta aba usam o desenho da estrela (IlustracaoEstrela), no lugar da imagem do selo com o nome do produto; o texto alternativo da imagem na página de exemplo deixa de citar esse nome."),

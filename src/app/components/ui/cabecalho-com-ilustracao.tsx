@@ -5,7 +5,8 @@ import { Trilha, type ItemDaTrilha } from "./breadcrumb";
 /**
  * Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números
  * (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita,
- * uma ilustração sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto.
+ * uma ilustração sobre um degradê suave da marca. Celular (cabeçalho abaixo de 576 px): ilustração centralizada acima do
+ * texto, 20% menor. Tablet (576 a 767 px): ilustração à direita, como no computador, e título menor, tudo na mesma linha.
  * As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.
  * Trilha (trilha): a mesma do CabecalhoDaPagina, acima do título. Aparece sempre numa tela administrativa: no computador
  * (a partir de 1280 px), o caminho até a página, com no máximo 3 níveis; abaixo disso, vira "voltar" (seta para a
@@ -63,13 +64,19 @@ export function CabecalhoComIlustracao({ titulo, subtitulo, descricao, ilustraca
       <header className={cn("relative rounded-xl px-1 py-2 @3xl:py-3", fundo === "suave" && "isolate overflow-hidden")}>
         {/* Degradê suave da marca, à direita, atrás da ilustração */}
         {fundo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}
-        <div className="flex flex-col-reverse gap-4 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:gap-8">
+        <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-6 @3xl:gap-8">
           <div className="min-w-0 max-w-2xl">
-            <Titulo className="font-[family-name:var(--font-display)] text-[2rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground @xl:text-[2.75rem]">{titulo}</Titulo>
-            {subtitulo && <p className="m-0 mt-2 text-[1.0625rem] leading-snug text-foreground @xl:text-[1.25rem] [&_strong]:font-bold">{subtitulo}</p>}
+            <Titulo className="font-[family-name:var(--font-display)] text-[2rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground @3xl:text-[2.75rem]">{titulo}</Titulo>
+            {subtitulo && <p className="m-0 mt-2 text-[1.0625rem] leading-snug text-foreground @3xl:text-[1.25rem] [&_strong]:font-bold">{subtitulo}</p>}
             {descricao && <p className="m-0 mt-2 max-w-[60ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{descricao}</p>}
           </div>
-          {ilustracao && <div className="flex shrink-0 justify-end @3xl:justify-center">{ilustracao}</div>}
+          {ilustracao && (
+            // Celular: centralizada e 20% menor (o tamanho dela, ou a largura disponível, vezes 0,8). Tablet: à direita, até
+            // 40% da largura, ao lado do texto. Computador: à direita, no tamanho dela.
+            <div data-slot="lugar-da-ilustracao" className="flex justify-center @xl:max-w-[40%] @xl:shrink-0 @3xl:max-w-none">
+              <div className="flex max-w-[80%] justify-center [zoom:0.8] [&>*]:max-w-full [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full @xl:max-w-full @xl:[zoom:1]">{ilustracao}</div>
+            </div>
+          )}
         </div>
       </header>
       {abas}

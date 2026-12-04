@@ -231,7 +231,7 @@ export function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }:
       <figure className="m-0 space-y-2">
         {/* Tocar ou clicar na miniatura também amplia; pelo teclado, o botão "Ampliar" faz o mesmo. No celular, a sombra
             difusa e os cantos arredondados mostram que a imagem abre. */}
-        <div ref={fora} onClick={() => setAberta(true)} className="group w-full max-w-full cursor-zoom-in overflow-hidden max-md:rounded-xl max-md:shadow-md max-md:transition-transform max-md:duration-[var(--duration-fast)] max-md:active:scale-[0.98] motion-reduce:transition-none" style={altura !== null ? { height: altura } : undefined}>
+        <div ref={fora} onClick={() => setAberta(true)} className="group w-full max-w-full cursor-zoom-in overflow-hidden max-md:rounded-md max-md:shadow-md max-md:transition-transform max-md:duration-[var(--duration-fast)] max-md:active:scale-[0.98] motion-reduce:transition-none" style={altura !== null ? { height: altura } : undefined}>
           <div
             ref={dentro}
             data-destino-da-barra

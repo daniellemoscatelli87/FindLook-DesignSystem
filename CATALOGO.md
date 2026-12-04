@@ -224,7 +224,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cabecalho-com-ilustracao
 
 - **Arquivo:** [src/app/components/ui/cabecalho-com-ilustracao.tsx](src/app/components/ui/cabecalho-com-ilustracao.tsx)
-- **Quando usar:** Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita, uma ilustração sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto. As abas da página (opcional) ficam logo abaixo, como no CabecalhoDaPagina.
+- **Quando usar:** Cabeçalho com ilustração: a abertura de uma página do painel que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista). Título grande, uma frase de apoio em destaque, uma descrição curta e, à direita, uma ilustração sobre um degradê suave da marca. Celular (cabeçalho abaixo de 576 px): ilustração centralizada acima do texto, 20% menor.
 - **Componentes:**
   - `CabecalhoComIlustracao` (props: `titulo`, `subtitulo`, `descricao`, `ilustracao`, `abas`, `trilha`, `modoDaTrilha`, `componenteDeLink`, `textos`, `nivel`, `fundo`, `className`)
 - **Onde ver:** Cabeçalhos e menus › Cabeçalho com ilustração (`cabecalhos-e-menus#cabecalho-com-ilustracao`) · Cabeçalhos e menus › Como ele se ajusta à largura (`cabecalhos-e-menus#cabecalho-com-ilustracao-ajuste`) · Padrões do produto › Abertura de página de desempenho (`produto#produto-abertura-desempenho`)
