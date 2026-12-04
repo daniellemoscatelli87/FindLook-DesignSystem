@@ -20,7 +20,7 @@ import { SecaoBarrasEFunil } from "./shared/LacunasDocs";
 import { SecaoCardDeResultado, SecaoResumoDeResultado } from "./shared/CardDeResultadoDocs";
 import { SecaoBarrasComLink } from "./shared/PecasDoProdutoDocs";
 
-/* Gráficos e visualizações. Todos os números desta página são dados de exemplo, fictícios:
+/* Gráficos. Todos os números desta página são dados de exemplo, fictícios:
    nenhum descreve lojas, bairros ou buscas reais. */
 
 const SELO = "Dados de exemplo";
@@ -823,7 +823,7 @@ function GraficosShowcaseBase() {
       {/* ── COMO ESCOLHER ── */}
       <section id="graficos-escolher" className="scroll-mt-32">
         <SectionHeader
-          title="Gráficos e visualizações"
+          title="Gráficos"
           description="Gráficos para mostrar descobertas, não só números. Comece pela pergunta, escolha a família visual e deixe a descoberta legível em poucos segundos. Todos os exemplos desta página usam dados de exemplo, fictícios."
         />
         <ol className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

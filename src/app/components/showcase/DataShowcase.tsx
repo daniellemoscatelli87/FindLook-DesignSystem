@@ -214,7 +214,7 @@ function DataShowcaseBase() {
       <section id="charts">
         <SectionHeader title={t("Charts", "Gráficos")} description={t("Minimal analytics charts using thin strokes and tones of the primary pink.", "Gráficos de analytics minimalistas, com traços finos e tons do pink primário.")} />
         <div className="mb-4">
-          <VejaEm secao="graficos" titulo="Mais gráficos, cores e o card de descoberta" texto="A rosca redesenhada, os 10 gráficos recomendados para a inteligência e a regra de cor ficam em Gráficos e visualizações." rotuloBotao="Ver em Gráficos" />
+          <VejaEm secao="graficos" titulo="Mais gráficos, cores e o card de descoberta" texto="A rosca redesenhada, os 10 gráficos recomendados para a inteligência e a regra de cor ficam em Gráficos." rotuloBotao="Ver em Gráficos" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">

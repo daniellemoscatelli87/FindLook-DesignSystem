@@ -37,3 +37,6 @@ A trilha é a `Trilha` do DS (`ui/breadcrumb.tsx`), a mesma do `CabecalhoDaPagin
 
 ## Capturas
 Antes e depois da abertura do FindScore e da página Critérios a 1280, 768 e 390 px, entregues junto desta proposta (pasta de capturas da sessão).
+
+## Depois
+- Depois (04/12/2026): a documentação do cabeçalho fica em Componentes › Cabeçalhos e menus › Tipos, aba Páginas temáticas (`cabecalhos-e-menus#cabecalho-com-ilustracao`), só com o cabeçalho (título, frase de apoio, descrição, ilustração e a trilha). A página de exemplo inteira (card de nota, lista de progresso, checklist de ações e faixa de benefícios) continua em Padrões do produto › Abertura de página de desempenho (`produto#produto-abertura-desempenho`), com um aviso que leva à documentação do cabeçalho.

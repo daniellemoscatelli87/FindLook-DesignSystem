@@ -11,7 +11,7 @@
     "secoesComMarcacaoAMao": 53,
     "tokens": 197,
     "paginas": 38,
-    "ancoras": 347,
+    "ancoras": 348,
     "propostas": 75
   },
   "componentes": [
@@ -345,7 +345,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -1096,7 +1096,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1564,7 +1564,7 @@
           "ancora": "produto-busca",
           "titulo": "Busca do hero",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 95,
+          "linha": 97,
           "uso": "direto",
           "exports": [
             "BuscaDePecas",
@@ -2327,7 +2327,19 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2519,7 +2531,7 @@
           "ancora": "cabecalho-com-ilustracao",
           "titulo": "Cabeçalho com ilustração",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "linha": 109,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2683,7 +2695,19 @@
           "ancora": "cabecalho-com-ilustracao",
           "titulo": "Cabeçalho com ilustração",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "linha": 109,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "CabecalhoComIlustracao"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoComIlustracao"
@@ -3054,7 +3078,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "direto",
           "exports": [
             "CampoDoCadastro",
@@ -4691,12 +4715,12 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
-          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNota"
@@ -4773,7 +4797,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -5050,7 +5074,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 152,
+          "linha": 154,
           "uso": "direto",
           "exports": [
             "CardDeLoja"
@@ -5307,7 +5331,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5543,7 +5567,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -7991,7 +8015,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 70,
+          "linha": 72,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -8050,7 +8074,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 152,
+          "linha": 154,
           "uso": "direto",
           "exports": [
             "FaixaDeParceiros"
@@ -8290,7 +8314,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "FormularioDeRelato"
@@ -8646,7 +8670,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 152,
+          "linha": 154,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9351,7 +9375,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12170,7 +12194,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -12642,16 +12666,28 @@
       "variantes": {},
       "ondeVer": [
         {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "IlustracaoEstrela",
+            "IconeEstrela"
+          ]
+        },
+        {
           "pagina": "cabecalhos-e-menus",
           "paginaRotulo": "Cabeçalhos e menus",
           "ancora": "cabecalho-com-ilustracao",
           "titulo": "Cabeçalho com ilustração",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "linha": 109,
           "uso": "dentro de outro exemplo",
           "exports": [
-            "IlustracaoEstrela",
-            "IconeEstrela"
+            "IlustracaoEstrela"
           ]
         }
       ]
@@ -12878,7 +12914,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -13492,12 +13528,12 @@
       "variantes": {},
       "ondeVer": [
         {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
-          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeProgresso"
@@ -13893,7 +13929,7 @@
           "ancora": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 152,
+          "linha": 154,
           "uso": "direto",
           "exports": [
             "MapaDeLojas",
@@ -13938,7 +13974,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "MarcaFind"
@@ -15683,7 +15719,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "CardIndicador"
@@ -15820,11 +15856,27 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
             "DivisorSuave"
+          ]
+        },
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ItemDeAcao",
+            "ItemDeChecklist",
+            "FaixaDeBeneficios",
+            "CardDeInformacao",
+            "CardComCabecalho"
           ]
         },
         {
@@ -15903,22 +15955,6 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
-          ]
-        },
-        {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
-          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "ItemDeAcao",
-            "ItemDeChecklist",
-            "FaixaDeBeneficios",
-            "CardDeInformacao",
-            "CardComCabecalho"
           ]
         },
         {
@@ -16729,7 +16765,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PasswordConfirm"
@@ -16955,7 +16991,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 392,
+          "linha": 416,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ProductCard"
@@ -17095,7 +17131,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "ProgressoDeRequisitos"
@@ -17315,7 +17351,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup"
@@ -18211,7 +18247,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "SeloDeReconhecimento"
@@ -19703,7 +19739,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319,
+          "linha": 343,
           "uso": "direto",
           "exports": [
             "faixaDoValor",
@@ -19713,12 +19749,12 @@
           ]
         },
         {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
-          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100,
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BadgeDeFaixa"
@@ -21187,7 +21223,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ImageUpload"
@@ -21286,7 +21322,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227,
+          "linha": 229,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21513,7 +21549,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 392,
+          "linha": 416,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaVitrine",
@@ -22808,6 +22844,40 @@
       "elementosFeitosAMao": 77
     },
     {
+      "nome": "AberturaDeDesempenho",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
+      "linha": 35,
+      "descricao": "Abertura de uma página de desempenho: página de exemplo inteira, com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto.",
+      "pagina": "produto",
+      "paginaRotulo": "Padrões do produto",
+      "onde": [
+        {
+          "pagina": "produto",
+          "paginaRotulo": "Padrões do produto",
+          "ancora": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321
+        }
+      ],
+      "usaComponentes": [
+        "BadgeDeFaixa",
+        "Button",
+        "CabecalhoComIlustracao",
+        "CardComCabecalho",
+        "CardDeInformacao",
+        "CardDeNota",
+        "FaixaDeBeneficios",
+        "IconeEstrela",
+        "IlustracaoEstrela",
+        "ItemDeAcao",
+        "ItemDeChecklist",
+        "ListaDeProgresso"
+      ],
+      "elementosFeitosAMao": 6
+    },
+    {
       "nome": "CadastroEmEtapasDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
@@ -22822,7 +22892,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227
+          "linha": 229
         }
       ],
       "usaComponentes": [
@@ -22869,7 +22939,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227
+          "linha": 229
         }
       ],
       "usaComponentes": [
@@ -22881,7 +22951,7 @@
       "nome": "VitrineDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 410,
+      "linha": 434,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -22892,7 +22962,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 392
+          "linha": 416
         }
       ],
       "usaComponentes": [
@@ -24074,40 +24144,6 @@
       "elementosFeitosAMao": 1
     },
     {
-      "nome": "AberturaDeDesempenho",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-      "linha": 17,
-      "descricao": "Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto.",
-      "pagina": "cabecalhos-e-menus",
-      "paginaRotulo": "Cabeçalhos e menus",
-      "onde": [
-        {
-          "pagina": "cabecalhos-e-menus",
-          "paginaRotulo": "Cabeçalhos e menus",
-          "ancora": "cabecalho-com-ilustracao",
-          "titulo": "Cabeçalho com ilustração",
-          "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100
-        }
-      ],
-      "usaComponentes": [
-        "BadgeDeFaixa",
-        "Button",
-        "CabecalhoComIlustracao",
-        "CardComCabecalho",
-        "CardDeInformacao",
-        "CardDeNota",
-        "FaixaDeBeneficios",
-        "IconeEstrela",
-        "IlustracaoEstrela",
-        "ItemDeAcao",
-        "ItemDeChecklist",
-        "ListaDeProgresso"
-      ],
-      "elementosFeitosAMao": 6
-    },
-    {
       "nome": "Segmentado",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/HeaderShowcase.tsx",
@@ -25063,7 +25099,7 @@
       "ancora": "produto-termometro",
       "titulo": "Termômetro, selo e relato",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 319,
+      "linha": 343,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "BadgeDeFaixa",
@@ -28410,31 +28446,37 @@
           "id": "produto-busca",
           "titulo": "Busca do hero",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 95
+          "linha": 97
         },
         {
           "id": "produto-loja-mapa",
           "titulo": "Card de loja e mapa",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 152
+          "linha": 154
         },
         {
           "id": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 227
+          "linha": 229
+        },
+        {
+          "id": "produto-abertura-desempenho",
+          "titulo": "Abertura de página de desempenho",
+          "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
+          "linha": 321
         },
         {
           "id": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 319
+          "linha": 343
         },
         {
           "id": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 392
+          "linha": 416
         }
       ]
     },
@@ -29290,7 +29332,7 @@
           "titulo": "Cabeçalho com ilustração",
           "tituloEn": "Header with illustration",
           "arquivo": "src/app/components/showcase/AberturaDeDesempenho.tsx",
-          "linha": 100
+          "linha": 109
         },
         {
           "id": "header-demo",

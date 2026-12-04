@@ -26,7 +26,7 @@ export function ChipsEstadosShowcase() {
     <div className="space-y-16 pb-16">
       <section id="chip-de-estado" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Chip de estado" description="A etiqueta de estado: o estado de um item (etapa da loja, situação da peça) sempre em texto e sempre com ícone (um por estado), na pílula do tom, com as cores dos alertas. Mesma API do Chip de estado do DS Dani Moscatelli. Para os cinco estados de informação fixos, use o StatusChip." />
-        <VejaEm secao="badges" ancora="etiqueta-de-estado" titulo="A regra completa fica em Etiquetas" texto="Tons, a tabela estado → tom → ícone e a etiqueta novo (a única preenchida) estão em Etiquetas e rótulos › Etiquetas, com os outros tipos de etiqueta." rotuloBotao="Ver Etiquetas" />
+        <VejaEm secao="badges" ancora="etiqueta-de-estado" titulo="A regra completa fica em Etiquetas" texto="Tons, a tabela estado → tom → ícone e a etiqueta novo (a única preenchida) estão em Rótulos › Etiquetas, com os outros tipos de etiqueta." rotuloBotao="Ver Etiquetas" />
         <Panel className="space-y-4 p-6 sm:p-8">
           <div className="flex flex-wrap gap-2">
             <ChipDeEstado icone={<Circle />}>A contatar</ChipDeEstado>

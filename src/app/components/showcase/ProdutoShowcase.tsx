@@ -25,6 +25,8 @@ import { ProgressoDeRequisitos } from "../ui/progresso-de-requisitos";
 import { FormularioDeRelato } from "../ui/formulario-de-relato";
 import { CardIndicador } from "../ui/painel-dados";
 import { Gauge } from "lucide-react";
+import { AberturaDeDesempenho } from "./AberturaDeDesempenho";
+import { VejaEm } from "./shared/VejaEm";
 
 /* Termômetro de exemplo (fictício): faixas genéricas, só para demonstrar o componente. */
 const FAIXAS_EXEMPLO: FaixaDoTermometro[] = [
@@ -314,6 +316,28 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
       </section>
 
 
+
+      {/* ── Abertura de página de desempenho ── */}
+      <section id="produto-abertura-desempenho" className="scroll-mt-32 space-y-6">
+        <SectionHeader
+          title={t("Performance page opening", "Abertura de página de desempenho")}
+          description={t(
+            "A whole example page: the header with illustration at the top, score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
+            "Uma página de exemplo inteira: o cabeçalho com ilustração no topo, card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
+          )}
+        />
+        <VejaEm
+          secao="cabecalhos-e-menus"
+          ancora="cabecalho-com-ilustracao"
+          titulo={t("The header has its own documentation", "O cabeçalho tem documentação própria")}
+          texto={t(
+            "The header with illustration (title, supporting phrase, description, illustration and the trail) is documented in Headers & menus › Themed pages.",
+            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) está documentado em Cabeçalhos e menus › Páginas temáticas.",
+          )}
+          rotuloBotao={t("See the header", "Ver o cabeçalho")}
+        />
+        <AberturaDeDesempenho />
+      </section>
 
       {/* ── Termômetro, selo de reconhecimento e relato ── */}
       <section id="produto-termometro" className="scroll-mt-32 space-y-10">

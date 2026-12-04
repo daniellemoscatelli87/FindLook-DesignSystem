@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Nomes das páginas iguais aos do menu"),
+    desc: pt("Botões, Gráficos, Feedback, Rótulos, Tokens de design e Integração têm o mesmo nome no menu lateral, no caminho do topo da página, na página inicial e no catálogo."),
+    detalhes: pt("Pedido da dona do produto (04/12/2026), como já feito em Sobreposições: o caminho do topo da página passa a usar o nome do menu lateral. Antes → depois: \"Controles de formulário\" → \"Botões\"; \"Gráficos e visualizações\" → \"Gráficos\" (também no título que abre a página); \"Feedback e status\" → \"Feedback\"; \"Etiquetas e rótulos\" → \"Rótulos\"; Tokens de design e Integração, que ficavam sem nome no topo, ganham o nome do menu. A página inicial usa os nomes do menu (Tokens de design, Fundos, Movimento) e \"Onde ver\" do catálogo também (Botões, Rótulos, Exibição de dados, Etapas (Stepper)); os textos que apontam para essas páginas acompanham. Os endereços das seções não mudam, então os links antigos continuam funcionando."),
+    page: "buttons",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: só o cabeçalho em Páginas temáticas"),
+    desc: pt("A aba Páginas temáticas mostra só o cabeçalho com ilustração; a página de exemplo inteira volta para Padrões do produto."),
+    detalhes: pt("Resposta da dona do produto (04/12/2026): \"Somente o cabeçalho.\" Em Cabeçalhos e menus › Tipos › Páginas temáticas fica só o CabecalhoComIlustracao (trilha, título, frase de apoio, descrição curta e a estrela animada), com a regra da trilha e um aviso que leva à página de exemplo. O card de nota, a lista de progresso, o checklist de ações, a faixa de benefícios e a página de exemplo inteira voltam para Padrões do produto › Abertura de página de desempenho (produto#produto-abertura-desempenho), com o item no menu e um aviso que leva à documentação do cabeçalho, sem nada repetido. O link antigo produto#produto-abertura-desempenho volta a abrir a seção em Padrões do produto; cabecalhos-e-menus#cabecalho-com-ilustracao abre a aba Páginas temáticas. O catálogo põe o cabeçalho em Páginas temáticas e as outras peças em Padrões do produto."),
+    page: "cabecalhos-e-menus", anchor: "cabecalho-com-ilustracao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Sobreposições: um nome só"),
     desc: pt("A seção Sobreposições tem o mesmo nome no menu lateral, no caminho do topo da página, na busca e no catálogo."),
     detalhes: pt("Pedido da dona do produto (03/12/2026): o menu lateral dizia \"Sobreposições (overlays)\" e o caminho do topo da página dizia \"Overlays e navegação\", em inglês. O nome passa a ser \"Sobreposições\" nos dois, na busca, na página inicial e em \"Onde ver\" do catálogo. O conteúdo da página e o endereço da seção (overlays) não mudam, então os links antigos continuam funcionando."),

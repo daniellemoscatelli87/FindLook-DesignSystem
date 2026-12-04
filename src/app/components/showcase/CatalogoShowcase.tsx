@@ -13,14 +13,14 @@ const arquivos = Object.keys(import.meta.glob("../ui/*.{ts,tsx}")).map(k => k.re
 type Item = { nome: string; en: string; pt: string; pagina?: { secao: string; ancora?: string; rotulo: [string, string] } };
 
 const P = {
-  form: { secao: "buttons", rotulo: ["Form controls", "Controles de formulário"] as [string, string] },
+  form: { secao: "buttons", rotulo: ["Botões", "Botões"] as [string, string] },
   feedback: { secao: "feedback", rotulo: ["Feedback", "Feedback"] as [string, string] },
-  rotulos: { secao: "badges", rotulo: ["Tags & labels", "Etiquetas e rótulos"] as [string, string] },
+  rotulos: { secao: "badges", rotulo: ["Rótulos", "Rótulos"] as [string, string] },
   overlays: { secao: "overlays", rotulo: ["Sobreposições", "Sobreposições"] as [string, string] },
   cabecalho: { secao: "cabecalhos-e-menus", ancora: "cabecalho-pagina", rotulo: ["Headers & menus", "Cabeçalhos e menus"] as [string, string] },
   areaLogada: { secao: "cabecalhos-e-menus", ancora: "cabecalhos-area-logada", rotulo: ["Headers & menus", "Cabeçalhos e menus"] as [string, string] },
   cards: { secao: "cards", rotulo: ["Cards", "Cards"] as [string, string] },
-  dados: { secao: "data", rotulo: ["Data", "Dados"] as [string, string] },
+  dados: { secao: "data", rotulo: ["Exibição de dados", "Exibição de dados"] as [string, string] },
   icones: { secao: "icons", rotulo: ["Icons", "Ícones"] as [string, string] },
   movimento: { secao: "motion", rotulo: ["Motion", "Movimento"] as [string, string] },
   fundos: { secao: "backgrounds", rotulo: ["Backgrounds", "Fundos"] as [string, string] },
@@ -28,7 +28,7 @@ const P = {
   estados: { secao: "states", rotulo: ["Information states", "Estados de informação"] as [string, string] },
   fundamentos: { secao: "colors", rotulo: ["Foundation", "Fundamentos"] as [string, string] },
   linha: { secao: "timeline", rotulo: ["Timeline", "Linha do tempo"] as [string, string] },
-  etapas: { secao: "stepper", rotulo: ["Stepper", "Etapas"] as [string, string] },
+  etapas: { secao: "stepper", rotulo: ["Etapas (Stepper)", "Etapas (Stepper)"] as [string, string] },
   upload: { secao: "upload", rotulo: ["Upload", "Upload"] as [string, string] },
   painel: { secao: "sidepanel", rotulo: ["Side panel", "Painel lateral"] as [string, string] },
   site: { secao: "site", rotulo: ["Site frame", "Moldura do site"] as [string, string] },

@@ -167,7 +167,6 @@ const ptLabels: Record<string, string> = {
   "Progress": "Progresso",
   "Skeleton": "Carregamento (skeleton)",
   "Labels": "Rótulos",
-  "Tags & labels": "Etiquetas e rótulos",
   "Avatar": "Avatar",
   "Empty States": "Estados vazios",
   "Timeline": "Linha do tempo",
@@ -181,7 +180,6 @@ const ptLabels: Record<string, string> = {
   "Store card and map": "Card de loja e mapa",
   "Store registration": "Cadastro do lojista",
   "Thermometer, seal and report": "Termômetro, selo e relato",
-  "Charts and visualizations": "Gráficos e visualizações",
   "Choosing a chart": "Como escolher",
   "Chart colors": "Cores dos gráficos",
   "Donut chart": "Rosca",
@@ -200,7 +198,6 @@ const ptLabels: Record<string, string> = {
   "Dropdown": "Menu suspenso (dropdown)",
   "Dialogs": "Diálogos",
   "Accordion": "Sanfona (accordion)",
-  "Feedback & Status": "Feedback e status",
   "Labels & Patterns": "Rótulos e padrões",
   "Avatar Circles": "Círculos de avatares",
   "Movimento: Step Indicator": "Movimento: indicador de etapas",
@@ -413,6 +410,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "produto-loja-mapa", label: "Store card and map", sectionId: "produto" },
           { id: "produto-cadastro",  label: "Store registration", sectionId: "produto" },
           { id: "produto-vitrine",   label: "Vitrine da loja",    sectionId: "produto" },
+          { id: "produto-abertura-desempenho", label: "Abertura de página de desempenho", sectionId: "produto" },
           { id: "produto-termometro", label: "Thermometer, seal and report", sectionId: "produto" },
         ],
       },
@@ -749,14 +747,16 @@ const sectionLabels: Record<string, string> = {
   brand:     "Brand Identity",
   ilustracoes: "Mascote & Ilustrações",
   colors:    "Foundation",
+  tokens:    "Design Tokens",
+  integration: "Integration",
   catalogo:  "Component catalog",
   produto:   "Product patterns",
-  buttons:   "Form Controls",
+  buttons:   "Buttons",
   cards:     "Cards",
   data:      "Data Display",
-  graficos:  "Charts and visualizations",
-  feedback:  "Feedback & Status",
-  badges:    "Tags & labels",
+  graficos:  "Charts",
+  feedback:  "Feedback",
+  badges:    "Labels",
   icons:     "Icons",
   overlays:  "Overlays",
   "cabecalhos-e-menus": "Cabeçalhos e menus",
@@ -779,11 +779,11 @@ const sectionLabels: Record<string, string> = {
 /**
  * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. Os cabeçalhos e os
  * menus ficam todos em Cabeçalhos e menus › Tipos (Sites e landing pages, Painel administrativo e Páginas temáticas),
- * com as mesmas âncoras; a antiga abertura de página de desempenho (Padrões do produto) é o Cabeçalho com ilustração,
- * em Páginas temáticas; "Mais ações" fica em Botões e o menu de âncoras, em Navegação de landing page.
+ * com as mesmas âncoras (o cabeçalho com ilustração fica em Páginas temáticas; a página de exemplo inteira, em Padrões do
+ * produto › Abertura de página de desempenho); "Mais ações" fica em Botões e o menu de âncoras, em Navegação de landing
+ * page.
  */
 function destinoAtual(pagina: string, ancora?: string): { pagina: string; ancora?: string } {
-  if (ancora === "produto-abertura-desempenho") return { pagina: "cabecalhos-e-menus", ancora: "cabecalho-com-ilustracao" };
   if (ancora === "mais-acoes" && pagina !== "buttons") return { pagina: "buttons", ancora };
   if (ancora === "nav-menu-ancoras" && pagina !== "navegacao-landing") return { pagina: "navegacao-landing", ancora };
   if (pagina === "header") return { pagina: "cabecalhos-e-menus", ancora: ancora ?? "cabecalhos-site" };

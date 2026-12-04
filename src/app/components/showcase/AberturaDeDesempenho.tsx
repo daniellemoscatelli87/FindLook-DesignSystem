@@ -11,23 +11,32 @@ import seloEstrela from "../../../imports/findlook/findstar-selo-3d.webp";
 import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
 import { Callout } from "./shared/Guidance";
+import { VejaEm } from "./shared/VejaEm";
 
-/* Abertura de uma página de desempenho: exemplo com dados fictícios e genéricos. Nomes, regras e textos de cada
-   programa vêm do produto. */
+/* Cabeçalho com ilustração do exemplo (dados fictícios e genéricos): o mesmo na documentação do cabeçalho e na página
+   de exemplo inteira. */
+export function CabecalhoDoExemplo() {
+  return (
+    <CabecalhoComIlustracao
+      nivel={2}
+      fundo="pagina"
+      trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Programa Destaque" }]}
+      textos={{ trilha: "Trilha (abertura de desempenho)" }}
+      titulo={<>Programa <span className="text-[var(--primary-text,var(--primary))]">Destaque</span></>}
+      subtitulo={<>Seu desempenho, de <strong>forma simples e transparente.</strong></>}
+      descricao="Acompanhe sua nota, entenda o que influencia o resultado e saiba como evoluir."
+      ilustracao={<IlustracaoEstrela src={seloEstrela} alt="FindStar: excelência no atendimento" tamanho={400} />}
+    />
+  );
+}
+
+/* Abertura de uma página de desempenho: página de exemplo inteira, com dados fictícios e genéricos. Nomes, regras e
+   textos de cada programa vêm do produto. */
 export function AberturaDeDesempenho() {
   const nao = (e: React.MouseEvent) => e.preventDefault();
   return (
     <div className="relative isolate space-y-5 overflow-hidden rounded-xl bg-muted/40 p-4 sm:p-6">
-      <CabecalhoComIlustracao
-        nivel={2}
-        fundo="pagina"
-        trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Programa Destaque" }]}
-        textos={{ trilha: "Trilha (abertura de desempenho)" }}
-        titulo={<>Programa <span className="text-[var(--primary-text,var(--primary))]">Destaque</span></>}
-        subtitulo={<>Seu desempenho, de <strong>forma simples e transparente.</strong></>}
-        descricao="Acompanhe sua nota, entenda o que influencia o resultado e saiba como evoluir."
-        ilustracao={<IlustracaoEstrela src={seloEstrela} alt="FindStar: excelência no atendimento" tamanho={400} />}
-      />
+      <CabecalhoDoExemplo />
       <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         <CardDeNota
           rotulo="Sua nota atual"
@@ -90,9 +99,9 @@ export function AberturaDeDesempenho() {
 }
 
 /**
- * Cabeçalho com ilustração (ui/cabecalho-com-ilustracao.tsx), em Cabeçalhos e menus › Tipos › Páginas temáticas: a
- * abertura das páginas de desempenho, mostrada numa página de exemplo inteira (card de nota, lista de progresso,
- * checklist de ações e faixa de benefícios).
+ * Cabeçalho com ilustração (ui/cabecalho-com-ilustracao.tsx), em Cabeçalhos e menus › Tipos › Páginas temáticas: só o
+ * cabeçalho. A página de exemplo inteira (card de nota, lista de progresso, checklist e faixa de benefícios) fica em
+ * Padrões do produto › Abertura de página de desempenho.
  */
 export function SecaoCabecalhoComIlustracao() {
   const { t } = useI18n();
@@ -101,15 +110,27 @@ export function SecaoCabecalhoComIlustracao() {
       <SectionHeader
         title={t("Header with illustration", "Cabeçalho com ilustração")}
         description={t(
-          "The opening of a performance page: large title, a supporting phrase, a short description and the illustration (animated star). Below, a whole example page: score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
-          "A abertura de uma página de desempenho: título grande, frase de apoio, descrição curta e a ilustração (estrela animada). Abaixo, uma página de exemplo inteira: card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
+          "The opening of a page that needs to welcome and explain before the numbers: trail, large title, supporting phrase, short description and the illustration (animated star) on a soft brand gradient. On the phone, the illustration gets smaller and goes above the text. Fictitious data.",
+          "A abertura de uma página que precisa acolher e explicar antes dos números: trilha, título grande, frase de apoio, descrição curta e a ilustração (estrela animada) sobre um degradê suave da marca. No celular, a ilustração fica menor, acima do texto. Dados fictícios.",
         )}
       />
-      <AberturaDeDesempenho />
+      <div className="relative isolate overflow-hidden rounded-xl bg-muted/40 p-4 sm:p-6">
+        <CabecalhoDoExemplo />
+      </div>
       <Callout title={t("Trail in the opening", "Trilha na abertura")}>{t(
-        "On an administrative page, the header with illustration takes the trail (trilha), the same as the page header: on the computer, the path to the page; on the tablet and the phone, “back” and the name of the page. The last item has the same name as the title. Nothing made by hand above the header.",
-        "Numa tela administrativa, o cabeçalho com ilustração recebe a trilha (trilha), a mesma do cabeçalho da página: no computador, o caminho até a página; no tablet e no celular, “voltar” e o nome da página. O último item tem o mesmo nome do título. Nada feito à mão acima do cabeçalho.",
+        "On an administrative page, the header with illustration takes the trail, the same as the page header: on the computer, the path to the page; on the tablet and the phone, “back” and the name of the page. The last item has the same name as the title. Nothing made by hand above the header.",
+        "Numa tela administrativa, o cabeçalho com ilustração recebe a trilha, a mesma do cabeçalho da página: no computador, o caminho até a página; no tablet e no celular, “voltar” e o nome da página. O último item tem o mesmo nome do título. Nada feito à mão acima do cabeçalho.",
       )}</Callout>
+      <VejaEm
+        secao="produto"
+        ancora="produto-abertura-desempenho"
+        titulo={t("A whole example page", "Uma página de exemplo inteira")}
+        texto={t(
+          "The header at the top of a performance page, with the score card, the progress list, the action checklist and the benefits strip, is in Product patterns › Performance page opening.",
+          "O cabeçalho no topo de uma página de desempenho, com o card de nota, a lista de progresso, o checklist de ações e a faixa de benefícios, fica em Padrões do produto › Abertura de página de desempenho.",
+        )}
+        rotuloBotao={t("See example page", "Ver página de exemplo")}
+      />
     </section>
   );
 }
