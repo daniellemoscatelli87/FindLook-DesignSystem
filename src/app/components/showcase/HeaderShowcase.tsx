@@ -611,7 +611,7 @@ export function HeaderShowcase() {
         "Desktop: light pill centred at the top, with the logo icon, the links and the main action; when scrolling, a translucent band appears behind it and fades out downwards. Phone: full-width bar, transparent at the top and graphite when scrolling, with the menu button.",
         "Desktop: pílula clara centralizada no topo, com o ícone do logo, os links e a ação principal; ao rolar, uma faixa translúcida aparece por trás e some em degradê. Celular: faixa de largura inteira, transparente no topo e grafite ao rolar, com o botão de menu.",
       ),
-      quando: t("Public pages. It is the default.", "Páginas públicas da FindLook. É o padrão, o mesmo modelo do site do estúdio Dani Moscatelli."),
+      quando: t("Public site pages. It is the default.", "Páginas públicas do site. É o padrão."),
     },
     {
       id: "faixa", rotulo: t("Full-width bar", "Faixa inteira"), Icone: PanelTop,
@@ -714,8 +714,8 @@ export function HeaderShowcase() {
         <SectionHeader
           title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
           description={t(
-            "Site header pattern. The default is the current header of the studio site (Home, Projeto Piloto and Rede de Parceiros). Scroll inside the window and combine the options.",
-            "Padrão do cabeçalho do site. O padrão segue o cabeçalho atual do site do estúdio Dani Moscatelli, com os links da landing “Para lojas”. Role dentro da janela e combine as opções.",
+            "Site header pattern. Scroll inside the window and combine the options.",
+            "Padrão do cabeçalho do site. Role dentro da janela e combine as opções.",
           )}
         />
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-4">

@@ -298,11 +298,11 @@ export function SecaoCabecalhoDoSite() {
             head={["Prop", "O que faz"]}
             rows={[
               [<Mono>itens · atual</Mono>, "Itens do menu ({ id, rotulo, href }) e o id do atual, que fica no rosa do selecionado, com aria-current."],
-              [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). No FindLook, acaoSecundaria é a pílula de contorno (\"Sou Lojista\")."],
-              [<Mono>esconderAoRolar</Mono>, "Some ao descer e volta ao subir (padrão: sim). No FindLook, também transparenteNoTopo e iconeAoRolar."],
-              [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). No FindLook, telaLarga: lg (1024 px) ou xl (1280 px)."],
-              [<Mono>superficie</Mono>, "\"escura\" na página do lojista (logo da versão sobre grafite)."],
-              [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e, no FindLook, comoLink (Next.js)."],
+              [<Mono>acao</Mono>, "A ação principal (pílula preenchida, \"Entrar\"). acaoSecundaria é a pílula de contorno (\"Sou Lojista\")."],
+              [<Mono>esconderAoRolar</Mono>, "Some ao descer e volta ao subir (padrão: sim). Também transparenteNoTopo e iconeAoRolar."],
+              [<Mono>tela</Mono>, "auto (padrão), celular ou computador (demonstrações). telaLarga: lg (1024 px) ou xl (1280 px)."],
+              [<Mono>superficie</Mono>, "\"escura\" nas páginas de fundo escuro (logo da versão sobre grafite)."],
+              [<Mono>inicioHref</Mono>, "Destino do logo; com rotuloInicio, logo, raiz, posicao, textos e comoLink (Next.js)."],
               [<Mono>logo</Mono>, "Logo no celular (padrão, sem prop): abaixo de 640 px, só o símbolo; a partir de 640 px, o logo completo; ao rolar, o símbolo (iconeAoRolar). Ver Logo no celular, mais abaixo nesta parte."],
             ]}
           />

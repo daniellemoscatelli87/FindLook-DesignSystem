@@ -58,8 +58,8 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
         </div>
         <p className="mt-3 text-label text-muted-foreground" aria-live="polite">
           {celular
-            ? t(`Phone: only the ${nome} symbol, next to the menu button.`, `Celular: só o símbolo da ${nome}, ao lado do botão de menu.`)
-            : t(`From 640 px: the full ${nome} logo, with the name.`, `A partir de 640 px: o logo completo da ${nome}, com o nome.`)}
+            ? t("Phone: only the brand symbol, next to the menu button.", "Celular: só o símbolo da marca, ao lado do botão de menu.")
+            : t("From 640 px: the full brand logo, with the name.", "A partir de 640 px: o logo completo da marca, com o nome.")}
         </p>
       </div>
       <div className="mt-4">

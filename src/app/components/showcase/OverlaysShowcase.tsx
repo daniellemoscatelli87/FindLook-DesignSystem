@@ -793,7 +793,7 @@ export function SecaoMenuEBarraDoPainel() {
     <div className="space-y-16">
         {/* ── MENU DO PAINEL ── */}
         <section id="menu-painel">
-          <SectionHeader title="Menu do painel" description="Menu lateral do painel da loja: troca de loja, páginas agrupadas por assunto e o plano atual no rodapé. Nas telas a partir de 1024 px, pode ficar expandido ou recolhido (só ícones)." />
+          <SectionHeader title="Menu do painel" description="Menu lateral do painel administrativo: troca de conta, páginas agrupadas por assunto e o plano atual no rodapé. Nas telas a partir de 1024 px, pode ficar expandido ou recolhido (só ícones)." />
           <SubSection title="Anatomia do menu">
             <ShowcaseCard>
               {/* O menu e, ao lado, as partes dele (no celular, uma embaixo da outra). */}

@@ -1967,7 +1967,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381,
+          "linha": 385,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2543,7 +2543,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 439,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -4603,7 +4603,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381,
+          "linha": 385,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -4616,7 +4616,7 @@
           "ancora": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -6864,7 +6864,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 439,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dialog",
@@ -9884,7 +9884,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381,
+          "linha": 385,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13493,7 +13493,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 439,
           "uso": "direto",
           "exports": [
             "PassoDaLista",
@@ -14988,7 +14988,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381,
+          "linha": 385,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -15050,7 +15050,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 439,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -15062,7 +15062,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 510,
+          "linha": 514,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -15074,7 +15074,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 516,
+          "linha": 520,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -15086,7 +15086,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 522,
+          "linha": 526,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -15098,7 +15098,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 531,
+          "linha": 535,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina"
@@ -15110,7 +15110,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 537,
+          "linha": 541,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -15163,7 +15163,7 @@
           "ancora": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -19024,7 +19024,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435,
+          "linha": 439,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
@@ -21418,7 +21418,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381,
+          "linha": 385,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21430,7 +21430,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 510,
+          "linha": 514,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21442,7 +21442,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 516,
+          "linha": 520,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21454,7 +21454,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 522,
+          "linha": 526,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21466,7 +21466,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 531,
+          "linha": 535,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21478,7 +21478,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 537,
+          "linha": 541,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -21490,7 +21490,7 @@
           "ancora": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549,
+          "linha": 553,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -24330,7 +24330,7 @@
           "ancora": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 510
+          "linha": 514
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24338,7 +24338,7 @@
           "ancora": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 516
+          "linha": 520
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24346,7 +24346,7 @@
           "ancora": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 522
+          "linha": 526
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24354,7 +24354,7 @@
           "ancora": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 531
+          "linha": 535
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24362,7 +24362,7 @@
           "ancora": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 537
+          "linha": 541
         }
       ],
       "usaComponentes": [],
@@ -24383,7 +24383,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 439
         }
       ],
       "usaComponentes": [
@@ -24396,7 +24396,7 @@
       "nome": "MiniaturaDeLargura",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 202,
+      "linha": 205,
       "descricao": "Miniatura de uma largura (demonstração): o cabeçalho montado numa largura fixa, como numa tela daquele tamanho, e reduzido para caber no espaço da página.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24407,7 +24407,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 439
         }
       ],
       "usaComponentes": [
@@ -24419,13 +24419,13 @@
         "DialogTitle",
         "DialogTrigger"
       ],
-      "elementosFeitosAMao": 2
+      "elementosFeitosAMao": 3
     },
     {
       "nome": "AreaQueArrasta",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 283,
+      "linha": 287,
       "descricao": "Área da janela ampliada que rola para os lados: com o dedo, a rolagem do próprio aparelho; com o mouse, dá para arrastar (a mão aberta mostra que dá). Recebe o foco (as setas rolam) e tem nome para leitores de tela.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24436,7 +24436,7 @@
           "ancora": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 439
         }
       ],
       "usaComponentes": [],
@@ -24446,7 +24446,7 @@
       "nome": "ConteudoDaAba",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 311,
+      "linha": 315,
       "descricao": "Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa).",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24457,7 +24457,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381
+          "linha": 385
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24465,7 +24465,7 @@
           "ancora": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -24478,7 +24478,7 @@
       "nome": "TelaDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 331,
+      "linha": 335,
       "descricao": "Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela.",
       "pagina": "cabecalhos-e-menus",
       "paginaRotulo": "Cabeçalhos e menus",
@@ -24489,7 +24489,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381
+          "linha": 385
         },
         {
           "pagina": "cabecalhos-e-menus",
@@ -24497,7 +24497,7 @@
           "ancora": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549
+          "linha": 553
         }
       ],
       "usaComponentes": [
@@ -29418,58 +29418,58 @@
           "titulo": "Cabeçalho da página",
           "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 381
+          "linha": 385
         },
         {
           "id": "cabecalho-ajuste",
           "titulo": "Como ele se ajusta à largura",
           "tituloEn": "How it adjusts to the width",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 435
+          "linha": 439
         },
         {
           "id": "cabecalho-variacoes",
           "titulo": "Variações",
           "tituloEn": "Variations",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 498
+          "linha": 502
         },
         {
           "id": "cabecalho-variacao-titulo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 510
+          "linha": 514
         },
         {
           "id": "cabecalho-variacao-uma-acao",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 516
+          "linha": 520
         },
         {
           "id": "cabecalho-variacao-duas-acoes",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 522
+          "linha": 526
         },
         {
           "id": "cabecalho-variacao-secundaria",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 531
+          "linha": 535
         },
         {
           "id": "cabecalho-variacao-titulo-longo",
           "titulo": null,
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 537
+          "linha": 541
         },
         {
           "id": "cabecalho-celular-tablet",
           "titulo": "Celular e tablet",
           "tituloEn": "Phone and tablet",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 549
+          "linha": 553
         },
         {
           "id": "cabecalhos-e-menus",

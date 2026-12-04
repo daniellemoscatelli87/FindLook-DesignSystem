@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalhos e menus: textos genéricos e imagens dos passos sem o botão Ampliar no celular"),
+    desc: pt("As explicações de Cabeçalhos e menus valem para qualquer página, sem citar produtos. No celular, a imagem de cada passo abre ao toque."),
+    detalhes: pt("Resposta da dona do produto (04/12/2026, card do cabeçalho, p3): o DS não menciona o produto. Saíram das explicações: \"o mesmo modelo do site do estúdio Dani Moscatelli\" e \"com os links da landing Para lojas\" (Modelos, rolagem e menus no celular e Pílula flutuante), \"No FindLook\" na tabela de props do cabeçalho do site, \"página do lojista\" (superficie), \"painel da loja\" e \"troca de loja\" (Menu do painel), \"área restrita\" (Cabeçalho da página) e o nome da marca na Logo no celular. Card vinculado (Remoção do botão Ampliar, versão responsiva): abaixo de 768 px, a imagem de cada passo de \"Como ele se ajusta à largura\" tem cantos arredondados, borda e sombra difusa (shadow-md) e reage ao toque; o botão Ampliar sai da vista e continua para o teclado e o leitor de tela."),
+    page: "cabecalhos-e-menus", anchor: "cabecalho-ajuste",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Nomes das páginas iguais aos do menu"),
     desc: pt("Botões, Gráficos, Feedback, Rótulos, Tokens de design e Integração têm o mesmo nome no menu lateral, no caminho do topo da página, na página inicial e no catálogo."),
     detalhes: pt("Pedido da dona do produto (04/12/2026), como já feito em Sobreposições: o caminho do topo da página passa a usar o nome do menu lateral. Antes → depois: \"Controles de formulário\" → \"Botões\"; \"Gráficos e visualizações\" → \"Gráficos\" (também no título que abre a página); \"Feedback e status\" → \"Feedback\"; \"Etiquetas e rótulos\" → \"Rótulos\"; Tokens de design e Integração, que ficavam sem nome no topo, ganham o nome do menu. A página inicial usa os nomes do menu (Tokens de design, Fundos, Movimento) e \"Onde ver\" do catálogo também (Botões, Rótulos, Exibição de dados, Etapas (Stepper)); os textos que apontam para essas páginas acompanham. Os endereços das seções não mudam, então os links antigos continuam funcionando."),

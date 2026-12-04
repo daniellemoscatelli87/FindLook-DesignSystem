@@ -198,6 +198,9 @@ function MolduraAjustavel({ children }: { children: React.ReactNode }) {
  * "Ampliar", ela abre na janela do DS (Dialog) no tamanho de verdade, para ler no celular: dentro da janela, a área do
  * cabeçalho rola para os lados (e dá para arrastar com o mouse) quando a largura não cabe na tela. A janela fecha no X,
  * no Esc e ao tocar fora, e o foco volta para o botão "Ampliar".
+ * Abaixo de 768 px, onde a imagem fica pequena, o botão "Ampliar" sai da vista: a própria imagem mostra que abre, com
+ * cantos arredondados, borda e sombra difusa, e reage ao toque. O botão continua para o teclado e o leitor de tela
+ * (aparece ao receber o foco).
  */
 function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }: { largura: number; children: React.ReactNode; rotulo: string; passo: number; titulo: string }) {
   const { t } = useI18n();
@@ -226,8 +229,9 @@ function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }: { larg
   return (
     <Dialog open={aberta} onOpenChange={setAberta}>
       <figure className="m-0 space-y-2">
-        {/* Tocar ou clicar na miniatura também amplia; pelo teclado, o botão "Ampliar" faz o mesmo. */}
-        <div ref={fora} onClick={() => setAberta(true)} className="group w-full max-w-full cursor-zoom-in overflow-hidden" style={altura !== null ? { height: altura } : undefined}>
+        {/* Tocar ou clicar na miniatura também amplia; pelo teclado, o botão "Ampliar" faz o mesmo. No celular, a sombra
+            difusa e os cantos arredondados mostram que a imagem abre. */}
+        <div ref={fora} onClick={() => setAberta(true)} className="group w-full max-w-full cursor-zoom-in overflow-hidden max-md:rounded-xl max-md:shadow-md max-md:transition-transform max-md:duration-[var(--duration-fast)] max-md:active:scale-[0.98] motion-reduce:transition-none" style={altura !== null ? { height: altura } : undefined}>
           <div
             ref={dentro}
             data-destino-da-barra
@@ -243,7 +247,7 @@ function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }: { larg
         <div className="flex items-center justify-between gap-3" style={{ maxWidth: Math.max(240, largura * escala) }}>
           <figcaption className="text-caption tabular-nums text-muted-foreground">{rotulo}</figcaption>
           <DialogTrigger asChild>
-            <Button type="button" variant="outline" size="sm" aria-label={t(`Enlarge step ${passo}`, `Ampliar o passo ${passo}`)}>
+            <Button type="button" variant="outline" size="sm" className="max-md:sr-only max-md:focus-visible:not-sr-only" aria-label={t(`Enlarge step ${passo}`, `Ampliar o passo ${passo}`)}>
               <ZoomIn aria-hidden />
               {t("Enlarge", "Ampliar")}
             </Button>
@@ -382,8 +386,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       id="cabecalho-pagina"
       titulo={t("Page header", "Cabeçalho da página")}
       quando={t(
-        "The opening of every screen of the panel and of the restricted area: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
-        "A abertura de toda tela do painel e da área restrita: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
+        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
+        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
       nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}
@@ -437,8 +441,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           <h3 className="text-body font-semibold text-foreground">{t("How it adjusts to the width", "Como ele se ajusta à largura")}</h3>
           <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap it (or \"Enlarge\") to see it at its real size.",
-              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque nela (ou em \"Ampliar\") para ver no tamanho de verdade.",
+              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap or click it to see it at its real size.",
+              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque ou clique nela para ver no tamanho de verdade.",
             )}
           </p>
         </div>
