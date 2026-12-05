@@ -288,7 +288,7 @@ export function SecaoEscolhaOrdenada() {
     <section id="escolha-ordenada" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Escolha ordenada"
-        quando="Para escolher até N opções na ordem de importância, sem arrastar: o primeiro toque é o 1º lugar, o próximo fica com o próximo lugar livre; tocar de novo tira, e as de depois sobem. No máximo, as outras travam. A opção exclusiva (“Não comprei…”) fica sozinha. Veio da pesquisa Moda em Curitiba."
+        quando="Para escolher até N opções na ordem de importância, sem arrastar: o primeiro toque é o 1º lugar, o próximo fica com o próximo lugar livre; tocar de novo tira, e as de depois sobem. No máximo, as outras travam. A opção exclusiva (“Não comprei…”) fica sozinha. Por exemplo, numa pesquisa."
         arquivo="ui/escolha-ordenada.tsx"
         nomes={["EscolhaOrdenada", "proximaOrdem"]}
       />
@@ -336,7 +336,7 @@ export function SecaoEscalaDeNotas() {
     <section id="escala-de-notas" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Escala de notas"
-        quando="Uma nota numa escala curta e numerada (1 a 10, 0 a 10, 1 a 5), com o significado das pontas escrito embaixo. Estreito: metade dos números por linha; com espaço (a partir de 34 rem), todos numa linha. Várias escalas no mesmo card: GrupoDeEscalas. Veio da pesquisa Moda em Curitiba."
+        quando="Uma nota numa escala curta e numerada (1 a 10, 0 a 10, 1 a 5), com o significado das pontas escrito embaixo. Estreito: metade dos números por linha; com espaço (a partir de 34 rem), todos numa linha. Várias escalas no mesmo card: GrupoDeEscalas. Por exemplo, numa pesquisa."
         arquivo="ui/escala-de-notas.tsx"
         nomes={["EscalaDeNotas", "GrupoDeEscalas"]}
       />
