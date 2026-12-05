@@ -44,6 +44,10 @@ import {
  *    Pela largura do cabeçalho: abaixo de 576 px, a ilustração fica centralizada acima do texto, 20% menor; de 576 a
  *    767 px, à direita, até 40% da largura; a partir de 768 px, no tamanho dela.
  *
+ * Campo (campo): um seletor que muda o que a página mostra (cidade, período, quem está usando: Select ou
+ * SegmentedControl do DS). No computador, fica na linha de cima, à direita, antes das ações. No celular e no tablet, fica
+ * logo abaixo da descrição, na largura toda, acima das abas. No máximo um campo por cabeçalho.
+ *
  * Ações (no máximo dois botões): acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria (botão secundário, à
  * esquerda da principal) e maisAcoes (o BotaoMaisAcoes do DS, ui/mais-acoes.tsx, que abre a janela de ações no
  * estilo da busca). Com principal, secundária e mais ações, a secundária entra no topo da lista, para nunca passar de
@@ -135,9 +139,14 @@ type CabecalhoDaPaginaProps = {
   /** Ações complementares, no menu "Mais ações". */
   maisAcoes?: AcaoDoMenuDaPagina[];
   /**
+   * Campo do cabeçalho: um seletor que muda o que a página mostra (Select ou SegmentedControl do DS, sem largura própria).
+   * No computador, na linha de cima, à direita, antes das ações; no celular e no tablet, abaixo da descrição, na largura
+   * toda, acima das abas. Dê um nome ao campo (aria-label), porque ele não tem rótulo visível.
+   */
+  campo?: React.ReactNode;
+  /**
    * Forma antiga: ações livres (só botões do DS). Prefira acaoPrincipal, acaoSecundaria e maisAcoes, que vão para a barra do
-   * pé da tela no celular e no tablet. Um controle que muda o conteúdo (controle segmentado, filtro, período) não é ação:
-   * fica fora do cabeçalho, logo abaixo dele e acima do conteúdo que muda.
+   * pé da tela no celular e no tablet. Um seletor que muda o conteúdo (Select, controle segmentado) vai na prop campo.
    */
   acoes?: React.ReactNode;
   /** Abas da página: use AbasDaPagina (sempre aqui, nunca soltas depois do cabeçalho). */
@@ -224,7 +233,7 @@ type Estagio = 0 | 1 | 2 | 3 | 4;
  * ações no pé da tela.
  */
 function CabecalhoDaPagina({
-  titulo, nomeDaPagina: nomeInformado, subtitulo, ilustracao, fundo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
+  titulo, nomeDaPagina: nomeInformado, subtitulo, ilustracao, fundo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, campo, acoes, abas, componenteDeLink,
   barraNoCelular = true, modo = "auto", nivel = 1, idDoTitulo, textos, className,
 }: CabecalhoDaPaginaProps) {
   const tx = { maisAcoes: "Mais ações", voltarPara: "Voltar para", acoesDaPagina: "Ações da página", cancelar: "Cancelar", dicaDaJanela: "↑ ↓ para andar · Enter para escolher · Esc para fechar", ...textos };
@@ -295,7 +304,10 @@ function CabecalhoDaPagina({
   // uma cópia invisível (a trilha com 3, 2 e 1 nível e as ações com "Mais ações" inteiro e só com os três pontinhos):
   // o primeiro arranjo que cabe na largura do cabeçalho vale; se nenhum couber, o desenho compacto.
   const medida = React.useRef<HTMLDivElement>(null);
-  const medirLinha = temEstruturadas && modo !== "compacto";
+  // Largura do campo na linha de cima (a última medida com ele à vista; no desenho compacto ele está em outro lugar).
+  const campoNaLinha = React.useRef<HTMLDivElement>(null);
+  const larguraDoCampo = React.useRef(0);
+  const medirLinha = (temEstruturadas || !!campo) && modo !== "compacto";
   useLayoutSeguro(() => {
     const r = raiz.current;
     const m = medida.current;
@@ -305,7 +317,12 @@ function CabecalhoDaPagina({
       const largura = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
       // Largura de layout (offsetWidth), que não muda quando um ancestral está reduzido ou ampliado (transform).
       const w = (nome: string) => m.querySelector<HTMLElement>(`[data-medida="${nome}"]`)?.offsetWidth ?? 0;
-      const [t3, t2, t1, cheias, icone] = [w("trilha-3"), w("trilha-2"), w("trilha-1"), w("acoes-cheias"), w("acoes-icone")];
+      const visto = campoNaLinha.current?.offsetWidth ?? 0;
+      if (visto > 0) larguraDoCampo.current = visto;
+      // O campo fica antes das ações, a 8 px delas.
+      const campoW = campo ? larguraDoCampo.current + (temEstruturadas ? 8 : 0) : 0;
+      const [t3, t2, t1] = [w("trilha-3"), w("trilha-2"), w("trilha-1")];
+      const [cheias, icone] = [w("acoes-cheias") + campoW, w("acoes-icone") + campoW];
       // offsetWidth arredonda: 1 px de folga garante os 60 px mesmo com larguras fracionadas.
       const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + acoesW + 1 <= largura;
       const novo: Estagio = cabe(t3, cheias) ? 0 : cabe(t3, icone) ? 1 : cabe(t2, icone) ? 2 : cabe(t1, icone) ? 3 : 4;
@@ -315,10 +332,11 @@ function CabecalhoDaPagina({
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => medir());
     ro.observe(r);
+    if (campoNaLinha.current) ro.observe(campoNaLinha.current);
     // A cópia tem 0 × 0 (para não criar rolagem); quem muda de tamanho (fonte carregada, rótulo novo) são as peças.
     m.querySelectorAll<HTMLElement>("[data-medida]").forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [medirLinha, titulo, trilha, itensDoMenu.length, acaoPrincipal?.rotulo, secundariaVisivel?.rotulo, tx.maisAcoes]);
+  }, [medirLinha, titulo, trilha, itensDoMenu.length, acaoPrincipal?.rotulo, secundariaVisivel?.rotulo, tx.maisAcoes, !!campo]);
 
   /** Botão de uma ação: no cabeçalho, o tamanho padrão; na barra flutuante, 48 px (classe). */
   const botao = (a: AcaoDaPagina, variante: "default" | "secondary", flutuante = false) => {
@@ -363,7 +381,13 @@ function CabecalhoDaPagina({
   // Com a barra no pé da tela, as ações nunca descem (a linha não quebra): sem espaço nem para 1 nível, o desenho
   // compacto. Sem a barra (forma antiga ou barraNoCelular={false}), as ações descem como último recurso.
   const linhaQuebra = !naBarra;
-  const acoesComputador = temAcoes && (
+  // O campo na linha de cima, só no desenho do computador; no compacto, ele vai para baixo da descrição.
+  const campoDaLinha = campo && (
+    <div ref={campoNaLinha} data-slot="campo-da-pagina" data-lugar="linha" className={cn("flex shrink-0 items-center [&_[data-slot=select-trigger]]:w-auto [&_[data-slot=select-trigger]]:min-w-40", so("computador"))}>
+      {campo}
+    </div>
+  );
+  const acoesComputador = (temAcoes || !!campo) && (
     <div
       data-slot="acoes-da-pagina"
       className={cn(
@@ -373,9 +397,10 @@ function CabecalhoDaPagina({
           // pontinhos fica no tamanho dele, à direita (nunca uma pílula larga e vazia).
           ? "flex-wrap max-sm:grid max-sm:w-full max-sm:grid-cols-1 max-sm:[&>*:not([aria-label])]:w-full max-sm:[&>[aria-label]]:justify-self-end"
           : "shrink-0 flex-nowrap",
-        naBarra && so("computador"),
+        (naBarra || !temAcoes) && so("computador"),
       )}
     >
+      {campoDaLinha}
       {temEstruturadas ? botoesDaLinha(maisSoIcone) : acoes}
     </div>
   );
@@ -456,6 +481,12 @@ function CabecalhoDaPagina({
           </div>
         </div>
       ) : textoDoCabecalho}
+
+      {campo && (
+        <div data-slot="campo-da-pagina" data-lugar="abaixo" className={cn("mt-6 flex [&>*]:w-full", so("compacto"))}>
+          {campo}
+        </div>
+      )}
 
       {abas && <div data-slot="abas-da-pagina-lugar" className="mt-6">{abas}</div>}
 
