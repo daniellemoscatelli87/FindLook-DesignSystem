@@ -396,8 +396,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
           <h3 className="text-body font-semibold text-foreground">{t("How it adjusts to the width", "Como ele se ajusta à largura")}</h3>
           <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap or click it to see it at its real size.",
-              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque ou clique nela para ver no tamanho de verdade.",
+              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap or click it to see it at its real size and, if it does not fit, drag sideways.",
+              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque ou clique nela para ver no tamanho de verdade e, se não couber, arraste para os lados.",
             )}
           </p>
         </div>
