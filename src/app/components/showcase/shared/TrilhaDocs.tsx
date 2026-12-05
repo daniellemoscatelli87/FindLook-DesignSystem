@@ -19,14 +19,14 @@ export function SecaoTrilha({ marca }: { marca: Marca }) {
   const nada = () => {};
   const curta: ItemDaTrilha[] = marca === "fl"
     ? [{ rotulo: "Painel", onClick: nada }, { rotulo: "Peças" }]
-    : [{ rotulo: t("Restricted area", "Área restrita"), onClick: nada }, { rotulo: t("Partner network", "Rede de parceiros") }];
+    : [{ rotulo: t("Admin area", "Área administrativa"), onClick: nada }, { rotulo: t("Partners", "Parceiros") }];
   const longa: ItemDaTrilha[] = marca === "fl"
     ? [{ rotulo: "Painel", onClick: nada }, { rotulo: "Coleção de outono e inverno das lojas parceiras do bairro", onClick: nada }, { rotulo: "Vestido midi de linho" }]
-    : [{ rotulo: t("Restricted area", "Área restrita"), onClick: nada }, { rotulo: t("Patient experience research in the reception of the clinics", "Pesquisa de experiência do paciente na recepção das clínicas"), onClick: nada }, { rotulo: t("Interview 12", "Entrevista 12") }];
+    : [{ rotulo: t("Admin area", "Área administrativa"), onClick: nada }, { rotulo: t("Patient experience research in the reception of the clinics", "Pesquisa de experiência do paciente na recepção das clínicas"), onClick: nada }, { rotulo: t("Interview 12", "Entrevista 12") }];
   const textos = { voltarPara: t("Back to", "Voltar para"), niveisAnteriores: t("Earlier levels", "Níveis anteriores") };
   const comprida: ItemDaTrilha[] = marca === "fl"
     ? [{ rotulo: "Painel", onClick: nada }, { rotulo: "Coleções", onClick: nada }, { rotulo: "Outono e inverno", onClick: nada }, { rotulo: "Vestidos", onClick: nada }, { rotulo: "Vestido midi de linho" }]
-    : [{ rotulo: t("Restricted area", "Área restrita"), onClick: nada }, { rotulo: t("Surveys", "Pesquisas"), onClick: nada }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: nada }, { rotulo: t("Interviews", "Entrevistas"), onClick: nada }, { rotulo: t("Interview 12", "Entrevista 12") }];
+    : [{ rotulo: t("Admin area", "Área administrativa"), onClick: nada }, { rotulo: t("Surveys", "Pesquisas"), onClick: nada }, { rotulo: t("Patient experience", "Experiência do paciente"), onClick: nada }, { rotulo: t("Interviews", "Entrevistas"), onClick: nada }, { rotulo: t("Interview 12", "Entrevista 12") }];
 
   return (
     <SectionBlock

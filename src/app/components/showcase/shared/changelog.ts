@@ -25,6 +25,11 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Textos genéricos em todo o DS"),
+    desc: pt("As explicações e as notas dos componentes dizem como usar cada peça, sem citar as páginas ou os produtos que a usam."),
+    detalhes: pt("Card \"Design system genérico\" (regra da dona do produto de 04/12/2026: o DS não menciona os produtos). Páginas, comentários dos componentes e catálogo: menções ao produto e às páginas dele trocadas por usos genéricos (por exemplo, \"um painel\", \"um cadastro\"). Os arquivos compartilhados voltaram a ser iguais nos dois DS. Valores padrão de componentes e conteúdos do produto nos exemplos ficaram para decisão da dona do produto."),
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Navegação e Estrutura de página: uma página por componente"),
     desc: pt("Header global, Menu lateral, Cabeçalho interno e Hero têm páginas próprias, todas com as mesmas 12 partes, de Visão geral a Especificações."),
     detalhes: pt("Mapa aprovado pela dona do produto (card da reestruturação, p1: \"A principio está ok.\"; exemplos com nomes fictícios, opção A). Componentes › Navegação: Header global (abas Landing page e Área administrativa) e Menu lateral. Componentes › Estrutura de página: Cabeçalho interno (Padrão e Temático) e Hero. Cada página: Visão geral, Contextos de uso, Anatomia (aponte uma parte para vê-la no exemplo), Atributos (obrigatório, opcional ou condicional), Variações, Combinações, Estados e comportamento, Responsividade, Acessibilidade, Boas práticas, Exemplos (nomes fictícios) e Especificações e tokens. O Hero com a aba Saiba mais saiu de Navegação de landing page para a página Hero; a abertura de página de desempenho continua em Padrões do produto."),

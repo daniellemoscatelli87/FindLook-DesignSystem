@@ -105,9 +105,9 @@ function DemoLonga() {
 function DemoInformacional() {
   const { t } = useI18n();
   const bairros = [
-    { nome: "Hauer", regional: "Boqueirão", lojas: 120, conferir: 3 },
-    { nome: "Boqueirão", regional: "Boqueirão", lojas: 85, conferir: 2 },
-    { nome: "Xaxim", regional: "Boqueirão", lojas: 40, conferir: 0 },
+    { nome: "Centro", regional: "Sul", lojas: 410, conferir: 11 },
+    { nome: "Vila Nova", regional: "Sul", lojas: 262, conferir: 4 },
+    { nome: "Bela Vista", regional: "Sul", lojas: 138, conferir: 0 },
   ];
   return (
     <ShowcaseCard>
@@ -386,10 +386,10 @@ export function TooltipsDocs() {
         api={`import { TooltipInformacional } from "@/app/components/ui/tooltip-informacional";
 
 <TooltipInformacional
-  gatilho={<Button variant="secondary" size="sm">Hauer</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
-  rotulo="Bairro selecionado" titulo="Hauer" descricao="Regional Boqueirão"
-  numeros={[{ valor: "120", rotulo: "lojas no bairro" }, { valor: "+3", rotulo: "para conferir", destaque: true }]}
-  acoes={<Button asChild><Link href="/lojas/?bairro=Hauer">Ver lojas do Hauer</Link></Button>}
+  gatilho={<Button variant="secondary" size="sm">Centro</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
+  rotulo="Bairro selecionado" titulo="Centro" descricao="Regional Sul"
+  numeros={[{ valor: "410", rotulo: "lojas no bairro" }, { valor: "+11", rotulo: "para conferir", destaque: true }]}
+  acoes={<Button asChild><Link href="/lojas/?bairro=Centro">Ver lojas do Centro</Link></Button>}
 />`}
         faca={[
           t("Point the arrow at the chosen element (gatilho, or ancora for an SVG area of a map).", "Aponte a seta para o elemento escolhido (gatilho, ou ancora para uma área em SVG de um mapa)."),

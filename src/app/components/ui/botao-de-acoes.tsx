@@ -14,8 +14,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
  * para baixo, que abre o menu de opções ao toque. No celular, a palavra "Ações" some e o botão vira um botão com
  * 3 pontinhos verticais.
  *
- * Veio de um menu "Ações" de painel (botão de contorno com os 3 pontinhos, menu alinhado à
- * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador).
+ * O menu "Ações" de uma área administrativa: botão de contorno com os 3 pontinhos, menu alinhado à
+ * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador.
  *
  * - Tablet e computador: botão secundário (contorno, pílula) "Ações" com a seta para baixo (ChevronDown), que gira
  *   quando o menu abre.

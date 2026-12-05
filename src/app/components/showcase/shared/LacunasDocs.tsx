@@ -60,7 +60,7 @@ export function SecaoRecorteDeFoto() {
     <section id="recorte-de-foto" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Recorte de foto"
-        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização de uso numa galeria, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
+        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização de uma galeria de fotos, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
         arquivo="ui/recorte-de-foto.tsx"
         nomes={["RecorteDeFoto"]}
       />
@@ -105,7 +105,7 @@ export function SecaoConfete() {
     <section id="confete" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Confete na conquista"
-        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Veio da tela final de um cadastro. Com “menos movimento”, não aparece nada."
+        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Por exemplo, na tela final de um cadastro. Com “menos movimento”, não aparece nada."
         arquivo="ui/confete.tsx · ui/estado-vazio.tsx"
         nomes={["Confete", "dispararConfete", "EstadoFinal"]}
       />

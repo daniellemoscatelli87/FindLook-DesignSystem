@@ -22,7 +22,7 @@ function CodeBlockSimples({ children }: { children: string }) {
 }
 
 /*
- * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (um conjunto para cada DS). Os exemplos
+ * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (um conjunto por DS). Os exemplos
  * são fictícios: nenhum nome de loja, preço ou dado real.
  */
 export type Marca = "dm" | "fl";
@@ -103,7 +103,7 @@ function useTextos(marca: Marca): Textos {
   }
   return {
     uma: { titulo: t("Interview report", "Relatório das entrevistas"), texto: t("What people said and what was observed, separated.", "O que as pessoas disseram e o que foi observado, separados."), info: t("Updated today", "Atualizado hoje"), acao: t("Open report", "Abrir relatório") },
-    padrao: { titulo: t("Pilot Project Programme", "Programa Projeto Piloto"), texto: t("A new perspective on your business experience challenges.", "Uma nova perspectiva sobre os desafios de experiência do seu negócio."), principal: t("I want to take part", "Quero participar"), secundaria: t("Learn more", "Saiba mais") },
+    padrao: { titulo: t("Acceleration Programme", "Programa de Aceleração"), texto: t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes."), principal: t("I want to take part", "Quero participar"), secundaria: t("Learn more", "Saiba mais") },
     importante: { titulo: t("Proposal sent (example)", "Proposta enviada (exemplo)"), texto: t("Both answers matter here: approve, or ask for changes before approving.", "As duas respostas importam aqui: aprovar, ou pedir ajustes antes de aprovar."), principal: t("Approve proposal", "Aprovar proposta"), secundaria: t("Ask for changes", "Pedir ajustes") },
     mais: {
       titulo: t("Alignment meeting (example)", "Reunião de alinhamento (exemplo)"), texto: t("The most used action stays in sight; the others go in the Actions button.", "A ação mais usada fica à vista; as outras, no botão Ações."), principal: t("Join the meeting", "Entrar na reunião"),
@@ -388,7 +388,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
         title={t("Ready-made component: publication card", "Componente pronto: card de publicação")}
         description={marca === "fl"
           ? "Para publicações de uma plataforma: novidades, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
-          : t("For articles, insights and news (the home page \"Insights & articles\"). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (os \"Insights & artigos\" da página inicial). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
+          : t("For articles, insights and news (an \"Insights & articles\" section). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (uma seção \"Insights & artigos\"). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
       />
       <div className="space-y-6">
         <div>
@@ -456,8 +456,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("Actions button", "Botão de ações")}
         description={t(
-          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of the restricted area. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
-          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado num menu Ações de painel. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
+          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of admin areas. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações das áreas administrativas. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
         )}
       />
       <div className="grid gap-5 md:grid-cols-2">

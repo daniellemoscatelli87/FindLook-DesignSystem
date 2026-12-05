@@ -32,7 +32,7 @@ type TooltipInformacionalProps = {
   /** Linha pequena acima do título ("Bairro selecionado"). */
   rotulo?: React.ReactNode;
   titulo: React.ReactNode;
-  /** Linha abaixo do título ("Regional Boqueirão"). */
+  /** Linha abaixo do título ("Regional Sul"). */
   descricao?: React.ReactNode;
   /** Até dois números lado a lado. */
   numeros?: NumeroDoTooltip[];

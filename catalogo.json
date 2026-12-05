@@ -1047,7 +1047,7 @@
     {
       "arquivo": "src/app/components/ui/beneficios-dos-dois-lados.tsx",
       "nome": "beneficios-dos-dois-lados",
-      "quandoUsar": "BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, \"Para sua empresa\" e \"Para o Studio\"), num card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
+      "quandoUsar": "BeneficiosDosDoisLados (o que cada lado ganha, num card só): Mostra os benefícios de uma parceria para os dois lados (por exemplo, \"Para sua empresa\" e \"Para a consultoria\"), num card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3570,7 +3570,7 @@
     {
       "arquivo": "src/app/components/ui/campo-com-botao.tsx",
       "nome": "campo-com-botao",
-      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio de uma inscrição por e-mail num bloco \"Em breve\" de página inicial (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS;",
+      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Para uma inscrição por e-mail (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), sem montar à mão o campo e o botão. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no rosa clarinho, a variante \"suave\" do Button, com o texto mais escuro (--primary-text: 5,1:1 no DS Dani Moscatelli, 5,2:1 no DS FindLook).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3608,7 +3608,7 @@
           "nome": "htmlDoCampoComBotao",
           "tipo": "utilitário",
           "linha": 215,
-          "descricao": "O mesmo CampoComBotao em HTML puro (páginas sem React, como a página inicial original do site). `svgDoIcone` é o <svg> do ícone Lucide do estado ocioso, copiado da biblioteca de ícones do DS, sem width/height.",
+          "descricao": "O mesmo CampoComBotao em HTML puro (páginas sem React). `svgDoIcone` é o <svg> do ícone Lucide do estado ocioso, copiado da biblioteca de ícones do DS, sem width/height.",
           "props": [],
           "reexportaDe": null
         }
@@ -6130,7 +6130,7 @@
     {
       "arquivo": "src/app/components/ui/confete.tsx",
       "nome": "confete",
-      "quandoUsar": "Confete (comemoração de um envio que deu certo): Veio da tela final de um cadastro: papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.",
+      "quandoUsar": "Confete (comemoração de um envio que deu certo): Para a tela final de um cadastro: papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7572,7 +7572,7 @@
     {
       "arquivo": "src/app/components/ui/escala-de-notas.tsx",
       "nome": "escala-de-notas",
-      "quandoUsar": "EscalaDeNotas e GrupoDeEscalas (uma nota numa escala numerada): Veio da pesquisa Moda em Curitiba (pergunta 4: Qualidade, Estética e Variedade, de 1 a 10). Serve a qualquer nota curta: 1 a 10, 0 a 10 (NPS), 1 a 5. GrupoDeEscalas junta várias escalas num só card, separadas por divisor.",
+      "quandoUsar": "EscalaDeNotas e GrupoDeEscalas (uma nota numa escala numerada): Por exemplo, numa pesquisa: Qualidade, Estética e Variedade, de 1 a 10. Serve a qualquer nota curta: 1 a 10, 0 a 10 (NPS), 1 a 5. GrupoDeEscalas junta várias escalas num só card, separadas por divisor.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7632,7 +7632,7 @@
     {
       "arquivo": "src/app/components/ui/escolha-ordenada.tsx",
       "nome": "escolha-ordenada",
-      "quandoUsar": "EscolhaOrdenada (escolher até N opções, na ordem dos toques): Veio da pesquisa Moda em Curitiba (perguntas 2 e 5: \"Escolha até 3, na ordem\"). Classifica sem arrastar: o primeiro toque é o 1º lugar, o próximo toque fica com o próximo lugar livre; tocar de novo numa escolhida tira-a, e as que vinham depois sobem uma posição. Com o máximo atingido, as outras ficam travadas (a exclusiva continua livre).",
+      "quandoUsar": "EscolhaOrdenada (escolher até N opções, na ordem dos toques): Para perguntas de pesquisa como \"Escolha até 3, na ordem\". Classifica sem arrastar: o primeiro toque é o 1º lugar, o próximo toque fica com o próximo lugar livre; tocar de novo numa escolhida tira-a, e as que vinham depois sobem uma posição. Com o máximo atingido, as outras ficam travadas (a exclusiva continua livre).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13056,7 +13056,7 @@
     {
       "arquivo": "src/app/components/ui/item-marcavel.tsx",
       "nome": "item-marcavel",
-      "quandoUsar": "Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio de um plano de divulgação. O ItemDeChecklist do painel é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
+      "quandoUsar": "Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Por exemplo, as etapas de um plano de divulgação. O ItemDeChecklist do painel é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13372,7 +13372,7 @@
     {
       "arquivo": "src/app/components/ui/link-de-rede-social.tsx",
       "nome": "link-de-rede-social",
-      "quandoUsar": "LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de \"Me siga nas redes sociais\" da página inicial do site (`ih-redes`): o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.",
+      "quandoUsar": "LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais): A pílula branca de \"Me siga nas redes sociais\" de sites e landing pages: o ícone da rede na cor oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13655,7 +13655,7 @@
     {
       "arquivo": "src/app/components/ui/lista-de-passos.tsx",
       "nome": "lista-de-passos",
-      "quandoUsar": "Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio do passo a passo de um simulador de conversa.",
+      "quandoUsar": "Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Por exemplo, os passos para configurar um serviço.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -17158,7 +17158,7 @@
     {
       "arquivo": "src/app/components/ui/pilula-de-destaque.tsx",
       "nome": "pilula-de-destaque",
-      "quandoUsar": "PilulaDeDestaque e GrupoDePilulasDeDestaque (destaques que não são clicáveis): Os destaques curtos da seção de depoimentos da página inicial do site (`ih-tags`: \"35 recomendações\", \"Excelência e compromisso\", \"Líderes, clientes & pares\"): pílula de fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide de 18 px no vermelho do texto da marca (--primary-text), o mesmo tamanho em todas.",
+      "quandoUsar": "PilulaDeDestaque e GrupoDePilulasDeDestaque (destaques que não são clicáveis): Os destaques curtos de uma seção de depoimentos (\"35 recomendações\", \"Excelência e compromisso\", \"Líderes, clientes & pares\"): pílula de fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide de 18 px no vermelho do texto da marca (--primary-text), o mesmo tamanho em todas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -17757,7 +17757,7 @@
     {
       "arquivo": "src/app/components/ui/recorte-de-foto.tsx",
       "nome": "recorte-de-foto",
-      "quandoUsar": "RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Veio de uma página de autorização de uso de foto numa galeria: a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados escondidos da foto, como a localização.",
+      "quandoUsar": "RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Para uma foto de perfil ou de galeria: a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados escondidos da foto, como a localização.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -18472,7 +18472,7 @@
     {
       "arquivo": "src/app/components/ui/seletor-de-etapa.tsx",
       "nome": "seletor-de-etapa",
-      "quandoUsar": "Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio de uma ficha de cadastro numa área administrativa. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
+      "quandoUsar": "Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque, como na ficha de um parceiro numa área administrativa. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -18624,7 +18624,7 @@
     {
       "arquivo": "src/app/components/ui/selo-secao.tsx",
       "nome": "selo-secao",
-      "quandoUsar": "SeloSecao (selo de seção): OBSOLETO. Use a EtiquetaDeSecao (ui/etiqueta.tsx): A etiqueta de seção tem um desenho só, o de \"PROVA SOCIAL & RECONHECIMENTO\" da página inicial, em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao. - icon deixa de aparecer (o tipo não tem ícone);",
+      "quandoUsar": "SeloSecao (selo de seção): OBSOLETO. Use a EtiquetaDeSecao (ui/etiqueta.tsx): A etiqueta de seção tem um desenho só, o de \"PROVA SOCIAL & RECONHECIMENTO\", em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao. - icon deixa de aparecer (o tipo não tem ícone);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
