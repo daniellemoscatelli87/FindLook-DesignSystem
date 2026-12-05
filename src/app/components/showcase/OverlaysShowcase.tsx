@@ -639,7 +639,7 @@ const flushItems = [
     value: "billing",
     icon: CreditCard,
     label: { en: "Plan and payment", pt: "Plano e pagamento" },
-    content: { en: "Plano Essencial, R$ 19,90 por mês. Sem fidelidade: cancele quando quiser.", pt: "Plano Essencial, R$ 19,90 por mês. Sem fidelidade: cancele quando quiser." },
+    content: { en: "Plano Essencial, R$ 19,90 por mês (exemplo).", pt: "Plano Essencial, R$ 19,90 por mês (exemplo)." },
   },
   {
     value: "performance",
@@ -663,8 +663,8 @@ const faqItems = [
   },
   {
     value: "cancel",
-    label: { en: "Can I cancel whenever I want?", pt: "Posso cancelar quando quiser?" },
-    content: { en: "Yes. No commitment: cancel whenever you want.", pt: "Sim. Sem fidelidade: cancele quando quiser." },
+    label: { en: "Como mudo meu plano?", pt: "Como mudo meu plano?" },
+    content: { en: "Pela área do plano, no painel.", pt: "Pela área do plano, no painel." },
   },
   {
     value: "migration",
@@ -815,7 +815,7 @@ export function SecaoMenuEBarraDoPainel() {
                         </ItemDoMenu>
                       ))}
                     </GrupoDoMenu>
-                    <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" className="mt-2" />
+                    <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" className="mt-2" />
                   </nav>
                 </div>
                 <ListaDePartes itens={partesDoMenu} />

@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Planos de exemplo fictícios"),
+    desc: pt("Os exemplos de planos, preços e condições usam nomes e valores fictícios: Inicial, Profissional e Completo."),
+    detalhes: pt("Card \"Design system genérico\", resposta p2 da dona do produto (05/12/2026: o DS não deve revelar a regra de negócio do produto antes do lançamento; a temática fica). Planos de exemplo (shared/planos.ts): Inicial R$ 49, Profissional R$ 99 e Completo R$ 199, com \"Recurso de exemplo 1 a 10\". CardDePlano e assinatura nos exemplos: Plano Profissional, R$ 99. A frase de cancelamento saiu dos exemplos e do texto padrão do FormularioApresentarLoja (o padrão agora é nenhuma frase; o produto passa as dele)."),
+    page: "templates",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Textos genéricos em todo o DS"),
     desc: pt("As explicações e as notas dos componentes dizem como usar cada peça, sem citar as páginas ou os produtos que a usam."),
     detalhes: pt("Card \"Design system genérico\" (regra da dona do produto de 04/12/2026: o DS não menciona os produtos). Páginas, comentários dos componentes e catálogo: menções ao produto e às páginas dele trocadas por usos genéricos (por exemplo, \"um painel\", \"um cadastro\"). Os arquivos compartilhados voltaram a ser iguais nos dois DS. Valores padrão de componentes e conteúdos do produto nos exemplos ficaram para decisão da dona do produto."),

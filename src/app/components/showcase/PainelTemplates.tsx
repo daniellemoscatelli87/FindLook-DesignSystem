@@ -153,7 +153,7 @@ function ConteudoDoMenu({ ativo, onIr, primeiroRef }: { ativo: PaginaId; onIr: (
         <GrupoDoMenu expansivel padraoAberto titulo="Minha loja" icone={<Store />} className="mt-1">{menuMinhaLoja.map((i, n) => item(i, n + 1))}</GrupoDoMenu>
       </NavDoMenu>
       <div className="shrink-0 border-t border-border p-3">
-        <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" onAcao={() => onIr("planos")} />
+        <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" onAcao={() => onIr("planos")} />
       </div>
     </div>
   );

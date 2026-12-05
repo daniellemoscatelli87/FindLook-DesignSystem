@@ -1320,18 +1320,18 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
       <section id="card-plano" className="scroll-mt-32">
         <SectionHeader
           title="Card de plano"
-          description="Mostra o plano atual da loja no menu do painel, com o mesmo nome e preço da página de planos (Visibilidade, Desempenho ou Oportunidades), e leva para a gestão do plano."
+          description="Mostra o plano atual da loja no menu do painel, com o mesmo nome e preço da página de planos (por exemplo, Inicial, Profissional ou Completo), e leva para a gestão do plano."
         />
         <div className="space-y-5">
           <div>
             <GradeDeCards className="gap-5 sm:grid-cols-2 lg:max-w-3xl data-[layout=lista]:*:max-w-sm">
               <ItemDaGrade>
                 <RotuloVariante nome="Completo" prop="padrão" />
-                <CardDePlano plano="Plano Desempenho" preco="R$ 149" descricao="Análise de interesse, desempenho e recomendações para a sua loja." />
+                <CardDePlano plano="Plano Profissional" preco="R$ 99" descricao="Os recursos do plano (texto de exemplo)." />
               </ItemDaGrade>
               <ItemDaGrade>
                 <RotuloVariante nome="Compacto" prop="compacto" />
-                <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" />
+                <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" />
               </ItemDaGrade>
             </GradeDeCards>
           </div>

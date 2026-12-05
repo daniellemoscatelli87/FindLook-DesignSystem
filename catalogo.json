@@ -2868,7 +2868,7 @@
     {
       "arquivo": "src/app/components/ui/cadastro-lojista.tsx",
       "nome": "cadastro-lojista",
-      "quandoUsar": "Cadastro do lojista: 1º passo, na gaveta \"Vamos apresentar sua loja?\" (página para parceiros): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e \"Sem fidelidade: cancele quando quiser.\" - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).",
+      "quandoUsar": "Cadastro do lojista: 1º passo, na gaveta \"Vamos apresentar sua loja?\" (página para parceiros): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e, se o produto passar, frases de tranquilidade. - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {

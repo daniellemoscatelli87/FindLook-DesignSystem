@@ -15,7 +15,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  * Cadastro do lojista
  *
  * 1º passo, na gaveta "Vamos apresentar sua loja?" (página para parceiros):
- * - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e "Sem fidelidade: cancele quando quiser."
+ * - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e, se o produto passar, frases de tranquilidade.
  * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).
  *
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
@@ -55,7 +55,7 @@ const textosPadraoApresentar = {
   email: "E-mail",
   emailPlaceholder: "nome@exemplo.com",
   botao: "Continuar",
-  tranquilidade: ["Sem fidelidade: cancele quando quiser."],
+  tranquilidade: [] as string[],
   jaTem: "Já tem conta?",
   entrar: "Entrar",
   fechar: "Fechar",

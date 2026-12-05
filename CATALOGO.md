@@ -242,7 +242,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### cadastro-lojista
 
 - **Arquivo:** [src/app/components/ui/cadastro-lojista.tsx](src/app/components/ui/cadastro-lojista.tsx)
-- **Quando usar:** Cadastro do lojista: 1º passo, na gaveta "Vamos apresentar sua loja?" (página para parceiros): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e "Sem fidelidade: cancele quando quiser." - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).
+- **Quando usar:** Cadastro do lojista: 1º passo, na gaveta "Vamos apresentar sua loja?" (página para parceiros): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e, se o produto passar, frases de tranquilidade. - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).
 - **Componentes:**
   - `FormularioApresentarLoja` (props: `variante`, `idTitulo`, `valoresIniciais`, `onContinuar`, `validar`, `hrefEntrar`, `textos`, `className`)
   - `GavetaApresentarLoja` (props: `aberta`, `onAbertaChange`, `tom`, `container`, `textos`)

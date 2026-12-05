@@ -301,7 +301,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 nivel={3}
                 icone={<Zap />}
                 titulo="Plano"
-                descricao="Plano Desempenho · R$ 149,00 por mês · renova em 1º de dez. de 2026"
+                descricao="Plano Profissional · R$ 99,00 por mês · renova em 1º de dez. de 2026"
                 acao={<button type="button" className={`h-9 px-3 rounded-md border border-[var(--border-strong)] bg-card text-body-sm font-medium text-foreground hover:bg-accent ${foco}`}>Ver planos</button>}
               />
 
@@ -1604,7 +1604,7 @@ function LandingTemplate() {
                 <BarChart aria-hidden className="h-4 w-4 text-info" />
               </div>
               <h3 className="text-body-sm font-bold text-foreground mb-1">Entenda o interesse pelas suas peças</h3>
-              <p className="text-label text-muted-foreground leading-snug mb-3">Veja quais peças são mais vistas, favoritadas e procuradas na sua região. Nos planos Desempenho e Oportunidades.</p>
+              <p className="text-label text-muted-foreground leading-snug mb-3">Veja quais peças são mais vistas, favoritadas e procuradas na sua região. Nos planos Profissional e Completo.</p>
               <div className="flex flex-wrap gap-2">
                 {["Favoritos", "Reservas", "Contatos", "Buscas compatíveis"].map(chip => (
                   <span key={chip} className="text-caption px-2 py-1 rounded-full bg-muted text-muted-foreground font-medium border border-border">{chip}</span>
@@ -1695,7 +1695,7 @@ function LandingTemplate() {
           {/* Do tablet em diante: tabela comparativa, que cabe na largura (sem rolagem horizontal). */}
           <div className="relative hidden sm:block max-w-2xl mx-auto rounded-lg border border-border overflow-hidden" style={{ boxShadow: "var(--shadow-md)" }}>
             <table className="w-full border-collapse">
-              <caption className="sr-only">Comparativo dos planos Visibilidade, Desempenho e Oportunidades</caption>
+              <caption className="sr-only">Comparativo dos planos Inicial, Profissional e Completo</caption>
               <thead>
                 <tr className="border-b border-border bg-muted/40">
                   <th scope="col" className="px-4 py-3 text-left text-caption font-semibold text-muted-foreground">Recurso</th>
