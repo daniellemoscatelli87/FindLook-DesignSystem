@@ -1907,7 +1907,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 664,
+          "linha": 666,
           "uso": "direto",
           "exports": [
             "Button"
@@ -10071,7 +10071,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 664,
+          "linha": 666,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -15280,7 +15280,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 664,
+          "linha": 666,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -25177,7 +25177,7 @@
       "nome": "MiniaturaDeLargura",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 205,
+      "linha": 206,
       "descricao": "Miniatura de uma largura (demonstração): o cabeçalho montado numa largura fixa, como numa tela daquele tamanho, e reduzido para caber no espaço da página.",
       "pagina": "cabecalho-interno",
       "paginaRotulo": "Cabeçalho interno",
@@ -25214,7 +25214,7 @@
       "nome": "AreaQueArrasta",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 287,
+      "linha": 289,
       "descricao": "Área da janela ampliada que rola para os lados: com o dedo, a rolagem do próprio aparelho; com o mouse, dá para arrastar (a mão aberta mostra que dá). Recebe o foco (as setas rolam) e tem nome para leitores de tela.",
       "pagina": "cabecalho-interno",
       "paginaRotulo": "Cabeçalho interno",
@@ -25243,7 +25243,7 @@
       "nome": "ConteudoDaAba",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 315,
+      "linha": 317,
       "descricao": "Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa).",
       "pagina": "cabecalho-interno",
       "paginaRotulo": "Cabeçalho interno",
@@ -25258,7 +25258,7 @@
       "nome": "TelaDeExemplo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-      "linha": 335,
+      "linha": 337,
       "descricao": "Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela.",
       "pagina": "cabecalho-interno",
       "paginaRotulo": "Cabeçalho interno",
@@ -30235,7 +30235,7 @@
           "titulo": "Cabeçalho da página",
           "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 664
+          "linha": 666
         }
       ]
     },

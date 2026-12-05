@@ -195,7 +195,8 @@ function MolduraAjustavel({ children }: { children: React.ReactNode }) {
  * reduzido para caber no espaço da página. O cabeçalho mede a largura dele mesmo (a redução não muda a medida), então
  * cada miniatura mostra o passo que aquela largura provoca. A moldura recebe a barra do pé quando ela aparece.
  * A miniatura é só uma imagem (inert: fora do Tab e da leitura de tela). Ao tocar ou clicar nela, ou no botão
- * "Ampliar", ela abre na janela do DS (Dialog) no tamanho de verdade, para ler no celular: dentro da janela, a área do
+ * "Ampliar", ela abre na janela do DS (Dialog) no tamanho de verdade, só a imagem (o título e a explicação ficam para os
+ * leitores de tela), para ler no celular: dentro da janela, a área do
  * cabeçalho rola para os lados (e dá para arrastar com o mouse) quando a largura não cabe na tela. A janela fecha no X,
  * no Esc e ao tocar fora, e o foco volta para o botão "Ampliar".
  * Abaixo de 768 px, onde a imagem fica pequena, o botão "Ampliar" sai da vista: a própria imagem mostra que abre, com
@@ -258,7 +259,8 @@ export function MiniaturaDeLargura({ largura, children, rotulo, passo, titulo }:
         className="grid max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden p-0 sm:max-w-none"
         style={{ width: `min(calc(100vw - 2rem), ${largura + 50}px)` }}
       >
-        <DialogHeader className="px-5 pt-5 pb-4 pr-14 text-left sm:px-6 sm:pt-6 sm:text-left">
+        {/* Só a imagem ampliada: o título e a explicação ficam só para leitores de tela. */}
+        <DialogHeader className="sr-only">
           <DialogTitle className="leading-snug">{nomeDoPasso}: {titulo}</DialogTitle>
           <DialogDescription>
             {t(`The header at ${largura} px, its real size. If it does not fit, drag sideways to see all of it.`, `O cabeçalho em ${largura} px, no tamanho de verdade. Se não couber, arraste para os lados para ver tudo.`)}
@@ -304,7 +306,7 @@ function AreaQueArrasta({ rotulo, children }: { rotulo: string; children: React.
       }}
       onPointerUp={() => { arrasto.current = null; }}
       onPointerCancel={() => { arrasto.current = null; }}
-      className="min-h-0 cursor-grab overflow-auto overscroll-contain px-5 pb-5 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:cursor-grabbing sm:px-6 sm:pb-6"
+      className="min-h-0 cursor-grab overflow-auto overscroll-contain px-5 pt-14 pb-5 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:cursor-grabbing sm:px-6 sm:pb-6"
     >
       {children}
     </div>
