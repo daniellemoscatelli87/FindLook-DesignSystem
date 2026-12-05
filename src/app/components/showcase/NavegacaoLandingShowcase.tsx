@@ -127,12 +127,136 @@ function ConteudoDoHero({ titulo, celular = false }: { titulo: string; celular?:
   );
 }
 
+/** Peças da documentação do HeroComAba (ui/hero-com-aba.tsx), usadas na página Estrutura de página › Hero. */
+export function useSecoesDoHeroComAba() {
+  const { t } = useI18n();
+  const caixaHeroPc = useRef<HTMLDivElement>(null);
+  const caixaHeroCel = useRef<HTMLDivElement>(null);
+  const quando = t("O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.", "O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.");
+  const variacoes = t("Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.");
+  const estados: React.ReactNode[][] = [          [t("Hover", "Hover"), t("A cápsula da seta fica cinza claro (--accent), nunca rosa.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
+          [t("Foco pelo teclado", "Foco pelo teclado"), t("Contorno interno de 2 px em --primary em volta da aba.", "Contorno interno de 2 px em --primary em volta da aba.")],
+          [t("Na dobra (celular e tablet)", "Na dobra (celular e tablet)"), t("O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".", "O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".")],
+          [t("Abrindo", "Abrindo"), t("Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.", "Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.")],
+          [t("Grudado", "Grudado"), t("A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.", "A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.")],
+          [t("Fechando", "Fechando"), t("Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.", "Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.")],
+          [t("Menos movimento", "Menos movimento"), t("As duas passagens são instantâneas, e a seta vira sem transição.", "As duas passagens são instantâneas, e a seta vira sem transição.")],
+          [t("Computador", "Computador"), t("Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.", "Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.")],
+  ];
+  const acessibilidade = t("No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.", "No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.");
+  const props: React.ReactNode[][] = [          [<Mono>alvo</Mono>, t("id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.", "id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.")],
+          [<Mono>rotulo</Mono>, t("Texto da aba. Padrão: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
+          [<Mono>corDaAba</Mono>, t("Cor da seção seguinte, por token. Padrão: var(--card) (branco).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
+          [<Mono>fundo</Mono>, t("Cor do painel, por token. Padrão: o cinza do fundo da página.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
+          [<Mono>telaCheia</Mono>, t("O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.", "O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
+          [<Mono>espiada</Mono>, t("Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.", "Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.")],
+          [<Mono>sobePorCima</Mono>, t("No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.", "No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.")],
+          [<Mono>topo</Mono>, t("Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
+          [<Mono>deslocamento</Mono>, t("Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).", "Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).")],
+          [<Mono>tela</Mono>, t("\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
+          [<Mono>raiz</Mono>, t("Contêiner com rolagem própria (demonstrações).", "Contêiner com rolagem própria (demonstrações).")],
+  ];
+  const api = `<HeroComAba alvo="#sobre">
+  {/* conteúdo do hero: selo, título, texto, ação, foto */}
+</HeroComAba>
+<section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`;
+  const html = `<!-- data-tela-cheia: o hero termina na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
+     data-sobe: no celular e no tablet, o hero fica parado e o cartão da seção seguinte sobe por cima, a partir da tampa,
+     que gruda com o topo da aba 8 px abaixo do cabeçalho (--altura-cabecalho + --hero-folga). Os dois estados (a
+     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) vêm do script do
+     componente; sem ele, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
+     data-espiada: só no site Dani Moscatelli (96 px da seção seguinte na dobra). -->
+<section class="ds-hero-com-aba" data-tela-cheia data-sobe>
+  <div class="ds-hero-com-aba-painel">
+    … conteúdo do hero …
+    <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
+  </div>
+</section>
+<div class="ds-hero-com-aba-tampa" data-sobe>  <!-- com o cartão grudado, data-aberto: a seta vira para cima -->
+  <button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true">…</span></button>
+</div>
+<section id="sobre" class="ds-alvo-de-ancora">…</section>`;
+  const faca = [          t("Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima.", "Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima."),
+          t("Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
+          t("Aponte a aba para a seção que vem de fato a seguir, com um id de verdade.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
+          t("Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir.", "Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir."),
+          t("Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
+          t("Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada.", "Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada."),
+  ];
+  const naoFaca = [          t("Não pinte a aba de cinza nem de outra cor que não a da seção seguinte.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
+          t("Não ponha texto nem botões onde a aba fica (o centro da base do hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
+          t("Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
+          t("Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho.", "Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho."),
+          t("Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli.", "Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli."),
+          t("Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele.", "Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele."),
+  ];
+  const demoComputador = (
+          <div className="hidden space-y-2 md:block">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Computador (a partir de 1024 px)", "Computador (a partir de 1024 px)")}</p>
+            <CaixaDeRolagem refCaixa={caixaHeroPc} rotulo={t("Hero no computador", "Hero no computador")} altura="h-144">
+              <HeroComAba raiz={caixaHeroPc} className={FUNDO_DO_HERO} tela="computador" telaCheia={false} rotulo={t("Saiba mais", "Saiba mais")} alvo="#hero-pc-proxima" classNamePainel="px-10 pt-12">
+                <ConteudoDoHero titulo={t("Título do hero de exemplo", "Título do hero de exemplo")} />
+              </HeroComAba>
+              <div id="hero-pc-proxima" className="px-10 py-10">
+                <h3 className="text-h4 font-bold text-foreground">{t("Seção seguinte", "Seção seguinte")}</h3>
+                <p className="mt-2 text-body text-muted-foreground">{t("Branca, como a aba: as duas viram uma peça só.", "Branca, como a aba: as duas viram uma peça só.")}</p>
+              </div>
+              <Recheio linhas={4} />
+            </CaixaDeRolagem>
+          </div>
+  );
+  const demoCelular = (
+          <div className="space-y-2">
+            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Celular e tablet", "Celular e tablet")}</p>
+            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
+            <div className="mx-auto w-full max-w-[24.375rem]">
+              <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero no celular", "Hero no celular")} altura="h-140">
+                <CabecalhoDoSite
+                  raiz={caixaHeroCel}
+                  tela="celular"
+                  esconderAoRolar={false}
+                  transparenteNoTopo={false}
+                  itens={[{ id: "inicio", rotulo: t("Início", "Início"), href: "#hero-cel-proxima" }, { id: "sobre", rotulo: t("Sobre", "Sobre"), href: "#hero-cel-proxima" }]}
+                  atual="inicio"
+                  inicioHref="#hero-cel-proxima"
+                  acao={{ rotulo: t("Contato", "Contato"), href: "#hero-cel-proxima" }}
+                />
+                <HeroComAba raiz={caixaHeroCel} className={FUNDO_DO_HERO} tela="celular" rotulo={t("Saiba mais", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
+                  <ConteudoDoHero celular titulo={t("Título do hero de exemplo", "Título do hero de exemplo")} />
+                </HeroComAba>
+                <div id="hero-cel-proxima" className="px-6 py-8">
+                  <h3 className="text-h4 font-bold text-foreground">{t("Seção seguinte", "Seção seguinte")}</h3>
+                  <p className="mt-2 text-body text-muted-foreground">{t("O cartão começa com os cantos arredondados, com a aba no centro.", "O cartão começa com os cantos arredondados, com a aba no centro.")}</p>
+                </div>
+                <Recheio linhas={9} />
+              </CaixaDeRolagem>
+            </div>
+          </div>
+  );
+  const medidas = (
+          <DataTable
+            head={[t("Medida", "Medida"), t("Computador", "Computador"), t("Celular e tablet", "Celular e tablet")]}
+            rows={[
+              [t("Rolagem", "Rolagem"), t("O hero rola com a página", "O hero rola com a página"), t("Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio", "Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio")],
+              [t("Altura (telaCheia)", "Altura (telaCheia)"), t("A primeira tela menos os 16 px de respiro", "A primeira tela menos os 16 px de respiro"), t("A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)", "A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)")],
+              [t("Folga abaixo do cabeçalho", "Folga abaixo do cabeçalho"), "—", t("8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero", "8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero")],
+              [t("Cor do hero (fundo)", "Cor do hero (fundo)"), t("Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100", "Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100"), t("O mesmo", "O mesmo")],
+              [t("Painel", "Painel"), t("16 px de respiro em volta, cantos de 32 px", "16 px de respiro em volta, cantos de 32 px"), t("De ponta a ponta; seção seguinte com cantos de 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
+              [t("Aba", "Aba"), t("320 × 56 px, cantos de cima de 40 px, 12 px de respiro", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, cantos de cima de 20 px; área de toque de 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
+              [t("Texto", "Texto"), t("16 px seminegrito, a 16 px da cápsula", "16 px seminegrito, a 16 px da cápsula"), t("12 px seminegrito, a 8 px da cápsula", "12 px seminegrito, a 8 px da cápsula")],
+              [t("Cápsula da seta", "Cápsula da seta"), t("20 × 32 px, borda grafite 100, seta de 14 px em --primary", "20 × 32 px, borda grafite 100, seta de 14 px em --primary"), t("14 × 20 px, seta de 10 px", "14 × 20 px, seta de 10 px")],
+              [t("Saiba mais", "Saiba mais"), t("Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho", "Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho"), t("Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento", "Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento")],
+              [t("Movimento", "Movimento"), t("A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro", "A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro"), t("Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco", "Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco")],
+            ]}
+          />
+  );
+  return { quando, variacoes, estados, acessibilidade, props, api, html, faca, naoFaca, demoComputador, demoCelular, medidas };
+}
+
 export function NavegacaoLandingShowcase() {
   const { t } = useI18n();
   const caixaExemplo = useRef<HTMLDivElement>(null);
   const rodapeExemplo = useRef<HTMLElement>(null);
-  const caixaHeroPc = useRef<HTMLDivElement>(null);
-  const caixaHeroCel = useRef<HTMLDivElement>(null);
   const caixaParallax = useRef<HTMLDivElement>(null);
   const caixaMenu = useRef<HTMLDivElement>(null);
   const caixaMenuVertical = useRef<HTMLDivElement>(null);
@@ -158,7 +282,7 @@ export function NavegacaoLandingShowcase() {
       <div className="space-y-4">
         <SectionHeader
           title={t("Navegação de landing page", "Navegação de landing page")}
-          description={t("As peças que conduzem a leitura de uma página longa: o hero com a aba Saiba mais, as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.", "As peças que conduzem a leitura de uma página longa: o hero com a aba Saiba mais, as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.")}
+          description={t("As peças que conduzem a leitura de uma página longa: as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.", "As peças que conduzem a leitura de uma página longa: as curvas entre seções, o parallax, o menu de âncoras com a seção em leitura, a barra de leitura, a seção fixa, a entrada ao rolar e o voltar ao topo. Cada uma é um componente (mesma API nos dois DS) e um conjunto de classes de CSS puro para as páginas em HTML do site, de uma fonte só: as classes ficam no theme.css e os componentes usam as mesmas.")}
         />
       </div>
 
@@ -224,133 +348,6 @@ export function NavegacaoLandingShowcase() {
           </div>
         </CaixaDeRolagem>
       </section>
-
-      {/* 2. Hero com a aba Saiba mais */}
-      <Bloco
-        id="nav-hero-aba"
-        titulo={t("Hero com a aba Saiba mais", "Hero com a aba Saiba mais")}
-        quando={t("O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.", "O hero das páginas do site do estúdio Dani Moscatelli (página inicial, Projeto Piloto, Rede de Parceiros), trazido como está: um painel grande e arredondado com uma aba branca recortada no centro da base, com Saiba mais e a seta numa cápsula. A aba tem a cor da seção seguinte, então as duas viram uma peça só. Na abertura da página, o hero ocupa a primeira tela e termina exatamente na dobra: ali aparecem só a aba e a borda arredondada do cartão, nada da seção seguinte. No celular e no tablet, o cartão tem dois estados: tocar em Saiba mais ↓, ou deslizar para cima no hero, faz o cartão subir sozinho num movimento só e grudar 8 px abaixo do cabeçalho, e a aba vira Saiba mais ↑; tocar nela, ou voltar ao começo do conteúdo e puxar para baixo, devolve o hero. No computador, a aba leva à seção seguinte com rolagem suave.")}
-        arquivo="ui/hero-com-aba.tsx"
-        nomes={["HeroComAba", "AbaSaibaMais"]}
-        variacoes={t("Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.", "Computador (a partir de 1024 px): painel arredondado com 16 px de respiro em volta e a aba subindo da base. Celular e tablet: de ponta a ponta, com a aba menor e a seção seguinte num cartão de cantos arredondados, em dois estados (na dobra ou grudado abaixo do cabeçalho). Com telaCheia (padrão), o hero ocupa a primeira tela e termina na dobra; no celular e no tablet, a altura é a da tela visível menos o cabeçalho do site. Exceção do site Dani Moscatelli: espiada deixa 96 px da seção seguinte à mostra na dobra; fora dele, não use. A cor da aba (corDaAba) e a do painel (fundo) vêm de tokens; o texto vem de rotulo. Os dois desenhos estão acima, com o hero em grafite 100.")}
-        estados={[
-          [t("Hover", "Hover"), t("A cápsula da seta fica cinza claro (--accent), nunca rosa.", "A cápsula da seta fica cinza claro (--accent), nunca rosa.")],
-          [t("Foco pelo teclado", "Foco pelo teclado"), t("Contorno interno de 2 px em --primary em volta da aba.", "Contorno interno de 2 px em --primary em volta da aba.")],
-          [t("Na dobra (celular e tablet)", "Na dobra (celular e tablet)"), t("O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".", "O hero ocupa a tela até a dobra; ali ficam só a aba Saiba mais ↓ e a borda arredondada do cartão. aria-expanded=\"false\".")],
-          [t("Abrindo", "Abrindo"), t("Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.", "Tocar na aba, deslizar ou rolar para cima no hero, ou apertar seta para baixo, Page Down ou espaço faz o cartão subir sozinho, num movimento só (600 ms, --duration-xslow, --ease-in-out), e grudar com o topo da aba 8 px abaixo do cabeçalho. Não há arraste: durante a passagem, a rolagem da pessoa espera. O foco vai para a seção do cartão.")],
-          [t("Grudado", "Grudado"), t("A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.", "A aba mostra Saiba mais ↑ (aria-expanded=\"true\") e o conteúdo do cartão rola por baixo da borda dele; a faixa de 8 px entre o cabeçalho e a aba mostra o fundo do hero. Ao voltar rolando, o conteúdo para no começo.")],
-          [t("Fechando", "Fechando"), t("Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.", "Tocar na aba, ou puxar para baixo (ou apertar seta para cima, Page Up ou Home) no começo do conteúdo, devolve o estado inicial, também num movimento só. O foco volta para a aba.")],
-          [t("Menos movimento", "Menos movimento"), t("As duas passagens são instantâneas, e a seta vira sem transição.", "As duas passagens são instantâneas, e a seta vira sem transição.")],
-          [t("Computador", "Computador"), t("Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.", "Rolagem suave até a seção seguinte, parando logo abaixo do cabeçalho fixo; o foco vai para ela. A aba sobe da base do painel ao abrir a página (0,7 s, depois de 0,6 s); sem entrada com menos movimento.")],
-        ]}
-        acessibilidade={t("No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.", "No celular e no tablet, a aba é um botão com aria-expanded (falso na dobra, verdadeiro com o cartão grudado) e aria-controls apontando para a seção do cartão; ao abrir, o foco vai para essa seção (tabindex -1) e, ao fechar, volta para a aba. As teclas de rolagem (setas, Page Up e Page Down, espaço e Home) fazem as mesmas passagens. No computador, a aba é um link de verdade (href=\"#id\"), que funciona também sem JavaScript. Área de toque de 44 px no celular (8 px invisíveis acima e abaixo da aba de 28 px). A seta é aria-hidden: o texto diz a ação e o aria-expanded diz o estado.")}
-        props={[
-          [<Mono>alvo</Mono>, t("id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.", "id da seção seguinte (\"#sobre\"), que recebe o foco ao abrir. Sem ele, o elemento logo depois do hero.")],
-          [<Mono>rotulo</Mono>, t("Texto da aba. Padrão: Saiba mais.", "Texto da aba. Padrão: Saiba mais.")],
-          [<Mono>corDaAba</Mono>, t("Cor da seção seguinte, por token. Padrão: var(--card) (branco).", "Cor da seção seguinte, por token. Padrão: var(--card) (branco).")],
-          [<Mono>fundo</Mono>, t("Cor do painel, por token. Padrão: o cinza do fundo da página.", "Cor do painel, por token. Padrão: o cinza do fundo da página.")],
-          [<Mono>telaCheia</Mono>, t("O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.", "O hero ocupa a primeira tela e termina na dobra (a borda de baixo da tela), só com a aba e a borda do cartão ali, nunca no meio. No celular e no tablet: a altura da tela visível menos o cabeçalho do site; numa caixa com rolagem própria, a altura da caixa. Padrão: sim.")],
-          [<Mono>espiada</Mono>, t("Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.", "Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada, data-espiada). Fora desse site, não use. Padrão: não.")],
-          [<Mono>sobePorCima</Mono>, t("No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.", "No celular e no tablet, o hero fica parado atrás e o cartão da seção seguinte sobe por cima dele, em dois estados: na dobra ou grudado 8 px abaixo do cabeçalho (padrão: sim). O que vem depois do hero, no mesmo contêiner, ganha uma camada acima dele e, sem fundo próprio, o branco do card.")],
-          [<Mono>topo</Mono>, t("Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.", "Altura do que fica acima do hero na primeira tela (o cabeçalho do site), para a aba cair na dobra. \"auto\" (padrão) mede sozinho; 0 quando o cabeçalho flutua por cima do hero. Em CSS puro: a variável --altura-cabecalho.")],
-          [<Mono>deslocamento</Mono>, t("Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).", "Altura do cabeçalho fixo. No celular e no tablet, o cartão gruda 8 px abaixo dele (--hero-folga); no computador, a rolagem para logo abaixo dele. \"auto\" (padrão) lê o cabeçalho do site (e, na rolagem do computador, o menu de âncoras fixo).")],
-          [<Mono>tela</Mono>, t("\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.", "\"celular\" ou \"computador\" força um desenho (demonstrações). Padrão: pela largura da tela, 1024 px.")],
-          [<Mono>raiz</Mono>, t("Contêiner com rolagem própria (demonstrações).", "Contêiner com rolagem própria (demonstrações).")],
-        ]}
-        api={`<HeroComAba alvo="#sobre">
-  {/* conteúdo do hero: selo, título, texto, ação, foto */}
-</HeroComAba>
-<section id="sobre">…</section>  {/* seção seguinte, no branco do card */}`}
-        html={`<!-- data-tela-cheia: o hero termina na dobra. No celular, o hero tem a tela visível (100svh) menos --altura-cabecalho.
-     data-sobe: no celular e no tablet, o hero fica parado e o cartão da seção seguinte sobe por cima, a partir da tampa,
-     que gruda com o topo da aba 8 px abaixo do cabeçalho (--altura-cabecalho + --hero-folga). Os dois estados (a
-     passagem num movimento só, data-aberto na tampa, aria-expanded na aba e data-colada no hero) vêm do script do
-     componente; sem ele, use na tampa um link (<a href="#sobre">) no lugar do botão, e a página rola até a seção.
-     data-espiada: só no site Dani Moscatelli (96 px da seção seguinte na dobra). -->
-<section class="ds-hero-com-aba" data-tela-cheia data-sobe>
-  <div class="ds-hero-com-aba-painel">
-    … conteúdo do hero …
-    <a class="ds-aba-saiba-mais" href="#sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg …seta para baixo do Lucide…></svg></span></a>
-  </div>
-</section>
-<div class="ds-hero-com-aba-tampa" data-sobe>  <!-- com o cartão grudado, data-aberto: a seta vira para cima -->
-  <button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="sobre">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true">…</span></button>
-</div>
-<section id="sobre" class="ds-alvo-de-ancora">…</section>`}
-        faca={[
-          t("Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima.", "Informe a altura do cabeçalho da página (--altura-cabecalho, ou use o CabecalhoDoSite) e deixe-o sempre visível (esconderAoRolar={false}), como no site: o cartão gruda 8 px abaixo dele, nunca por baixo nem por cima."),
-          t("Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só.", "Deixe a seção seguinte da mesma cor da aba (branco, por padrão), para as duas virarem uma peça só."),
-          t("Aponte a aba para a seção que vem de fato a seguir, com um id de verdade.", "Aponte a aba para a seção que vem de fato a seguir, com um id de verdade."),
-          t("Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir.", "Mantenha telaCheia (padrão) no hero que abre a página: na dobra ficam só a aba e a borda do cartão, que convidam a abrir."),
-          t("Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação.", "Deixe o conteúdo do hero caber na primeira tela do celular: selo, título, uma frase e uma ação."),
-          t("Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada.", "Ponha o hero e as seções seguintes no mesmo contêiner, cada uma com fundo (a cor da aba), com pelo menos uma tela de conteúdo depois do hero: elas formam o cartão que sobe por cima do hero e depois rolam por baixo da borda grudada."),
-        ]}
-        naoFaca={[
-          t("Não pinte a aba de cinza nem de outra cor que não a da seção seguinte.", "Não pinte a aba de cinza nem de outra cor que não a da seção seguinte."),
-          t("Não ponha texto nem botões onde a aba fica (o centro da base do hero).", "Não ponha texto nem botões onde a aba fica (o centro da base do hero)."),
-          t("Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela.", "Não desligue telaCheia nem fixe uma altura menor no hero de abertura: a aba vai parar no meio da tela."),
-          t("Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho.", "Não grude outro elemento entre o cabeçalho e o cartão, nem deixe o cartão acompanhar o dedo ou parar no meio: ele só tem dois estados, na dobra ou grudado abaixo do cabeçalho."),
-          t("Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli.", "Não mostre o conteúdo da seção seguinte na dobra: a espiada (espiada) é só do site Dani Moscatelli."),
-          t("Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele.", "Não ponha botões flutuantes nem elementos fixos logo depois do hero, no mesmo contêiner: deixe-os fora dele."),
-        ]}
-      >
-        <div className="space-y-6">
-          <div className="hidden space-y-2 md:block">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Computador (a partir de 1024 px)", "Computador (a partir de 1024 px)")}</p>
-            <CaixaDeRolagem refCaixa={caixaHeroPc} rotulo={t("Hero no computador", "Hero no computador")} altura="h-144">
-              <HeroComAba raiz={caixaHeroPc} className={FUNDO_DO_HERO} tela="computador" telaCheia={false} rotulo={t("Saiba mais", "Saiba mais")} alvo="#hero-pc-proxima" classNamePainel="px-10 pt-12">
-                <ConteudoDoHero titulo={t("Título do hero de exemplo", "Título do hero de exemplo")} />
-              </HeroComAba>
-              <div id="hero-pc-proxima" className="px-10 py-10">
-                <h3 className="text-h4 font-bold text-foreground">{t("Seção seguinte", "Seção seguinte")}</h3>
-                <p className="mt-2 text-body text-muted-foreground">{t("Branca, como a aba: as duas viram uma peça só.", "Branca, como a aba: as duas viram uma peça só.")}</p>
-              </div>
-              <Recheio linhas={4} />
-            </CaixaDeRolagem>
-          </div>
-          <div className="space-y-2">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Celular e tablet", "Celular e tablet")}</p>
-            <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{t("Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.", "Na dobra, só a aba e a borda do cartão. Toque em Saiba mais (ou deslize para cima no hero): o cartão sobe sozinho e gruda 8 px abaixo do cabeçalho; role o conteúdo dentro do quadro. Toque em Saiba mais de novo, ou volte ao começo do conteúdo e puxe para baixo, para voltar.")}</p>
-            <div className="mx-auto w-full max-w-[24.375rem]">
-              <CaixaDeRolagem refCaixa={caixaHeroCel} rotulo={t("Hero no celular", "Hero no celular")} altura="h-140">
-                <CabecalhoDoSite
-                  raiz={caixaHeroCel}
-                  tela="celular"
-                  esconderAoRolar={false}
-                  transparenteNoTopo={false}
-                  itens={[{ id: "inicio", rotulo: t("Início", "Início"), href: "#hero-cel-proxima" }, { id: "sobre", rotulo: t("Sobre", "Sobre"), href: "#hero-cel-proxima" }]}
-                  atual="inicio"
-                  inicioHref="#hero-cel-proxima"
-                  acao={{ rotulo: t("Contato", "Contato"), href: "#hero-cel-proxima" }}
-                />
-                <HeroComAba raiz={caixaHeroCel} className={FUNDO_DO_HERO} tela="celular" rotulo={t("Saiba mais", "Saiba mais")} alvo="#hero-cel-proxima" classNamePainel="flex flex-col justify-center px-6 pt-8">
-                  <ConteudoDoHero celular titulo={t("Título do hero de exemplo", "Título do hero de exemplo")} />
-                </HeroComAba>
-                <div id="hero-cel-proxima" className="px-6 py-8">
-                  <h3 className="text-h4 font-bold text-foreground">{t("Seção seguinte", "Seção seguinte")}</h3>
-                  <p className="mt-2 text-body text-muted-foreground">{t("O cartão começa com os cantos arredondados, com a aba no centro.", "O cartão começa com os cantos arredondados, com a aba no centro.")}</p>
-                </div>
-                <Recheio linhas={9} />
-              </CaixaDeRolagem>
-            </div>
-          </div>
-          <DataTable
-            head={[t("Medida", "Medida"), t("Computador", "Computador"), t("Celular e tablet", "Celular e tablet")]}
-            rows={[
-              [t("Rolagem", "Rolagem"), t("O hero rola com a página", "O hero rola com a página"), t("Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio", "Dois estados: o hero parado com a aba na dobra, ou o cartão grudado 8 px abaixo do cabeçalho, com os cantos de 28 px e o conteúdo rolando por baixo; nada no meio")],
-              [t("Altura (telaCheia)", "Altura (telaCheia)"), t("A primeira tela menos os 16 px de respiro", "A primeira tela menos os 16 px de respiro"), t("A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)", "A tela visível menos o cabeçalho do site: só a aba e a borda do cartão na dobra (com espiada, só no site Dani Moscatelli: menos 96 px)")],
-              [t("Folga abaixo do cabeçalho", "Folga abaixo do cabeçalho"), "—", t("8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero", "8 px (--hero-folga, --space-2) entre o cabeçalho e o topo da aba, na cor do hero")],
-              [t("Cor do hero (fundo)", "Cor do hero (fundo)"), t("Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100", "Por token; padrão: o cinza da página. Nestas demonstrações: grafite 100"), t("O mesmo", "O mesmo")],
-              [t("Painel", "Painel"), t("16 px de respiro em volta, cantos de 32 px", "16 px de respiro em volta, cantos de 32 px"), t("De ponta a ponta; seção seguinte com cantos de 28 px", "De ponta a ponta; seção seguinte com cantos de 28 px")],
-              [t("Aba", "Aba"), t("320 × 56 px, cantos de cima de 40 px, 12 px de respiro", "320 × 56 px, cantos de cima de 40 px, 12 px de respiro"), t("132 × 28 px, cantos de cima de 20 px; área de toque de 44 px", "132 × 28 px, cantos de cima de 20 px; área de toque de 44 px")],
-              [t("Texto", "Texto"), t("16 px seminegrito, a 16 px da cápsula", "16 px seminegrito, a 16 px da cápsula"), t("12 px seminegrito, a 8 px da cápsula", "12 px seminegrito, a 8 px da cápsula")],
-              [t("Cápsula da seta", "Cápsula da seta"), t("20 × 32 px, borda grafite 100, seta de 14 px em --primary", "20 × 32 px, borda grafite 100, seta de 14 px em --primary"), t("14 × 20 px, seta de 10 px", "14 × 20 px, seta de 10 px")],
-              [t("Saiba mais", "Saiba mais"), t("Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho", "Link: rolagem suave até a seção seguinte, logo abaixo do cabeçalho"), t("Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento", "Botão que abre e fecha o cartão num movimento só (600 ms, --duration-xslow, --ease-in-out); seta para baixo na dobra e para cima com o cartão grudado; instantâneo com menos movimento")],
-              [t("Movimento", "Movimento"), t("A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro", "A aba sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s); hover: cápsula no cinza claro"), t("Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco", "Sem entrada; a seta vira em 250 ms (--duration-normal); o mesmo hover e o mesmo foco")],
-            ]}
-          />
-        </div>
-      </Bloco>
 
       {/* 3. Curva entre seções */}
       <Bloco

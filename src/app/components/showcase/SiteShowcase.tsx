@@ -60,13 +60,13 @@ const CONTRASTE_CARD_COM_LUZ: ContrasteMedido = { claro: "4,7:1", escuro: "10,4:
 export function SiteShowcase() {
   return (
     <div className="space-y-16 pb-16">
-      {/* O cabeçalho do site e o menu do celular ficam em Cabeçalhos e menus › Tipos › Sites e landing pages. */}
+      {/* O cabeçalho do site e o menu do celular ficam em Navegação › Header global (aba Landing page). */}
       <VejaEm
-        secao="cabecalhos-e-menus"
+        secao="header-global"
         ancora="site-cabecalho"
         titulo="Cabeçalho do site e menu do celular"
-        texto="Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Sites e landing pages."
-        rotuloBotao="Ver Cabeçalhos e menus"
+        texto="Ficam em Componentes › Navegação › Header global, na aba Landing page."
+        rotuloBotao="Ver Header global"
       />
 
       <section id="site-rodape" className="scroll-mt-32 space-y-6">
@@ -264,7 +264,7 @@ export function SiteShowcase() {
   );
 }
 
-/** Cabeçalho do site e menu do celular (mostrado em Cabeçalhos e menus › Site). */
+/** Cabeçalho do site e menu do celular (mostrado em Navegação › Header global). */
 export function SecaoCabecalhoDoSite() {
   const palco = useRef<HTMLDivElement>(null);
   return (

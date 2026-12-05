@@ -25,6 +25,29 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Navegação e Estrutura de página: uma página por componente"),
+    desc: pt("Header global, Menu lateral, Cabeçalho interno e Hero têm páginas próprias, todas com as mesmas 12 partes, de Visão geral a Especificações."),
+    detalhes: pt("Mapa aprovado pela dona do produto (card da reestruturação, p1: \"A principio está ok.\"; exemplos com nomes fictícios, opção A). Componentes › Navegação: Header global (abas Landing page e Área administrativa) e Menu lateral. Componentes › Estrutura de página: Cabeçalho interno (Padrão e Temático) e Hero. Cada página: Visão geral, Contextos de uso, Anatomia (aponte uma parte para vê-la no exemplo), Atributos (obrigatório, opcional ou condicional), Variações, Combinações, Estados e comportamento, Responsividade, Acessibilidade, Boas práticas, Exemplos (nomes fictícios) e Especificações e tokens. O Hero com a aba Saiba mais saiu de Navegação de landing page para a página Hero; a abertura de página de desempenho continua em Padrões do produto."),
+    page: "header-global",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho interno: variação Temática"),
+    desc: pt("O cabeçalho interno aceita uma ilustração à direita, uma frase de apoio e um fundo suave da marca, com o mesmo título, trilha, ações e abas. O título passa a ter o mesmo tamanho do Padrão."),
+    detalhes: pt("CabecalhoDaPagina: props novas ilustracao, subtitulo, fundo (\"suave\", \"pagina\" ou \"nenhum\") e nomeDaPagina (o nome para a trilha quando o título é um elemento). Abaixo de 576 px de largura do cabeçalho, a ilustração vai para cima do texto, 20% menor. O CabecalhoComIlustracao continua existindo como nome antigo da variação Temática e passa a usar o CabecalhoDaPagina por dentro; o título dele passa de 44 px para 40 px (32 px abaixo de 640 px), o mesmo do Padrão."),
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Header global: busca e contato"),
+    desc: pt("O cabeçalho do site pode mostrar um botão de busca e um contato direto (e-mail, telefone ou conversa) antes das ações."),
+    detalhes: pt("CabecalhoDoSite: props novas busca ({ aoAbrir, rotulo }) e contato ({ rotulo, href, icone }). No celular, a busca fica ao lado do botão Menu e o contato vai para o pé do menu."),
+    page: "header-global", anchor: "header-global-landing-atributos",
+  },
+  {
+    date: "Dec 2026", kind: "Removed", title: pt("Página Cabeçalhos e menus"),
+    desc: pt("O conteúdo dela agora está em Navegação e Estrutura de página. Os links antigos abrem a página certa."),
+    page: "header-global",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho com ilustração: celular e tablet"),
     desc: pt("No celular, a ilustração fica centralizada acima do texto e 20% menor. No tablet, ela continua à direita, como no computador, e o título diminui para tudo caber na mesma linha."),
     detalhes: pt("Proposta pedida pela dona do produto (04/12/2026, card do cabeçalho, p7). Abaixo de 576 px de largura do cabeçalho: ilustração acima do texto, centralizada e 20% menor (que o tamanho dela, ou que a largura disponível), com a mesma proporção; título de 32 px. De 576 a 767 px: ilustração à direita, com até 40% da largura, título de 32 px e frase de apoio de 17 px. A partir de 768 px: como antes (ilustração à direita no tamanho dela, título de 44 px). A documentação (passos, tabela da ilustração) acompanha. Imagens dos passos de \"Como ele se ajusta à largura\" no celular com cantos de 12 px (resposta p6, opção C)."),

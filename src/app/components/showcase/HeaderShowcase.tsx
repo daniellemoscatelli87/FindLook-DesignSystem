@@ -20,7 +20,7 @@ import { Switch } from "../ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
 /* ─────────────────────────────────────────────────────────────
-   Cabeçalho do site: modelos, rolagem e menus no celular (em Cabeçalhos e menus › Site)
+   Cabeçalho do site: modelos, rolagem e menus no celular (em Navegação › Header global)
    Modelo padrão: pílula clara flutuando no desktop, faixa grafite ao
    rolar no celular, logo que vira ícone, some ao descer e volta ao subir,
    menu do celular em folha inferior. Os exemplos são fictícios.
@@ -591,7 +591,12 @@ function CardOpcao({ Icone, titulo, selo, desc, quando, ativo, rotuloAcao, onAca
   );
 }
 
-export function HeaderShowcase() {
+/**
+ * Seções do padrão do cabeçalho do site (modelos, rolagem, menus do celular, fundos, acessibilidade, uso e tokens),
+ * separadas para cada uma entrar na parte certa da página Header global. Compartilham o mesmo estado: os botões
+ * "Mostrar" dos cards mudam a demonstração.
+ */
+export function useSecoesDoHeader() {
   const { t } = useI18n();
   const [tela, setTela] = useState<Tela>("desktop");
   const [modelo, setModelo] = useState<Modelo>("pilula");
@@ -707,8 +712,8 @@ export function HeaderShowcase() {
     },
   ];
 
-  return (
-    <div className="space-y-16">
+  return {
+    demo: (
       <section id="header-demo" ref={demoRef} className="scroll-mt-24">
         <SectionHeader
           title={t("Models, scroll and phone menus", "Modelos, rolagem e menus no celular")}
@@ -735,7 +740,8 @@ export function HeaderShowcase() {
         </div>
         <DemoHeader tela={tela} modelo={modelo} fundo={fundo} menuCel={menuCel} opcoes={opcoes} />
       </section>
-
+    ),
+    modelos: (
       <section id="header-models">
         <SectionHeader title={t("Models", "Modelos")} description={t("Two header models. Both follow the scroll options and the logo rule.", "Dois modelos de cabeçalho. Os dois seguem as opções de rolagem e a regra do logo.")} />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -744,7 +750,8 @@ export function HeaderShowcase() {
           ))}
         </div>
       </section>
-
+    ),
+    rolagem: (
       <section id="header-scroll">
         <SectionHeader title={t("Scroll behaviours", "Comportamentos de rolagem")} description={t("Three independent options: turn each one on or off according to the page. In the site, all three are on.", "Três opções independentes: ligue ou desligue cada uma conforme a página. No modelo padrão, as três ficam ligadas.")} />
         <GradeDeCards className="gap-4 lg:grid-cols-3">
@@ -753,7 +760,8 @@ export function HeaderShowcase() {
           ))}
         </GradeDeCards>
       </section>
-
+    ),
+    celular: (
       <section id="header-mobile">
         <SectionHeader title={t("Phone menus", "Menus no celular")} description={t("On phones the links leave the header and go into the menu. The menu is in one place only: at the top (menu button in the header) or at the bottom (app bar), never both.", "No celular os links saem do cabeçalho e vão para o menu. O menu fica em um lugar só: no topo (botão de menu no cabeçalho) ou embaixo (barra de app), nunca nos dois.")} />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -763,7 +771,8 @@ export function HeaderShowcase() {
         </div>
         <LogoNoCelularDocs simbolo={MARCA.logoIcone} completo={MARCA.logoSobreClaro} completoEscuro={MARCA.logoSobreEscuro} nome={"FindLook"} />
       </section>
-
+    ),
+    fundos: (
       <section id="header-backgrounds">
         <SectionHeader title={t("Backgrounds behind the header", "Fundos por trás do cabeçalho")} description={t("What is behind the logo defines its version.", "O que está atrás do logo define a versão dele.")} />
         <div className="mb-4">
@@ -780,9 +789,9 @@ export function HeaderShowcase() {
           ))}
         </div>
       </section>
-
+    ),
+    acessibilidade: (
       <section id="header-a11y">
-        <SectionHeader title={t("Accessibility checklist", "Checklist de acessibilidade")} />
         <Panel className="p-5">
           <ul className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
             {[
@@ -804,9 +813,9 @@ export function HeaderShowcase() {
           </ul>
         </Panel>
       </section>
-
+    ),
+    uso: (
       <section id="header-usage">
-        <SectionHeader title={t("Usage", "Uso")} />
         <DoDont
           dos={[
             t("Keep the menu in one place: header (top) or app bar (bottom).", "Mantenha o menu em um lugar só: cabeçalho (topo) ou barra de app (embaixo)."),
@@ -820,11 +829,21 @@ export function HeaderShowcase() {
           ]}
         />
       </section>
-
+    ),
+    tokens: (
       <section id="header-tokens">
-        <SectionHeader title={t("Tokens", "Tokens")} />
         <TokenTable groups={tokenGroups} />
       </section>
+    ),
+  };
+}
+
+/** Todas as seções do padrão do cabeçalho do site, em sequência (forma antiga). */
+export function HeaderShowcase() {
+  const s = useSecoesDoHeader();
+  return (
+    <div className="space-y-16">
+      {s.demo}{s.modelos}{s.rolagem}{s.celular}{s.fundos}{s.acessibilidade}{s.uso}{s.tokens}
     </div>
   );
 }

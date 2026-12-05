@@ -106,7 +106,7 @@ export function AberturaDeDesempenho() {
 type FundoDoCabecalho = "suave" | "pagina" | "nenhum";
 
 /**
- * Cabeçalho com ilustração (ui/cabecalho-com-ilustracao.tsx), em Cabeçalhos e menus › Tipos › Páginas temáticas: o
+ * Cabeçalho com ilustração (ui/cabecalho-com-ilustracao.tsx), em Estrutura de página › Cabeçalho interno (variação Temática): o
  * cabeçalho ao vivo, como ele se ajusta à largura, onde fica a ilustração, os três fundos, as propriedades e as regras
  * de uso. A página de exemplo inteira (card de nota, lista de progresso, checklist e faixa de benefícios) fica em
  * Padrões do produto › Abertura de página de desempenho.
@@ -143,24 +143,24 @@ export function SecaoCabecalhoComIlustracao() {
       largura: 1000, trilha: "trilha" as const,
       titulo: t("Wide: illustration on the right", "Largo: ilustração à direita"),
       texto: t(
-        "From 768 px of header width: the text on the left and the illustration on the right, centred on the height of the text. Title at 44 px.",
-        "A partir de 768 px de largura do cabeçalho: o texto à esquerda e a ilustração à direita, centralizada na altura do texto. Título com 44 px.",
+        "From 768 px of header width: the text on the left and the illustration on the right, centred on the height of the text. Title at 40 px (32 px on screens below 640 px), the same as the Standard header.",
+        "A partir de 768 px de largura do cabeçalho: o texto à esquerda e a ilustração à direita, centralizada na altura do texto. Título com 40 px (32 px em telas abaixo de 640 px), o mesmo do cabeçalho Padrão.",
       ),
     },
     {
       largura: 680, trilha: "voltar" as const,
-      titulo: t("Medium: same line, smaller title", "Médio: mesma linha, título menor"),
+      titulo: t("Medium: same line", "Médio: mesma linha"),
       texto: t(
-        "From 576 to 767 px: the illustration stays on the right, as on the computer, with up to 40% of the width. The title goes to 32 px and the supporting phrase to 17 px, so everything fits on the same line.",
-        "De 576 a 767 px: a ilustração continua à direita, como no computador, com até 40% da largura. O título passa a 32 px e a frase de apoio a 17 px, para tudo caber na mesma linha.",
+        "From 576 to 767 px: the illustration stays on the right, as on the computer, with up to 40% of the width.",
+        "De 576 a 767 px: a ilustração continua à direita, como no computador, com até 40% da largura.",
       ),
     },
     {
       largura: 360, trilha: "voltar" as const,
       titulo: t("Narrow: one column, illustration centred", "Estreito: uma coluna, ilustração no centro"),
       texto: t(
-        "Below 576 px: the illustration goes above the text, centred and 20% smaller, without changing its proportion. Title at 32 px.",
-        "Abaixo de 576 px: a ilustração vai para cima do texto, centralizada e 20% menor, sem mudar a proporção. Título com 32 px.",
+        "Below 576 px: the illustration goes above the text, centred and 20% smaller, without changing its proportion.",
+        "Abaixo de 576 px: a ilustração vai para cima do texto, centralizada e 20% menor, sem mudar a proporção.",
       ),
     },
   ];
@@ -169,17 +169,18 @@ export function SecaoCabecalhoComIlustracao() {
       id="cabecalho-com-ilustracao"
       titulo={t("Header with illustration", "Cabeçalho com ilustração")}
       quando={t(
-        "The opening of a page that needs to welcome and explain before the numbers (recognition, programme, achievement): trail, large title, supporting phrase, short description and an illustration on a soft brand gradient. For lists, forms and settings, use the page header. Fictitious data.",
-        "A abertura de uma página que precisa acolher e explicar antes dos números (reconhecimento, programa, conquista): trilha, título grande, frase de apoio, descrição curta e uma ilustração sobre um degradê suave da marca. Para listas, formulários e configurações, use o cabeçalho da página. Dados fictícios.",
+        "The Themed variation of the page header in use: trail, title, supporting phrase, short description and an illustration on a soft brand gradient. CabecalhoComIlustracao is its old name, kept for what already uses it; in new screens, use CabecalhoDaPagina with ilustracao. For lists, forms and settings, the Standard variation. Fictitious data.",
+        "A variação Temática do cabeçalho interno em uso: trilha, título, frase de apoio, descrição curta e uma ilustração sobre um degradê suave da marca. CabecalhoComIlustracao é o nome antigo dela, mantido para o que já usa; em telas novas, use o CabecalhoDaPagina com ilustracao. Para listas, formulários e configurações, a variação Padrão. Dados fictícios.",
       )}
       arquivo="ui/cabecalho-com-ilustracao.tsx · ui/ilustracao-estrela.tsx"
-      nomes={["CabecalhoComIlustracao", "Trilha", "IlustracaoEstrela", "AbasDaPagina"]}
-      api={`import { CabecalhoComIlustracao } from "@/components/ui/cabecalho-com-ilustracao";
+      nomes={["CabecalhoDaPagina", "CabecalhoComIlustracao", "Trilha", "IlustracaoEstrela", "AbasDaPagina"]}
+      api={`import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { IlustracaoEstrela } from "@/components/ui/ilustracao-estrela";
 
-<CabecalhoComIlustracao
+// Em telas novas: o CabecalhoDaPagina com ilustracao (CabecalhoComIlustracao é o nome antigo, com as mesmas props).
+<CabecalhoDaPagina
   trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Programa Destaque" }]}  // a última é a página atual
-  titulo={<>Programa <span className="text-[var(--primary-text)]">Destaque</span></>}  // destaque em um trecho só
+  titulo="Programa **Destaque**"                                                       // destaque em um trecho só
   subtitulo={<>Seu desempenho, de <strong>forma simples.</strong></>}                 // uma frase de apoio
   descricao="Acompanhe sua nota e saiba como evoluir."                                 // uma ou duas frases
   ilustracao={<IlustracaoEstrela tamanho={180} />}                                       // tamanho = largura máxima

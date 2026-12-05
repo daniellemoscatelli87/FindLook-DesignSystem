@@ -409,7 +409,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
   );
 }
 
-/** Foto de exemplo para os cards com imagem (a mesma do cabeçalho do site, em Cabeçalhos e menus). */
+/** Foto de exemplo para os cards com imagem (a mesma do cabeçalho do site, em Navegação › Header global). */
 const FOTO = { src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=70&auto=format&fit=crop", alt: { en: "Clothing store with racks and shelves", pt: "Loja de roupas com araras e prateleiras" } };
 /* ── Mesma altura, ou um por linha ── */
 /** Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. */

@@ -365,13 +365,13 @@ function OverlaysShowcaseBase() {
         </SubSection>
       </section>
 
-      {/* ── Barra superior, menu do painel, menu da conta e cabeçalho da página: ficam em Cabeçalhos e menus › Tipos › Painel administrativo ── */}
+      {/* ── Barra superior e menu da conta: Navegação › Header global; menu do painel: Menu lateral; cabeçalho: Estrutura de página ── */}
       <VejaEm
-        secao="cabecalhos-e-menus"
-        ancora="cabecalhos-area-logada"
-        titulo="Barra superior, menu do painel, menu da conta e cabeçalho da página"
-        texto="Ficam em Componentes › Cabeçalhos e menus › Tipos, na aba Painel administrativo."
-        rotuloBotao="Ver Cabeçalhos e menus"
+        secao="header-global"
+        ancora="menu-da-conta"
+        titulo="Barra superior, menu do painel, menu da conta e cabeçalho interno"
+        texto="A barra superior e o menu da conta ficam em Componentes › Navegação › Header global, na aba Área administrativa; o menu do painel, em Navegação › Menu lateral; o cabeçalho interno, em Estrutura de página › Cabeçalho interno."
+        rotuloBotao="Ver Header global"
       />
 
       {/* ── TOOLTIPS: o padrão único dos balões ── */}
@@ -783,7 +783,7 @@ export function SecaoPaginaComAbasECards() {
 }
 
 /**
- * Menu lateral e barra superior do painel (mostrados em Cabeçalhos e menus › Tipos › Painel administrativo). Exemplo com dados fictícios.
+ * Menu lateral e barra superior do painel (mostrados em Navegação › Menu lateral). Exemplo com dados fictícios.
  */
 export function SecaoMenuEBarraDoPainel() {
   const [itemAtivo, setItemAtivo] = useState("pedidos");

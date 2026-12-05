@@ -582,7 +582,7 @@ export function SecaoJanelasECabecalho() {
   );
 }
 
-/** Cabeçalho do site sem itens (telas de entrar e de cadastro): mostrado em Cabeçalhos e menus › Site. */
+/** Cabeçalho do site sem itens (telas de entrar e de cadastro): mostrado em Navegação › Header global. */
 export function SecaoCabecalhoSemItens() {
   return (
     <section id="cabecalho-sem-itens" className="scroll-mt-32 space-y-6">

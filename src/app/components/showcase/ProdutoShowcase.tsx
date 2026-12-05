@@ -327,12 +327,12 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
           )}
         />
         <VejaEm
-          secao="cabecalhos-e-menus"
+          secao="cabecalho-interno"
           ancora="cabecalho-com-ilustracao"
           titulo={t("The header has its own documentation", "O cabeçalho tem documentação própria")}
           texto={t(
-            "The header with illustration (title, supporting phrase, description, illustration and the trail) is documented in Headers & menus › Themed pages.",
-            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) está documentado em Cabeçalhos e menus › Páginas temáticas.",
+            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) é a variação Temática do cabeçalho interno, documentada em Estrutura de página › Cabeçalho interno.",
+            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) é a variação Temática do cabeçalho interno, documentada em Estrutura de página › Cabeçalho interno.",
           )}
           rotuloBotao={t("See the header", "Ver o cabeçalho")}
         />

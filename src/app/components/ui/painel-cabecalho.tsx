@@ -36,6 +36,14 @@ import {
  *  4. descrição: texto secundário, várias linhas, no máximo cerca de 65 caracteres por linha;
  *  5. abas da página (AbasDaPagina): só as sublinhadas, alinhadas à esquerda, na largura toda, com a linha divisória.
  *
+ * Duas variações, no mesmo componente e com a mesma hierarquia de texto:
+ *  - padrão: as partes acima, uma embaixo da outra;
+ *  - temática (com ilustracao): para páginas que precisam acolher e explicar antes dos números (reconhecimento,
+ *    programa, conquista). Pré-título, título, frase de apoio (subtitulo) e descrição à esquerda e a ilustração à
+ *    direita, sobre um degradê da marca (fundo "suave", "pagina" ou "nenhum"). A trilha, as ações e as abas não mudam.
+ *    Pela largura do cabeçalho: abaixo de 576 px, a ilustração fica centralizada acima do texto, 20% menor; de 576 a
+ *    767 px, à direita, até 40% da largura; a partir de 768 px, no tamanho dela.
+ *
  * Ações (no máximo dois botões): acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria (botão secundário, à
  * esquerda da principal) e maisAcoes (o BotaoMaisAcoes do DS, ui/mais-acoes.tsx, que abre a janela de ações no
  * estilo da busca). Com principal, secundária e mais ações, a secundária entra no topo da lista, para nunca passar de
@@ -91,8 +99,26 @@ type TextosDoCabecalho = {
 };
 
 type CabecalhoDaPaginaProps = {
-  /** Título; o trecho entre ** ** fica em destaque, na cor da marca. O único item obrigatório. */
-  titulo: string;
+  /**
+   * Título; o trecho entre ** ** fica em destaque, na cor da marca. O único item obrigatório. Pode ser um elemento (uma
+   * marca, por exemplo): aí passe nomeDaPagina, ou o último item da trilha com o nome da página.
+   */
+  titulo: React.ReactNode;
+  /** Nome da página em texto, para a trilha e os leitores de tela, quando o título é um elemento. */
+  nomeDaPagina?: string;
+  /** Frase de apoio logo abaixo do título (variação temática); use <strong> para destacar um trecho. */
+  subtitulo?: React.ReactNode;
+  /**
+   * Ilustração à direita do texto: liga a variação temática, para páginas que precisam acolher e explicar antes dos
+   * números (reconhecimento, programa, conquista). No celular, fica centralizada acima do texto, 20% menor.
+   */
+  ilustracao?: React.ReactNode;
+  /**
+   * Fundo da variação temática. "suave" (padrão com ilustração): degradê da marca atrás da ilustração. "pagina": o
+   * degradê se espalha pela largura toda e desce por trás dos primeiros cards (a área de rolagem precisa de `isolate` e
+   * `overflow-x: hidden`). "nenhum" (padrão sem ilustração): o fundo da página.
+   */
+  fundo?: "suave" | "pagina" | "nenhum";
   /** Linha curta acima do título, na cor da marca (saudação, módulo, categoria). */
   preTitulo?: React.ReactNode;
   /** Nome antigo de preTitulo (continua funcionando). */
@@ -198,7 +224,7 @@ type Estagio = 0 | 1 | 2 | 3 | 4;
  * ações no pé da tela.
  */
 function CabecalhoDaPagina({
-  titulo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
+  titulo, nomeDaPagina: nomeInformado, subtitulo, ilustracao, fundo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
   barraNoCelular = true, modo = "auto", nivel = 1, idDoTitulo, textos, className,
 }: CabecalhoDaPaginaProps) {
   const tx = { maisAcoes: "Mais ações", voltarPara: "Voltar para", acoesDaPagina: "Ações da página", cancelar: "Cancelar", dicaDaJanela: "↑ ↓ para andar · Enter para escolher · Esc para fechar", ...textos };
@@ -309,10 +335,14 @@ function CabecalhoDaPagina({
   const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modoEfetivo] : SO_COMPACTO[modoEfetivo]);
   // A trilha aparece sempre, e o último nível é a página atual com o mesmo nome do título (sem o destaque).
   // Sem a prop, só a página atual.
-  const nomeDaPagina = titulo.replace(/\*\*/g, "");
+  // Com o título em elemento, o nome vem de nomeDaPagina ou do último item da trilha.
+  const nomeDaPagina = nomeInformado ?? (typeof titulo === "string" ? titulo.replace(/\*\*/g, "") : trilha?.[trilha.length - 1]?.rotulo ?? "");
   const itensDaTrilha: ItemDaTrilha[] = trilha?.length
     ? [...trilha.slice(0, -1), { ...trilha[trilha.length - 1]!, rotulo: nomeDaPagina }]
-    : [{ rotulo: nomeDaPagina }];
+    : nomeDaPagina ? [{ rotulo: nomeDaPagina }] : [];
+  const temTrilha = itensDaTrilha.length > 0;
+  const tematico = !!ilustracao;
+  const fundoEfetivo = fundo ?? (tematico ? "suave" : "nenhum");
   // "Mais ações": o BotaoMaisAcoes do DS (ui/mais-acoes.tsx), com a janela no estilo da busca.
   const propsDoMais = {
     acoes: itensDoMenu,
@@ -364,31 +394,68 @@ function CabecalhoDaPagina({
   const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
     <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", !(temAcoes && !naBarra) && so("computador"))}>
-      <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-page]]:block [&_[data-slot=breadcrumb-page]]:truncate")} />
+      {temTrilha && <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-page]]:block [&_[data-slot=breadcrumb-page]]:truncate")} />}
       {acoesComputador}
     </div>
+  );
+
+  // Segundo nível: pré-título, título, frase de apoio e descrição.
+  const textoDoCabecalho = (
+    <>
+      {pre && <p data-slot="pre-titulo" className="mb-2 text-body font-semibold text-primary-text sm:text-body-lg">{pre}</p>}
+      <Heading level={nivel} size="page" id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className="leading-[1.1] outline-none">
+        {titulo}
+      </Heading>
+      {subtitulo && <p data-slot="subtitulo-da-pagina" className="mt-3 text-subtitle leading-snug text-foreground [text-wrap:pretty] [&_strong]:font-bold">{subtitulo}</p>}
+      {descricao && <p data-slot="descricao-da-pagina" className={cn("max-w-[65ch] text-body leading-relaxed text-muted-foreground [text-wrap:pretty]", subtitulo ? "mt-2" : "mt-3")}>{descricao}</p>}
+    </>
   );
 
   return (
     <header
       ref={raiz}
       data-slot="cabecalho-da-pagina"
+      data-variacao={tematico ? "tematico" : "padrao"}
       data-modo={modo}
       data-compacto={compacto || undefined}
       className={cn("relative min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]", className)}
     >
+      {/* Fundo "pagina": o degradê da marca na largura toda, descendo por trás dos primeiros cards. */}
+      {tematico && fundoEfetivo === "pagina" && (
+        <span
+          aria-hidden
+          data-slot="degrade-da-pagina"
+          className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-[calc(100%+14rem)] w-[100vw] -translate-x-1/2"
+          style={{
+            background:
+              "radial-gradient(42% 70% at 78% 28%, var(--pink-100) 0%, color-mix(in srgb, var(--pink-100) 45%, transparent) 45%, transparent 75%), linear-gradient(180deg, color-mix(in srgb, var(--pink-50) 92%, transparent) 0%, color-mix(in srgb, var(--pink-50) 55%, transparent) 55%, transparent 100%)",
+          }}
+        />
+      )}
       {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
-      <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />
+      {temTrilha && <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />}
 
       {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
       {linhaComputador}
       {copiaDaMedida}
 
-      {pre && <p data-slot="pre-titulo" className="mb-2 text-body font-semibold text-primary-text sm:text-body-lg">{pre}</p>}
-      <Heading level={nivel} size="page" id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className="leading-[1.1] outline-none">
-        {titulo}
-      </Heading>
-      {descricao && <p data-slot="descricao-da-pagina" className="mt-3 max-w-[65ch] text-body leading-relaxed text-muted-foreground [text-wrap:pretty]">{descricao}</p>}
+      {tematico ? (
+        // Variação temática: o texto à esquerda e a ilustração à direita, sobre o degradê da marca. A largura que conta é
+        // a do cabeçalho (consulta de contêiner), não a da tela.
+        <div data-slot="cabecalho-tematico" data-fundo={fundoEfetivo} className="@container">
+          <div className={cn("relative rounded-xl py-2 @3xl:py-3", fundoEfetivo === "suave" && "isolate overflow-hidden")}>
+            {/* Degradê suave da marca, à direita, atrás da ilustração. */}
+            {fundoEfetivo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}
+            <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-6 @3xl:gap-8">
+              <div className="min-w-0 max-w-2xl">{textoDoCabecalho}</div>
+              {/* Celular: centralizada e 20% menor. Tablet: à direita, até 40% da largura. Computador: no tamanho dela. */}
+              <div data-slot="lugar-da-ilustracao" className="flex justify-center @xl:max-w-[40%] @xl:shrink-0 @3xl:max-w-none">
+                <div className="flex max-w-[80%] justify-center [zoom:0.8] [&>*]:max-w-full [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full @xl:max-w-full @xl:[zoom:1]">{ilustracao}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : textoDoCabecalho}
 
       {abas && <div data-slot="abas-da-pagina-lugar" className="mt-6">{abas}</div>}
 

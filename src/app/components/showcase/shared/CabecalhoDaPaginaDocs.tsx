@@ -366,7 +366,11 @@ const LARGURAS_DOS_PASSOS: Record<"fl" | "dm-pt" | "dm-en", [number, number, num
   "dm-en": [1000, 800, 680, 520, 400],
 };
 
-export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
+/**
+ * As partes da documentação do cabeçalho da página, separadas para a página Cabeçalho interno (cada uma na parte certa).
+ * Compartilham o mesmo estado e o mesmo exemplo.
+ */
+export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
   const { t, lang } = useI18n();
   const x = useExemplo(marca, t);
   const [abaVariacao, setAbaVariacao] = useState("todas");
@@ -381,60 +385,9 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
     { largura: lg[4], titulo: t("Not even 1 level fits: \"back\" and the bar at the foot", "Nem 1 nível cabe: \"voltar\" e a barra no pé"), texto: t("The compact layout, also on a computer screen: an arrow back to the page above and, at the foot, the same bar as on the phone, the whole width: the round \"More actions\" button on the left and the main action up to the right edge.", "O desenho compacto, também em tela de computador: seta de voltar para a página de cima e, no pé, a mesma barra do celular, na largura toda: o botão redondo de \"Mais ações\" à esquerda e a ação principal até a borda direita.") },
   ];
 
-  return (
-    <SectionBlock
-      id="cabecalho-pagina"
-      titulo={t("Page header", "Cabeçalho da página")}
-      quando={t(
-        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
-        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
-      )}
-      arquivo="src/app/components/ui/painel-cabecalho.tsx"
-      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}
-      api={`import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
-
-<CabecalhoDaPagina
-  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Itens do catálogo" }]}   // a última é a página atual (mostra o título)
-  preTitulo="Olá, Ana! 👋"                                                // opcional, na cor da marca
-  titulo="Itens do **catálogo**"                                          // o único obrigatório; ** ** = destaque
-  descricao="Todos os itens cadastrados no catálogo."
-  acaoPrincipal={{ rotulo: "Cadastrar item", icone: <Plus />, href: "/painel/itens/novo" }}
-  acaoSecundaria={{ rotulo: "Exportar lista", icone: <Download />, onClick: exportar }}
-  maisAcoes={[
-    { rotulo: "Importar planilha", icone: <FileSpreadsheet />, onSelect: importar },
-    { rotulo: "Excluir rascunhos", icone: <Trash2 />, destrutiva: true, onSelect: excluir,
-      confirmacao: { titulo: "Excluir os rascunhos?", descricao: "Não dá para desfazer.", confirmar: "Excluir" } },
-  ]}
-  abas={<AbasDaPagina idBase="itens" abas={abas} valor={aba} onChange={setAba} />}
-  componenteDeLink={Link}                                                 // Link do roteador do produto
-/>
-<div id="itens-painel" role="tabpanel" aria-labelledby={\`itens-aba-\${aba}\`}>…</div>
-
-// Abas que trocam de página (uma rota por aba): dê href a cada uma; viram links numa <nav>, com aria-current.
-<AbasDaPagina abas={[{ valor: "todos", rotulo: "Todos", href: "/itens" }, …]} valor="todas" componenteDeLink={Link} />`}
-      faca={[
-        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Items\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Itens\". Deixe de fora as outras partes que a página não precisa."),
-        t("The last level of the trail always has the same name as the page title (\"Catalogue items\" in the trail when the title is \"Catalogue items\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Itens do catálogo\" na trilha quando o título é \"Itens do catálogo\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
-        t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
-        t("Main action: the filled button in the brand colour, with icon and text (the icon is optional; the text never is).", "Ação principal: botão cheio na cor da marca, com ícone e texto (o ícone é opcional; o texto, nunca)."),
-        t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Catalogue **items**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Itens do **catálogo**\"; nunca o título inteiro."),
-        t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
-        t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
-        t("Page tabs follow the tabs rule (Feedback › Tabs): AbasDaPagina has the same underlined design as TabsList estilo=\"sublinhado\"; pills only inside cards.", "As abas da página seguem a regra das abas (Feedback › Abas): as AbasDaPagina têm o mesmo desenho sublinhado da TabsList estilo=\"sublinhado\"; pílula só dentro de cards."),
-        t("Page tabs always go in the abas prop, as AbasDaPagina, right below the description: never after a notice, a chip or a card.", "As abas da página vão sempre na prop abas, como AbasDaPagina, logo abaixo da descrição: nunca depois de um aviso, de uma etiqueta ou de um card."),
-        t("A control that changes what the page shows (segmented control, filter chips, period) is part of the content, not an action: it goes outside the header, right below it and above the content it changes, or inside the card it filters.", "Um controle que muda o que a página mostra (controle segmentado, chips de filtro, período) faz parte do conteúdo, não é ação: fica fora do cabeçalho, logo abaixo dele e acima do conteúdo que muda, ou dentro do card que filtra."),
-      ]}
-      naoFaca={[
-        t("Buttons only to fill the space, or a \"More actions\" menu with nothing extra.", "Botões só para preencher o espaço, ou um menu \"Mais ações\" sem nada a mais."),
-        t("Three or more buttons side by side in the header.", "Três ou mais botões lado a lado no cabeçalho."),
-        t("A trail touching the buttons: keep at least 60 px (the header does this by itself).", "Trilha encostada nos botões: mantenha pelo menos 60 px (o cabeçalho faz isso sozinho)."),
-        t("Pushing the actions to the line below: the trail is what shrinks (3 → 2 → 1 level), and then the phone layout, with the bar the whole width.", "Jogar as ações para a linha de baixo: quem encolhe é a trilha (3 → 2 → 1 nível) e, depois, vem o desenho do celular, com a barra na largura toda."),
-        t("Cut the title with an ellipsis or shrink it to fit the actions.", "Cortar o título com reticências ou diminuí-lo para caber ao lado das ações."),
-        t("Pill tabs or a header inside a card: the page tabs are always the underlined ones.", "Abas em pílula ou cabeçalho dentro de um card: as abas da página são sempre as sublinhadas."),
-        t("Putting in the old acoes prop a segmented control, a filter or an information label: acoes is only for buttons, and in that old form they do not go to the bar at the foot of the screen. Use acaoPrincipal, acaoSecundaria and maisAcoes.", "Pôr na prop antiga acoes um controle segmentado, um filtro ou uma etiqueta de informação: acoes é só para botões, e nessa forma antiga eles não vão para a barra do pé da tela. Use acaoPrincipal, acaoSecundaria e maisAcoes."),
-        t("A \"back\" link or a title made by hand above or below the header: the trail and the title are the header's.", "Link de \"voltar\" ou título feitos à mão acima ou abaixo do cabeçalho: a trilha e o título são do cabeçalho."),
-      ]}
-    >
+  return {
+    ajuste: (
+      <>
       {/* Como o cabeçalho se ajusta à largura: os passos, cada um com a miniatura da largura que o provoca. */}
       <section id="cabecalho-ajuste" className="scroll-mt-32 space-y-4">
         <div className="space-y-2">
@@ -485,7 +438,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           </p>
         </div>
       </section>
-
+      </>
+    ),
+    completo: (
+      <>
       {/* Exemplo completo: segue a largura da tela (computador a partir de 1280 px). */}
       <div id="cabecalho-exemplo-completo" className="scroll-mt-32 space-y-3">
         <Rotulo>{t("Complete example (follows the screen width)", "Exemplo completo (segue a largura da tela)")}</Rotulo>
@@ -497,11 +453,13 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           )}
         </p>
       </div>
-
+      </>
+    ),
+    variacoes: (
+      <>
       {/* Variações: cada uma segue a largura, como uma tela de verdade. */}
       <section id="cabecalho-variacoes" className="scroll-mt-32 space-y-6">
         <div className="space-y-2">
-          <h3 className="text-body font-semibold text-foreground">{t("Variations", "Variações")}</h3>
           <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
             {t(
               "Each variation follows the width like a real screen: from 1280 px, the computer layout; below that, or when not even 1 trail level fits next to the actions, \"back\" and the bar at the foot of the example.",
@@ -548,7 +506,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           </FundoDaPagina>
         </div>
       </section>
-
+      </>
+    ),
+    celular: (
+      <>
       {/* Celular e tablet (o desenho compacto, fixo, para ver em qualquer tela). */}
       <section id="cabecalho-celular-tablet" className="scroll-mt-32 space-y-3">
         <h3 className="text-body font-semibold text-foreground">{t("Phone and tablet", "Celular e tablet")}</h3>
@@ -569,8 +530,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           </div>
         </div>
       </section>
-
-
+      </>
+    ),
+    maisAcoes: (
+      <>
       {/* "Mais ações": o cabeçalho só usa o botão; a documentação dele fica em Botões › Mais ações. */}
       <div id="cabecalho-mais-acoes" className="scroll-mt-32">
         <VejaEm
@@ -584,7 +547,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           rotuloBotao={t("See More actions", "Ver Mais ações")}
         />
       </div>
-
+      </>
+    ),
+    tabelaDasPartes: (
+      <>
       <DataTable
         head={[t("Part", "Parte"), t("Computer (from 1280 px)", "Computador (a partir de 1280 px)"), t("Tablet and phone (or no room for 1 trail level)", "Tablet e celular (ou sem espaço para 1 nível da trilha)")]}
         rows={[
@@ -597,7 +563,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Tabs", "Abas"), t("Underlined, the whole width, with the divider line.", "Sublinhadas, na largura toda, com a linha divisória."), t("They scroll sideways when they do not fit; the active tab stays in view.", "Rolam para o lado quando não cabem; a aba ativa fica sempre à vista.")],
         ]}
       />
-
+      </>
+    ),
+    tabelaDasAcoes: (
+      <>
       <DataTable
         head={[t("Actions in the header", "Ações no cabeçalho"), t("What appears", "O que aparece")]}
         rows={[
@@ -610,7 +579,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Destructive (delete, erase)", "Destrutiva (excluir, apagar)"), t("In the window, last, after a line, in the error colour; confirmacao opens the confirmation before it runs.", "Na janela, por último, depois de uma linha, na cor de erro; confirmacao abre a confirmação antes de executar.")],
         ]}
       />
-
+      </>
+    ),
+    tabelaDosEstados: (
+      <>
       <DataTable
         head={[t("State", "Estado"), t("How it looks", "Como fica")]}
         rows={[
@@ -620,7 +592,10 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Confirmation", "Confirmação"), t("The DS AlertDialog: Cancel and the action in the error colour.", "O AlertDialog do DS: Cancelar e a ação na cor de erro.")],
         ]}
       />
-
+      </>
+    ),
+    tabelaDeAcessibilidade: (
+      <>
       <DataTable
         head={[t("Accessibility", "Acessibilidade"), t("How it works", "Como funciona")]}
         rows={[
@@ -633,6 +608,74 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
           [t("Nothing hidden", "Nada escondido"), t("The floating bar respects the device safe area and adds space at the end of the scroll, so the end of the page is never under it.", "A barra flutuante respeita a área segura do aparelho e soma espaço no fim da rolagem, para o fim da página nunca ficar embaixo dela.")],
         ]}
       />
+      </>
+    ),
+    api: `import { CabecalhoDaPagina, AbasDaPagina } from "@/components/ui/painel-cabecalho";
+
+<CabecalhoDaPagina
+  trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Itens do catálogo" }]}   // a última é a página atual (mostra o título)
+  preTitulo="Olá, Ana! 👋"                                                // opcional, na cor da marca
+  titulo="Itens do **catálogo**"                                          // o único obrigatório; ** ** = destaque
+  descricao="Todos os itens cadastrados no catálogo."
+  acaoPrincipal={{ rotulo: "Cadastrar item", icone: <Plus />, href: "/painel/itens/novo" }}
+  acaoSecundaria={{ rotulo: "Exportar lista", icone: <Download />, onClick: exportar }}
+  maisAcoes={[
+    { rotulo: "Importar planilha", icone: <FileSpreadsheet />, onSelect: importar },
+    { rotulo: "Excluir rascunhos", icone: <Trash2 />, destrutiva: true, onSelect: excluir,
+      confirmacao: { titulo: "Excluir os rascunhos?", descricao: "Não dá para desfazer.", confirmar: "Excluir" } },
+  ]}
+  abas={<AbasDaPagina idBase="itens" abas={abas} valor={aba} onChange={setAba} />}
+  componenteDeLink={Link}                                                 // Link do roteador do produto
+/>
+<div id="itens-painel" role="tabpanel" aria-labelledby={\`itens-aba-\${aba}\`}>…</div>
+
+// Abas que trocam de página (uma rota por aba): dê href a cada uma; viram links numa <nav>, com aria-current.
+<AbasDaPagina abas={[{ valor: "todos", rotulo: "Todos", href: "/itens" }, …]} valor="todas" componenteDeLink={Link} />`,
+    faca: [
+        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Items\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Itens\". Deixe de fora as outras partes que a página não precisa."),
+        t("The last level of the trail always has the same name as the page title (\"Catalogue items\" in the trail when the title is \"Catalogue items\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Itens do catálogo\" na trilha quando o título é \"Itens do catálogo\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
+        t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
+        t("Main action: the filled button in the brand colour, with icon and text (the icon is optional; the text never is).", "Ação principal: botão cheio na cor da marca, com ícone e texto (o ícone é opcional; o texto, nunca)."),
+        t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Catalogue **items**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Itens do **catálogo**\"; nunca o título inteiro."),
+        t("Extra actions in \"More actions\" (they open in a window); destructive ones last, with confirmation.", "Ações a mais em \"Mais ações\" (abrem numa janela); as destrutivas por último, com confirmação."),
+        t("Actions of a card, table or form stay in that card, table or form.", "Ações de um card, tabela ou formulário ficam no card, na tabela ou no formulário."),
+        t("Page tabs follow the tabs rule (Feedback › Tabs): AbasDaPagina has the same underlined design as TabsList estilo=\"sublinhado\"; pills only inside cards.", "As abas da página seguem a regra das abas (Feedback › Abas): as AbasDaPagina têm o mesmo desenho sublinhado da TabsList estilo=\"sublinhado\"; pílula só dentro de cards."),
+        t("Page tabs always go in the abas prop, as AbasDaPagina, right below the description: never after a notice, a chip or a card.", "As abas da página vão sempre na prop abas, como AbasDaPagina, logo abaixo da descrição: nunca depois de um aviso, de uma etiqueta ou de um card."),
+        t("A control that changes what the page shows (segmented control, filter chips, period) is part of the content, not an action: it goes outside the header, right below it and above the content it changes, or inside the card it filters.", "Um controle que muda o que a página mostra (controle segmentado, chips de filtro, período) faz parte do conteúdo, não é ação: fica fora do cabeçalho, logo abaixo dele e acima do conteúdo que muda, ou dentro do card que filtra."),
+    ],
+    naoFaca: [
+        t("Buttons only to fill the space, or a \"More actions\" menu with nothing extra.", "Botões só para preencher o espaço, ou um menu \"Mais ações\" sem nada a mais."),
+        t("Three or more buttons side by side in the header.", "Três ou mais botões lado a lado no cabeçalho."),
+        t("A trail touching the buttons: keep at least 60 px (the header does this by itself).", "Trilha encostada nos botões: mantenha pelo menos 60 px (o cabeçalho faz isso sozinho)."),
+        t("Pushing the actions to the line below: the trail is what shrinks (3 → 2 → 1 level), and then the phone layout, with the bar the whole width.", "Jogar as ações para a linha de baixo: quem encolhe é a trilha (3 → 2 → 1 nível) e, depois, vem o desenho do celular, com a barra na largura toda."),
+        t("Cut the title with an ellipsis or shrink it to fit the actions.", "Cortar o título com reticências ou diminuí-lo para caber ao lado das ações."),
+        t("Pill tabs or a header inside a card: the page tabs are always the underlined ones.", "Abas em pílula ou cabeçalho dentro de um card: as abas da página são sempre as sublinhadas."),
+        t("Putting in the old acoes prop a segmented control, a filter or an information label: acoes is only for buttons, and in that old form they do not go to the bar at the foot of the screen. Use acaoPrincipal, acaoSecundaria and maisAcoes.", "Pôr na prop antiga acoes um controle segmentado, um filtro ou uma etiqueta de informação: acoes é só para botões, e nessa forma antiga eles não vão para a barra do pé da tela. Use acaoPrincipal, acaoSecundaria e maisAcoes."),
+        t("A \"back\" link or a title made by hand above or below the header: the trail and the title are the header's.", "Link de \"voltar\" ou título feitos à mão acima ou abaixo do cabeçalho: a trilha e o título são do cabeçalho."),
+    ],
+  };
+}
+
+/** Cabeçalho da página, com todas as partes em sequência (forma antiga). */
+export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
+  const { t } = useI18n();
+  const s = useSecoesDoCabecalhoDaPagina(marca);
+  return (
+    <SectionBlock
+      id="cabecalho-pagina"
+      titulo={t("Page header", "Cabeçalho da página")}
+      quando={t(
+        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
+        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
+      )}
+      arquivo="src/app/components/ui/painel-cabecalho.tsx"
+      nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}
+      api={s.api}
+      faca={s.faca}
+      naoFaca={s.naoFaca}
+    >
+      {s.ajuste}{s.completo}{s.variacoes}{s.celular}{s.maisAcoes}{s.tabelaDasPartes}{s.tabelaDasAcoes}{s.tabelaDosEstados}{s.tabelaDeAcessibilidade}
     </SectionBlock>
   );
 }
+

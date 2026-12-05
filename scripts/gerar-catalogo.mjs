@@ -467,6 +467,8 @@ const itemDoMenu = {}; // âncora -> { pagina, rotulo }
   const navFim = navIni >= 0 ? app.indexOf("\n];", navIni) : -1;
   const nav = navIni >= 0 ? app.slice(navIni, navFim) : "";
   let grupo = "";
+  let pai = null; // último item com ícone do menu
+  const soAgrupam = new Set(); // itens que só agrupam páginas (Navegação, Estrutura de página): não são páginas
   const re = /group:\s*"([^"]+)"|\{\s*id:\s*"([^"]+)",\s*label:\s*"([^"]+)",\s*(icon|sectionId):\s*"?([\w-]+)"?/g;
   let m;
   while ((m = re.exec(nav))) {
@@ -475,11 +477,23 @@ const itemDoMenu = {}; // âncora -> { pagina, rotulo }
       const p = { id: m[2], rotulo: pt(m[3]), grupo, itens: [] };
       paginas.push(p);
       paginaPorId[p.id] = p;
+      pai = p;
     } else {
+      // Subitem que é uma página inteira (id igual ao da página), dentro de um item que só agrupa páginas.
+      if (m[2] === m[5] && pai && m[5] !== pai.id && !paginaPorId[m[5]]) {
+        const pg = { id: m[5], rotulo: pt(m[3]), grupo: `${grupo} › ${pai.rotulo}`, itens: [] };
+        paginas.push(pg);
+        paginaPorId[pg.id] = pg;
+        soAgrupam.add(pai.id);
+      }
       const p = paginaPorId[m[5]];
       if (p && !p.itens.some((i) => i.id === m[2])) p.itens.push({ id: m[2], rotulo: pt(m[3]) });
       if (!itemDoMenu[m[2]]) itemDoMenu[m[2]] = { pagina: m[5], rotulo: pt(m[3]) };
     }
+  }
+  for (const id of soAgrupam) {
+    paginas.splice(paginas.findIndex((p) => p.id === id), 1);
+    delete paginaPorId[id];
   }
 }
 const ordemDaPagina = (id) => { const k = paginas.findIndex((p) => p.id === id); return k < 0 ? 999 : k; };
