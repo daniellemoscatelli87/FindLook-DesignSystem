@@ -462,7 +462,7 @@ const [confirmacao, setConfirmacao] = useState("");
             </p>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <div className="min-w-0">
-                <p id="escolha-perfil" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a FindLook?</p>
+                <p id="escolha-perfil" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a plataforma?</p>
                 <GrupoDeCartoesDeEscolha aria-labelledby="escolha-perfil" value={perfil} onValueChange={setPerfil}>
                   <CartaoDeEscolha valor="consumidor" icone={<Search />} titulo="Quero encontrar peças" descricao="Buscar, salvar e seguir lojas" />
                   <CartaoDeEscolha valor="lojista" icone={<Store />} titulo="Tenho uma loja ou brechó" descricao="Mostrar meu catálogo" />
@@ -480,7 +480,7 @@ const [confirmacao, setConfirmacao] = useState("");
               </div>
             </div>
             <div className="mt-8 min-w-0">
-              <p id="escolha-perfil-lado" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a FindLook?</p>
+              <p id="escolha-perfil-lado" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a plataforma?</p>
               <GrupoDeCartoesDeEscolha aria-labelledby="escolha-perfil-lado" colunas={2} value={perfilLado} onValueChange={setPerfilLado}>
                 <CartaoDeEscolha valor="consumidor" icone={<Search />} titulo="Quero encontrar peças" descricao="Buscar, salvar e seguir lojas" />
                 <CartaoDeEscolha valor="lojista" icone={<Store />} titulo="Tenho uma loja ou brechó" descricao="Mostrar meu catálogo" />
@@ -489,11 +489,11 @@ const [confirmacao, setConfirmacao] = useState("");
             </div>
             <div id="cartoes-de-escolha-obrigatorio" className="mt-8 min-w-0 scroll-mt-32 border-t border-border pt-8">
               <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Num formulário, com escolha obrigatória (<code className="text-foreground">required</code>): toque em Continuar sem escolher. O erro aparece abaixo da pergunta, ligado ao grupo, e os cartões continuam do mesmo tamanho.</p>
-              <EscolhaObrigatoriaDemo pergunta="Como você vai usar a FindLook?" opcoes={opcoesDeExemplo("FL")} />
+              <EscolhaObrigatoriaDemo pergunta="Como você vai usar a plataforma?" opcoes={opcoesDeExemplo("FL")} />
             </div>
             <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GrupoDeCartoesDeEscolha, CartaoDeEscolha } from "@/app/components/ui/cartao-de-escolha";
 
-<p id="pergunta">Como você vai usar a FindLook?</p>
+<p id="pergunta">Como você vai usar a plataforma?</p>
 <GrupoDeCartoesDeEscolha aria-labelledby="pergunta" value={perfil} onValueChange={setPerfil}>
   <CartaoDeEscolha
     valor="consumidor" icone={<Search />}

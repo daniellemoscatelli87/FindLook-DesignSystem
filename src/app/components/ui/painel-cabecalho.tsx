@@ -8,7 +8,7 @@ import { abasSublinhadas } from "./tabs";
 import { Button } from "./button";
 import { Trilha, type ItemDaTrilha } from "./breadcrumb";
 import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
-// Só para as peças do FindLook no fim do arquivo (seletor de período, botão dividido, banner).
+// Só para as peças deste DS no fim do arquivo (seletor de período, botão dividido, banner).
 import { CalendarDays, ChevronDown, X, ArrowRight } from "lucide-react";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel,
@@ -662,7 +662,7 @@ export { CabecalhoDaPagina, AbasDaPagina };
 export type { CabecalhoDaPaginaProps, AbasDaPaginaProps, AbaDaPagina, AcaoDaPagina, AcaoDoMenuDaPagina, ItemDaTrilha, TextosDoCabecalho };
 
 /* ════════════════════════════════════════════════════════════
-   Peças só do FindLook (fora da parte comum aos dois design systems, que vai até aqui)
+   Peças só deste DS (fora da parte comum aos dois design systems, que vai até aqui)
    ════════════════════════════════════════════════════════════ */
 
 /** Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa). */

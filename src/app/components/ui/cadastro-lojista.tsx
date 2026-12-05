@@ -12,11 +12,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "./drawer";
 
 /**
- * Cadastro do lojista (FindLook)
+ * Cadastro do lojista
  *
- * 1º passo, na gaveta "Vamos apresentar sua loja?" (página do lojista):
+ * 1º passo, na gaveta "Vamos apresentar sua loja?" (página para parceiros):
  * - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e "Sem fidelidade: cancele quando quiser."
- * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro na página do lojista).
+ * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).
  *
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
  * - MolduraDoCadastro: card com o Stepper do design system no topo.
@@ -159,7 +159,7 @@ function FormularioApresentarLoja({ variante = "card", idTitulo, valoresIniciais
 type GavetaApresentarLojaProps = Omit<FormularioApresentarLojaProps, "variante" | "idTitulo"> & {
   aberta: boolean;
   onAbertaChange: (aberta: boolean) => void;
-  /** escuro: na página do lojista, que usa o tema escuro. */
+  /** escuro: em páginas que usam o tema escuro. */
   tom?: "claro" | "escuro";
   container?: HTMLElement | null;
 };

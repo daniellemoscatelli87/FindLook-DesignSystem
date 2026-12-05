@@ -140,7 +140,7 @@ const ptLabels: Record<string, string> = {
   "Inbox": "Notificações",
   "Pricing": "Preços e planos",
   "Contact": "Suporte",
-  "Landing Page": "Landing page para lojistas",
+  "Landing Page": "Landing page para parceiros",
   "Buttons": "Botões",
   "Button Variants": "Variantes de botão",
   "Form Controls": "Controles de formulário",
@@ -390,7 +390,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
     items: [
       { id: "templates", label: "Templates", icon: LayoutTemplate,
         items: [
-          { id: "template-dashboard",  label: "Painel da loja (protótipo)", sectionId: "templates" },
+          { id: "template-dashboard",  label: "Painel de gestão (protótipo)", sectionId: "templates" },
           { id: "template-auth",       label: "Auth",          sectionId: "templates" },
           { id: "template-landing",    label: "Landing Page",  sectionId: "templates" },
           { id: "template-flutuantes", label: "Botões flutuantes", sectionId: "templates" },

@@ -7,7 +7,7 @@ import { cn } from "./utils";
  * - LinkDeTexto: link dentro de uma frase ou numa linha de dados (site, e-mail, Instagram). --primary-text, sublinhado,
  *   seminegrito. `externo` abre em outra aba, mostra o ícone de saída e avisa os leitores de tela. `forte={false}` deixa
  *   o link em --foreground (links de rodapé e créditos, que não competem com o conteúdo).
- * - LinkDeVoltar: volta para a tela de onde a pessoa veio ("Lojas mapeadas", "Ativação de lojas"). Seta à esquerda,
+ * - LinkDeVoltar: volta para a tela de onde a pessoa veio ("Lista de lojas", "Contatos"). Seta à esquerda,
  *   no topo da página, alinhado à borda esquerda do título. 44 px de altura no celular (alvo de toque).
  * (A alça "Saiba mais" do hero é o LinkSaibaMais, em ui/link-saiba-mais.)
  * - LinkPularConteudo: o primeiro item da página, para quem usa teclado: só aparece com o foco e leva ao <main>.

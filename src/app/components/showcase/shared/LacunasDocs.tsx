@@ -60,7 +60,7 @@ export function SecaoRecorteDeFoto() {
     <section id="recorte-de-foto" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Recorte de foto"
-        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização da galeria da Rede de Parceiros, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
+        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização de uso numa galeria, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
         arquivo="ui/recorte-de-foto.tsx"
         nomes={["RecorteDeFoto"]}
       />
@@ -105,7 +105,7 @@ export function SecaoConfete() {
     <section id="confete" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Confete na conquista"
-        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Veio da tela final do cadastro da Rede de Parceiros. Com “menos movimento”, não aparece nada."
+        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Veio da tela final de um cadastro. Com “menos movimento”, não aparece nada."
         arquivo="ui/confete.tsx · ui/estado-vazio.tsx"
         nomes={["Confete", "dispararConfete", "EstadoFinal"]}
       />
@@ -194,17 +194,17 @@ export function SecaoBotaoQuebra() {
         <CardContent className="grid gap-4 p-6">
           <div data-aud-ignorar className="grid max-w-xs gap-3 rounded-md border border-dashed border-border p-3">
             <p className="m-0 text-label text-muted-foreground">Espaço de 320 px (como um celular pequeno):</p>
-            <p className="m-0 text-body-sm text-muted-foreground">Receba a proposta do Projeto Piloto no seu e-mail.</p>
+            <p className="m-0 text-body-sm text-muted-foreground">Receba a proposta completa no seu e-mail.</p>
             <Button type="button" className="w-full">Receber proposta</Button>
             <Button type="button" variant="outline" className="w-full">Ver especialidades</Button>
           </div>
         </CardContent>
       </Card>
-      <ComoUsar>{`<p>Receba a proposta do Projeto Piloto no seu e-mail.</p>
+      <ComoUsar>{`<p>Receba a proposta completa no seu e-mail.</p>
 <Button className="w-full">Receber proposta</Button>   // uma linha só; o contexto fica no texto acima`}</ComoUsar>
       <DoDont
         dos={["Escreva o texto do botão curto: um verbo e, se preciso, o objeto.", "Ponha a explicação no texto em volta do botão.", "No celular, dê largura total ao botão quando ele for a ação da área, com o mesmo texto curto."]}
-        donts={["Não diminua a fonte para caber.", "Não escreva frases no botão (\"Quero receber a proposta do Projeto Piloto por e-mail\").", "Não conte com o texto quebrando em duas linhas: ele não quebra."]}
+        donts={["Não diminua a fonte para caber.", "Não escreva frases no botão (\"Quero receber a proposta completa por e-mail\").", "Não conte com o texto quebrando em duas linhas: ele não quebra."]}
       />
     </section>
   );

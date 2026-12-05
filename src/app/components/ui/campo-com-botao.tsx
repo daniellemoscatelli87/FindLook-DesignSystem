@@ -11,7 +11,7 @@ import { MensagemDeErro } from "./campo";
 /**
  * CampoComBotao (um campo e um botão numa cápsula branca flutuante)
  *
- * Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail
+ * Veio de uma inscrição por e-mail num bloco "Em breve" de página inicial ("Seu e-mail
  * corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho:
  * a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no
  * rosa clarinho, a variante "suave" do Button, com o texto mais escuro (--primary-text: 5,1:1 no Dani Moscatelli,

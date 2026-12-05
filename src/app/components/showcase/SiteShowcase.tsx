@@ -41,11 +41,11 @@ function Exemplo({ titulo, children }: { titulo: string; children: React.ReactNo
   );
 }
 
-/* Card com luz: exemplo com os textos da demonstração "Do outro lado da busca" da página do lojista (etapas Procura,
+/* Card com luz: exemplo fictício de uma demonstração em três etapas (Procura,
    Descoberta e Contato). É exemplo de uso do componente, identificado como tal na página. */
 const EXEMPLO_CARD_COM_LUZ: ExemploDeFrente[] = [
   { numero: "01", icone: <Search />, titulo: "Procura", subtitulo: "Seu próximo cliente já sabe o que procura.",
-    descricao: "O consumidor descreve a peça que deseja encontrar e pode incluir uma foto de referência. A FindLook interpreta as características da busca para localizar opções compatíveis.",
+    descricao: "O consumidor descreve a peça que deseja encontrar e pode incluir uma foto de referência. A plataforma interpreta as características da busca para localizar opções compatíveis.",
     temas: ["Descrição", "Foto de referência"] },
   { numero: "02", icone: <Sparkles />, titulo: "Descoberta", subtitulo: "Sua vitrine entra no radar de quem procura.",
     descricao: "As peças compatíveis aparecem nos resultados, conectando o consumidor a lojas da região e permitindo descobrir marcas que talvez ainda não conheça.",
@@ -70,18 +70,18 @@ export function SiteShowcase() {
       />
 
       <section id="site-rodape" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Rodapé do site" description="O rodapé do protótipo das páginas públicas: marca e slogan, colunas de links (duas lado a lado no celular), o card de convite ao lojista, a faixa de privacidade, a linha final e os créditos." />
+        <SectionHeader title="Rodapé do site" description="O rodapé das páginas públicas: marca e slogan, colunas de links (duas lado a lado no celular), o card de convite a lojas e marcas, a faixa de privacidade, a linha final e os créditos." />
         <Panel className="overflow-hidden p-0">
           <RodapeDoSite
-            marca={{ slogan: "Seu estilo por perto.", texto: "Uma nova forma de descobrir peças, lojas e marcas na sua cidade.", complemento: <span className="inline-flex items-center gap-2"><AtSign aria-hidden /> @lookfind.cwb</span> }}
+            marca={{ slogan: "Seu estilo por perto.", texto: "Uma nova forma de descobrir peças, lojas e marcas na sua cidade.", complemento: <span className="inline-flex items-center gap-2"><AtSign aria-hidden /> @perfil.exemplo</span> }}
             colunas={[
               { titulo: "Descobrir", links: [{ rotulo: "Como funciona", href: "#site-rodape" }, { rotulo: "Lojas locais", href: "#site-rodape" }, { rotulo: "Novas e usadas", href: "#site-rodape" }, { rotulo: "Explorar peças", href: "#site-rodape" }] },
-              { titulo: "FindLook", links: [{ rotulo: "Dúvidas frequentes", href: "#site-rodape" }, { rotulo: "Para lojas e marcas", href: "#site-rodape" }, { rotulo: "Minhas preferências", href: "#site-rodape" }] },
+              { titulo: "Plataforma", links: [{ rotulo: "Dúvidas frequentes", href: "#site-rodape" }, { rotulo: "Para lojas e marcas", href: "#site-rodape" }, { rotulo: "Minhas preferências", href: "#site-rodape" }] },
             ]}
-            convite={{ selo: "Para lojas e marcas", titulo: "Faça parte da descoberta.", texto: "Mostre suas peças para quem está procurando por elas.", acao: { rotulo: "Conheça a FindLook para lojistas", href: "#site-rodape" } }}
+            convite={{ selo: "Para lojas e marcas", titulo: "Faça parte da descoberta.", texto: "Mostre suas peças para quem está procurando por elas.", acao: { rotulo: "Conheça a plataforma para lojas", href: "#site-rodape" } }}
             faixa={{ icone: <ShieldCheck />, titulo: "Suas escolhas, seus dados.", texto: "Você decide quais interesses compartilhar e quando receber novidades.", link: { rotulo: "Gerenciar preferências", href: "#site-rodape" } }}
-            linhaFinal={["© 2026 FindLook. Seu estilo por perto.", "Curitiba, PR • www.findlook.com.br"]}
-            creditos={{ links: [{ rotulo: "Privacidade", href: "#site-rodape" }, { rotulo: "Termos de uso", href: "#site-rodape" }, { rotulo: "Área administrativa", href: "#site-rodape" }], autoria: "Desenvolvido por Dani Moscatelli • Experience Design Studio." }}
+            linhaFinal={["© 2026 FindLook. Seu estilo por perto.", "Cidade, UF • www.exemplo.com.br"]}
+            creditos={{ links: [{ rotulo: "Privacidade", href: "#site-rodape" }, { rotulo: "Termos de uso", href: "#site-rodape" }, { rotulo: "Área administrativa", href: "#site-rodape" }], autoria: "Desenvolvido por Estúdio de Exemplo • Design de experiência." }}
           />
         </Panel>
         <DoDont
@@ -91,7 +91,7 @@ export function SiteShowcase() {
       </section>
 
       <section id="site-conta" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza e um card só de borda com o logo (link para o início), o selo opcional, o título, a frase de apoio, o formulário e o rodapé com divisor. Mesma API do DS Dani Moscatelli; no FindLook, com lateral, a coluna da marca aparece do 768 px em diante." />
+        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza e um card só de borda com o logo (link para o início), o selo opcional, o título, a frase de apoio, o formulário e o rodapé com divisor. Mesma API do DS Dani Moscatelli; aqui, com lateral, a coluna da marca aparece do 768 px em diante." />
         <Panel className="overflow-hidden p-0">
           <MolduraDeConta
             telaCheia={false}
@@ -100,7 +100,7 @@ export function SiteShowcase() {
             titulo="Que bom ter você de volta"
             descricao="Entre no painel da sua loja."
             lateral={<ListaDeVantagens itens={["Vitrine pesquisável por foto e descrição", "Contato direto pelo WhatsApp", "Veja quais peças despertam interesse"]} />}
-            rodape={<p className="m-0">Sua loja ainda não está na FindLook? <LinkDeTexto href="#site-conta">Cadastre sua loja</LinkDeTexto></p>}
+            rodape={<p className="m-0">Sua loja ainda não está na plataforma? <LinkDeTexto href="#site-conta">Cadastre sua loja</LinkDeTexto></p>}
           >
             <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
               <Campo rotulo="E-mail" type="email" autoComplete="email" placeholder="ana@atelieaurora.com.br" />
@@ -114,7 +114,7 @@ export function SiteShowcase() {
       <section id="site-erro" className="scroll-mt-32 space-y-6">
         <SectionHeader
           title="Página de erro (404)"
-          description="A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). No FindLook: a ilustração 404 da Nyx, o título e Voltar ao início, começando à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px)."
+          description="A página padrão para qualquer endereço quebrado, inclusive um link que chega incompleto (um link de e-mail sem o código, por exemplo). Modelo: a ilustração 404 da Nyx, o título e Voltar ao início, começando à distância padrão abaixo do cabeçalho do site (--espaco-abaixo-do-cabecalho: 32 px no celular, 64 px a partir de 1024 px)."
         />
         <Callout title="Regra">
           Link quebrado ou incompleto = página 404 padrão; nunca mostrar formulário com botão desativado e aviso, nem uma página ou variante "link incompleto".
@@ -123,10 +123,10 @@ export function SiteShowcase() {
         <DataTable
           head={["Prop", "O que faz"]}
           rows={[
-            [<Mono>ilustracao</Mono>, "A ilustração 404 (decorativa, alt vazio): no FindLook, no lugar do número."],
+            [<Mono>ilustracao</Mono>, "A ilustração 404 (decorativa, alt vazio), no lugar do número."],
             [<Mono>titulo · descricao · acoes</Mono>, "Título (h1), frase opcional e a ação: Voltar ao início, em botão cheio."],
             [<Mono>abaixoDoCabecalho</Mono>, "Com o cabeçalho do site em cima: começa a --espaco-abaixo-do-cabecalho dele, em vez de ficar no meio da altura da tela."],
-            [<Mono>moldura · selo · codigo</Mono>, "moldura=\"card\" (card branco com o selo \"Erro 404\") é o modelo do site Dani Moscatelli; no FindLook, sem moldura, com a ilustração."],
+            [<Mono>moldura · selo · codigo</Mono>, "moldura=\"card\" (card branco com o selo \"Erro 404\") é a outra opção; o padrão aqui é sem moldura, com a ilustração."],
           ]}
         />
         <DoDont
@@ -209,7 +209,7 @@ export function SiteShowcase() {
 </div>`}
       />
 
-      {/* Exemplo com os textos da página do lojista (não é uma seção nova do produto). */}
+      {/* Exemplo fictício (não é uma seção nova). */}
       <CardComLuzDocs id="site-card-com-luz" exemplos={EXEMPLO_CARD_COM_LUZ} ficticio contraste={CONTRASTE_CARD_COM_LUZ} />
 
       <section id="site-logo" className="scroll-mt-32 space-y-6">
@@ -219,17 +219,17 @@ export function SiteShowcase() {
           <Panel className="dark flex min-h-32 items-center justify-center bg-background p-6"><Logo rotulo="FindLook" superficie="escura" className="h-10" /></Panel>
           <Panel className="flex min-h-32 items-center justify-center gap-6 p-6"><Logo rotulo="FindLook" variante="simbolo" className="h-12" /><Logo rotulo="FindLook" variante="simbolo" corDoSimbolo="grafite" className="h-12" /></Panel>
         </div>
-        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>variante</Mono>, "horizontal (padrão) · simbolo"], [<Mono>superficie</Mono>, "clara (padrão) · escura · auto (segue o tema)"], [<Mono>corDoSimbolo</Mono>, "marca (padrão) · branco · grafite"], [<Mono>rotulo</Mono>, "nome lido; sem ele, o logo é decorativo"], [<Mono>href</Mono>, "FindLook: vira link (com comoLink); nome lido \"FindLook, página inicial\""]]} />
+        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>variante</Mono>, "horizontal (padrão) · simbolo"], [<Mono>superficie</Mono>, "clara (padrão) · escura · auto (segue o tema)"], [<Mono>corDoSimbolo</Mono>, "marca (padrão) · branco · grafite"], [<Mono>rotulo</Mono>, "nome lido; sem ele, o logo é decorativo"], [<Mono>href</Mono>, "Só neste DS: vira link (com comoLink); nome lido \"FindLook, página inicial\""]]} />
       </section>
 
       <section id="site-links" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Links de texto" description="Um desenho para cada tipo de link: dentro do texto, voltar, saiba mais e pular para o conteúdo." />
         <Panel className="space-y-6 p-6 sm:p-8">
           <Exemplo titulo="LinkDeVoltar">
-            <LinkDeVoltar href="#site-links">Lojas mapeadas</LinkDeVoltar>
+            <LinkDeVoltar href="#site-links">Lista de lojas</LinkDeVoltar>
           </Exemplo>
           <Exemplo titulo="LinkDeTexto">
-            <p className="m-0 text-body text-foreground">Site da loja: <LinkDeTexto href="https://www.findlook.com.br" externo>findlook.com.br</LinkDeTexto>. Leia os <LinkDeTexto href="#site-links">Termos de uso</LinkDeTexto> antes de continuar.</p>
+            <p className="m-0 text-body text-foreground">Site da loja: <LinkDeTexto href="https://www.example.com" externo>example.com</LinkDeTexto>. Leia os <LinkDeTexto href="#site-links">Termos de uso</LinkDeTexto> antes de continuar.</p>
           </Exemplo>
           <Exemplo titulo="LinkPularConteudo">
             <p className="m-0 text-body-sm text-muted-foreground">Primeiro item de cada página: aparece só com o Tab e leva ao conteúdo principal. Aperte Tab nesta área para ver.</p>
@@ -243,7 +243,7 @@ export function SiteShowcase() {
         <Panel className="p-6 sm:p-8">
           <Prosa>
             <h1>Termos de uso</h1>
-            <p>Exemplo de texto longo. A FindLook mostra peças cadastradas por lojas e brechós participantes; a disponibilidade deve ser confirmada com a loja.</p>
+            <p>Exemplo de texto longo. A plataforma mostra peças cadastradas por lojas e brechós participantes; a disponibilidade deve ser confirmada com a loja.</p>
             <h2>1. Quem pode usar</h2>
             <ul><li>Pessoas que procuram peças na cidade.</li><li>Lojas e brechós cadastrados.</li></ul>
             <blockquote><p>Rascunho de exemplo: este texto não é o documento jurídico.</p></blockquote>

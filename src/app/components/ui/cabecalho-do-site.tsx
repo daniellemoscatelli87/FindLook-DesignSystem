@@ -9,20 +9,20 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } fr
 
 /**
  * CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system
- * Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo do
- * FindLook; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
+ * Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo deste
+ * DS; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
  * Comportamento (o mesmo do produto):
- * - transparenteNoTopo (FindLook): transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com
+ * - transparenteNoTopo: transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com
  *   desfoque, borda e --shadow-sm.
- * - iconeAoRolar (FindLook): o logo completo vira o símbolo quando a página rola.
+ * - iconeAoRolar: o logo completo vira o símbolo quando a página rola.
  * - Logo no celular (a mesma regra do DS Dani Moscatelli): abaixo de 640 px, só
  *   o símbolo; o logo completo (com o nome) a partir de 640 px. É o padrão, sem prop; tela="celular" mostra o símbolo.
  * - esconderAoRolar: some ao descer (mais de 6 px) e volta ao subir ou quando algo dentro dele recebe o foco.
  * - Computador: logo, links (`itens`; o `atual` no rosa do selecionado, com aria-current; hover cinza), a ação
- *   secundária (FindLook: pílula de contorno) e a `acao` principal (pílula preenchida). Celular (abaixo de `telaLarga`,
+ *   secundária (aqui, pílula de contorno) e a `acao` principal (pílula preenchida). Celular (abaixo de `telaLarga`,
  *   ou `tela="celular"`): logo e o botão Menu (44 px), que abre o MenuDoCelular em folha inferior. Sem `itens`,
  *   não há botão Menu: as ações aparecem na faixa também no celular.
- * - superficie "escura": logo da versão sobre grafite (página do lojista, tema escuro).
+ * - superficie "escura": logo da versão sobre grafite (páginas no tema escuro).
  * Props em comum com o DS Dani Moscatelli (lá, com o modelo pílula ou faixa): acaoSecundaria, transparenteNoTopo, iconeAoRolar, telaLarga ("lg" 1024 px ou "xl"
  * 1280 px), comoLink (o Link do Next.js) e containerDoMenu (demonstrações).
  * - Opcionais: busca (botão da lupa, antes das ações; no celular, ao lado do botão Menu) e contato (link com ícone,
@@ -195,7 +195,7 @@ export type CabecalhoDoSiteProps = {
   atual?: string;
   /** A ação principal (pílula preenchida: "Entrar"). */
   acao?: AcaoDoCabecalho;
-  /** O que fica atrás do cabeçalho: "clara" (padrão) ou "escura" (tema escuro da página do lojista). */
+  /** O que fica atrás do cabeçalho: "clara" (padrão) ou "escura" (páginas no tema escuro). */
   superficie?: "clara" | "escura";
   esconderAoRolar?: boolean;
   inicioHref?: string;
@@ -209,22 +209,22 @@ export type CabecalhoDoSiteProps = {
   tela?: "auto" | "celular" | "computador";
   textos?: { principal?: string; menu?: string; abrirMenu?: string; fecharMenu?: string };
   className?: string;
-  /** FindLook: a ação secundária (pílula de contorno: "Sou Lojista"). */
+  /** A ação secundária (pílula de contorno, por exemplo "Para empresas"). */
   acaoSecundaria?: AcaoDoCabecalho;
-  /** FindLook: transparente sobre a capa até rolar. */
+  /** Transparente sobre a capa até rolar. */
   transparenteNoTopo?: boolean;
-  /** FindLook: o logo vira o símbolo ao rolar (padrão: sim). */
+  /** O logo vira o símbolo ao rolar (padrão: sim). */
   iconeAoRolar?: boolean;
   /** A partir de qual largura os itens aparecem na faixa ("md", "lg", padrão, ou "xl"). */
   telaLarga?: "md" | "lg" | "xl";
   /**
    * Modelo do cabeçalho no computador. Prop em comum com o DS Dani Moscatelli, que tem a pílula e a faixa;
-   * o FindLook tem só a faixa (o modelo da marca), então qualquer valor mostra a faixa.
+   * este DS tem só a faixa (o modelo da marca), então qualquer valor mostra a faixa.
    */
   modelo?: "faixa" | "pilula";
-  /** FindLook: o link do produto (Next.js) no lugar do <a>. */
+  /** O link do produto (Next.js) no lugar do <a>. */
   comoLink?: React.ElementType;
-  /** FindLook: onde a folha do menu é montada (demonstrações). */
+  /** Onde a folha do menu é montada (demonstrações). */
   containerDoMenu?: HTMLElement | null;
   /** Busca (opcional): botão da lupa antes das ações; no celular, ao lado do botão Menu. */
   busca?: BuscaDoCabecalho;

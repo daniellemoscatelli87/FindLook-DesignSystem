@@ -142,7 +142,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -981,7 +981,7 @@
     {
       "arquivo": "src/app/components/ui/barra-fixa-celular.tsx",
       "nome": "barra-fixa-celular",
-      "quandoUsar": "Barra de ação fixa do celular (FindLook): Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta (por exemplo, \"Encontrar peças\" na página inicial e \"Cadastrar minha loja\" na página do lojista). - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).",
+      "quandoUsar": "Barra de ação fixa do celular: Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta (por exemplo, \"Encontrar peças\" numa página inicial e \"Cadastrar minha loja\" numa página para parceiros). - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -1169,7 +1169,7 @@
           "nome": "useEstadoDoEnvio",
           "tipo": "utilitário",
           "linha": 78,
-          "descricao": "FindLook: cuida do ciclo do botão (enviando → feito ou erro). `voltar` vai no onVoltar do botão.",
+          "descricao": "Só neste DS: cuida do ciclo do botão (enviando → feito ou erro). `voltar` vai no onVoltar do botão.",
           "props": [],
           "reexportaDe": null
         }
@@ -1442,7 +1442,7 @@
     {
       "arquivo": "src/app/components/ui/busca-pecas.tsx",
       "nome": "busca-pecas",
-      "quandoUsar": "Busca de peças (FindLook): a caixa \"O que você quer encontrar?\" do hero da página inicial.",
+      "quandoUsar": "Busca de peças: a caixa \"O que você quer encontrar?\" do hero de uma página inicial.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -2707,7 +2707,7 @@
     {
       "arquivo": "src/app/components/ui/cabecalho-do-site.tsx",
       "nome": "cabecalho-do-site",
-      "quandoUsar": "CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo do FindLook; a pílula flutuante do DS Dani Moscatelli não é usada aqui). Comportamento (o mesmo do produto): - transparenteNoTopo (FindLook): transparente sobre a capa até a página rolar 8 px;",
+      "quandoUsar": "CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo deste DS; a pílula flutuante do DS Dani Moscatelli não é usada aqui). Comportamento (o mesmo do produto): - transparenteNoTopo: transparente sobre a capa até a página rolar 8 px;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -2868,7 +2868,7 @@
     {
       "arquivo": "src/app/components/ui/cadastro-lojista.tsx",
       "nome": "cadastro-lojista",
-      "quandoUsar": "Cadastro do lojista (FindLook): 1º passo, na gaveta \"Vamos apresentar sua loja?\" (página do lojista): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e \"Sem fidelidade: cancele quando quiser.\" - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro na página do lojista).",
+      "quandoUsar": "Cadastro do lojista: 1º passo, na gaveta \"Vamos apresentar sua loja?\" (página para parceiros): - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e \"Sem fidelidade: cancele quando quiser.\" - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3284,7 +3284,7 @@
           "nome": "MensagemDeErro",
           "tipo": "componente",
           "linha": 124,
-          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani Moscatelli (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text …",
+          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …",
           "props": [
             "id",
             "children",
@@ -3520,7 +3520,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -3570,7 +3570,7 @@
     {
       "arquivo": "src/app/components/ui/campo-com-botao.tsx",
       "nome": "campo-com-botao",
-      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio da inscrição por e-mail do bloco \"Em breve\" da página inicial do site Dani Moscatelli (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS;",
+      "quandoUsar": "CampoComBotao (um campo e um botão numa cápsula branca flutuante): Veio de uma inscrição por e-mail num bloco \"Em breve\" de página inicial (\"Seu e-mail corporativo\" + \"Notificar lançamento\"), que era feita à mão e não seguia o campo nem o botão do DS. Desenho: a cápsula branca continua; por dentro, o Input e o Button do DS;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -3734,7 +3734,7 @@
           "nome": "enderecoDoPhoton",
           "tipo": "utilitário",
           "linha": 176,
-          "descricao": "O título e a linha de um resultado do Photon (o mesmo texto da área restrita em HTML).",
+          "descricao": "O título e a linha de um resultado do Photon.",
           "props": [],
           "reexportaDe": null
         },
@@ -3742,7 +3742,7 @@
           "nome": "buscaNoPhoton",
           "tipo": "utilitário",
           "linha": 188,
-          "descricao": "Uma função `buscar` pronta, com o serviço Photon (photon.komoot.io, dados do OpenStreetMap): os mesmos parâmetros da área restrita em HTML (até 5 resultados, prioridade para perto de lat/lon, padrão Curitiba, e só o país `pais`).",
+          "descricao": "Uma função `buscar` pronta, com o serviço Photon (photon.komoot.io, dados do OpenStreetMap): com estes parâmetros (até 5 resultados, prioridade para perto de lat/lon, padrão Curitiba, e só o país `pais`).",
           "props": [],
           "reexportaDe": null
         }
@@ -4634,7 +4634,7 @@
     {
       "arquivo": "src/app/components/ui/card-de-depoimento.tsx",
       "nome": "card-de-depoimento",
-      "quandoUsar": "CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como \"Recomendação no LinkedIn\"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas de apresentação;",
+      "quandoUsar": "CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como \"Recomendação no LinkedIn\").",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -4776,7 +4776,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -5018,7 +5018,7 @@
     {
       "arquivo": "src/app/components/ui/card-loja.tsx",
       "nome": "card-loja",
-      "quandoUsar": "Card de loja (FindLook): o cartão que abre ao tocar num pino do mapa e o item da lista \"Lojas no mapa\".",
+      "quandoUsar": "Card de loja: o cartão que abre ao tocar num pino do mapa e o item da lista \"Lojas no mapa\".",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -5252,7 +5252,7 @@
     {
       "arquivo": "src/app/components/ui/cartao-de-escolha.tsx",
       "nome": "cartao-de-escolha",
-      "quandoUsar": "Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação, como \"Como você vai usar a FindLook?\" no cadastro (proposta, tirada do cadastro do produto, que montava o cartão à mão).",
+      "quandoUsar": "Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções grandes, com ícone, título e uma linha de explicação, como \"Como você vai usar a plataforma?\" num cadastro (proposta, tirada de um cadastro que montava o cartão à mão).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -5309,7 +5309,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -5336,7 +5336,7 @@
     {
       "arquivo": "src/app/components/ui/cartao-de-peca-do-painel.tsx",
       "nome": "cartao-de-peca-do-painel",
-      "quandoUsar": "Cartão de peça do painel: a peça como a loja a vê no painel (Peças do lojista, ficha da loja parceira na área administrativa). O ProductCard é da vitrine (favorito, \"Ver peça\", estoque para quem compra); este é de quem cuida da peça: - foto 4:5 (ou o ícone, sem foto) com a situação por cima (um ChipDeEstado do DS, numa base branca para ficar legível sobre qualquer foto); - nome em até 2 linhas;",
+      "quandoUsar": "Cartão de peça do painel: a peça como a loja a vê no painel (a lista de peças da loja, a ficha da loja numa área administrativa). O ProductCard é da vitrine (favorito, \"Ver peça\", estoque para quem compra); este é de quem cuida da peça: - foto 4:5 (ou o ícone, sem foto) com a situação por cima (um ChipDeEstado do DS, numa base branca para ficar legível sobre qualquer foto); - nome em até 2 linhas;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -5522,7 +5522,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -5546,7 +5546,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -5769,7 +5769,7 @@
     {
       "arquivo": "src/app/components/ui/chip-filtravel.tsx",
       "nome": "chip-filtravel",
-      "quandoUsar": "Chips de filtro (Rótulos › Chips filtráveis, como componente). ChipFiltravel e GrupoDeChipsFiltraveis têm a mesma API do design system Dani Moscatelli; GrupoDeChips, ChipDeFiltro e ListaDeFiltrosAtivos são do FindLook. - ChipFiltravel: liga e desliga um filtro ou uma classificação (aria-pressed).",
+      "quandoUsar": "Chips de filtro (Rótulos › Chips filtráveis, como componente). ChipFiltravel e GrupoDeChipsFiltraveis têm a mesma API do design system Dani Moscatelli; GrupoDeChips, ChipDeFiltro e ListaDeFiltrosAtivos são só deste DS. - ChipFiltravel: liga e desliga um filtro ou uma classificação (aria-pressed).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -6078,7 +6078,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -6130,7 +6130,7 @@
     {
       "arquivo": "src/app/components/ui/confete.tsx",
       "nome": "confete",
-      "quandoUsar": "Confete (comemoração de um envio que deu certo): Veio da tela final do cadastro da Rede de Parceiros em HTML (rede-parceiros/cadastro, função confetti): papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.",
+      "quandoUsar": "Confete (comemoração de um envio que deu certo): Veio da tela final de um cadastro: papeizinhos que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima da página, que não recebe clique nem toque e é retirado no fim.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -6476,7 +6476,7 @@
     {
       "arquivo": "src/app/components/ui/conversa.tsx",
       "nome": "conversa",
-      "quandoUsar": "Conversa (WhatsApp da loja e simulador do robô). Conversa, BalaoDaConversa, SeparadorDaConversa e IndicadorDeDigitacao têm a mesma API do design system Dani Moscatelli: - Conversa: a lista (role=\"log\"). alinhamento \"esquerda\" (padrão: todas na mesma borda, como um histórico) ou \"lados\" (as suas à direita, como num chat: use no WhatsApp).",
+      "quandoUsar": "Conversa (chat de atendimento e simulação de robô). Conversa, BalaoDaConversa, SeparadorDaConversa e IndicadorDeDigitacao têm a mesma API do design system Dani Moscatelli: - Conversa: a lista (role=\"log\"). alinhamento \"esquerda\" (padrão: todas na mesma borda, como um histórico) ou \"lados\" (as suas à direita, como num chat: use no WhatsApp).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -6685,7 +6685,7 @@
     {
       "arquivo": "src/app/components/ui/cursor-de-demonstracao.tsx",
       "nome": "cursor-de-demonstracao",
-      "quandoUsar": "Cursor de demonstração: a seta grande que \"conta a história\" de uma demonstração em etapas (entra, clica no campo, digita, aperta o botão), como na seção \"Do outro lado da busca\" da página do lojista. - CursorDeDemonstracao: a seta (branca, contorno grafite: visível sobre fundo claro e escuro), posicionada de forma absoluta dentro do palco (o contêiner com position: relative).",
+      "quandoUsar": "Cursor de demonstração: a seta grande que \"conta a história\" de uma demonstração em etapas (entra, clica no campo, digita, aperta o botão), como numa seção que mostra, passo a passo, como algo funciona. - CursorDeDemonstracao: a seta (branca, contorno grafite: visível sobre fundo claro e escuro), posicionada de forma absoluta dentro do palco (o contêiner com position: relative).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -7069,7 +7069,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -7520,7 +7520,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -8167,7 +8167,7 @@
     {
       "arquivo": "src/app/components/ui/faixa-parceiros.tsx",
       "nome": "faixa-parceiros",
-      "quandoUsar": "Faixa de parceiros (FindLook): só os logos das lojas e marcas parceiras, rolando devagar. Sem parceiros, os espaços mostram o convite \"Sua loja aqui\".",
+      "quandoUsar": "Faixa de parceiros: só os logos das lojas e marcas parceiras, rolando devagar. Sem parceiros, os espaços mostram o convite \"Sua loja aqui\".",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -8292,7 +8292,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -8304,7 +8304,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -9475,7 +9475,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -9487,7 +9487,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -10574,7 +10574,7 @@
     {
       "arquivo": "src/app/components/ui/grade-de-miniaturas.tsx",
       "nome": "grade-de-miniaturas",
-      "quandoUsar": "Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).",
+      "quandoUsar": "Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post num plano de divulgação, os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -10672,7 +10672,7 @@
     {
       "arquivo": "src/app/components/ui/graficos.tsx",
       "nome": "graficos",
-      "quandoUsar": "Gráficos de participação e comparação (FindLook): Rosca: partes de um todo (até 5 partes), com o total ou o número de partes no centro e legenda com a porcentagem. BarrasHorizontais: compara grupos numa medida; cada linha pode ter uma parte (barra simples) ou várias (barra empilhada).",
+      "quandoUsar": "Gráficos de participação e comparação: Rosca: partes de um todo (até 5 partes), com o total ou o número de partes no centro e legenda com a porcentagem. BarrasHorizontais: compara grupos numa medida; cada linha pode ter uma parte (barra simples) ou várias (barra empilhada).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -12285,7 +12285,7 @@
     {
       "arquivo": "src/app/components/ui/heading.tsx",
       "nome": "heading",
-      "quandoUsar": "Heading com destaque: Padrão do hero do site do estúdio: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave no tom forte do lenço (--primary-destaque, pink-500 #FC0256: só texto grande, 3,98:1 sobre branco).",
+      "quandoUsar": "Heading com destaque: Padrão de título de hero: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave no tom forte do lenço (--primary-destaque, pink-500 #FC0256: só texto grande, 3,98:1 sobre branco).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13056,7 +13056,7 @@
     {
       "arquivo": "src/app/components/ui/item-marcavel.tsx",
       "nome": "item-marcavel",
-      "quandoUsar": "Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio do Plano de divulgação do FindLook. O ItemDeChecklist do painel (FindLook) é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
+      "quandoUsar": "Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio de um plano de divulgação. O ItemDeChecklist do painel é outra coisa: um link que leva a uma tela, com o estado calculado pelo sistema (em dia ou precisa de atenção). - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13476,7 +13476,7 @@
     {
       "arquivo": "src/app/components/ui/link-saiba-mais.tsx",
       "nome": "link-saiba-mais",
-      "quandoUsar": "LinkSaibaMais (alça \"Saiba mais\" do hero): mesma API do LinkSaibaMais do design system Dani Moscatelli. O link que convida a rolar até a próxima seção, centralizado na base do hero (página do lojista): texto e a seta num círculo de 32 px com borda, que desce 4 px e volta devagar. Com `direcao=\"direita\"`, vira um link de continuação no fim de um bloco (\"Saiba mais →\"). Sem borda nem fundo; 44 px de altura de toque.",
+      "quandoUsar": "LinkSaibaMais (alça \"Saiba mais\" do hero): mesma API do LinkSaibaMais do design system Dani Moscatelli. O link que convida a rolar até a próxima seção, centralizado na base do hero: texto e a seta num círculo de 32 px com borda, que desce 4 px e volta devagar. Com `direcao=\"direita\"`, vira um link de continuação no fim de um bloco (\"Saiba mais →\"). Sem borda nem fundo; 44 px de altura de toque.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -13655,7 +13655,7 @@
     {
       "arquivo": "src/app/components/ui/lista-de-passos.tsx",
       "nome": "lista-de-passos",
-      "quandoUsar": "Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.",
+      "quandoUsar": "Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em cada passo (texto, botões, um código, um controle segmentado). Veio do passo a passo de um simulador de conversa.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -14123,7 +14123,7 @@
     {
       "arquivo": "src/app/components/ui/mapa-lojas.tsx",
       "nome": "mapa-lojas",
-      "quandoUsar": "Mapa de lojas (FindLook): o bloco \"Lojas e brechós no mapa\", com o mapa, a lista \"Lojas no mapa\" e o convite \"Sua loja não está no mapa?\".",
+      "quandoUsar": "Mapa de lojas: o bloco \"Lojas e brechós no mapa\", com o mapa, a lista \"Lojas no mapa\" e o convite \"Sua loja não está no mapa?\".",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -14346,7 +14346,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -14672,7 +14672,7 @@
     {
       "arquivo": "src/app/components/ui/miniatura-do-painel.tsx",
       "nome": "miniatura-do-painel",
-      "quandoUsar": "Miniatura do painel: uma ilustração conceitual do painel da loja para páginas de venda (hero da página do lojista), montada com as mesmas formas do painel de verdade, em escala reduzida. É uma ilustração: fica fora da leitura de tela e o aviso embaixo (\"Ilustração conceitual com dados fictícios\") é lido.",
+      "quandoUsar": "Miniatura do painel: uma ilustração conceitual de um painel administrativo para páginas de venda (hero de uma landing para empresas), montada com as mesmas formas do painel de verdade, em escala reduzida. É uma ilustração: fica fora da leitura de tela e o aviso embaixo (\"Ilustração conceitual com dados fictícios\") é lido.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -15368,7 +15368,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -15425,7 +15425,7 @@
     {
       "arquivo": "src/app/components/ui/painel-dados.tsx",
       "nome": "painel-dados",
-      "quandoUsar": "Dados do painel da loja (FindLook): Formatação pt-BR, card de indicador (KPI), gráfico de desempenho com legenda que liga e desliga séries, item de atividade, item de ação (insight / próxima ação), lista de tendências, item de checklist, anel de pontuação, carrossel de dicas, faixa de benefícios, uso com limite (PainelDeUso, o destaque do topo, e CardDeUso, um card por tipo de uso) e andamento de uma tarefa …",
+      "quandoUsar": "Dados do painel administrativo: Formatação pt-BR, card de indicador (KPI), gráfico de desempenho com legenda que liga e desliga séries, item de atividade, item de ação (insight / próxima ação), lista de tendências, item de checklist, anel de pontuação, carrossel de dicas, faixa de benefícios, uso com limite (PainelDeUso, o destaque do topo, e CardDeUso, um card por tipo de uso) e andamento de uma tarefa …",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16065,7 +16065,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -16465,7 +16465,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -16514,7 +16514,7 @@
     {
       "arquivo": "src/app/components/ui/painel-shell.tsx",
       "nome": "painel-shell",
-      "quandoUsar": "Estrutura do painel da loja (FindLook): Peças do menu lateral e da barra superior do painel: seletor de loja, item de menu (com contador), grupo do menu, card de plano, card de ajuda, campo de busca que abre a busca global (Ctrl + K), botão de notificações e gatilho do menu da conta. Todas usam só tokens do DS.",
+      "quandoUsar": "Estrutura do painel administrativo: Peças do menu lateral e da barra superior do painel: seletor de loja, item de menu (com contador), grupo do menu, card de plano, card de ajuda, campo de busca que abre a busca global (Ctrl + K), botão de notificações e gatilho do menu da conta. Todas usam só tokens do DS.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -16861,7 +16861,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -17757,7 +17757,7 @@
     {
       "arquivo": "src/app/components/ui/recorte-de-foto.tsx",
       "nome": "recorte-de-foto",
-      "quandoUsar": "RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Veio da página de autorização da galeria da Rede de Parceiros (rede-parceiros/galeria/autorizar, em HTML): a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto.",
+      "quandoUsar": "RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo): Veio de uma página de autorização de uso de foto numa galeria: a pessoa escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados escondidos da foto, como a localização.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -18185,7 +18185,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -18472,7 +18472,7 @@
     {
       "arquivo": "src/app/components/ui/seletor-de-etapa.tsx",
       "nome": "seletor-de-etapa",
-      "quandoUsar": "Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
+      "quandoUsar": "Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento → Ativa) e deixa mudar para outra com um toque. Veio de uma ficha de cadastro numa área administrativa. Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -18882,7 +18882,7 @@
     {
       "arquivo": "src/app/components/ui/side-panel.tsx",
       "nome": "side-panel",
-      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão do formulário de contato do site do estúdio, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);",
+      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão de um formulário de contato, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -19467,7 +19467,7 @@
     {
       "arquivo": "src/app/components/ui/stepper.tsx",
       "nome": "stepper",
-      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas, como o cadastro do lojista.",
+      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas, como um cadastro em etapas.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -19658,7 +19658,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -20252,7 +20252,7 @@
     {
       "arquivo": "src/app/components/ui/timeline.tsx",
       "nome": "timeline",
-      "quandoUsar": "Timeline (linha do tempo) — portada da seção \"Como funciona\" do site do estúdio.",
+      "quandoUsar": "Timeline (linha do tempo) — para seções do tipo \"Como funciona\": Etapas em uma linha vertical com marcadores redondos (ícone de cada etapa) e cards. No celular, linha à esquerda e cards à direita; a partir de 768 px, linha no centro e cards alternando direita/esquerda, encaixados, com a setinha apontando para a linha.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -20318,7 +20318,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -21210,7 +21210,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -21379,7 +21379,7 @@
     {
       "arquivo": "src/app/components/ui/tooltip-informacional.tsx",
       "nome": "tooltip-informacional",
-      "quandoUsar": "TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do Mapeamento da FindLook (\"Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir / Ver lojas do Hauer\").",
+      "quandoUsar": "TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é um bairro escolhido num mapa (\"Bairro selecionado / nome do bairro / região / quantas lojas há no bairro / quantas há para conferir / Ver lojas do bairro\"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com borda);",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -21598,7 +21598,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210,
           "uso": "dentro de outro exemplo",
@@ -21881,7 +21881,7 @@
     {
       "arquivo": "src/app/components/ui/vitrine-da-loja.tsx",
       "nome": "vitrine-da-loja",
-      "quandoUsar": "Vitrine da loja (FindLook): a página pública da loja, com link próprio para a loja divulgar.",
+      "quandoUsar": "Vitrine da loja: a página pública da loja, com link próprio para a loja divulgar.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -21993,7 +21993,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222,
           "uso": "dentro de outro exemplo",
@@ -22811,7 +22811,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -22848,7 +22848,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -22892,7 +22892,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -22937,7 +22937,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -23021,7 +23021,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -23077,7 +23077,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -23116,7 +23116,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         }
@@ -23173,7 +23173,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         }
@@ -23199,7 +23199,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         }
@@ -23224,7 +23224,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         }
@@ -23250,7 +23250,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         }
@@ -23299,7 +23299,7 @@
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222
         }
@@ -25386,7 +25386,7 @@
       "nome": "CardComLuzDocs",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CardComLuzDocs.tsx",
-      "linha": 50,
+      "linha": 49,
       "descricao": "",
       "pagina": "site",
       "paginaRotulo": "Moldura do site",
@@ -29193,7 +29193,7 @@
       "ancoras": [
         {
           "id": "template-dashboard",
-          "titulo": "Painel da loja (protótipo)",
+          "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1210
         },
@@ -29205,7 +29205,7 @@
         },
         {
           "id": "template-landing",
-          "titulo": "Landing page para lojistas",
+          "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1222
         },

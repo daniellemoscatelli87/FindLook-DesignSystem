@@ -324,7 +324,7 @@ export function CadastroEmEtapasDemo() {
               {etapa === 0 && (
                 <EtapaDoCadastro
                   titulo="Primeiro, seu acesso."
-                  explicacao="Informe os dados de quem será responsável pela conta e pelo contato com a FindLook."
+                  explicacao="Informe os dados de quem será responsável pela conta e pelo contato com a plataforma."
                   tituloRef={titulo}
                   obrigatorios="* Campos obrigatórios"
                   resumoDeErros={resumo}
@@ -535,7 +535,7 @@ export function CadastroEmEtapasDemo() {
                     <Alert variant="info">
                       <Info aria-hidden />
                       <AlertTitle>Sem fidelidade: cancele quando quiser.</AlertTitle>
-                      <AlertDescription>Você pode trocar de plano depois, pelo painel da loja.</AlertDescription>
+                      <AlertDescription>Você pode trocar de plano depois, pelo painel.</AlertDescription>
                     </Alert>
                   </div>
                 </EtapaDoCadastro>

@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * Stepper (indicador de etapas) — progresso de um formulário em várias telas, como o cadastro do lojista.
+ * Stepper (indicador de etapas) — progresso de um formulário em várias telas, como um cadastro em etapas.
  *
  * Visual do protótipo do produto (v8.87): etapas em abas numeradas ("01", "02"…), lado a lado sobre uma linha.
  * - Atual: número em círculo preenchido na primária, nome em negrito escuro e sublinhado de 3 px na primária

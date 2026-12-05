@@ -19,7 +19,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { CabecalhoDoSite } from "../../ui/cabecalho-do-site";
 
 /*
- * Documentação das peças que o produto FindLook ainda fazia à mão, igual nos dois design systems:
+ * Documentação de peças que um produto ainda fazia à mão, igual nos dois design systems:
  * ListaDePassos (e NumeroDoPasso), SeletorDeEtapa, ItemMarcavel, GradeDeMiniaturas, BarrasOrdenadas com link por linha,
  * TabelaAdaptavel com linhaAtual e ImageUpload ocupado e com iniciais. Cada página monta a seção que lhe cabe.
  * Todos os dados são de exemplo.
@@ -70,7 +70,7 @@ export function SecaoListaDePassos() {
     <section id="lista-de-passos" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Lista de passos"
-        quando="Instruções numeradas, todas abertas ao mesmo tempo, com qualquer conteúdo em cada passo (texto, botões, um código). Veio do “Como testar” do simulador do WhatsApp. Para um assistente de várias telas, use o Stepper; para contar uma história ao rolar a página, a Timeline."
+        quando="Instruções numeradas, todas abertas ao mesmo tempo, com qualquer conteúdo em cada passo (texto, botões, um código). Veio do passo a passo de um simulador de conversa. Para um assistente de várias telas, use o Stepper; para contar uma história ao rolar a página, a Timeline."
         arquivo="ui/lista-de-passos.tsx"
         nomes={["ListaDePassos", "PassoDaLista", "NumeroDoPasso"]}
       />
@@ -202,7 +202,7 @@ export function SecaoItemMarcavel() {
     <section id="item-marcavel" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Item marcável (checklist)"
-        quando="Uma etapa de checklist que a própria pessoa marca como feita, com quem faz, como fazer e um indicador. Veio do Plano de divulgação. Quando o estado é calculado pelo sistema e o item leva a uma tela, use o item de checklist do painel."
+        quando="Uma etapa de checklist que a própria pessoa marca como feita, com quem faz, como fazer e um indicador. Veio de um plano de divulgação. Quando o estado é calculado pelo sistema e o item leva a uma tela, use o item de checklist do painel."
         arquivo="ui/item-marcavel.tsx"
         nomes={["ItemMarcavel", "ListaMarcavel"]}
       />
@@ -265,7 +265,7 @@ export function SecaoGradeDeMiniaturas() {
     <section id="grade-de-miniaturas" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Grade de miniaturas"
-        quando="Poucas fotos pequenas, quadradas, com o nome e um detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação). Não é a galeria de envio (ImageGrid) nem a vitrine (ProductCard)."
+        quando="Poucas fotos pequenas, quadradas, com o nome e um detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post num plano de divulgação). Não é a galeria de envio (ImageGrid) nem a vitrine (ProductCard)."
         arquivo="ui/grade-de-miniaturas.tsx"
         nomes={["GradeDeMiniaturas", "MiniaturaDaGrade"]}
       />
@@ -318,7 +318,7 @@ export function SecaoBarrasComLink() {
     <section id="barras-com-link" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Barras ordenadas com link"
-        quando="Um ranking em que cada linha leva a outra tela (a lista filtrada daquele bairro) ou faz uma ação: o ranking da Visão geral do FindLook. Com href ou onClick nos itens, a linha inteira vira link ou botão."
+        quando="Um ranking em que cada linha leva a outra tela (a lista filtrada daquele bairro) ou faz uma ação, como o ranking de uma visão geral. Com href ou onClick nos itens, a linha inteira vira link ou botão."
         arquivo="ui/graficos-inteligencia.tsx"
         nomes={["BarrasOrdenadas", "ItemDasBarrasOrdenadas"]}
       />
@@ -330,7 +330,7 @@ export function SecaoBarrasComLink() {
       </Card>
       <ComoUsar>{`<BarrasOrdenadas
   rotulo="Bairros com mais lojas"
-  itens={bairros.map(b => ({ rotulo: b.nome, valor: b.lojas, href: \`/admin/lojas/?bairro=\${b.nome}\` }))}
+  itens={bairros.map(b => ({ rotulo: b.nome, valor: b.lojas, href: \`/lojas/?bairro=\${b.nome}\` }))}
   comoLink={Link} // o Link do Next, no produto
   formatar={(n) => \`\${n} lojas\`}
 />`}</ComoUsar>

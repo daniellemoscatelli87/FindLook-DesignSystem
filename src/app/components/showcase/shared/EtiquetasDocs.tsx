@@ -341,8 +341,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         id="etiqueta-de-secao"
         titulo={t("Section tag", "Etiqueta de seção")}
         quando={t(
-          "Use it above a section title, naming its subject. One per section, not clickable, no dot. The model is the \"PROVA SOCIAL & RECONHECIMENTO\" tag of the Dani Moscatelli home page: the light tone of the brand in the background and border, the brand text colour, bold uppercase with 0.2em letter spacing. Don't use it at the top of the page (that is the tag with marker), as a link or a filter.",
-          "Use acima do título de uma seção, nomeando o assunto dela. Uma por seção, sem clique, sem ponto. O modelo é a etiqueta \"PROVA SOCIAL & RECONHECIMENTO\" da página inicial do site Dani Moscatelli: o tom claro da marca no fundo e na borda, o texto na cor de texto da marca, negrito, caixa alta e espaçamento de 0,2em. Não use no topo da página (isso é a etiqueta com marcador), como link nem como filtro.",
+          "Use it above a section title, naming its subject. One per section, not clickable, no dot. For example, a \"PROVA SOCIAL & RECONHECIMENTO\" tag: the light tone of the brand in the background and border, the brand text colour, bold uppercase with 0.2em letter spacing. Don't use it at the top of the page (that is the tag with marker), as a link or a filter.",
+          "Use acima do título de uma seção, nomeando o assunto dela. Uma por seção, sem clique, sem ponto. Por exemplo, a etiqueta \"PROVA SOCIAL & RECONHECIMENTO\": o tom claro da marca no fundo e na borda, o texto na cor de texto da marca, negrito, caixa alta e espaçamento de 0,2em. Não use no topo da página (isso é a etiqueta com marcador), como link nem como filtro.",
         )}
         arquivo="ui/etiqueta.tsx · styles/theme.css (.ds-etiqueta-secao)"
         nomes={["EtiquetaDeSecao", "htmlDaEtiquetaDeSecao"]}

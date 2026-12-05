@@ -469,7 +469,7 @@ const POR_ESTILO = [
 ];
 
 const MARCOS = [
-  { quando: 34, data: "03 fev", rotulo: "Loja entrou na FindLook" },
+  { quando: 34, data: "03 fev", rotulo: "Loja entrou na plataforma" },
   { quando: 49, data: "18 fev", rotulo: "40 peças publicadas" },
   { quando: 69, data: "10 mar", rotulo: "Fotos refeitas", destaque: true },
   { quando: 92, data: "02 abr", rotulo: "Coleção de outono" },
@@ -853,7 +853,7 @@ function GraficosShowcaseBase() {
           ))}
         </GradeDeCards>
         <div className="mt-8">
-          <Rotulo>Recomendados para a FindLook</Rotulo>
+          <Rotulo>Recomendados para painéis de inteligência</Rotulo>
           <TabelaQueQuebra head={["Pergunta", "Gráfico", "Componente"]} rows={RECOMENDACOES} />
         </div>
       </section>
@@ -976,7 +976,7 @@ function GraficosShowcaseBase() {
       <section id="graficos-recomendados" className="scroll-mt-32">
         <SectionHeader
           title="Gráficos recomendados"
-          description="Os 10 gráficos recomendados para a inteligência da FindLook, cada um dentro do card de descoberta: conclusão, gráfico, por que importa e próximo passo. Textos, lojas, bairros e números são dados de exemplo."
+          description="Os 10 gráficos recomendados para painéis de inteligência, cada um dentro do card de descoberta: conclusão, gráfico, por que importa e próximo passo. Textos, lojas, bairros e números são dados de exemplo."
         />
         <GradeDeCards className="gap-4 xl:grid-cols-2">
           <div id="graficos-barras" className="min-w-0 scroll-mt-32">
@@ -1038,7 +1038,7 @@ function GraficosShowcaseBase() {
               conclusao="Couro e linho são os estilos que mais cresceram"
               contexto="Buscas por estilo há 3 meses e agora, na região da loja."
               porQueImporta="Os dois partem de uma base pequena: cresceram em proporção, mas ainda têm menos buscas que jeans."
-              acao="Teste destacar peças de couro e linho na vitrine da loja na FindLook."
+              acao="Teste destacar peças de couro e linho na vitrine da loja."
               dados={{ colunas: ["Estilo", "Há 3 meses", "Agora"], linhas: ESTILOS.map(e => [e.rotulo, n(e.inicio), n(e.fim)]) }}
             >
               <GraficoDeInclinacao rotulo="Buscas por estilo, antes e agora (dados de exemplo)" itens={ESTILOS} periodos={["Há 3 meses", "Agora"]} destaques={["Couro", "Linho"]} />

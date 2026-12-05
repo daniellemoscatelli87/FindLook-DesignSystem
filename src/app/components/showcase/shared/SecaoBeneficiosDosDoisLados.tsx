@@ -6,7 +6,7 @@ import { BeneficiosDosDoisLados, type LadoDosBeneficios } from "../../ui/benefic
 
 /*
  * Documentação do BeneficiosDosDoisLados. Arquivo igual nos dois DS: cada página passa o próprio exemplo
- * (no Dani Moscatelli, o conteúdo real do Projeto Piloto; no FindLook, um exemplo fictício, identificado como tal).
+ * (cada DS passa o próprio exemplo, identificado como fictício).
  * Segue o padrão de documentação de componente do DS (SectionBlock).
  */
 

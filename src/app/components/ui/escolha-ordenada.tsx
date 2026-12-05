@@ -50,7 +50,7 @@ export type EscolhaOrdenadaProps = {
   "aria-labelledby"?: string;
   erro?: React.ReactNode;
   desabilitado?: boolean;
-  /** Mostra a resposta sem deixar mudar (área restrita). */
+  /** Mostra a resposta sem deixar mudar (só leitura). */
   somenteLeitura?: boolean;
   /** Nome das caixas de marcar no formulário. */
   name?: string;

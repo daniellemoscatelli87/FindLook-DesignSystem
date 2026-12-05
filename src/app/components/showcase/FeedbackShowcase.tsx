@@ -214,14 +214,14 @@ const timelineItems = [
 
 function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   const { t, bi, lang } = useI18n();
-  /* Exemplos das etiquetas: textos da FindLook já aprovados (landing, página do lojista) e estados que já aparecem nos
+  /* Exemplos das etiquetas: textos de exemplo (de landing e de página para parceiros) e estados que já aparecem nos
      templates e demonstrações deste DS. */
   const exemplosFl: ExemplosDeEtiquetas = {
     abertura: { texto: "Ponto de encontro da moda", icone: MapPin },
     aberturaEscura: { texto: "Para lojas e marcas", icone: Store },
     sobreFoto: { texto: "Novo", alt: "", ilustracao: <IconeModa nome="jaqueta" size={56} /> },
     secoes: ["Para quem vende", "Para quem procura", "Como funciona"],
-    tituloDaSecao: "Sua presença na FindLook",
+    tituloDaSecao: "Sua presença na plataforma",
     temas: ["Loja", "Brechó", "Ateliê", "Outlet"],
     pilulas: [
       { icone: MapPin, texto: "Curitiba, PR" },
@@ -672,7 +672,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── LISTAS DO PAINEL ── */}
       {parte === "rotulos" && (
       <section id="listas-painel">
-        <SectionHeader title="Listas de atividade e ações" description="Três listas do painel da loja: o que aconteceu, o que fazer agora e o que está em alta nas buscas." />
+        <SectionHeader title="Listas de atividade e ações" description="Três listas de um painel administrativo: o que aconteceu, o que fazer agora e o que está em alta nas buscas." />
         <SubSection title="Atividade, ações e tendências">
           <GradeDeCards className="lg:grid-cols-3 gap-4">
             <ShowcaseCard>

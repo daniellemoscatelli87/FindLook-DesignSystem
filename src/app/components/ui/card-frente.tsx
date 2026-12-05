@@ -8,8 +8,8 @@ import { cn } from "./utils";
 /**
  * CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
  *
- * Card padrão dos dois DS, no claro e no escuro (modelo: seção "Escopo de atuação" do Projeto Piloto do site Dani
- * Moscatelli). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
+ * Card padrão dos dois DS, no claro e no escuro (por exemplo, para as frentes de atuação de uma página de
+ * apresentação). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
  * (EtiquetaDeTema). Opcionais: o número grande no canto e a barra que cresce no topo.
  *
  * Hover (só com mouse): a luz suave na cor da marca segue o cursor por dentro do card e o contorno acende de leve

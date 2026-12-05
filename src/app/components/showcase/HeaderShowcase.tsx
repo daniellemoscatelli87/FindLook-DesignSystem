@@ -56,7 +56,7 @@ const MARCA = {
     pt: "Mostre o que você oferece e apareça para pessoas da região que buscam por foto ou descrição.",
   } as L,
   foto: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=70&auto=format&fit=crop",
-  // Itens do menu do painel da loja (protótipo em Templates); "Pedidos e reservas" encurtado para caber na barra
+  // Itens do menu do painel de gestão (protótipo em Templates); "Pedidos e reservas" encurtado para caber na barra
   app: [
     { id: "inicio", rotulo: { en: "Início", pt: "Início" }, Icone: Home },
     { id: "produtos", rotulo: { en: "Produtos", pt: "Produtos" }, Icone: Shirt },

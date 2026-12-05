@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 /**
- * Estrutura do painel da loja (FindLook)
+ * Estrutura do painel administrativo
  *
  * Peças do menu lateral e da barra superior do painel: seletor de loja, item de menu (com contador),
  * grupo do menu, card de plano, card de ajuda, campo de busca que abre a busca global (Ctrl + K),

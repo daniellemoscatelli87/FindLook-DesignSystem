@@ -22,7 +22,7 @@ function CodeBlockSimples({ children }: { children: string }) {
 }
 
 /*
- * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (estúdio ou FindLook). Os exemplos
+ * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (um conjunto para cada DS). Os exemplos
  * são fictícios: nenhum nome de loja, preço ou dado real.
  */
 export type Marca = "dm" | "fl";
@@ -387,7 +387,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
       <SectionHeader
         title={t("Ready-made component: publication card", "Componente pronto: card de publicação")}
         description={marca === "fl"
-          ? "Para publicações da FindLook: novidades da plataforma, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
+          ? "Para publicações de uma plataforma: novidades, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
           : t("For articles, insights and news (the home page \"Insights & articles\"). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (os \"Insights & artigos\" da página inicial). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
       />
       <div className="space-y-6">
@@ -457,7 +457,7 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
         title={t("Actions button", "Botão de ações")}
         description={t(
           "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of the restricted area. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
-          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações da área restrita. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado num menu Ações de painel. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
         )}
       />
       <div className="grid gap-5 md:grid-cols-2">

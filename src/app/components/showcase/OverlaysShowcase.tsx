@@ -639,7 +639,7 @@ const flushItems = [
     value: "billing",
     icon: CreditCard,
     label: { en: "Plan and payment", pt: "Plano e pagamento" },
-    content: { en: "Launch Basic plan, R$ 9.99 per month. No commitment: cancel whenever you want.", pt: "Básico de lançamento, R$ 9,99 por mês. Sem fidelidade: cancele quando quiser." },
+    content: { en: "Plano Essencial, R$ 19,90 por mês. Sem fidelidade: cancele quando quiser.", pt: "Plano Essencial, R$ 19,90 por mês. Sem fidelidade: cancele quando quiser." },
   },
   {
     value: "performance",
@@ -651,7 +651,7 @@ const flushItems = [
     value: "support",
     icon: MessageSquare,
     label: { en: "Support", pt: "Suporte" },
-    content: { en: "Talk to the FindLook team through the support page.", pt: "Fale com a equipe FindLook pela página de suporte." },
+    content: { en: "Fale com a nossa equipe pela página de suporte.", pt: "Fale com a nossa equipe pela página de suporte." },
   },
 ];
 
@@ -674,12 +674,12 @@ const faqItems = [
   {
     value: "limits",
     label: { en: "How much does it cost for my store?", pt: "Quanto custa para a minha loja?" },
-    content: { en: "The launch Basic plan costs R$ 9.99 per month.", pt: "O plano Básico de lançamento custa R$ 9,99 por mês." },
+    content: { en: "O plano Essencial custa R$ 19,90 por mês.", pt: "O plano Essencial custa R$ 19,90 por mês." },
   },
   {
     value: "api",
     label: { en: "Does it show new and used items?", pt: "Aparecem peças novas e usadas?" },
-    content: { en: "Yes. FindLook brings together stores and thrift shops, with new and second-hand items.", pt: "Sim. A FindLook reúne lojas e brechós, com peças novas e de segunda mão." },
+    content: { en: "Sim. A plataforma reúne lojas e brechós, com peças novas e de segunda mão.", pt: "Sim. A plataforma reúne lojas e brechós, com peças novas e de segunda mão." },
   },
 ];
 

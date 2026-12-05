@@ -15,7 +15,7 @@ import { abasSublinhadas } from "./tabs";
 // No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 /**
- * Produtos no painel da loja (FindLook)
+ * Produtos no painel administrativo
  *
  * AbasComContador (filtro por status, com quantidade), CelulaDeProduto (foto ou ícone, nome e
  * detalhes), MedidorDeDesempenho (barrinhas + número em texto), StatusDePublicacao (com motivo),
