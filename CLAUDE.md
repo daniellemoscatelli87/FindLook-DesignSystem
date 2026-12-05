@@ -61,3 +61,5 @@ E toda interface tem motion (tokens do DS, respeitando "menos movimento"), desig
 Comunicação sempre não técnica: todo texto que explica uma funcionalidade, na interface, na documentação e nas mensagens para a dona do produto, usa linguagem natural, didática e objetiva, sem jargão técnico.
 
 Documentação neutra: as páginas do DS, os comentários dos componentes (`ui/`) e os do `theme.css` dizem cada regra como orientação de uso, sem nomes, datas nem "decisão de"; quem consome o DS não precisa saber quem decidiu nem quando. O histórico das decisões fica no changelog (`src/app/components/showcase/shared/changelog.ts`) e em `propostas/`.
+
+O DS não menciona os produtos (regra da dona do produto, 04/12/2026): é o produto que usa o DS, e não o contrário. Os textos que explicam um componente ou um tipo ("Sites e landing pages", "Painel administrativo", "Páginas temáticas") são genéricos e valem para o que já está no ar e para as páginas que ainda vão surgir: nada de "site do estúdio", "área restrita", "painel da loja", "No FindLook" ou nomes de páginas de um produto nas explicações. Os exemplos continuam com dados fictícios.

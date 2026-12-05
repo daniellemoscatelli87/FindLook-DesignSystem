@@ -12,7 +12,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
 import { BarraFixaDoCelular } from "./barra-fixa-celular";
 
 /**
- * Busca de peças (FindLook): a caixa "O que você quer encontrar?" do hero da página inicial.
+ * Busca de peças: a caixa "O que você quer encontrar?" do hero de uma página inicial.
  *
  * BuscaDePecas: descrição da peça (obrigatória), foto de referência opcional (com prévia, trocar e remover),
  * Condição da peça no Controle segmentado (Nova · Segunda mão · Tanto faz), botão "Encontrar peças" e o aviso

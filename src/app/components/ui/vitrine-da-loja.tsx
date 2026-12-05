@@ -5,7 +5,7 @@ import { Instagram } from "./icones-preservados";
 import { cn } from "./utils";
 
 /**
- * Vitrine da loja (FindLook): a página pública da loja, com link próprio para a loja divulgar.
+ * Vitrine da loja: a página pública da loja, com link próprio para a loja divulgar.
  *
  * CabecalhoDaVitrine: capa (foto da loja ou, sem ela, o degradê da marca), logo sobre a capa (ou as iniciais),
  * nome, descrição, etiquetas e as informações da loja: bairro ou endereço (o endereço só quando a loja escolhe mostrar),

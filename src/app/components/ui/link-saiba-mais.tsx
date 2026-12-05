@@ -4,11 +4,11 @@ import { cn } from "./utils";
 
 /**
  * LinkSaibaMais (alça "Saiba mais" do hero): mesma API do LinkSaibaMais do design system Dani Moscatelli.
- * O link que convida a rolar até a próxima seção, centralizado na base do hero (página do lojista): texto e a seta
+ * O link que convida a rolar até a próxima seção, centralizado na base do hero: texto e a seta
  * num círculo de 32 px com borda, que desce 4 px e volta devagar. Com `direcao="direita"`, vira um link de
  * continuação no fim de um bloco ("Saiba mais →"). Sem borda nem fundo; 44 px de altura de toque.
  * `sobreEscuro`: texto e círculo em branco (capa escura). Hover: texto em --primary-text e o círculo no cinza claro.
- * Movimento parado com "menos movimento". A mais no FindLook: `comoLink` (o Link do Next.js no lugar do <a>).
+ * Movimento parado com "menos movimento". A mais neste DS: `comoLink` (o Link do Next.js no lugar do <a>).
  */
 export type LinkSaibaMaisProps = Omit<React.ComponentProps<"a">, "children"> & {
   children?: React.ReactNode;

@@ -10,7 +10,7 @@ import { CartaoDePecaDoPainel } from "../ui/cartao-de-peca-do-painel";
 import { MolduraDeCelular, CabecalhoDaConversa, Conversa, BalaoDaConversa, CampoDeMensagem, type FotoDoCampo } from "../ui/conversa";
 
 /*
- * Documentação das peças do FindLook que o produto ainda fazia à mão: MapaCoropletico com faixas fixas,
+ * Documentação de peças que um produto ainda fazia à mão: MapaCoropletico com faixas fixas,
  * números e "+N"; BarrasHorizontais com link por linha; CartaoDePecaDoPainel; CampoDeMensagem com a ref, o anexar
  * desligado e a prévia das fotos. Todos os dados são de exemplo.
  */
@@ -145,7 +145,7 @@ export function SecaoBarrasHorizontaisComLink() {
         </CardContent>
       </Card>
       <ComoUsar>{`<BarrasHorizontais rotulo="Lojas por bairro" comoLink={Link}
-  linhas={[{ rotulo: "Centro", texto: "12 lojas", partes: [...], href: "/admin/lojas/?bairro=Centro" }]} />`}</ComoUsar>
+  linhas={[{ rotulo: "Centro", texto: "12 lojas", partes: [...], href: "/lojas/?bairro=Centro" }]} />`}</ComoUsar>
       <Regras itens={["Nome do link: o texto da linha (“Centro 12 lojas”); a barra é decorativa. Hover cinza de ponta a ponta (--row-hover, sem cantos), foco por dentro, 44 px no toque."]} />
       <DoDont dos={["Leve à lista filtrada pelo que a linha conta."]} donts={["Não misture linhas com e sem link."]} />
     </section>
@@ -190,7 +190,7 @@ export function SecaoCartaoDePecaDoPainel() {
           </ul>
           <p aria-live="polite" className="m-0 text-body-sm text-muted-foreground">{aberta}</p>
           <div className="border-t border-border pt-4">
-            <h3 className="mb-3 text-body-sm font-semibold text-foreground">Só de leitura (ficha da loja parceira)</h3>
+            <h3 className="mb-3 text-body-sm font-semibold text-foreground">Só de leitura (ficha numa área administrativa)</h3>
             <div className="grid max-w-[11rem] grid-cols-1">
               <CartaoDePecaDoPainel titulo="Vestido midi florido" foto={foto("1595777457583-95e059d581b8")} situacao={SITUACAO.publicada} preco="R$ 129,90" detalhes="P, M" indicadores={interesse(3, 5)} />
             </div>
@@ -234,7 +234,7 @@ export function SecaoCampoDeMensagemComFotos() {
     <section id="campo-de-mensagem-fotos" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Campo de mensagem com fotos"
-        quando="O CampoDeMensagem do simulador do WhatsApp: prévia das fotos escolhidas acima do campo, com remover em cada uma; o clipe desliga quando já há o máximo de fotos; e a ref do campo, para devolver o foco depois de enviar."
+        quando="O CampoDeMensagem de uma simulação de conversa: prévia das fotos escolhidas acima do campo, com remover em cada uma; o clipe desliga quando já há o máximo de fotos; e a ref do campo, para devolver o foco depois de enviar."
         arquivo="ui/conversa.tsx"
         nomes={["CampoDeMensagem (ref, anexarDesativado, fotos, onRemoverFoto, tituloDasFotos, descricaoDasFotos)", "FotoDoCampo"]}
       />

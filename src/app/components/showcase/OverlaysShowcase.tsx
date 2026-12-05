@@ -19,7 +19,6 @@ import {
 } from "../ui/painel-shell";
 import logoFindLook from "../../../imports/findlook/findlook-horizontal-sobre-claro.png";
 import { CabecalhoDaPagina, AbasDaPagina } from "../ui/painel-cabecalho";
-import { SecaoCabecalhoDaPagina } from "./shared/CabecalhoDaPaginaDocs";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
@@ -38,8 +37,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { CalendarDays } from "lucide-react";
 import { SecaoBotaoDeAcoes } from "./shared/AcaoNoCardDocs";
-import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { SecaoTrilha } from "./shared/TrilhaDocs";
+import { VejaEm } from "./shared/VejaEm";
 import { SecaoJanelasECabecalho } from "./shared/PecasDoProdutoDocs";
 
 type Bi = { en: string; pt: string };
@@ -157,6 +156,15 @@ function ListaDePartes({ itens, className = "" }: { itens: { nome: string; texto
   );
 }
 
+/** As partes do menu do painel, na ordem em que aparecem (exemplo da Anatomia do menu). */
+const partesDoMenu = [
+  { nome: "Troca de loja", texto: "No topo, a loja atual (SeletorDeLoja), com o selo de verificada. Quem cuida de mais de uma loja troca por aqui." },
+  { nome: "Páginas do dia a dia", texto: "O primeiro grupo (GrupoDoMenu), sem título: as páginas mais usadas. A página aberta fica no rosa de selecionado; o hover é cinza." },
+  { nome: "Contador", texto: "Ao lado de um item, o número de novidades daquela página (por exemplo, pedidos novos), também dito para leitores de tela." },
+  { nome: "Grupos por assunto", texto: "Os outros grupos têm título curto (\"Minha empresa\") e juntam as páginas do mesmo assunto." },
+  { nome: "Plano no rodapé", texto: "No fim do menu, o plano atual e o preço (CardDePlano compacto), com o link para gerenciar o plano." },
+];
+
 const itensDoMenu = [
   { id: "inicio", rotulo: "Início", icone: <House /> },
   { id: "pedidos", rotulo: "Pedidos", icone: <ShoppingBag />, contador: 3 },
@@ -164,7 +172,7 @@ const itensDoMenu = [
   { id: "relatorios", rotulo: "Relatórios", icone: <ChartColumn /> },
 ];
 const itensDaLoja = [
-  { id: "perfil", rotulo: "Perfil da loja", icone: <Store /> },
+  { id: "perfil", rotulo: "Perfil da empresa", icone: <Store /> },
   { id: "equipe", rotulo: "Equipe", icone: <Users /> },
 ];
 
@@ -190,7 +198,7 @@ function ExemploMenuRecolhivel() {
               <TopoDoMenu />
               <NavDoMenu aria-label="Menu do painel (exemplo recolhível)">
                 <GrupoDoMenu>{itensDoMenu.map(item)}</GrupoDoMenu>
-                <GrupoDoMenu expansivel padraoAberto titulo="Minha loja" icone={<Store />} className="mt-1">{itensDaLoja.map(item)}</GrupoDoMenu>
+                <GrupoDoMenu expansivel padraoAberto titulo="Minha empresa" icone={<Store />} className="mt-1">{itensDaLoja.map(item)}</GrupoDoMenu>
               </NavDoMenu>
             </div>
           </MenuLateral>
@@ -234,20 +242,19 @@ function ExemploOpcaoA() {
   return (
     <div className="space-y-3">
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações da loja" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
+      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
         nivel={3}
-        modo="computador"
-        titulo="Configurações da loja"
-        descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
-        abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil da loja" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
+        titulo="Configurações"
+        descricao="Essas informações aparecem no seu perfil público."
+        abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}
       />
       <div id="exemplo-opcao-a-painel" role="tabpanel" aria-labelledby={`exemplo-opcao-a-aba-${aba}`} className="space-y-4">
         {aba === "notificacoes" ? (
           <>
-            <CardComCabecalho nivel={4} icone={<Bell />} titulo="O que avisar" descricao="Escolha quais movimentos da sua vitrine geram aviso.">
+            <CardComCabecalho nivel={4} icone={<Bell />} titulo="O que avisar" descricao="Escolha quais movimentos da sua conta geram aviso.">
               <div className="divide-y divide-border">
-                {linha("reservas", "Pedido de reserva", "Quando alguém pede para a loja separar uma peça.")}
-                {linha("buscas", "Busca compatível", "Quando alguém da região procura uma peça parecida.")}
+                {linha("reservas", "Pedido de reserva", "Quando alguém pede para separar um item.")}
+                {linha("buscas", "Busca compatível", "Quando alguém da região procura um item parecido.")}
               </div>
             </CardComCabecalho>
             <CardComCabecalho nivel={4} icone={<Send />} titulo="Onde avisar" descricao="Os avisos ficam sempre no painel; e-mail e WhatsApp são opcionais.">
@@ -258,7 +265,7 @@ function ExemploOpcaoA() {
             </CardComCabecalho>
           </>
         ) : (
-          <CardComCabecalho nivel={4} icone={aba === "perfil" ? <Store /> : <UserRound />} titulo={aba === "perfil" ? "Identidade da loja" : "Sua conta"} descricao="Exemplo: troque de aba para ver o conteúdo mudar embaixo do cabeçalho." />
+          <CardComCabecalho nivel={4} icone={aba === "perfil" ? <Store /> : <UserRound />} titulo={aba === "perfil" ? "Identidade da empresa" : "Sua conta"} descricao="Exemplo: troque de aba para ver o conteúdo mudar embaixo do cabeçalho." />
         )}
       </div>
     </div>
@@ -337,10 +344,6 @@ function OverlaysShowcaseBase() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paginationPage, setPaginationPage] = useState(4);
-  const [itemAtivo, setItemAtivo] = useState("pedidos");
-  const [avisoBusca, setAvisoBusca] = useState("");
-  const rotuloAtivo = [...itensDoMenu, ...itensDaLoja].find(i => i.id === itemAtivo)?.rotulo;
-
   return (
     <div className="space-y-16">
       <style>{accordionStyles}</style>
@@ -362,119 +365,14 @@ function OverlaysShowcaseBase() {
         </SubSection>
       </section>
 
-      {/* ── MENU DO PAINEL ── */}
-      <section id="menu-painel">
-        <SectionHeader title="Menu do painel" description="Menu lateral do painel da loja: troca de loja, páginas agrupadas por assunto e o plano atual no rodapé. Nas telas a partir de 1024 px, pode ficar expandido ou recolhido (só ícones)." />
-        <SubSection title="Anatomia do menu">
-          <ShowcaseCard>
-            <div>
-              <div className="w-64 max-w-full">
-                <nav aria-label="Menu do painel (exemplo)" className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
-                  <SeletorDeLoja loja="Ateliê Aurora" />
-                  <GrupoDoMenu>
-                    {itensDoMenu.map(item => (
-                      <ItemDoMenu key={item.id} href="#" icone={item.icone} ativo={itemAtivo === item.id} contador={item.contador} rotuloContador="pedidos novos" onClick={e => { e.preventDefault(); setItemAtivo(item.id); }}>
-                        {item.rotulo}
-                      </ItemDoMenu>
-                    ))}
-                  </GrupoDoMenu>
-                  <GrupoDoMenu titulo="Minha loja">
-                    {itensDaLoja.map(item => (
-                      <ItemDoMenu key={item.id} href="#" icone={item.icone} ativo={itemAtivo === item.id} onClick={e => { e.preventDefault(); setItemAtivo(item.id); }}>
-                        {item.rotulo}
-                      </ItemDoMenu>
-                    ))}
-                  </GrupoDoMenu>
-                  <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" className="mt-2" />
-                </nav>
-              </div>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-        <SubSection title="Menu recolhível">
-          <ShowcaseCard>
-            <div id="menu-recolhivel" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
-              <ExemploMenuRecolhivel />
-              <ul className="space-y-3">
-                {regrasMenuRecolhivel.map(r => (
-                  <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
-                    <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
-                    {r.texto}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-5 text-body-sm leading-relaxed text-muted-foreground">
-              No código: <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">BarraSuperiorDoPainel</code> (logo, busca, sino e perfil);{" "}
-              <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">MenuLateralProvider</code> (guarda a escolha) envolve o painel;{" "}
-              <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">MenuLateral</code> é a coluna que muda de largura;{" "}
-              <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">TopoDoMenu</code> traz o botão ≡ Menu;{" "}
-              <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">NavDoMenu</code>, <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">ItemDoMenu</code> e{" "}
-              <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">GrupoDoMenu expansivel</code> montam o menu. Seletor de loja e cards do rodapé se adaptam sozinhos. Na gaveta do celular, os mesmos itens aparecem expandidos.
-            </p>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
-
-      {/* ── BARRA SUPERIOR ── */}
-      <section id="barra-superior">
-        <SectionHeader title="Barra superior" description="Barra no topo do painel com a busca global, as notificações e o menu da conta. Branca, igual ao menu lateral, com linha fina embaixo; o perfil fica sempre aqui, à direita." />
-        <SubSection title="Barra do painel">
-          <ShowcaseCard>
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 sm:gap-3">
-              <div className="min-w-0 flex-1">
-                <CampoDeBuscaGlobal onAbrir={() => setAvisoBusca("No painel, este campo abre a busca global, a mesma que abre com Ctrl + K.")} />
-              </div>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <BotaoDeNotificacoes naoLidas={4} className="shrink-0" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={6} className={menuConteudo} style={{ boxShadow: "var(--shadow-lg)" }}>
-                  <DropdownMenuLabel className="px-3 py-1 text-label font-semibold text-muted-foreground">4 não lidas</DropdownMenuLabel>
-                  <DropdownMenuItem className={menuItem}><ShoppingBag />Novo pedido de Júlia</DropdownMenuItem>
-                  <DropdownMenuItem className={menuItem}><CalendarCheck />Reserva confirmada para amanhã</DropdownMenuItem>
-                  <DropdownMenuItem className={menuItem}><Star />Nova avaliação: 5 estrelas</DropdownMenuItem>
-                  <DropdownMenuItem className={menuItem}><Package />Produto com estoque baixo</DropdownMenuItem>
-                  <DropdownMenuSeparator className="my-1 bg-border" />
-                  <DropdownMenuItem className={menuItem}>Ver todas as notificações</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <MenuDaConta nome="Ana Oliveira" papel="Proprietária" detalhe="Proprietária · Ateliê Aurora" classeDoGatilho="shrink-0" sideOffset={6}>
-                <ItemDaConta icone={<UserRound />}>Meu perfil</ItemDaConta>
-                <ItemDaConta icone={<Settings />}>Configurações da conta</ItemDaConta>
-                <ItemDaConta icone={<ArrowLeftRight />}>Trocar de loja</ItemDaConta>
-                <SeparadorDaConta />
-                <ItemDaConta icone={<LogOut />}>Sair</ItemDaConta>
-              </MenuDaConta>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
-
-      {/* ── MENU DA CONTA ── */}
-      <MenuDaContaDocs />
-
-      {/* ── CABEÇALHO DA PÁGINA ── */}
-      <SecaoCabecalhoDaPagina marca="fl" />
-
-      {/* ── PÁGINA COM ABAS E CARDS ── */}
-      <section id="cabecalho-pagina-cards">
-        <SubSection title="Página com abas e cards">
-          <ShowcaseCard>
-            <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
-              <ExemploOpcaoA />
-              <ul className="space-y-3">
-                {regrasOpcaoA.map(r => (
-                  <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
-                    <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
-                    {r.texto}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ShowcaseCard>
-        </SubSection>
-      </section>
+      {/* ── Barra superior e menu da conta: Navegação › Header global; menu do painel: Menu lateral; cabeçalho: Estrutura de página ── */}
+      <VejaEm
+        secao="header-global"
+        ancora="menu-da-conta"
+        titulo="Barra superior, menu do painel, menu da conta e cabeçalho interno"
+        texto="A barra superior e o menu da conta ficam em Componentes › Navegação › Header global, na aba Área administrativa; o menu do painel, em Navegação › Menu lateral; o cabeçalho interno, em Estrutura de página › Cabeçalho interno."
+        rotuloBotao="Ver Header global"
+      />
 
       {/* ── TOOLTIPS: o padrão único dos balões ── */}
       <TooltipsDocs />
@@ -528,9 +426,6 @@ function OverlaysShowcaseBase() {
       </section>
 
       <SecaoBotaoDeAcoes marca="fl" />
-
-      {/* ── MAIS AÇÕES ── */}
-      <SecaoMaisAcoes marca="fl" />
 
       {/* ── DIALOGS ── */}
       <section id="dialogs">
@@ -744,7 +639,7 @@ const flushItems = [
     value: "billing",
     icon: CreditCard,
     label: { en: "Plan and payment", pt: "Plano e pagamento" },
-    content: { en: "Launch Basic plan, R$ 9.99 per month. No commitment: cancel whenever you want.", pt: "Básico de lançamento, R$ 9,99 por mês. Sem fidelidade: cancele quando quiser." },
+    content: { en: "Plano Essencial, R$ 19,90 por mês (exemplo).", pt: "Plano Essencial, R$ 19,90 por mês (exemplo)." },
   },
   {
     value: "performance",
@@ -756,7 +651,7 @@ const flushItems = [
     value: "support",
     icon: MessageSquare,
     label: { en: "Support", pt: "Suporte" },
-    content: { en: "Talk to the FindLook team through the support page.", pt: "Fale com a equipe FindLook pela página de suporte." },
+    content: { en: "Fale com a nossa equipe pela página de suporte.", pt: "Fale com a nossa equipe pela página de suporte." },
   },
 ];
 
@@ -768,8 +663,8 @@ const faqItems = [
   },
   {
     value: "cancel",
-    label: { en: "Can I cancel whenever I want?", pt: "Posso cancelar quando quiser?" },
-    content: { en: "Yes. No commitment: cancel whenever you want.", pt: "Sim. Sem fidelidade: cancele quando quiser." },
+    label: { en: "Como mudo meu plano?", pt: "Como mudo meu plano?" },
+    content: { en: "Pela área do plano, no painel.", pt: "Pela área do plano, no painel." },
   },
   {
     value: "migration",
@@ -779,12 +674,12 @@ const faqItems = [
   {
     value: "limits",
     label: { en: "How much does it cost for my store?", pt: "Quanto custa para a minha loja?" },
-    content: { en: "The launch Basic plan costs R$ 9.99 per month.", pt: "O plano Básico de lançamento custa R$ 9,99 por mês." },
+    content: { en: "O plano Essencial custa R$ 19,90 por mês.", pt: "O plano Essencial custa R$ 19,90 por mês." },
   },
   {
     value: "api",
     label: { en: "Does it show new and used items?", pt: "Aparecem peças novas e usadas?" },
-    content: { en: "Yes. FindLook brings together stores and thrift shops, with new and second-hand items.", pt: "Sim. A FindLook reúne lojas e brechós, com peças novas e de segunda mão." },
+    content: { en: "Sim. A plataforma reúne lojas e brechós, com peças novas e de segunda mão.", pt: "Sim. A plataforma reúne lojas e brechós, com peças novas e de segunda mão." },
   },
 ];
 
@@ -861,5 +756,131 @@ export function OverlaysShowcase() {
         <SecaoJanelasECabecalho />
       </div>
     </>
+  );
+}
+
+/** Página com abas e cards: o cabeçalho da página fora do card e o conteúdo em cards (mostrada em Cabeçalho da página). */
+export function SecaoPaginaComAbasECards() {
+  return (
+        <section id="cabecalho-pagina-cards">
+          <SubSection title="Página com abas e cards">
+            <ShowcaseCard>
+              <div id="pagina-opcao-a" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-start">
+                <ExemploOpcaoA />
+                <ul className="space-y-3">
+                  {regrasOpcaoA.map(r => (
+                    <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
+                      <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
+                      {r.texto}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ShowcaseCard>
+          </SubSection>
+        </section>
+  );
+}
+
+/**
+ * Menu lateral e barra superior do painel (mostrados em Navegação › Menu lateral). Exemplo com dados fictícios.
+ */
+export function SecaoMenuEBarraDoPainel() {
+  const [itemAtivo, setItemAtivo] = useState("pedidos");
+  const [avisoBusca, setAvisoBusca] = useState("");
+  const rotuloAtivo = [...itensDoMenu, ...itensDaLoja].find(i => i.id === itemAtivo)?.rotulo;
+  return (
+    <div className="space-y-16">
+        {/* ── MENU DO PAINEL ── */}
+        <section id="menu-painel">
+          <SectionHeader title="Menu do painel" description="Menu lateral do painel administrativo: troca de conta, páginas agrupadas por assunto e o plano atual no rodapé. Nas telas a partir de 1024 px, pode ficar expandido ou recolhido (só ícones)." />
+          <SubSection title="Anatomia do menu">
+            <ShowcaseCard>
+              {/* O menu e, ao lado, as partes dele (no celular, uma embaixo da outra). */}
+              <div className="grid gap-6 md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8">
+                <div className="w-64 max-w-full">
+                  <nav aria-label="Menu do painel (exemplo)" className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
+                    <SeletorDeLoja loja="Ateliê Aurora" />
+                    <GrupoDoMenu>
+                      {itensDoMenu.map(item => (
+                        <ItemDoMenu key={item.id} href="#" icone={item.icone} ativo={itemAtivo === item.id} contador={item.contador} rotuloContador="pedidos novos" onClick={e => { e.preventDefault(); setItemAtivo(item.id); }}>
+                          {item.rotulo}
+                        </ItemDoMenu>
+                      ))}
+                    </GrupoDoMenu>
+                    <GrupoDoMenu titulo="Minha empresa">
+                      {itensDaLoja.map(item => (
+                        <ItemDoMenu key={item.id} href="#" icone={item.icone} ativo={itemAtivo === item.id} onClick={e => { e.preventDefault(); setItemAtivo(item.id); }}>
+                          {item.rotulo}
+                        </ItemDoMenu>
+                      ))}
+                    </GrupoDoMenu>
+                    <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" className="mt-2" />
+                  </nav>
+                </div>
+                <ListaDePartes itens={partesDoMenu} />
+              </div>
+            </ShowcaseCard>
+          </SubSection>
+          <SubSection title="Menu recolhível">
+            <ShowcaseCard>
+              <div id="menu-recolhivel" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+                <ExemploMenuRecolhivel />
+                <ul className="space-y-3">
+                  {regrasMenuRecolhivel.map(r => (
+                    <li key={r.titulo} className="text-body-sm leading-relaxed text-muted-foreground">
+                      <span className="block text-body-sm font-semibold text-foreground">{r.titulo}</span>
+                      {r.texto}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-5 text-body-sm leading-relaxed text-muted-foreground">
+                No código: <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">BarraSuperiorDoPainel</code> (logo, busca, sino e perfil);{" "}
+                <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">MenuLateralProvider</code> (guarda a escolha) envolve o painel;{" "}
+                <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">MenuLateral</code> é a coluna que muda de largura;{" "}
+                <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">TopoDoMenu</code> traz o botão ≡ Menu;{" "}
+                <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">NavDoMenu</code>, <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">ItemDoMenu</code> e{" "}
+                <code className="rounded-sm bg-muted px-1 py-1 text-label text-foreground">GrupoDoMenu expansivel</code> montam o menu. Seletor de loja e cards do rodapé se adaptam sozinhos. Na gaveta do celular, os mesmos itens aparecem expandidos.
+              </p>
+            </ShowcaseCard>
+          </SubSection>
+        </section>
+
+        {/* ── BARRA SUPERIOR ── */}
+        <section id="barra-superior">
+          <SectionHeader title="Barra superior" description="Barra no topo do painel com a busca global, as notificações e o menu da conta. Branca, igual ao menu lateral, com linha fina embaixo; o perfil fica sempre aqui, à direita." />
+          <SubSection title="Barra do painel">
+            <ShowcaseCard>
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 sm:gap-3">
+                <div className="min-w-0 flex-1">
+                  <CampoDeBuscaGlobal onAbrir={() => setAvisoBusca("No painel, este campo abre a busca global, a mesma que abre com Ctrl + K.")} />
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <BotaoDeNotificacoes naoLidas={4} className="shrink-0" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" sideOffset={6} className={menuConteudo} style={{ boxShadow: "var(--shadow-lg)" }}>
+                    <DropdownMenuLabel className="px-3 py-1 text-label font-semibold text-muted-foreground">4 não lidas</DropdownMenuLabel>
+                    <DropdownMenuItem className={menuItem}><ShoppingBag />Novo pedido de Júlia</DropdownMenuItem>
+                    <DropdownMenuItem className={menuItem}><CalendarCheck />Reserva confirmada para amanhã</DropdownMenuItem>
+                    <DropdownMenuItem className={menuItem}><Star />Nova avaliação: 5 estrelas</DropdownMenuItem>
+                    <DropdownMenuItem className={menuItem}><Package />Produto com estoque baixo</DropdownMenuItem>
+                    <DropdownMenuSeparator className="my-1 bg-border" />
+                    <DropdownMenuItem className={menuItem}>Ver todas as notificações</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <MenuDaConta nome="Ana Oliveira" papel="Proprietária" detalhe="Proprietária · Ateliê Aurora" classeDoGatilho="shrink-0" sideOffset={6}>
+                  <ItemDaConta icone={<UserRound />}>Meu perfil</ItemDaConta>
+                  <ItemDaConta icone={<Settings />}>Configurações da conta</ItemDaConta>
+                  <ItemDaConta icone={<ArrowLeftRight />}>Trocar de empresa</ItemDaConta>
+                  <SeparadorDaConta />
+                  <ItemDaConta icone={<LogOut />}>Sair</ItemDaConta>
+                </MenuDaConta>
+              </div>
+            </ShowcaseCard>
+          </SubSection>
+        </section>
+    </div>
   );
 }

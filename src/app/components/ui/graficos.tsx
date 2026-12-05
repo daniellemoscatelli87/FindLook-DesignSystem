@@ -6,7 +6,7 @@ import { DicasDoGrafico } from "./dica-de-grafico";
 import { GraficoDeRosca } from "./graficos-inteligencia";
 
 /**
- * Gráficos de participação e comparação (FindLook)
+ * Gráficos de participação e comparação
  *
  * Rosca: partes de um todo (até 5 partes), com o total ou o número de partes no centro e legenda com a porcentagem.
  * BarrasHorizontais: compara grupos numa medida; cada linha pode ter uma parte (barra simples) ou várias (barra empilhada).

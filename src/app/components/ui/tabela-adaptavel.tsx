@@ -39,7 +39,7 @@ export type ColunaDaTabela<T> = {
   /** Largura mínima da coluna, em px (padrão 140), para medir quais cabem. */
   largura?: number;
 };
-/** Nome antigo (FindLook), mesmo tipo. */
+/** Nome antigo (deste DS), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
 
 export type OrdemDaTabela = { coluna: string; direcao: "asc" | "desc" };

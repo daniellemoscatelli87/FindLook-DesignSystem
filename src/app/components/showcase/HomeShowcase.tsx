@@ -1,6 +1,6 @@
 import React from "react";
 import { Mouse } from "lucide-react";
-import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, MessageCircle, BadgeCheck, Search, Store, AppWindow } from "lucide-react";
+import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, MessageCircle, BadgeCheck, Search, Store, AppWindow, PanelTop, LayoutPanelTop } from "lucide-react";
 import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionLabel, CardGrid, useGo, type Navigate, type CardItem } from "./GetStartedShowcase";
 import { Novidades } from "./shared/Novidades";
@@ -24,7 +24,7 @@ const explore: { label: string; items: CardItem[] }[] = [
     items: [
       { icon: Fingerprint, title: "Marca", desc: "Assinatura, símbolo, paleta oficial, tipografia e regras, com download em SVG e PNG.", target: { page: "brand" } },
       { icon: Layers, title: "Fundamentos", desc: "Escalas Pink e Grafite, Plus Jakarta Sans, espaçamento, raio e sombras nos dois modos.", target: { page: "colors" } },
-      { icon: Coins, title: "Design Tokens", desc: "Primitivos, semânticos e de componente, e como design, código e IA leem o mesmo nome.", target: { page: "tokens" } },
+      { icon: Coins, title: "Tokens de design", desc: "Primitivos, semânticos e de componente, e como design, código e IA leem o mesmo nome.", target: { page: "tokens" } },
       { icon: Plug, title: "Integração", desc: "Como ligar o sistema a um projeto React e às ferramentas de IA.", target: { page: "integration" } },
     ],
   },
@@ -40,11 +40,13 @@ const explore: { label: string; items: CardItem[] }[] = [
   {
     label: "Estilos, componentes e templates",
     items: [
-      { icon: Image, title: "Backgrounds", desc: "Superfícies animadas: gradientes, canvas reveal, vortex e linhas.", target: { page: "backgrounds" } },
-      { icon: Wind, title: "Motion", desc: "Presets, easing, física de spring e tokens de movimento.", target: { page: "motion" } },
-      { icon: Component, title: "Componentes", desc: "Botões, cards, exibição de dados, feedback, rótulos, ícones e overlays.", target: { page: "buttons" } },
+      { icon: Image, title: "Fundos", desc: "Superfícies animadas: gradientes, canvas reveal, vortex e linhas.", target: { page: "backgrounds" } },
+      { icon: Wind, title: "Movimento", desc: "Presets, easing, física de spring e tokens de movimento.", target: { page: "motion" } },
+      { icon: Component, title: "Componentes", desc: "Botões, cards, exibição de dados, feedback, rótulos, ícones e sobreposições.", target: { page: "buttons" } },
       { icon: AppWindow, title: "Componentes do produto", desc: "Moldura do site (com card de depoimento, links de redes sociais e pílulas de destaque), campos, chips e estados, quadro, conversa, tabela adaptável e demonstrações animadas.", target: { page: "site" } },
-      { icon: Mouse, title: "Navegação de landing page", desc: "Hero com a aba Saiba mais, curvas, parallax, menu de âncoras, barra de leitura e seção fixa.", target: { page: "navegacao-landing" } },
+      { icon: PanelTop, title: "Navegação", desc: "Header global (landing page e área administrativa) e menu lateral.", target: { page: "header-global" } },
+      { icon: LayoutPanelTop, title: "Estrutura de página", desc: "Cabeçalho interno das telas depois do login (com a variação Temática) e hero das páginas públicas.", target: { page: "cabecalho-interno" } },
+      { icon: Mouse, title: "Navegação de landing page", desc: "Curvas, parallax, menu de âncoras, barra de leitura e seção fixa.", target: { page: "navegacao-landing" } },
       { icon: LayoutTemplate, title: "Templates", desc: "Dashboard, autenticação, configurações, lista e landing page.", target: { page: "templates" } },
     ],
   },

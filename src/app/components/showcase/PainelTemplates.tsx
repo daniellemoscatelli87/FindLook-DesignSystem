@@ -24,7 +24,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { GradeDeCards } from "../ui/grade-de-cards";
 
 /* ─────────────────────────────────────────────
-   Dados de exemplo do painel da loja
+   Dados de exemplo do painel administrativo
 ───────────────────────────────────────────── */
 export const produtosExemplo: Produto[] = [
   { id: "ca001", nome: "Calça jeans wide leg", detalhes: "SKU CA001 · Tam. 38 · Jeans", icone: "calca", condicao: "Nova", estoque: 3, preco: 189.9, nivel: 5, visualizacoes: 328, favoritos: 12, status: "publicado" },
@@ -95,7 +95,7 @@ const irPara = (ir: (p: PaginaId) => void, p: PaginaId) => (e: React.MouseEvent)
 /* ─────────────────────────────────────────────
    Moldura (janela) do protótipo
 ───────────────────────────────────────────── */
-export function MolduraDoPainel({ children, endereco = "Painel da loja · FindLook" }: { children: React.ReactNode; endereco?: string }) {
+export function MolduraDoPainel({ children, endereco = "Painel de gestão · FindLook" }: { children: React.ReactNode; endereco?: string }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border" style={{ boxShadow: "var(--shadow-lg)" }}>
       <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border bg-muted/60 px-4" aria-hidden>
@@ -153,7 +153,7 @@ function ConteudoDoMenu({ ativo, onIr, primeiroRef }: { ativo: PaginaId; onIr: (
         <GrupoDoMenu expansivel padraoAberto titulo="Minha loja" icone={<Store />} className="mt-1">{menuMinhaLoja.map((i, n) => item(i, n + 1))}</GrupoDoMenu>
       </NavDoMenu>
       <div className="shrink-0 border-t border-border p-3">
-        <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" onAcao={() => onIr("planos")} />
+        <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" onAcao={() => onIr("planos")} />
       </div>
     </div>
   );
@@ -294,7 +294,7 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
   return (
     <Navegar.Provider value={ir}>
       <MenuLateralProvider chave="findlook-ds:painel-da-loja:menu-recolhido">
-      <MolduraDoPainel endereco={`Painel da loja · ${titulos[pagina]}`}>
+      <MolduraDoPainel endereco={`Painel de gestão · ${titulos[pagina]}`}>
         {/* Moldura igual à do site do design system: barra superior branca de ponta
             a ponta, com o logo à esquerda e busca, sino e perfil à direita; embaixo, o menu lateral branco (≡ Menu no topo)
             e o conteúdo sobre o fundo --graphite-50 (bg-muted). */}
@@ -373,7 +373,7 @@ function PaginaInicio() {
       <div className="grid gap-4 @6xl:grid-cols-[minmax(0,1fr)_22rem] @6xl:items-start">
         <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Início" }]}
           preTitulo="Olá, Ana! 👋"
-          titulo="Sua loja em destaque na **FindLook**"
+          titulo="Sua loja em destaque na **plataforma**"
           descricao="Acompanhe o desempenho, gerencie seus produtos e veja como suas peças estão sendo descobertas por pessoas da sua região."
           acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus />, onClick: () => ir("produtos") }}
           maisAcoes={[
