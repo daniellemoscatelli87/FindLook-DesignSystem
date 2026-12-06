@@ -19,7 +19,7 @@ export type GlassCardProps = React.HTMLAttributes<HTMLDivElement> & {
    * padrao — vidro equilibrado; translucido — bem transparente, quase sem desfoque, o fundo aparece inteiro;
    * fosco — vidro jateado, muito desfoque e mais opaco, sem reflexo; luz — vidro com um foco de luz no canto;
    * cristal — vidro nítido com borda brilhante e um reflexo diagonal;
-   * painel — vidro escuro do painel conceitual da página de lojistas (grafite-950 a 55%, desfoque de 8 px,
+   * painel — vidro escuro do painel conceitual de um hero escuro (grafite-950 a 55%, desfoque de 8 px,
    *   borda clara e sombra grande); é o card padrão do tema escuro, sobre as Luzes difusas. Use com tone="escura".
    */
   finish?: GlassFinish;
@@ -70,7 +70,7 @@ const finishes: Record<Exclude<GlassFinish, "padrao">, { blur: string; clara: Re
     // reflexo diagonal
     extra: "after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.45)_45%,rgba(255,255,255,0.08)_52%,transparent_60%)] dark:after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.18)_45%,rgba(255,255,255,0.03)_52%,transparent_60%)] data-[tone=escura]:after:bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.14)_45%,rgba(255,255,255,0.03)_52%,transparent_60%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35),0_8px_32px_rgba(0,0,0,0.10)]",
   },
-  // Vidro do painel (tema escuro): o mesmo do painel conceitual da página de lojistas.
+  // Vidro do painel (tema escuro): o mesmo do painel conceitual de um hero escuro.
   painel: {
     blur: "backdrop-blur-[8px]",
     clara: { leve: "bg-white/40 dark:bg-white/8", media: "bg-white/55 dark:bg-white/12", forte: "bg-white/70 dark:bg-white/16" },

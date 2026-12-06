@@ -267,7 +267,7 @@ function GlassFinishPicker() {
     { value: "fosco", label: t("Frosted", "Fosco"), desc: t("Sandblasted glass: heavy blur, more opaque, no reflection. The most legible; works over busy photos.", "Vidro jateado: muito desfoque, mais opaco, sem reflexo. O mais legível; funciona sobre fotos movimentadas.") },
     { value: "luz", label: t("Light focus", "Foco de luz"), desc: t("Medium glass with a light spot in the top-left corner and an inner glow. For hero and highlight cards.", "Vidro médio com um foco de luz no canto superior esquerdo e brilho interno. Para cards de hero e destaque.") },
     { value: "cristal", label: t("Crystal", "Cristal"), desc: t("Sharp glass: bright edge and a diagonal reflection. For premium moments, one per screen.", "Vidro nítido: borda brilhante e um reflexo diagonal. Para momentos premium, um por tela.") },
-    { value: "painel", label: t("Panel", "Painel"), desc: t("Dark glass of the merchant page panel (graphite-950 at 55%, 8 px blur, light border, large shadow). The default card of the dark theme, over the Diffuse lights. Use with the dark tone.", "Vidro escuro do painel da página de lojistas (grafite-950 a 55%, desfoque de 8 px, borda clara, sombra grande). O card padrão do tema escuro, sobre as Luzes difusas. Use com o tom escuro.") },
+    { value: "painel", label: t("Panel", "Painel"), desc: t("Vidro escuro do painel conceitual de um hero escuro (grafite-950 a 55%, desfoque de 8 px, borda clara, sombra grande). O card padrão do tema escuro, sobre as Luzes difusas. Use com o tom escuro.", "Vidro escuro do painel conceitual de um hero escuro (grafite-950 a 55%, desfoque de 8 px, borda clara, sombra grande). O card padrão do tema escuro, sobre as Luzes difusas. Use com o tom escuro.") },
     { value: "padrao", label: t("Glass", "Vidro"), desc: t("Balanced glass: medium blur and medium opacity. The main finish.", "Vidro equilibrado: desfoque médio e opacidade média. O acabamento principal.") },
   ];
   const current = finishes.find(x => x.value === finish)!;
@@ -411,7 +411,7 @@ function CardPorFundo({ fundo }: { fundo: FundoSolido }) {
   );
 }
 
-/** Foto de exemplo para os cards com imagem (a mesma do Header e menus). */
+/** Foto de exemplo para os cards com imagem (a mesma do cabeçalho do site, em Navegação › Header global). */
 const FOTO = { src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=70&auto=format&fit=crop", alt: { en: "Clothing store with racks and shelves", pt: "Loja de roupas com araras e prateleiras" } };
 /* ── Mesma altura, ou um por linha ── */
 /** Dois cards lado a lado; o interruptor põe muito conteúdo no segundo e a GradeDeCards troca para um por linha. */
@@ -553,7 +553,7 @@ export function CardShowcase() {
     { value: "fosco", label: t("Frosted", "Fosco"), desc: t("Heavy blur, more opaque, no reflection. The most legible.", "Muito desfoque, mais opaco, sem reflexo. O mais legível.") },
     { value: "luz", label: t("Light focus", "Foco de luz"), desc: t("Light spot in the top-left corner. For hero and highlight cards.", "Foco de luz no canto superior esquerdo. Para hero e destaque.") },
     { value: "cristal", label: t("Crystal", "Cristal"), desc: t("Bright edge and diagonal reflection. One per screen.", "Borda brilhante e reflexo diagonal. Um por tela.") },
-    { value: "painel", label: t("Panel", "Painel"), desc: t("Dark glass of the merchant page panel, over the Diffuse lights.", "Vidro escuro do painel da página de lojistas, sobre as Luzes difusas.") },
+    { value: "painel", label: t("Panel", "Painel"), desc: t("Vidro escuro do painel conceitual de um hero escuro, sobre as Luzes difusas.", "Vidro escuro do painel conceitual de um hero escuro, sobre as Luzes difusas.") },
   ];
   const cenaPadrao: CenaDeTeste = { fundo: "padrao", cor: "grafite" };
   const cenaEscura: CenaDeTeste = { fundo: "escura", cor: "grafite" };
@@ -576,8 +576,8 @@ export function CardShowcase() {
 
   const exemploParceiroDm = {
     eyebrow: t("For stores and brands", "Para lojas e marcas"),
-    title: t("Your store deserves to be **discovered**.", "Sua loja merece ser **descoberta**."),
-    description: t("FindLook connects your items to people looking for fashion in your region.", "A FindLook conecta suas peças a pessoas que procuram moda na sua região."),
+    title: t("Sua loja pode ser **encontrada**.", "Sua loja pode ser **encontrada**."),
+    description: t("A plataforma conecta suas peças a pessoas que procuram moda na sua região.", "A plataforma conecta suas peças a pessoas que procuram moda na sua região."),
     cta: { label: t("Register my store", "Cadastrar minha loja"), href: "#" },
     secondary: { label: t("How it works", "Como funciona"), href: "#" },
     visual: <Handshake />,
@@ -778,7 +778,7 @@ export function CardShowcase() {
           </GradeDeCards>
           <div>
             <Rotulo>{t("Choice (plan): name → who it is for → select", "Escolha (plano): nome → para quem → selecionar")}</Rotulo>
-            <p className="mb-3 text-body-sm text-muted-foreground">{t("See the selectable plans in States, below. Ready-made FindLook cards (piece, plan, tip and benefits band) are at the end of Part 1.", "Veja os planos selecionáveis em Estados, logo abaixo. Os cards prontos do FindLook (peça, plano, dica e faixa de benefícios) ficam no fim da Parte 1.")}</p>
+            <p className="mb-3 text-body-sm text-muted-foreground">{t("Veja os planos selecionáveis em Estados, logo abaixo. Os cards prontos deste DS (peça, plano, dica e faixa de benefícios) ficam no fim da Parte 1.", "Veja os planos selecionáveis em Estados, logo abaixo. Os cards prontos deste DS (peça, plano, dica e faixa de benefícios) ficam no fim da Parte 1.")}</p>
           </div>
         </div>
       </section>
@@ -1013,8 +1013,8 @@ export function CardShowcase() {
         <SectionHeader
           title={t("Glass in the dark theme (panel)", "Vidro no tema escuro (painel)")}
           description={t(
-            "The card pattern of dark pages (merchant page): the same glass as the concept panel of the hero, over diffuse brand lights. Boxes inside the glass are outlined: no gray fill, only a light border.",
-            "O padrão de card das páginas escuras (página de lojistas): o mesmo vidro do painel conceitual do hero, sobre luzes difusas nas cores da marca. As caixas dentro do vidro são vazadas: sem preenchimento cinza, só borda clara.",
+            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro as the concept panel of the hero, over diffuse brand lights. Boxes inside the glass are outlined: no gray fill, only a light border.",
+            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro do painel conceitual do hero, sobre luzes difusas nas cores da marca. As caixas dentro do vidro são vazadas: sem preenchimento cinza, só borda clara.",
           )}
         />
         <div className="space-y-6">
@@ -1239,18 +1239,18 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
       <section id="card-plano" className="scroll-mt-32">
         <SectionHeader
           title="Card de plano"
-          description="Mostra o plano atual da loja no menu do painel, com o mesmo nome e preço da página de planos (Visibilidade, Desempenho ou Oportunidades), e leva para a gestão do plano."
+          description="Mostra o plano atual da loja no menu do painel, com o mesmo nome e preço da página de planos (por exemplo, Inicial, Profissional ou Completo), e leva para a gestão do plano."
         />
         <div className="space-y-5">
           <div>
             <GradeDeCards className="gap-5 sm:grid-cols-2 lg:max-w-3xl data-[layout=lista]:*:max-w-sm">
               <ItemDaGrade>
                 <RotuloVariante nome="Completo" prop="padrão" />
-                <CardDePlano plano="Plano Desempenho" preco="R$ 149" descricao="Análise de interesse, desempenho e recomendações para a sua loja." />
+                <CardDePlano plano="Plano Profissional" preco="R$ 99" descricao="Os recursos do plano (texto de exemplo)." />
               </ItemDaGrade>
               <ItemDaGrade>
                 <RotuloVariante nome="Compacto" prop="compacto" />
-                <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" />
+                <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" />
               </ItemDaGrade>
             </GradeDeCards>
           </div>
@@ -1299,7 +1299,7 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
       <section id="faixa-beneficios" className="scroll-mt-32">
         <SectionHeader
           title="Faixa de benefícios"
-          description="Faixa de largura total que resume, em poucas palavras, o que a loja ganha com a FindLook."
+          description="Faixa de largura total que resume, em poucas palavras, o que a loja ganha com a plataforma."
         />
         <div className="space-y-5">
           <div className="@container">
@@ -1378,7 +1378,7 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
                   [t("Resting", "Parado"), t("Rule of the background (see How to choose).", "Regra do fundo (veja Como escolher).")],
                   [t("Hover (clickable card)", "Hover (card clicável)"), t("Stronger border and medium shadow; may rise 2 px.", "Borda mais forte e sombra média; pode subir 2 px.")],
                   [t("Focus", "Foco"), t("Visible focus ring around the whole card.", "Anel de foco visível em volta do card inteiro.")],
-                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida. aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Controles de formulário › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
+                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida. aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Botões › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
                   [t("Loading", "Carregando"), t("EsqueletoDoCard with the anatomy of the card that will appear, soft sheen (still with reduced motion) and aria-busy. See Loading, below.", "EsqueletoDoCard com a anatomia do card que vai aparecer, brilho suave (parado com menos movimento) e aria-busy. Veja Carregando, logo abaixo.")],
                 ]}
               />
@@ -1561,12 +1561,12 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
               <ShineBorder borderWidth={1} duration={7} shineColor={["var(--primary)", "var(--chart-2)", "var(--primary)"]} />
               <CardHeader>
                 <span className="mb-2 inline-flex w-fit items-center rounded-full border border-primary/20 bg-[var(--primary-suave)] px-2 py-1 text-caption font-semibold text-primary-text">{t("Recommended", "Recomendado")}</span>
-                <CardTitle className={`${display} text-subtitle font-semibold`}>{t("Launch Basic", "Básico de lançamento")}</CardTitle>
+                <CardTitle className={`${display} text-subtitle font-semibold`}>{t("Plano Essencial", "Plano Essencial")}</CardTitle>
                 <CardDescription>{t("Use Shine Border to call attention to one exceptional option.", "Use Shine Border para chamar atenção para uma única opção excepcional.")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-baseline gap-1">
-                  <span className={`${display} text-h2 font-semibold text-foreground`}>R$ 9,99</span>
+                  <span className={`${display} text-h2 font-semibold text-foreground`}>R$ 19,90</span>
                   <span className="text-label text-muted-foreground">/{t("month", "mês")}</span>
                 </div>
               </CardContent>

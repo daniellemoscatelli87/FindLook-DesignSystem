@@ -7,7 +7,7 @@ import { Button } from "./button";
 import { AcoesDoCard } from "./acoes-do-card";
 
 /**
- * Card de loja (FindLook): o cartão que abre ao tocar num pino do mapa e o item da lista "Lojas no mapa".
+ * Card de loja: o cartão que abre ao tocar num pino do mapa e o item da lista "Lojas no mapa".
  *
  * CardDeLoja (o card de perfil da loja): nome (obrigatório, até 2 linhas), estilo · bairro, uma linha de apoio opcional
  * (info, com relógio), foto opcional (vertical ou horizontal), selo "Exemplo fictício" (quando a loja é de exemplo) e a

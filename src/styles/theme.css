@@ -114,7 +114,7 @@
   --primary-muted:             var(--pink-100);   /* #FEDFE6 (antes #FFE6EE, 10% de pink-500 sobre branco) */
   --primary-muted-foreground:  var(--pink-600);   /* pink para texto corrido: 6,4:1 sobre branco, 5,2:1 sobre --primary-muted */
   --primary-text:              var(--pink-600);   /* texto colorido pequeno: links, item ativo, chips, rótulos */
-  /* Destaque colorido em texto GRANDE (≥24 px, ou negrito ≥18,66 px), como "Sua loja merece ser descoberta": o tom forte
+  /* Destaque colorido em texto GRANDE (≥24 px, ou negrito ≥18,66 px), como um título de hero com a palavra-chave em destaque: o tom forte
      do lenço, 3,98:1 sobre branco (AA para texto grande pede 3:1). Só texto grande; texto pequeno usa --primary-text. */
   --primary-destaque:          var(--pink-500);
   --surface-tint:              var(--brand-rose); /* Rosa Claro: cards e faixas de apoio */
@@ -685,7 +685,7 @@
    desenhos (demonstrações); sem ele, vale a largura da tela. */
 @layer components {
   /* HeroComAba: o hero num painel arredondado, com a aba "Saiba mais" recortada no centro da base, na cor da seção
-     seguinte. Medidas do site do estúdio (página inicial, Projeto Piloto e Rede de Parceiros), copiadas como estão:
+     seguinte. Medidas:
      computador — painel com 16 px de respiro e cantos de 32 px; aba de 320 × 56, topo com cantos de 40 px, texto de
      16 px, 16 px entre o texto e a cápsula da seta (20 × 32, seta de 14 px).
      celular e tablet — o hero vai de ponta a ponta; a seção seguinte começa com cantos de 28 px (a "tampa") e a aba
@@ -718,8 +718,8 @@
      que não pula quando a barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero
      (--hero-topo: o cabeçalho do site, --altura-cabecalho; o componente React mede sozinho). Numa caixa com rolagem
      própria, --hero-tela é a altura da caixa. Se o conteúdo for maior, o hero cresce e a aba vai junto.
-     Espiada (data-espiada): exceção do site Dani Moscatelli, que deixa 96 px da seção seguinte à mostra na dobra
-     (--hero-espiada). Fora desse site, não use. */
+     Espiada (data-espiada): exceção para a página que precisa mostrar o começo da seção seguinte; deixa 96 px dela
+     à mostra na dobra (--hero-espiada). Sem esse motivo, não use. */
   .ds-hero-com-aba {
     --hero-tela: 100vh;
     --hero-topo: var(--altura-cabecalho, 0px);
@@ -1757,7 +1757,7 @@
 
   /* Etiqueta com marcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a
      foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
-     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Experience Intelligence</span></span>
+     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Novidade</span></span>
      Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
      Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
      na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
@@ -1821,8 +1821,8 @@
     .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
   }
 
-  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (modelo: "PROVA SOCIAL &
-     RECONHECIMENTO" da página inicial do site Dani Moscatelli).
+  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (exemplo: "PROVA SOCIAL &
+     RECONHECIMENTO").
      <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
      Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
      negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
@@ -1911,7 +1911,7 @@
      </figure>
      Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro. Texto de 14 px em --muted-foreground (o
      <strong> em --foreground); aspas de 20 px em cinza (--muted-foreground: ícone decorativo); foto de 48 px com anel
-     --primary-muted. O selo do perfil e a nota (FindLook) são a etiqueta de tema e a Avaliacao do DS, no componente em
+     --primary-muted. O selo do perfil e a nota (só neste DS) são a etiqueta de tema e a Avaliacao do DS, no componente em
      React.
      Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
      estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
@@ -1919,8 +1919,8 @@
      cada, então os divisores ficam na mesma linha.
      Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
      continua no HTML, então os leitores de tela leem o cargo inteiro.
-     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card do "Escopo de atuação" do
-     Projeto Piloto). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
+     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card de
+     frente). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
      aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
      8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
      .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
@@ -2639,7 +2639,7 @@
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
       a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
       como no card de depoimento.
-   2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
+   2. O card de frente (.ds-card-frente): ícone na base, título,
       subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
       número grande no canto e a barra que cresce no topo.
    Estas classes são a única fonte do desenho: os componentes em React (ui/card-frente.tsx e ui/luz-do-cursor.tsx) só
@@ -2822,7 +2822,7 @@
   }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__temas { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
   /* Escuro: subtítulo e texto corrido um pouco mais claros que o padrão do tema, para continuarem com 4,5:1 ou mais
-     quando a luz passa por cima deles numa seção de fundo colorido (medido no Projeto Piloto, sobre as manchas
+     quando a luz passa por cima deles numa seção de fundo colorido (medido sobre manchas
      vermelhas: com --muted-foreground o texto caía para 3,8:1 debaixo da luz). */
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
