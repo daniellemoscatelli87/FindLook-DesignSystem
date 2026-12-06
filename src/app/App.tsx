@@ -429,7 +429,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "alternador-compacto", label: "Alternador compacto", sectionId: "buttons" },
           { id: "botao-dividido", label: "Botão dividido",      sectionId: "buttons" },
           { id: "seletor-periodo", label: "Seletor de período",  sectionId: "buttons" },
-          { id: "botao-quebra", label: "Texto do botão: uma linha", sectionId: "buttons" },
+          { id: "botao-quebra", label: "Texto do botão: duas palavras", sectionId: "buttons" },
           { id: "mais-acoes",   label: "More actions",              sectionId: "buttons" },
           { id: "linha-interruptor", label: "Linha com interruptor", sectionId: "buttons" },
           { id: "grade-semanal",     label: "Grade semanal",         sectionId: "buttons" },

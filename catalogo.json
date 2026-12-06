@@ -158,13 +158,13 @@
     {
       "arquivo": "src/app/components/ui/acoes-do-card.tsx",
       "nome": "acoes-do-card",
-      "quandoUsar": "AcoesDoCard (a linha da ação do card): Em todo tipo de card, a ação (botão) fica do lado direito ou ocupa a largura toda do card. Com 2 botões num card pequeno, os dois ocupam a largura toda, um embaixo do outro (só no celular). No computador, se houver espaço, um ao lado do outro.",
+      "quandoUsar": "AcoesDoCard (a linha da ação do card): Em todo tipo de card, a ação (botão) fica do lado direito ou ocupa a largura toda do card. Com 2 botões num card pequeno ou no celular, os dois dividem a largura toda, lado a lado, nunca um embaixo do outro. No computador, se houver espaço, um ao lado do outro, à direita. O texto do botão tem no máximo duas palavras.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "AcoesDoCard",
           "tipo": "componente",
-          "linha": 30,
+          "linha": 31,
           "descricao": "",
           "props": [
             "info",
@@ -817,7 +817,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 218,
+          "linha": 223,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1181,7 +1181,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 435,
+          "linha": 437,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1726,7 +1726,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto do botão: uma linha",
+          "titulo": "Texto do botão: duas palavras",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "direto",
@@ -2100,7 +2100,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 288,
+          "linha": 293,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2112,7 +2112,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 336,
+          "linha": 341,
           "uso": "direto",
           "exports": [
             "Button"
@@ -4031,7 +4031,7 @@
           "nome": "CardFooter",
           "tipo": "componente",
           "linha": 155,
-          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os rótulos cabem, e só quando não cabem um fica …",
+          "descricao": "Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem sempre a mesma linha, nunca um embaixo do outro (rótulos de até duas …",
           "props": [
             "className",
             "children"
@@ -4492,7 +4492,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto do botão: uma linha",
+          "titulo": "Texto do botão: duas palavras",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "direto",
@@ -4507,7 +4507,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 249,
+          "linha": 254,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4587,7 +4587,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 218,
+          "linha": 223,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4705,7 +4705,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 288,
+          "linha": 293,
           "uso": "direto",
           "exports": [
             "Card",
@@ -5147,7 +5147,7 @@
         {
           "nome": "htmlDoCardDePublicacao",
           "tipo": "utilitário",
-          "linha": 105,
+          "linha": 104,
           "descricao": "O mesmo card em HTML puro, para as páginas que não usam React (as páginas originais do site). Precisa do bloco \"@ds-css-puro:cards-acao\" do theme.css na página. Os textos são escapados.",
           "props": [],
           "reexportaDe": null
@@ -5165,7 +5165,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 435,
+          "linha": 437,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -7951,7 +7951,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 336,
+          "linha": 341,
           "uso": "direto",
           "exports": [
             "EscalaDeNotas",
@@ -8007,7 +8007,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 288,
+          "linha": 293,
           "uso": "direto",
           "exports": [
             "EscolhaOrdenada"
@@ -9468,7 +9468,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 435,
+          "linha": 437,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10008,7 +10008,7 @@
           "pagina": "buttons",
           "paginaRotulo": "Botões",
           "ancora": "botao-quebra",
-          "titulo": "Texto do botão: uma linha",
+          "titulo": "Texto do botão: duas palavras",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186,
           "uso": "dentro de outro exemplo",
@@ -10130,7 +10130,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 249,
+          "linha": 254,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10238,7 +10238,7 @@
           "ancora": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 218,
+          "linha": 223,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10856,7 +10856,7 @@
           "ancora": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 288,
+          "linha": 293,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10868,7 +10868,7 @@
           "ancora": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 336,
+          "linha": 341,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12420,7 +12420,7 @@
           "ancora": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 249,
+          "linha": 254,
           "uso": "direto",
           "exports": [
             "BarrasOrdenadas",
@@ -30019,7 +30019,7 @@
         },
         {
           "id": "botao-quebra",
-          "titulo": "Texto do botão: uma linha",
+          "titulo": "Texto do botão: duas palavras",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
           "linha": 186
         },
@@ -30264,7 +30264,7 @@
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 435
+          "linha": 437
         },
         {
           "id": "card-perfil-loja",
@@ -30433,7 +30433,7 @@
           "id": "barras-destaque-e-funil",
           "titulo": "Escala em ordem e funil",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 249
+          "linha": 254
         },
         {
           "id": "barras-com-link",
@@ -30598,7 +30598,7 @@
           "id": "avatar-decorativo",
           "titulo": "Avatares de enfeite",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 218
+          "linha": 223
         }
       ]
     },
@@ -31346,13 +31346,13 @@
           "id": "escolha-ordenada",
           "titulo": "Escolha ordenada",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 288
+          "linha": 293
         },
         {
           "id": "escala-de-notas",
           "titulo": "Escala de notas",
           "arquivo": "src/app/components/showcase/shared/LacunasDocs.tsx",
-          "linha": 336
+          "linha": 341
         },
         {
           "id": "item-marcavel",

@@ -147,9 +147,9 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular
- * (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os
- * rótulos cabem, e só quando não cabem um fica embaixo do outro, o principal em cima (escreva a secundária antes da
- * principal). Do tablet em diante, lado a lado, à direita. A quebra de linha vem do theme.css (de baixo para cima). As mesmas regras do AcoesDoCard (theme.css, bloco
+ * (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem sempre a mesma linha,
+ * nunca um embaixo do outro (rótulos de até duas palavras; se não couberem, a secundária vai para o BotaoDeAcoes ou
+ * vira botão ícone). Escreva a secundária antes da principal. Do tablet em diante, lado a lado, à direita. A quebra de linha vem do theme.css (de baixo para cima). As mesmas regras do AcoesDoCard (theme.css, bloco
  * "@ds-css-puro:cards-acao"). No Card horizontal, ganha o divisor do card em cima.
  */
 function CardFooter({ className, children, ...props }: React.ComponentProps<"div">) {

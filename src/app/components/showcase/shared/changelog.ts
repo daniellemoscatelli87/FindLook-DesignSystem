@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: { en: "Buttons: at most two words, never one below the other on phones", pt: "Botões: até duas palavras, nunca um embaixo do outro no celular" },
+    desc: { en: "Button labels have at most two words. On phones, two buttons always share the line; if they do not fit, the secondary goes into the Actions button (three dots) or becomes an icon button. The only exception is the main pill with a link button below it. Dialogs and empty states follow the same rule.", pt: "O texto do botão tem no máximo duas palavras. No celular, dois botões dividem sempre a linha; se não couberem, a secundária vai para o botão Ações (três pontinhos) ou vira um botão ícone. A única exceção é a pílula principal com um botão link embaixo. Janelas e estados vazios seguem a mesma regra." },
+    detalhes: { en: "Revisão dos cards, resposta da dona do produto (06/12/2026, k5): substitui a regra de 02/12 (um embaixo do outro quando os rótulos não cabem). theme.css (cards-acao): min-width 0 nos botões do celular; DialogFooter e AlertDialogFooter sem flex-col-reverse; EstadoVazio lado a lado.", pt: "Revisão dos cards, resposta da dona do produto (06/12/2026, k5): substitui a regra de 02/12 (um embaixo do outro quando os rótulos não cabem). theme.css (cards-acao): min-width 0 nos botões do celular; DialogFooter e AlertDialogFooter sem flex-col-reverse; EstadoVazio lado a lado." },
+    page: "cards", anchor: "card-acao", icone: "acao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Publication card: date below the category", pt: "Card de publicação: data abaixo da categoria" },
+    desc: { en: "The category comes first, as the pre-title, with the date on the line below it and then the title.", pt: "A categoria vem primeiro, como pré-título, com a data na linha de baixo e depois o título." },
+    detalhes: { en: "Revisão dos cards, correção da dona do produto (06/12/2026). Sai o ponto entre categoria e data; .ds-card-publicacao__meta passa a coluna.", pt: "Revisão dos cards, correção da dona do produto (06/12/2026). Sai o ponto entre categoria e data; .ds-card-publicacao__meta passa a coluna." },
+    page: "cards", anchor: "card-publicacao", icone: "documentacao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: { en: "Phone buttons: side by side when they fit", pt: "Botões no celular: lado a lado quando cabem" },
     desc: { en: "On phones and in small cards, two buttons share the whole width when both labels fit; they only go one below the other when they do not.", pt: "No celular e em cards pequenos, dois botões dividem a largura toda quando os dois rótulos cabem; só ficam um embaixo do outro quando não cabem." },
     detalhes: { en: "Revisão dos cards, respostas da dona do produto (02/12/2026). Regra no theme.css (bloco cards-acao): flex 1 1 0 com min-width fit-content e quebra de baixo para cima; o CardFooter deixa a quebra para o theme.css.", pt: "Revisão dos cards, respostas da dona do produto (02/12/2026). Regra no theme.css (bloco cards-acao): flex 1 1 0 com min-width fit-content e quebra de baixo para cima; o CardFooter deixa a quebra para o theme.css." },

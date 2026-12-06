@@ -39,11 +39,11 @@ import { EtiquetaDeSecao } from "./etiqueta";
 type Nivel = 1 | 2 | 3 | 4;
 const titulo = (n: Nivel) => (`h${n}` as unknown) as React.ElementType;
 
-/* Ações: lado a lado e centralizadas; quando não cabem, uma coluna com os botões na mesma largura. */
+/* Ações: lado a lado e centralizadas, nunca uma embaixo da outra; no celular, dividem a largura. */
 function Acoes({ children, className }: { children?: React.ReactNode; className?: string }) {
   if (!children) return null;
   return (
-    <div data-slot="estado-acoes" className={cn("mt-6 flex w-full flex-col items-stretch justify-center gap-3 min-[26rem]:flex-row min-[26rem]:flex-wrap min-[26rem]:items-center", className)}>
+    <div data-slot="estado-acoes" className={cn("mt-6 flex w-full items-center justify-center gap-3 max-[26rem]:*:min-w-0 max-[26rem]:*:flex-1", className)}>
       {children}
     </div>
   );

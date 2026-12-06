@@ -1179,9 +1179,10 @@
      </div>
      1. Divisor suave em cima (some antes das laterais, como o DivisorSuave) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
         ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
-     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card. Dois botões dividem a mesma linha quando
-        os rótulos cabem inteiros; quando não cabem, um embaixo do outro, o principal em cima. A informação fica numa
-        linha só dela, em cima. Um link de texto ("Visualizar") continua à direita.
+     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card e dois botões dividem sempre a mesma
+        linha. Nunca um botão embaixo do outro: o rótulo tem no máximo duas palavras ("Publicar", "Editar") e, se mesmo
+        assim os dois não couberem, a secundária vira o BotaoDeAcoes (três pontinhos) ou um botão ícone (por exemplo,
+        favoritar). A informação fica numa linha só dela, em cima. Um link de texto ("Visualizar") continua à direita.
      3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
         direita.
      4. Com o BotaoDeAcoes (mais de 2 ações) ou com a secundária em botão ícone (Button size="icon"): a principal e o botão
@@ -1206,7 +1207,7 @@
     background: linear-gradient(to right, transparent, var(--ds-divisor-cor, var(--border-strong)) 18%, var(--ds-divisor-cor, var(--border-strong)) 82%, transparent) top / 100% 1px no-repeat;
   }
   .ds-acoes-do-card--sem-divisor { padding-top: 0; background: none; }
-  /* A linha da ação mede a própria largura: num card pequeno (até 24rem de linha), os botões se empilham. */
+  /* A linha da ação mede a própria largura: num card pequeno (até 24rem de linha), vale a regra do celular. */
   .ds-acoes-do-card, [data-slot=card-footer] { container: acoes-do-card / inline-size; }
   /* Sem informação à esquerda: quando os botões não cabem lado a lado (card estreito no computador), quebram de baixo
      para cima, e o principal (o último) fica em cima, como no celular. */
@@ -1221,9 +1222,8 @@
     line-height: 1rem;
   }
   /* Celular e card pequeno: a linha da ação ocupa a largura toda do card.
-     - Dois botões dividem a linha (cada um com metade, ou o que o rótulo pedir), com o respiro do gap entre eles,
-       quando os dois rótulos cabem inteiros lado a lado; só quando não cabem, um vai para baixo do outro, cada um com
-       a largura toda, e o principal (o último no HTML) fica em cima (quebra de baixo para cima).
+     - Dois botões dividem sempre a linha, metade cada, com o respiro do gap entre eles; nunca um embaixo do outro.
+       Rótulo de até duas palavras; se não couber, a secundária vira o botão de ações (três pontinhos) ou um botão ícone.
      - Botão ícone (secundária) e botão de ações ficam do tamanho deles, ao lado da principal, que ocupa o resto.
      - A informação (tempo, data, preço) fica numa linha só dela, em cima.
      Celular: tela abaixo de 640 px. Card pequeno: a linha da ação com até 24rem, em qualquer tela. */
@@ -1231,7 +1231,7 @@
     :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
     :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
       flex: 1 1 0;
-      min-width: fit-content;
+      min-width: 0;
       max-width: 100%;
       justify-content: center;
       text-align: center;
@@ -1242,7 +1242,7 @@
   @container acoes-do-card (max-width: 24rem) {
     :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
       flex: 1 1 0;
-      min-width: fit-content;
+      min-width: 0;
       max-width: 100%;
       justify-content: center;
       text-align: center;
@@ -1254,7 +1254,7 @@
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
     flex: 1 1 0;
-    min-width: fit-content;
+    min-width: 0;
     max-width: 100%;
     justify-content: center;
     text-align: center;
@@ -1270,7 +1270,7 @@
            <span class="ds-card-publicacao__selo ds-etiqueta-marcador ds-etiqueta-marcador--pequena"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Mais recente</span></span>
          </div>
          <div class="ds-card-publicacao__corpo">
-           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span aria-hidden="true">•</span><span>01/09/2026</span></p>
+           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span>01/09/2026</span></p>
            <h3 class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="…">Título da publicação</a></h3>
            <p class="ds-card-publicacao__resumo">Resumo em até 3 linhas.</p>
            <div class="ds-acoes-do-card ds-card-publicacao__rodape">
@@ -1336,11 +1336,12 @@
     flex-direction: column;
     padding: var(--space-6);
   }
+  /* Tema (pré-título) em cima e a data na linha de baixo, antes do título. */
   .ds-card-publicacao__meta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 var(--space-2);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
     margin: 0 0 var(--space-3);
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
