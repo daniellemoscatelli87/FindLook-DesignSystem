@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa travado: ícone do aviso num círculo rosa claro"),
+    desc: pt("No aviso do mapa travado, o ícone de apontar fica um pouco maior, centralizado num círculo rosa claro."),
+    detalhes: pt("Correção de 06/12/2026 no card do mapa de bairros: \"colocar um círculo rosa claro abaixo do ícone Pointer ... manter o ícone atual, talvez apenas aumentá-lo um pouco e mantê-lo centralizado dentro do círculo.\" MapaCoropletico: o Pointer passa de 16 para 18 px dentro do IconeComBase tom clicável, redonda, tamanho md (36 px); a pílula do aviso fica com 8 px à esquerda e 12 px entre o círculo e o texto."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Mapa travado: aviso no centro, com o ícone de apontar"),
     desc: pt("O aviso do MapaCoropletico travado fica no centro do mapa, com o ícone Pointer; o PartnerCard enxuto usa 14 px no celular."),
     detalhes: pt("Correção no mapa de bairros da FindLook: \"No mobile diminua um pouco a tipografia da frase do card\" e \"Mova a notificação ... e deixe bem no centro do mapa ... Mude o ícone da mãozinha pelo ícone 'pointer' do DS.\" MapaCoropletico: aviso centralizado, ícone Pointer (catálogo de ícones do DS) e texto padrão \"Toque no mapa para navegar\". PartnerCard formato enxuto: título em --text-body-sm abaixo de 640 px e --text-body a partir daí."),
