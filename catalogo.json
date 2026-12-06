@@ -1907,7 +1907,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "Button"
@@ -10071,7 +10071,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -15159,7 +15159,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 226,
+          "linha": 229,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;",
           "props": [
             "titulo",
@@ -15189,7 +15189,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 537,
+          "linha": 578,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -15205,7 +15205,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 681,
+          "linha": 722,
           "descricao": "Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa).",
           "props": [],
           "reexportaDe": null
@@ -15213,7 +15213,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 688,
+          "linha": 729,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -15221,7 +15221,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 695,
+          "linha": 736,
           "descricao": "",
           "props": [
             "valor",
@@ -15234,7 +15234,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 724,
+          "linha": 765,
           "descricao": "",
           "props": [
             "rotulo",
@@ -15249,7 +15249,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 762,
+          "linha": 803,
           "descricao": "",
           "props": [
             "titulo",
@@ -15280,7 +15280,7 @@
           "ancora": "cabecalho-pagina",
           "titulo": "Cabeçalho da página",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666,
+          "linha": 668,
           "uso": "direto",
           "exports": [
             "CabecalhoDaPagina",
@@ -30235,7 +30235,7 @@
           "titulo": "Cabeçalho da página",
           "tituloEn": "Page header",
           "arquivo": "src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx",
-          "linha": 666
+          "linha": 668
         }
       ]
     },

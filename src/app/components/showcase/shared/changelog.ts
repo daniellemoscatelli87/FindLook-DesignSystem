@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho sem trilha e título curto"),
+    desc: pt("Sem trilha, os botões sobem para a altura do título (no temático, ficam logo abaixo do texto). O título da página é curto, até cerca de 40 caracteres."),
+    detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026): sem trilha, a linha de cima ficava só com os botões e deixava um espaço vazio. CabecalhoDaPagina, no desenho do computador: sem trilha e com ações, a linha de cima não aparece; no padrão, as ações ficam à direita, na altura do título (o pré-título fica acima, na largura do texto), e logo abaixo do texto quando o cabeçalho tem menos de 768 px de largura; no temático, logo abaixo do texto, alinhadas à esquerda. No desenho compacto nada muda (barra no pé, ou a linha de cima quando barraNoCelular={false}). Regra nova: o título da página é o nome dela, até cerca de 40 caracteres (de 1 a 4 palavras), o mesmo do menu; frases maiores vão na descrição. Exemplos: \"Aberta pelo menu\" no Padrão e \"Aberto pelo menu\" no Temático."),
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Trilha: só quando há caminho, sem repetir o título"),
     desc: pt("A trilha só aparece em páginas abertas a partir de outra e mostra só as páginas acima. No celular, seta e página de cima, em letra menor."),
     detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026): numa página aberta direto pelo menu a trilha não faz sentido, e repetir o título é redundante; a letra do \"voltar\" no celular estava grande. Trilha (ui/breadcrumb.tsx): o último item continua sendo a página atual, mas não aparece (só dá o nome à tela); sem página acima, a trilha não aparece; todos os itens à vista têm link; o \"voltar\" mostra a seta e o nome da página de cima num link só, em texto pequeno (14 px, peso médio), no lugar do nome da página atual em 18 px negrito. CabecalhoDaPagina: sem trilha e sem ações, a linha de cima não aparece. Documentação: as regras de quando mostrar ficam na página da Trilha; o Cabeçalho da página aponta para ela. Templates e exemplos de páginas abertas pelo menu (Início, Produtos, Configurações, Equipe, Notificações, Planos e assinatura, Ajuda e suporte) ficam sem trilha. Muda os cabeçalhos dos produtos: as páginas do menu deixam de passar a trilha."),

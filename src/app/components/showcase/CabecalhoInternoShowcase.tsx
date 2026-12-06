@@ -65,7 +65,7 @@ function ExemploPadrao({ completo = true }: { completo?: boolean }) {
   );
 }
 
-function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; idDoTitulo?: string }) {
+function ExemploTematico({ fundo = "suave", comAcoes = true, semTrilha = false, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; semTrilha?: boolean; idDoTitulo?: string }) {
   const { t } = useI18n();
   const x = useTextos();
   const [aba, setAba] = useState("visao");
@@ -74,7 +74,7 @@ function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fun
       <CabecalhoDaPagina
         nivel={3}
         idDoTitulo={idDoTitulo}
-        trilha={x.trilhaPrograma}
+        trilha={semTrilha ? undefined : x.trilhaPrograma}
         preTitulo={t("Reconhecimento", "Reconhecimento")}
         titulo={t("Programa **Destaque**", "Programa **Destaque**")}
         subtitulo={<>{t("Seu desempenho, de ", "Seu desempenho, de ")}<strong>{t("forma simples e clara", "forma simples e clara")}</strong>.</>}
@@ -178,6 +178,7 @@ export function CabecalhoInternoShowcase() {
                 <MolduraDoExemplo rotulo={t("Fundo suave: degradê atrás da ilustração", "Fundo suave: degradê atrás da ilustração")}><ExemploTematico fundo="suave" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("Fundo página: o degradê se espalha pela largura e desce por trás dos primeiros cards", "Fundo página: o degradê se espalha pela largura e desce por trás dos primeiros cards")}><ExemploTematico fundo="pagina" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("Sem fundo", "Sem fundo")}><ExemploTematico fundo="nenhum" comAcoes={false} /></MolduraDoExemplo>
+                <MolduraDoExemplo rotulo={t("Aberto pelo menu: sem trilha, o botão fica logo abaixo do texto (no computador)", "Aberto pelo menu: sem trilha, o botão fica logo abaixo do texto (no computador)")}><ExemploTematico semTrilha /></MolduraDoExemplo>
               </div>
             </div>
           ),
