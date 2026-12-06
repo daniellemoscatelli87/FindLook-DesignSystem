@@ -19,7 +19,7 @@ import { EscalaDeNotas, GrupoDeEscalas } from "../../ui/escala-de-notas";
 
 /*
  * Documentação destas peças, igual nos dois design systems (FindLook e Dani Moscatelli): RecorteDeFoto,
- * Confete e EstadoFinal comemorar, Input com prefixo e sufixo, Label obrigatorio, campos desabilitados, Button quebra,
+ * Confete e EstadoFinal comemorar, Input com prefixo e sufixo, Label obrigatorio, campos desabilitados, texto do Button numa linha só,
  * AvatarCircles decorativo, BarrasOrdenadas destaque e Funil, EscolhaOrdenada, EscalaDeNotas e GrupoDeEscalas. Cada página monta a seção que lhe cabe.
  */
 
@@ -60,7 +60,7 @@ export function SecaoRecorteDeFoto() {
     <section id="recorte-de-foto" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Recorte de foto"
-        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização da galeria da Rede de Parceiros, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
+        quando="Para a pessoa enviar uma foto de perfil e enquadrar o rosto antes de usar (a autorização de uma galeria de fotos, a foto da loja). Escolhe a foto, arrasta para enquadrar, ajusta o zoom, vê a prévia e usa. O recorte é feito no aparelho e sai como arquivo de 600 × 600 px, sem os dados escondidos da foto (como a localização)."
         arquivo="ui/recorte-de-foto.tsx"
         nomes={["RecorteDeFoto"]}
       />
@@ -105,7 +105,7 @@ export function SecaoConfete() {
     <section id="confete" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Confete na conquista"
-        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Veio da tela final do cadastro da Rede de Parceiros. Com “menos movimento”, não aparece nada."
+        quando="Papeizinhos que caem do topo da tela por cerca de 3 segundos e somem, para comemorar uma conquista de verdade: um cadastro concluído, a primeira loja publicada. Por exemplo, na tela final de um cadastro. Com “menos movimento”, não aparece nada."
         arquivo="ui/confete.tsx · ui/estado-vazio.tsx"
         nomes={["Confete", "dispararConfete", "EstadoFinal"]}
       />
@@ -179,14 +179,14 @@ export function SecaoCamposComAfixo() {
   );
 }
 
-/* ── Button: texto que quebra no celular ── */
+/* ── Button: uma linha só, texto curto ── */
 
 export function SecaoBotaoQuebra() {
   return (
     <section id="botao-quebra" className="scroll-mt-32 space-y-6">
       <Cabecalho
-        titulo="Texto longo no botão, no celular"
-        quando="No celular (abaixo de 640 px), um texto que não cabe na largura quebra em mais de uma linha, centralizado, e o botão cresce para baixo, sem passar da borda (mínimo de 44 px). Com texto curto nada muda. É automático (quebra=“celular”); quebra=“nunca” mantém uma linha (botões de uma barra), quebra=“sempre” deixa quebrar em qualquer tela."
+        titulo="Texto do botão: uma linha só"
+        quando="O texto de um botão nunca quebra em duas linhas, em nenhuma tela. Escreva curto: um verbo e, se preciso, o objeto (Cadastrar peça, Ver detalhes, Enviar). O que precisar de explicação vai no texto em volta do botão. No celular, o botão pode ocupar a largura toda, com o mesmo texto curto."
         arquivo="ui/button.tsx"
         nomes={["Button"]}
       />
@@ -194,18 +194,17 @@ export function SecaoBotaoQuebra() {
         <CardContent className="grid gap-4 p-6">
           <div data-aud-ignorar className="grid max-w-xs gap-3 rounded-md border border-dashed border-border p-3">
             <p className="m-0 text-label text-muted-foreground">Espaço de 320 px (como um celular pequeno):</p>
-            <Button type="button" className="w-full">Quero receber a proposta do Projeto Piloto por e-mail</Button>
-            <Button type="button" variant="outline" quebra="sempre" className="w-full">Ver todas as especialidades da Rede de Parceiros</Button>
-            <Button type="button" variant="outline" className="w-full">Curto</Button>
+            <p className="m-0 text-body-sm text-muted-foreground">Receba a proposta completa no seu e-mail.</p>
+            <Button type="button" className="w-full">Receber proposta</Button>
+            <Button type="button" variant="outline" className="w-full">Ver especialidades</Button>
           </div>
         </CardContent>
       </Card>
-      <ComoUsar>{`<Button className="w-full">Texto longo que pode quebrar no celular</Button>   // quebra="celular" (padrão)
-<Button quebra="nunca">Ação da barra</Button>
-<Button quebra="sempre" className="w-full">Quebra em qualquer tela</Button>`}</ComoUsar>
+      <ComoUsar>{`<p>Receba a proposta completa no seu e-mail.</p>
+<Button className="w-full">Receber proposta</Button>   // uma linha só; o contexto fica no texto acima`}</ComoUsar>
       <DoDont
-        dos={["Escreva o texto do botão curto; a quebra é a rede de segurança.", "Dê largura total ao botão no celular quando o texto for longo."]}
-        donts={["Não diminua a fonte para caber.", "Não use quebra=“nunca” num botão de largura total com texto longo."]}
+        dos={["Escreva o texto do botão curto: um verbo e, se preciso, o objeto.", "Ponha a explicação no texto em volta do botão.", "No celular, dê largura total ao botão quando ele for a ação da área, com o mesmo texto curto."]}
+        donts={["Não diminua a fonte para caber.", "Não escreva frases no botão (\"Quero receber a proposta completa por e-mail\").", "Não conte com o texto quebrando em duas linhas: ele não quebra."]}
       />
     </section>
   );
@@ -289,7 +288,7 @@ export function SecaoEscolhaOrdenada() {
     <section id="escolha-ordenada" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Escolha ordenada"
-        quando="Para escolher até N opções na ordem de importância, sem arrastar: o primeiro toque é o 1º lugar, o próximo fica com o próximo lugar livre; tocar de novo tira, e as de depois sobem. No máximo, as outras travam. A opção exclusiva (“Não comprei…”) fica sozinha. Veio da pesquisa Moda em Curitiba."
+        quando="Para escolher até N opções na ordem de importância, sem arrastar: o primeiro toque é o 1º lugar, o próximo fica com o próximo lugar livre; tocar de novo tira, e as de depois sobem. No máximo, as outras travam. A opção exclusiva (“Não comprei…”) fica sozinha. Por exemplo, numa pesquisa."
         arquivo="ui/escolha-ordenada.tsx"
         nomes={["EscolhaOrdenada", "proximaOrdem"]}
       />
@@ -337,7 +336,7 @@ export function SecaoEscalaDeNotas() {
     <section id="escala-de-notas" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Escala de notas"
-        quando="Uma nota numa escala curta e numerada (1 a 10, 0 a 10, 1 a 5), com o significado das pontas escrito embaixo. Estreito: metade dos números por linha; com espaço (a partir de 34 rem), todos numa linha. Várias escalas no mesmo card: GrupoDeEscalas. Veio da pesquisa Moda em Curitiba."
+        quando="Uma nota numa escala curta e numerada (1 a 10, 0 a 10, 1 a 5), com o significado das pontas escrito embaixo. Estreito: metade dos números por linha; com espaço (a partir de 34 rem), todos numa linha. Várias escalas no mesmo card: GrupoDeEscalas. Por exemplo, numa pesquisa."
         arquivo="ui/escala-de-notas.tsx"
         nomes={["EscalaDeNotas", "GrupoDeEscalas"]}
       />

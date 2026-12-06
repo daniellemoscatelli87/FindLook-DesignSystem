@@ -24,7 +24,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { GradeDeCards } from "../ui/grade-de-cards";
 
 /* ─────────────────────────────────────────────
-   Dados de exemplo do painel da loja
+   Dados de exemplo do painel administrativo
 ───────────────────────────────────────────── */
 export const produtosExemplo: Produto[] = [
   { id: "ca001", nome: "Calça jeans wide leg", detalhes: "SKU CA001 · Tam. 38 · Jeans", icone: "calca", condicao: "Nova", estoque: 3, preco: 189.9, nivel: 5, visualizacoes: 328, favoritos: 12, status: "publicado" },
@@ -95,7 +95,7 @@ const irPara = (ir: (p: PaginaId) => void, p: PaginaId) => (e: React.MouseEvent)
 /* ─────────────────────────────────────────────
    Moldura (janela) do protótipo
 ───────────────────────────────────────────── */
-export function MolduraDoPainel({ children, endereco = "Painel da loja · FindLook" }: { children: React.ReactNode; endereco?: string }) {
+export function MolduraDoPainel({ children, endereco = "Painel de gestão · FindLook" }: { children: React.ReactNode; endereco?: string }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border" style={{ boxShadow: "var(--shadow-lg)" }}>
       <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border bg-muted/60 px-4" aria-hidden>
@@ -153,7 +153,7 @@ function ConteudoDoMenu({ ativo, onIr, primeiroRef }: { ativo: PaginaId; onIr: (
         <GrupoDoMenu expansivel padraoAberto titulo="Minha loja" icone={<Store />} className="mt-1">{menuMinhaLoja.map((i, n) => item(i, n + 1))}</GrupoDoMenu>
       </NavDoMenu>
       <div className="shrink-0 border-t border-border p-3">
-        <CardDePlano compacto plano="Plano Desempenho" preco="R$ 149" onAcao={() => onIr("planos")} />
+        <CardDePlano compacto plano="Plano Profissional" preco="R$ 99" onAcao={() => onIr("planos")} />
       </div>
     </div>
   );
@@ -294,7 +294,7 @@ export function PrototipoDoPainel({ paginas = {}, inicial = "inicio" }: Prototip
   return (
     <Navegar.Provider value={ir}>
       <MenuLateralProvider chave="findlook-ds:painel-da-loja:menu-recolhido">
-      <MolduraDoPainel endereco={`Painel da loja · ${titulos[pagina]}`}>
+      <MolduraDoPainel endereco={`Painel de gestão · ${titulos[pagina]}`}>
         {/* Moldura igual à do site do design system: barra superior branca de ponta
             a ponta, com o logo à esquerda e busca, sino e perfil à direita; embaixo, o menu lateral branco (≡ Menu no topo)
             e o conteúdo sobre o fundo --graphite-50 (bg-muted). */}
@@ -371,9 +371,9 @@ function PaginaInicio() {
   return (
     <>
       <div className="grid gap-4 @6xl:grid-cols-[minmax(0,1fr)_22rem] @6xl:items-start">
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Início" }]}
+        <CabecalhoDaPagina
           preTitulo="Olá, Ana! 👋"
-          titulo="Sua loja em destaque na **FindLook**"
+          titulo="Sua loja em destaque na **plataforma**"
           descricao="Acompanhe o desempenho, gerencie seus produtos e veja como suas peças estão sendo descobertas por pessoas da sua região."
           acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus />, onClick: () => ir("produtos") }}
           maisAcoes={[
@@ -381,7 +381,7 @@ function PaginaInicio() {
             { rotulo: "Cadastrar com fotos", icone: <ImagePlus />, onSelect: () => ir("produtos") },
             { rotulo: "Ver minha loja", icone: <ExternalLink />, href: "#" },
           ]}
-          textos={{ trilha: "Trilha (template Início)", acoesDaPagina: "Ações da página (template Painel)" }}
+          textos={{ acoesDaPagina: "Ações da página (template Painel)" }}
         />
         {banner && <BannerPromocional titulo="Destaque sua coleção" texto="Deixe sua vitrine ainda mais atrativa com fotos de alta qualidade." acao="Ver dicas de foto" imagem={<IconeModa nome="cabide" size={44} />} onFechar={() => setBanner(false)} />}
       </div>
@@ -479,13 +479,13 @@ function PaginaProdutos() {
   return (
     <>
       <CabecalhoDaPagina
-        trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos" }]}
-        titulo="Produtos"
+
+        preTitulo="Catálogo" titulo="Produtos"
         descricao="Cadastre, edite e acompanhe as peças da sua loja. Peças pendentes não aparecem na vitrine até serem revisadas."
         acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus /> }}
         acaoSecundaria={{ rotulo: "Importar planilha", icone: <FileSpreadsheet />, onClick: () => ir("importar") }}
         maisAcoes={[{ rotulo: "Cadastrar com fotos", icone: <ImagePlus /> }]}
-        textos={{ acoesDaPagina: "Ações da página (template Produtos)", trilha: "Trilha (template Produtos)" }}
+        textos={{ acoesDaPagina: "Ações da página (template Produtos)" }}
       />
       <GradeDeCards className="grid-cols-2 gap-3 @min-[44rem]:grid-cols-4">
         <CardIndicador icone={<Shirt />} valor={128} rotulo="Publicados" variacao={12} />
@@ -517,7 +517,7 @@ function PaginaImportar() {
   };
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos", onClick: () => ir("produtos") }, { rotulo: "Importar produtos" }]} textos={{ trilha: "Trilha (template Importar produtos)" }} titulo="Importar produtos" descricao="Envie uma planilha para cadastrar ou atualizar várias peças de uma vez. Mostramos uma prévia antes de gravar." />
+      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos", onClick: () => ir("produtos") }, { rotulo: "Importar produtos" }]} textos={{ trilha: "Trilha (template Importar produtos)" }} preTitulo="Catálogo" titulo="Importar produtos" descricao="Envie uma planilha para cadastrar ou atualizar várias peças de uma vez. Mostramos uma prévia antes de gravar." />
       <CardDoPainel icone={<FileSpreadsheet />} titulo="Planilha de produtos" descricao="CSV ou Excel (.xlsx), até 20 MB.">
         <UploadDropzone size="lg" multiple={false} accept={[".csv", ".xlsx"]} maxSize={20 * 1024 * 1024} title="Solte sua planilha aqui" description="CSV ou Excel (.xlsx), até 20 MB." onFiles={adicionar} onError={setErro} error={erro} />
         <UploadList className="mt-4" items={itens} onRemove={id => setItens(v => v.filter(i => i.id !== id))} />
@@ -530,7 +530,7 @@ function PaginaBuscas() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Buscas e interesse" }]} textos={{ trilha: "Trilha (template Buscas e interesse)" }} titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
+      <CabecalhoDaPagina preTitulo="Desempenho" titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
       <GradeDeCards className="gap-3 @lg:grid-cols-3">
         <CardIndicador icone={<ScanSearch />} valor={8} rotulo="Buscas compatíveis" explicacao="Buscas feitas por pessoas da sua região que combinam com peças da sua loja." />
         <CardIndicador icone={<Eye />} valor={1284} rotulo="Visualizações" variacao={18.6} comparacao="vs. 30 dias" />
@@ -556,7 +556,7 @@ function PaginaInteligencia() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Inteligência de vendas" }]} textos={{ trilha: "Trilha (template Inteligência de vendas)" }} titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
+      <CabecalhoDaPagina preTitulo="Desempenho" titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
       <CardDoPainel icone={<LineChart />} titulo="Desempenho da descoberta" descricao="Ligue e desligue as séries para comparar.">
         <GraficoDeDesempenho dados={dadosDesempenho} chaveX="dia" series={seriesGrafico} altura={260} />
       </CardDoPainel>
@@ -583,7 +583,7 @@ function PaginaEmBreve({ titulo }: { titulo: string }) {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: titulo }]} textos={{ trilha: "Trilha (página em breve)" }} titulo={titulo} />
+      <CabecalhoDaPagina preTitulo="Em construção" titulo={titulo} descricao="Página de exemplo, ainda sem conteúdo." />
       <div className="flex flex-col items-center rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
         <span aria-hidden className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]"><Construction className="h-6 w-6" /></span>
         <p className="font-[family-name:var(--font-display)] text-subtitle font-bold text-foreground">Esta página ainda não tem template no DS</p>

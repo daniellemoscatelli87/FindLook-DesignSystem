@@ -68,7 +68,7 @@ function TemplateLabel({ icon: Icon, label }: { icon: React.ElementType; label: 
 }
 
 /* Wraps each template in a browser-chrome frame */
-function TemplateFrame({ children, className = "", url = "Painel da loja · FindLook" }: { children: React.ReactNode; className?: string; url?: string }) {
+function TemplateFrame({ children, className = "", url = "Painel de gestão · FindLook" }: { children: React.ReactNode; className?: string; url?: string }) {
   const embutido = React.useContext(PainelEmbutido);
   // Dentro do protótipo do painel: sem moldura nem card em volta; a página monta o próprio
   // cabeçalho (fora de card) e os cards com cabeçalho de ícone.
@@ -95,7 +95,7 @@ function TemplateFrame({ children, className = "", url = "Painel da loja · Find
 }
 
 /* ─────────────────────────────────────────────
-   Helpers dos templates FindLook
+   Helpers dos templates
 ───────────────────────────────────────────── */
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const campo = "w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
@@ -176,12 +176,13 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
   // página; embaixo, o conteúdo da aba em cards brancos com cabeçalho de ícone, um card por assunto.
   const rotulo = (id: string, texto: string) => <label htmlFor={`${pre}-${id}`} className="block text-label font-medium text-foreground mb-1">{texto}</label>;
   return (
-    <TemplateFrame url="Painel da loja · Configurações">
+    <TemplateFrame url="Painel de gestão · Configurações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (template Configurações)" }}
+        <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Configurações da loja"
-          descricao="Essas informações aparecem na vitrine da sua loja na FindLook."
+          descricao="Essas informações aparecem na vitrine da sua loja."
           abas={
             <AbasDaPagina
               idBase={pre}
@@ -271,7 +272,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
               </CardComCabecalho>
               <CardComCabecalho nivel={3} icone={<Send />} titulo="Onde avisar" descricao="Os avisos ficam sempre no painel; e-mail e WhatsApp são opcionais.">
                 <div className="divide-y divide-border max-w-2xl">
-                  {linhaSwitch("no-painel", "No painel da loja", "Sempre ativo. Os avisos ficam em Notificações.", true, () => {}, Bell, true)}
+                  {linhaSwitch("no-painel", "No painel", "Sempre ativo. Os avisos ficam em Notificações.", true, () => {}, Bell, true)}
                   {linhaSwitch("email", "Por e-mail", "ana@atelieaurora.com.br", canais.email, v => setCanais(p => ({ ...p, email: v })), Mail)}
                   {linhaSwitch("whatsapp", "Pelo WhatsApp", "(11) 98765-4321", canais.whatsapp, v => setCanais(p => ({ ...p, whatsapp: v })), Smartphone)}
                 </div>
@@ -301,7 +302,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 nivel={3}
                 icone={<Zap />}
                 titulo="Plano"
-                descricao="Plano Desempenho · R$ 149,00 por mês · renova em 1º de dez. de 2026"
+                descricao="Plano Profissional · R$ 99,00 por mês · renova em 1º de dez. de 2026"
                 acao={<button type="button" className={`h-9 px-3 rounded-md border border-[var(--border-strong)] bg-card text-body-sm font-medium text-foreground hover:bg-accent ${foco}`}>Ver planos</button>}
               />
 
@@ -377,7 +378,7 @@ function AuthTemplate() {
         }
         rodape={
           <p className="m-0">
-            {entrar ? "Sua loja ainda não está na FindLook? " : "Já tem conta? "}
+            {entrar ? "Sua loja ainda não está na plataforma? " : "Já tem conta? "}
             <LinkDeTexto href="#template-auth" onClick={(e) => { e.preventDefault(); trocar(entrar ? "criar" : "entrar"); }}>{entrar ? "Cadastre sua loja" : "Entrar"}</LinkDeTexto>
           </p>
         }
@@ -499,16 +500,17 @@ function TeamTemplate() {
 
   // Cabeçalho da página fora do card; convite e lista em cards com cabeçalho de ícone.
   return (
-    <TemplateFrame url="Painel da loja · Equipe">
+    <TemplateFrame url="Painel de gestão · Equipe">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Equipe" }]}
+        <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Equipe da loja"
           descricao={`${pessoas.length} pessoas com acesso ao painel do Ateliê Aurora.`}
           // Um botão principal por área visível: com o convite aberto, o principal é "Enviar convite" (no card do
           // convite) e a ação some do cabeçalho; o foco vai para o campo de e-mail. Cancelar fecha o convite.
           acaoPrincipal={convidando ? undefined : { rotulo: "Convidar pessoa", icone: <UserPlus />, onClick: () => setConvidando(true) }}
-          textos={{ trilha: "Trilha (template Equipe)", acoesDaPagina: "Ações da página (template Equipe)" }}
+          textos={{ acoesDaPagina: "Ações da página (template Equipe)" }}
         />
 
         {convidando && (
@@ -578,7 +580,7 @@ function TeamTemplate() {
           {/* Tabela sem rolagem lateral: em cards estreitos, Situação e Último acesso ficam de fora (aviso abaixo).
               A linha entre as pessoas fica: separa as linhas da tabela. */}
           <table className="w-full">
-            <caption className="sr-only">Pessoas com acesso ao painel da loja</caption>
+            <caption className="sr-only">Pessoas com acesso ao painel</caption>
             <thead>
               <tr>
                 <th scope="col" className="text-left pr-2 pb-2 text-caption font-semibold uppercase tracking-[0.06em] text-muted-foreground">Pessoa</th>
@@ -741,14 +743,14 @@ function InboxTemplate() {
   const atual = items.find(i => i.id === selected) ?? null;
 
   return (
-    <TemplateFrame url="Painel da loja · Notificações">
+    <TemplateFrame url="Painel de gestão · Notificações">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 @xl:p-6"}`}>
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Notificações" }]} textos={{ trilha: "Trilha (template Notificações)" }}
+        <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha conta"
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
           acaoSecundaria={{ rotulo: "Marcar todas como lidas", icone: <CheckCheck />, desabilitada: unread === 0, onClick: () => setItems(prev => prev.map(n => ({ ...n, lida: true }))) }}
-          barraNoCelular={false}
           abas={
             <AbasDaPagina
               idBase={pre}
@@ -840,7 +842,7 @@ function InboxTemplate() {
                 <p className="text-body-sm text-foreground leading-relaxed mb-3">{atual.texto}</p>
                 <p className="text-label text-muted-foreground leading-relaxed mb-6 flex items-start gap-1">
                   <ShieldCheck aria-hidden className="h-3.5 w-3.5 shrink-0 mt-1" />
-                  A FindLook mostra o que aconteceu sem nome nem contato de quem fez a busca ou salvou a peça.
+                  A plataforma mostra o que aconteceu sem nome nem contato de quem fez a busca ou salvou a peça.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={`h-8 px-4 rounded-sm bg-primary text-primary-foreground text-label font-semibold hover:opacity-90 transition-opacity ${foco}`}>
@@ -917,8 +919,9 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
     <TemplateFrame>
       {/* Título, descrição e a escolha mensal/anual fora de card; os planos são os cards. */}
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: t("Plans & Pricing", "Planos e assinatura") }]} textos={{ trilha: "Trilha (template Planos e assinatura)" }}
+        <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo={t("Plans & Pricing", "Planos e assinatura")}
           descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
         />
@@ -978,7 +981,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
 }
 
 /* ─────────────────────────────────────────────
-   7. Suporte FindLook (ajuda para lojas parceiras)
+   7. Suporte (ajuda para lojas parceiras)
 ───────────────────────────────────────────── */
 const canaisSuporte = [
   { icon: MessageCircle, rotulo: "WhatsApp do suporte", valor: "(11) 90000-0000",         desc: "Seg. a sex., das 9h às 18h",     cor: "bg-[var(--success-muted)] text-success" },
@@ -1016,10 +1019,11 @@ function ContactTemplate() {
 
   // Cabeçalho fora do card; mensagem, canais e guias em cards com cabeçalho de ícone.
   return (
-    <TemplateFrame url="Painel da loja · Suporte">
+    <TemplateFrame url="Painel de gestão · Suporte">
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Ajuda e suporte" }]} textos={{ trilha: "Trilha (template Ajuda e suporte)" }}
+        <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Ajuda e suporte"
           descricao="Ajuda para lojas parceiras: cadastro de peças, planilhas, fotos, equipe, plano e pagamento."
         />
@@ -1179,13 +1183,13 @@ function DemoBotoesFlutuantes() {
         <>
           <div ref={rolagem} data-cards-ignorar data-gc-ignorar className="h-full overflow-y-auto">
             <div data-topo tabIndex={-1} className="outline-none">
-              <ConteudoFalso titulo="Diga o que procura. A gente mostra onde encontrar." texto={t("Home page content (example).", "Conteúdo da página inicial (exemplo).")} />
+              <ConteudoFalso titulo="Título de exemplo da página inicial." texto={t("Home page content (example).", "Conteúdo da página inicial (exemplo).")} />
             </div>
             <ConteudoFalso titulo={t("Local stores", "Lojas locais")} texto={t("More page content (example).", "Mais conteúdo da página (exemplo).")} />
             <footer className="mt-6 border-t border-border px-5 py-6 text-label leading-relaxed text-muted-foreground">
               <p className="font-semibold text-foreground">Seu estilo por perto.</p>
               <p className="mt-1">Privacidade · Termos de uso</p>
-              <p className="mt-1">Desenvolvido por Dani Moscatelli • Experience Design Studio</p>
+              <p className="mt-1">Desenvolvido por Estúdio de Exemplo • Design de experiência</p>
             </footer>
             <BarraFixaDoCelular icone={<Search />} somenteCelular={false}>{t("Find pieces", "Encontrar peças")}</BarraFixaDoCelular>
           </div>
@@ -1203,13 +1207,13 @@ export function TemplatesShowcase() {
       <div className="mb-2">
         <h2 className="text-h3 font-semibold tracking-[-0.02em] text-foreground mb-1">Templates</h2>
         <p className="text-body text-muted-foreground">
-          Telas prontas do painel da loja e das páginas da FindLook, montadas com os componentes do design system.
+          Telas prontas de painel administrativo e de páginas públicas, montadas com os componentes do design system.
         </p>
       </div>
 
-      {/* Painel da loja (protótipo) */}
+      {/* Painel de gestão (protótipo) */}
       <section id="template-dashboard">
-        <TemplateLabel icon={LayoutDashboard} label="Painel da loja: protótipo navegável" />
+        <TemplateLabel icon={LayoutDashboard} label="Painel de gestão: protótipo navegável" />
         <p className="-mt-2 mb-4 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">Uma janela só, com rolagem própria. Use o menu lateral, a busca, o sino e o menu da conta para trocar de página, como no painel de verdade. Em telas largas, o botão Recolher menu, no pé do menu, deixa só os ícones (com tooltip) e a escolha fica guardada. O cabeçalho é branco, igual ao menu, com linha fina embaixo, e o perfil fica sempre nele, à direita. Em telas estreitas, o menu abre como gaveta dentro da janela, sempre expandido.</p>
         <PrototipoComControles />
       </section>
@@ -1219,9 +1223,9 @@ export function TemplatesShowcase() {
         <AuthTemplate />
       </section>
 
-      {/* 8 — Landing page para lojistas */}
+      {/* 8 — Landing page para parceiros */}
       <section id="template-landing">
-        <TemplateLabel icon={Layout} label="Landing page para lojistas" />
+        <TemplateLabel icon={Layout} label="Landing page para parceiros" />
         <LandingTemplate />
       </section>
 
@@ -1345,7 +1349,7 @@ const templatesTokenGroups = (t: (en: string, pt: string) => string): TokenGroup
 ];
 
 /* ─────────────────────────────────────────────
-   8. Landing page para lojistas (FindLook para lojas)
+   8. Landing page para parceiros
 ───────────────────────────────────────────── */
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -1385,11 +1389,11 @@ const depoimentosLanding = [
 ];
 
 const duvidasLanding = [
-  { q: "A FindLook vende as peças por mim?",          a: "Não. A FindLook ajuda pessoas da sua região a encontrar as suas peças. A conversa e a venda acontecem direto entre você e o cliente." },
+  { q: "A plataforma vende as peças por mim?",        a: "Não. A plataforma ajuda pessoas da sua região a encontrar as suas peças. A conversa e a venda acontecem direto entre você e o cliente." },
   { q: "Preciso cadastrar as peças uma a uma?",       a: "Não. Você pode cadastrar pelo painel ou importar uma planilha com várias peças de uma vez. Depois é só conferir as fotos." },
-  { q: "Brechós também podem participar?",            a: "Sim. A FindLook é para lojas e brechós que querem ser encontrados por quem procura peças na região." },
+  { q: "Brechós também podem participar?",            a: "Sim. A plataforma é para lojas e brechós que querem ser encontrados por quem procura peças na região." },
   { q: "Como as pessoas falam com a minha loja?",     a: "Pelo botão “Falar com a loja”, que abre uma conversa no WhatsApp da loja. Você recebe um aviso no painel a cada contato." },
-  { q: "Posso trocar de plano depois?",               a: "Sim. Você pode mudar de plano quando precisar, direto nas configurações do painel da loja." },
+  { q: "Posso trocar de plano depois?",               a: "Sim. Você pode mudar de plano quando precisar, direto nas configurações do painel." },
 ];
 
 const tiposLoja = ["Loja", "Brechó", "Loja e brechó"];
@@ -1445,7 +1449,7 @@ function LandingTemplate() {
               o que você vende
             </h1>
             <p className="text-body text-muted-foreground max-w-lg mx-auto leading-relaxed mb-8">
-              Publique suas peças na FindLook e apareça para pessoas da região que buscam por foto ou descrição. O contato é direto com a sua loja, pelo WhatsApp.
+              Publique suas peças na plataforma e apareça para pessoas da região que buscam por foto ou descrição. O contato é direto com a sua loja, pelo WhatsApp.
             </p>
             <div className="flex items-center justify-center gap-3 mb-5">
               {subscribed ? (
@@ -1489,14 +1493,14 @@ function LandingTemplate() {
         {/* ══ PRÉVIA DO PAINEL ══ */}
         <div className="px-4 sm:px-6 py-10">
           <div className="text-center mb-6">
-            <p className={`text-caption font-semibold uppercase tracking-[0.1em] mb-1 ${textoMarca}`}>Painel da loja</p>
+            <p className={`text-caption font-semibold uppercase tracking-[0.1em] mb-1 ${textoMarca}`}>Painel de gestão</p>
             <h2 className="text-h4 font-black text-foreground tracking-tight">Tudo o que a sua loja precisa, em um só lugar</h2>
             <p className="text-label text-muted-foreground mt-1">Exemplo ilustrativo com dados fictícios.</p>
           </div>
           <div className="max-w-2xl mx-auto rounded-lg border border-border bg-card overflow-hidden" style={{ boxShadow: "var(--shadow-xl)" }}>
             <div className="h-8 bg-muted/60 border-b border-border flex items-center px-4 gap-2 shrink-0" aria-hidden>
               <div className="flex gap-1"><div className="h-2 w-2 rounded-full bg-primary/50" /><div className="h-2 w-2 rounded-full bg-warning/50" /><div className="h-2 w-2 rounded-full bg-success/50" /></div>
-              <div className="flex-1 mx-6"><div className="h-4 bg-background/60 rounded-sm max-w-[200px] mx-auto flex items-center px-2"><span className="text-caption text-muted-foreground/70">Painel da loja · FindLook</span></div></div>
+              <div className="flex-1 mx-6"><div className="h-4 bg-background/60 rounded-sm max-w-[200px] mx-auto flex items-center px-2"><span className="text-caption text-muted-foreground/70">Painel de gestão · FindLook</span></div></div>
             </div>
             <div className="p-4">
               {/* Indicadores */}
@@ -1605,7 +1609,7 @@ function LandingTemplate() {
                 <BarChart aria-hidden className="h-4 w-4 text-info" />
               </div>
               <h3 className="text-body-sm font-bold text-foreground mb-1">Entenda o interesse pelas suas peças</h3>
-              <p className="text-label text-muted-foreground leading-snug mb-3">Veja quais peças são mais vistas, favoritadas e procuradas na sua região. Nos planos Desempenho e Oportunidades.</p>
+              <p className="text-label text-muted-foreground leading-snug mb-3">Veja quais peças são mais vistas, favoritadas e procuradas na sua região. Nos planos Profissional e Completo.</p>
               <div className="flex flex-wrap gap-2">
                 {["Favoritos", "Reservas", "Contatos", "Buscas compatíveis"].map(chip => (
                   <span key={chip} className="text-caption px-2 py-1 rounded-full bg-muted text-muted-foreground font-medium border border-border">{chip}</span>
@@ -1696,7 +1700,7 @@ function LandingTemplate() {
           {/* Do tablet em diante: tabela comparativa, que cabe na largura (sem rolagem horizontal). */}
           <div className="relative hidden sm:block max-w-2xl mx-auto rounded-lg border border-border overflow-hidden" style={{ boxShadow: "var(--shadow-md)" }}>
             <table className="w-full border-collapse">
-              <caption className="sr-only">Comparativo dos planos Visibilidade, Desempenho e Oportunidades</caption>
+              <caption className="sr-only">Comparativo dos planos Inicial, Profissional e Completo</caption>
               <thead>
                 <tr className="border-b border-border bg-muted/40">
                   <th scope="col" className="px-4 py-3 text-left text-caption font-semibold text-muted-foreground">Recurso</th>
@@ -1751,7 +1755,7 @@ function LandingTemplate() {
         <div className="px-4 sm:px-6 py-10 bg-card/30 border-y border-border">
           <div className="text-center mb-7">
             <p className={`text-caption font-semibold uppercase tracking-[0.1em] mb-1 ${textoMarca}`}>Depoimentos</p>
-            <h2 className="text-h4 font-black text-foreground tracking-tight">Lojas que já estão na FindLook</h2>
+            <h2 className="text-h4 font-black text-foreground tracking-tight">Lojas que já estão na plataforma</h2>
             <p className="text-caption text-muted-foreground mt-1">Textos de exemplo para o template.</p>
           </div>
           <div className="max-w-2xl mx-auto" role="region" aria-roledescription="carrossel" aria-label="Depoimentos de lojas">
@@ -1875,9 +1879,9 @@ function LandingTemplate() {
               {/* Confiança */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-body-sm font-bold text-foreground mb-1">Por que a FindLook?</h3>
+                  <h3 className="text-body-sm font-bold text-foreground mb-1">Por que a plataforma?</h3>
                   <p className="text-label text-muted-foreground leading-relaxed">
-                    A FindLook não vende: ela gera encontros entre quem procura e a sua loja.
+                    A plataforma não vende: ela gera encontros entre quem procura e a sua loja.
                   </p>
                 </div>
                 <ul className="space-y-2">
@@ -1912,7 +1916,7 @@ function LandingTemplate() {
                     <Send aria-hidden className={`h-4 w-4 ${textoMarca}`} />
                   </div>
                   <div>
-                    <h3 className="text-body-sm font-bold text-foreground">Quero conhecer a FindLook</h3>
+                    <h3 className="text-body-sm font-bold text-foreground">Quero conhecer a plataforma</h3>
                     <p className="text-caption text-muted-foreground">Respondemos em até 1 dia útil</p>
                   </div>
                 </div>

@@ -8,7 +8,7 @@ import { Callout, DataTable, Mono } from "./Guidance";
 
 /**
  * Documentação do MenuDaConta: o menu do perfil que abre do avatar no cabeçalho do painel.
- * O mesmo arquivo nos dois DS (Dani Moscatelli e FindLook). Segue o padrão de documentação de componente do DS
+ * O mesmo arquivo nos dois DS. Segue o padrão de documentação de componente do DS
  * (SectionBlock): quando usar e quando não usar, arquivo, componentes, exemplo ao vivo, variações,
  * estados, props, acessibilidade, como usar e faça/não faça.
  */
@@ -77,8 +77,8 @@ export function MenuDaContaDocs() {
       <div className="space-y-2">
         <Subtitulo>{t("Variations", "Variações")}</Subtitulo>
         <Apoio>{t(
-          "The light grey header takes the name and, below it, the e-mail and/or another support line (detalhe: role, store). The trigger shows the photo (or the initials) and, from 640 px, the name and the role (papel); a product can pass its own trigger (gatilho). Width: at least 224 px, growing up to 320 px. Actions can be split into groups with SeparadorDaConta, which adds 8 px of space and no line.",
-          "O cabeçalho cinza claro leva o nome e, embaixo, o e-mail e/ou outra linha de apoio (detalhe: papel, loja). O gatilho mostra a foto (ou as iniciais) e, a partir de 640 px, o nome e o papel; um produto pode passar um gatilho próprio (gatilho). Largura: no mínimo 224 px, crescendo até 320 px. As ações podem ser separadas em grupos com o SeparadorDaConta, que dá 8 px de espaço, sem linha.",
+          "The light grey header takes the name and, below it, the e-mail and/or another support line (detalhe: role, company). The trigger shows the photo (or the initials) and, from 640 px, the name and the role (papel); a product can pass its own trigger (gatilho). Width: at least 224 px, growing up to 320 px. Actions can be split into groups with SeparadorDaConta, which adds 8 px of space and no line.",
+          "O cabeçalho cinza claro leva o nome e, embaixo, o e-mail e/ou outra linha de apoio (detalhe: papel, empresa). O gatilho mostra a foto (ou as iniciais) e, a partir de 640 px, o nome e o papel; um produto pode passar um gatilho próprio (gatilho). Largura: no mínimo 224 px, crescendo até 320 px. As ações podem ser separadas em grupos com o SeparadorDaConta, que dá 8 px de espaço, sem linha.",
         )}</Apoio>
       </div>
 
@@ -100,7 +100,7 @@ export function MenuDaContaDocs() {
         head={[t("Prop", "Prop"), t("What it does", "O que faz")]}
         rows={[
           [<Mono>nome</Mono>, t("Required: the person's name (top of the menu and trigger).", "Obrigatório: o nome da pessoa (topo do menu e gatilho).")],
-          [<Mono>email · detalhe</Mono>, t("The e-mail as text, and another support line (role, store).", "O e-mail como texto, e outra linha de apoio (papel, loja).")],
+          [<Mono>email · detalhe</Mono>, t("The e-mail as text, and another support line (role, company).", "O e-mail como texto, e outra linha de apoio (papel, empresa).")],
           [<Mono>foto · papel · rotuloDoGatilho · classeDoGatilho</Mono>, t("The trigger: photo (without it, the initials), role next to the name, its name for screen readers and its class.", "O gatilho: foto (sem ela, as iniciais), papel ao lado do nome, o nome dele para o leitor de tela e a classe dele.")],
           [<Mono>gatilho</Mono>, t("Your own trigger instead of GatilhoDaConta (it must accept ref and events, like a <button>). The arrow points at the element marked data-avatar inside it (without the mark, at its first element).", "Um gatilho próprio no lugar do GatilhoDaConta (precisa aceitar ref e eventos, como um <button>). A seta aponta para o elemento marcado com data-avatar dentro dele (sem a marca, para o primeiro elemento).")],
           [<Mono>aberto · onAbertoChange · align</Mono>, t("Open and close from outside, if needed; align (default end) and the other DropdownMenuContent props.", "Abre e fecha controlado de fora, se precisar; align (padrão end) e as outras props do DropdownMenuContent.")],

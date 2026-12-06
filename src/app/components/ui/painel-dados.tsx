@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { AcoesDoCard } from "./acoes-do-card";
 
 /**
- * Dados do painel da loja (FindLook)
+ * Dados do painel administrativo
  *
  * Formatação pt-BR, card de indicador (KPI), gráfico de desempenho com legenda que liga e desliga
  * séries, item de atividade, item de ação (insight / próxima ação), lista de tendências,

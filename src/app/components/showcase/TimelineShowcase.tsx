@@ -45,7 +45,7 @@ function TimelineShowcaseBase() {
           title={t("Timeline", "Linha do tempo")}
           description={t(
             "Ported from the \"How it works\" section of the studio site: steps on a vertical line with a round marker per step and a card. On phones the line sits on the left; from 768 px it sits in the centre and the cards alternate right and left, nested, each with a small arrow pointing to the line. Scroll to see the Step Indicator animation: the step whose marker crosses 60 % of the window becomes current, the previous ones are marked done, the line fills in and each card slides in once.",
-            "Portada da seção \"Como funciona\" do site do estúdio: etapas em uma linha vertical com um marcador redondo por etapa e um card. No celular a linha fica à esquerda; a partir de 768 px fica no centro e os cards alternam direita e esquerda, encaixados, cada um com uma setinha apontando para a linha. Role a página para ver a animação Step Indicator: a etapa cujo marcador cruza 60 % da janela vira a atual, as anteriores ficam feitas, a linha se preenche e cada card entra uma vez só.",
+            "Para seções do tipo \"Como funciona\": etapas em uma linha vertical com um marcador redondo por etapa e um card. No celular a linha fica à esquerda; a partir de 768 px fica no centro e os cards alternam direita e esquerda, encaixados, cada um com uma setinha apontando para a linha. Role a página para ver a animação Step Indicator: a etapa cujo marcador cruza 60 % da janela vira a atual, as anteriores ficam feitas, a linha se preenche e cada card entra uma vez só.",
           )}
         />
         <div className="mb-6 flex flex-wrap items-end gap-x-6 gap-y-3">

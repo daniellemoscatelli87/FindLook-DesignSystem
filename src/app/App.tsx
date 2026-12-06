@@ -7,7 +7,7 @@ import {
   ChevronRight, Zap,
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home, MessageCircle, BadgeCheck,
-  PanelRight, PanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
+  PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
   AppWindow, TextCursorInput, Tags, SquareKanban, Sparkles,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
@@ -35,7 +35,11 @@ import { UsabilityShowcase } from "./components/showcase/UsabilityShowcase";
 import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowcase";
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
-import { HeaderShowcase } from "./components/showcase/HeaderShowcase";
+import { HeaderGlobalShowcase } from "./components/showcase/HeaderGlobalShowcase";
+import { MenuLateralShowcase } from "./components/showcase/MenuLateralShowcase";
+import { CabecalhoInternoShowcase } from "./components/showcase/CabecalhoInternoShowcase";
+import { HeroShowcase } from "./components/showcase/HeroShowcase";
+import { paginaDaAncoraDeNavegacao, PAGINAS_ANTIGAS } from "./components/showcase/shared/RotasDaNavegacao";
 import { GridShowcase } from "./components/showcase/GridShowcase";
 import { TimelineShowcase } from "./components/showcase/TimelineShowcase";
 import { StepperShowcase } from "./components/showcase/StepperShowcase";
@@ -136,7 +140,7 @@ const ptLabels: Record<string, string> = {
   "Inbox": "Notificações",
   "Pricing": "Preços e planos",
   "Contact": "Suporte",
-  "Landing Page": "Landing page para lojistas",
+  "Landing Page": "Landing page para parceiros",
   "Buttons": "Botões",
   "Button Variants": "Variantes de botão",
   "Form Controls": "Controles de formulário",
@@ -166,7 +170,6 @@ const ptLabels: Record<string, string> = {
   "Progress": "Progresso",
   "Skeleton": "Carregamento (skeleton)",
   "Labels": "Rótulos",
-  "Tags & labels": "Etiquetas e rótulos",
   "Avatar": "Avatar",
   "Empty States": "Estados vazios",
   "Timeline": "Linha do tempo",
@@ -180,7 +183,6 @@ const ptLabels: Record<string, string> = {
   "Store card and map": "Card de loja e mapa",
   "Store registration": "Cadastro do lojista",
   "Thermometer, seal and report": "Termômetro, selo e relato",
-  "Charts and visualizations": "Gráficos e visualizações",
   "Choosing a chart": "Como escolher",
   "Chart colors": "Cores dos gráficos",
   "Donut chart": "Rosca",
@@ -191,7 +193,7 @@ const ptLabels: Record<string, string> = {
   "Result summary": "Resumo de resultado",
   "Chart components": "Componentes e props",
   "Chart accessibility": "Acessibilidade dos gráficos",
-  "Overlays": "Sobreposições (overlays)",
+  "Overlays": "Sobreposições",
   "Breadcrumb": "Trilha de navegação (breadcrumb)",
   "Pagination": "Paginação",
   "Tooltips": "Dica de contexto (tooltip)",
@@ -199,9 +201,7 @@ const ptLabels: Record<string, string> = {
   "Dropdown": "Menu suspenso (dropdown)",
   "Dialogs": "Diálogos",
   "Accordion": "Sanfona (accordion)",
-  "Feedback & Status": "Feedback e status",
   "Labels & Patterns": "Rótulos e padrões",
-  "Overlays & Navigation": "Overlays e navegação",
   "Avatar Circles": "Círculos de avatares",
   "Movimento: Step Indicator": "Movimento: indicador de etapas",
 };
@@ -390,7 +390,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
     items: [
       { id: "templates", label: "Templates", icon: LayoutTemplate,
         items: [
-          { id: "template-dashboard",  label: "Painel da loja (protótipo)", sectionId: "templates" },
+          { id: "template-dashboard",  label: "Painel de gestão (protótipo)", sectionId: "templates" },
           { id: "template-auth",       label: "Auth",          sectionId: "templates" },
           { id: "template-landing",    label: "Landing Page",  sectionId: "templates" },
           { id: "template-flutuantes", label: "Botões flutuantes", sectionId: "templates" },
@@ -412,8 +412,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "produto-busca",     label: "Hero search",        sectionId: "produto" },
           { id: "produto-loja-mapa", label: "Store card and map", sectionId: "produto" },
           { id: "produto-cadastro",  label: "Store registration", sectionId: "produto" },
-          { id: "produto-vitrine",   label: "Store showcase",     sectionId: "produto" },
-          { id: "produto-abertura-desempenho", label: "Performance page opening", sectionId: "produto" },
+          { id: "produto-vitrine",   label: "Vitrine da loja",    sectionId: "produto" },
+          { id: "produto-abertura-desempenho", label: "Abertura de página de desempenho", sectionId: "produto" },
           { id: "produto-termometro", label: "Thermometer, seal and report", sectionId: "produto" },
         ],
       },
@@ -429,7 +429,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "alternador-compacto", label: "Alternador compacto", sectionId: "buttons" },
           { id: "botao-dividido", label: "Botão dividido",      sectionId: "buttons" },
           { id: "seletor-periodo", label: "Seletor de período",  sectionId: "buttons" },
-          { id: "botao-quebra", label: "Texto longo no botão", sectionId: "buttons" },
+          { id: "botao-quebra", label: "Texto do botão: uma linha", sectionId: "buttons" },
+          { id: "mais-acoes",   label: "More actions",              sectionId: "buttons" },
           { id: "linha-interruptor", label: "Linha com interruptor", sectionId: "buttons" },
           { id: "grade-semanal",     label: "Grade semanal",         sectionId: "buttons" },
           { id: "selecao-em-grupos", label: "Seleção em grupos",     sectionId: "buttons" },
@@ -478,9 +479,9 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "graficos-escolher",       label: "Choosing a chart",    sectionId: "graficos" },
           { id: "graficos-cores",          label: "Chart colors",        sectionId: "graficos" },
           { id: "graficos-rosca",          label: "Donut chart",         sectionId: "graficos" },
-          { id: "graficos-insight",        label: "Insight card",        sectionId: "graficos" },
+          { id: "graficos-insight",        label: "Card de insight",     sectionId: "graficos" },
           { id: "graficos-recomendados",   label: "Recommended charts",  sectionId: "graficos" },
-          { id: "graficos-comparacao",     label: "Comparison with reference", sectionId: "graficos" },
+          { id: "graficos-comparacao",     label: "Comparação com referência", sectionId: "graficos" },
           { id: "graficos-catalogo",       label: "Full catalog",        sectionId: "graficos" },
           { id: "graficos-inteligencia",   label: "Intelligence design", sectionId: "graficos" },
           { id: "card-de-resultado",       label: "Result card",         sectionId: "graficos" },
@@ -552,32 +553,26 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "breadcrumb",       label: "Breadcrumb", sectionId: "overlays" },
           { id: "pagination",       label: "Pagination", sectionId: "overlays" },
-          { id: "menu-painel",      label: "Menu do painel",       sectionId: "overlays" },
-          { id: "barra-superior",   label: "Barra superior",       sectionId: "overlays" },
-          { id: "menu-da-conta",    label: "Menu da conta",        sectionId: "overlays" },
-          { id: "cabecalho-pagina", label: "Cabeçalho da página",  sectionId: "overlays" },
           { id: "tooltips",         label: "Tooltips",   sectionId: "overlays" },
           { id: "bloqueio-e-validacao", label: "Disabled button & errors", sectionId: "overlays" },
           { id: "dropdown",         label: "Dropdown",   sectionId: "overlays" },
           { id: "botao-de-acoes",   label: "Actions button", sectionId: "overlays" },
-          { id: "mais-acoes",       label: "More actions", sectionId: "overlays" },
           { id: "dialogs",          label: "Dialogs",    sectionId: "overlays" },
           { id: "accordion",        label: "Accordion",  sectionId: "overlays" },
           { id: "overlays-tokens",  label: "Tokens",     sectionId: "overlays" },
-          { id: "janelas-e-cabecalho", label: "Janela, busca e cabeçalho sem itens", sectionId: "overlays" },
+          { id: "janelas-e-cabecalho", label: "Janela e busca de comandos", sectionId: "overlays" },
         ],
       },
-      { id: "header", label: "Header e menus", icon: PanelTop,
+      { id: "navegacao", label: "Navegação", icon: PanelTop,
         items: [
-          { id: "header-demo",        label: "Demonstração",                sectionId: "header" },
-          { id: "header-models",      label: "Modelos",                     sectionId: "header" },
-          { id: "header-scroll",      label: "Comportamentos de rolagem",   sectionId: "header" },
-          { id: "header-mobile",      label: "Menus no celular",            sectionId: "header" },
-          { id: "header-logo-celular", label: "Logo no celular",           sectionId: "header" },
-          { id: "header-backgrounds", label: "Fundos por trás do header",   sectionId: "header" },
-          { id: "header-a11y",        label: "Checklist de acessibilidade", sectionId: "header" },
-          { id: "header-usage",       label: "Uso",                         sectionId: "header" },
-          { id: "header-tokens",      label: "Tokens",                      sectionId: "header" },
+          { id: "header-global", label: "Header global", sectionId: "header-global" },
+          { id: "menu-lateral",  label: "Menu lateral",  sectionId: "menu-lateral" },
+        ],
+      },
+      { id: "estrutura-de-pagina", label: "Estrutura de página", icon: LayoutPanelTop,
+        items: [
+          { id: "cabecalho-interno", label: "Cabeçalho interno", sectionId: "cabecalho-interno" },
+          { id: "hero",              label: "Hero",              sectionId: "hero" },
         ],
       },
       { id: "sidepanel", label: "Painel lateral", icon: PanelRight,
@@ -627,7 +622,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       },
       { id: "site", label: "Moldura do site", icon: AppWindow,
         items: [
-          { id: "site-cabecalho", label: "Cabeçalho e menu do celular", sectionId: "site" },
           { id: "site-rodape",    label: "Rodapé do site",              sectionId: "site" },
           { id: "site-conta",     label: "Moldura das telas de conta",  sectionId: "site" },
           { id: "site-erro",      label: "Página de erro (404)",        sectionId: "site" },
@@ -647,7 +641,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "navegacao-landing", label: "Navegação de landing page", icon: IconeNavegacaoLanding,
         items: [
           { id: "nav-exemplo",       label: "Página de exemplo",                sectionId: "navegacao-landing" },
-          { id: "nav-hero-aba",      label: "Hero com a aba Saiba mais",        sectionId: "navegacao-landing" },
           { id: "nav-curva",         label: "Curva entre seções",               sectionId: "navegacao-landing" },
           { id: "nav-parallax",      label: "Parallax",                         sectionId: "navegacao-landing" },
           { id: "nav-menu-ancoras",  label: "Menu de âncoras",                  sectionId: "navegacao-landing" },
@@ -736,7 +729,6 @@ const sectionComponents: Record<string, React.ReactNode> = {
   badges:    <FeedbackShowcase parte="rotulos" />,
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
-  header:    <HeaderShowcase />,
   grid:      <GridShowcase />,
   sidepanel: <SidePanelShowcase />,
   timeline:  <TimelineShowcase />,
@@ -747,6 +739,9 @@ const sectionComponents: Record<string, React.ReactNode> = {
   templates:   <TemplatesShowcase />,
   site:        <SiteShowcase />,
   "navegacao-landing": <NavegacaoLandingShowcase />,
+  "menu-lateral": <MenuLateralShowcase />,
+  "cabecalho-interno": <CabecalhoInternoShowcase />,
+  hero: <HeroShowcase />,
   campos:      <CamposShowcase />,
   "chips-e-estados": <ChipsEstadosShowcase />,
   "painel-e-admin":  <PainelAdminShowcase />,
@@ -765,17 +760,22 @@ const sectionLabels: Record<string, string> = {
   brand:     "Brand Identity",
   ilustracoes: "Mascote & Ilustrações",
   colors:    "Foundation",
+  tokens:    "Design Tokens",
+  integration: "Integration",
   catalogo:  "Component catalog",
   produto:   "Product patterns",
-  buttons:   "Form Controls",
+  buttons:   "Buttons",
   cards:     "Cards",
   data:      "Data Display",
-  graficos:  "Charts and visualizations",
-  feedback:  "Feedback & Status",
-  badges:    "Tags & labels",
+  graficos:  "Charts",
+  feedback:  "Feedback",
+  badges:    "Labels",
   icons:     "Icons",
-  overlays:  "Overlays & Navigation",
-  header:    "Header e menus",
+  overlays:  "Overlays",
+  "header-global": "Header global",
+  "menu-lateral": "Menu lateral",
+  "cabecalho-interno": "Cabeçalho interno",
+  hero: "Hero",
   grid:      "Grid e espaçamento",
   sidepanel: "Painel lateral",
   timeline:  "Linha do tempo",
@@ -791,6 +791,23 @@ const sectionLabels: Record<string, string> = {
   "painel-e-admin":  "Quadro, conversa e tabela",
   demonstracoes:     "Demonstrações animadas",
 };
+
+/**
+ * Seções que mudaram de página: um link antigo (página + âncora) continua levando ao lugar certo. Os cabeçalhos e os
+ * menus ficam nas páginas de Navegação (Header global, Menu lateral) e de Estrutura de página (Cabeçalho interno, Hero),
+ * com as mesmas âncoras (a tabela fica em shared/RotasDaNavegacao.ts); "Mais ações" fica em Botões e o menu de âncoras,
+ * em Navegação de landing page.
+ */
+function destinoAtual(pagina: string, ancora?: string): { pagina: string; ancora?: string } {
+  if (ancora === "mais-acoes" && pagina !== "buttons") return { pagina: "buttons", ancora };
+  if (ancora === "nav-menu-ancoras" && pagina !== "navegacao-landing") return { pagina: "navegacao-landing", ancora };
+  // Âncora que é o nome de uma página antiga: vale a página nova, do topo.
+  const ancoraValida = ancora && PAGINAS_ANTIGAS[ancora] ? undefined : ancora;
+  const daAncora = paginaDaAncoraDeNavegacao(ancoraValida);
+  if (daAncora && pagina !== daAncora) return { pagina: daAncora, ancora: ancoraValida };
+  if (PAGINAS_ANTIGAS[pagina]) return { pagina: PAGINAS_ANTIGAS[pagina], ancora: ancoraValida };
+  return { pagina, ancora };
+}
 
 function AppShell() {
   const { lang, t } = useI18n();
@@ -815,7 +832,6 @@ function AppShell() {
     badges:    false,
     icons:     false,
     overlays:  false,
-    header:    false,
     grid:      false,
     sidepanel: false,
     upload:    false,
@@ -875,7 +891,10 @@ function AppShell() {
     setSidebarExpanded(prev => ({ [id]: !prev[id] }));
     const owner = navGroups.find(g => g.items.some(i => i.id === id));
     if (owner && owner.items.length === 1) setOpenGroups({});
-    setActiveSection(id);
+    // Item que só agrupa páginas (Navegação, Estrutura de página): abre a primeira delas.
+    const item = owner?.items.find(i => i.id === id);
+    const temPaginaPropria = id in sectionLabels;
+    setActiveSection(temPaginaPropria ? id : item?.items?.[0]?.sectionId ?? id);
     setPendingAnchor(null);
     setMobileSidebarOpen(false);
     // Scroll main area back to top when switching sections
@@ -883,24 +902,36 @@ function AppShell() {
   };
 
   // Click on a sub-item: switch to its parent section then scroll to anchor
-  const handleSubItemClick = (sectionId: string, anchorId: string) => {
+  const handleSubItemClick = (secaoPedida: string, ancoraPedida: string) => {
+    const { pagina: sectionId, ancora } = destinoAtual(secaoPedida, ancoraPedida);
+    const anchorId = ancora ?? ancoraPedida;
     setMobileSidebarOpen(false);
+    // Subitem que é uma página inteira (o id é o da própria página): abre do topo, sem âncora.
+    if (anchorId === sectionId) {
+      setActiveSection(sectionId);
+      setPendingAnchor(null);
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
     if (activeSection !== sectionId) {
       // Section needs to switch first; scroll happens via useEffect
       setActiveSection(sectionId);
       setPendingAnchor(anchorId);
     } else {
-      // Already on the right section — scroll immediately
-      const el = document.getElementById(anchorId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Already on the right section: the page may need to show the part first (Header global), so the scroll
+      // also goes through the pending anchor.
+      setPendingAnchor(anchorId);
     }
   };
 
-  const navigateTo = (id: string, anchor?: string) => {
-    const owner = navGroups.find(g => g.items.some(i => i.id === id));
-    const target = owner?.items.find(i => i.id === id);
+  const navigateTo = (idPedido: string, ancoraPedida?: string) => {
+    const { pagina: id, ancora: anchor } = destinoAtual(idPedido, ancoraPedida);
+    // A página pode ser um item do menu ou um subitem que é página inteira (Header global, Hero…).
+    const ehPaginaDoSubitem = (i: NavItem) => !!i.items?.some(s => s.id === id && s.sectionId === id);
+    const owner = navGroups.find(g => g.items.some(i => i.id === id || ehPaginaDoSubitem(i)));
+    const target = owner?.items.find(i => i.id === id) ?? owner?.items.find(ehPaginaDoSubitem);
     setOpenGroups(owner && owner.items.length > 1 ? { [owner.group]: true } : {});
-    setSidebarExpanded(target?.items ? { [id]: true } : {});
+    setSidebarExpanded(target?.items ? { [target.id]: true } : {});
     setActiveSection(id);
     setPendingAnchor(anchor ?? null);
     setMobileSidebarOpen(false);
@@ -949,6 +980,8 @@ function AppShell() {
       ? <DevelopShowcase onNavigate={navigateTo} />
       : activeSection === "overview"
         ? <HomeShowcase onNavigate={navigateTo} />
+      : activeSection === "header-global"
+        ? <HeaderGlobalShowcase ancora={pendingAnchor} />
         : sectionComponents[activeSection];
   const currentLabel = tl(sectionLabels[activeSection]);
 
@@ -1121,7 +1154,7 @@ function AppShell() {
                 const groupActive = group.items.some(i => i.id === activeSection || i.items?.some(s => s.sectionId === activeSection));
                 const renderItem = (item: NavItem, label: string, nested: boolean) => {
                   const Icon = item.icon;
-                  const isActive = activeSection === item.id;
+                  const isActive = activeSection === item.id || !!item.items?.some(s => s.id === s.sectionId && s.sectionId === activeSection && s.id !== item.id);
                   const isExpanded = sidebarExpanded[item.id];
                   return (
                     <div key={item.id}>
@@ -1148,7 +1181,7 @@ function AppShell() {
                           {item.items.map(sub => {
                             const isSubActive =
                               activeSection === sub.sectionId &&
-                              (pendingAnchor === sub.id || (!pendingAnchor && sub.id === item.id));
+                              (pendingAnchor === sub.id || (!pendingAnchor && (sub.id === item.id || sub.id === sub.sectionId)));
                             return (
                               <button
                                 key={sub.id}

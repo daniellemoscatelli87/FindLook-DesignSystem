@@ -106,9 +106,9 @@ function DemoLonga() {
 function DemoInformacional() {
   const { t } = useI18n();
   const bairros = [
-    { nome: "Hauer", regional: "Boqueirão", lojas: 410, conferir: 11 },
-    { nome: "Boqueirão", regional: "Boqueirão", lojas: 262, conferir: 4 },
-    { nome: "Xaxim", regional: "Boqueirão", lojas: 138, conferir: 0 },
+    { nome: "Centro", regional: "Sul", lojas: 410, conferir: 11 },
+    { nome: "Vila Nova", regional: "Sul", lojas: 262, conferir: 4 },
+    { nome: "Bela Vista", regional: "Sul", lojas: 138, conferir: 0 },
   ];
   return (
     <ShowcaseCard>
@@ -409,10 +409,10 @@ export function TooltipsDocs() {
         api={`import { TooltipInformacional } from "@/app/components/ui/tooltip-informacional";
 
 <TooltipInformacional
-  gatilho={<Button variant="secondary" size="sm">Hauer</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
-  rotulo="Bairro selecionado" titulo="Hauer" descricao="Regional Boqueirão"
+  gatilho={<Button variant="secondary" size="sm">Centro</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
+  rotulo="Bairro selecionado" titulo="Centro" descricao="Regional Sul"
   numeros={[{ valor: "410", rotulo: "lojas no bairro" }, { valor: "+11", rotulo: "para conferir", destaque: true }]}
-  acoes={<Button asChild><Link href="/admin/mapeamento/lojas/?bairro=Hauer">Ver lojas do Hauer</Link></Button>}
+  acoes={<Button asChild><Link href="/lojas/?bairro=Centro">Ver lojas do Centro</Link></Button>}
 />`}
         faca={[
           t("Point the arrow at the chosen element (gatilho, or ancora for an SVG area of a map).", "Aponte a seta para o elemento escolhido (gatilho, ou ancora para uma área em SVG de um mapa)."),
@@ -584,7 +584,7 @@ export function TooltipsDocs() {
         <SectionBlock
           id="mensagem-abaixo"
           titulo={t("Message below (validation)", "Mensagem abaixo (validação)")}
-          quando={t("Required fields and invalid data. The button stays active; when the person taps it, each field with a problem shows its message below, the screen goes to the first one and screen readers hear how many to check. The model is the required field of the Dani Moscatelli site survey.", "Campos obrigatórios e dados inválidos. O botão fica ativo; quando a pessoa toca, cada campo com problema mostra a mensagem embaixo, a tela vai até o primeiro e o leitor de tela ouve quantos conferir. O modelo é o campo obrigatório da pesquisa do site Dani Moscatelli.")}
+          quando={t("Required fields and invalid data. The button stays active; when the person taps it, each field with a problem shows its message below, the screen goes to the first one and screen readers hear how many to check. The model is the required field of a survey.", "Campos obrigatórios e dados inválidos. O botão fica ativo; quando a pessoa toca, cada campo com problema mostra a mensagem embaixo, a tela vai até o primeiro e o leitor de tela ouve quantos conferir. O modelo é o campo obrigatório de uma pesquisa.")}
           arquivo="src/app/components/ui/campo.tsx · src/app/components/ui/input.tsx"
           nomes={["Campo", "MensagemDeErro", "irAoPrimeiroErro", "AnuncioDeErros"]}
           api={`const [tentou, setTentou] = useState(false);
