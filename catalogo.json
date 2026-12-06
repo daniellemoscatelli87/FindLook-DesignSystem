@@ -457,13 +457,13 @@
     {
       "arquivo": "src/app/components/ui/alerta-com-acao.tsx",
       "nome": "alerta-com-acao",
-      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado;",
+      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 41,
+          "linha": 40,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -471,7 +471,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 85,
+          "linha": 84,
           "descricao": "",
           "props": [
             "tom",
@@ -491,7 +491,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 202,
+          "linha": 201,
           "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso).",
           "props": [
             "tom",
@@ -503,7 +503,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 230,
+          "linha": 229,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
           "props": [
             "asChild",

@@ -14,8 +14,7 @@ import { cn } from "./utils";
  * uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta).
  * Regras:
  *  - as ações ficam sempre embaixo do texto, nunca ao lado;
- *  - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom
- *    (decisão da dona do produto, 01/12/2026: "Faça o botão preenchido no mesmo tom do fundo do ícone de alerta");
+ *  - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;
  *  - dentro do card só o título muda de tamanho (15 px); todo o resto tem 14 px; título e descrição na cor de texto do
  *    tom (--info-text, --success-text, --warning-text, --error-text); o título e as palavras em <strong> em negrito, a
  *    descrição em peso regular, como no Alert;
