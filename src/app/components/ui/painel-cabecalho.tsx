@@ -33,7 +33,7 @@ import {
  *  3. título (Heading tamanho "page", h1): o nome da página, curto (até cerca de 40 caracteres, de 1 a 4 palavras, o
  *     mesmo nome do menu); frases maiores vão para a descrição. Quebra de linha natural, nunca reticências; o trecho
  *     entre ** ** fica na cor da marca. Com trilha, usa a largura toda (as ações ficam na linha de cima); sem trilha, a
- *     linha de cima não aparece e as ações sobem para a altura do título, à direita (no temático, ficam logo abaixo do
+ *     linha de cima não aparece e as ações sobem para a linha do pré-título, à direita (no temático, ficam logo abaixo do
  *     texto, porque a direita é da ilustração);
  *  4. descrição: texto secundário, várias linhas, no máximo cerca de 65 caracteres por linha;
  *  5. abas da página (AbasDaPagina): só as sublinhadas, alinhadas à esquerda, na largura toda, com a linha divisória.
@@ -366,7 +366,7 @@ function CabecalhoDaPagina({
   // Com a barra no pé da tela, as ações nunca descem (a linha não quebra): sem espaço nem para 1 nível, o desenho
   // compacto. Sem a barra (forma antiga ou barraNoCelular={false}), as ações descem como último recurso.
   const linhaQuebra = !naBarra;
-  // Sem trilha, a linha de cima não aparece no computador: as ações sobem para a altura do título (padrão) ou ficam
+  // Sem trilha, a linha de cima não aparece no computador: as ações sobem para a linha do pré-título (padrão) ou ficam
   // logo abaixo do texto (temático, porque a direita é da ilustração). No desenho compacto, nada muda.
   const acoesAoLado = !temTrilha && temAcoes;
   const acoesJuntoDoTexto = (lugar: "titulo" | "texto") => (
@@ -375,7 +375,7 @@ function CabecalhoDaPagina({
       data-lugar={lugar}
       className={cn(
         "flex items-center gap-2",
-        // Na altura do título só quando o cabeçalho tem pelo menos 768 px; mais estreito, o título ficaria espremido, e as
+        // Ao lado do texto só quando o cabeçalho tem pelo menos 768 px; mais estreito, o título ficaria espremido, e as
         // ações vão para logo abaixo do texto.
         lugar === "titulo"
           ? "mt-6 flex-wrap justify-start @3xl:mt-0 @3xl:ml-8 @3xl:shrink-0 @3xl:flex-nowrap @3xl:justify-end"
@@ -440,14 +440,15 @@ function CabecalhoDaPagina({
       {corpoDoCabecalho}
     </>
   );
-  // Padrão sem trilha: as ações à direita, na altura do título (o pré-título fica acima, na largura do texto). Com o
+  // Padrão sem trilha: as ações à direita, centralizadas na linha do pré-título (os 6 px acima compensam o botão, mais
+  // alto que a linha; sem pré-título, alinhadas ao título). Com o
   // cabeçalho abaixo de 768 px de largura, logo abaixo do texto.
   const textoComAcoes = (
     <div data-slot="texto-com-acoes" className="@container">
       <div className="grid grid-cols-1 items-start @3xl:grid-cols-[minmax(0,1fr)_auto]">
         {preDoCabecalho && <div className="min-w-0 @3xl:col-start-1 @3xl:row-start-1">{preDoCabecalho}</div>}
         <div className={cn("min-w-0 @3xl:col-start-1", preDoCabecalho ? "@3xl:row-start-2" : "@3xl:row-start-1")}>{corpoDoCabecalho}</div>
-        <div className={cn("@3xl:col-start-2", preDoCabecalho ? "@3xl:row-start-2" : "@3xl:row-start-1")}>{acoesJuntoDoTexto("titulo")}</div>
+        <div data-slot="lugar-das-acoes" className={cn("@3xl:col-start-2 @3xl:row-start-1", preDoCabecalho && "@3xl:row-span-2 @3xl:-mt-1.5")}>{acoesJuntoDoTexto("titulo")}</div>
       </div>
     </div>
   );
