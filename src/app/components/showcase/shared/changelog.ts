@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho: botões alinhados ao pré-título"),
+    desc: pt("No padrão, os botões ficam sempre à direita, alinhados ao pré-título, com ou sem trilha. Todo cabeçalho tem pré-título, título e descrição."),
+    detalhes: pt("Pedido da dona do produto (06/12/2026): os botões ficam sempre alinhados ao pré-título, e não à trilha; todo cabeçalho tem pré-título, título e descrição. CabecalhoDaPagina, variação padrão: a trilha fica sozinha na linha de cima (encolhe de 3 para 2 e 1 nível, e no último caso o nome corta com reticências) e as ações ficam à direita do pré-título (abaixo de 768 px de largura do cabeçalho, logo abaixo do texto); no padrão, a largura não leva mais ao desenho compacto (só a tela abaixo de 1280 px). O temático não muda (a pedido dela): com trilha, as ações na linha da trilha; sem trilha, logo abaixo do texto. Documentação do cabeçalho (ajuste à largura em 4 passos, tabelas, faça e não faça) e exemplos dos templates com pré-título e descrição."),
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho sem trilha e título curto"),
     desc: pt("Sem trilha, os botões sobem para a linha do pré-título (no temático, ficam logo abaixo do texto). O título da página é curto, até cerca de 40 caracteres."),
     detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026): sem trilha, a linha de cima ficava só com os botões e deixava um espaço vazio; os botões ficam alinhados ao pré-título. CabecalhoDaPagina, no desenho do computador: sem trilha e com ações, a linha de cima não aparece; no padrão, as ações ficam à direita, centralizadas na linha do pré-título (sem pré-título, alinhadas ao título), e logo abaixo do texto quando o cabeçalho tem menos de 768 px de largura; no temático, logo abaixo do texto, alinhadas à esquerda. No desenho compacto nada muda (barra no pé, ou a linha de cima quando barraNoCelular={false}). Regra nova: o título da página é o nome dela, até cerca de 40 caracteres (de 1 a 4 palavras), o mesmo do menu; frases maiores vão na descrição. Exemplos: \"Aberta pelo menu\" no Padrão e \"Aberto pelo menu\" no Temático."),

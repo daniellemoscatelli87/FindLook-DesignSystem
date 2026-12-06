@@ -480,7 +480,7 @@ function PaginaProdutos() {
     <>
       <CabecalhoDaPagina
 
-        titulo="Produtos"
+        preTitulo="Catálogo" titulo="Produtos"
         descricao="Cadastre, edite e acompanhe as peças da sua loja. Peças pendentes não aparecem na vitrine até serem revisadas."
         acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus /> }}
         acaoSecundaria={{ rotulo: "Importar planilha", icone: <FileSpreadsheet />, onClick: () => ir("importar") }}
@@ -517,7 +517,7 @@ function PaginaImportar() {
   };
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos", onClick: () => ir("produtos") }, { rotulo: "Importar produtos" }]} textos={{ trilha: "Trilha (template Importar produtos)" }} titulo="Importar produtos" descricao="Envie uma planilha para cadastrar ou atualizar várias peças de uma vez. Mostramos uma prévia antes de gravar." />
+      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos", onClick: () => ir("produtos") }, { rotulo: "Importar produtos" }]} textos={{ trilha: "Trilha (template Importar produtos)" }} preTitulo="Catálogo" titulo="Importar produtos" descricao="Envie uma planilha para cadastrar ou atualizar várias peças de uma vez. Mostramos uma prévia antes de gravar." />
       <CardDoPainel icone={<FileSpreadsheet />} titulo="Planilha de produtos" descricao="CSV ou Excel (.xlsx), até 20 MB.">
         <UploadDropzone size="lg" multiple={false} accept={[".csv", ".xlsx"]} maxSize={20 * 1024 * 1024} title="Solte sua planilha aqui" description="CSV ou Excel (.xlsx), até 20 MB." onFiles={adicionar} onError={setErro} error={erro} />
         <UploadList className="mt-4" items={itens} onRemove={id => setItens(v => v.filter(i => i.id !== id))} />
@@ -530,7 +530,7 @@ function PaginaBuscas() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
+      <CabecalhoDaPagina preTitulo="Desempenho" titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
       <GradeDeCards className="gap-3 @lg:grid-cols-3">
         <CardIndicador icone={<ScanSearch />} valor={8} rotulo="Buscas compatíveis" explicacao="Buscas feitas por pessoas da sua região que combinam com peças da sua loja." />
         <CardIndicador icone={<Eye />} valor={1284} rotulo="Visualizações" variacao={18.6} comparacao="vs. 30 dias" />
@@ -556,7 +556,7 @@ function PaginaInteligencia() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
+      <CabecalhoDaPagina preTitulo="Desempenho" titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
       <CardDoPainel icone={<LineChart />} titulo="Desempenho da descoberta" descricao="Ligue e desligue as séries para comparar.">
         <GraficoDeDesempenho dados={dadosDesempenho} chaveX="dia" series={seriesGrafico} altura={260} />
       </CardDoPainel>
@@ -583,7 +583,7 @@ function PaginaEmBreve({ titulo }: { titulo: string }) {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina titulo={titulo} />
+      <CabecalhoDaPagina preTitulo="Em construção" titulo={titulo} descricao="Página de exemplo, ainda sem conteúdo." />
       <div className="flex flex-col items-center rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
         <span aria-hidden className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]"><Construction className="h-6 w-6" /></span>
         <p className="font-[family-name:var(--font-display)] text-subtitle font-bold text-foreground">Esta página ainda não tem template no DS</p>

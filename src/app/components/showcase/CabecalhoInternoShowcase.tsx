@@ -46,9 +46,9 @@ function ExemploPadrao({ completo = true }: { completo?: boolean }) {
         modo="computador"
         barraNoCelular={false}
         trilha={x.trilha}
-        preTitulo={completo ? t("Catálogo", "Catálogo") : undefined}
+        preTitulo={t("Catálogo", "Catálogo")}
         titulo={t("Itens do **catálogo**", "Itens do **catálogo**")}
-        descricao={completo ? t("Todos os itens cadastrados, com preço e estoque.", "Todos os itens cadastrados, com preço e estoque.") : undefined}
+        descricao={t("Todos os itens cadastrados, com preço e estoque.", "Todos os itens cadastrados, com preço e estoque.")}
         acaoPrincipal={{ rotulo: t("Novo item", "Novo item"), icone: <Plus aria-hidden /> }}
         maisAcoes={completo ? [
           { rotulo: t("Exportar lista", "Exportar lista"), icone: <Download aria-hidden />, onSelect: () => {} },
@@ -107,7 +107,7 @@ export function CabecalhoInternoShowcase() {
           "visao-geral": (
             <>
               <TextoDaParte>
-                <p>{t("O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha e as ações da página; no meio, pré-título, título, frase de apoio e descrição; embaixo, as abas da página.", "O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha e as ações da página; no meio, pré-título, título, frase de apoio e descrição; embaixo, as abas da página.")}</p>
+                <p>{t("O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha (só quando a página fica dentro de outra); no meio, pré-título, título, frase de apoio e descrição, sempre com pré-título, título e descrição; embaixo, as abas da página. No padrão, as ações ficam à direita, alinhadas ao pré-título; no temático, na linha da trilha ou, sem trilha, logo abaixo do texto.", "O cabeçalho interno abre cada tela da área logada, logo abaixo do header global e ao lado do menu lateral. Fica no fundo da página, fora de qualquer card, e tem três níveis: em cima, a trilha (só quando a página fica dentro de outra); no meio, pré-título, título, frase de apoio e descrição, sempre com pré-título, título e descrição; embaixo, as abas da página. No padrão, as ações ficam à direita, alinhadas ao pré-título; no temático, na linha da trilha ou, sem trilha, logo abaixo do texto.")}</p>
                 <p>{t("Um componente só, o CabecalhoDaPagina, com a mesma hierarquia tipográfica nas duas variações: a Temática só acrescenta uma ilustração à direita, sobre um degradê da marca.", "Um componente só, o CabecalhoDaPagina, com a mesma hierarquia tipográfica nas duas variações: a Temática só acrescenta uma ilustração à direita, sobre um degradê da marca.")} <Mono>ui/painel-cabecalho.tsx</Mono></p>
               </TextoDaParte>
               <div className="grid grid-cols-1 gap-6">
@@ -238,7 +238,7 @@ export function CabecalhoInternoShowcase() {
               t("Título: Heading tamanho \"page\" (--text-h2, --text-h1 a partir de 640 px), o mesmo nas duas variações.", "Título: Heading tamanho \"page\" (--text-h2, --text-h1 a partir de 640 px), o mesmo nas duas variações."),
               t("Pré-título --text-body (--text-body-lg a partir de 640 px) em --primary-text; frase de apoio --text-subtitle; descrição --text-body em --muted-foreground.", "Pré-título --text-body (--text-body-lg a partir de 640 px) em --primary-text; frase de apoio --text-subtitle; descrição --text-body em --muted-foreground."),
               t("Espaços: 24 px da primeira linha até o título; 12 px do título à descrição; 24 px até as abas.", "Espaços: 24 px da primeira linha até o título; 12 px do título à descrição; 24 px até as abas."),
-              t("Trilha a pelo menos 60 px das ações.", "Trilha a pelo menos 60 px das ações."),
+              t("Padrão: ações alinhadas ao pré-título. Temático: trilha a pelo menos 60 px das ações.", "Padrão: ações alinhadas ao pré-título. Temático: trilha a pelo menos 60 px das ações."),
               t("Degradê do Temático com --primary-muted; entrada subindo 8 px com --duration-slow, desligada com movimento reduzido.", "Degradê do Temático com --primary-muted; entrada subindo 8 px com --duration-slow, desligada com movimento reduzido."),
             ]} />
           ),
