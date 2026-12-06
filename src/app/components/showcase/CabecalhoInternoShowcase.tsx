@@ -205,6 +205,7 @@ export function CabecalhoInternoShowcase() {
                 t("Temático, pela largura do cabeçalho: abaixo de 576 px, a ilustração vai para cima do texto, centralizada e 20% menor.", "Temático, pela largura do cabeçalho: abaixo de 576 px, a ilustração vai para cima do texto, centralizada e 20% menor."),
                 t("Temático, de 576 a 767 px: a ilustração à direita, com até 40% da largura.", "Temático, de 576 a 767 px: a ilustração à direita, com até 40% da largura."),
                 t("Temático, a partir de 768 px: a ilustração no tamanho dela.", "Temático, a partir de 768 px: a ilustração no tamanho dela."),
+                t("Temático: o título fica na mesma distância da trilha que no Padrão; o texto e a ilustração começam na mesma altura.", "Temático: o título fica na mesma distância da trilha que no Padrão; o texto e a ilustração começam na mesma altura."),
               ]} />
             </div>
           ),

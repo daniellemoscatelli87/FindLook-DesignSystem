@@ -43,6 +43,7 @@ import {
  *    direita, sobre um degradê da marca (fundo "suave", "pagina" ou "nenhum"). A trilha, as ações e as abas não mudam.
  *    Pela largura do cabeçalho: abaixo de 576 px, a ilustração fica centralizada acima do texto, 20% menor; de 576 a
  *    767 px, à direita, até 40% da largura; a partir de 768 px, no tamanho dela.
+ *    O título fica na mesma distância da trilha que no padrão, e o texto e a ilustração começam na mesma altura.
  *
  * Ações (no máximo dois botões): acaoPrincipal (botão cheio, na ponta direita), acaoSecundaria (botão secundário, à
  * esquerda da principal) e maisAcoes (o BotaoMaisAcoes do DS, ui/mais-acoes.tsx, que abre a janela de ações no
@@ -443,10 +444,10 @@ function CabecalhoDaPagina({
         // Variação temática: o texto à esquerda e a ilustração à direita, sobre o degradê da marca. A largura que conta é
         // a do cabeçalho (consulta de contêiner), não a da tela.
         <div data-slot="cabecalho-tematico" data-fundo={fundoEfetivo} className="@container">
-          <div className={cn("relative rounded-xl py-2 @3xl:py-3", fundoEfetivo === "suave" && "isolate overflow-hidden")}>
-            {/* Degradê suave da marca, à direita, atrás da ilustração. */}
-            {fundoEfetivo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}
-            <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-6 @3xl:gap-8">
+          <div className={cn("relative rounded-xl pb-2 @3xl:pb-3", fundoEfetivo === "suave" && "isolate")}>
+            {/* Degradê suave da marca, à direita, atrás da ilustração; o canto arredondado fica só no degradê, para não cortar o texto. */}
+            {fundoEfetivo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full rounded-xl bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}
+            <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-6 @3xl:gap-8">
               <div className="min-w-0 max-w-2xl">{textoDoCabecalho}</div>
               {/* Celular: centralizada e 20% menor. Tablet: à direita, até 40% da largura. Computador: no tamanho dela. */}
               <div data-slot="lugar-da-ilustracao" className="flex justify-center @xl:max-w-[40%] @xl:shrink-0 @3xl:max-w-none">
