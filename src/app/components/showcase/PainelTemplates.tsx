@@ -371,7 +371,7 @@ function PaginaInicio() {
   return (
     <>
       <div className="grid gap-4 @6xl:grid-cols-[minmax(0,1fr)_22rem] @6xl:items-start">
-        <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Início" }]}
+        <CabecalhoDaPagina
           preTitulo="Olá, Ana! 👋"
           titulo="Sua loja em destaque na **plataforma**"
           descricao="Acompanhe o desempenho, gerencie seus produtos e veja como suas peças estão sendo descobertas por pessoas da sua região."
@@ -381,7 +381,7 @@ function PaginaInicio() {
             { rotulo: "Cadastrar com fotos", icone: <ImagePlus />, onSelect: () => ir("produtos") },
             { rotulo: "Ver minha loja", icone: <ExternalLink />, href: "#" },
           ]}
-          textos={{ trilha: "Trilha (template Início)", acoesDaPagina: "Ações da página (template Painel)" }}
+          textos={{ acoesDaPagina: "Ações da página (template Painel)" }}
         />
         {banner && <BannerPromocional titulo="Destaque sua coleção" texto="Deixe sua vitrine ainda mais atrativa com fotos de alta qualidade." acao="Ver dicas de foto" imagem={<IconeModa nome="cabide" size={44} />} onFechar={() => setBanner(false)} />}
       </div>
@@ -479,13 +479,13 @@ function PaginaProdutos() {
   return (
     <>
       <CabecalhoDaPagina
-        trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Produtos" }]}
+
         titulo="Produtos"
         descricao="Cadastre, edite e acompanhe as peças da sua loja. Peças pendentes não aparecem na vitrine até serem revisadas."
         acaoPrincipal={{ rotulo: "Cadastrar produto", icone: <Plus /> }}
         acaoSecundaria={{ rotulo: "Importar planilha", icone: <FileSpreadsheet />, onClick: () => ir("importar") }}
         maisAcoes={[{ rotulo: "Cadastrar com fotos", icone: <ImagePlus /> }]}
-        textos={{ acoesDaPagina: "Ações da página (template Produtos)", trilha: "Trilha (template Produtos)" }}
+        textos={{ acoesDaPagina: "Ações da página (template Produtos)" }}
       />
       <GradeDeCards className="grid-cols-2 gap-3 @min-[44rem]:grid-cols-4">
         <CardIndicador icone={<Shirt />} valor={128} rotulo="Publicados" variacao={12} />
@@ -530,7 +530,7 @@ function PaginaBuscas() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Buscas e interesse" }]} textos={{ trilha: "Trilha (template Buscas e interesse)" }} titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
+      <CabecalhoDaPagina titulo="Buscas e interesse" descricao="O que as pessoas da sua região estão procurando e como isso combina com as peças da sua loja." />
       <GradeDeCards className="gap-3 @lg:grid-cols-3">
         <CardIndicador icone={<ScanSearch />} valor={8} rotulo="Buscas compatíveis" explicacao="Buscas feitas por pessoas da sua região que combinam com peças da sua loja." />
         <CardIndicador icone={<Eye />} valor={1284} rotulo="Visualizações" variacao={18.6} comparacao="vs. 30 dias" />
@@ -556,7 +556,7 @@ function PaginaInteligencia() {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: "Inteligência de vendas" }]} textos={{ trilha: "Trilha (template Inteligência de vendas)" }} titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
+      <CabecalhoDaPagina titulo="Inteligência de vendas" descricao="O que os dados da plataforma mostram sobre a sua loja. São indícios para decidir, não garantias de venda." />
       <CardDoPainel icone={<LineChart />} titulo="Desempenho da descoberta" descricao="Ligue e desligue as séries para comparar.">
         <GraficoDeDesempenho dados={dadosDesempenho} chaveX="dia" series={seriesGrafico} altura={260} />
       </CardDoPainel>
@@ -583,7 +583,7 @@ function PaginaEmBreve({ titulo }: { titulo: string }) {
   const ir = useNavegar();
   return (
     <>
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => ir("inicio") }, { rotulo: titulo }]} textos={{ trilha: "Trilha (página em breve)" }} titulo={titulo} />
+      <CabecalhoDaPagina titulo={titulo} />
       <div className="flex flex-col items-center rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
         <span aria-hidden className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]"><Construction className="h-6 w-6" /></span>
         <p className="font-[family-name:var(--font-display)] text-subtitle font-bold text-foreground">Esta página ainda não tem template no DS</p>

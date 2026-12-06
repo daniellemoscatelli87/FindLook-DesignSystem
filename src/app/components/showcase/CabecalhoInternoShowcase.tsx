@@ -65,18 +65,16 @@ function ExemploPadrao({ completo = true }: { completo?: boolean }) {
   );
 }
 
-function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; idDoTitulo?: string }) {
+function ExemploTematico({ fundo = "suave", comAcoes = true, semTrilha = false, idDoTitulo }: { fundo?: "suave" | "pagina" | "nenhum"; comAcoes?: boolean; semTrilha?: boolean; idDoTitulo?: string }) {
   const { t } = useI18n();
   const x = useTextos();
   const [aba, setAba] = useState("visao");
   return (
-    <div className="relative isolate overflow-hidden bg-background p-4 sm:p-6" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href^='#']")) e.preventDefault(); }}>
+    <div data-destino-da-barra className="relative isolate overflow-hidden bg-background p-4 pb-28 sm:p-6 [transform:translateZ(0)]" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href^='#']")) e.preventDefault(); }}>
       <CabecalhoDaPagina
         nivel={3}
-        modo="computador"
-        barraNoCelular={false}
         idDoTitulo={idDoTitulo}
-        trilha={x.trilhaPrograma}
+        trilha={semTrilha ? undefined : x.trilhaPrograma}
         preTitulo={t("Reconhecimento", "Reconhecimento")}
         titulo={t("Programa **Destaque**", "Programa **Destaque**")}
         subtitulo={<>{t("Seu desempenho, de ", "Seu desempenho, de ")}<strong>{t("forma simples e clara", "forma simples e clara")}</strong>.</>}
@@ -180,6 +178,7 @@ export function CabecalhoInternoShowcase() {
                 <MolduraDoExemplo rotulo={t("Fundo suave: degradê atrás da ilustração", "Fundo suave: degradê atrás da ilustração")}><ExemploTematico fundo="suave" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("Fundo página: o degradê se espalha pela largura e desce por trás dos primeiros cards", "Fundo página: o degradê se espalha pela largura e desce por trás dos primeiros cards")}><ExemploTematico fundo="pagina" comAcoes={false} /></MolduraDoExemplo>
                 <MolduraDoExemplo rotulo={t("Sem fundo", "Sem fundo")}><ExemploTematico fundo="nenhum" comAcoes={false} /></MolduraDoExemplo>
+                <MolduraDoExemplo rotulo={t("Aberto pelo menu: sem trilha, o botão fica logo abaixo do texto (no computador)", "Aberto pelo menu: sem trilha, o botão fica logo abaixo do texto (no computador)")}><ExemploTematico semTrilha /></MolduraDoExemplo>
               </div>
             </div>
           ),
@@ -205,6 +204,7 @@ export function CabecalhoInternoShowcase() {
                 t("Temático, pela largura do cabeçalho: abaixo de 576 px, a ilustração vai para cima do texto, centralizada e 20% menor.", "Temático, pela largura do cabeçalho: abaixo de 576 px, a ilustração vai para cima do texto, centralizada e 20% menor."),
                 t("Temático, de 576 a 767 px: a ilustração à direita, com até 40% da largura.", "Temático, de 576 a 767 px: a ilustração à direita, com até 40% da largura."),
                 t("Temático, a partir de 768 px: a ilustração no tamanho dela.", "Temático, a partir de 768 px: a ilustração no tamanho dela."),
+                t("Temático: o título fica na mesma distância da trilha que no Padrão; o texto e a ilustração começam na mesma altura.", "Temático: o título fica na mesma distância da trilha que no Padrão; o texto e a ilustração começam na mesma altura."),
               ]} />
             </div>
           ),

@@ -25,6 +25,30 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho sem trilha e título curto"),
+    desc: pt("Sem trilha, os botões sobem para a linha do pré-título (no temático, ficam logo abaixo do texto). O título da página é curto, até cerca de 40 caracteres."),
+    detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026): sem trilha, a linha de cima ficava só com os botões e deixava um espaço vazio; os botões ficam alinhados ao pré-título. CabecalhoDaPagina, no desenho do computador: sem trilha e com ações, a linha de cima não aparece; no padrão, as ações ficam à direita, centralizadas na linha do pré-título (sem pré-título, alinhadas ao título), e logo abaixo do texto quando o cabeçalho tem menos de 768 px de largura; no temático, logo abaixo do texto, alinhadas à esquerda. No desenho compacto nada muda (barra no pé, ou a linha de cima quando barraNoCelular={false}). Regra nova: o título da página é o nome dela, até cerca de 40 caracteres (de 1 a 4 palavras), o mesmo do menu; frases maiores vão na descrição. Exemplos: \"Aberta pelo menu\" no Padrão e \"Aberto pelo menu\" no Temático."),
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Trilha: só quando há caminho, sem repetir o título"),
+    desc: pt("A trilha só aparece em páginas abertas a partir de outra e mostra só as páginas acima. No celular, seta e página de cima, em letra menor."),
+    detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026): numa página aberta direto pelo menu a trilha não faz sentido, e repetir o título é redundante; a letra do \"voltar\" no celular estava grande. Trilha (ui/breadcrumb.tsx): o último item continua sendo a página atual, mas não aparece (só dá o nome à tela); sem página acima, a trilha não aparece; todos os itens à vista têm link; o \"voltar\" mostra a seta e o nome da página de cima num link só, em texto pequeno (14 px, peso médio), no lugar do nome da página atual em 18 px negrito. CabecalhoDaPagina: sem trilha e sem ações, a linha de cima não aparece. Documentação: as regras de quando mostrar ficam na página da Trilha; o Cabeçalho da página aponta para ela. Templates e exemplos de páginas abertas pelo menu (Início, Produtos, Configurações, Equipe, Notificações, Planos e assinatura, Ajuda e suporte) ficam sem trilha. Muda os cabeçalhos dos produtos: as páginas do menu deixam de passar a trilha."),
+    page: "overlays", anchor: "breadcrumb",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho interno, Temático: degradê até a trilha"),
+    desc: pt("No fundo suave, o degradê da marca sobe até a linha da trilha e das ações, com um respiro para nada encostar na borda colorida."),
+    detalhes: pt("Pedido e aprovação da dona do produto (06/12/2026). CabecalhoDaPagina, fundo \"suave\": o degradê cobre a linha da trilha e das ações, o texto e a ilustração (as abas ficam fora) e passa 16 px (24 px a partir de 640 px) além do topo e das laterais, a margem da página, para a trilha e os botões não encostarem na borda colorida. O exemplo temático da documentação passa a seguir a largura como uma tela de verdade: no celular, \"voltar\" no topo e a ação na barra fixa do pé."),
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: { en: "Cabeçalho interno, Temático: mesmo espaço do Padrão", pt: "Cabeçalho interno, Temático: mesmo espaço do Padrão" },
+    desc: { en: "Na variação Temática, o título fica na mesma distância da trilha que no Padrão, e o texto e a ilustração começam na mesma altura.", pt: "Na variação Temática, o título fica na mesma distância da trilha que no Padrão, e o texto e a ilustração começam na mesma altura." },
+    detalhes: { en: "Pedido da dona do produto (06/12/2026): o espaço entre a trilha e o título/descrição do cabeçalho temático estava grande demais. CabecalhoDaPagina, Temático: sem o respiro de cima na caixa da ilustração (o de baixo continua) e texto e ilustração alinhados pelo topo a partir de 576 px de largura do cabeçalho. Antes, o título começava cerca de 46 px abaixo da trilha, contra 24 px no Padrão. Sem o respiro de cima, o canto arredondado da caixa cortava o começo do texto: o canto e o recorte ficam só no degradê.", pt: "Pedido da dona do produto (06/12/2026): o espaço entre a trilha e o título/descrição do cabeçalho temático estava grande demais. CabecalhoDaPagina, Temático: sem o respiro de cima na caixa da ilustração (o de baixo continua) e texto e ilustração alinhados pelo topo a partir de 576 px de largura do cabeçalho. Antes, o título começava cerca de 46 px abaixo da trilha, contra 24 px no Padrão. Sem o respiro de cima, o canto arredondado da caixa cortava o começo do texto: o canto e o recorte ficam só no degradê." },
+    page: "cabecalho-interno", anchor: "cabecalho-interno-variacoes",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Planos de exemplo fictícios"),
     desc: pt("Os exemplos de planos, preços e condições usam nomes e valores fictícios: Inicial, Profissional e Completo."),
     detalhes: pt("Card \"Design system genérico\", resposta p2 da dona do produto (05/12/2026: o DS não deve revelar a regra de negócio do produto antes do lançamento; a temática fica). Planos de exemplo (shared/planos.ts): Inicial R$ 49, Profissional R$ 99 e Completo R$ 199, com \"Recurso de exemplo 1 a 10\". CardDePlano e assinatura nos exemplos: Plano Profissional, R$ 99. A frase de cancelamento saiu dos exemplos e do texto padrão do FormularioApresentarLoja (o padrão agora é nenhuma frase; o produto passa as dele)."),
