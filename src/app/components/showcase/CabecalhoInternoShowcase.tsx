@@ -70,11 +70,9 @@ function ExemploTematico({ fundo = "suave", comAcoes = true, idDoTitulo }: { fun
   const x = useTextos();
   const [aba, setAba] = useState("visao");
   return (
-    <div className="relative isolate overflow-hidden bg-background p-4 sm:p-6" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href^='#']")) e.preventDefault(); }}>
+    <div data-destino-da-barra className="relative isolate overflow-hidden bg-background p-4 pb-28 sm:p-6 [transform:translateZ(0)]" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href^='#']")) e.preventDefault(); }}>
       <CabecalhoDaPagina
         nivel={3}
-        modo="computador"
-        barraNoCelular={false}
         idDoTitulo={idDoTitulo}
         trilha={x.trilhaPrograma}
         preTitulo={t("Reconhecimento", "Reconhecimento")}

@@ -412,6 +412,34 @@ function CabecalhoDaPagina({
     </>
   );
 
+  const comDegrade = tematico && fundoEfetivo === "suave";
+  const topoDoCabecalho = (
+    <>
+      {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
+      {temTrilha && <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />}
+
+      {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
+      {linhaComputador}
+      {copiaDaMedida}
+
+      {tematico ? (
+        // Variação temática: o texto à esquerda e a ilustração à direita, sobre o degradê da marca. A largura que conta é
+        // a do cabeçalho (consulta de contêiner), não a da tela.
+        <div data-slot="cabecalho-tematico" data-fundo={fundoEfetivo} className="@container">
+          <div className="relative pb-2 @3xl:pb-3">
+            <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-6 @3xl:gap-8">
+              <div className="min-w-0 max-w-2xl">{textoDoCabecalho}</div>
+              {/* Celular: centralizada e 20% menor. Tablet: à direita, até 40% da largura. Computador: no tamanho dela. */}
+              <div data-slot="lugar-da-ilustracao" className="flex justify-center @xl:max-w-[40%] @xl:shrink-0 @3xl:max-w-none">
+                <div className="flex max-w-[80%] justify-center [zoom:0.8] [&>*]:max-w-full [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full @xl:max-w-full @xl:[zoom:1]">{ilustracao}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : textoDoCabecalho}
+    </>
+  );
+
   return (
     <header
       ref={raiz}
@@ -433,30 +461,14 @@ function CabecalhoDaPagina({
           }}
         />
       )}
-      {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
-      {temTrilha && <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />}
-
-      {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
-      {linhaComputador}
-      {copiaDaMedida}
-
-      {tematico ? (
-        // Variação temática: o texto à esquerda e a ilustração à direita, sobre o degradê da marca. A largura que conta é
-        // a do cabeçalho (consulta de contêiner), não a da tela.
-        <div data-slot="cabecalho-tematico" data-fundo={fundoEfetivo} className="@container">
-          <div className={cn("relative rounded-xl pb-2 @3xl:pb-3", fundoEfetivo === "suave" && "isolate")}>
-            {/* Degradê suave da marca, à direita, atrás da ilustração; o canto arredondado fica só no degradê, para não cortar o texto. */}
-            {fundoEfetivo === "suave" && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full rounded-xl bg-[radial-gradient(ellipse_at_82%_40%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] @3xl:w-3/4" />}
-            <div className="flex flex-col-reverse gap-4 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-6 @3xl:gap-8">
-              <div className="min-w-0 max-w-2xl">{textoDoCabecalho}</div>
-              {/* Celular: centralizada e 20% menor. Tablet: à direita, até 40% da largura. Computador: no tamanho dela. */}
-              <div data-slot="lugar-da-ilustracao" className="flex justify-center @xl:max-w-[40%] @xl:shrink-0 @3xl:max-w-none">
-                <div className="flex max-w-[80%] justify-center [zoom:0.8] [&>*]:max-w-full [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full @xl:max-w-full @xl:[zoom:1]">{ilustracao}</div>
-              </div>
-            </div>
-          </div>
+      {comDegrade ? (
+        // Fundo "suave": o degradê da marca sobe até a linha da trilha e das ações e passa um pouco além delas (o
+        // mesmo respiro da margem da página), para a trilha e os botões não encostarem na borda colorida.
+        <div data-slot="area-do-degrade" className="@container relative isolate">
+          <span aria-hidden data-slot="degrade-suave" className="pointer-events-none absolute -inset-x-4 -top-4 bottom-0 -z-10 rounded-xl bg-[radial-gradient(ellipse_at_82%_45%,var(--pink-100)_0%,var(--primary-muted)_32%,transparent_68%)] sm:-inset-x-6 sm:-top-6 @3xl:left-1/4" />
+          {topoDoCabecalho}
         </div>
-      ) : textoDoCabecalho}
+      ) : topoDoCabecalho}
 
       {abas && <div data-slot="abas-da-pagina-lugar" className="mt-6">{abas}</div>}
 
