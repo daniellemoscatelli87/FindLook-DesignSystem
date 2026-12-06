@@ -80,7 +80,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### alerta-com-acao
 
 - **Arquivo:** [src/app/components/ui/alerta-com-acao.tsx](src/app/components/ui/alerta-com-acao.tsx)
-- **Quando usar:** Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado;
+- **Quando usar:** Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;
 - **Componentes:**
   - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `itens`, `rotulosDosItens`, `className`, `children`)
   - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso).
