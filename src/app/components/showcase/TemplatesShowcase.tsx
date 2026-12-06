@@ -180,6 +180,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Configurações da loja"
           descricao="Essas informações aparecem na vitrine da sua loja."
           abas={
@@ -503,6 +504,7 @@ function TeamTemplate() {
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Equipe da loja"
           descricao={`${pessoas.length} pessoas com acesso ao painel do Ateliê Aurora.`}
           // Um botão principal por área visível: com o convite aberto, o principal é "Enviar convite" (no card do
@@ -745,6 +747,7 @@ function InboxTemplate() {
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 @xl:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha conta"
           titulo="Notificações"
           descricao={unread > 0 ? `${unread} ${unread === 1 ? "aviso não lido" : "avisos não lidos"} sobre a sua vitrine.` : "Tudo em dia. Nenhum aviso não lido."}
           acaoSecundaria={{ rotulo: "Marcar todas como lidas", icone: <CheckCheck />, desabilitada: unread === 0, onClick: () => setItems(prev => prev.map(n => ({ ...n, lida: true }))) }}
@@ -918,6 +921,7 @@ function PricingTemplate({ mostrarParaQuem = true }: { mostrarParaQuem?: boolean
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo={t("Plans & Pricing", "Planos e assinatura")}
           descricao={t("Choose the plan that fits your store. Change whenever you need.", "Escolha o plano que combina com a sua loja. Troque quando precisar.")}
         />
@@ -1019,6 +1023,7 @@ function ContactTemplate() {
       <div className={`space-y-5 ${embutido ? "" : "bg-muted p-4 sm:p-6"}`}>
         <CabecalhoDaPagina
           nivel={2}
+          preTitulo="Minha loja"
           titulo="Ajuda e suporte"
           descricao="Ajuda para lojas parceiras: cadastro de peças, planilhas, fotos, equipe, plano e pagamento."
         />

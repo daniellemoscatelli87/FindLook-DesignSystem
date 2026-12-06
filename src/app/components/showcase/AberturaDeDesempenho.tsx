@@ -180,6 +180,7 @@ import { IlustracaoEstrela } from "@/components/ui/ilustracao-estrela";
 // Em telas novas: o CabecalhoDaPagina com ilustracao (CabecalhoComIlustracao é o nome antigo, com as mesmas props).
 <CabecalhoDaPagina
   trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Programa Destaque" }]}  // a última é a página atual
+  preTitulo="Reconhecimento"                                                           // sempre, na cor da marca
   titulo="Programa **Destaque**"                                                       // destaque em um trecho só
   subtitulo={<>Seu desempenho, de <strong>forma simples.</strong></>}                 // uma frase de apoio
   descricao="Acompanhe sua nota e saiba como evoluir."                                 // uma ou duas frases

@@ -244,6 +244,7 @@ function ExemploOpcaoA() {
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
       <CabecalhoDaPagina
         nivel={3}
+        preTitulo="Minha conta"
         titulo="Configurações"
         descricao="Essas informações aparecem no seu perfil público."
         abas={<AbasDaPagina idBase="exemplo-opcao-a" rotulo="Seções das configurações (exemplo)" valor={aba} onChange={setAba} abas={[{ valor: "perfil", rotulo: "Perfil" }, { valor: "notificacoes", rotulo: "Notificações" }, { valor: "conta", rotulo: "Conta e privacidade" }]} />}

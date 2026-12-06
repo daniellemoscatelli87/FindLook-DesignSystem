@@ -98,30 +98,31 @@ function useEstagioDoCabecalho(raiz: React.RefObject<HTMLElement | null>) {
       const topo = el.querySelector<HTMLElement>("[data-slot=cabecalho-da-pagina-topo]");
       if (!cab || !topo) return;
       const niveis = topo.dataset.niveis;
-      setTexto(
-        cab.dataset.compacto !== undefined
-          ? t("No room even for 1 level: \"back\" and the actions in the bar at the foot, the whole width.", "Sem espaço nem para 1 nível: \"voltar\" e as ações na barra do pé, na largura toda.")
-          : niveis === "1"
-            ? t("The trail shows 1 level; the earlier ones are in the \"…\".", "A trilha mostra 1 nível; os anteriores estão no \"…\".")
-            : niveis === "2"
-              ? t("The trail shows 2 levels.", "A trilha mostra 2 níveis.")
-              : topo.dataset.maisSoIcone !== undefined
-                ? t("\"More actions\" became the three dots; the trail still shows 3 levels.", "\"Mais ações\" virou os três pontinhos; a trilha ainda mostra 3 níveis.")
-                : t("Everything whole: trail with 3 levels and both buttons.", "Tudo inteiro: trilha com 3 níveis e os dois botões."),
-      );
+      const trilha = niveis === "1"
+        ? t("the trail shows 1 level (the earlier ones are in the \"…\")", "a trilha mostra 1 nível (os anteriores estão no \"…\")")
+        : niveis === "2"
+          ? t("the trail shows 2 levels", "a trilha mostra 2 níveis")
+          : t("the trail shows 3 levels", "a trilha mostra 3 níveis");
+      const acoes = cab.clientWidth < 768
+        ? t("the actions go right below the text", "as ações vão para logo abaixo do texto")
+        : t("the actions sit on the right, aligned with the pre-title", "as ações ficam à direita, alinhadas ao pré-título");
+      const frase = `${trilha}; ${acoes}.`;
+      setTexto(frase.charAt(0).toUpperCase() + frase.slice(1));
     };
     ler();
     const mo = new MutationObserver(ler);
-    mo.observe(el, { attributes: true, subtree: true, attributeFilter: ["data-niveis", "data-mais-so-icone", "data-compacto"] });
-    return () => mo.disconnect();
+    mo.observe(el, { attributes: true, subtree: true, attributeFilter: ["data-niveis", "style"] });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(ler);
+    const cab = el.querySelector<HTMLElement>("[data-slot=cabecalho-da-pagina]");
+    if (ro && cab) ro.observe(cab);
+    return () => { mo.disconnect(); ro?.disconnect(); };
   }, [raiz, t]);
   return texto;
 }
 
 /**
  * Moldura de largura ajustável (demonstração): no computador, o controle estreita a área do cabeçalho, para ver a ordem
- * em que a linha de cima se ajusta (três pontinhos, trilha com 3, 2 e 1 nível e, por fim, o desenho compacto, com a
- * barra no pé da moldura). "Ver encolher" faz o caminho sozinho, de ponta a ponta; com "menos movimento", em degraus.
+ * em que ele se ajusta (trilha com 3, 2 e 1 nível e, abaixo de 768 px, as ações logo abaixo do texto). "Ver encolher" faz o caminho sozinho, de ponta a ponta; com "menos movimento", em degraus.
  * A legenda diz em que ponto o cabeçalho está. Abaixo de 1280 px de tela o cabeçalho já é compacto, e o controle some.
  */
 function MolduraAjustavel({ children }: { children: React.ReactNode }) {
@@ -362,10 +363,10 @@ function TelaDeExemplo({ marca, modo, idBase, altura, nome, aparelho, className 
 }
 
 /** Larguras dos passos do ajuste (px), por marca: cada uma fica dentro da faixa em que aquele passo vale. */
-const LARGURAS_DOS_PASSOS: Record<"fl" | "dm-pt" | "dm-en", [number, number, number, number, number]> = {
-  fl: [1000, 820, 700, 560, 420],
-  "dm-pt": [1000, 860, 720, 540, 400],
-  "dm-en": [1000, 800, 680, 520, 400],
+const LARGURAS_DOS_PASSOS: Record<"fl" | "dm-pt" | "dm-en", [number, number, number, number]> = {
+  fl: [1000, 700, 480, 400],
+  "dm-pt": [1000, 700, 580, 480],
+  "dm-en": [1000, 700, 500, 420],
 };
 
 /**
@@ -380,11 +381,10 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
   // Os passos do ajuste, cada um numa largura que o provoca (medidas com os textos de cada marca).
   const lg = LARGURAS_DOS_PASSOS[marca === "fl" ? "fl" : lang === "en" ? "dm-en" : "dm-pt"];
   const larguras = [
-    { largura: lg[0], titulo: t("Room to spare: everything whole", "Espaço de sobra: tudo inteiro"), texto: t("The trail on the left with up to 3 levels, the actions on the right, at least 60 px apart.", "A trilha à esquerda com até 3 níveis, as ações à direita, a pelo menos 60 px uma da outra.") },
-    { largura: lg[1], titulo: t("\"More actions\" becomes the three dots", "\"Mais ações\" vira os três pontinhos"), texto: t("The same button and the same window, only smaller; the name shows on hover and to screen readers.", "O mesmo botão e a mesma janela, só menor; o nome aparece ao passar o mouse e para leitores de tela.") },
+    { largura: lg[0], titulo: t("Room to spare: everything whole", "Espaço de sobra: tudo inteiro"), texto: t("The trail alone on the top line, with up to 3 levels; the actions on the right, aligned with the pre-title.", "A trilha sozinha na linha de cima, com até 3 níveis; as ações à direita, alinhadas ao pré-título.") },
+    { largura: lg[1], titulo: t("Header under 768 px: the actions go below the text", "Cabeçalho abaixo de 768 px: as ações vão para baixo do texto"), texto: t("So the title is never squeezed. The trail stays whole.", "Para o título nunca ficar espremido. A trilha continua inteira.") },
     { largura: lg[2], titulo: t("The trail goes from 3 to 2 levels", "A trilha passa de 3 para 2 níveis"), texto: t("The earlier levels go into the \"…\" menu, in order.", "Os níveis anteriores vão para o menu do \"…\", na ordem.") },
-    { largura: lg[3], titulo: t("The trail shows only 1 level", "A trilha mostra só 1 nível"), texto: t("Only the current page stays in view, with the \"…\" before it.", "Só a página atual fica à vista, com o \"…\" antes dela.") },
-    { largura: lg[4], titulo: t("Not even 1 level fits: \"back\" and the bar at the foot", "Nem 1 nível cabe: \"voltar\" e a barra no pé"), texto: t("The compact layout, also on a computer screen: an arrow back to the page above and, at the foot, the same bar as on the phone, the whole width: the round \"More actions\" button on the left and the main action up to the right edge.", "O desenho compacto, também em tela de computador: seta de voltar para a página de cima e, no pé, a mesma barra do celular, na largura toda: o botão redondo de \"Mais ações\" à esquerda e a ação principal até a borda direita.") },
+    { largura: lg[3], titulo: t("The trail shows only 1 level", "A trilha mostra só 1 nível"), texto: t("Only the page right above stays in view, with the \"…\" before it. Below 1280 px of screen, the phone and tablet layout takes over (\"back\" and the bar at the foot).", "Só a página logo acima fica à vista, com o \"…\" antes dela. Abaixo de 1280 px de tela, vale o desenho do celular e do tablet (\"voltar\" e a barra no pé).") },
   ];
 
   return {
@@ -396,8 +396,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
           <h3 className="text-body font-semibold text-foreground">{t("How it adjusts to the width", "Como ele se ajusta à largura")}</h3>
           <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "The buttons never go down to the line below and never leave the screen. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap or click it to see it at its real size and, if it does not fit, drag sideways.",
-              "Os botões nunca descem para a linha de baixo nem saem da tela. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque ou clique nela para ver no tamanho de verdade e, se não couber, arraste para os lados.",
+              "The trail has the top line to itself and the buttons sit on the right, aligned with the pre-title. When space runs short, the header gives up room in this order. Each picture shows the header at the width written below it; tap or click it to see it at its real size and, if it does not fit, drag sideways.",
+              "A trilha tem a linha de cima só para ela e os botões ficam à direita, alinhados ao pré-título. Quando falta espaço, o cabeçalho cede lugar nesta ordem. Cada imagem mostra o cabeçalho na largura escrita embaixo dela; toque ou clique nela para ver no tamanho de verdade e, se não couber, arraste para os lados.",
             )}
           </p>
         </div>
@@ -408,7 +408,7 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
               <MiniaturaDeLargura largura={l.largura} passo={i + 1} titulo={l.titulo} rotulo={`${t("Width", "Largura")}: ${l.largura} px`}>
                 <div className="p-6">
                   <CabecalhoDaPagina
-                    modo="computador" nivel={4} trilha={x.trilhaLonga} titulo={x.tituloLongo}
+                    modo="computador" nivel={4} trilha={x.trilhaLonga} preTitulo={x.modulo} titulo={x.tituloLongo} descricao={x.descricao}
                     acaoPrincipal={x.principal} maisAcoes={x.mais}
                     textos={{ ...textos, acoesDaPagina: t(`Page actions (${l.largura} px)`, `Ações da página (${l.largura} px)`), trilha: t(`Trail (${l.largura} px)`, `Trilha (${l.largura} px)`) }}
                   />
@@ -419,14 +419,15 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         </ListaDePassos>
         <div className="pt-6">
           <Rotulo>{t("Try it: long trail and two actions", "Experimente: trilha longa e duas ações")}</Rotulo>
-          {/* Segue a largura (da janela ou do controle): a moldura recebe a barra do pé quando nem 1 nível cabe com as ações;
-              a altura acompanha o conteúdo, sem espaço vazio embaixo do título. */}
+          {/* Segue a largura (da janela ou do controle); a altura acompanha o conteúdo, sem espaço vazio embaixo do texto. */}
           <MolduraAjustavel>
             <div id="cabecalho-variacao-trilha-longa" className="p-5 sm:p-8">
             <CabecalhoDaPagina
               modo="auto" nivel={3}
               trilha={x.trilhaLonga}
+              preTitulo={x.modulo}
               titulo={x.tituloLongo}
+              descricao={x.descricao}
               acaoPrincipal={x.principal} maisAcoes={x.mais}
               textos={{ ...textos, acoesDaPagina: t("Page actions (long trail)", "Ações da página (trilha longa)"), trilha: t("Trail (long)", "Trilha (longa)") }}
             />
@@ -450,8 +451,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         <TelaDeExemplo marca={marca} modo="auto" idBase="cabecalho-exemplo" altura="h-[40rem]" nome={t("complete example", "exemplo completo")} className="cabecalho-exemplo-completo" />
         <p className="text-body-sm leading-relaxed text-muted-foreground">
           {t(
-            "From 1280 px of screen: the trail and the actions in the first line (when space is short, the trail shrinks down to 1 level). Below that (tablet and phone), or when not even 1 level fits next to the actions, the trail becomes \"back\", the tabs scroll sideways and the actions go to the floating bar at the foot of the screen.",
-            "A partir de 1280 px de tela: a trilha e as ações na primeira linha (sem espaço, a trilha encolhe até 1 nível). Abaixo disso (tablet e celular), ou quando nem 1 nível cabe ao lado das ações, a trilha vira \"voltar\", as abas rolam para o lado e as ações vão para a barra flutuante no pé da tela.",
+            "From 1280 px of screen: the trail alone on the first line (when space is short, it shrinks down to 1 level) and the actions on the right, aligned with the pre-title. Below that (tablet and phone), the trail becomes \"back\", the tabs scroll sideways and the actions go to the floating bar at the foot of the screen.",
+            "A partir de 1280 px de tela: a trilha sozinha na primeira linha (sem espaço, encolhe até 1 nível) e as ações à direita, alinhadas ao pré-título. Abaixo disso (tablet e celular), a trilha vira \"voltar\", as abas rolam para o lado e as ações vão para a barra flutuante no pé da tela.",
           )}
         </p>
       </div>
@@ -464,28 +465,28 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         <div className="space-y-2">
           <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "Each variation follows the width like a real screen: from 1280 px, the computer layout; below that, or when not even 1 trail level fits next to the actions, \"back\" and the bar at the foot of the example.",
-              "Cada variação segue a largura como uma tela de verdade: a partir de 1280 px, o desenho do computador; abaixo disso, ou quando nem 1 nível da trilha cabe ao lado das ações, \"voltar\" e a barra no pé do exemplo.",
+              "Every header has pre-title, title and description. Each variation follows the width like a real screen: from 1280 px, the computer layout; below that, \"back\" and the bar at the foot of the example.",
+              "Todo cabeçalho tem pré-título, título e descrição. Cada variação segue a largura como uma tela de verdade: a partir de 1280 px, o desenho do computador; abaixo disso, \"voltar\" e a barra no pé do exemplo.",
             )}
           </p>
         </div>
         <div>
-          <Rotulo>{t("The minimum: only the title (a page opened from the menu has no trail)", "O mínimo: só o título (página aberta pelo menu não tem trilha)")}</Rotulo>
+          <Rotulo>{t("Pre-title, title and description, no actions (a page opened from the menu has no trail)", "Pré-título, título e descrição, sem ações (página aberta pelo menu não tem trilha)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo">
-            <CabecalhoDaPagina nivel={3} titulo={x.titulo} textos={textos} />
+            <CabecalhoDaPagina nivel={3} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} textos={textos} />
           </FundoDaPagina>
         </div>
         <div>
-          <Rotulo>{t("Opened from the menu: no trail, so the action goes up to the pre-title line (on the computer)", "Aberta pelo menu: sem trilha, a ação sobe para a linha do pré-título (no computador)")}</Rotulo>
+          <Rotulo>{t("Opened from the menu: no trail; the action on the right, aligned with the pre-title (on the computer)", "Aberta pelo menu: sem trilha; a ação à direita, alinhada ao pré-título (no computador)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-uma-acao">
             <CabecalhoDaPagina nivel={3} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} textos={textos} />
           </FundoDaPagina>
         </div>
         <div>
-          <Rotulo>{t("Trail, two actions and \"More actions\" (the secondary goes into the menu)", "Trilha, duas ações e \"Mais ações\" (a secundária entra no menu)")}</Rotulo>
+          <Rotulo>{t("With trail: the trail alone on top; two actions and \"More actions\" aligned with the pre-title (the secondary goes into the menu)", "Com trilha: a trilha sozinha em cima; duas ações e \"Mais ações\" alinhadas ao pré-título (a secundária entra no menu)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-duas-acoes">
             <CabecalhoDaPagina
-              nivel={3} trilha={x.trilha} titulo={x.titulo} descricao={x.descricao}
+              nivel={3} trilha={x.trilha} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao}
               acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} maisAcoes={x.mais} textos={{ ...textos, trilha: t("Trail (two actions)", "Trilha (duas ações)") }}
             />
           </FundoDaPagina>
@@ -493,7 +494,7 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         <div>
           <Rotulo>{t("Secondary and main action, without menu", "Ação secundária e principal, sem menu")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-secundaria">
-            <CabecalhoDaPagina nivel={3} trilha={x.trilha} titulo={x.titulo} acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} textos={{ ...textos, trilha: t("Trail (secondary action)", "Trilha (ação secundária)") }} />
+            <CabecalhoDaPagina nivel={3} trilha={x.trilha} preTitulo={x.modulo} titulo={x.titulo} descricao={x.descricao} acaoPrincipal={x.principal} acaoSecundaria={x.secundaria} textos={{ ...textos, trilha: t("Trail (secondary action)", "Trilha (ação secundária)") }} />
           </FundoDaPagina>
         </div>
         <div>
@@ -517,8 +518,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         <h3 className="text-body font-semibold text-foreground">{t("Phone and tablet", "Celular e tablet")}</h3>
         <p className="max-w-[65ch] text-body-sm leading-relaxed text-muted-foreground">
           {t(
-            "The trail becomes \"back\" and the actions go to a bar at the foot of the screen, within reach of the thumb. On the phone, the bar takes the whole width: the round \"More actions\" button on the left and the main action growing to the right edge. On the tablet, both buttons on the right. On a computer screen, when the header gets too narrow, the bar is the phone one, the whole width.",
-            "A trilha vira \"voltar\" e as ações vão para uma barra no pé da tela, ao alcance do polegar. No celular, a barra ocupa a largura toda: o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita. No tablet, os dois botões à direita. Numa tela de computador, quando o cabeçalho fica estreito demais, a barra é a do celular, na largura toda.",
+            "The trail becomes \"back\" and the actions go to a bar at the foot of the screen, within reach of the thumb. On the phone, the bar takes the whole width: the round \"More actions\" button on the left and the main action growing to the right edge. On the tablet, both buttons on the right.",
+            "A trilha vira \"voltar\" e as ações vão para uma barra no pé da tela, ao alcance do polegar. No celular, a barra ocupa a largura toda: o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita. No tablet, os dois botões à direita.",
           )}
         </p>
         <div className="flex flex-wrap items-start gap-6">
@@ -554,14 +555,14 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
     tabelaDasPartes: (
       <>
       <DataTable
-        head={[t("Part", "Parte"), t("Computer (from 1280 px)", "Computador (a partir de 1280 px)"), t("Tablet and phone (or no room for 1 trail level)", "Tablet e celular (ou sem espaço para 1 nível da trilha)")]}
+        head={[t("Part", "Parte"), t("Computer (from 1280 px)", "Computador (a partir de 1280 px)"), t("Tablet and phone", "Tablet e celular")]}
         rows={[
-          [t("Trail and actions", "Trilha e ações"), t("Always on the same line, at least 60 px apart. When space runs short: \"More actions\" becomes the three dots, then the trail goes from 3 to 2 and to 1 level.", "Sempre na mesma linha, a pelo menos 60 px uma da outra. Quando falta espaço: \"Mais ações\" vira os três pontinhos e depois a trilha passa de 3 para 2 e para 1 nível."), t("When not even 1 level fits next to the actions: this layout, also on a computer screen (there, with the phone bar, the whole width).", "Quando nem 1 nível cabe ao lado das ações: este desenho, também em tela de computador (lá, com a barra do celular, na largura toda).")],
-          [t("Trail", "Trilha"), t("On the left of the first line, only when the page sits inside another one and the person reached it from there; it shows only the pages above (never the title again). A page opened straight from the menu has no trail; without trail and actions, the first line does not appear. The rules are on the Breadcrumb page.", "À esquerda da primeira linha, só quando a página fica dentro de outra e a pessoa chegou a ela a partir dessa outra; mostra só as páginas acima (nunca repete o título). Página aberta direto pelo menu não tem trilha; sem trilha e sem ações, a primeira linha não aparece. As regras estão na página da Trilha."), t("Arrow and name of the page above, in small text; without a page above, nothing.", "Seta e nome da página de cima, no texto pequeno; sem página de cima, nada.")],
-          [t("Pre-title", "Pré-título"), t("Greeting, module or category, in the brand colour, above the title.", "Saudação, módulo ou categoria, na cor da marca, acima do título."), t("The same.", "O mesmo.")],
-          [t("Title", "Título"), t("Page title token (h1): the page name, short (up to about 40 characters, 1 to 4 words, the same name as the menu). Wraps naturally, never cut. With a trail, the whole width; without a trail, the actions sit on the right, at the pre-title line, or at the title line when there is no pre-title (with the header under 768 px wide, and in the themed one, right below the text).", "Token de título da página (h1): o nome da página, curto (até cerca de 40 caracteres, de 1 a 4 palavras, o mesmo nome do menu). Quebra a linha natural, nunca é cortado. Com trilha, na largura toda; sem trilha, as ações ficam à direita, na linha do pré-título, ou na do título quando não há pré-título (com o cabeçalho abaixo de 768 px de largura, e no temático, logo abaixo do texto)."), t("The same, smaller on the phone.", "O mesmo, menor no celular.")],
-          [t("Description", "Descrição"), t("Secondary text, up to about 65 characters per line.", "Texto secundário, até cerca de 65 caracteres por linha."), t("The same.", "O mesmo.")],
-          [t("Actions", "Ações"), t("On the right of the first line: secondary (or \"More actions\") and the main one on the far right.", "À direita da primeira linha: secundária (ou \"Mais ações\") e a principal na ponta."), t("Floating bar at the foot of the screen. Tablet (768 to 1279 px): both buttons on the right. Phone (below 768 px) and a computer screen with the header too narrow: the bar takes the whole width, with the round \"More actions\" button on the left and the main action growing to the right edge.", "Barra flutuante no pé da tela. Tablet (768 a 1279 px): os dois botões à direita. Celular (abaixo de 768 px) e tela de computador com o cabeçalho estreito demais: a barra ocupa a largura toda, com o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita.")],
+          [t("Trail and actions", "Trilha e ações"), t("The trail alone on the first line; the actions on the right, aligned with the pre-title, with or without a trail. With the header under 768 px wide, the actions go right below the text; with even less space, the trail goes from 3 to 2 and to 1 level.", "A trilha sozinha na primeira linha; as ações à direita, alinhadas ao pré-título, com ou sem trilha. Com o cabeçalho abaixo de 768 px de largura, as ações vão para logo abaixo do texto; com menos espaço ainda, a trilha passa de 3 para 2 e para 1 nível."), t("\"Back\" on top and the actions in the bar at the foot of the screen.", "\"Voltar\" em cima e as ações na barra do pé da tela.")],
+          [t("Trail", "Trilha"), t("Alone on the first line, only when the page sits inside another one and the person reached it from there; it shows only the pages above (never the title again). A page opened straight from the menu has no trail, and the first line does not appear. The rules are on the Breadcrumb page.", "Sozinha na primeira linha, só quando a página fica dentro de outra e a pessoa chegou a ela a partir dessa outra; mostra só as páginas acima (nunca repete o título). Página aberta direto pelo menu não tem trilha, e a primeira linha não aparece. As regras estão na página da Trilha."), t("Arrow and name of the page above, in small text; without a page above, nothing.", "Seta e nome da página de cima, no texto pequeno; sem página de cima, nada.")],
+          [t("Pre-title", "Pré-título"), t("Always present: greeting, module or category, in the brand colour, above the title. The actions sit on its line, on the right.", "Sempre presente: saudação, módulo ou categoria, na cor da marca, acima do título. As ações ficam na linha dele, à direita."), t("The same.", "O mesmo.")],
+          [t("Title", "Título"), t("Page title token (h1): the page name, short (up to about 40 characters, 1 to 4 words, the same name as the menu). Wraps naturally, never cut. In the themed one without a trail, the actions sit right below the text.", "Token de título da página (h1): o nome da página, curto (até cerca de 40 caracteres, de 1 a 4 palavras, o mesmo nome do menu). Quebra a linha natural, nunca é cortado. No temático sem trilha, as ações ficam logo abaixo do texto."), t("The same, smaller on the phone.", "O mesmo, menor no celular.")],
+          [t("Description", "Descrição"), t("Always present: secondary text, up to about 65 characters per line.", "Sempre presente: texto secundário, até cerca de 65 caracteres por linha."), t("The same.", "O mesmo.")],
+          [t("Actions", "Ações"), t("On the right, aligned with the pre-title: secondary (or \"More actions\") and the main one on the far right.", "À direita, alinhadas ao pré-título: secundária (ou \"Mais ações\") e a principal na ponta."), t("Floating bar at the foot of the screen. Tablet (768 to 1279 px): both buttons on the right. Phone (below 768 px): the bar takes the whole width, with the round \"More actions\" button on the left and the main action growing to the right edge.", "Barra flutuante no pé da tela. Tablet (768 a 1279 px): os dois botões à direita. Celular (abaixo de 768 px): a barra ocupa a largura toda, com o botão redondo de \"Mais ações\" à esquerda e a ação principal crescendo até a borda direita.")],
           [t("Tabs", "Abas"), t("Underlined, the whole width, with the divider line.", "Sublinhadas, na largura toda, com a linha divisória."), t("They scroll sideways when they do not fit; the active tab stays in view.", "Rolam para o lado quando não cabem; a aba ativa fica sempre à vista.")],
         ]}
       />
@@ -576,7 +577,7 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
           [t("Only the main one", "Só a principal"), t("The filled button, on the right.", "O botão cheio, à direita.")],
           [t("Main + secondary", "Principal + secundária"), t("Secondary button on the left of the main one.", "Botão secundário à esquerda da principal.")],
           [t("Main + secondary + more", "Principal + secundária + outras"), t("\"More actions\" (with the secondary at the top of the list) and the main one: never more than two buttons.", "\"Mais ações\" (com a secundária no topo da lista) e a principal: nunca mais de dois botões.")],
-          [t("Little space next to the trail", "Pouco espaço ao lado da trilha"), t("The actions never go down; always 60 px between the trail and the buttons. In order: \"More actions\" becomes the three dots (same name and hint); the trail goes from 3 to 2 and to 1 level; if it still does not fit, the compact layout (\"back\" and the bar at the foot of the screen, the whole width, as on the phone), by the width left.", "As ações nunca descem; sempre 60 px entre a trilha e os botões. Na ordem: \"Mais ações\" vira os três pontinhos (mesmo nome e dica); a trilha passa de 3 para 2 e para 1 nível; se ainda não couber, o desenho compacto (\"voltar\" e a barra no pé da tela, na largura toda, como no celular), pela largura que sobra.")],
+          [t("Little space", "Pouco espaço"), t("The actions stay aligned with the pre-title while the header is 768 px wide or more; below that, they go right below the text, so the title is never squeezed. The trail shrinks on its own line (3 → 2 → 1 level).", "As ações ficam alinhadas ao pré-título enquanto o cabeçalho tem 768 px de largura ou mais; abaixo disso, vão para logo abaixo do texto, para o título nunca ficar espremido. A trilha encolhe na linha dela (3 → 2 → 1 nível).")],
           [t("\"More actions\" options", "Opções de \"Mais ações\""), t("They open in the window of the \"More actions\" button (Buttons › More actions).", "Abrem na janela do botão \"Mais ações\" (Botões › Mais ações).")],
           [t("Destructive (delete, erase)", "Destrutiva (excluir, apagar)"), t("In the window, last, after a line, in the error colour; confirmacao opens the confirmation before it runs.", "Na janela, por último, depois de uma linha, na cor de erro; confirmacao abre a confirmação antes de executar.")],
         ]}
@@ -605,7 +606,7 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
           [t("Back", "Voltar"), t("The back arrow is called \"Back to\" + the page above; the page name beside it is not repeated to screen readers.", "A seta de voltar se chama \"Voltar para\" + a página de cima; o nome da página ao lado não é repetido para leitores de tela.")],
           [t("Tabs", "Abas"), <>{t("Without href: role=\"tablist\", arrows, Home and End change the tab, and idBase links each tab to its panel. With href: links in a <nav>, with aria-current on the current one.", "Sem href: role=\"tablist\", setas, Home e End trocam de aba, e idBase liga cada aba ao seu painel. Com href: links numa <nav>, com aria-current na atual.")} <Mono>idBase</Mono></>],
           [t("Actions window", "Janela de ações"), t("The one of the \"More actions\" button, with the page name for screen readers (Buttons › More actions).", "A do botão \"Mais ações\", com o nome da página para leitores de tela (Botões › Mais ações).")],
-          [t("Order", "Ordem"), t("Reading and Tab order: trail, actions, title, description, tabs. In the floating bar, the round button comes before the main action.", "Ordem de leitura e do Tab: trilha, ações, título, descrição, abas. Na barra flutuante, o botão redondo vem antes da ação principal.")],
+          [t("Order", "Ordem"), t("Reading and Tab order: trail, pre-title, title, description, actions, tabs. In the floating bar, the round button comes before the main action.", "Ordem de leitura e do Tab: trilha, pré-título, título, descrição, ações, abas. Na barra flutuante, o botão redondo vem antes da ação principal.")],
           [t("Touch", "Toque"), t("Back arrow, tabs and the floating buttons with 44 px or more.", "Seta de voltar, abas e os botões flutuantes com 44 px ou mais.")],
           [t("Nothing hidden", "Nada escondido"), t("The floating bar respects the device safe area and adds space at the end of the scroll, so the end of the page is never under it.", "A barra flutuante respeita a área segura do aparelho e soma espaço no fim da rolagem, para o fim da página nunca ficar embaixo dela.")],
         ]}
@@ -616,9 +617,9 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
 
 <CabecalhoDaPagina
   trilha={[{ rotulo: "Painel", href: "/painel" }, { rotulo: "Itens do catálogo" }]}   // a última é a página atual (mostra o título)
-  preTitulo="Olá, Ana! 👋"                                                // opcional, na cor da marca
+  preTitulo="Olá, Ana! 👋"                                                // sempre, na cor da marca; as ações ficam na linha dele
   titulo="Itens do **catálogo**"                                          // o único obrigatório; ** ** = destaque
-  descricao="Todos os itens cadastrados no catálogo."
+  descricao="Todos os itens cadastrados no catálogo."                     // sempre
   acaoPrincipal={{ rotulo: "Cadastrar item", icone: <Plus />, href: "/painel/itens/novo" }}
   acaoSecundaria={{ rotulo: "Exportar lista", icone: <Download />, onClick: exportar }}
   maisAcoes={[
@@ -636,7 +637,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
     faca: [
         t("Pass the trail only when the page sits inside another one and the person reached it from there (an item, a card, a link); a page opened straight from the menu has no trail. The rules are on the Breadcrumb page.", "Passe a trilha só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra (um item, um card, um link); página aberta direto pelo menu não tem trilha. As regras estão na página da Trilha."),
         t("The last item of the trilha prop is the current page: it does not appear (the title is right below), it only names the screen. The trail shows the pages above it.", "O último item da prop trilha é a página atual: ele não aparece (o título está logo abaixo), só dá o nome à tela. A trilha mostra as páginas acima dela."),
-        t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
+        t("Every header has pre-title, title and description: the pre-title says the area or module, the title names the page and the description says what it is for and what to do there.", "Todo cabeçalho tem pré-título, título e descrição: o pré-título diz a área ou o módulo, o título dá o nome à página e a descrição diz para que ela serve e o que fazer nela."),
+        t("One main action per page, in the filled button, on the far right, aligned with the pre-title.", "Uma ação principal por página, no botão cheio, na ponta direita, alinhada ao pré-título."),
         t("Main action: the filled button in the brand colour, with icon and text (the icon is optional; the text never is).", "Ação principal: botão cheio na cor da marca, com ícone e texto (o ícone é opcional; o texto, nunca)."),
         t("Short title: the page name, up to about 40 characters (1 to 4 words), the same as in the menu, like \"Catalogue items\". Longer sentences and welcome messages go in the description.", "Título curto: o nome da página, até cerca de 40 caracteres (de 1 a 4 palavras), o mesmo do menu, como \"Itens do catálogo\". Frases maiores e mensagens de boas-vindas vão na descrição."),
         t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Catalogue **items**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Itens do **catálogo**\"; nunca o título inteiro."),
@@ -650,8 +652,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         t("A sentence as the title, like \"See here everything you have registered in your catalogue\": the title names the page; the sentence goes in the description.", "Uma frase como título, como \"Veja aqui tudo o que você cadastrou no seu catálogo\": o título dá o nome à página; a frase vai na descrição."),
         t("Buttons only to fill the space, or a \"More actions\" menu with nothing extra.", "Botões só para preencher o espaço, ou um menu \"Mais ações\" sem nada a mais."),
         t("Three or more buttons side by side in the header.", "Três ou mais botões lado a lado no cabeçalho."),
-        t("A trail touching the buttons: keep at least 60 px (the header does this by itself).", "Trilha encostada nos botões: mantenha pelo menos 60 px (o cabeçalho faz isso sozinho)."),
-        t("Pushing the actions to the line below: the trail is what shrinks (3 → 2 → 1 level), and then the phone layout, with the bar the whole width.", "Jogar as ações para a linha de baixo: quem encolhe é a trilha (3 → 2 → 1 nível) e, depois, vem o desenho do celular, com a barra na largura toda."),
+        t("Putting the actions on the trail line: they always sit on the pre-title line (in the themed one without a trail, right below the text).", "Pôr as ações na linha da trilha: elas ficam sempre na linha do pré-título (no temático sem trilha, logo abaixo do texto)."),
+        t("A header without pre-title or description.", "Cabeçalho sem pré-título ou sem descrição."),
         t("Cut the title with an ellipsis or shrink it to fit the actions.", "Cortar o título com reticências ou diminuí-lo para caber ao lado das ações."),
         t("Pill tabs or a header inside a card: the page tabs are always the underlined ones.", "Abas em pílula ou cabeçalho dentro de um card: as abas da página são sempre as sublinhadas."),
         t("Putting in the old acoes prop a segmented control, a filter or an information label: acoes is only for buttons, and in that old form they do not go to the bar at the foot of the screen. Use acaoPrincipal, acaoSecundaria and maisAcoes.", "Pôr na prop antiga acoes um controle segmentado, um filtro ou uma etiqueta de informação: acoes é só para botões, e nessa forma antiga eles não vão para a barra do pé da tela. Use acaoPrincipal, acaoSecundaria e maisAcoes."),
@@ -669,8 +671,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       id="cabecalho-pagina"
       titulo={t("Page header", "Cabeçalho da página")}
       quando={t(
-        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
-        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
+        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: every header has pre-title, title and description; the trail, the actions and the tabs, when there are none, leave no empty space. It sits on the page background, outside any card; the content comes below.",
+        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: todo cabeçalho tem pré-título, título e descrição; a trilha, as ações e as abas, quando não existem, saem sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
       nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}

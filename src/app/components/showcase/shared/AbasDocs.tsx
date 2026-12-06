@@ -70,6 +70,7 @@ function PaginaDeExemplo({ fundo }: { fundo: string }) {
             nivel={3}
             trilha={[{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Report (example)", "Relatório (exemplo)") }]}
             textos={{ trilha: t("Trail (tabs example)", "Trilha (exemplo de abas)"), voltarPara: t("Back to", "Voltar para") }}
+            preTitulo={t("Reports", "Relatórios")}
             titulo={t("Report (example)", "Relatório (exemplo)")}
             descricao={t("The page tabs sit on the background, right below the title: underlined.", "As abas da página ficam no fundo, logo abaixo do título: sublinhadas.")}
             abas={<AbasDaPagina idBase="abas-exemplo" rotulo={t("Report sections (example)", "Seções do relatório (exemplo)")} valor={secao} onChange={setSecao} abas={secoes} />}
