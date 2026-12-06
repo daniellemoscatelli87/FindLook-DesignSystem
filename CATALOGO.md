@@ -189,7 +189,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### breadcrumb
 
 - **Arquivo:** [src/app/components/ui/breadcrumb.tsx](src/app/components/ui/breadcrumb.tsx)
-- **Quando usar:** Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).
+- **Quando usar:** Trilha com as páginas acima da atual, só em páginas abertas a partir de outra (Trilha: nunca repete o título, itens longos do meio cortados, seta e página de cima abaixo de 1280 px).
 - **Componentes:**
   - `Breadcrumb`
   - `BreadcrumbList` (props: `className`)
@@ -198,7 +198,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `BreadcrumbPage` (props: `className`)
   - `BreadcrumbSeparator` (props: `children`, `className`)
   - `BreadcrumbEllipsis` (props: `className`)
-  - `Trilha` (props: `itens`, `modo`, `componenteDeLink`, `rotulo`, `maximo`, `textos`, `className`): Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current="page";
+  - `Trilha` (props: `itens`, `modo`, `componenteDeLink`, `rotulo`, `maximo`, `textos`, `className`): Trilha: o caminho até a página, montado com as peças do Breadcrumb. Regras: - aparece só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra (um item, um card, um link).
 - **Onde ver:** Sobreposições › Trilha de navegação (breadcrumb) (`overlays#breadcrumb`)
 
 ### busca-pecas

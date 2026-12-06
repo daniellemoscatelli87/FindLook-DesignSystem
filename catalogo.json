@@ -1329,7 +1329,7 @@
     {
       "arquivo": "src/app/components/ui/breadcrumb.tsx",
       "nome": "breadcrumb",
-      "quandoUsar": "Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).",
+      "quandoUsar": "Trilha com as páginas acima da atual, só em páginas abertas a partir de outra (Trilha: nunca repete o título, itens longos do meio cortados, seta e página de cima abaixo de 1280 px).",
       "fonteDescricao": "catálogo do site",
       "exports": [
         {
@@ -1405,8 +1405,8 @@
         {
           "nome": "Trilha",
           "tipo": "componente",
-          "linha": 164,
-          "descricao": "Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current=\"page\";",
+          "linha": 167,
+          "descricao": "Trilha: o caminho até a página, montado com as peças do Breadcrumb. Regras: - aparece só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra (um item, um card, um link).",
           "props": [
             "itens",
             "modo",
@@ -15159,7 +15159,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 227,
+          "linha": 226,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem encolhe é a trilha), pré-título, título, descrição e abas sublinhadas;",
           "props": [
             "titulo",
@@ -15189,7 +15189,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 538,
+          "linha": 537,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -15205,7 +15205,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 682,
+          "linha": 681,
           "descricao": "Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa).",
           "props": [],
           "reexportaDe": null
@@ -15213,7 +15213,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 689,
+          "linha": 688,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -15221,7 +15221,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 696,
+          "linha": 695,
           "descricao": "",
           "props": [
             "valor",
@@ -15234,7 +15234,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 725,
+          "linha": 724,
           "descricao": "",
           "props": [
             "rotulo",
@@ -15249,7 +15249,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 763,
+          "linha": 762,
           "descricao": "",
           "props": [
             "titulo",

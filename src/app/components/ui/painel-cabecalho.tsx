@@ -21,10 +21,9 @@ import {
  *
  * Partes, nesta ordem, no computador (a partir de 1280 px de tela):
  *  1. linha de navegação e ações: trilha (Trilha do DS) à esquerda e ações da página à direita, centralizadas na
- *     altura. A trilha aparece sempre: numa página de primeiro nível, a área (ou o início) e a página atual
- *     ("Painel › Peças"). O último nível tem sempre o mesmo nome do título da página: o componente usa o título
- *     (sem o destaque) no lugar do rótulo do último item. Sem a prop trilha, mostra só a página atual (o título),
- *     para a linha nunca ficar vazia. A trilha mostra no máximo 3 níveis (os anteriores ficam no "…", um menu) e fica a
+ *     altura. A trilha só aparece quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra;
+ *     página aberta direto pelo menu não tem trilha. Ela mostra só as páginas acima da atual (o título já diz qual é a
+ *     página). Sem trilha e sem ações, a linha não aparece. A trilha mostra no máximo 3 níveis (os anteriores ficam no "…", um menu) e fica a
  *     pelo menos 60 px dos botões. Trilha e ações dividem sempre a mesma linha: as ações nunca descem. Quando falta
  *     espaço, primeiro "Mais ações" vira só os três pontinhos (mesmo nome e a dica "Mais ações"); depois a trilha
  *     encolhe, de 3 para 2 e para 1 nível (os anteriores vão para o "…"); se nem 1 nível couber com as ações, o
@@ -52,8 +51,7 @@ import {
  * não aparece. A trilha é a Trilha do DS (ui/breadcrumb.tsx).
  *
  * Celular e tablet (abaixo de 1280 px de tela, ou, em qualquer tela, quando nem 1 nível da trilha cabe com as ações):
- * a trilha vira "voltar" (seta para a página de cima e o nome da página atual; numa página sem página de cima, só o
- * nome da página atual); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para
+ * a trilha vira "voltar" (seta e nome da página de cima; sem página de cima, nada); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para
  * uma barra flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No celular (tela
  * abaixo de 768 px) e numa tela de computador (a partir de 1280 px, quando o cabeçalho fica estreito demais), a barra
  * ocupa a largura toda: o botão redondo à esquerda e a pílula crescendo até a borda direita; no tablet (768 a 1279 px
@@ -126,9 +124,10 @@ type CabecalhoDaPaginaProps = {
   saudacao?: React.ReactNode;
   descricao?: React.ReactNode;
   /**
-   * Trilha: da página mais alta até a atual (a última é a página atual). Passe sempre: numa página de primeiro nível,
-   * a área (ou o início) e a página ("Painel › Peças"). O último nível mostra sempre o título da página (sem o
-   * destaque), igual ao nome da tela. Sem ela, a trilha mostra só o título. No celular e no tablet, vira "voltar".
+   * Trilha: da página mais alta até a atual (a última é a página atual, que não aparece: o título já está logo abaixo).
+   * Passe só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra; página aberta direto pelo
+   * menu não leva trilha. A trilha mostra as páginas acima da atual; no celular e no tablet, vira "voltar" (seta e nome
+   * da página de cima). Sem trilha e sem ações, a linha de cima não aparece.
    */
   trilha?: ItemDaTrilha[];
   acaoPrincipal?: AcaoDaPagina;
@@ -334,14 +333,14 @@ function CabecalhoDaPagina({
   };
 
   const so = (desenho: "computador" | "compacto") => (desenho === "computador" ? SO_COMPUTADOR[modoEfetivo] : SO_COMPACTO[modoEfetivo]);
-  // A trilha aparece sempre, e o último nível é a página atual com o mesmo nome do título (sem o destaque).
-  // Sem a prop, só a página atual.
+  // O último item da trilha é a página atual (com o nome do título, sem o destaque): ele não aparece, mas dá o nome à tela.
   // Com o título em elemento, o nome vem de nomeDaPagina ou do último item da trilha.
   const nomeDaPagina = nomeInformado ?? (typeof titulo === "string" ? titulo.replace(/\*\*/g, "") : trilha?.[trilha.length - 1]?.rotulo ?? "");
   const itensDaTrilha: ItemDaTrilha[] = trilha?.length
     ? [...trilha.slice(0, -1), { ...trilha[trilha.length - 1]!, rotulo: nomeDaPagina }]
     : nomeDaPagina ? [{ rotulo: nomeDaPagina }] : [];
-  const temTrilha = itensDaTrilha.length > 0;
+  // A trilha mostra só as páginas acima da atual: sem nenhuma, não há trilha.
+  const temTrilha = itensDaTrilha.length > 1;
   const tematico = !!ilustracao;
   const fundoEfetivo = fundo ?? (tematico ? "suave" : "nenhum");
   // "Mais ações": o BotaoMaisAcoes do DS (ui/mais-acoes.tsx), com a janela no estilo da busca.
@@ -394,8 +393,8 @@ function CabecalhoDaPagina({
   );
   const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
-    <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", !(temAcoes && !naBarra) && so("computador"))}>
-      {temTrilha && <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-page]]:block [&_[data-slot=breadcrumb-page]]:truncate")} />}
+    <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", !(temAcoes && !naBarra) && so("computador"), !temTrilha && !temAcoes && "hidden")}>
+      {temTrilha && <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=trilha-nome]]:block [&_[data-slot=trilha-nome]]:truncate")} />}
       {acoesComputador}
     </div>
   );
@@ -415,7 +414,7 @@ function CabecalhoDaPagina({
   const comDegrade = tematico && fundoEfetivo === "suave";
   const topoDoCabecalho = (
     <>
-      {/* Celular e tablet: voltar para a página de cima + nome da página atual (sem página de cima, só o nome). */}
+      {/* Celular e tablet: seta e nome da página de cima (sem página de cima, nada). */}
       {temTrilha && <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />}
 
       {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}

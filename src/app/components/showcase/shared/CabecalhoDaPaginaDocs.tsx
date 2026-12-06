@@ -470,9 +470,9 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
           </p>
         </div>
         <div>
-          <Rotulo>{t("The minimum: trail and title (first-level page: area and page)", "O mínimo: trilha e título (página de primeiro nível: área e página)")}</Rotulo>
+          <Rotulo>{t("The minimum: only the title (a page opened from the menu has no trail)", "O mínimo: só o título (página aberta pelo menu não tem trilha)")}</Rotulo>
           <FundoDaPagina id="cabecalho-variacao-titulo">
-            <CabecalhoDaPagina nivel={3} trilha={x.trilhaCurta} titulo={x.titulo} textos={{ ...textos, trilha: t("Trail (minimum)", "Trilha (mínimo)") }} />
+            <CabecalhoDaPagina nivel={3} titulo={x.titulo} textos={textos} />
           </FundoDaPagina>
         </div>
         <div>
@@ -557,7 +557,7 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
         head={[t("Part", "Parte"), t("Computer (from 1280 px)", "Computador (a partir de 1280 px)"), t("Tablet and phone (or no room for 1 trail level)", "Tablet e celular (ou sem espaço para 1 nível da trilha)")]}
         rows={[
           [t("Trail and actions", "Trilha e ações"), t("Always on the same line, at least 60 px apart. When space runs short: \"More actions\" becomes the three dots, then the trail goes from 3 to 2 and to 1 level.", "Sempre na mesma linha, a pelo menos 60 px uma da outra. Quando falta espaço: \"Mais ações\" vira os três pontinhos e depois a trilha passa de 3 para 2 e para 1 nível."), t("When not even 1 level fits next to the actions: this layout, also on a computer screen (there, with the phone bar, the whole width).", "Quando nem 1 nível cabe ao lado das ações: este desenho, também em tela de computador (lá, com a barra do celular, na largura toda).")],
-          [t("Trail", "Trilha"), t("Always on the left of the first line; the last item is the current page. On a first-level page, the area (or home) and the page; without the trilha prop, only the current page.", "Sempre à esquerda da primeira linha; o último item é a página atual. Numa página de primeiro nível, a área (ou o início) e a página; sem a prop trilha, só a página atual."), t("Back arrow to the page above and the name of the current page; on a page without a page above, only its name.", "Seta de voltar para a página de cima e o nome da página atual; numa página sem página de cima, só o nome dela.")],
+          [t("Trail", "Trilha"), t("On the left of the first line, only when the page sits inside another one and the person reached it from there; it shows only the pages above (never the title again). A page opened straight from the menu has no trail; without trail and actions, the first line does not appear. The rules are on the Breadcrumb page.", "À esquerda da primeira linha, só quando a página fica dentro de outra e a pessoa chegou a ela a partir dessa outra; mostra só as páginas acima (nunca repete o título). Página aberta direto pelo menu não tem trilha; sem trilha e sem ações, a primeira linha não aparece. As regras estão na página da Trilha."), t("Arrow and name of the page above, in small text; without a page above, nothing.", "Seta e nome da página de cima, no texto pequeno; sem página de cima, nada.")],
           [t("Pre-title", "Pré-título"), t("Greeting, module or category, in the brand colour, above the title.", "Saudação, módulo ou categoria, na cor da marca, acima do título."), t("The same.", "O mesmo.")],
           [t("Title", "Título"), t("Page title token (h1), the whole width, wraps naturally.", "Token de título da página (h1), na largura toda, quebra a linha natural."), t("The same, smaller on the phone.", "O mesmo, menor no celular.")],
           [t("Description", "Descrição"), t("Secondary text, up to about 65 characters per line.", "Texto secundário, até cerca de 65 caracteres por linha."), t("The same.", "O mesmo.")],
@@ -634,8 +634,8 @@ export function useSecoesDoCabecalhoDaPagina(marca: Marca) {
 // Abas que trocam de página (uma rota por aba): dê href a cada uma; viram links numa <nav>, com aria-current.
 <AbasDaPagina abas={[{ valor: "todos", rotulo: "Todos", href: "/itens" }, …]} valor="todas" componenteDeLink={Link} />`,
     faca: [
-        t("Always pass the trail: on a first-level page, the area (or home) and the page, like \"Panel › Items\". Leave out the other parts the page does not need.", "Passe sempre a trilha: numa página de primeiro nível, a área (ou o início) e a página, como \"Painel › Itens\". Deixe de fora as outras partes que a página não precisa."),
-        t("The last level of the trail always has the same name as the page title (\"Catalogue items\" in the trail when the title is \"Catalogue items\"). The header does this by itself: it shows the title, without the highlight, in the last level.", "O último nível da trilha tem sempre o mesmo nome do título da página (\"Itens do catálogo\" na trilha quando o título é \"Itens do catálogo\"). O cabeçalho faz isso sozinho: mostra o título, sem o destaque, no último nível."),
+        t("Pass the trail only when the page sits inside another one and the person reached it from there (an item, a card, a link); a page opened straight from the menu has no trail. The rules are on the Breadcrumb page.", "Passe a trilha só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra (um item, um card, um link); página aberta direto pelo menu não tem trilha. As regras estão na página da Trilha."),
+        t("The last item of the trilha prop is the current page: it does not appear (the title is right below), it only names the screen. The trail shows the pages above it.", "O último item da prop trilha é a página atual: ele não aparece (o título está logo abaixo), só dá o nome à tela. A trilha mostra as páginas acima dela."),
         t("One main action per page, in the filled button, on the far right.", "Uma ação principal por página, no botão cheio, na ponta direita."),
         t("Main action: the filled button in the brand colour, with icon and text (the icon is optional; the text never is).", "Ação principal: botão cheio na cor da marca, com ícone e texto (o ícone é opcional; o texto, nunca)."),
         t("Title: one part can be highlighted in the brand colour, with ** ** around it, as in \"Catalogue **items**\"; never the whole title.", "Título: um trecho pode ficar em destaque na cor da marca, com ** ** em volta, como em \"Itens do **catálogo**\"; nunca o título inteiro."),
@@ -667,8 +667,8 @@ export function SecaoCabecalhoDaPagina({ marca }: { marca: Marca }) {
       id="cabecalho-pagina"
       titulo={t("Page header", "Cabeçalho da página")}
       quando={t(
-        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required and the trail always appears; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
-        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório e a trilha aparece sempre; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
+        "The opening of every screen of an administrative panel: where the person is, what the page is for and the main action. One component, the same in both design systems: only the title is required; every other part that is missing leaves no empty space. It sits on the page background, outside any card; the content comes below.",
+        "A abertura de toda tela de um painel administrativo: onde a pessoa está, para que serve a página e a ação principal. Um componente só, igual nos dois design systems: só o título é obrigatório; cada outra parte que falta sai sem deixar espaço vazio. Fica no fundo da página, fora de qualquer card; o conteúdo vem embaixo.",
       )}
       arquivo="src/app/components/ui/painel-cabecalho.tsx"
       nomes={["CabecalhoDaPagina", "AbasDaPagina", "Trilha", "BotaoMaisAcoes", "Button", "Heading"]}

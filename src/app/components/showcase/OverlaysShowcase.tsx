@@ -242,7 +242,7 @@ function ExemploOpcaoA() {
   return (
     <div className="space-y-3">
     <div className="@container space-y-5 rounded-lg border border-border bg-muted p-4 sm:p-6">
-      <CabecalhoDaPagina trilha={[{ rotulo: "Painel", onClick: () => {} }, { rotulo: "Configurações" }]} textos={{ trilha: "Trilha (exemplo de página com abas)" }}
+      <CabecalhoDaPagina
         nivel={3}
         titulo="Configurações"
         descricao="Essas informações aparecem no seu perfil público."
