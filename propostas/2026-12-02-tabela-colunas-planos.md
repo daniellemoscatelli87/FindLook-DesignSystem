@@ -32,6 +32,8 @@ Card tm-extra-6 "Tabela padrão: título da coluna com preço ou selo". Hoje, a 
 - **Celular (largura de lista):** a comparação continua lado a lado e o card não rola para o lado. As opções ficam em colunas iguais (8 px entre elas); nomes e preços alinhados pela grade (subgrid); cada recurso numa linha inteira e, embaixo, a marca de cada opção na sua coluna; a faixa rosa da coluna em destaque vai da barra ao botão; os botões Escolher no fim, nas mesmas colunas. Até 4 opções.
 - Sem seleção, ações da linha nem linhas que abrem (é uma tabela de leitura com escolha no fim).
 
+- **Check e traço:** ficam numa caixa da altura de uma linha de texto, com o conteúdo centralizado, para o centro do ícone coincidir com o centro do nome do recurso na mesma linha (no computador e no celular).
+
 ## Acessibilidade
 Tabela de verdade: o nome é o `th scope="col"`; selo e preço ficam no cabeçalho (`thead`), lidos ao percorrer os títulos. No celular, a lista das opções diz selo, nome e preço; cada recurso é um item com a marca de cada opção num `dl` (o nome da opção como `dt`, escondido na tela e lido pelos leitores). Estrela decorativa; o selo diz o texto. Contraste: texto `--primary-text` sobre o rosa ≥ 4,5:1. Botões com o nome do plano no rótulo.
 

@@ -403,8 +403,8 @@ function planosDeExemplo(t: T): { nome: string; preco: string; selo?: string }[]
 
 function Inclui({ sim, t }: { sim: boolean; t: T }) {
   return sim
-    ? <span className="inline-flex"><Check aria-hidden className="size-4 text-primary-text" strokeWidth={2.5} /><span className="sr-only">{t("Incluído", "Incluído")}</span></span>
-    : <span className="inline-flex"><Minus aria-hidden className="size-4 text-muted-foreground" /><span className="sr-only">{t("Não incluído", "Não incluído")}</span></span>;
+    ? <span className="inline-flex h-lh items-center align-top"><Check aria-hidden className="size-4 text-primary-text" strokeWidth={2.5} /><span className="sr-only">{t("Incluído", "Incluído")}</span></span>
+    : <span className="inline-flex h-lh items-center align-top"><Minus aria-hidden className="size-4 text-muted-foreground" /><span className="sr-only">{t("Não incluído", "Não incluído")}</span></span>;
 }
 
 /** Os modelos que partem da tabela mestre: a mesma peça, com partes ligadas ou desligadas. */
