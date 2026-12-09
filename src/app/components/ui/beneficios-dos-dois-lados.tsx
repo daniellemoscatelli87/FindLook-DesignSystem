@@ -16,7 +16,7 @@ import { cn } from "./utils";
  *   fica colorido) e, embaixo, o título e a lista do lado escolhido. As opções são rádios de verdade: Tab entra no
  *   grupo e as setas trocam o lado.
  * - Com espaço (contêiner a partir de 40rem; 56rem com três lados): sem alternador, os lados em colunas no mesmo card,
- *   separados por uma linha; cada coluna com o ícone informativo (colorido na base cinza clara: o bloco só informa),
+ *   separados por uma linha; cada coluna com o ícone informativo (colorido na base cinza: o bloco só informa),
  *   a etiqueta em maiúsculas, o título e a lista. Etiqueta, título e lista começam na mesma altura em todas as
  *   colunas, mesmo quando os títulos têm tamanhos diferentes (subgrid).
  * - Lista: CircleCheckBig de 20 px em --primary-text.

@@ -43,7 +43,7 @@ export type ResumoDeResultadoProps = {
   apoio?: React.ReactNode;
   /**
    * Ícone Lucide que identifica o tipo de informação (padrão: Trophy). Regra dos três estados:
-   * o resumo informa e não se toca, então o ícone é colorido (--primary-text) na base cinza clara (--muted).
+   * o resumo informa e não se toca, então o ícone é colorido (--primary-text) na base cinza (--secondary).
    */
   icone?: React.ReactNode;
   className?: string;
