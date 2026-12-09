@@ -7,19 +7,19 @@ import { Button } from "./button";
 import { Input } from "./input";
 
 /**
- * Conversa (WhatsApp da loja e simulador do robô). Conversa, BalaoDaConversa, SeparadorDaConversa e
+ * Conversa (chat de atendimento e simulação de robô). Conversa, BalaoDaConversa, SeparadorDaConversa e
  * IndicadorDeDigitacao têm a mesma API do design system Dani Moscatelli:
  * - Conversa: a lista (role="log"). alinhamento "esquerda" (padrão: todas na mesma borda, como um histórico) ou
- *   "lados" (as suas à direita, como num chat: use no WhatsApp). A mais no FindLook: `rolagem` (área com rolagem
+ *   "lados" (as suas à direita, como num chat: use no WhatsApp). A mais neste DS: `rolagem` (área com rolagem
  *   própria e fundo cinza, que desce sozinha até a última mensagem).
  * - BalaoDaConversa: autor "eu" (cinza de apoio, --secondary) ou "outro" (card com borda); nunca a primária cheia nem o
  *   rosa de selecionado (balão não é botão nem seleção). Nome, texto, hora (`quando`) e o estado do envio em ícone +
  *   texto (enviando, enviada, lida, aberto, clicado, não enviada), na mesma borda do texto. `depois` vai embaixo do
- *   balão (as respostas rápidas). A mais no FindLook: `citacao` (a peça respondida) e `imagem`.
+ *   balão (as respostas rápidas). A mais neste DS: `citacao` (a peça respondida) e `imagem`.
  * - SeparadorDaConversa: "Hoje", "24 de novembro", "O robô foi reiniciado".
- * - IndicadorDeDigitacao: três pontos que sobem um depois do outro; a mais no FindLook, `texto` e `icone` para um
+ * - IndicadorDeDigitacao: três pontos que sobem um depois do outro; a mais neste DS, `texto` e `icone` para um
  *   balão de etapa ("Procurando peças parecidas…").
- * Peças do FindLook: MolduraDeCelular (o aparelho, palco da FolhaDeOpcoes), CabecalhoDaConversa, BotaoDeResposta
+ * Peças só deste DS: MolduraDeCelular (o aparelho, palco da FolhaDeOpcoes), CabecalhoDaConversa, BotaoDeResposta
  * (resposta rápida, 44 px, hover cinza), CampoDeMensagem (anexar, texto, enviar) e FolhaDeOpcoes (a lista do
  * WhatsApp, que abre por baixo: foco no primeiro item, Esc e o fundo fecham, Tab circula dentro).
  * Com "menos movimento", balões e folhas aparecem sem deslizar e os pontos ficam parados.
@@ -72,7 +72,7 @@ export type ConversaProps = React.ComponentProps<"div"> & {
   rotulo?: string;
   /** "esquerda" (padrão): todas na mesma borda, como um histórico; "lados": as suas à direita, como num chat. */
   alinhamento?: "esquerda" | "lados";
-  /** FindLook: área com rolagem própria (dentro da MolduraDeCelular), fundo cinza e rolagem até a última mensagem. */
+  /** Só neste DS: área com rolagem própria (dentro da MolduraDeCelular), fundo cinza e rolagem até a última mensagem. */
   rolagem?: boolean;
 };
 
@@ -127,11 +127,11 @@ export type BalaoDaConversaProps = Omit<React.ComponentProps<"div">, "children">
   textoDoEstado?: string;
   /** Mensagem recebida que ainda não foi lida: ponto na primária e "Não lida" em texto. */
   naoLida?: boolean;
-  /** Anexos ou ações depois do balão (no FindLook, as respostas rápidas: BotaoDeResposta). */
+  /** Anexos ou ações depois do balão (por exemplo, as respostas rápidas: BotaoDeResposta). */
   depois?: React.ReactNode;
-  /** FindLook: a peça respondida, no topo do balão. */
+  /** Só neste DS: a peça respondida, no topo do balão. */
   citacao?: { texto: string; imagem?: string };
-  /** FindLook: foto enviada, antes do texto. */
+  /** Só neste DS: foto enviada, antes do texto. */
   imagem?: { src: string; alt: string };
   children?: React.ReactNode;
 };
@@ -203,7 +203,7 @@ export function SeparadorDaConversa({ children, className }: { children: React.R
 /* ── Digitando ── */
 export function IndicadorDeDigitacao({ autor = "outro", avatar, rotulo = "Digitando", texto, icone, className }: {
   autor?: Autor; avatar?: React.ReactNode; rotulo?: string;
-  /** FindLook: em vez dos pontos, um balão de etapa ("Procurando peças parecidas…") com o ícone pulsando. */
+  /** Só neste DS: em vez dos pontos, um balão de etapa ("Procurando peças parecidas…") com o ícone pulsando. */
   texto?: string; icone?: React.ReactNode; className?: string;
 }) {
   const alinhamento = React.useContext(AlinhamentoDaConversa);

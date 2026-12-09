@@ -17,9 +17,9 @@ import { cn } from "./utils";
  *
  * Cor do texto: a do tom do alerta, no título e na descrição: erro --error-text, aviso --warning-text, informação
  * --info-text e sucesso --success-text (4,5:1 ou mais no fundo de cada alerta, nos temas claro e escuro). O alerta
- * neutro continua com --foreground no título e --muted-foreground na descrição. Peso (decisão da dona do produto,
- * 01/12/2026): o título em negrito (o peso dos títulos do DS), para se separar bem da descrição, que fica em peso
- * regular; um <strong> dentro da descrição também em negrito. Igual em todos os alertas e no AlertaComAcao.
+ * neutro continua com --foreground no título e --muted-foreground na descrição. Peso: o título em negrito (o peso
+ * dos títulos do DS), para se separar bem da descrição, que fica em peso regular; um <strong> dentro da descrição
+ * também em negrito. Igual em todos os alertas e no AlertaComAcao.
  * Mensagem (o padrão de todo alerta): um TÍTULO curto, em negrito, que diz o que aconteceu (AlertTitle), e uma
  * DESCRIÇÃO em peso regular, que diz o que a pessoa pode fazer (AlertDescription). Exemplo: "Sem conexão com o
  * servidor" + "Confira sua internet e tente novamente." Uma frase só, em negrito ou em peso regular, não é o padrão.

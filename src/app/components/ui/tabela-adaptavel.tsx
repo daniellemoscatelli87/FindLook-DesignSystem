@@ -71,7 +71,7 @@ export type ColunaDaTabela<T> = {
   /** Coluna em destaque (por exemplo, a opção recomendada numa comparação). Não use com seleção de linhas. */
   destaque?: boolean;
 };
-/** Nome antigo (FindLook), mesmo tipo. */
+/** Nome antigo (deste DS), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
 
 export type OrdemDaTabela = { coluna: string; direcao: "asc" | "desc" };

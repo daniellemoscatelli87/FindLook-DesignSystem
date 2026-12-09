@@ -87,7 +87,7 @@ const ilustracoes: Illustration[] = [
     expressao: "Feliz (imaginando a peça, celular na pata)",
     onde: "Área logada do consumidor › Seus contatos com lojas.",
     quando: "Quando a pessoa ainda não iniciou nenhum contato com uma loja. Some assim que o primeiro contato existir.",
-    naoUsar: ["Não usar na caixa de mensagens da loja (área do lojista): a cena é do ponto de vista de quem compra.", "Não usar quando há contatos arquivados ou filtrados: aí a lista não está \"ainda vazia\"."],
+    naoUsar: ["Não usar na caixa de mensagens da loja (área de quem vende): a cena é do ponto de vista de quem compra.", "Não usar quando há contatos arquivados ou filtrados: aí a lista não está \"ainda vazia\"."],
   },
   {
     id: "ilustracao-sem-lojas-locais",
@@ -100,7 +100,7 @@ const ilustracoes: Illustration[] = [
     alt: "Nyx, a gata preta de óculos escuros e lenço pink, de pé com os braços abertos e interrogações sobre a cabeça, em uma rua vazia com um poste de luz, um cordão de isolamento e arbustos pink.",
     expressao: "Surpresa (braços abertos, interrogações)",
     onde: "Busca e mapa do consumidor, quando não há lojas cadastradas na região da pessoa.",
-    quando: "Quando a localização é conhecida e a FindLook ainda não tem lojas naquela cidade ou raio. Vem com um convite: ampliar o raio, buscar em outra cidade ou indicar uma loja.",
+    quando: "Quando a localização é conhecida e a plataforma ainda não tem lojas naquela cidade ou raio. Vem com um convite: ampliar o raio, buscar em outra cidade ou indicar uma loja.",
     naoUsar: ["Não usar quando a busca por termo ou filtro não encontrou nada, mas há lojas na região: aí o estado é \"nenhum resultado\".", "Não usar quando a pessoa negou a localização: aí o estado é de permissão, não de ausência de lojas."],
   },
 ];

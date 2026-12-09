@@ -12,7 +12,7 @@ function Rotulo({ children }: { children: React.ReactNode }) {
   return <h4 className="mb-4 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</h4>;
 }
 
-/* Exemplo do painel da loja, com a ação simulada: carregando, depois o alerta passa para sucesso. */
+/* Exemplo de painel administrativo, com a ação simulada: carregando, depois o alerta passa para sucesso. */
 function DemoAvisoDaLoja() {
   const [fase, setFase] = useState<"aviso" | "confirmando" | "confirmado">("aviso");
   const area = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ function DemoAvisoDaLoja() {
             <LinkDoAlerta onClick={() => setFase("aviso")}>Ver o aviso de novo</LinkDoAlerta>
           </>}
         >
-          Elas continuam aparecendo para quem procura no FindLook.
+          Elas continuam aparecendo para quem procura na plataforma.
         </AlertaComAcao>
       ) : (
         <AlertaComAcao
@@ -54,7 +54,7 @@ function DemoAvisoDaLoja() {
             </BotaoDoAlerta>
           }
         >
-          <p>Faz 3 dias úteis que não recebemos notícias das suas vendas. Com a loja pausada, as peças deixam de aparecer para quem procura no FindLook, para ninguém procurar uma peça que já foi vendida. Confirme para elas continuarem aparecendo.</p>
+          <p>Faz alguns dias que não recebemos notícias das suas vendas. Com a loja pausada, as peças deixam de aparecer para quem procura na plataforma, para ninguém procurar uma peça que já foi vendida. Confirme para elas continuarem aparecendo.</p>
           <p><strong>Vendeu alguma peça?</strong> Marque como <strong>“vendida”</strong> antes de confirmar.</p>
         </AlertaComAcao>
       )}
@@ -133,7 +133,7 @@ export function AlertaComAcaoDoc() {
       </div>
 
       <div>
-        <Rotulo>Exemplo: aviso no painel da loja</Rotulo>
+        <Rotulo>Exemplo: aviso no painel administrativo</Rotulo>
         <DemoAvisoDaLoja />
       </div>
 
@@ -158,13 +158,13 @@ export function AlertaComAcaoDoc() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <DemoInfoFechavel />
           <AlertaComAcao tom="sucesso" titulo="Peças conferidas hoje" acoes={<BotaoDoAlerta><ArrowRight aria-hidden />Ver peças</BotaoDoAlerta>}>
-            Elas continuam aparecendo para quem procura no FindLook.
+            Elas continuam aparecendo para quem procura na plataforma.
           </AlertaComAcao>
           <AlertaComAcao tom="aviso" titulo="WhatsApp sem confirmação" acoes={<><BotaoDoAlerta>Confirmar número</BotaoDoAlerta><LinkDoAlerta>Lembrar depois</LinkDoAlerta></>}>
             O número da loja ainda não foi confirmado. Sem ele, não dá para cadastrar peças.
           </AlertaComAcao>
           <AlertaComAcao tom="erro" titulo="Sua loja está pausada" acoes={<><BotaoDoAlerta>Confirmar e voltar a aparecer</BotaoDoAlerta><LinkDoAlerta>Ver peças</LinkDoAlerta></>}>
-            Suas peças não aparecem para quem procura no FindLook. Confirme para elas voltarem a aparecer.
+            Suas peças não aparecem para quem procura na plataforma. Confirme para elas voltarem a aparecer.
           </AlertaComAcao>
         </div>
       </div>

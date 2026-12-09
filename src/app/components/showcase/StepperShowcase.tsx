@@ -8,7 +8,7 @@ import { TokenTable } from "./shared/TokenTable";
 import { SectionHeader } from "./shared/SectionHeader";
 
 
-// Exemplo: cadastro do lojista em 5 etapas (documento "Funcionalidades por perfil").
+// Exemplo: cadastro em 5 etapas.
 const CADASTRO: StepperEtapa[] = [
   { titulo: "Responsável", descricao: "Quem responde pela loja" },
   { titulo: "Dados da loja", descricao: "Nome e CNPJ" },

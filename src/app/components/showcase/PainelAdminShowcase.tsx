@@ -17,7 +17,7 @@ import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoTabelaLinhaAtual, SecaoQuadroComLinkEsticado } from "./shared/PecasDoProdutoDocs";
 import { SecaoCartaoDePecaDoPainel, SecaoCampoDeMensagemComFotos } from "./PecasDoPainelDocs";
 
-/* Quadro, conversa e tabela: as peças da área administrativa e do painel do lojista. Dados de exemplo. */
+/* Quadro, conversa e tabela: as peças de área administrativa e de painel. Dados de exemplo. */
 
 type Etapa = "a_contatar" | "contato" | "visita" | "cadastro";
 type LojaExemplo = { id: string; nome: string; bairro: string; tipo: string; etapa: Etapa; nota: number | null; total: number | null; contato: string };
@@ -122,7 +122,7 @@ function PainelAdminShowcaseBase() {
       </section>
 
       <section id="conversa" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Conversa e moldura de celular" description="As peças do WhatsApp da loja e do simulador do robô: cabeçalho, balões, digitando, separador, respostas rápidas, a folha de opções e o campo de mensagem, dentro da moldura de celular. Conversa, BalaoDaConversa, SeparadorDaConversa e IndicadorDeDigitacao têm a mesma API do DS Dani Moscatelli." />
+        <SectionHeader title="Conversa e moldura de celular" description="As peças de uma conversa de atendimento e da simulação de um robô: cabeçalho, balões, digitando, separador, respostas rápidas, a folha de opções e o campo de mensagem, dentro da moldura de celular. Conversa, BalaoDaConversa, SeparadorDaConversa e IndicadorDeDigitacao têm a mesma API do DS Dani Moscatelli." />
         <MolduraDeCelular rotulo="Celular simulado (exemplo)" className="h-144">
           <CabecalhoDaConversa nome="FindLook" status="Robô em teste" digitando={digitando} simbolo={<SimboloFindLook />} />
           <Conversa rotulo="Conversa com o robô da FindLook" alinhamento="lados" rolagem>
@@ -206,7 +206,7 @@ function PainelAdminShowcaseBase() {
         <DataTable
           head={["Prop", "O que faz"]}
           rows={[
-            [<Mono>colunas</Mono>, "ColunaDaTabela: { id, titulo, celula, prioridade (1 = mais importante), principal, alinhar, ordenavel, valorParaOrdenar } e, no FindLook, largura (px mínimos)"],
+            [<Mono>colunas</Mono>, "ColunaDaTabela: { id, titulo, celula, prioridade (1 = mais importante), principal, alinhar, ordenavel, valorParaOrdenar } e, só neste DS, largura (px mínimos)"],
             ["Seleção", "selecionadas e onSelecionadasChange: seleção com caixa de 44 px no toque e Selecionar todas; linha selecionada no rosa do selecionado."],
             [<Mono>ordem</Mono>, "Com onOrdenar: ordenação pelo título da coluna, com aria-sort."],
             ["Lista", "larguraDaLista: quando vira lista (600 px). textos e vazio mudam os textos e o estado vazio."],

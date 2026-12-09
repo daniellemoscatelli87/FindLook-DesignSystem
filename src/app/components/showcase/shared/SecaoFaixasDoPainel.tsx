@@ -116,7 +116,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
           [
             t("Sheet", "Sheet"),
             t("Um painel simples por cima da página quando nenhuma peça pronta serve; também é a base de outras peças (a Sidebar no celular).", "Um painel simples por cima da página quando nenhuma peça pronta serve; também é a base de outras peças (a Sidebar no celular)."),
-            t("De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Overlays › Diálogos).", "De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Overlays › Diálogos)."),
+            t("De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Sobreposições › Diálogos).", "De qualquer lado (direita, esquerda, cima, baixo); 75% da largura até 384 px; fundo da página e nenhum desenho próprio de cabeçalho e ação. Com cabeçalho e ação, dê a ele o fundo do card (bg-card) e as mesmas faixas do Painel lateral (exemplo em Sobreposições › Diálogos)."),
           ],
           [
             t("Drawer", "Drawer"),

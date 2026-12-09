@@ -121,12 +121,12 @@ export function SecaoPilulaDeDestaque() {
         description="Destaques curtos que não são clicáveis (números, qualidades, públicos): fundo cinza bem claro, borda fina, texto em --foreground e um ícone Lucide no vermelho do texto da marca, de 18 px em todas. Uma lista, centralizada e quebrando em linhas."
       />
       <Panel className="p-5 sm:p-6">
-        <SubTitle>Exemplo (textos do site do estúdio)</SubTitle>
+        <SubTitle>Exemplo (textos fictícios)</SubTitle>
         <div data-demo="pilulas-inicio" className="py-4">
           <GrupoDePilulasDeDestaque aria-label="Destaques">
-            <PilulaDeDestaque icone={CircleCheck}>35 recomendações</PilulaDeDestaque>
-            <PilulaDeDestaque icone={Handshake}>Excelência e compromisso</PilulaDeDestaque>
-            <PilulaDeDestaque icone={Users}>Líderes, clientes &amp; pares</PilulaDeDestaque>
+            <PilulaDeDestaque icone={CircleCheck}>35 avaliações</PilulaDeDestaque>
+            <PilulaDeDestaque icone={Handshake}>Atendimento e cuidado</PilulaDeDestaque>
+            <PilulaDeDestaque icone={Users}>Lojas, clientes &amp; parceiros</PilulaDeDestaque>
           </GrupoDePilulasDeDestaque>
         </div>
       </Panel>
@@ -142,9 +142,9 @@ export function SecaoPilulaDeDestaque() {
       <Codigo>{`import { CircleCheck, Handshake, Users } from "lucide-react";
 
 <GrupoDePilulasDeDestaque aria-label="Destaques">
-  <PilulaDeDestaque icone={CircleCheck}>35 recomendações</PilulaDeDestaque>
-  <PilulaDeDestaque icone={Handshake}>Excelência e compromisso</PilulaDeDestaque>
-  <PilulaDeDestaque icone={Users}>Líderes, clientes & pares</PilulaDeDestaque>
+  <PilulaDeDestaque icone={CircleCheck}>35 avaliações</PilulaDeDestaque>
+  <PilulaDeDestaque icone={Handshake}>Atendimento e cuidado</PilulaDeDestaque>
+  <PilulaDeDestaque icone={Users}>Lojas, clientes & parceiros</PilulaDeDestaque>
 </GrupoDePilulasDeDestaque>`}</Codigo>
       <DoDont
         dos={["De dois a quatro destaques curtos, cada um com o seu ícone Lucide.", "Só números e fatos reais."]}
@@ -314,7 +314,7 @@ export function SecaoBotaoWhatsApp() {
     titulo: "Precisa de ajuda?",
     texto: "Fale com a loja.",
     destino: "Conversar com a loja no WhatsApp (exemplo)",
-    mensagem: "Olá! Vim pela FindLook.",
+    mensagem: "Olá! Vim pelo site.",
     fixo: false,
     lembrarFechado: false,
   };
@@ -325,7 +325,7 @@ export function SecaoBotaoWhatsApp() {
       quando="O botão flutuante do WhatsApp: um círculo de 56 px no verde oficial do WhatsApp com o ícone branco, no canto inferior direito, que abre a conversa em nova aba com uma mensagem pronta. Ao lado dele, quando a página quer convidar para a conversa, o aviso (AvisoDoWhatsApp): o balão do DS à esquerda do botão. Mesmo componente e mesma API do DS Dani Moscatelli; aqui, sem número padrão: cada tela passa o número."
       arquivo="ui/botao-whatsapp.tsx · styles/theme.css (.ds-botao-whatsapp, .ds-aviso-whatsapp)"
       nomes={["BotaoWhatsApp", "AvisoDoWhatsApp", "IconeWhatsApp", "linkWhatsApp", "htmlDoBotaoWhatsApp", "htmlDoAvisoDoWhatsApp"]}
-      api={`<BotaoWhatsApp numero="55…" mensagem="Olá! Vim pela FindLook." rotulo="Conversar com a loja no WhatsApp" />
+      api={`<BotaoWhatsApp numero="55…" mensagem="Olá! Vim pelo site." rotulo="Conversar com a loja no WhatsApp" />
 <AvisoDoWhatsApp numero="55…" titulo="…" texto="…" />   {/* o balão à esquerda do botão */}
 <footer className="ds-espaco-botao-whatsapp">…</footer>   {/* o fim da página nunca fica embaixo do botão */}`}
       faca={[
@@ -349,7 +349,7 @@ export function SecaoBotaoWhatsApp() {
             <div className="h-3 w-1/2 rounded-full bg-graphite-100" />
             <div className="h-20 rounded-md border border-border bg-card" />
           </div>
-          <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pela FindLook." rotulo="Conversar com a loja no WhatsApp (exemplo)" />
+          <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pelo site." rotulo="Conversar com a loja no WhatsApp (exemplo)" />
         </div>
       </ShowcaseCard>
       <ShowcaseCard rotulo="Com o aviso (AvisoDoWhatsApp): computador (a partir de 640 px) e celular (até 639 px) (textos de exemplo)">
@@ -360,7 +360,7 @@ export function SecaoBotaoWhatsApp() {
               <div className="h-3 w-1/2 rounded-full bg-graphite-100" />
             </div>
             <AvisoDoWhatsApp key={`pc${chave}`} {...aviso} />
-            <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pela FindLook." rotulo="Conversar com a loja no WhatsApp (exemplo)" />
+            <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pelo site." rotulo="Conversar com a loja no WhatsApp (exemplo)" />
           </div>
           <div data-demo="aviso-whatsapp-celular" className="relative mx-auto h-56 w-full max-w-[390px] overflow-hidden rounded-lg border border-border bg-muted">
             <div aria-hidden className="space-y-3 p-4">
@@ -368,7 +368,7 @@ export function SecaoBotaoWhatsApp() {
               <div className="h-3 w-1/2 rounded-full bg-graphite-100" />
             </div>
             <AvisoDoWhatsApp key={`cel${chave}`} compacto {...aviso} />
-            <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pela FindLook." rotulo="Conversar com a loja no WhatsApp (exemplo)" className="sm:bottom-5 sm:right-5" />
+            <BotaoWhatsApp fixo={false} mensagem="Olá! Vim pelo site." rotulo="Conversar com a loja no WhatsApp (exemplo)" className="sm:bottom-5 sm:right-5" />
           </div>
         </div>
         <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setChave((k) => k + 1)}>
@@ -378,11 +378,11 @@ export function SecaoBotaoWhatsApp() {
       <DataTable
         head={["Prop ou classe", "O que faz"]}
         rows={[
-          [<Mono>numero · mensagem</Mono>, "Número com DDI e DDD (só dígitos) e a mensagem pronta. No FindLook não há padrão: passe sempre o número."],
+          [<Mono>numero · mensagem</Mono>, "Número com DDI e DDD (só dígitos) e a mensagem pronta. Aqui não há padrão: passe sempre o número."],
           [<Mono>rotulo · titulo</Mono>, "O nome lido pelos leitores de tela (com \" (abre em nova aba)\" no fim) e a dica do mouse."],
           [<Mono>fixo</Mono>, "true (padrão): fixo na página, 20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e dos outros flutuantes, 44). false: dentro de uma caixa."],
           [<Mono>.ds-botao-whatsapp (--na-caixa) · __icone · .ds-espaco-botao-whatsapp</Mono>, "O mesmo desenho em HTML puro (theme.css, bloco \"@ds-css-puro\"); HTML pronto em htmlDoBotaoWhatsApp. A classe do rodapé deixa 96 px embaixo do conteúdo, para o botão nunca cobrir o fim da página."],
-          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso de sempre do site Dani Moscatelli, com o desenho do site: da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada)."],
+          [<Mono>AvisoDoWhatsApp: titulo · texto · icone</Mono>, "O aviso ao lado do botão: o balão do DS (branco --popover, borda de 1 px --border-strong, cantos de 12 px, --shadow-md e a seta com borda), a partir de 640 px, à ESQUERDA do botão e centralizado nele, com a seta apontando para ele, até 320 px de largura. Até 639 px, o aviso em faixa, com desenho próprio: da margem esquerda até 12 px antes do botão, cantos de 16 px, --border, --shadow-xl, ícone de 32 px, textos de 13 e 12 px. Título em negrito, texto apagado, ícone na base rosa (padrão: lâmpada)."],
           [<Mono>href · numero · mensagem · destino · onAcao</Mono>, "O balão todo abre a conversa em nova aba. O nome dele começa pelo que está escrito (título e texto, regra 2.5.3 da WCAG) e termina com destino, lido só pelos leitores de tela (padrão: o rótulo do botão), e \"(abre em nova aba)\". O clique também fecha o aviso."],
           [<Mono>rotuloFechar · onFechar · lembrarFechado · chaveDaSessao</Mono>, "O X (\"Fechar aviso\") fecha; fechado, não volta na mesma sessão (sessionStorage, chave em chaveDaSessao). Desligue lembrarFechado em demonstrações."],
           [<Mono>fixo · compacto · animar</Mono>, "fixo={false}: dentro de uma caixa, ao lado de um BotaoWhatsApp fixo={false}. compacto: o desenho do celular em qualquer largura (demonstrações). animar: entra 0,6 s depois de a página abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com \"menos movimento\"."],

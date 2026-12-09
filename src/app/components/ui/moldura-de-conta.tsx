@@ -11,7 +11,7 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * (children: Campo, Alert, Button) e um rodapé opcional, separado por um divisor ("Ainda não tem conta? Cadastre-se").
  * Alinhamento: logo, selo, título, texto, formulário e rodapé na mesma borda esquerda; no celular o card ocupa a
  * largura toda com 16 px de margem.
- * A mais no FindLook: `lateral` (a coluna da marca à esquerda do formulário, do 768 px em diante; no celular ela
+ * A mais neste DS: `lateral` (a coluna da marca à esquerda do formulário, do 768 px em diante; no celular ela
  * some) e `comoLink` (o Link do Next.js no logo). O template Entrar e criar conta usa esta moldura.
  */
 export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & {
@@ -27,9 +27,9 @@ export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & 
   rodape?: React.ReactNode;
   /** Ocupa a altura da tela (padrão) ou só o conteúdo (demonstrações). */
   telaCheia?: boolean;
-  /** FindLook: coluna da marca ao lado do formulário (768 px ou mais). */
+  /** Só neste DS: coluna da marca ao lado do formulário (768 px ou mais). */
   lateral?: React.ReactNode;
-  /** FindLook: o link do produto no logo. */
+  /** Só neste DS: o link do produto no logo. */
   comoLink?: React.ElementType;
 };
 

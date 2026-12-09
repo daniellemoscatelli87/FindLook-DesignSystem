@@ -90,7 +90,7 @@ function CamposShowcaseBase() {
           head={["Prop", "O que faz"]}
           rows={[
             [<Mono>rotulo · ajuda · erro</Mono>, "Rótulo visível; ajuda embaixo; o erro substitui a ajuda e liga aria-invalid."],
-            [<Mono>obrigatorio</Mono>, "Põe \" *\" no rótulo e required (o aviso \"* Campos obrigatórios\" fica no topo do formulário). No FindLook, opcional escreve \"(opcional)\"."],
+            [<Mono>obrigatorio</Mono>, "Põe \" *\" no rótulo e required (o aviso \"* Campos obrigatórios\" fica no topo do formulário). Aqui, opcional escreve \"(opcional)\"."],
             [<Mono>children</Mono>, "Função que recebe { id, aria-invalid, aria-describedby, required } para outro controle do DS (Textarea, Select, PasswordInput)."],
             [<Mono>icone</Mono>, "Ícone de 16 px dentro do campo, à esquerda."],
             [<Mono>type="password"</Mono>, "Botão Mostrar senha / Ocultar senha (44 px no toque)."],
@@ -173,7 +173,7 @@ function CamposShowcaseBase() {
       </section>
 
       <section id="caixa-de-codigo" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (o vínculo do WhatsApp da loja): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, na largura toda, a principal em cima)." />
+        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (por exemplo, para vincular um número de WhatsApp): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, na largura toda, a principal em cima)." />
         <div className="max-w-lg">
           <CaixaDeCodigo
             instrucao="Do WhatsApp da loja, mande esta mensagem:"

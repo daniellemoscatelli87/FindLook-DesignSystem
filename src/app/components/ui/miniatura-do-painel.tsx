@@ -7,7 +7,7 @@ import { NumeroAnimado } from "./numero-animado";
 import { useMenosMovimento } from "./movimento";
 
 /**
- * Miniatura do painel: uma ilustração conceitual do painel da loja para páginas de venda (hero da página do lojista),
+ * Miniatura do painel: uma ilustração conceitual de um painel administrativo para páginas de venda (hero de uma landing para empresas),
  * montada com as mesmas formas do painel de verdade, em escala reduzida. É uma ilustração: fica fora da leitura de
  * tela e o aviso embaixo ("Ilustração conceitual com dados fictícios") é lido.
  * - MiniaturaDoPainel: a janela (três pontos, logo, sino com aviso pulsando e a foto), o menu lateral fechado (só

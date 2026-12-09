@@ -70,6 +70,7 @@ function PaginaDeExemplo({ fundo }: { fundo: string }) {
             nivel={3}
             trilha={[{ rotulo: t("Panel", "Painel"), onClick: () => {} }, { rotulo: t("Report (example)", "Relatório (exemplo)") }]}
             textos={{ trilha: t("Trail (tabs example)", "Trilha (exemplo de abas)"), voltarPara: t("Back to", "Voltar para") }}
+            preTitulo={t("Reports", "Relatórios")}
             titulo={t("Report (example)", "Relatório (exemplo)")}
             descricao={t("The page tabs sit on the background, right below the title: underlined.", "As abas da página ficam no fundo, logo abaixo do título: sublinhadas.")}
             abas={<AbasDaPagina idBase="abas-exemplo" rotulo={t("Report sections (example)", "Seções do relatório (exemplo)")} valor={secao} onChange={setSecao} abas={secoes} />}
@@ -148,6 +149,8 @@ export function SecaoAbas({ fundo = "bg-background", children }: { fundo?: strin
 /* TabsList: estilo ("pilula" | "sublinhado"; padrão "pilula"). As TabsTrigger seguem o estilo da lista. */
 /* AbasOuAcordeao: itens ({ valor, rotulo, selo?, conteudo }), rotulo, valor ou valorInicial, onValueChange, modo. */`}
       faca={[
+        t("Tabs of the page header (AbasDaPagina): always in the abas prop of CabecalhoDaPagina, on the left, the whole width, right below the description (or the last text of the header); only underlined; the chosen one with the text and the indicator in the brand colour, the others in a neutral colour, over a subtle divider line.", "Abas do cabeçalho da página (AbasDaPagina): sempre na prop abas do CabecalhoDaPagina, à esquerda, na largura toda, logo abaixo da descrição (ou do último texto do cabeçalho); só sublinhadas; a escolhida com o texto e o indicador na cor da marca, as outras em cor neutra, sobre uma linha divisória sutil."),
+        t("On the phone and the tablet, the header tabs scroll sideways when they do not fit, with the chosen tab always in view; the faded edge shows there is more.", "No celular e no tablet, as abas do cabeçalho rolam para o lado quando não cabem, com a aba escolhida sempre à vista; a borda esmaecida mostra que há mais."),
         t("Inside a card, use pill tabs (the default TabsList).", "Dentro de um card, use as abas em pílula (a TabsList padrão)."),
         t("Inside a card with 3 tabs or more, use AbasOuAcordeao: on phones (below 640 px) they become an accordion, with the chosen item open.", "Dentro de um card com 3 abas ou mais, use o AbasOuAcordeao: no celular (abaixo de 640 px) elas viram sanfona, com o item escolhido aberto."),
         t("Right below the page title, use AbasDaPagina in the page header; other tabs right on the page background use TabsList estilo=\"sublinhado\". Both have the same underlined design.", "Logo abaixo do título da página, use as AbasDaPagina no cabeçalho da página; outras abas direto no fundo da página usam a TabsList estilo=\"sublinhado\". As duas têm o mesmo desenho sublinhado."),
