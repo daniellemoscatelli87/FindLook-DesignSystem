@@ -339,7 +339,8 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
   // Presa ao pé da tela quando o formulário é mais alto que a tela: a marca logo depois da barra sai da tela e a barra
   // fica por cima do formulário, que rola por baixo do degradê; ela volta ao lugar quando a pessoa chega ao fim.
   // Desenho: o da barra de ação do painel lateral (classe .ds-painel-lateral__acoes do theme.css): sem linha em cima,
-  // uma faixa clara que se dissolve em degradê no conteúdo; só os botões recebem o clique.
+  // uma faixa clara que se dissolve em degradê no conteúdo, com o que rola por baixo desfocado atrás dos botões; só os
+  // botões recebem o clique.
   const marcaRef = React.useRef<HTMLDivElement>(null);
   const [presa, setPresa] = React.useState(false);
   React.useEffect(() => {

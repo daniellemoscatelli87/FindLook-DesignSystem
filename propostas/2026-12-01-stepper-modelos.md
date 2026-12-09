@@ -88,3 +88,15 @@ Selos do stepper de números (check verde e "!" vermelho) no canto inferior dire
 | Caixa de notificação na área de conteúdo | MolduraDoCadastro `aviso`: AlertaComAcao erro ou aviso (com relógio) e onFechar, acima do título; fica nas etapas seguintes até a pessoa fechar | Área de conteúdo › Avisos da etapa |
 
 O acordeão e os formatos de conteúdo ficaram como estavam (o marcador do acordeão é o mesmo, então o contorno da atenção também ficou contínuo nele).
+
+## Rodada 8 (2026-12-08)
+| Pedido | O que mudou | Onde ver |
+|---|---|---|
+| Caixa vermelha com o mesmo "!" | O aviso vermelho do exemplo usa `icone={<CircleAlert />}` do AlertaComAcao; o ícone de erro do DS não mudou | Área de conteúdo › Avisos da etapa |
+| Cadeado num círculo na barra | Na barra, relógio e cadeado ficam num círculo como os marcadores dos outros modelos: cinza (--disabled, --disabled-foreground) e âmbar claro | Barra de progresso |
+| Mesmo amarelo da barra e dos outros modelos | A parte aguardando e o círculo do relógio usam o âmbar claro opaco (bg-card com --warning-muted por cima) e o ícone --warning-text, iguais ao marcador dos outros modelos | Barra de progresso |
+| Desfoque no rodapé, como padrão | `.ds-painel-lateral__acoes` ganhou desfoque de 12 px (--painel-lateral-desfoque) atrás dos botões, com a faixa a 85% (--painel-lateral-faixa-vidro); com "menos transparência" volta à faixa cheia. Vale para SidePanelActions, o Sheet com as classes e a BarraDaEtapa | Painel lateral › Faixas; Voltar e Continuar |
+| Validação de campo embaixo do campo | O CEP do exemplo valida no próprio campo (Campo com `erro`, mensagem com "!", foco no campo) e a etapa não avança. A caixa do topo ficou só para situações da etapa: o vermelho virou "Não conseguimos salvar o endereço" (fictício) e o amarelo continua ("Estamos conferindo os dados da empresa", também da etapa). Regra: "Validação de campo fica abaixo do campo, nunca na caixa do topo" | Área de conteúdo › Avisos da etapa |
+| Linha entre as etapas | Duas propostas, lado a lado, sem decidir: A, o divisor suave (DivisorSuave, um tom só, que some nas pontas; ganhou a orientação vertical) passando por trás dos ícones; B, a linha de base embaixo com o trecho da etapa atual, como nas abas numeradas. Prop `ligacao` no Stepper ("linha", o desenho de hoje e o padrão até a escolha; "suave"; "embaixo") | Trilha com ícones › Linha entre as etapas: duas propostas |
+
+Avaliação nos outros modelos: nas abas numeradas, a proposta A deixa a linha de base sumir nas pontas, e a B já é o desenho delas; na lista lateral, a A é a mesma linha na vertical e a B é a linha de base ao lado da lista com o trecho da etapa atual; no celular, a lista vira a barra e nada muda. A barra e o acordeão não têm linha entre as etapas.

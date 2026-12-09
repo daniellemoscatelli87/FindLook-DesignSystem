@@ -2845,13 +2845,19 @@
    - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
      para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
-     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo. A faixa é levemente translúcida e o que
+     rola por baixo fica desfocado atrás dos botões; o desfoque some no alto junto com o degradê. Com "menos
+     transparência", a faixa fica sólida e sem desfoque. Vale para todo lugar que usa esta barra (o SidePanel, o
+     Sheet montado com estas classes e a barra das etapas de um cadastro).
    - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
      mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
   --painel-lateral-faixa: var(--graphite-50);
+  /* Barra de ação: a mesma cor a 85% (como o cabeçalho do site ao rolar) e o desfoque de quem fica por baixo. */
+  --painel-lateral-faixa-vidro: color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent);
+  --painel-lateral-desfoque: 12px;
 }
 .dark {
   --painel-lateral-faixa: var(--graphite-800);
@@ -2870,7 +2876,20 @@
     margin-top: calc(-1 * var(--space-8));
     padding-top: calc(var(--space-8) + var(--space-3));
     padding-bottom: var(--space-3);
-    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  /* Desfoque atrás dos botões: cobre a barra inteira, por baixo dos botões, e some no alto com o mesmo degradê. */
+  .ds-painel-lateral__acoes::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
+    backdrop-filter: blur(var(--painel-lateral-desfoque));
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
+    mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
     pointer-events: none;
   }
   .ds-painel-lateral__acoes > * { pointer-events: auto; }
@@ -2880,13 +2899,19 @@
     justify-content: center;
     gap: var(--space-1);
     padding-block: 0 var(--space-3);
-    background: var(--painel-lateral-faixa);
+    background: var(--painel-lateral-faixa-vidro);
     color: var(--muted-foreground);
     font-size: var(--text-caption, 0.6875rem);
     line-height: 1.5;
     text-align: center;
   }
   .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+  /* Com "menos transparência": faixa sólida e sem desfoque. */
+  @media (prefers-reduced-transparency: reduce) {
+    .ds-painel-lateral__acoes { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
+    .ds-painel-lateral__acoes::before { display: none; }
+    .ds-painel-lateral__rodape { background: var(--painel-lateral-faixa); }
+  }
 }
 /* @ds-css-puro:painel-lateral:fim */
 
