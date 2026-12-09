@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Clock, Lock } from "lucide-react";
+import { ArrowRight, Check, Clock, Lock } from "lucide-react";
 import { cn } from "./utils";
 import { ExclamationMark } from "./icones-complementares";
 
@@ -26,23 +26,27 @@ import { ExclamationMark } from "./icones-complementares";
  * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
  *
  * Estados (iguais em todos os modelos, só com tokens do DS; o estado nunca depende só da cor):
- * - Próxima (pendente): contorno cinza (o da Timeline), número ou ícone cinza; bloqueada (não abre antes da hora).
- * - Atual: marcador cheio na primária, nome em negrito; aria-current="step". Na barra: parte rosa claro (--primary-muted).
+ * - Próxima (pendente): azul claro (--info-muted), número ou ícone em --info-text; bloqueada (não abre antes da hora).
+ * - Atual: marcador cheio na primária, nome em negrito; aria-current="step". Na barra: parte cheia na primária.
  * - Feita (já passou): verde claro (--success-muted, check em --success-text) com check no lugar do número ou do ícone.
- *   Partes da barra em verde claro. Com `onIrPara`, vira botão e reabre a etapa. Hover muda a cor dos elementos
+ *   Na barra: parte verde clara. Com `onIrPara`, vira botão e reabre a etapa. Hover muda a cor dos elementos
  *   (contorno do marcador na cor do estado e nome sublinhado), nunca um bloco de fundo; anel de foco.
  * - Precisa de atenção (`comAtencao`): fundo rosa claro de erro (--error-muted), contorno contínuo (--error-text) e o
  *   "!" sozinho, sem círculo (ExclamationMark, de ui/icones-complementares), no lugar do número ou do ícone, com o pulso
  *   das bolinhas da Lista de pilares (parado com "menos movimento"). Texto "Precisa de atenção" em --error-text onde há
- *   espaço, com o mesmo "!". Na barra: a parte no mesmo rosa claro, sólida e sem contorno, e o "!" num círculo
- *   sólido do mesmo rosa, sem contorno (como o relógio e o cadeado), que pulsa. Também reabre com `onIrPara`.
+ *   espaço, com o mesmo "!". Na barra: a parte no mesmo rosa claro, sem contorno, e o "!" no círculo, que pulsa.
+ *   Também reabre com `onIrPara`.
  * - Aguardando (`aguardando`): a etapa espera algo que não depende da pessoa (uma análise, uma confirmação). Fundo âmbar
  *   claro (--warning-muted) e relógio (--warning-text) no lugar do número ou do ícone, sem pulso. Na barra: parte no
- *   mesmo âmbar claro, com o relógio num círculo igual ao marcador dos outros modelos. Reabre com `onIrPara`.
+ *   mesmo âmbar claro, com o relógio no círculo. Reabre com `onIrPara`.
  * - Desabilitada (`desabilitadas`): a pessoa não pode abrir nem avançar para ela agora. Base cinza (--disabled) com
  *   cadeado cinza (--disabled-foreground) no lugar do número ou do ícone, nome no mesmo cinza; nunca é botão
- *   (aria-disabled). Na barra: o cadeado num círculo cinza, igual ao marcador dos outros modelos, no meio da parte cinza.
+ *   (aria-disabled). Na barra: parte cinza, com o cadeado no círculo.
  *   Diga perto do Stepper quando ela vai abrir.
+ * Barra de progresso: cada etapa é uma parte da barra com um círculo no meio, os dois na cor do estado, sólidos e sem
+ *   contorno: verde claro com check (feita), rosa claro com "!" pulsando (precisa de atenção), âmbar claro com relógio
+ *   (aguardando), a primária cheia com um ponto branco (atual), azul claro com seta (próxima) e cinza com cadeado
+ *   (desabilitada).
  * Linha das etapas (abas e trilha com ícones): sem linha entre os marcadores. Uma linha cinza de base embaixo das
  * etapas, de um tom só, que nunca escurece conforme a pessoa avança, e o trecho da etapa atual marcado na primária, que
  * desliza de uma etapa para a outra.
@@ -161,28 +165,33 @@ const passou = (e: Estado) => e === "feita" || e === "atencao" || e === "aguarda
 
 /* Cores do marcador por estado, as mesmas em todos os modelos com marcador (semiótica: o mesmo sinal, o mesmo
    significado). Só tokens do DS: sucesso claro (passou), erro claro com contorno contínuo (precisa de atenção), aviso
-   claro (aguardando), a primária cheia (atual), os cinzas da Timeline (próxima) e os de desabilitado (desabilitada). */
+   claro (aguardando), a primária cheia (atual), informação clara (próxima) e os de desabilitado (desabilitada). */
 const corDoMarcador: Record<Estado, string> = {
-  pendente: "border-[var(--graphite-200)] text-muted-foreground dark:border-[var(--graphite-700)]",
+  pendente: "border-transparent bg-info-muted text-info-text",
   feita: "border-transparent bg-success-muted text-success-text",
   atual: "border-primary bg-primary text-primary-foreground",
   atencao: "border-[var(--error-text)] bg-error-muted text-error-text",
   aguardando: "border-transparent bg-warning-muted text-warning-text",
   desabilitada: "border-transparent bg-disabled text-disabled-foreground",
 };
-/* Âmbar claro da etapa aguardando na barra: o --warning-muted dos marcadores, sobre o fundo do card (o token é
-   translúcido; assim a parte e o círculo ficam com a mesma cor do marcador, sem o cinza do trilho por baixo). */
-const ambarClaro = "bg-card bg-[linear-gradient(var(--warning-muted),var(--warning-muted))]";
 /* O "!" é um traço só, no meio da caixa de 16 px do ícone: nos textos, as margens negativas o aproximam da borda e
    do texto, para ele ficar à mesma distância que o relógio e o cadeado. */
 const exclamacaoNoTexto = "-ml-1.5 -mr-1 size-4 shrink-0";
-/* Rosa claro de erro da etapa que precisa de atenção na barra: o --error-muted dos marcadores, sobre o fundo do card,
-   pelo mesmo motivo do âmbar. Sólido e sem contorno, como as outras partes da barra. */
-const rosaDeErro = "bg-card bg-[linear-gradient(var(--error-muted),var(--error-muted))]";
+/* Tons da barra: a parte e o círculo de cada etapa na cor do estado, misturada ao fundo do card (sólidos, sem o
+   trilho cinza por baixo e sem contorno). A atual usa a primária cheia. */
+const tomDaBarra: Record<Estado, string> = {
+  feita: "bg-[color-mix(in_srgb,var(--success)_32%,var(--card))] text-success-text",
+  atencao: "bg-[color-mix(in_srgb,var(--error)_18%,var(--card))] text-error-text",
+  aguardando: "bg-[color-mix(in_srgb,var(--warning)_28%,var(--card))] text-warning-text",
+  atual: "bg-primary text-primary-foreground",
+  pendente: "bg-[color-mix(in_srgb,var(--info)_26%,var(--card))] text-info-text",
+  desabilitada: "bg-[color-mix(in_srgb,var(--disabled-foreground)_30%,var(--card))] text-disabled-foreground",
+};
 
 const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-/* Movimento das partes da barra: o mesmo da Timeline (escala a partir da origem, curva rápida no começo). */
-const linhaAnimada = "transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none";
+/* Movimento das partes da barra: o mesmo da Timeline (escala a partir da origem, curva rápida no começo), e a troca
+   de cor quando a etapa muda de estado. */
+const linhaAnimada = "transition-[transform,background-color] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none";
 /* Nome de uma etapa clicável: no hover ganha sublinhado e a cor do texto, sem bloco de fundo. */
 const nomeClicavel = "decoration-current/40 underline-offset-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground group-hover:underline motion-reduce:transition-none";
 /* Contorno do marcador clicável no hover: a cor de texto do próprio estado (verde na feita; a de atenção já tem). */
@@ -310,11 +319,18 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   );
   /* aria-disabled vai no item da lista da etapa desabilitada. */
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
-  /* Sinal redondo no meio de uma parte da barra ("!", relógio ou cadeado). No celular (Stepper com menos de 40rem),
-     círculo de 24 px; a partir de 40rem, 32 px. Os três ficam dentro de um círculo igual ao marcador dos outros
-     modelos: a mesma base clara, sólida e sem contorno, e o ícone a cerca de 45% do círculo (12 e 14 px). */
-  const sinal = "absolute left-1/2 top-1/2 z-10 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full @min-[40rem]/stepper:size-8";
+  /* Círculo no meio de cada parte da barra, com o sinal do estado. No celular (Stepper com menos de 40rem), círculo de
+     24 px; a partir de 40rem, 32 px. O ícone fica a cerca de 45% do círculo (12 e 14 px). */
+  const sinal = "absolute left-1/2 top-1/2 z-10 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-colors duration-[var(--duration-normal)] motion-reduce:transition-none @min-[40rem]/stepper:size-8";
   const iconeNoCirculo = "[&>svg]:size-3 @min-[40rem]/stepper:[&>svg]:size-3.5";
+  const sinalDaBarra: Record<Estado, React.ReactNode> = {
+    feita: <Check strokeWidth={3} />,
+    atencao: <ExclamationMark strokeWidth={3} />,
+    aguardando: <Clock strokeWidth={2.5} />,
+    atual: <span className="size-2 rounded-full bg-primary-foreground @min-[40rem]/stepper:size-2.5" />,
+    pendente: <ArrowRight strokeWidth={2.5} />,
+    desabilitada: <Lock strokeWidth={2.5} />,
+  };
 
   if (variante === "barra") {
     const proxima = etapas[atual + 1];
@@ -338,35 +354,23 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
             const e = estado(i);
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative h-2 rounded-full bg-secondary">
-                {/* Cores da barra: verde claro (passou), rosa claro (ativa), rosa claro de erro com o
-                    "!" num círculo (precisa de atenção), âmbar claro com o relógio num círculo (aguardando), cinza (ainda
-                    vem, o próprio trilho) e o cadeado num círculo cinza (desabilitada). A ativa se acende depois que a
-                    anterior termina, como a Timeline. */}
+                {/* Cada parte e o círculo do meio na cor do estado: verde claro com check (feita), rosa claro com "!"
+                    pulsando (precisa de atenção), âmbar claro com relógio (aguardando), a primária cheia com um ponto
+                    branco (atual), azul claro com seta (próxima) e cinza com cadeado (desabilitada). A atual se acende
+                    depois que a anterior termina, como a Timeline. */}
                 <span
                   aria-hidden
                   data-estado={e}
                   className={cn(
                     "absolute inset-0 origin-left rounded-full",
                     linhaAnimada,
-                    e === "atual" ? "bg-primary-muted" : e === "atencao" ? rosaDeErro : e === "aguardando" ? ambarClaro : "bg-success/40",
-                    e === "pendente" || e === "desabilitada" ? "scale-x-0" : e === "atual" ? "scale-x-100 delay-[var(--duration-slow)]" : "scale-x-100",
+                    tomDaBarra[e],
+                    e === "atual" ? "scale-x-100 delay-[var(--duration-slow)]" : "scale-x-100",
                   )}
                 />
-                {e === "atencao" && (
-                  <span aria-hidden data-slot="stepper-alerta" className={cn(sinal, iconeNoCirculo, rosaDeErro, "text-error-text", pulsoDeAtencao)}>
-                    <ExclamationMark strokeWidth={3} />
-                  </span>
-                )}
-                {e === "aguardando" && (
-                  <span aria-hidden data-slot="stepper-aguardando" className={cn(sinal, iconeNoCirculo, ambarClaro, "text-warning-text")}>
-                    <Clock strokeWidth={2.5} />
-                  </span>
-                )}
-                {e === "desabilitada" && (
-                  <span aria-hidden data-slot="stepper-desabilitada" className={cn(sinal, iconeNoCirculo, "bg-disabled text-disabled-foreground")}>
-                    <Lock strokeWidth={2.5} />
-                  </span>
-                )}
+                <span aria-hidden data-slot={`stepper-sinal-${e}`} className={cn(sinal, iconeNoCirculo, tomDaBarra[e], e === "atencao" && pulsoDeAtencao)}>
+                  {sinalDaBarra[e]}
+                </span>
                 <span className="sr-only">{falado(i)}</span>
               </li>
             );
