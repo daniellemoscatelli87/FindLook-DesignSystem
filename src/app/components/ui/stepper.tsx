@@ -34,8 +34,8 @@ import { ExclamationMark } from "./icones-complementares";
  * - Precisa de atenção (`comAtencao`): fundo rosa claro de erro (--error-muted), contorno contínuo (--error-text) e o
  *   "!" sozinho, sem círculo (ExclamationMark, de ui/icones-complementares), no lugar do número ou do ícone, com o pulso
  *   das bolinhas da Lista de pilares (parado com "menos movimento"). Texto "Precisa de atenção" em --error-text onde há
- *   espaço, com o mesmo "!". Na barra: a parte no mesmo rosa claro, com contorno vermelho, e o "!" num círculo igual ao
- *   marcador dos outros modelos, que pulsa. Também reabre com `onIrPara`.
+ *   espaço, com o mesmo "!". Na barra: a parte no mesmo rosa claro, sólida e sem contorno, e o "!" num círculo
+ *   sólido do mesmo rosa, sem contorno (como o relógio e o cadeado), que pulsa. Também reabre com `onIrPara`.
  * - Aguardando (`aguardando`): a etapa espera algo que não depende da pessoa (uma análise, uma confirmação). Fundo âmbar
  *   claro (--warning-muted) e relógio (--warning-text) no lugar do número ou do ícone, sem pulso. Na barra: parte no
  *   mesmo âmbar claro, com o relógio num círculo igual ao marcador dos outros modelos. Reabre com `onIrPara`.
@@ -175,7 +175,7 @@ const ambarClaro = "bg-card bg-[linear-gradient(var(--warning-muted),var(--warni
    do texto, para ele ficar à mesma distância que o relógio e o cadeado. */
 const exclamacaoNoTexto = "-ml-1.5 -mr-1 size-4 shrink-0";
 /* Rosa claro de erro da etapa que precisa de atenção na barra: o --error-muted dos marcadores, sobre o fundo do card,
-   pelo mesmo motivo do âmbar. O contorno vermelho é o --error-text dos marcadores. */
+   pelo mesmo motivo do âmbar. Sólido e sem contorno, como as outras partes da barra. */
 const rosaDeErro = "bg-card bg-[linear-gradient(var(--error-muted),var(--error-muted))]";
 
 const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -310,7 +310,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
   /* Sinal redondo no meio de uma parte da barra ("!", relógio ou cadeado). No celular (Stepper com menos de 40rem),
      círculo de 24 px; a partir de 40rem, 32 px. Os três ficam dentro de um círculo igual ao marcador dos outros
-     modelos: a mesma base clara (o "!" também com o contorno vermelho) e o ícone a cerca de 45% do círculo (12 e 14 px). */
+     modelos: a mesma base clara, sólida e sem contorno, e o ícone a cerca de 45% do círculo (12 e 14 px). */
   const sinal = "absolute left-1/2 top-1/2 z-10 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full @min-[40rem]/stepper:size-8";
   const iconeNoCirculo = "[&>svg]:size-3 @min-[40rem]/stepper:[&>svg]:size-3.5";
 
@@ -336,7 +336,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
             const e = estado(i);
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative h-2 rounded-full bg-secondary">
-                {/* Cores da barra: verde claro (passou), rosa claro (ativa), rosa claro de erro com contorno vermelho e o
+                {/* Cores da barra: verde claro (passou), rosa claro (ativa), rosa claro de erro com o
                     "!" num círculo (precisa de atenção), âmbar claro com o relógio num círculo (aguardando), cinza (ainda
                     vem, o próprio trilho) e o cadeado num círculo cinza (desabilitada). A ativa se acende depois que a
                     anterior termina, como a Timeline. */}
@@ -346,12 +346,12 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
                   className={cn(
                     "absolute inset-0 origin-left rounded-full",
                     linhaAnimada,
-                    e === "atual" ? "bg-primary-muted" : e === "atencao" ? cn(rosaDeErro, "shadow-[inset_0_0_0_1px_var(--error-text)]") : e === "aguardando" ? ambarClaro : "bg-success/40",
+                    e === "atual" ? "bg-primary-muted" : e === "atencao" ? rosaDeErro : e === "aguardando" ? ambarClaro : "bg-success/40",
                     e === "pendente" || e === "desabilitada" ? "scale-x-0" : e === "atual" ? "scale-x-100 delay-[var(--duration-slow)]" : "scale-x-100",
                   )}
                 />
                 {e === "atencao" && (
-                  <span aria-hidden data-slot="stepper-alerta" className={cn(sinal, iconeNoCirculo, rosaDeErro, "border-2 border-[var(--error-text)] text-error-text", pulsoDeAtencao)}>
+                  <span aria-hidden data-slot="stepper-alerta" className={cn(sinal, iconeNoCirculo, rosaDeErro, "text-error-text", pulsoDeAtencao)}>
                     <ExclamationMark strokeWidth={3} />
                   </span>
                 )}
