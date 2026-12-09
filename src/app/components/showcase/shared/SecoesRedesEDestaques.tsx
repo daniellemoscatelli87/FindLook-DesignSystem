@@ -289,7 +289,7 @@ export function SecaoCardDeDepoimentoHorizontal() {
         head={["Prop", "O que faz"]}
         rows={[
           [<Mono>orientacao</Mono>, "\"vertical\" (padrão): a pessoa embaixo, para grades e carrossel. \"horizontal\": a pessoa à esquerda e o texto à direita, para textos longos numa lista; abaixo de 36rem de largura do card, volta ao vertical."],
-          [<Mono>nome · cargo · foto · perfil · loja · nota</Mono>, "Os mesmos do card vertical. A nota fica no alto do texto, à direita; o selo do perfil, embaixo do nome."],
+          [<Mono>nome · cargo · foto · perfil · loja · nota</Mono>, "Os mesmos do card vertical. A nota fica no alto do texto, à direita; o selo do perfil, embaixo do nome. As partes da linha embaixo do nome (cargo e loja) ficam cada uma numa linha própria, sem o separador."],
           [<Mono>.ds-card-depoimento--horizontal · __corpo</Mono>, "O mesmo desenho em HTML puro: a classe modificadora na figure e o texto e a pessoa dentro de um .ds-card-depoimento__corpo."],
         ]}
       />

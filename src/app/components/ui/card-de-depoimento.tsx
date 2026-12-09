@@ -32,12 +32,15 @@ import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
  * - loja: o nome da loja, na linha do cargo. nota: a nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e
  *   número), no alto à direita.
  * - Não invente depoimentos nem notas: o conteúdo vem do produto, com autorização de quem escreveu.
+ * - A linha de apoio (cargo e loja; partes separadas por " · " no cargo também contam) é montada em partes: o "·" fica
+ *   preso à parte seguinte, então nunca sobra solto no fim de uma linha.
  *
  * Variante horizontal (`orientacao="horizontal"`): para textos longos numa lista, um card embaixo do outro (relatos de
  * uma pesquisa, respostas abertas, comentários). A pessoa fica numa coluna à esquerda, presa no alto, e o texto à
  * direita, separados por um divisor vertical; o texto corrido ganha a largura e o card fica mais baixo. Quem decide é a
  * largura do próprio card (não a da tela): abaixo de 36rem (576 px) ele volta a ser o card vertical de sempre, com a
- * pessoa embaixo. Não use lado a lado nem no carrossel (lá, o vertical). Mesmo hover, mesmas partes e mesma ordem para
+ * pessoa embaixo. Nas duas colunas, cada parte da linha de apoio ("Participação #48" e a data, ou o cargo e a loja)
+ * fica numa linha própria, sem o separador. Não use lado a lado nem no carrossel (lá, o vertical). Mesmo hover, mesmas partes e mesma ordem para
  * leitores de tela (o depoimento primeiro, depois quem escreveu).
  */
 
@@ -69,7 +72,10 @@ const SELO_DO_PERFIL: Record<PerfilDoDepoimento, string> = { consumidor: "Client
 const iniciais = (nome: string) => nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
 
 function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, orientacao = "vertical", children, className, onPointerMove, ...props }: CardDeDepoimentoProps) {
-  const linha = [cargo, loja].filter(Boolean).join(" · ");
+  // A linha de apoio em partes (cargo, loja e o que vier separado por " · "): o separador fica preso à parte que vem
+  // depois, então nunca sobra um "·" solto no fim de uma linha. No card horizontal, cada parte vai para uma linha
+  // própria, sem o separador.
+  const partes = [cargo, loja].filter((x): x is string => Boolean(x)).flatMap((x) => x.split(" · ")).filter(Boolean);
   const luz = useLuzDoCursor<HTMLElement>(onPointerMove, { contorno: false });
   const horizontal = orientacao === "horizontal";
   const conteudo = (
@@ -89,7 +95,16 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, orien
         )}
         <span className="ds-card-depoimento__quem">
           <span className="ds-card-depoimento__nome">{nome}</span>
-          {linha && <span className="ds-card-depoimento__cargo">{linha}</span>}
+          {partes.length > 0 && (
+            <span className="ds-card-depoimento__cargo">
+              {partes.map((p, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="ds-card-depoimento__separador"> ·{"\u00A0"}</span>}
+                  <span className="ds-card-depoimento__parte">{p}</span>
+                </React.Fragment>
+              ))}
+            </span>
+          )}
           {origem && <span className="ds-card-depoimento__origem">{origem}</span>}
           {perfil && (
             <span className="ds-card-depoimento__perfil">

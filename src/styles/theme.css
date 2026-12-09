@@ -1973,7 +1973,9 @@
          <figcaption class="ds-card-depoimento__pessoa">…</figcaption>
        </div>
      </figure>
-     As mesmas partes do card vertical, dentro do __corpo. O card mede a própria largura (container): a partir de 36rem
+     As mesmas partes do card vertical, dentro do __corpo. A linha de apoio vai em partes (<span class="ds-card-depoimento__parte">,
+     separadas por <span class="ds-card-depoimento__separador"> ·&nbsp;</span>); nas duas colunas, cada parte fica numa
+     linha própria, sem o separador. O card mede a própria largura (container): a partir de 36rem
      (576 px) a pessoa vai para uma coluna à esquerda (15rem, presa no alto) e o texto fica à direita, separados por um
      divisor vertical; abaixo disso, é o card vertical de sempre, com a pessoa embaixo. A ordem no HTML não muda (o
      depoimento primeiro, depois quem escreveu), então os leitores de tela leem igual nos dois. */
@@ -2001,6 +2003,9 @@
     }
     .ds-card-depoimento--horizontal .ds-card-depoimento__texto { grid-column: 2; grid-row: 1; padding-left: var(--space-6); }
     .ds-card-depoimento--horizontal .ds-card-depoimento__quem { justify-content: flex-start; }
+    /* Cada parte da linha de apoio numa linha própria, sem o separador (nada de "·" solto no fim da linha). */
+    .ds-card-depoimento--horizontal .ds-card-depoimento__parte { display: block; }
+    .ds-card-depoimento--horizontal .ds-card-depoimento__separador { display: none; }
     :is(.dark .ds-card-depoimento--horizontal, .ds-card-depoimento--horizontal.dark) .ds-card-depoimento__pessoa { border-right-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
   }
 

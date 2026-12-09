@@ -34,6 +34,8 @@ Card "Tabela padrão: texto longo na linha" (tm-extra-8). Em Pesquisas › Dados
 - **Hover:** o mesmo do card vertical (luz na cor da marca seguindo o cursor, sobe 6 px com `--shadow-xl`, só com mouse); com "menos movimento", sem subida e luz parada.
 - **Tema escuro:** o vidro do card com luz, como o vertical; o divisor vertical usa o branco do vidro.
 
+- **Linha de apoio (cargo, loja, número da participação, data):** na versão de duas colunas, cada parte fica na sua linha e o ponto separador some; no card estreito e no vertical, as partes ficam juntas e o ponto vai preso à parte seguinte, então nunca sobra um "·" solto no fim de uma linha.
+
 ## Acessibilidade
 A ordem no HTML não muda (o texto no `blockquote`, depois a pessoa no `figcaption`), então os leitores de tela leem igual nos dois desenhos; a troca de colunas é só visual (grid). Texto com 4,5:1 ou mais; divisor e aspas decorativos. Nada depende do hover. Na lista, os cards ficam em `ul`/`li` com `aria-label`.
 
