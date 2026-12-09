@@ -22,7 +22,7 @@ function CodeBlockSimples({ children }: { children: string }) {
 }
 
 /*
- * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (estúdio ou FindLook). Os exemplos
+ * Documentação da regra da ação nos cards, do Card de publicação e do Botão de ações. O mesmo arquivo nos dois design systems; marca escolhe os exemplos (um conjunto por DS). Os exemplos
  * são fictícios: nenhum nome de loja, preço ou dado real.
  */
 export type Marca = "dm" | "fl";
@@ -103,7 +103,7 @@ function useTextos(marca: Marca): Textos {
   }
   return {
     uma: { titulo: t("Interview report", "Relatório das entrevistas"), texto: t("What people said and what was observed, separated.", "O que as pessoas disseram e o que foi observado, separados."), info: t("Updated today", "Atualizado hoje"), acao: t("Open report", "Abrir relatório") },
-    padrao: { titulo: t("Pilot Project Programme", "Programa Projeto Piloto"), texto: t("A new perspective on your business experience challenges.", "Uma nova perspectiva sobre os desafios de experiência do seu negócio."), principal: t("I want to take part", "Quero participar"), secundaria: t("Learn more", "Saiba mais") },
+    padrao: { titulo: t("Acceleration Programme", "Programa de Aceleração"), texto: t("Support to investigate and improve your customers' experience.", "Apoio para investigar e melhorar a experiência dos seus clientes."), principal: t("I want to take part", "Quero participar"), secundaria: t("Learn more", "Saiba mais") },
     importante: { titulo: t("Proposal sent (example)", "Proposta enviada (exemplo)"), texto: t("Both answers matter here: approve, or ask for changes before approving.", "As duas respostas importam aqui: aprovar, ou pedir ajustes antes de aprovar."), principal: t("Approve proposal", "Aprovar proposta"), secundaria: t("Ask for changes", "Pedir ajustes") },
     mais: {
       titulo: t("Alignment meeting (example)", "Reunião de alinhamento (exemplo)"), texto: t("The most used action stays in sight; the others go in the Actions button.", "A ação mais usada fica à vista; as outras, no botão Ações."), principal: t("Join the meeting", "Entrar na reunião"),
@@ -387,8 +387,8 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
       <SectionHeader
         title={t("Ready-made component: publication card", "Componente pronto: card de publicação")}
         description={marca === "fl"
-          ? "Para publicações da FindLook: novidades da plataforma, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
-          : t("For articles, insights and news (the home page \"Insights & articles\"). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (os \"Insights & artigos\" da página inicial). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
+          ? "Para publicações de uma plataforma: novidades, moda, promoções. Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Ler publicação →\" à direita. O card inteiro abre a publicação."
+          : t("For articles, insights and news (an \"Insights & articles\" section). Photo with an optional badge, category in the brand colour and date, title, summary with a line limit, divider and the action line: reading time on the left and \"Read article →\" on the right. The whole card opens the article.", "Para artigos, insights e notícias (uma seção \"Insights & artigos\"). Foto com selo opcional, categoria na cor da marca e data, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Ler artigo →\" à direita. O card inteiro abre o artigo.")}
       />
       <div className="space-y-6">
         <div>
@@ -456,8 +456,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("Actions button", "Botão de ações")}
         description={t(
-          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of the restricted area. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
-          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações da área restrita. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
+          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of admin areas. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações das áreas administrativas. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
         )}
       />
       <div className="grid gap-5 md:grid-cols-2">
@@ -471,7 +471,7 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
         <div className="rounded-xl border border-border bg-card p-6">
           <Rotulo>{t("Phone (or soIcone)", "Celular (ou soIcone)")}</Rotulo>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <BotaoDeAcoes soIcone opcoes={x.mais.opcoes} />
+            <BotaoDeAcoes soIcone contexto={x.mais.titulo} opcoes={x.mais.opcoes} />
             <Button size="sm">{x.mais.principal}</Button>
           </div>
         </div>
@@ -483,7 +483,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           [t("Menu", "Menu"), t("The DS Dropdown, aligned to the right edge of the button. Each option with a Lucide icon and a short verb.", "O Dropdown do DS, alinhado à borda direita do botão. Cada opção com um ícone Lucide e um verbo curto.")],
           [t("Delete", "Excluir"), t("Destructive options go last, in the error colour, after a separator. Irreversible actions open a confirmation.", "Opções destrutivas ficam por último, na cor de erro, depois de um separador. Ações irreversíveis abrem uma confirmação.")],
           [t("Keyboard", "Teclado"), t("Enter, Space or down arrow open; arrows move through the options; Esc closes and returns focus to the button.", "Enter, Espaço ou seta para baixo abrem; as setas percorrem as opções; Esc fecha e devolve o foco ao botão.")],
-          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (or the rotulo), also when only the dots show.", "O botão se chama sempre \"Ações\" (ou o rotulo), também quando só os pontinhos aparecem.")],
+          [t("Hint (icon only)", "Dica (só ícone)"), t("With soIcone, the button is called \"More actions\" and that name shows in the DS short hint (mouse and keyboard focus). On touch, the tap opens the menu, with no hint.", "Com soIcone, o botão se chama \"Mais ações\" e esse nome aparece na Dica curta do DS (mouse e foco do teclado). No toque, o toque abre o menu, sem dica.")],
+          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (\"More actions\" with soIcone, or the rotulo), also when only the dots show. In a list, contexto adds what the row shows, only for screen readers: \"More actions: Aurora Store\"; the hint stays \"More actions\".", "O botão se chama sempre \"Ações\" (\"Mais ações\" com soIcone, ou o rotulo), também quando só os pontinhos aparecem. Numa lista, contexto acrescenta o que a linha mostra, só para o leitor de tela: \"Mais ações: Loja Aurora\"; a dica continua \"Mais ações\".")],
         ]}
       />
       <DoDont
@@ -496,14 +497,16 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           t("A menu with a single option: show the button directly.", "Um menu com uma opção só: mostre o botão direto."),
           t("Hide the main action inside the menu.", "Esconder a ação principal dentro do menu."),
           t("A different icon for \"more actions\" in each screen.", "Um ícone diferente para \"mais ações\" em cada tela."),
+          t("Put the row's name in the hint (\"Actions of Aurora Store\"): the hint says \"More actions\"; the name goes in contexto.", "Pôr o nome da linha na dica (\"Ações de Loja Aurora\"): a dica diz \"Mais ações\"; o nome vai em contexto."),
           t("Use it for the actions of the whole page: that is the More actions button (BotaoMaisAcoes).", "Usar para as ações da página toda: isso é o botão Mais ações (BotaoMaisAcoes)."),
         ]}
       />
       <CodeBlockSimples>{`import { BotaoDeAcoes } from "@/app/components/ui/botao-de-acoes";
 
 <BotaoDeAcoes
-  rotulo="Ações"                      // padrão; no celular, só para leitores de tela
-  soIcone={false}                      // true: os 3 pontinhos em qualquer largura
+  rotulo="Ações"                      // padrão ("Mais ações" com soIcone); no celular, só para leitores de tela
+  soIcone={false}                      // true: os 3 pontinhos em qualquer largura, com a dica "Mais ações"
+  contexto={loja.nome}                 // opcional: só para o leitor de tela ("Mais ações: Loja Aurora")
   opcoes={[
     { rotulo: "Editar", icone: <Pencil />, onSelect: editar },
     { rotulo: "Ver na página", icone: <Eye />, href: "/…", novaAba: true },

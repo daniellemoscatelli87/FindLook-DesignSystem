@@ -26,6 +26,7 @@ import { FormularioDeRelato } from "../ui/formulario-de-relato";
 import { CardIndicador } from "../ui/painel-dados";
 import { Gauge } from "lucide-react";
 import { AberturaDeDesempenho } from "./AberturaDeDesempenho";
+import { VejaEm } from "./shared/VejaEm";
 
 /* Termômetro de exemplo (fictício): faixas genéricas, só para demonstrar o componente. */
 const FAIXAS_EXEMPLO: FaixaDoTermometro[] = [
@@ -36,8 +37,8 @@ const FAIXAS_EXEMPLO: FaixaDoTermometro[] = [
   { id: "n5", nome: "Nível 5", inicio: 90, fim: 100, tom: 5 },
 ];
 
-/* Padrões do produto: componentes trazidos do produto FindLook (busca do hero, loja e mapa e cadastro do lojista),
-   para o produto copiar daqui. As telas do admin entram só quando a decisão final for tomada no FindLook. Todos os dados desta página são exemplos fictícios. */
+/* Padrões do produto: componentes de produto (busca do hero, loja e mapa e cadastro do lojista), prontos para
+   usar. As telas do admin entram só quando o desenho final estiver decidido. Todos os dados desta página são exemplos fictícios. */
 
 const codigo = "whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground";
 
@@ -87,8 +88,8 @@ export function ProdutoShowcase() {
         eyebrow={t("Components", "Componentes")}
         title={t("Product **patterns**", "Padrões do **produto**")}
         description={t(
-          "Components brought from the FindLook product, so the product can copy them from here: the hero search, store card and map, and the store registration. They only present: data, saving and business rules stay in the product. All data on this page is fictitious example data.",
-          "Componentes trazidos do produto FindLook para o produto copiar daqui: a busca do hero, o card de loja e o mapa, e o cadastro do lojista. Eles só apresentam: dados, gravação e regras de negócio ficam no produto. Todos os dados desta página são exemplos fictícios.",
+          "Componentes de produto prontos para usar: a busca do hero, o card de loja e o mapa, e o cadastro do lojista. Eles só apresentam: dados, gravação e regras de negócio ficam no produto. Todos os dados desta página são exemplos fictícios.",
+          "Componentes de produto prontos para usar: a busca do hero, o card de loja e o mapa, e o cadastro do lojista. Eles só apresentam: dados, gravação e regras de negócio ficam no produto. Todos os dados desta página são exemplos fictícios.",
         )}
       />
 
@@ -174,7 +175,7 @@ export function ProdutoShowcase() {
               )}
             />
           }
-          convite={<ConviteAoMapa link={{ rotulo: "Conhecer a FindLook para lojistas", href: "#produto-loja-mapa" }} />}
+          convite={<ConviteAoMapa link={{ rotulo: "Conhecer a plataforma para lojas", href: "#produto-loja-mapa" }} />}
         />
         <GradeDeCards className="min-w-0 gap-4 sm:grid-cols-2">
           <ItemDaGrade className="min-w-0 space-y-2">
@@ -192,7 +193,7 @@ export function ProdutoShowcase() {
             <FaixaDeParceiros />
           </div>
           <div className="dark overflow-hidden rounded-xl bg-[var(--graphite-950)]">
-            <FaixaDeParceiros tom="escuro" titulo="Lojas e marcas na FindLook" />
+            <FaixaDeParceiros tom="escuro" titulo="Lojas e marcas parceiras" />
           </div>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
@@ -218,7 +219,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
 <MapaDeLojas
   mapa={<MapaInterativo selecionada={id} onSelecionar={setId} />}   // o mapa do produto
   lojas={lojas} selecionada={id} onSelecionar={setId}
-  convite={<ConviteAoMapa link={{ rotulo: "Conhecer a FindLook para lojistas", href: "/para-lojistas/" }} />}
+  convite={<ConviteAoMapa link={{ rotulo: "Conhecer a plataforma para lojas", href: "/para-parceiros/" }} />}
 />
 <CardDeLoja nome={l.nome} estilo={l.estilo} bairro={l.bairro} acao={{ rotulo: "Ver perfil", href: l.url }} />
 <FaixaDeParceiros parceiros={[{ nome: "Loja", logo: "/parceiros/loja.svg" }]} />`}</code></pre>
@@ -236,11 +237,11 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
         {/* A gaveta fica na linha dela e o cadastro em 5 etapas ganha a largura toda. */}
         <div data-cards-ignorar className="grid min-w-0 gap-6 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:items-start">
           <div className="min-w-0 space-y-3">
-            <SubTitle>{t("Drawer (store page, dark theme)", "Gaveta (página do lojista, tema escuro)")}</SubTitle>
+            <SubTitle>{t("Gaveta (página para parceiros, tema escuro)", "Gaveta (página para parceiros, tema escuro)")}</SubTitle>
             <MolduraCelular escuro rotulo={t("Phone demo of the registration drawer", "Demonstração da gaveta de cadastro no celular")}>
               {(moldura) => (
                 <>
-                  <ConteudoFalso titulo="Sua loja merece ser descoberta." texto={t("Store page content (example).", "Conteúdo da página do lojista (exemplo).")} />
+                  <ConteudoFalso titulo="Título da página de exemplo." texto={t("Conteúdo da página para parceiros (exemplo).", "Conteúdo da página para parceiros (exemplo).")} />
                   <BarraFixaDoCelular icone={<Store />} somenteCelular={false} oculta={gaveta} onClick={() => setGaveta(true)}>Cadastrar minha loja</BarraFixaDoCelular>
                   <GavetaApresentarLoja
                     tom="escuro"
@@ -256,7 +257,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
           <div className="min-w-0 space-y-4 md:pt-9">
             <p className="text-body leading-relaxed text-foreground">O 1º passo acontece na gaveta “Vamos apresentar sua loja?”: só o nome da loja e o e-mail. Ao continuar, o produto abre o cadastro em 5 etapas, logo abaixo.</p>
             <ul className="space-y-2 text-body-sm leading-5 text-muted-foreground">
-              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Abre por todos os botões “Cadastrar minha loja”; na página do lojista, tom escuro.</li>
+              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom escuro.</li>
               <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> No celular, a barra fixa “Cadastrar minha loja” abre a mesma gaveta.</li>
               <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Continuar vazio mostra os erros e leva o foco ao primeiro campo.</li>
             </ul>
@@ -281,7 +282,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
         <div className="grid gap-4 lg:grid-cols-2">
           <Callout title={t("When to use", "Quando usar")}>
             <ul className="list-disc space-y-1 pl-5">
-              <li>{t("GavetaApresentarLoja opens from every “Register my store” button; on the store page, tom=\"escuro\". On phones, add BarraFixaDoCelular with “Register my store”.", "GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; na página do lojista, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.")}</li>
+              <li>{t("GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.", "GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.")}</li>
               <li>{t("Each step of the registration is an EtapaDoCadastro inside MolduraDoCadastro; the side column is optional.", "Cada etapa do cadastro é uma EtapaDoCadastro dentro da MolduraDoCadastro; a coluna lateral é opcional.")}</li>
               <li>Tudo se adapta à largura do próprio cadastro (container queries): a coluna lateral só fica ao lado com 896 px ou mais; os campos, dentro da GradeDeCampos, ficam dois por linha só quando cada um tem 240 px ou mais.</li>
               <li>{t("Data, CNPJ lookup, account creation and payment stay in the product.", "Dados, consulta do CNPJ, criação da conta e pagamento ficam no produto.")}</li>
@@ -321,9 +322,19 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
         <SectionHeader
           title={t("Performance page opening", "Abertura de página de desempenho")}
           description={t(
-            "Header with illustration (animated star), score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
-            "Cabeçalho com ilustração (estrela animada), card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
+            "A whole example page: the header with illustration at the top, score card, progress list, action checklist (done and to do) and a closing benefits strip with an action. Generic components; names, rules and texts come from the product. Fictitious data.",
+            "Uma página de exemplo inteira: o cabeçalho com ilustração no topo, card de nota, lista de progresso, checklist de ações (feito e a fazer) e faixa de benefícios com ação para fechar a página. Componentes genéricos; nomes, regras e textos vêm do produto. Dados fictícios.",
           )}
+        />
+        <VejaEm
+          secao="cabecalho-interno"
+          ancora="cabecalho-com-ilustracao"
+          titulo={t("The header has its own documentation", "O cabeçalho tem documentação própria")}
+          texto={t(
+            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) é a variação Temática do cabeçalho interno, documentada em Estrutura de página › Cabeçalho interno.",
+            "O cabeçalho com ilustração (título, frase de apoio, descrição, ilustração e a trilha) é a variação Temática do cabeçalho interno, documentada em Estrutura de página › Cabeçalho interno.",
+          )}
+          rotuloBotao={t("See the header", "Ver o cabeçalho")}
         />
         <AberturaDeDesempenho />
       </section>

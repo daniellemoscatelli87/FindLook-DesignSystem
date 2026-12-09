@@ -87,7 +87,7 @@ export type ColunaDaTabela<T> = {
    */
   cabecalho?: { selo?: string; valor?: string; complemento?: string };
 };
-/** Nome antigo (FindLook), mesmo tipo. */
+/** Nome antigo (deste DS), mesmo tipo. */
 export type ColunaAdaptavel<T> = ColunaDaTabela<T>;
 
 export type OrdemDaTabela = { coluna: string; direcao: "asc" | "desc" };

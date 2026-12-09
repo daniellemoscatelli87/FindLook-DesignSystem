@@ -6,7 +6,7 @@ import { DURACAO_MS, curvaCss } from "./movimento";
 
 /**
  * Cursor de demonstração: a seta grande que "conta a história" de uma demonstração em etapas (entra, clica no campo,
- * digita, aperta o botão), como na seção "Do outro lado da busca" da página do lojista.
+ * digita, aperta o botão), como numa seção que mostra, passo a passo, como algo funciona.
  * - CursorDeDemonstracao: a seta (branca, contorno grafite: visível sobre fundo claro e escuro), posicionada de forma
  *   absoluta dentro do palco (o contêiner com position: relative). Fica fora da leitura de tela e não recebe cliques.
  * - moverCursor(cursor, palco, alvo): leva a seta até o centro do alvo, com --ease-snappy; devolve uma promessa.

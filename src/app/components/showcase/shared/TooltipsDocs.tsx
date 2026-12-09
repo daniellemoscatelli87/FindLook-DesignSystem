@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Bell, CircleCheck, HelpCircle, Send, Settings, Store, ChevronRight, ClipboardCheck, Trash2 } from "lucide-react";
+import { Bell, CircleCheck, HelpCircle, LogOut, Send, Settings, Store, ChevronRight, ClipboardCheck, Trash2, UserRound } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "../../../i18n";
 import { Button } from "../../ui/button";
@@ -11,13 +11,14 @@ import { TooltipInformacional } from "../../ui/tooltip-informacional";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../../ui/dica-de-grafico";
 import { GraficoDeLinhas } from "../../ui/graficos-inteligencia";
 import { AvatarCircles } from "../../ui/avatar-circles";
+import { MenuDaConta, ItemDaConta } from "../../ui/menu-da-conta";
 import { Explicacao } from "../../ui/painel-dados";
 import { SectionHeader } from "./SectionHeader";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
 import { DataTable } from "./Guidance";
 
 /**
- * Tooltips: o padrão único dos balões, os cinco tipos, o motivo do botão
+ * Tooltips: o padrão único dos balões, os seis tipos, o motivo do botão
  * desabilitado e a mensagem abaixo (validação). Mesmo arquivo nos dois DS; em Overlays › Tooltips.
  */
 
@@ -105,9 +106,9 @@ function DemoLonga() {
 function DemoInformacional() {
   const { t } = useI18n();
   const bairros = [
-    { nome: "Hauer", regional: "Boqueirão", lojas: 410, conferir: 11 },
-    { nome: "Boqueirão", regional: "Boqueirão", lojas: 262, conferir: 4 },
-    { nome: "Xaxim", regional: "Boqueirão", lojas: 138, conferir: 0 },
+    { nome: "Centro", regional: "Sul", lojas: 410, conferir: 11 },
+    { nome: "Vila Nova", regional: "Sul", lojas: 262, conferir: 4 },
+    { nome: "Bela Vista", regional: "Sul", lojas: 138, conferir: 0 },
   ];
   return (
     <ShowcaseCard>
@@ -207,6 +208,25 @@ function DemoAvatar() {
   );
 }
 
+/* ── 6. Tooltip do menu da conta ── */
+function DemoMenuDaConta() {
+  const { t } = useI18n();
+  return (
+    <ShowcaseCard>
+      <Palco className="min-h-[18rem] content-start items-start justify-end pt-8" >
+        <div data-demo="menu-da-conta-balao" className="flex w-full max-w-md items-center justify-end rounded-lg border border-border bg-card px-3 py-2">
+          <MenuDaConta nome="Ana Oliveira" email="ana@exemplo.com" papel={t("Admin", "Administração")}>
+            <ItemDaConta icone={<UserRound />}>{t("My profile", "Meu perfil")}</ItemDaConta>
+            <ItemDaConta icone={<Settings />}>{t("Settings", "Configurações")}</ItemDaConta>
+            <ItemDaConta icone={<LogOut />}>{t("Sign out", "Sair")}</ItemDaConta>
+          </MenuDaConta>
+        </div>
+      </Palco>
+      <Exemplo>{t("Tap the avatar (sample person). Close with Esc or a tap outside.", "Toque no avatar (pessoa de exemplo). Feche no Esc ou tocando fora.")}</Exemplo>
+    </ShowcaseCard>
+  );
+}
+
 /* ── Motivo do botão desabilitado ── */
 function DemoMotivo() {
   const { t } = useI18n();
@@ -293,8 +313,8 @@ export function TooltipsDocs() {
         <SectionHeader
           title={t("Tooltips", "Tooltips")}
           description={t(
-            "One standard for every balloon: all of them are white, with a thin border and a small arrow that connects the balloon to the information it explains. Five types, the same look: white (--popover), 1 px border, 12 px corners, medium shadow and the arrow with the same border.",
-            "Um padrão só para todos os balões: todos são brancos, com borda fina e uma setinha que liga o balão à informação que ele explica. Cinco tipos, o mesmo desenho: branco (--popover), borda de 1 px, cantos de 12 px, sombra média e a seta com a mesma borda.",
+            "One standard for every balloon: all of them are white, with a thin border and a small arrow that connects the balloon to the information it explains. Six types, the same look: white (--popover), 1 px border, 12 px corners, medium shadow and the arrow with the same border.",
+            "Um padrão só para todos os balões: todos são brancos, com borda fina e uma setinha que liga o balão à informação que ele explica. Seis tipos, o mesmo desenho: branco (--popover), borda de 1 px, cantos de 12 px, sombra média e a seta com a mesma borda.",
           )}
         />
         <DataTable
@@ -305,12 +325,15 @@ export function TooltipsDocs() {
             [t("3. Information tooltip", "3. Tooltip informacional"), t("A card with title, numbers and an action.", "Um cartão com título, números e ação."), t("Click or tap; closes on X", "Clique ou toque; fecha no X"), "TooltipInformacional"],
             [t("4. Chart tooltip", "4. Tooltip de gráfico"), t("The value of the point or bar, with the series colour.", "O valor do ponto ou da barra, com a cor da série."), t("Hover, tap", "Mouse, toque"), "DicaDeGrafico"],
             [t("5. Avatar tooltip", "5. Tooltip do avatar"), t("Name and role of the person.", "Nome e papel da pessoa."), t("Hover, focus, tap", "Mouse, foco, toque"), "DicaDeAvatar"],
+            [t("6. Account menu tooltip", "6. Tooltip do menu da conta"), t("A light grey header with name and e-mail, and the list of account links below it, with no dividers.", "Um cabeçalho cinza claro com nome e e-mail e, embaixo, a lista de links da conta, sem divisórias."), t("Click or tap on the avatar; closes on Esc or outside", "Clique ou toque no avatar; fecha no Esc ou fora"), "MenuDaConta"],
           ]}
         />
         <ul className="m-0 grid list-disc gap-2 pl-5 text-body-sm leading-relaxed text-muted-foreground marker:text-muted-foreground sm:grid-cols-2">
           <li>{t("Rules for all: open on hover and on keyboard focus; on touch, open on tap and close on a tap outside; Esc closes.", "Regras para todos: abrem ao passar o mouse e no foco do teclado; no toque, abrem ao tocar e fecham ao tocar fora; Esc fecha.")}</li>
           <li>{t("Never the browser balloon (the title attribute): it doesn’t open on touch or keyboard and doesn’t follow the DS.", "Nunca o balão do navegador (atributo title): não abre no toque nem no teclado e não segue o DS.")}</li>
           <li>{t("Information the person needs to continue never lives only in a tooltip: it goes on the screen.", "Informação de que a pessoa precisa para seguir nunca fica só num balão: vai na tela.")}</li>
+          <li>{t("One balloon at a time: while an information tooltip is open, the short hints of the same place are off.", "Um balão por vez: enquanto um tooltip informacional está aberto, as dicas curtas do mesmo lugar ficam desligadas.")}</li>
+          <li>{t("The arrow always points at the centre of the element the balloon explains: the button, the chart point, the area of the map; in the account menu, the centre of the avatar (not of the whole button with the name). Only near the edge of the screen does it move, never leaving the balloon's corners.", "A seta aponta sempre para o centro do elemento que o balão explica: o botão, o ponto do gráfico, a área do mapa; no menu da conta, o centro do avatar (não o do botão inteiro, com o nome). Só perto da borda da tela ela se desloca, sem sair dos cantos do balão.")}</li>
           <li>{t("Plain HTML pages (no React): data-ds-dica=“…” with the theme.css classes, the same look.", "Páginas em HTML puro (sem React): data-ds-dica=“…” com as classes do theme.css, o mesmo desenho.")}</li>
         </ul>
       </section>
@@ -386,14 +409,17 @@ export function TooltipsDocs() {
         api={`import { TooltipInformacional } from "@/app/components/ui/tooltip-informacional";
 
 <TooltipInformacional
-  gatilho={<Button variant="secondary" size="sm">Hauer</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
-  rotulo="Bairro selecionado" titulo="Hauer" descricao="Regional Boqueirão"
+  gatilho={<Button variant="secondary" size="sm">Centro</Button>}   /* ou ancora={elemento} + aberto/onAbertoChange */
+  rotulo="Bairro selecionado" titulo="Centro" descricao="Regional Sul"
   numeros={[{ valor: "410", rotulo: "lojas no bairro" }, { valor: "+11", rotulo: "para conferir", destaque: true }]}
-  acoes={<Button asChild><Link href="/admin/mapeamento/lojas/?bairro=Hauer">Ver lojas do Hauer</Link></Button>}
+  acoes={<Button asChild><Link href="/lojas/?bairro=Centro">Ver lojas do Centro</Link></Button>}
 />`}
         faca={[
           t("Point the arrow at the chosen element (gatilho, or ancora for an SVG area of a map).", "Aponte a seta para o elemento escolhido (gatilho, ou ancora para uma área em SVG de um mapa)."),
           t("Keep one main action; a second one as a link.", "Mantenha uma ação principal; uma segunda, como link."),
+          t("On a map: open the card over the map, tied to the chosen area (lado=\"bottom\"); with zoom, use acompanhar (the card follows the area) and manterAbertoEm = the map (moving or zooming does not close it).", "Num mapa: abra o cartão por cima do mapa, preso à área escolhida (lado=\"bottom\"); com zoom, use acompanhar (o cartão segue a área) e manterAbertoEm = o mapa (mover ou dar zoom não fecha o cartão)."),
+          t("Preview on hover: with previa, the same card opens while the mouse (or keyboard focus) is on the area, without taking the pointer or the focus and without the X; a click on the area pins it as the normal card.", "Prévia no hover: com previa, o mesmo cartão abre enquanto o mouse (ou o foco do teclado) está na área, sem receber o ponteiro nem o foco e sem o X; um clique na área o fixa como o cartão normal."),
+          t("While it is open, turn off the short hints of the same chart or map (one balloon at a time).", "Enquanto ele está aberto, desligue as dicas curtas do mesmo gráfico ou mapa (um balão por vez)."),
         ]}
         naoFaca={[
           t("Don’t use it for a form or a long list: use a Dialog or a side panel.", "Não use para formulário nem lista longa: use um Dialog ou um painel lateral."),
@@ -403,7 +429,7 @@ export function TooltipsDocs() {
         <DemoInformacional />
         <Ficha itens={[
           [t("When not to use", "Quando não usar"), t("For a one-line hint (Short hint) or a definition (Long hint).", "Para uma dica de uma linha (Dica curta) ou uma definição (Dica longa).")],
-          [t("Variations", "Variações"), t("With one or two numbers (one can be highlighted in --primary-muted with --primary-text), with free content (children) and with one or two actions.", "Com um ou dois números (um pode ir em destaque, no --primary-muted com --primary-text), com conteúdo livre (children) e com uma ou duas ações.")],
+          [t("Variations", "Variações"), t("With one or two numbers (one can be highlighted in --primary-muted with --primary-text), with free content (children) and with one or two actions. The anchor can be an element or a computed rectangle ({ getBoundingClientRect }) read on the fly (an area of a map that zooms); limite keeps the card inside a block when it has to slide to fit.", "Com um ou dois números (um pode ir em destaque, no --primary-muted com --primary-text), com conteúdo livre (children) e com uma ou duas ações. A âncora pode ser um elemento ou um retângulo calculado ({ getBoundingClientRect }) lido na hora (a área de um mapa com zoom); limite mantém o cartão dentro de um bloco quando ele precisa deslizar para caber.")],
           [t("States", "Estados"), t("Closed; open (fade and zoom; none with reduced motion). Closes on X, Esc and a click or tap outside; focus returns to the trigger.", "Fechado; aberto (fade e zoom; sem animação com menos movimento). Fecha no X, no Esc e num clique ou toque fora; o foco volta ao gatilho.")],
           [t("Accessibility", "Acessibilidade"), t("Non-modal window (role=“dialog”) named by its title; focus goes into the card when it opens; the X has a 44 px touch area and an accessible name.", "Janela não modal (role=“dialog”) com o nome do título; o foco entra no cartão quando ele abre; o X tem área de toque de 44 px e nome acessível.")],
         ]} />
@@ -471,6 +497,36 @@ export function TooltipsDocs() {
         ]} />
       </SectionBlock>
 
+      <SectionBlock
+        id="tooltip-menu-da-conta"
+        titulo={t("6. Account menu tooltip", "6. Tooltip do menu da conta")}
+        quando={t("The menu that opens from the avatar in the header: a balloon with a light grey header (name and e-mail, plain text) and, below it, the account links with their icons, with no dividers. It opens on click or tap and closes on Esc, on a choice or on a tap outside.", "O menu que abre do avatar no cabeçalho: um balão com um cabeçalho cinza claro (nome e e-mail, como texto) e, embaixo, os links da conta com seus ícones, sem divisórias. Abre no clique ou toque e fecha no Esc, numa escolha ou num toque fora.")}
+        arquivo="src/app/components/ui/menu-da-conta.tsx"
+        nomes={["MenuDaConta", "CabecalhoDaConta", "ItemDaConta", "SeparadorDaConta"]}
+        api={`import { MenuDaConta, ItemDaConta } from "@/app/components/ui/menu-da-conta";
+
+<MenuDaConta nome="Ana Oliveira" email="ana@exemplo.com" papel="Administração">
+  <ItemDaConta icone={<UserRound />} onSelect={abrirPerfil}>Meu perfil</ItemDaConta>
+  <ItemDaConta icone={<LogOut />} onSelect={sair}>Sair</ItemDaConta>
+</MenuDaConta>`}
+        faca={[
+          t("Keep the header for who is signed in (name and e-mail, or a support line) and the list only for links and actions of the account.", "Deixe o cabeçalho para quem entrou (nome e e-mail, ou uma linha de apoio) e a lista só para links e ações da conta."),
+          t("Separate groups of actions by space (SeparadorDaConta), never by a line.", "Separe grupos de ações por espaço (SeparadorDaConta), nunca por linha."),
+        ]}
+        naoFaca={[
+          t("Don’t put lines between the header and the list or between the links.", "Não ponha linhas entre o cabeçalho e a lista nem entre os links."),
+          t("Don’t make the name or the e-mail a link, and don’t put a form inside.", "Não transforme o nome ou o e-mail em link, nem ponha formulário dentro."),
+        ]}
+      >
+        <DemoMenuDaConta />
+        <Ficha itens={[
+          [t("When not to use", "Quando não usar"), t("For other menus (DropdownMenu, BotaoDeAcoes) and for the name of a person who is not the one signed in (Avatar tooltip).", "Para outros menus (DropdownMenu, BotaoDeAcoes) e para o nome de outra pessoa que não quem entrou (Tooltip do avatar).")],
+          [t("Variations", "Variações"), t("Header with name and e-mail, name and support line (detalhe) or the three; one or more groups of links; trigger with photo or initials, with the role from 640 px. Full API and states in Overlays › Account menu.", "Cabeçalho com nome e e-mail, nome e linha de apoio (detalhe) ou os três; um ou mais grupos de links; gatilho com foto ou iniciais, com o papel a partir de 640 px. API e estados completos em Overlays › Menu da conta.")],
+          [t("States", "Estados"), t("Closed; open (fade and zoom, none with reduced motion), the arrow in the header's grey pointing at the centre of the avatar; link highlighted in light grey on mouse and keyboard; keyboard focus with the DS ring; after a tap, no ring on the avatar.", "Fechado; aberto (fade e zoom, sem animação com menos movimento), a seta no cinza do cabeçalho apontando para o centro do avatar; link em destaque cinza claro no mouse e no teclado; foco do teclado com o anel do DS; depois de um toque, nenhum anel no avatar.")],
+          [t("Accessibility", "Acessibilidade"), t("A menu (role=“menu”) opened by a button; arrows, Home and End move between links, Esc closes and returns focus to the avatar. Links 40 px tall (44 px on touch), header text above 4.5:1 on the grey.", "Um menu (role=“menu”) aberto por um botão; setas, Home e End passam pelos links, Esc fecha e devolve o foco ao avatar. Links de 40 px de altura (44 px no toque), texto do cabeçalho acima de 4,5:1 sobre o cinza.")],
+        ]} />
+      </SectionBlock>
+
       <section id="bloqueio-e-validacao" className="scroll-mt-32 space-y-16">
         <div className="space-y-6">
           <SectionHeader
@@ -528,7 +584,7 @@ export function TooltipsDocs() {
         <SectionBlock
           id="mensagem-abaixo"
           titulo={t("Message below (validation)", "Mensagem abaixo (validação)")}
-          quando={t("Required fields and invalid data. The button stays active; when the person taps it, each field with a problem shows its message below, the screen goes to the first one and screen readers hear how many to check. The model is the required field of the Dani Moscatelli site survey.", "Campos obrigatórios e dados inválidos. O botão fica ativo; quando a pessoa toca, cada campo com problema mostra a mensagem embaixo, a tela vai até o primeiro e o leitor de tela ouve quantos conferir. O modelo é o campo obrigatório da pesquisa do site Dani Moscatelli.")}
+          quando={t("Required fields and invalid data. The button stays active; when the person taps it, each field with a problem shows its message below, the screen goes to the first one and screen readers hear how many to check. The model is the required field of a survey.", "Campos obrigatórios e dados inválidos. O botão fica ativo; quando a pessoa toca, cada campo com problema mostra a mensagem embaixo, a tela vai até o primeiro e o leitor de tela ouve quantos conferir. O modelo é o campo obrigatório de uma pesquisa.")}
           arquivo="src/app/components/ui/campo.tsx · src/app/components/ui/input.tsx"
           nomes={["Campo", "MensagemDeErro", "irAoPrimeiroErro", "AnuncioDeErros"]}
           api={`const [tentou, setTentou] = useState(false);

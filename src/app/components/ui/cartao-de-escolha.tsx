@@ -10,8 +10,8 @@ import { IconeComBase } from "./painel-dados";
 
 /**
  * Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções
- * grandes, com ícone, título e uma linha de explicação, como "Como você vai usar a FindLook?" no cadastro
- * (proposta, tirada do cadastro do produto, que montava o cartão à mão).
+ * grandes, com ícone, título e uma linha de explicação, como "Como você vai usar a plataforma?" num cadastro
+ * (proposta, tirada de um cadastro que montava o cartão à mão).
  *
  * Quando usar: 2 a 4 opções que mudam o caminho da pessoa e precisam de uma frase de explicação. Para opções curtas
  * (uma ou duas palavras), use o Controle segmentado; para listas longas, o Select; para várias escolhas ao mesmo tempo,

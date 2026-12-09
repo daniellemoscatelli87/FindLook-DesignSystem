@@ -20,7 +20,7 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
   const [largura, setLargura] = useState<"celular" | "maior">("celular");
   const celular = largura === "celular";
   return (
-    <div id="header-logo-celular" className="mt-8 scroll-mt-32">
+    <section id="header-logo-celular" className="mt-8 scroll-mt-32">
       <h3 className="font-[family-name:var(--font-display)] text-body font-semibold tracking-[-0.01em] text-foreground mb-1">
         {t("Logo on phones", "Logo no celular")}
       </h3>
@@ -58,8 +58,8 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
         </div>
         <p className="mt-3 text-label text-muted-foreground" aria-live="polite">
           {celular
-            ? t(`Phone: only the ${nome} symbol, next to the menu button.`, `Celular: só o símbolo da ${nome}, ao lado do botão de menu.`)
-            : t(`From 640 px: the full ${nome} logo, with the name.`, `A partir de 640 px: o logo completo da ${nome}, com o nome.`)}
+            ? t("Phone: only the brand symbol, next to the menu button.", "Celular: só o símbolo da marca, ao lado do botão de menu.")
+            : t("From 640 px: the full brand logo, with the name.", "A partir de 640 px: o logo completo da marca, com o nome.")}
         </p>
       </div>
       <div className="mt-4">
@@ -74,6 +74,6 @@ export function LogoNoCelularDocs({ simbolo, completo, completoEscuro, nome }: {
           ]}
         />
       </div>
-    </div>
+    </section>
   );
 }

@@ -46,7 +46,7 @@ const microcopy: { contexto: string; escrever: string; evitar: string }[] = [
   { contexto: "Erro ao enviar foto", escrever: "A foto não subiu. Confira a conexão e tente de novo.", evitar: "Erro 500" },
 ];
 
-/* Textos de inteligência (painel do lojista e Inteligência da administração). Números fictícios. */
+/* Textos de inteligência (painel administrativo e área de análise). Números fictícios. */
 const exemplosInteligencia: ExemploDeEscrita[] = [
   {
     regra: "Jargão estatístico no título",

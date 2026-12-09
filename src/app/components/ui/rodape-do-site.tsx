@@ -17,7 +17,7 @@ import { IconeComBase } from "./painel-dados";
  * - linhaFinal: duas frases curtas (direitos, cidade e site).
  * - creditos: links pequenos (Privacidade, Termos de uso, Área administrativa) e a autoria.
  * Fundo do card (branco no tema claro), borda em cima. Links em --muted-foreground, hover em --foreground sublinhado.
- * `comoLink`: o link do produto (Next.js). Links sem href viram texto (por exemplo, "www.findlook.com.br").
+ * `comoLink`: o link do produto (Next.js). Links sem href viram texto (por exemplo, "www.exemplo.com.br").
  */
 
 export type LinkDoRodape = { rotulo: string; href?: string };

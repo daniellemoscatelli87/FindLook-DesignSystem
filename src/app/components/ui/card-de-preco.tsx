@@ -101,7 +101,7 @@ export type CardDePrecoProps = {
   /** Lista de recursos aberta. Controle no pai para abrir e fechar todos os cards juntos (ficam alinhados). */
   recursosAbertos?: boolean;
   onRecursosAbertosChange?: (aberto: boolean) => void;
-  /** Valor já formatado, por exemplo "R$ 149". */
+  /** Valor já formatado, por exemplo "R$ 99". */
   preco: string;
   /** Período depois do preço, por exemplo "/ mês". */
   periodo: string;

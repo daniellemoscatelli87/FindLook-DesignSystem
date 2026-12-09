@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { Button } from "./button";
 
 /**
- * Card de loja (FindLook): o cartão que abre ao tocar num pino do mapa e o item da lista "Lojas no mapa".
+ * Card de loja: o cartão que abre ao tocar num pino do mapa e o item da lista "Lojas no mapa".
  *
  * CardDeLoja: nome, estilo · bairro, selo "Exemplo fictício" (quando a loja é de exemplo) e a ação "Ver perfil".
  * A ação pode estar indisponível: o motivo aparece em texto, ligado ao botão por aria-describedby.
