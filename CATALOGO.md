@@ -87,7 +87,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.
 - **Funções e constantes:** `variaveisDoAlerta`
 - **Variantes:** `tom` = `info` · `sucesso` · `aviso` · `erro`
-- **Onde ver:** Feedback › Alerta com ação (`feedback#alerta-com-acao`) · Rótulos (`badges`, fora das seções)
+- **Onde ver:** Feedback › Alerta com ação (`feedback#alerta-com-acao`) · Etapas (Stepper) › Área de conteúdo (`stepper#stepper-conteudo`) · Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) · e mais 2 seções (ver `catalogo.json`)
 
 ### alternador-compacto
 
@@ -246,7 +246,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `FormularioApresentarLoja` (props: `variante`, `idTitulo`, `valoresIniciais`, `onContinuar`, `validar`, `hrefEntrar`, `textos`, `className`)
   - `GavetaApresentarLoja` (props: `aberta`, `onAbertaChange`, `tom`, `container`, `textos`)
-  - `MolduraDoCadastro` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `onIrPara`, `rotulo`, `variante`, `tituloDaLista`, `children`, `className`)
+  - `MolduraDoCadastro` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `rotulo`, `variante`, `tituloDaLista`, `aviso`, `children`, `className`)
   - `EtapaDoCadastro` (props: `titulo`, `explicacao`, `tituloRef`, `obrigatorios`, `erro`, `tituloDoErro`, `resumoDeErros`, `lateral`, `barra`, `onSubmit`, `children`)
   - `BarraDaEtapa` (props: `onVoltar`, `rotuloVoltar`, `rotuloContinuar`, `carregando`, `textoCarregando`, `desativado`, `descricaoDoContinuar`, `children`, `className`)
   - `LateralDaEtapa` (props: `icone`, `titulo`, `paragrafos`, `destaque`, `tom`, `iconeDestaque`, `className`)
@@ -1666,8 +1666,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/stepper.tsx](src/app/components/ui/stepper.tsx)
 - **Quando usar:** Stepper (indicador de etapas) — progresso de um formulário em várias telas: Mostra em que etapa a pessoa está, o que já fez e o que vem depois, com etapas de mesma largura, em quatro desenhos (abas numeradas, trilha com ícones, barra de progresso e lista vertical) e no StepperAcordeao. O mesmo arquivo nos dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.
 - **Componentes:**
-  - `Stepper` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `onIrPara`, `variante`, `rotulo`, `textos`, `className`)
-  - `StepperAcordeao` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `onIrPara`, `rotulo`, `textos`, `nivel`, `children`, `className`): StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o conteúdo; as feitas mostram o resumo do que foi preenchido e "Editar"; as próximas ficam fechadas e bloqueadas.
+  - `Stepper` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `variante`, `rotulo`, `textos`, `className`)
+  - `StepperAcordeao` (props: `etapas`, `atual`, `concluidas`, `comAtencao`, `aguardando`, `desabilitadas`, `onIrPara`, `rotulo`, `textos`, `nivel`, `children`, `className`): StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o conteúdo; as feitas mostram o resumo do que foi preenchido e "Editar"; as próximas ficam fechadas e bloqueadas.
 - **Onde ver:** Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) · Etapas (Stepper) › Estados das etapas (`stepper#stepper-estados`) · Etapas (Stepper) › Modelos (`stepper#stepper-modelos`) · e mais 1 seções (ver `catalogo.json`)
 
 ### surgir-ao-rolar
@@ -1923,8 +1923,8 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoValidacao`<br>Mensagem abaixo (validação) | Sobreposições › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:264](src/app/components/showcase/shared/TooltipsDocs.tsx#L264) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
 | `StorePanelDemo`<br>Variante: formulário "Cadastrar minha loja" (demonstração) | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:38](src/app/components/showcase/SidePanelShowcase.tsx#L38) | `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelContent`, `SidePanelFooter`, `SidePanelHeader`, `SidePanelTrigger` | 6 |
 | `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:28](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L28) | `Button`, `Campo`, `EtiquetaComMarcador`, `GradeDeCampos` | 1 |
-| `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:115](src/app/components/showcase/StepperShowcase.tsx#L115) | `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal`, `EtapaDoCadastro`, `GradeDeCampos` +5 | 1 |
-| `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:197](src/app/components/showcase/StepperShowcase.tsx#L197) |  | 1 |
+| `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:149](src/app/components/showcase/StepperShowcase.tsx#L149) | `AlertaComAcao`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CartaoDeEscolha`, `EstadoFinal`, `EtapaDoCadastro` +6 | 1 |
+| `BarraDeExemplo`<br>Controles: os estados da barra | Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:253](src/app/components/showcase/StepperShowcase.tsx#L253) |  | 1 |
 | `CardComLuzDocs` | Moldura do site › Card com luz (`site#site-card-com-luz`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:49](src/app/components/showcase/shared/CardComLuzDocs.tsx#L49) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
 | `SecaoBeneficiosDosDoisLados` | Moldura do site › Benefícios dos dois lados (`site#site-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
 | `FundoDeExemplo`<br>Camada de fundo do parallax nas demonstrações: o rosa de destaque com a textura de moda. | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) (+1) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:24](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L24) | `DoodleTexture`, `Parallax` | 1 |
@@ -2053,7 +2053,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Sobreposições › Sanfona (accordion) (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:519](src/app/components/showcase/OverlaysShowcase.tsx#L519) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Header global › Logo no celular (`header-global#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
 | Cabeçalho interno › Cabeçalho com ilustração (`cabecalho-interno#cabecalho-com-ilustracao`) | [src/app/components/showcase/AberturaDeDesempenho.tsx:168](src/app/components/showcase/AberturaDeDesempenho.tsx#L168) | `CabecalhoComIlustracao`, `IlustracaoEstrela` | 3 |
-| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:543](src/app/components/showcase/StepperShowcase.tsx#L543) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
+| Etapas (Stepper) › Voltar e Continuar (`stepper#stepper-controles`) | [src/app/components/showcase/StepperShowcase.tsx:651](src/app/components/showcase/StepperShowcase.tsx#L651) | `BarraDaEtapa`, `EtapaDoCadastro`, `MolduraDoCadastro` | 3 |
 | Moldura do site › Botão do WhatsApp (`site#site-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:242](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L242) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
 | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:290](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L290) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:353](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L353) | `CurvaSecao` | 4 |

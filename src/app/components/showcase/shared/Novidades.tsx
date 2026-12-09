@@ -91,7 +91,7 @@ const PELA_SECAO: Record<string, IconeDaNovidade> = {
   "secoes-depoimentos": "depoimento", "site-depoimentos": "depoimento", "secoes-pilares": "passos",
   "secoes-pilulas-destaque": "pilula", "site-pilulas-destaque": "pilula", "site-frentes": "cardComLuz",
   "site-card-com-luz": "cardComLuz", "site-rodape": "rodape", "site-cabecalho": "barra", "site-erro": "erro",
-  "sidepanel-anatomy": "painelLateral", "sidepanel-faixas": "painelLateral", "stepper-anatomy": "passos", "stepper-estados": "passos", "stepper-controles": "passos", "stepper-modelos": "passos", "stepper-conteudo": "passos", "stepper-modelo-abas": "passos", "stepper-modelo-icones": "passos", "stepper-modelo-barra": "passos", "stepper-modelo-lateral": "passos", "stepper-modelo-acordeao": "passos",
+  "sidepanel-anatomy": "painelLateral", "sidepanel-faixas": "painelLateral", "stepper-anatomy": "passos", "stepper-estados": "passos", "stepper-controles": "passos", "stepper-modelos": "passos", "stepper-conteudo": "passos", "stepper-avisos": "passos", "stepper-modelo-abas": "passos", "stepper-modelo-icones": "passos", "stepper-modelo-barra": "passos", "stepper-modelo-lateral": "passos", "stepper-modelo-acordeao": "passos",
   "stepper-demo": "passos", "template-dashboard": "painel", "template-icone-com-base": "iconeComBase",
   "template-painel": "painel", "template-painel-no-ar": "painel", "template-painel-pecas": "painel",
   "template-pricing": "preco", "template-flutuantes": "botao", "template-landing": "painel", "timeline-demo": "timeline",

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Bell, Building2, Monitor, Smartphone, Tablet, ClipboardCheck, Footprints, Layers, ListChecks, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles, UserRound, Users, UsersRound, Lightbulb,
+  Bell, Building2, Clock, FileText, Monitor, Smartphone, Tablet, ClipboardCheck, Footprints, Layers, ListChecks, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles, UserRound, Users, UsersRound, Lightbulb,
 } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Stepper, StepperAcordeao, type StepperEtapa, type StepperVariante } from "../ui/stepper";
@@ -9,6 +9,7 @@ import { Campo, GradeDeCampos } from "../ui/campo";
 import { GrupoDeCartoesDeEscolha, CartaoDeEscolha } from "../ui/cartao-de-escolha";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
+import { AlertaComAcao } from "../ui/alerta-com-acao";
 import { SegmentedControl } from "../ui/segmented-control";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
@@ -32,6 +33,39 @@ function etapasDeExemplo(t: T): StepperEtapa[] {
     { titulo: t("Preferences", "Preferências"), descricao: t("How we reach you", "Como falamos com você"), icone: <Bell />, resumo: t("Notices by e-mail", "Avisos por e-mail") },
     { titulo: t("Review", "Revisão"), descricao: t("Check before sending", "Confira antes de enviar"), icone: <ClipboardCheck /> },
   ];
+}
+
+/** Seis etapas para mostrar os seis estados de uma vez (feita, atenção, aguardando, atual, próxima e desabilitada). Nomes
+ *  curtos, para as seis abas caberem com a mesma largura no computador. */
+function etapasDosEstados(t: T): StepperEtapa[] {
+  const [dados, empresa, endereco, preferencias, revisao] = etapasDeExemplo(t);
+  const anexos: StepperEtapa = { titulo: t("Files", "Anexos"), descricao: t("Proof of address", "Comprovante de endereço"), icone: <FileText />, resumo: t("proof.pdf · under review", "comprovante.pdf · em análise") };
+  return [{ ...dados!, titulo: t("Details", "Dados") }, empresa!, anexos, endereco!, { ...preferencias!, titulo: t("Notices", "Avisos") }, revisao!];
+}
+/** Etapa de cada uma das seis (a de documentos não tem campos no exemplo). */
+const indiceDoExemplo = [0, 1, -1, 2, 3, 4];
+
+/** Entrada dos avisos da etapa: esmaecer e descer um pouco; sem animação com "menos movimento". */
+const entradaDoAviso = "animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none";
+
+/** Os dois avisos de exemplo: erro (etapa com problema) e aviso com relógio (etapa aguardando). */
+function AvisosDoExemplo({ erro, espera, onFecharErro, onFecharEspera }: { erro: boolean; espera: boolean; onFecharErro: () => void; onFecharEspera: () => void }) {
+  const { t } = useI18n();
+  if (!erro && !espera) return null;
+  return (
+    <>
+      {erro && (
+        <AlertaComAcao tom="erro" titulo={t("We could not find this postcode", "Não encontramos este CEP")} onFechar={onFecharErro} rotuloFechar={t("Close notice", "Fechar aviso")} className={entradaDoAviso}>
+          {t("You can keep going and fix it later, back in the Address step.", "Você pode seguir e corrigir depois, voltando à etapa Endereço.")}
+        </AlertaComAcao>
+      )}
+      {espera && (
+        <AlertaComAcao tom="aviso" icone={<Clock />} titulo={t("We are checking your company", "Estamos conferindo os dados da empresa")} onFechar={onFecharEspera} rotuloFechar={t("Close notice", "Fechar aviso")} className={entradaDoAviso}>
+          {t("It takes up to 1 business day (example). You can continue meanwhile.", "Leva até 1 dia útil (exemplo). Você pode continuar enquanto isso.")}
+        </AlertaComAcao>
+      )}
+    </>
+  );
 }
 
 function perguntas(t: T) {
@@ -118,6 +152,13 @@ function FluxoDeExemplo({ modelo, rotulo, longo = true, inicio = 0 }: { modelo: 
   const textos = perguntas(t);
   const [atual, setAtual] = useState(inicio);
   const [feitas, setFeitas] = useState<number[]>(() => Array.from({ length: inicio }, (_, i) => i));
+  // Avisos (fora do acordeão): ao sair de Empresa, ela fica aguardando (aviso âmbar); ao sair de Endereço, ela precisa de
+  // atenção (aviso vermelho). Os avisos ficam nas etapas seguintes até a pessoa fechar.
+  const comAvisos = modelo !== "acordeao";
+  const [espera, setEspera] = useState<number[]>([]);
+  const [atencao, setAtencao] = useState<number[]>([]);
+  const [avisoErro, setAvisoErro] = useState(false);
+  const [avisoEspera, setAvisoEspera] = useState(false);
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(true);
   const ultima = etapas.length - 1;
@@ -136,10 +177,14 @@ function FluxoDeExemplo({ modelo, rotulo, longo = true, inicio = 0 }: { modelo: 
   const avancar = (e: React.FormEvent) => {
     e.preventDefault();
     setFeitas((f) => (f.includes(atual) ? f : [...f, atual]));
+    if (comAvisos && atual === 1 && !espera.includes(1)) { setEspera((l) => [...l, 1]); setAvisoEspera(true); }
+    if (comAvisos && atual === 2 && !atencao.includes(2)) { setAtencao((l) => [...l, 2]); setAvisoErro(true); }
     setAtual((a) => a + 1);
   };
   const voltar = () => setAtual((a) => Math.max(0, a - 1));
-  const recomecar = () => { setFeitas([]); setAtual(0); };
+  const recomecar = () => { setFeitas([]); setEspera([]); setAtencao([]); setAvisoErro(false); setAvisoEspera(false); setAtual(0); };
+  // Ao fechar um aviso, o foco volta ao título da etapa (o botão Fechar some).
+  const fechar = (setar: (v: boolean) => void) => () => { setar(false); tituloRef.current?.focus({ preventScroll: true }); };
   const barra = (
     <BarraDaEtapa
       onVoltar={atual > 0 ? voltar : undefined}
@@ -175,7 +220,18 @@ function FluxoDeExemplo({ modelo, rotulo, longo = true, inicio = 0 }: { modelo: 
   }
 
   return (
-    <MolduraDoCadastro variante={modelo} etapas={etapas} atual={atual} concluidas={feitas} onIrPara={setAtual} rotulo={rotulo} tituloDaLista={t("Sign-up", "Cadastro")}>
+    <MolduraDoCadastro
+      variante={modelo}
+      etapas={etapas}
+      atual={atual}
+      concluidas={feitas}
+      comAtencao={atencao}
+      aguardando={espera}
+      onIrPara={setAtual}
+      rotulo={rotulo}
+      tituloDaLista={t("Sign-up", "Cadastro")}
+      aviso={!fim && (avisoErro || avisoEspera) ? <AvisosDoExemplo erro={avisoErro} espera={avisoEspera} onFecharErro={fechar(setAvisoErro)} onFecharEspera={fechar(setAvisoEspera)} /> : undefined}
+    >
       {fim ? final : (
         <EtapaDoCadastro
           key={atual}
@@ -198,7 +254,7 @@ function BarraDeExemplo({ rotulo, children }: { rotulo: string; children: React.
   return (
     <div className="min-w-0">
       <p className="mb-2 text-body-sm font-semibold text-foreground">{rotulo}</p>
-      <form onSubmit={(e) => e.preventDefault()} className="@container/etapa rounded-xl border border-border bg-card">
+      <form onSubmit={(e) => e.preventDefault()} className="@container/etapa rounded-xl border border-border bg-card pt-8">
         {children}
       </form>
     </div>
@@ -209,11 +265,16 @@ function BarraDeExemplo({ rotulo, children }: { rotulo: string; children: React.
 /** Um modelo com todos os estados ao mesmo tempo, num espaço do tamanho de um celular, de um tablet ou de um computador. */
 function EstadosELargura({ modelo, nome }: { modelo: Modelo; nome: string }) {
   const { t } = useI18n();
-  const etapas = etapasDeExemplo(t);
+  // Fora do acordeão, seis etapas com os seis estados: feita, atenção, aguardando, atual, próxima e desabilitada.
+  const seis = modelo !== "acordeao";
+  const etapas = seis ? etapasDosEstados(t) : etapasDeExemplo(t);
   const [tela, setTela] = useState<"celular" | "tablet" | "computador">("computador");
-  const [atual, setAtual] = useState(2);
-  const concluidas = [0, 1, 2].filter((i) => i !== atual);
+  const [atual, setAtual] = useState(seis ? 3 : 2);
+  const concluidas = (seis ? [0, 1, 2, 3] : [0, 1, 2]).filter((i) => i !== atual);
   const comAtencao = atual === 1 ? [] : [1];
+  const aguardando = seis && atual !== 2 ? [2] : [];
+  const desabilitadas = seis ? [5] : [];
+  const indice = seis ? indiceDoExemplo[atual] ?? -1 : atual;
   const rotulo = `${t("Every state", "Todos os estados")} · ${nome}`;
   const larguras = { celular: "min(360px, 100%)", tablet: "min(720px, 100%)", computador: "100%" } as const;
   const conteudo = <p className="px-4 py-6 text-body-sm text-muted-foreground @min-[40rem]/etapa:px-6">{t("Content of the current step.", "Conteúdo da etapa atual.")}</p>;
@@ -237,13 +298,13 @@ function EstadosELargura({ modelo, nome }: { modelo: Modelo; nome: string }) {
         {modelo === "acordeao" ? (
           <StepperAcordeao etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={setAtual} rotulo={rotulo}>{conteudo}</StepperAcordeao>
         ) : modelo === "vertical" ? (
-          <MolduraDoCadastro variante="vertical" etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={setAtual} rotulo={rotulo} tituloDaLista={t("Sign-up", "Cadastro")}>
-            <EtapaDoCadastro titulo={perguntas(t)[atual]?.titulo ?? ""} explicacao={perguntas(t)[atual]?.explicacao}>
-              <CamposDaEtapa indice={atual} onIrPara={setAtual} />
+          <MolduraDoCadastro variante="vertical" etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} aguardando={aguardando} desabilitadas={desabilitadas} onIrPara={setAtual} rotulo={rotulo} tituloDaLista={t("Sign-up", "Cadastro")}>
+            <EtapaDoCadastro titulo={indice >= 0 ? perguntas(t)[indice]!.titulo : t("Send a proof of address", "Envie um comprovante de endereço")} explicacao={indice >= 0 ? perguntas(t)[indice]!.explicacao : t("A recent bill in your name or the company's.", "Uma conta recente no seu nome ou no da empresa.")}>
+              {indice >= 0 ? <CamposDaEtapa indice={indice} onIrPara={setAtual} /> : conteudo}
             </EtapaDoCadastro>
           </MolduraDoCadastro>
         ) : (
-          <Stepper variante={modelo} etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} onIrPara={modelo === "barra" ? undefined : setAtual} rotulo={rotulo} />
+          <Stepper variante={modelo} etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} aguardando={aguardando} desabilitadas={desabilitadas} onIrPara={modelo === "barra" ? undefined : setAtual} rotulo={rotulo} />
         )}
       </div>
     </ShowcaseCard>
@@ -306,6 +367,41 @@ function CombinacoesDeConteudo() {
   );
 }
 
+/* ── Área de conteúdo: avisos da etapa ────────────────────────────── */
+function AvisosNaEtapa() {
+  const { t } = useI18n();
+  const etapas = etapasDeExemplo(t);
+  const textos = perguntas(t);
+  const [erro, setErro] = useState(true);
+  const [espera, setEspera] = useState(true);
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  const vazio = () => undefined;
+  const fechar = (setar: (v: boolean) => void) => () => { setar(false); tituloRef.current?.focus({ preventScroll: true }); };
+  return (
+    <div className="space-y-4">
+      <MolduraDoCadastro
+        etapas={etapas}
+        atual={3}
+        concluidas={[0, 1, 2]}
+        comAtencao={[2]}
+        aguardando={[1]}
+        onIrPara={vazio}
+        rotulo={t("Steps of the notices example", "Etapas do exemplo de avisos")}
+        aviso={erro || espera ? <AvisosDoExemplo erro={erro} espera={espera} onFecharErro={fechar(setErro)} onFecharEspera={fechar(setEspera)} /> : undefined}
+      >
+        <EtapaDoCadastro titulo={textos[3]!.titulo} explicacao={textos[3]!.explicacao} tituloRef={tituloRef} barra={<BarraDaEtapa onVoltar={vazio} />}>
+          <CamposDaEtapa indice={3} />
+        </EtapaDoCadastro>
+      </MolduraDoCadastro>
+      {!erro && !espera && (
+        <Button variant="secondary" onClick={() => { setErro(true); setEspera(true); }}>
+          {t("Show the notices again", "Mostrar os avisos de novo")}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** Lista de tokens que não quebra no meio do nome. */
 const tokens = (lista: string) => <span className="flex flex-wrap gap-1">{lista.split(" · ").map((n) => <Mono key={n}>{n}</Mono>)}</span>;
 
@@ -327,6 +423,8 @@ type FichaDoModelo = {
 export function StepperShowcase() {
   const { t } = useI18n();
   const etapas = etapasDeExemplo(t);
+  /* Os seis estados de uma vez: feita, atenção, aguardando, atual, próxima e desabilitada. */
+  const seisEstados = { etapas: etapasDosEstados(t), atual: 3, concluidas: [0, 1, 2], comAtencao: [1], aguardando: [2], desabilitadas: [5] };
 
   const modelos: FichaDoModelo[] = [
     {
@@ -337,7 +435,9 @@ export function StepperShowcase() {
         [t("Next", "Próxima"), t("Gray outline, gray number and gray name.", "Contorno cinza, número cinza e nome cinza.")],
         [t("Current", "Atual"), t("Number in a red circle, dark bold name and the red underline.", "Número em círculo vermelho, nome em negrito escuro e o sublinhado vermelho.")],
         [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check in place of the number; “Step 1” stays under the name; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com check verde no lugar do número; “Etapa 1” continua embaixo do nome; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
-        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline and “!” in place of the number, with the pulse of the pillar dots; “Step 2” stays under the name.", "Círculo rosa claro com contorno tracejado vermelho e “!” no lugar do número, com o pulso das bolinhas da Lista de pilares; “Etapa 2” continua embaixo do nome.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a solid red outline and “!” in place of the number, with the pulse of the pillar dots; “Step 2” stays under the name.", "Círculo rosa claro com contorno vermelho contínuo e “!” no lugar do número, com o pulso das bolinhas da Lista de pilares; “Etapa 2” continua embaixo do nome.")],
+        [t("Waiting", "Aguardando"), t("Light amber circle with an amber clock in place of the number; “Step 3” stays under the name. Opens again with a click.", "Círculo âmbar claro com relógio âmbar no lugar do número; “Etapa 3” continua embaixo do nome. Abre de novo com um clique.")],
+        [t("Disabled", "Desabilitada"), t("Gray base with a gray lock in place of the number; the name and “Step 6” in the disabled gray; no click.", "Base cinza com cadeado cinza no lugar do número; o nome e “Etapa 6” no cinza de desabilitado; sem clique.")],
       ],
       larguras: [
         t("“Step X of N · name” above and only the 32 px numbers.", "“Etapa X de N · nome” em cima e só os números de 32 px."),
@@ -354,10 +454,12 @@ export function StepperShowcase() {
       titulo: t("Icon trail", "Trilha com ícones"),
       ideia: t("One icon per step, joined by a line. It moves like the Timeline: the line fills up to the next step and only then its marker lights up and grows.", "Um ícone por etapa, ligados por uma linha. Anda como a Timeline: a linha se preenche até a próxima etapa e só então o marcador dela acende e cresce."),
       estados: [
-        [t("Next", "Próxima"), t("Gray outline with the gray icon; gray line.", "Contorno cinza com o ícone cinza; linha cinza.")],
+        [t("Next", "Próxima"), t("Gray outline with the gray icon; light gray line.", "Contorno cinza com o ícone cinza; linha cinza clara.")],
         [t("Current", "Atual"), t("Red circle with the white icon, a little bigger and with a shadow.", "Círculo vermelho com o ícone branco, um pouco maior e com sombra.")],
-        [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check; light green line up to the next step.", "Círculo verde clarinho com check verde; linha verde clara até a próxima etapa.")],
-        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline and “!” inside, pulsing like the pillar dots.", "Círculo rosa claro com contorno tracejado vermelho e “!” dentro, pulsando como as bolinhas da Lista de pilares.")],
+        [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check; the line up to the next step fills in a slightly darker gray.", "Círculo verde clarinho com check verde; a linha até a próxima etapa se preenche num cinza um pouco mais forte.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a solid red outline and “!” inside, pulsing like the pillar dots.", "Círculo rosa claro com contorno vermelho contínuo e “!” dentro, pulsando como as bolinhas da Lista de pilares.")],
+        [t("Waiting", "Aguardando"), t("Light amber circle with an amber clock in place of the icon. Opens again with a click.", "Círculo âmbar claro com relógio âmbar no lugar do ícone. Abre de novo com um clique.")],
+        [t("Disabled", "Desabilitada"), t("Gray base with a gray lock in place of the icon and the name in the disabled gray; no click.", "Base cinza com cadeado cinza no lugar do ícone e o nome no cinza de desabilitado; sem clique.")],
       ],
       larguras: [
         t("Only the 32 px icons and “Step X of N · name” above.", "Só os ícones de 32 px e “Etapa X de N · nome” em cima."),
@@ -371,15 +473,17 @@ export function StepperShowcase() {
     {
       id: "stepper-modelo-barra", modelo: "barra", selo: t("Model 2", "Modelo 2"),
       titulo: t("Progress bar", "Barra de progresso"),
-      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts: light green (passed), light pink (active), red (error), gray (not reached yet).", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais: verde claro (passou), rosa claro (ativa), vermelho (erro), cinza (ainda não chegou)."),
+      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts: light green (passed), light pink (active), red (error), amber (waiting), gray (not reached yet) and gray with a lock (disabled).", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais: verde claro (passou), rosa claro (ativa), vermelho (erro), âmbar (aguardando), cinza (ainda não chegou) e cinza com cadeado (desabilitada)."),
       estados: [
         [t("Next", "Próxima"), t("Gray part (not reached yet).", "Parte cinza (ainda não chegou).")],
         [t("Current", "Atual"), t("Light pink part, and the name above.", "Parte rosa clara, e o nome em cima.")],
         [t("Done (already passed)", "Feita (já passou)"), t("Light green part.", "Parte verde clara.")],
         [t("Error / needs attention", "Erro / precisa de atenção"), t("Red part with the alert sign in the middle, which pulses like the pillar dots.", "Parte vermelha com o sinal de alerta no meio, que pulsa como as bolinhas da Lista de pilares.")],
+        [t("Waiting", "Aguardando"), t("Amber part with the clock in the middle, without a pulse.", "Parte âmbar com o relógio no meio, sem pulso.")],
+        [t("Disabled", "Desabilitada"), t("Gray part with the gray lock in the middle.", "Parte cinza com o cadeado cinza no meio.")],
       ],
       larguras: [
-        t("The same; “Next” hides below 384 px.", "Igual; “Próxima” some abaixo de 384 px."),
+        t("The same; “Next” hides below 384 px; the signs in the middle of the bar are 24 px (32 px from 640 px).", "Igual; “Próxima” some abaixo de 384 px; os sinais no meio da barra têm 24 px (32 px a partir de 640 px)."),
         t("The same.", "Igual."),
         t("The same.", "Igual."),
       ],
@@ -395,7 +499,9 @@ export function StepperShowcase() {
         [t("Next", "Próxima"), t("Gray outline with the gray icon; gray name and description.", "Contorno cinza com o ícone cinza; nome e descrição em cinza.")],
         [t("Current", "Atual"), t("Red circle, a little bigger, and the name in bold.", "Círculo vermelho, um pouco maior, e o nome em negrito.")],
         [t("Done (already passed)", "Feita (já passou)"), t("Light green circle with a green check and the summary of what was filled in; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com check verde e o resumo do que foi preenchido; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
-        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline, “!” inside (pulsing) and the text “! Needs attention” in red.", "Círculo rosa claro com contorno tracejado vermelho, “!” dentro (pulsando) e o texto “! Precisa de atenção” em vermelho.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a solid red outline, “!” inside (pulsing) and the text “! Needs attention” in red.", "Círculo rosa claro com contorno vermelho contínuo, “!” dentro (pulsando) e o texto “! Precisa de atenção” em vermelho.")],
+        [t("Waiting", "Aguardando"), t("Light amber circle with the clock, the summary and the text “Waiting” in amber, with the clock.", "Círculo âmbar claro com o relógio, o resumo e o texto “Aguardando” em âmbar, com o relógio.")],
+        [t("Disabled", "Desabilitada"), t("Gray base with the lock, the name in the disabled gray and the text “Unavailable for now”, with the lock; no click.", "Base cinza com o cadeado, o nome no cinza de desabilitado e o texto “Indisponível por enquanto”, com o cadeado; sem clique.")],
       ],
       larguras: [
         t("Becomes the progress bar on top.", "Vira a barra de progresso no topo."),
@@ -415,7 +521,7 @@ export function StepperShowcase() {
         [t("Next", "Próxima"), t("Closed card, gray outline marker and gray title.", "Card fechado, marcador de contorno cinza e título cinza.")],
         [t("Current", "Atual"), t("Open card with a slightly stronger border, red marker and the fields.", "Card aberto com borda um pouco mais forte, marcador vermelho e os campos.")],
         [t("Done (already passed)", "Feita (já passou)"), t("Closed card, light green circle with a green check, the summary and Edit.", "Card fechado, círculo verde clarinho com check verde, o resumo e Editar.")],
-        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a dashed red outline and “!” (pulsing), the text “! Needs attention” in red and Edit.", "Círculo rosa claro com contorno tracejado vermelho e “!” (pulsando), o texto “! Precisa de atenção” em vermelho e Editar.")],
+        [t("Needs attention", "Precisa de atenção"), t("Light pink circle with a solid red outline and “!” (pulsing), the text “! Needs attention” in red and Edit.", "Círculo rosa claro com contorno vermelho contínuo e “!” (pulsando), o texto “! Precisa de atenção” em vermelho e Editar.")],
       ],
       larguras: [
         t("Full width, one step under the other.", "Largura toda, uma etapa embaixo da outra."),
@@ -444,7 +550,7 @@ export function StepperShowcase() {
           head={[t("Word", "Palavra"), t("What it means on this page", "O que quer dizer nesta página")]}
           rows={[
             [t("Model", "Modelo"), t("The design of the Stepper. There are five: the standard (numbered tabs) and four options. In the code, the prop variante.", "O desenho do Stepper. São cinco: o padrão (abas numeradas) e quatro opções. No código, a prop variante.")],
-            [t("State", "Estado"), t("The situation of each step: next, current, done or needs attention. The same four in every model.", "A situação de cada etapa: próxima, atual, feita ou precisa de atenção. Os mesmos quatro em todos os modelos.")],
+            [t("State", "Estado"), t("The situation of each step: next, current, done, needs attention, waiting or disabled. The same six in every model.", "A situação de cada etapa: próxima, atual, feita, precisa de atenção, aguardando ou desabilitada. Os mesmos seis em todos os modelos.")],
             [t("Responsiveness", "Responsividade"), t("How each model changes with the width of its space (phone, tablet, computer). Shown inside each model.", "Como cada modelo muda com a largura do espaço (celular, tablet, computador). Aparece dentro de cada modelo.")],
             [t("Controls", "Controles"), t("Back and Continue, the same bar in every model.", "Voltar e Continuar, a mesma barra em todos os modelos.")],
           ]}
@@ -452,8 +558,8 @@ export function StepperShowcase() {
         <FluxoDeExemplo modelo="abas" rotulo={t("Steps of the sign-up", "Etapas do cadastro")} inicio={1} />
         <p className="text-body-sm text-muted-foreground">
           {t(
-            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost).",
-            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde).",
+            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost). After Company and Address, a notice appears above the title and stays on the next steps until you close it.",
+            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde). Depois de Empresa e de Endereço, um aviso aparece acima do título e fica nas etapas seguintes até você fechar.",
           )}
         </p>
       </section>
@@ -463,24 +569,26 @@ export function StepperShowcase() {
         <SectionHeader
           title={t("States: what each one means", "Estados: o que cada um significa")}
           description={t(
-            "The four states are the same in every model and use only DS tokens. Green means the person already passed the step; red, that it needs attention; the filled brand color, where the person is; gray, what is still ahead. The state never depends on color alone: check, “!”, the “Step N” caption and a sentence; the step that needs attention pulses.",
-            "Os quatro estados são os mesmos em todos os modelos e usam só tokens do DS. Verde quer dizer que a pessoa já passou pela etapa; vermelho, que ela precisa de atenção; a cor da marca cheia, onde a pessoa está; cinza, o que ainda vem. O estado nunca depende só da cor: check, “!”, a legenda “Etapa N” e uma frase; a etapa que precisa de atenção pulsa.",
+            "The six states are the same in every model and use only DS tokens. Green means the person already passed the step; red, that it needs attention; amber, that it waits for something that does not depend on the person; the filled brand color, where the person is; gray outline, what is still ahead; gray base with a lock, what cannot be opened now. The line between steps is always gray. The state never depends on color alone: check, “!”, clock, lock, the “Step N” caption and a sentence; the step that needs attention pulses.",
+            "Os seis estados são os mesmos em todos os modelos e usam só tokens do DS. Verde quer dizer que a pessoa já passou pela etapa; vermelho, que ela precisa de atenção; âmbar, que ela espera algo que não depende da pessoa; a cor da marca cheia, onde a pessoa está; contorno cinza, o que ainda vem; base cinza com cadeado, o que não pode ser aberto agora. A linha entre as etapas é sempre cinza. O estado nunca depende só da cor: check, “!”, relógio, cadeado, a legenda “Etapa N” e uma frase; a etapa que precisa de atenção pulsa.",
           )}
         />
-        <ShowcaseCard rotulo={t("The four states with numbers and with icons", "Os quatro estados com números e com ícones")}>
+        <ShowcaseCard rotulo={t("The six states with numbers, with icons and in the bar", "Os seis estados com números, com ícones e na barra")}>
           <div className="space-y-10">
-            <Stepper etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps with numbers showing the four states", "Etapas com números e os quatro estados")} />
-            <Stepper variante="icones" etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} onIrPara={() => undefined} rotulo={t("Steps with icons showing the four states", "Etapas com ícones e os quatro estados")} />
-            <Stepper variante="barra" etapas={etapas} atual={2} concluidas={[0, 1]} comAtencao={[1]} rotulo={t("Progress bar showing the four states", "Barra de progresso com os quatro estados")} />
+            <Stepper {...seisEstados} onIrPara={() => undefined} rotulo={t("Steps with numbers showing the six states", "Etapas com números e os seis estados")} />
+            <Stepper variante="icones" {...seisEstados} onIrPara={() => undefined} rotulo={t("Steps with icons showing the six states", "Etapas com ícones e os seis estados")} />
+            <Stepper variante="barra" {...seisEstados} rotulo={t("Progress bar showing the six states", "Barra de progresso com os seis estados")} />
           </div>
         </ShowcaseCard>
         <DataTable
           head={[t("State", "Estado"), t("What it means", "O que significa"), t("With numbers", "Com números"), t("With icons", "Com ícones"), t("Bar", "Barra"), t("DS tokens", "Tokens do DS")]}
           rows={[
-            [t("Next", "Próxima"), t("Still ahead; it opens after the previous ones (disabled).", "Ainda vem; abre depois das anteriores (desabilitada)."), t("Gray outline, gray number", "Contorno cinza, número cinza"), t("Gray outline, gray icon", "Contorno cinza, ícone cinza"), t("Gray", "Cinza"), tokens("--graphite-200 · --muted-foreground · --secondary")],
+            [t("Next", "Próxima"), t("Still ahead; it opens after the previous ones.", "Ainda vem; abre depois das anteriores."), t("Gray outline, gray number", "Contorno cinza, número cinza"), t("Gray outline, gray icon", "Contorno cinza, ícone cinza"), t("Gray", "Cinza"), tokens("--graphite-200 · --muted-foreground · --secondary")],
             [t("Current", "Atual"), t("Where the person is now.", "Onde a pessoa está agora."), t("Red circle, white number, underline", "Círculo vermelho, número branco, sublinhado"), t("Red circle, white icon, a little bigger", "Círculo vermelho, ícone branco, um pouco maior"), t("Light pink", "Rosa claro"), tokens("--primary · --primary-foreground · --primary-muted")],
             [t("Done (already passed)", "Feita (já passou)"), t("Completed; opens again with a click.", "Preenchida; abre de novo com um clique."), t("Light green, check in place of the number; “Step N” under the name", "Verde clarinho, check no lugar do número; “Etapa N” embaixo do nome"), t("Light green, check in place of the icon", "Verde clarinho, check no lugar do ícone"), t("Light green", "Verde claro"), tokens("--success-muted · --success-text · --success/40")],
-            [t("Needs attention", "Precisa de atenção"), t("Passed, but something must be fixed.", "Já passou, mas algo precisa ser corrigido."), t("Light pink, dashed red outline, “!” in place of the number, pulsing", "Rosa claro, contorno tracejado vermelho, “!” no lugar do número, pulsando"), t("Light pink, dashed red outline, “!” in place of the icon, pulsing", "Rosa claro, contorno tracejado vermelho, “!” no lugar do ícone, pulsando"), t("Red, with the pulsing alert sign", "Vermelho, com o sinal de alerta pulsando"), tokens("--error-muted · --error-text · --error · --error-foreground")],
+            [t("Needs attention", "Precisa de atenção"), t("Passed, but something must be fixed.", "Já passou, mas algo precisa ser corrigido."), t("Light pink, solid red outline, “!” in place of the number, pulsing", "Rosa claro, contorno vermelho contínuo, “!” no lugar do número, pulsando"), t("Light pink, solid red outline, “!” in place of the icon, pulsing", "Rosa claro, contorno vermelho contínuo, “!” no lugar do ícone, pulsando"), t("Red, with the pulsing alert sign", "Vermelho, com o sinal de alerta pulsando"), tokens("--error-muted · --error-text · --error · --error-foreground")],
+            [t("Waiting", "Aguardando"), t("Passed, but waits for something that does not depend on the person (a review, a confirmation). Opens again with a click.", "Já passou, mas espera algo que não depende da pessoa (uma análise, uma confirmação). Abre de novo com um clique."), t("Light amber, clock in place of the number", "Âmbar claro, relógio no lugar do número"), t("Light amber, clock in place of the icon", "Âmbar claro, relógio no lugar do ícone"), t("Amber, with the clock", "Âmbar, com o relógio"), tokens("--warning-muted · --warning-text · --warning · --warning-foreground")],
+            [t("Disabled", "Desabilitada"), t("The person cannot open it or move on to it now. Say near the Stepper when it opens.", "A pessoa não pode abrir nem avançar para ela agora. Diga perto do Stepper quando ela abre."), t("Gray base, gray lock in place of the number, name in the disabled gray", "Base cinza, cadeado cinza no lugar do número, nome no cinza de desabilitado"), t("Gray base, gray lock in place of the icon", "Base cinza, cadeado cinza no lugar do ícone"), t("Gray, with the lock", "Cinza, com o cadeado"), tokens("--disabled · --disabled-foreground")],
           ]}
         />
       </section>
@@ -544,8 +652,8 @@ export function StepperShowcase() {
         <SectionHeader
           title={t("Controls: Back and Continue", "Controles: Voltar e Continuar")}
           description={t(
-            "The controls are part of the pattern. Both sit together in the bottom-right corner: Back (secondary) first and Continue (primary) last, closest to the hand. When the form is taller than the screen, the bar stays fixed at the foot of the screen, with a shadow, and returns to its place at the end of the form.",
-            "Os controles fazem parte do padrão. Os dois ficam juntos no canto inferior direito: Voltar (secundário) primeiro e Continuar (principal) por último, mais perto da mão. Quando o formulário é mais alto que a tela, a barra fica presa ao pé da tela, com sombra, e volta ao lugar no fim do formulário.",
+            "The controls are part of the pattern. Both sit together in the bottom-right corner: Back (secondary, arrow to the left) first and Continue (primary, arrow to the right) last, closest to the hand. The bar has no line on top: like the side panel action bar, it sits on a light band that dissolves in a gradient. When the form is taller than the screen, the bar stays fixed at the foot of the screen, the form scrolls under the gradient, and it returns to its place at the end.",
+            "Os controles fazem parte do padrão. Os dois ficam juntos no canto inferior direito: Voltar (secundário, seta para a esquerda) primeiro e Continuar (principal, seta para a direita) por último, mais perto da mão. A barra não tem linha em cima: como a barra de ação do painel lateral, fica numa faixa clara que se dissolve em degradê. Quando o formulário é mais alto que a tela, a barra fica presa ao pé da tela, o formulário rola por baixo do degradê, e ela volta ao lugar no fim.",
           )}
         />
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)]">
@@ -572,7 +680,7 @@ export function StepperShowcase() {
             <BarraDeExemplo rotulo={t("First step: only Continue", "Primeira etapa: só Continuar")}><BarraDaEtapa /></BarraDeExemplo>
             <BarraDeExemplo rotulo={t("Middle steps: Back and Continue", "Etapas do meio: Voltar e Continuar")}><BarraDaEtapa onVoltar={() => undefined} /></BarraDeExemplo>
             <BarraDeExemplo rotulo={t("Continue disabled, with the reason", "Continuar desativado, com o motivo")}>
-              <p id="motivo-desativado" className="px-4 pt-4 text-body-sm text-muted-foreground @min-[40rem]/etapa:px-8">{t("Choose a channel to continue.", "Escolha um canal para continuar.")}</p>
+              <p id="motivo-desativado" className="-mt-4 px-4 pb-8 text-body-sm text-muted-foreground @min-[40rem]/etapa:px-8">{t("Choose a channel to continue.", "Escolha um canal para continuar.")}</p>
               <BarraDaEtapa onVoltar={() => undefined} desativado descricaoDoContinuar="motivo-desativado" />
             </BarraDeExemplo>
             <BarraDeExemplo rotulo={t("Saving", "Salvando")}><BarraDaEtapa onVoltar={() => undefined} carregando /></BarraDeExemplo>
@@ -583,8 +691,8 @@ export function StepperShowcase() {
           head={[t("Rule", "Regra"), t("Why", "Por quê")]}
           rows={[
             [t("Back and Continue together in the bottom-right corner; Continue last.", "Voltar e Continuar juntos no canto inferior direito; Continuar por último."), t("The eye ends the form at the right; the main action is where the reading ends.", "O olho termina o formulário à direita; a ação principal fica onde a leitura acaba.")],
-            [t("One primary button per step (Continue); Back is the secondary (outline).", "Um só botão principal por etapa (Continuar); Voltar é o secundário (contorno)."), t("The right action is obvious.", "A ação certa fica óbvia.")],
-            [t("Fixed at the foot when the form is taller than the screen, with a shadow; in place at the end.", "Presa ao pé quando o formulário é mais alto que a tela, com sombra; no lugar no fim."), t("Continue is always at hand, without hiding fields: the bar has its own background.", "Continuar sempre à mão, sem esconder campos: a barra tem fundo próprio.")],
+            [t("One primary button per step (Continue); Back is the secondary (outline). Both with an arrow: to the left on Back, to the right on Continue.", "Um só botão principal por etapa (Continuar); Voltar é o secundário (contorno). Os dois com seta: para a esquerda no Voltar, para a direita no Continuar."), t("The right action is obvious, and the arrows say the direction.", "A ação certa fica óbvia, e as setas dizem a direção.")],
+            [t("No line on top: the light band and gradient of the side panel action bar. Fixed at the foot when the form is taller than the screen; in place at the end.", "Sem linha em cima: a faixa clara e o degradê da barra de ação do painel lateral. Presa ao pé quando o formulário é mais alto que a tela; no lugar no fim."), t("Continue is always at hand; the fields scroll under the gradient and come out whole at the end. The same pattern in every fixed action bar of the DS.", "Continuar sempre à mão; os campos rolam por baixo do degradê e saem inteiros no fim. O mesmo padrão em toda barra de ação fixa do DS.")],
             [t("Respects the safe area of the phone (the bar on the bottom of the iPhone).", "Respeita a área segura do celular (a barrinha da base do iPhone)."), t("The buttons are never under the system bar.", "Os botões nunca ficam embaixo da barra do sistema.")],
             [t("On phones the two share the line; if the labels do not fit, each takes the full width, with Continue on top.", "No celular, os dois dividem a linha; se os rótulos não cabem, cada um ocupa a largura toda, com Continuar em cima."), t("Touch targets of 44 px and no button cut at the edge.", "Alvos de toque de 44 px e nenhum botão cortado na borda.")],
             [t("The last step names the result (“Send sign-up”, “Pay”), never just “Continue”.", "A última etapa diz o resultado (“Enviar cadastro”, “Pagar”), nunca só “Continuar”."), t("The person knows what the click does.", "A pessoa sabe o que o clique faz.")],
@@ -622,9 +730,31 @@ export function StepperShowcase() {
             [t("Short choice", "Escolha curta"), "SegmentedControl", t("2 or 3 options of one or two words.", "2 ou 3 opções de uma ou duas palavras.")],
             [t("Review", "Revisão"), "ListaDeRevisao · BlocoDeRevisao · LinhaDeDado", t("Last step before sending.", "Última etapa antes de enviar.")],
             [t("Errors", "Erros"), "Campo erro · ResumoDeErros", t("On Continue: error in each field and, with 2 or more, the summary on top.", "Ao Continuar: erro em cada campo e, com 2 ou mais, o resumo no topo.")],
+            [t("Step notices", "Avisos da etapa"), "MolduraDoCadastro aviso · AlertaComAcao", t("A step needs attention (error) or is waiting (warning, with the clock): above the title, until the person closes it.", "Uma etapa precisa de atenção (erro) ou está aguardando (aviso, com o relógio): acima do título, até a pessoa fechar.")],
             [t("Completion", "Conclusão"), "EstadoFinal", t("After sending, in the same frame.", "Depois de enviar, na mesma moldura.")],
           ]}
         />
+        <div id="stepper-avisos" className="scroll-mt-32 space-y-3">
+          <p className="text-subtitle font-bold text-foreground">{t("Step notices", "Avisos da etapa")}</p>
+          <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "The Stepper only marks the step; the message goes in the content area. A notice box, the Alert with action of the DS, sits above the title of the step: red when a step needs attention, amber with the clock when a step is waiting. It stays on the next steps until the person closes it with the X.",
+              "O Stepper só marca a etapa; a mensagem vai na área de conteúdo. Uma caixa de aviso, o Alerta com ação do DS, fica acima do título da etapa: vermelha quando uma etapa precisa de atenção, âmbar com o relógio quando uma etapa está aguardando. Ela fica nas etapas seguintes até a pessoa fechar no X.",
+            )}
+          </p>
+          <AvisosNaEtapa />
+          <DataTable
+            head={[t("Rule", "Regra"), t("Why", "Por quê")]}
+            rows={[
+              [t("Above the title of the step, in the content area; never as a sentence inside the Stepper.", "Acima do título da etapa, na área de conteúdo; nunca como frase dentro do Stepper."), t("The Stepper says where the person is; the content says what happened and what to do.", "O Stepper diz onde a pessoa está; o conteúdo diz o que aconteceu e o que fazer.")],
+              [t("Red (error) for a step that needs attention; amber with the clock (warning) for a step that is waiting.", "Vermelho (erro) para a etapa que precisa de atenção; âmbar com o relógio (aviso) para a etapa que está aguardando."), t("The same color as the step in the Stepper; the waiting one also repeats the clock. The red one keeps the error icon of every DS alert.", "A mesma cor da etapa no Stepper; a de aguardando repete também o relógio. A vermelha mantém o ícone de erro de todo alerta do DS.")],
+              [t("It stays on the next steps until the person closes it; it does not blink or repeat when the step changes.", "Fica nas etapas seguintes até a pessoa fechar; não pisca nem se repete quando a etapa muda."), t("The person decides when they have read it; screen readers announce it only once.", "A pessoa decide quando já leu; o leitor de tela anuncia só uma vez.")],
+              [t("Bold title with what happened and a description with what the person can do.", "Título em negrito com o que aconteceu e descrição com o que a pessoa pode fazer."), t("The pattern of every DS alert.", "O padrão de todo alerta do DS.")],
+              [t("Error first, then warning; 16 px between them.", "Erro primeiro, depois aviso; 16 px entre eles."), t("The most urgent comes first.", "O mais urgente vem primeiro.")],
+              [t("Closing it takes the focus to the title of the step.", "Ao fechar, o foco vai para o título da etapa."), t("The keyboard does not get lost when the box disappears.", "O teclado não se perde quando a caixa some.")],
+            ]}
+          />
+        </div>
       </section>
 
       {/* 6. Acessibilidade */}
@@ -634,10 +764,11 @@ export function StepperShowcase() {
           <ul className="list-disc space-y-1 pl-5">
             <li>{t("A nav with a name (rotulo) and an ordered list: the order is the reading order.", "Uma navegação com nome (rotulo) e uma lista ordenada: a ordem é a da leitura.")}</li>
             <li>{t("Each step says its position and state in text for screen readers (“Step 2 of 5, Company (current step)”).", "Cada etapa diz a posição e o estado em texto para leitores de tela (“Etapa 2 de 5, Empresa (etapa atual)”).")}</li>
-            <li>{t("States differ by shape and text too: filled, outline, dashed outline, check, “!”, the “Step N” caption and the underline. The pulse stops with “reduce motion”.", "Os estados também se diferenciam por forma e texto: cheio, contorno, contorno tracejado, check, “!”, a legenda “Etapa N” e o sublinhado. O pulso para com “menos movimento”.")}</li>
-            <li>{t("Done steps are buttons, reached with Tab, with a visible focus ring; future steps are not focusable.", "Etapas feitas são botões, alcançados com Tab, com anel de foco visível; as futuras não recebem foco.")}</li>
+            <li>{t("States differ by shape and text too: filled, outline, red outline, check, “!”, clock, lock, the “Step N” caption and the underline. The pulse stops with “reduce motion”.", "Os estados também se diferenciam por forma e texto: cheio, contorno, contorno vermelho, check, “!”, relógio, cadeado, a legenda “Etapa N” e o sublinhado. O pulso para com “menos movimento”.")}</li>
+            <li>{t("Done, attention and waiting steps are buttons, reached with Tab, with a visible focus ring; future and disabled steps are not focusable. A disabled step has aria-disabled and says “unavailable for now”.", "Etapas feitas, com atenção e aguardando são botões, alcançados com Tab, com anel de foco visível; as futuras e as desabilitadas não recebem foco. A desabilitada tem aria-disabled e diz “indisponível por enquanto”.")}</li>
+            <li>{t("Step notices are announced once, when they appear (role alert); closing one takes the focus to the title of the step.", "Os avisos da etapa são anunciados uma vez, quando aparecem (role alert); ao fechar um, o foco vai para o título da etapa.")}</li>
             <li>{t("On each change, the focus goes to the title of the step (the screen reader announces it).", "A cada troca, o foco vai para o título da etapa (o leitor de tela anuncia).")}</li>
-            <li>{t("Touch targets of at least 44 px; the bar never covers a field (it has its own background) and respects the safe area.", "Alvos de toque de pelo menos 44 px; a barra nunca cobre um campo (tem fundo próprio) e respeita a área segura.")}</li>
+            <li>{t("Touch targets of at least 44 px; the fields scroll under the gradient of the bar and come out whole at the end; the bar respects the safe area.", "Alvos de toque de pelo menos 44 px; os campos rolam por baixo do degradê da barra e saem inteiros no fim; a barra respeita a área segura.")}</li>
             <li>{t("With “reduce motion”, lines, checks and entries change without animation.", "Com “menos movimento”, linhas, checks e entradas mudam sem animação.")}</li>
           </ul>
         </Callout>
@@ -668,11 +799,16 @@ export function StepperShowcase() {
   atual={1}                 // índice da etapa atual
   onIrPara={setEtapa}       // opcional: reabrir etapas feitas
   comAtencao={[0]}          // opcional: etapas feitas com algo a corrigir
+  aguardando={[1]}          // opcional: etapas esperando algo que não depende da pessoa
+  desabilitadas={[2]}       // opcional: etapas que não abrem agora
   variante="abas"           // "abas" | "icones" | "barra" | "vertical"
 />
 
 // Com o formulário: a moldura, a etapa e a barra de Voltar e Continuar
-<MolduraDoCadastro variante="vertical" etapas={etapas} atual={atual} onIrPara={setEtapa}>
+<MolduraDoCadastro
+  variante="vertical" etapas={etapas} atual={atual} onIrPara={setEtapa}
+  aviso={avisoAberto && <AlertaComAcao tom="erro" titulo="Não encontramos este CEP" onFechar={fecharAviso}>Você pode seguir e corrigir depois.</AlertaComAcao>}
+>
   <EtapaDoCadastro titulo="Onde você atende?" tituloRef={ref} barra={<BarraDaEtapa onVoltar={voltar} />} onSubmit={avancar}>
     …campos…
   </EtapaDoCadastro>
@@ -682,12 +818,15 @@ export function StepperShowcase() {
           rows={[
             ["--primary · --primary-foreground", t("Current marker and the underline", "Marcador da atual e o sublinhado")],
             ["--primary-muted · --primary/50", t("Current part of the bar and its outline", "Parte atual da barra e o contorno dela")],
-            ["--success-muted · --success-text · --success/40", t("Done: light green circle with the check, lines and parts of the bar", "Feita: círculo verde clarinho com o check, linhas e partes da barra")],
-            [tokens("--error-muted · --error-text · --error · --error-foreground"), t("Needs attention: light pink circle, dashed outline and “!”, the red part of the bar and its alert sign; the pulse uses the keyframes of the pillar dots (ds-pilares-pulso)", "Precisa de atenção: círculo rosa claro, contorno tracejado e “!”, a parte vermelha da barra e o sinal de alerta; o pulso usa a animação das bolinhas da Lista de pilares (ds-pilares-pulso)")],
+            ["--success-muted · --success-text · --success/40", t("Done: light green circle with the check and parts of the bar", "Feita: círculo verde clarinho com o check e partes da barra")],
+            [tokens("--error-muted · --error-text · --error · --error-foreground"), t("Needs attention: light pink circle, solid outline and “!”, the red part of the bar and its alert sign; the pulse uses the keyframes of the pillar dots (ds-pilares-pulso)", "Precisa de atenção: círculo rosa claro, contorno contínuo e “!”, a parte vermelha da barra e o sinal de alerta; o pulso usa a animação das bolinhas da Lista de pilares (ds-pilares-pulso)")],
+            [tokens("--warning-muted · --warning-text · --warning · --warning-foreground"), t("Waiting: light amber circle and clock, the amber part of the bar and its clock", "Aguardando: círculo âmbar claro e relógio, a parte âmbar da barra e o relógio dela")],
+            ["--disabled · --disabled-foreground", t("Disabled: gray base, lock and name; the lock in the bar", "Desabilitada: base cinza, cadeado e nome; o cadeado na barra")],
             ["--graphite-200 · --graphite-700 (dark) · --muted-foreground", t("Next step: outline and number or icon (the same gray as the Timeline)", "Próxima etapa: contorno e número ou ícone (o mesmo cinza da Timeline)")],
-            ["--border · --secondary · --ring", t("Empty line and base line · empty part of the bar · focus ring", "Linha vazia e linha de base · parte vazia da barra · anel de foco")],
+            ["--muted-foreground/50", t("Traveled part of the line between steps (always gray)", "Parte percorrida da linha entre etapas (sempre cinza)")],
+            ["--border · --secondary · --ring", t("Line between steps · empty part of the bar · focus ring", "Linha entre etapas · parte vazia da barra · anel de foco")],
             ["--duration-normal · --duration-slow · --ease-snappy · --ease-back", t("Color changes · lines traveling to the next step and the underline sliding · marker growing and check entering", "Troca de cor · linha indo até a próxima etapa e sublinhado deslizando · marcador crescendo e check entrando")],
-            ["--shadow-lg · env(safe-area-inset-bottom)", t("Shadow of the fixed bar · safe area of the phone", "Sombra da barra presa · área segura do celular")],
+            [tokens(".ds-painel-lateral__acoes · --painel-lateral-faixa · env(safe-area-inset-bottom)"), t("Band and gradient of the fixed bar (the same as the side panel action bar) · safe area of the phone", "Faixa e degradê da barra presa (os mesmos da barra de ação do painel lateral) · área segura do celular")],
           ]}
         />
       </section>

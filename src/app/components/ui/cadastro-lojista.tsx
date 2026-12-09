@@ -193,8 +193,12 @@ type MolduraDoCadastroProps = {
   etapas: StepperEtapa[];
   atual: number;
   concluidas?: number[];
-  /** Etapas feitas com algo a corrigir (marcador âmbar com aviso). */
+  /** Etapas feitas com algo a corrigir (marcador vermelho com "!"). */
   comAtencao?: number[];
+  /** Etapas que esperam algo que não depende da pessoa (marcador âmbar com relógio). */
+  aguardando?: number[];
+  /** Etapas que a pessoa não pode abrir agora (marcador cinza com cadeado). */
+  desabilitadas?: number[];
   onIrPara?: (indice: number) => void;
   rotulo?: string;
   /**
@@ -204,12 +208,29 @@ type MolduraDoCadastroProps = {
   variante?: StepperVariante;
   /** Título curto acima da lista vertical (por exemplo, "Cadastro"). */
   tituloDaLista?: string;
+  /**
+   * Avisos da etapa (AlertaComAcao de erro ou de aviso, com onFechar), na área de conteúdo, acima do título. Ficam na
+   * moldura, fora da etapa: continuam no lugar nas etapas seguintes, sem piscar nem ser anunciados de novo, até a
+   * pessoa fechar.
+   */
+  aviso?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 };
 
-function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, onIrPara, rotulo = "Etapas do cadastro da loja", variante = "abas", tituloDaLista, children, className }: MolduraDoCadastroProps) {
-  const comuns = { etapas, atual, concluidas, comAtencao, onIrPara, rotulo };
+function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo = "Etapas do cadastro da loja", variante = "abas", tituloDaLista, aviso, children, className }: MolduraDoCadastroProps) {
+  const comuns = { etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo };
+  /* Área de conteúdo: os avisos (se houver) e a etapa. Os avisos usam o mesmo respiro lateral da etapa. */
+  const conteudo = (
+    <div data-slot="conteudo-do-cadastro" className="@container/conteudo min-w-0">
+      {aviso && (
+        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-8 @min-[40rem]/conteudo:px-7 @min-[40rem]/conteudo:pt-12">
+          {aviso}
+        </div>
+      )}
+      {children}
+    </div>
+  );
   if (variante === "vertical") {
     return (
       <div data-slot="moldura-do-cadastro" data-variante="vertical" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
@@ -221,10 +242,10 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, onIrPara, ro
             </div>
           </div>
           <div className="min-w-0">
-            <div className="px-4 pt-5 @min-[40rem]/moldura:px-7 @min-[40rem]/moldura:pt-8 @min-[56rem]/moldura:hidden">
+            <div className="px-4 pt-6 @min-[40rem]/moldura:px-7 @min-[40rem]/moldura:pt-8 @min-[56rem]/moldura:hidden">
               <Stepper {...comuns} variante="barra" />
             </div>
-            {children}
+            {conteudo}
           </div>
         </div>
       </div>
@@ -232,10 +253,10 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, onIrPara, ro
   }
   return (
     <div data-slot="moldura-do-cadastro" data-variante={variante} className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
-      <div className={cn("px-4 pt-5 @min-[40rem]/moldura:px-7", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
+      <div className={cn("px-4 pt-6 @min-[40rem]/moldura:px-7", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
         <Stepper {...comuns} variante={variante} />
       </div>
-      {children}
+      {conteudo}
     </div>
   );
 }
@@ -315,8 +336,10 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
   // Em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha; quando não cabem (rótulo longo), cada um ocupa a largura toda e o principal fica em
   // cima (nunca passam da borda nem ficam com larguras diferentes).
   const botao = "flex-[1_1_0%] min-w-fit @min-[30rem]/etapa:min-w-40 @min-[30rem]/etapa:flex-none";
-  // Presa ao pé da tela quando o formulário é mais alto que a tela: a marca d'água logo depois da barra sai da tela,
-  // a barra ganha sombra (fica "por cima" do formulário) e volta ao lugar quando a pessoa chega ao fim.
+  // Presa ao pé da tela quando o formulário é mais alto que a tela: a marca logo depois da barra sai da tela e a barra
+  // fica por cima do formulário, que rola por baixo do degradê; ela volta ao lugar quando a pessoa chega ao fim.
+  // Desenho: o da barra de ação do painel lateral (classe .ds-painel-lateral__acoes do theme.css): sem linha em cima,
+  // uma faixa clara que se dissolve em degradê no conteúdo; só os botões recebem o clique.
   const marcaRef = React.useRef<HTMLDivElement>(null);
   const [presa, setPresa] = React.useState(false);
   React.useEffect(() => {
@@ -342,7 +365,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl border-t border-border bg-card px-4 pt-3 pb-[max(var(--space-3),env(safe-area-inset-bottom))] transition-shadow duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none supports-[backdrop-filter]:backdrop-blur-md data-[presa]:rounded-b-none data-[presa]:shadow-[var(--shadow-lg)] @min-[40rem]/etapa:px-7 @min-[40rem]/etapa:pt-4 @min-[40rem]/etapa:pb-[max(var(--space-4),env(safe-area-inset-bottom))]",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none @min-[40rem]/etapa:px-7",
           className,
         )}
       >
@@ -350,7 +373,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
           <>
             {onVoltar && (
               <Button type="button" variant="secondary" size="lg" className={botao} onClick={onVoltar}>
-                <ArrowLeft aria-hidden className="@min-[30rem]/etapa:hidden" /> {rotuloVoltar}
+                <ArrowLeft aria-hidden /> {rotuloVoltar}
               </Button>
             )}
             {/* Carregando = o Button carregando: na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}

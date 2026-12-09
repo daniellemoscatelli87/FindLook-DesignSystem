@@ -75,3 +75,16 @@ Selos do stepper de números (check verde e "!" vermelho) no canto inferior dire
 - Abas numeradas: legenda "Etapa N" (text-caption, o menor tamanho do DS) embaixo do nome; os selos saíram.
 - Pulso: a animação `ds-pilares-pulso` da Lista de pilares (as bolinhas da seção do Programa Projeto Piloto), 2,8 s, no vermelho de erro (22%), halo de 6 px; parada com "menos movimento". No FindLook, a mesma animação foi acrescentada ao `theme.css`.
 - Barra conforme a imagem de referência, sem a frase embaixo (o estado continua para leitores de tela).
+## Rodada 7 (2026-12-06)
+| Pedido | O que mudou | Onde ver |
+|---|---|---|
+| Voltar com seta para a esquerda | ArrowLeft sempre visível no Voltar da BarraDaEtapa | Voltar e Continuar |
+| Rodapé dos botões como o do painel lateral | BarraDaEtapa com a classe `.ds-painel-lateral__acoes`: faixa clara com degradê, sem linha nem sombra | Voltar e Continuar |
+| Linha sólida na etapa com "!" | Contorno contínuo (--error-text) no marcador de atenção, em todos os modelos; o pulso continua | Estados |
+| Estados aguardando e desabilitado | `aguardando`: âmbar claro com relógio (--warning-muted, --warning-text; barra --warning). `desabilitadas`: base cinza com cadeado (--disabled, --disabled-foreground), aria-disabled, sem clique | Estados e cada modelo |
+| Linha entre etapas sempre cinza | Trilho --border; parte percorrida --muted-foreground a 50%, com o mesmo movimento da Timeline | Trilha com ícones e lista lateral |
+| Espaço do Stepper ao conteúdo no celular | 24 px acima do Stepper; até o título: 32 px nas abas (da linha), 40 px nos ícones e na barra (do marcador e do trilho) | Cada modelo no celular |
+| Alerta menor no celular | Sinal no meio da barra com 24 px e ícone de 16 px abaixo de 40rem (32 e 24 px a partir daí) | Barra de progresso |
+| Caixa de notificação na área de conteúdo | MolduraDoCadastro `aviso`: AlertaComAcao erro ou aviso (com relógio) e onFechar, acima do título; fica nas etapas seguintes até a pessoa fechar | Área de conteúdo › Avisos da etapa |
+
+O acordeão e os formatos de conteúdo ficaram como estavam (o marcador do acordeão é o mesmo, então o contorno da atenção também ficou contínuo nele).
