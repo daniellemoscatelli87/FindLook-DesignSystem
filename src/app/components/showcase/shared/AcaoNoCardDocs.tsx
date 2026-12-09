@@ -471,7 +471,7 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
         <div className="rounded-xl border border-border bg-card p-6">
           <Rotulo>{t("Phone (or soIcone)", "Celular (ou soIcone)")}</Rotulo>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <BotaoDeAcoes soIcone opcoes={x.mais.opcoes} />
+            <BotaoDeAcoes soIcone contexto={x.mais.titulo} opcoes={x.mais.opcoes} />
             <Button size="sm">{x.mais.principal}</Button>
           </div>
         </div>
@@ -483,7 +483,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           [t("Menu", "Menu"), t("The DS Dropdown, aligned to the right edge of the button. Each option with a Lucide icon and a short verb.", "O Dropdown do DS, alinhado à borda direita do botão. Cada opção com um ícone Lucide e um verbo curto.")],
           [t("Delete", "Excluir"), t("Destructive options go last, in the error colour, after a separator. Irreversible actions open a confirmation.", "Opções destrutivas ficam por último, na cor de erro, depois de um separador. Ações irreversíveis abrem uma confirmação.")],
           [t("Keyboard", "Teclado"), t("Enter, Space or down arrow open; arrows move through the options; Esc closes and returns focus to the button.", "Enter, Espaço ou seta para baixo abrem; as setas percorrem as opções; Esc fecha e devolve o foco ao botão.")],
-          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (or the rotulo), also when only the dots show.", "O botão se chama sempre \"Ações\" (ou o rotulo), também quando só os pontinhos aparecem.")],
+          [t("Hint (icon only)", "Dica (só ícone)"), t("With soIcone, the button is called \"More actions\" and that name shows in the DS short hint (mouse and keyboard focus). On touch, the tap opens the menu, with no hint.", "Com soIcone, o botão se chama \"Mais ações\" e esse nome aparece na Dica curta do DS (mouse e foco do teclado). No toque, o toque abre o menu, sem dica.")],
+          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (\"More actions\" with soIcone, or the rotulo), also when only the dots show. In a list, contexto adds what the row shows, only for screen readers: \"More actions: Aurora Store\"; the hint stays \"More actions\".", "O botão se chama sempre \"Ações\" (\"Mais ações\" com soIcone, ou o rotulo), também quando só os pontinhos aparecem. Numa lista, contexto acrescenta o que a linha mostra, só para o leitor de tela: \"Mais ações: Loja Aurora\"; a dica continua \"Mais ações\".")],
         ]}
       />
       <DoDont
@@ -496,14 +497,16 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           t("A menu with a single option: show the button directly.", "Um menu com uma opção só: mostre o botão direto."),
           t("Hide the main action inside the menu.", "Esconder a ação principal dentro do menu."),
           t("A different icon for \"more actions\" in each screen.", "Um ícone diferente para \"mais ações\" em cada tela."),
+          t("Put the row's name in the hint (\"Actions of Aurora Store\"): the hint says \"More actions\"; the name goes in contexto.", "Pôr o nome da linha na dica (\"Ações de Loja Aurora\"): a dica diz \"Mais ações\"; o nome vai em contexto."),
           t("Use it for the actions of the whole page: that is the More actions button (BotaoMaisAcoes).", "Usar para as ações da página toda: isso é o botão Mais ações (BotaoMaisAcoes)."),
         ]}
       />
       <CodeBlockSimples>{`import { BotaoDeAcoes } from "@/app/components/ui/botao-de-acoes";
 
 <BotaoDeAcoes
-  rotulo="Ações"                      // padrão; no celular, só para leitores de tela
-  soIcone={false}                      // true: os 3 pontinhos em qualquer largura
+  rotulo="Ações"                      // padrão ("Mais ações" com soIcone); no celular, só para leitores de tela
+  soIcone={false}                      // true: os 3 pontinhos em qualquer largura, com a dica "Mais ações"
+  contexto={loja.nome}                 // opcional: só para o leitor de tela ("Mais ações: Loja Aurora")
   opcoes={[
     { rotulo: "Editar", icone: <Pencil />, onSelect: editar },
     { rotulo: "Ver na página", icone: <Eye />, href: "/…", novaAba: true },

@@ -25,6 +25,51 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa travado: ícone do aviso num círculo rosa claro"),
+    desc: pt("No aviso do mapa travado, o ícone de apontar fica um pouco maior, centralizado num círculo rosa claro."),
+    detalhes: pt("Correção de 06/12/2026 no card do mapa de bairros: \"colocar um círculo rosa claro abaixo do ícone Pointer ... manter o ícone atual, talvez apenas aumentá-lo um pouco e mantê-lo centralizado dentro do círculo.\" MapaCoropletico: o Pointer passa de 16 para 18 px dentro do IconeComBase tom clicável, redonda, tamanho md (36 px); a pílula do aviso fica com 8 px à esquerda e 12 px entre o círculo e o texto."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa travado: aviso no centro, com o ícone de apontar"),
+    desc: pt("O aviso do MapaCoropletico travado fica no centro do mapa, com o ícone Pointer; o PartnerCard enxuto usa 14 px no celular."),
+    detalhes: pt("Correção no mapa de bairros da FindLook: \"No mobile diminua um pouco a tipografia da frase do card\" e \"Mova a notificação ... e deixe bem no centro do mapa ... Mude o ícone da mãozinha pelo ícone 'pointer' do DS.\" MapaCoropletico: aviso centralizado, ícone Pointer (catálogo de ícones do DS) e texto padrão \"Toque no mapa para navegar\". PartnerCard formato enxuto: título em --text-body-sm abaixo de 640 px e --text-body a partir daí."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa no celular: card enxuto, seletor só com ícones e mapa travado"),
+    desc: pt("PartnerCard formato \"enxuto\", SegmentedControl soIcone e MapaCoropletico travado (aviso por cima do mapa até o primeiro toque)."),
+    detalhes: pt("Versão responsiva do mapa de bairros da FindLook: \"Campo busca e seletor (mapa/lista) ficam um do lado do outro. O seletor fica só ícones\"; \"a versão enxuta e horizontal do card destaque (precisa ter essa versão no DS) ... cantos arredondados, ícone, texto em no máximo duas linhas e chevron\"; \"A informação 'Toque em um bairro...' ... acima do mapa, meio que travando o uso do mapa até a pessoa tocar no próprio mapa ou tocar no card destaque\". PartnerCard formato \"enxuto\" (o card inteiro é a ação, com hover, foco e toque), SegmentedControl soIcone (opções quadradas, nome para leitores de tela) e MapaCoropletico travado, onDestravar e avisoDaTrava (sem arrastar nem zoom enquanto travado; o primeiro toque destrava e escolhe a região). Documentado em Cards › Card de convite, Formulários › Controle segmentado e Exibição de dados › Mapa com faixas e números."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Conteúdo recolhível: sem \"Mostrar mais\" quando tudo cabe"),
+    desc: pt("O ConteudoRecolhivel mede de novo quando a entrada animada do conteúdo termina: o botão não aparece mais sem nada escondido."),
+    page: "cards", anchor: "card-mostrar-mais",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Card de convite: ação de contorno rosa"),
+    desc: pt("O PartnerCard usa o botão de contorno rosa do DS (Button variant \"contorno-marca\", cta.variante \"contorno-marca\") e ganha cta.desabilitado."),
+    detalhes: pt("Pedido da dona do produto: \"Crie um botão de contorno rosa associado ao uso desse modelo de card e leve isso para a documentação desse card.\" contorno-marca: borda e texto em --primary-text, fundo transparente, hover com a primária a 6% no fundo, toque a 12%, foco com o anel do DS, desabilitado do DS; fica no PartnerCard (o mesmo botão de contorno rosa da revisão dos cards: Button variant \"contorno-marca\", com o mesmo nome e a mesma API). Documentado em Cards › Card de convite ao parceiro: rosa, cinza e desabilitado, e quando usar cada um."),
+    page: "cards", anchor: "card-partner",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de convite: ação sem a linha acima"),
+    desc: pt("O PartnerCard ganha divisorDaAcao={false}: a ação fica separada só pelo respiro, sem a linha acima dela."),
+    detalhes: pt("Correção no destaque do mapa de bairros da FindLook: \"No card destaque, remova o divider horizontal acima do botão.\" divisorDaAcao (padrão true) passa para a linha da ação (AcoesDoCard divisor). Documentado em Cards › Card de convite ao parceiro, no exemplo com números."),
+    page: "cards", anchor: "card-partner",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa: nomes das regiões no zoom e ir até a região"),
+    desc: pt("O MapaCoropletico escreve o nome de cada região quando o zoom deixa o nome caber (nomesNoZoom) e leva o mapa até uma região (focar)."),
+    detalhes: pt("Nova proposta para o mapa de bairros da FindLook: \"quando a pessoa der bastante zoom no mapa, exibir o nome do bairro dentro da área, mas esse nome só aparece quando tiver bastante zoom para que ele caiba dentro da área\", e a busca ao lado do seletor Mapa/Lista. nomesNoZoom: a partir de escalaDosNomes (padrão 2×), o nome aparece embaixo da pílula do número só quando cabe inteiro na região (12 px na tela, contorno da cor do card, esmaecer na entrada). focar: aproxima (até 3×) e centraliza a região, por exemplo a achada no CampoDeBusca. Documentado em Exibição de dados › Mapa com faixas e números."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de convite: números e ação de contorno"),
+    desc: pt("O PartnerCard ganha numeros (dois ou três números grandes com divisória) e cta.variante \"secundaria\" (botão de contorno)."),
+    detalhes: pt("Nova proposta para o mapa de bairros da FindLook: o destaque \"O bairro X é o bairro com mais lojas\" com os números (lojas e novas lojas) e a ação de contorno \"Conferir lojas\", desenhado a partir do card de convite. numeros: valor grande (24 px no tamanho P, 30 px nos outros), rótulo embaixo, divisória entre eles, destaque no tom do lenço (só texto grande). cta.variante \"secundaria\": o botão de contorno do DS, para quando outra ação cheia já está na área. Documentado em Cards › Card de convite ao parceiro."),
+    page: "cards", anchor: "card-partner",
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho: botões alinhados ao pré-título"),
     desc: pt("No padrão, os botões ficam sempre à direita, alinhados ao pré-título, com ou sem trilha. Todo cabeçalho tem pré-título, título e descrição."),
     detalhes: pt("Pedido da dona do produto (06/12/2026): os botões ficam sempre alinhados ao pré-título, e não à trilha; todo cabeçalho tem pré-título, título e descrição. CabecalhoDaPagina, variação padrão: a trilha fica sozinha na linha de cima (encolhe de 3 para 2 e 1 nível, e no último caso o nome corta com reticências) e as ações ficam à direita do pré-título (abaixo de 768 px de largura do cabeçalho, logo abaixo do texto); no padrão, a largura não leva mais ao desenho compacto (só a tela abaixo de 1280 px). O temático não muda (a pedido dela): com trilha, as ações na linha da trilha; sem trilha, logo abaixo do texto. Documentação do cabeçalho (ajuste à largura em 4 passos, tabelas, faça e não faça) e exemplos dos templates com pré-título e descrição."),
@@ -191,6 +236,12 @@ export const changelog: ChangeEntry[] = [
     page: "feedback", anchor: "cor-do-texto-do-alerta",
   },
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa: cartão da região já no hover, fixo no clique"),
+    desc: pt("O MapaCoropletico avisa a região sob o mouse ou no foco (previa, onPrevia) e ganha o teclado; o TooltipInformacional ganha a prévia, sem o X."),
+    detalhes: pt("Ajuste no mapa de bairros da FindLook: \"Percebi que ainda existe um tooltip no hover do mapa; nesse caso vamos mostrar já o tooltip grande no hover e, se a pessoa clicar, o tooltip fica aberto.\" MapaCoropletico: previa (contorno forte na região, desenhada por cima), onPrevia (mouse ou caneta sobre a região, foco do teclado; null ao sair; o toque não tem prévia) e teclado (uma parada de Tab, setas para a região vizinha na direção, Enter ou Espaço escolhem, regiões como botões com nome). TooltipInformacional (nos dois DS): previa (não recebe o ponteiro nem o foco, sem o X, com o lugar dele reservado para o cartão não mudar de tamanho ao fixar). Documentado em Exibição de dados › Mapa com faixas e números (exemplo com prévia e teclado) e em Sobreposições › Tooltip informacional."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Carrossel de depoimentos"),
     desc: pt("Cards de depoimento lado a lado, com duas setas. Deixa respiro para a subida e a sombra no hover, nos dois temas."),
     page: "site", anchor: "site-carrossel-depoimentos",
@@ -309,6 +360,26 @@ export const changelog: ChangeEntry[] = [
     desc: pt("A marca leva à página inicial e o nome da página volta ao topo dela, pelo toque, pelo mouse ou pelo teclado."),
   },
   {
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Seta do balão no centro do elemento (menu da conta: centro do avatar)"),
+    desc: pt("Regra da dona do produto (01/12/2026), nos dois DS: \"A seta tem que estar alinhada ao centro do avatar, ou ao centro do elemento que ela aponta; isso é uma regra do DS.\" No MenuDaConta, a seta passa a apontar para o centro do avatar, e não para o centro do botão inteiro (avatar, nome e a seta para baixo); um gatilho próprio marca o avatar com data-avatar. Nos outros balões (Dica, TooltipInformacional, dicas de gráfico), a seta já fica no centro do elemento; a regra entrou em Sobreposições › Tooltips e no Menu da conta."),
+    page: "overlays", anchor: "tooltips",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt("Cartão sobre o mapa e legenda contínua"),
+    desc: pt("Correções da dona do produto no mapa de bairros da FindLook (01/12/2026): \"'Para conferir': como card separado fora do mapa, parece clicável. Transformar num card sobre o mapa, como um pequeno modal em cima do mapa, com os mesmos dados de antes e um botão 'Conferir'; ao tocar em 'Conferir', o mapa fica preenchido com as X lojas novas.\" Novo CartaoSobreOMapa (ui/cartao-sobre-o-mapa.tsx): cartão pequeno fixo no canto de cima do mapa, com título, o número na pílula vermelha \"+N\" (o mesmo sinal das regiões), texto curto e até duas ações; estado ativo (fundo e borda da marca, bem leves) quando o mapa está no modo da ação. MapaCoropletico ganha cartao e cantoDoCartao (superior ou inferior, à esquerda, longe dos botões de zoom) e a etiqueta com texto vazio (só o \"+N\"); LegendaDoMapa sem faixas mostra a escala contínua entre duas pontas (pontas, padrão Menos e Mais). Documentado em Exibição de dados › Cartão sobre o mapa, com o exemplo do modo Conferir."),
+    page: "data", anchor: "cartao-sobre-o-mapa",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Mapa com zoom e região escolhida pintada de preto"),
+    desc: pt("Correções da dona do produto no mapa de bairros da FindLook (30/11/2026): \"No desktop: deixar o tooltip abrindo em cima do mapa mesmo, porém o local selecionado fica pintado de preto pra destacar mais (hoje ele só fica com uma borda preta)\" e \"Permitir zoom no mapa para viabilizar a seleção de um bairro.\" MapaCoropletico: a região escolhida passa a ser pintada de --mapa-escolhida (preto), com borda branca e a pílula do número grafite com borda branca. Prop nova zoom: botões + e − no canto do mapa (Button de contorno, 44 px no toque, com a Dica do nome), \"Ver o mapa inteiro\" quando aproximado, até 4×, pinça com dois dedos e arrasto com um dedo quando aproximado (sem aproximação, o dedo rola a página); um arrasto não escolhe região e fecha a dica curta; pílulas e linhas ficam do mesmo tamanho na tela; os botões animam em 200 ms e, com menos movimento, mudam na hora. Prop nova dicas (um balão por vez: desligue a dica curta enquanto o cartão do bairro está aberto). TooltipInformacional (nos dois DS): acompanhar (o cartão segue a área enquanto o mapa aproxima ou arrasta) e manterAbertoEm (tocar no mapa para mover ou dar zoom não fecha o cartão); a documentação do mapa volta a dizer que o cartão abre por cima do mapa, preso à área."),
+    page: "data", anchor: "mapa-com-faixas",
+  },
+  {
+    date: "Nov 2026", kind: "Updated", title: pt("Tooltip do menu da conta, \"Mais ações\", ícone sobre vidro e um balão por vez"),
+    desc: pt("Correções da dona do produto (30/11/2026), nos dois DS. 1) Menu da conta: \"O tooltip que aparece quando o usuário toca no avatar está errado, faltou a seta, e ele não deve ter linhas dentro dele. Crie um modelo de tooltip que tem cabeçalho numa cor cinza claro e depois coloque a lista de links abaixo do cabeçalho sem divisórias com espaçamento adequado.\" O MenuDaConta passa a ser o tipo 6 dos tooltips (Overlays › Tooltips, \"Tooltip do menu da conta\"): o balão do DS (branco, borda fina --border-strong, cantos de 12 px, --shadow-md) com a seta com borda apontando para o avatar, um cabeçalho em --muted com o nome e o e-mail (texto, nunca link) e, embaixo, a lista de links sem divisórias, com 8 px de respiro, 40 px por link (44 px no toque), destaque cinza claro e o anel de foco só pelo teclado. O SeparadorDaConta passa a separar grupos por espaço, sem linha. 2) BotaoDeAcoes: \"o nome desse tooltip é 'Mais ações'\". Só com ícone, o botão se chama \"Mais ações\" (padrão) e a dica mostra esse nome; a prop nova contexto acrescenta o que a linha mostra só para o leitor de tela (\"Mais ações: Loja Aurora\"). 3) IconeComBase: \"Ícone informativo, o fundo do ícone não deve ser cinza deve ser glassmorphism\". Tom novo vidro: o informativo dentro de um card de vidro, com o ícone na cor da marca numa base de vidro (branco translúcido com desfoque e borda clara), no lugar da base cinza (Ícones › Base do ícone, \"Sobre vidro\"). 4) TooltipInformacional: a âncora aceita um retângulo calculado e o cartão pode ficar dentro de um bloco (limite), para abrir o cartão ao lado do mapa no computador (no celular e no tablet, por cima do mapa), e a regra \"um balão por vez\": com o cartão aberto, as dicas curtas do mesmo lugar ficam desligadas (\"parece que tem dois tooltips sendo mostrados no mapa\")."),
+    page: "overlays", anchor: "tooltip-menu-da-conta",
     date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
     desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
     page: "catalogo",
