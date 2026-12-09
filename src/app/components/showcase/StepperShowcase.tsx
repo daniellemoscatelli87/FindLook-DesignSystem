@@ -58,7 +58,7 @@ function AvisosDoExemplo({ erro, espera, onFecharErro, onFecharEspera }: { erro:
   return (
     <>
       {erro && (
-        <AlertaComAcao tom="erro" icone={<ExclamationMark />} titulo={t("We could not save the address", "Não conseguimos salvar o endereço")} onFechar={onFecharErro} rotuloFechar={t("Close notice", "Fechar aviso")} className={entradaDoAviso}>
+        <AlertaComAcao tom="erro" icone={<ExclamationMark strokeWidth={3} />} titulo={t("We could not save the address", "Não conseguimos salvar o endereço")} onFechar={onFecharErro} rotuloFechar={t("Close notice", "Fechar aviso")} className={entradaDoAviso}>
           {t("Your answers are still here. You can keep going; we will try again in a moment (example).", "Suas respostas continuam aqui. Você pode seguir; tentamos de novo em instantes (exemplo).")}
         </AlertaComAcao>
       )}

@@ -13125,7 +13125,7 @@
         {
           "nome": "ExclamationMark",
           "tipo": "utilitário",
-          "linha": 15,
+          "linha": 16,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -13133,7 +13133,7 @@
         {
           "nome": "nomesIconesComplementares",
           "tipo": "utilitário",
-          "linha": 21,
+          "linha": 22,
           "descricao": "Nomes dos ícones complementares, em ordem alfabética.",
           "props": [],
           "reexportaDe": null

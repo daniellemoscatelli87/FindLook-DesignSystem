@@ -6,7 +6,8 @@
  *
  * - ExclamationMark: o ponto de exclamação sozinho, sem o círculo em volta. É o sinal de "precisa de atenção": use-o
  *   onde a etapa, o item ou o aviso tem algo a corrigir, sempre com a cor de erro e um texto que diga o que fazer. Os
- *   traços são os de dentro do CircleAlert da Lucide, mais longos para ocupar a altura do ícone.
+ *   traços são os de dentro do CircleAlert da Lucide, mais longos para ocupar a altura do ícone. Use strokeWidth={3}:
+ *   por ser um traço só, com o traço comum ele fica mais leve que os outros ícones ao lado.
  *
  * Traço e grade: os da Lucide (lucide-react, licença ISC, https://lucide.dev/license).
  */
