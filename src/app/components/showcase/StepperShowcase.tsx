@@ -121,8 +121,6 @@ function CamposDaEtapa({ indice, longo = false, onIrPara, endereco }: { indice: 
               value={endereco.cep}
               onChange={(e) => endereco.onCep(e.target.value)}
               erro={endereco.erroCep}
-              ajuda={t("In this example, any postcode other than 00000-000 is accepted.", "Neste exemplo, qualquer CEP diferente de 00000-000 é aceito.")}
-              manterAjudaNoErro
               inputMode="numeric"
               autoComplete="postal-code"
             />

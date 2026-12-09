@@ -547,7 +547,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "AlertaComAcao"
@@ -559,7 +559,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlertaComAcao"
@@ -571,7 +571,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlertaComAcao"
@@ -2581,7 +2581,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2593,7 +2593,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2605,7 +2605,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3186,7 +3186,7 @@
           "ancora": "stepper-controles",
           "titulo": "Voltar e Continuar",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 704,
+          "linha": 702,
           "uso": "direto",
           "exports": [
             "MolduraDoCadastro",
@@ -3203,7 +3203,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "MolduraDoCadastro",
@@ -3233,7 +3233,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDoCadastro",
@@ -3250,7 +3250,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDoCadastro",
@@ -3647,7 +3647,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -3723,7 +3723,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -3738,7 +3738,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -3753,7 +3753,7 @@
           "ancora": "stepper-controles",
           "titulo": "Voltar e Continuar",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 704,
+          "linha": 702,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -5544,7 +5544,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5583,7 +5583,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5596,7 +5596,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5609,7 +5609,7 @@
           "ancora": "stepper-controles",
           "titulo": "Voltar e Continuar",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 704,
+          "linha": 702,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -8150,7 +8150,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "EstadoFinal"
@@ -8222,7 +8222,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -8234,7 +8234,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -9680,7 +9680,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10556,7 +10556,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10568,7 +10568,7 @@
           "ancora": "stepper-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 832,
+          "linha": 830,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -13148,7 +13148,7 @@
           "ancora": "stepper-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 832,
+          "linha": 830,
           "uso": "direto",
           "exports": [
             "ExclamationMark"
@@ -13160,7 +13160,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ExclamationMark"
@@ -13172,7 +13172,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ExclamationMark"
@@ -13184,7 +13184,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ExclamationMark"
@@ -18689,7 +18689,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -18821,7 +18821,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -20137,7 +20137,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594,
+          "linha": 592,
           "uso": "direto",
           "exports": [
             "Stepper",
@@ -20150,7 +20150,7 @@
           "ancora": "stepper-estados",
           "titulo": "Estados das etapas",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 621,
+          "linha": 619,
           "uso": "direto",
           "exports": [
             "Stepper"
@@ -20162,7 +20162,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650,
+          "linha": 648,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Stepper",
@@ -20175,7 +20175,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "direto",
           "exports": [
             "Stepper"
@@ -20710,7 +20710,7 @@
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758,
+          "linha": 756,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -26112,7 +26112,7 @@
       "nome": "FluxoDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-      "linha": 174,
+      "linha": 172,
       "descricao": "Fluxo de exemplo (um por modelo)",
       "pagina": "stepper",
       "paginaRotulo": "Etapas (Stepper)",
@@ -26123,7 +26123,7 @@
           "ancora": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594
+          "linha": 592
         },
         {
           "pagina": "stepper",
@@ -26131,7 +26131,7 @@
           "ancora": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650
+          "linha": 648
         }
       ],
       "usaComponentes": [
@@ -26157,7 +26157,7 @@
       "nome": "BarraDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-      "linha": 306,
+      "linha": 304,
       "descricao": "Controles: os estados da barra",
       "pagina": "stepper",
       "paginaRotulo": "Etapas (Stepper)",
@@ -26168,7 +26168,7 @@
           "ancora": "stepper-controles",
           "titulo": "Voltar e Continuar",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 704
+          "linha": 702
         }
       ],
       "usaComponentes": [],
@@ -27009,7 +27009,7 @@
       "ancora": "stepper-controles",
       "titulo": "Voltar e Continuar",
       "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-      "linha": 704,
+      "linha": 702,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "BarraDaEtapa",
@@ -28805,7 +28805,7 @@
         "ancora": "stepper-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-        "linha": 832
+        "linha": 830
       }
     ],
     "arquivos": [
@@ -31227,43 +31227,43 @@
           "id": "stepper-demo",
           "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 594
+          "linha": 592
         },
         {
           "id": "stepper-estados",
           "titulo": "Estados das etapas",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 621
+          "linha": 619
         },
         {
           "id": "stepper-modelos",
           "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 650
+          "linha": 648
         },
         {
           "id": "stepper-controles",
           "titulo": "Voltar e Continuar",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 704
+          "linha": 702
         },
         {
           "id": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 758
+          "linha": 756
         },
         {
           "id": "stepper-a11y",
           "titulo": "Acessibilidade",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 815
+          "linha": 813
         },
         {
           "id": "stepper-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 832
+          "linha": 830
         }
       ]
     },
