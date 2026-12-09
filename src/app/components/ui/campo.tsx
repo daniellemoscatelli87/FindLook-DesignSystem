@@ -116,8 +116,8 @@ function Campo({
 }
 
 /**
- * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani
- * Moscatelli (nos dois DS): caixa clara no tom do erro (--error-muted), cantos
+ * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa
+ * (nos dois DS): caixa clara no tom do erro (--error-muted), cantos
  * de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio na cor do erro com "!" (nunca só a cor).
  * Fica logo abaixo do campo, aparece depois que a pessoa toca no botão (que continua ativo) e some quando ela corrige.
  */

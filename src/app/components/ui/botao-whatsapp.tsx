@@ -32,7 +32,7 @@ import { Dica } from "./tooltip";
  * pronto em htmlDoAvisoDoWhatsApp.
  */
 
-// Valores padrão do FindLook: sem número e sem mensagem (cada tela passa o número da loja ou da FindLook).
+// Valores padrão deste DS: sem número e sem mensagem (cada tela passa o número e a mensagem).
 const PADRAO: { numero?: string; mensagem?: string; rotulo: string } = {
   numero: undefined,
   mensagem: undefined,

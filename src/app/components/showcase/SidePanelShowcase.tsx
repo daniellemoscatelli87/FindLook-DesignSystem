@@ -10,8 +10,8 @@ import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDo
 
 /* ─────────────────────────────────────────────────────────────
    Painel lateral (gaveta)
-   Padrão herdado do formulário de contato do site do estúdio
-   Dani Moscatelli, aqui com um exemplo da FindLook.
+   Padrão de formulário de contato,
+   aqui com um exemplo fictício.
    ───────────────────────────────────────────────────────────── */
 
 
@@ -158,7 +158,7 @@ export function SidePanelShowcase() {
       <section id="sidepanel-anatomy">
         <SectionHeader
           title="Painel lateral (gaveta)"
-          description="Painel que desliza da direita por cima da página. Mantém a pessoa onde está, comporta uma tarefa longa (cadastro, detalhes de uma peça, filtros da busca) e fecha sem perder o contexto. Na FindLook, serve ao consumidor (filtros, contato com a loja) e ao lojista (cadastros e edições rápidas)."
+          description="Painel que desliza da direita por cima da página. Mantém a pessoa onde está, comporta uma tarefa longa (cadastro, detalhes de uma peça, filtros da busca) e fecha sem perder o contexto. Serve a quem procura (filtros, contato com a loja) e a quem vende (cadastros e edições rápidas)."
         />
         <ShowcaseCard>
           <p className="mb-4 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">Anatomia</p>
@@ -221,7 +221,7 @@ export function SidePanelShowcase() {
       <section id="sidepanel-store">
         <SectionHeader
           title="Variante: formulário em painel"
-          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar minha loja”, com poucos campos. O padrão é o mesmo do formulário de contato do site do estúdio: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
+          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar minha loja”, com poucos campos. O padrão é o de um formulário de contato: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
         />
         <ShowcaseCard>
           <div className="flex flex-wrap items-center gap-4">

@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { Dica } from "./tooltip";
 
 /**
- * Cartão de peça do painel: a peça como a loja a vê no painel (Peças do lojista, ficha da loja parceira na
+ * Cartão de peça do painel: a peça como a loja a vê no painel (a lista de peças da loja, a ficha da loja numa
  * área administrativa). O ProductCard é da vitrine (favorito, "Ver peça", estoque para quem compra); este é de quem
  * cuida da peça:
  * - foto 4:5 (ou o ícone, sem foto) com a situação por cima (um ChipDeEstado do DS, numa base branca para ficar legível

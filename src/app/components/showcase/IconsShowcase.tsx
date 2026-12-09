@@ -4,6 +4,7 @@ import { categoriasLucide, versaoLucide } from "../ui/lucide-catalogo";
 import * as IconesPreservados from "../ui/icones-preservados";
 import { nomesIconesPreservados } from "../ui/icones-preservados";
 import { useI18n } from "../../i18n";
+import { Dica } from "../ui/tooltip";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { IconeModa, iconesModa, nomesIconesModa } from "../ui/fashion-icons";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -285,8 +286,10 @@ export function IconsShowcase() {
               </div>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-1">
                 {cat.icons.map(({ icon: Icon, label }) => (
+                  // O nome fica numa linha só, cortado com reticências; o nome inteiro aparece na dica (Dica do DS) ao passar o
+                  // mouse e no foco do teclado, e continua inteiro no texto do botão para leitores de tela.
+                  <Dica key={`${cat.name}-${label}`} texto={label} abrirNoToque={false}>
                   <button
-                    key={`${cat.name}-${label}`}
                     onClick={() => handleCopy(label)}
                     className={`flex flex-col items-center gap-2 p-3 rounded-md border transition-all duration-150 cursor-pointer
                       ${copied === label
@@ -298,10 +301,11 @@ export function IconsShowcase() {
                       ? <Check className="w-5 h-5 text-primary" strokeWidth={2} />
                       : <Icon className="w-5 h-5" strokeWidth={1.75} />
                     }
-                    <span className="text-caption font-medium text-center leading-tight w-full [overflow-wrap:anywhere]">
+                    <span className="block w-full truncate text-caption font-medium text-center leading-tight">
                       {copied === label ? t("Copied!", "Copiado!") : label}
                     </span>
                   </button>
+                  </Dica>
                 ))}
               </div>
             </div>

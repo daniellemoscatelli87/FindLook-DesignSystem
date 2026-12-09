@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronRight, Menu } from "lucide-react";
+import { ChevronRight, Menu, Search } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
 import { Logo } from "./logo";
@@ -9,27 +9,33 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } fr
 
 /**
  * CabecalhoDoSite (cabeçalho das páginas públicas + menu do celular): mesma API do CabecalhoDoSite do design system
- * Dani Moscatelli, no modelo Faixa inteira do padrão "Header e menus" (o modelo do
- * FindLook; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
+ * Dani Moscatelli, no modelo Faixa inteira do padrão de cabeçalho do site (o modelo deste
+ * DS; a pílula flutuante do DS Dani Moscatelli não é usada aqui).
  * Comportamento (o mesmo do produto):
- * - transparenteNoTopo (FindLook): transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com
+ * - transparenteNoTopo: transparente sobre a capa até a página rolar 8 px; depois, fundo do card a 85% com
  *   desfoque, borda e --shadow-sm.
- * - iconeAoRolar (FindLook): o logo completo vira o símbolo quando a página rola.
+ * - iconeAoRolar: o logo completo vira o símbolo quando a página rola.
  * - Logo no celular (a mesma regra do DS Dani Moscatelli): abaixo de 640 px, só
  *   o símbolo; o logo completo (com o nome) a partir de 640 px. É o padrão, sem prop; tela="celular" mostra o símbolo.
  * - esconderAoRolar: some ao descer (mais de 6 px) e volta ao subir ou quando algo dentro dele recebe o foco.
  * - Computador: logo, links (`itens`; o `atual` no rosa do selecionado, com aria-current; hover cinza), a ação
- *   secundária (FindLook: pílula de contorno) e a `acao` principal (pílula preenchida). Celular (abaixo de `telaLarga`,
+ *   secundária (aqui, pílula de contorno) e a `acao` principal (pílula preenchida). Celular (abaixo de `telaLarga`,
  *   ou `tela="celular"`): logo e o botão Menu (44 px), que abre o MenuDoCelular em folha inferior. Sem `itens`,
  *   não há botão Menu: as ações aparecem na faixa também no celular.
- * - superficie "escura": logo da versão sobre grafite (página do lojista, tema escuro).
+ * - superficie "escura": logo da versão sobre grafite (páginas no tema escuro).
  * Props em comum com o DS Dani Moscatelli (lá, com o modelo pílula ou faixa): acaoSecundaria, transparenteNoTopo, iconeAoRolar, telaLarga ("lg" 1024 px ou "xl"
  * 1280 px), comoLink (o Link do Next.js) e containerDoMenu (demonstrações).
+ * - Opcionais: busca (botão da lupa, antes das ações; no celular, ao lado do botão Menu) e contato (link com ícone,
+ *   antes das ações; no celular, no pé do menu, e de fora quando não há menu).
  * Movimento: --duration-slow com --ease-snappy; com "menos movimento", troca sem transição.
  */
 
 export type ItemDoCabecalho = { id: string; rotulo: string; href: string };
 export type AcaoDoCabecalho = { rotulo: string; href?: string; onClick?: () => void; icone?: React.ReactNode };
+/** Busca do site: o botão da lupa abre a busca que a página já tem (janela, página de resultados). */
+export type BuscaDoCabecalho = { aoAbrir: () => void; rotulo?: string };
+/** Canal de contato direto (telefone, WhatsApp, e-mail): um link com ícone, discreto, antes das ações. */
+export type ContatoDoCabecalho = { rotulo: string; href: string; icone?: React.ReactNode };
 
 const ROLADO_APOS = 8;
 const SENSIBILIDADE = 6;
@@ -71,6 +77,34 @@ function Acao({ acao, variant = "default", className, comoLink, envolver }: { ac
   return envolver ? envolver(el) : el;
 }
 
+/** Contato: link de texto com ícone, mais discreto que as ações. */
+function LinkDeContato({ contato, comoLink, className }: { contato: ContatoDoCabecalho; comoLink?: React.ElementType; className?: string }) {
+  const Link = comoLink ?? "a";
+  return (
+    <Link
+      href={contato.href}
+      data-slot="cabecalho-contato"
+      className={cn(
+        "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-body-sm font-semibold text-muted-foreground transition-colors duration-[var(--duration-fast)] hover:text-primary-text [&_svg]:size-4 [&_svg]:shrink-0",
+        foco,
+        className,
+      )}
+    >
+      {contato.icone}{contato.rotulo}
+    </Link>
+  );
+}
+
+/** Busca: só o ícone, com o nome para leitores de tela e a dica ao passar o mouse; 44 px, como o botão Menu. */
+function BotaoDeBusca({ busca, className }: { busca: BuscaDoCabecalho; className?: string }) {
+  const rotulo = busca.rotulo ?? "Buscar";
+  return (
+    <Button type="button" variant="ghost" size="icon" data-slot="cabecalho-busca" aria-label={rotulo} title={rotulo} onClick={busca.aoAbrir} className={cn("size-11 rounded-full text-foreground [&_svg:not([class*='size-'])]:size-5", className)}>
+      <Search aria-hidden />
+    </Button>
+  );
+}
+
 /* ── Menu do celular ── */
 
 export type MenuDoCelularProps = {
@@ -80,6 +114,8 @@ export type MenuDoCelularProps = {
   atual?: string;
   acao?: AcaoDoCabecalho;
   acaoSecundaria?: AcaoDoCabecalho;
+  /** Contato direto, no pé da folha. */
+  contato?: ContatoDoCabecalho;
   comoLink?: React.ElementType;
   textos?: { principal?: string; menu?: string };
   /** Onde a folha é montada (padrão: body). Demonstrações dentro de uma moldura. */
@@ -94,7 +130,7 @@ export type MenuDoCelularProps = {
  * Foco: ao abrir, vai para o item da página atual (ou o primeiro item) e fica preso na folha enquanto ela
  * está aberta; ao fechar, volta ao botão Menu (`retornarFocoPara`). Antes ficava no botão Menu, atrás da folha.
  */
-export function MenuDoCelular({ aberto, onAbertoChange, itens, atual, acao, acaoSecundaria, comoLink, textos, container, retornarFocoPara }: MenuDoCelularProps) {
+export function MenuDoCelular({ aberto, onAbertoChange, itens, atual, acao, acaoSecundaria, contato, comoLink, textos, container, retornarFocoPara }: MenuDoCelularProps) {
   const Link = comoLink ?? "a";
   const fechar = (el: React.ReactElement) => <DrawerClose asChild>{el}</DrawerClose>;
   return (
@@ -145,6 +181,7 @@ export function MenuDoCelular({ aberto, onAbertoChange, itens, atual, acao, acao
             {acao && <Acao acao={acao} comoLink={comoLink} envolver={fechar} className="h-12 w-full" />}
           </div>
         )}
+        {contato && <div className="mt-3 flex justify-center"><LinkDeContato contato={contato} comoLink={comoLink} /></div>}
       </DrawerContent>
     </Drawer>
   );
@@ -158,7 +195,7 @@ export type CabecalhoDoSiteProps = {
   atual?: string;
   /** A ação principal (pílula preenchida: "Entrar"). */
   acao?: AcaoDoCabecalho;
-  /** O que fica atrás do cabeçalho: "clara" (padrão) ou "escura" (tema escuro da página do lojista). */
+  /** O que fica atrás do cabeçalho: "clara" (padrão) ou "escura" (páginas no tema escuro). */
   superficie?: "clara" | "escura";
   esconderAoRolar?: boolean;
   inicioHref?: string;
@@ -172,23 +209,27 @@ export type CabecalhoDoSiteProps = {
   tela?: "auto" | "celular" | "computador";
   textos?: { principal?: string; menu?: string; abrirMenu?: string; fecharMenu?: string };
   className?: string;
-  /** FindLook: a ação secundária (pílula de contorno: "Sou Lojista"). */
+  /** A ação secundária (pílula de contorno, por exemplo "Para empresas"). */
   acaoSecundaria?: AcaoDoCabecalho;
-  /** FindLook: transparente sobre a capa até rolar. */
+  /** Transparente sobre a capa até rolar. */
   transparenteNoTopo?: boolean;
-  /** FindLook: o logo vira o símbolo ao rolar (padrão: sim). */
+  /** O logo vira o símbolo ao rolar (padrão: sim). */
   iconeAoRolar?: boolean;
   /** A partir de qual largura os itens aparecem na faixa ("md", "lg", padrão, ou "xl"). */
   telaLarga?: "md" | "lg" | "xl";
   /**
    * Modelo do cabeçalho no computador. Prop em comum com o DS Dani Moscatelli, que tem a pílula e a faixa;
-   * o FindLook tem só a faixa (o modelo da marca), então qualquer valor mostra a faixa.
+   * este DS tem só a faixa (o modelo da marca), então qualquer valor mostra a faixa.
    */
   modelo?: "faixa" | "pilula";
-  /** FindLook: o link do produto (Next.js) no lugar do <a>. */
+  /** O link do produto (Next.js) no lugar do <a>. */
   comoLink?: React.ElementType;
-  /** FindLook: onde a folha do menu é montada (demonstrações). */
+  /** Onde a folha do menu é montada (demonstrações). */
   containerDoMenu?: HTMLElement | null;
+  /** Busca (opcional): botão da lupa antes das ações; no celular, ao lado do botão Menu. */
+  busca?: BuscaDoCabecalho;
+  /** Contato direto (opcional): link com ícone antes das ações; no celular, no pé do menu (sem itens, fica de fora). */
+  contato?: ContatoDoCabecalho;
 };
 
 export function CabecalhoDoSite({
@@ -211,6 +252,8 @@ export function CabecalhoDoSite({
   telaLarga = "lg",
   comoLink,
   containerDoMenu,
+  busca,
+  contato,
 }: CabecalhoDoSiteProps) {
   const Link = comoLink ?? "a";
   const { rolado, escondido, mostrar } = useRolagemDoCabecalho(raiz);
@@ -279,6 +322,8 @@ export function CabecalhoDoSite({
         </nav>
 
         <div className="flex items-center gap-2">
+          {contato && <LinkDeContato contato={contato} comoLink={comoLink} className={cn("mr-2", naTela)} />}
+          {busca && <BotaoDeBusca busca={busca} />}
           {acaoSecundaria && <Acao acao={acaoSecundaria} variant="outline" comoLink={comoLink} className={cn("px-5", acaoNaTela)} />}
           {acao && <Acao acao={acao} comoLink={comoLink} className={cn("px-5", acaoNaTela)} />}
           {!semMenu && <Button
@@ -302,6 +347,7 @@ export function CabecalhoDoSite({
         atual={atual}
         acao={acao}
         acaoSecundaria={acaoSecundaria}
+        contato={contato}
         comoLink={comoLink}
         textos={textos}
         container={containerDoMenu}

@@ -33,6 +33,14 @@ const buttonVariants = cva(
         // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
         suave:
           "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
+        // Contorno rosa (contorno da marca): borda de 1 px e texto em --primary-text, fundo transparente. Para a ação de um
+        // card de destaque da marca (o card de convite) quando já existe outro botão cheio na mesma área: mantém a cor da
+        // marca sem competir com o botão cheio. Hover: a primária a 6% no fundo; toque (active): a 12%. Foco, desabilitado
+        // e carregando seguem as regras de todos os botões. Contraste do texto e da borda: AA no claro e no escuro
+        // (--primary-text sobre o card). Para uma ação secundária neutra, ao lado da principal, use o contorno cinza
+        // (variant="secondary"); nunca o contorno rosa ao lado de um botão rosa cheio no mesmo card.
+        "contorno-marca":
+          "border border-[var(--primary-text)] bg-transparent text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] active:bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] dark:hover:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] dark:active:bg-[color-mix(in_srgb,var(--primary)_22%,transparent)]",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 disabled:bg-transparent disabled:hover:bg-transparent dark:disabled:bg-transparent",
         link: "text-primary-text underline-offset-4 hover:underline disabled:bg-transparent disabled:hover:bg-transparent disabled:no-underline",
@@ -59,16 +67,13 @@ const buttonVariants = cva(
         quadrado: "",
         padrao: "",
       },
-      // Quebra do texto: no celular (abaixo de 640 px), um texto que não cabe na largura quebra em mais de
-      // uma linha, centralizado, e o botão cresce para baixo (mínimo de 44 px, 8 px de respiro em cima e embaixo), em vez
-      // de passar da borda da tela. Com um texto curto nada muda: continua uma linha só, com 44 px. Do tablet em diante,
-      // uma linha só, como sempre. "nunca": uma linha em qualquer tela (para botões numa barra que rola para o lado).
-      // Botão com altura própria no className (h-12, size-9) fica em "nunca", a menos que quebra venha explícita.
-      // "sempre": pode quebrar em qualquer tela.
+      // Texto do botão: sempre uma linha só, em qualquer tela. O rótulo é curto (um verbo e, se preciso, o objeto)
+      // para caber, inclusive no celular; o que precisar de explicação vai no texto em volta, não no botão.
+      // A prop quebra continua aceita por compatibilidade: "celular", "sempre" e "nunca" dão o mesmo resultado.
       quebra: {
-        celular: "whitespace-nowrap max-sm:whitespace-normal max-sm:text-center max-sm:max-w-full",
+        celular: "whitespace-nowrap",
         nunca: "whitespace-nowrap",
-        sempre: "whitespace-normal text-center max-w-full",
+        sempre: "whitespace-nowrap",
       },
       // Camadas: quando o botão pode carregar (prop carregando passada, true ou false), o rótulo e o
       // "carregando" ficam empilhados na mesma célula; a largura é a da maior das duas e nada pula ao trocar.
@@ -77,12 +82,7 @@ const buttonVariants = cva(
         nao: "",
       },
     },
-    // Quando o texto pode quebrar, a altura passa a ser mínima (a mesma de sempre) e o botão cresce com as linhas.
     compoundVariants: [
-      { quebra: "celular", size: ["default", "sm", "lg"], class: "max-sm:h-auto max-sm:min-h-11 max-sm:py-2 toque:h-auto toque:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "default", class: "h-auto min-h-10 py-2 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "sm", class: "h-auto min-h-8 py-1.5 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "lg", class: "h-auto min-h-11 py-2" },
       // Na pílula, 4 px a mais de cada lado: o texto não encosta na curva.
       { forma: "pilula", size: "default", class: "px-5 has-[>svg]:px-4" },
       { forma: "pilula", size: "sm", class: "px-4 has-[>svg]:px-3" },
@@ -99,8 +99,6 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
       forma: "pilula",
-      // Padrão "nunca" para quem usa buttonVariants() direto (dia do calendário, paginação, ações do AlertDialog): o
-      // desenho deles não muda. O componente Button liga a quebra do celular sozinho (veja quebraEfetiva).
       quebra: "nunca",
       camadas: "nao",
     },
@@ -135,10 +133,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   ref,
 ) {
   const Comp = asChild ? Slot : "button";
-  // Quem dá uma altura própria ao botão (h-12, size-9…) fica com uma linha só, como antes: a quebra
-  // automática do celular trocaria essa altura pela mínima. Com quebra explícita, vale o que foi pedido.
-  const alturaPropria = /(^|\s)(h|size|min-h)-/.test(className ?? "");
-  const quebraEfetiva = quebra ?? (alturaPropria ? "nunca" : "celular");
+  // Uma linha só sempre; quebra fica aceita só por compatibilidade.
+  const quebraEfetiva = quebra ?? "nunca";
   // Carregando: camadas só quando o botão pode carregar (prop passada) e desenha o próprio conteúdo (asChild não).
   const ocupado = !!carregando;
   const comCamadas = carregando !== undefined && !asChild;
@@ -149,6 +145,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     <Comp
       ref={ref}
       data-slot="button"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       {...props}
       data-carregando={ocupado || undefined}
       aria-busy={ocupado ? true : props["aria-busy"]}

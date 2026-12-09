@@ -1,8 +1,9 @@
 import React from "react";
-import { Mail } from "lucide-react";
+import { Mail, Sparkles } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { Card } from "../../ui/card";
 import { GradeDeCards } from "../../ui/grade-de-cards";
+import { GlassCard, GlassScene } from "../../ui/glass-card";
 import { IconeComBase, type TomDaBase } from "../../ui/painel-dados";
 import { SectionBlock } from "./SectionBlock";
 import { Callout, DataTable, Mono } from "./Guidance";
@@ -66,21 +67,24 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
       arquivo="ui/painel-dados.tsx"
       nomes={["IconeComBase", "resolverTomDoIcone", "tomSemClique"]}
       api={`import { IconeComBase } from "@/app/components/ui/painel-dados";
-import { Mail } from "lucide-react";
+import { Mail, Sparkles } from "lucide-react";
 
 <IconeComBase tom="clicavel"><Mail /></IconeComBase>       {/* card ou linha que se toca */}
 <IconeComBase tom="informativo"><Mail /></IconeComBase>    {/* só informa */}
 <IconeComBase tom="desabilitado"><Mail /></IconeComBase>   {/* indisponível */}
+<IconeComBase tom="vidro"><Mail /></IconeComBase>          {/* só informa, dentro de um card de vidro */}
 <IconeComBase tom="clicavel" tamanho="sm" redonda><Mail /></IconeComBase>  {/* linha de lista */}`}
       faca={[
         t("Pick the tone by what the component does: it can be tapped, clickable; it only informs, informative; it is unavailable, disabled.", "Escolha o tom pelo que o componente faz: se toca, clicável; só informa, informativo; está indisponível, desabilitado."),
         t("When the same card can have a link or not, the tone follows it: with a link, clickable; without, informative.", "Quando o mesmo card pode ter link ou não, o tom acompanha: com link, clicável; sem link, informativo."),
         t("The same tone for every card of a grid of equal cards that behave the same way.", "O mesmo tom em todos os cards de uma grade de cards iguais que funcionam do mesmo jeito."),
+        t("Inside a glass card (GlassCard) the informative icon goes on glass: tom=\"vidro\".", "Dentro de um card de vidro (GlassCard), o ícone informativo vai no vidro: tom=\"vidro\"."),
       ]}
       naoFaca={[
         t("A coloured base on something that cannot be tapped: it promises a click that does not exist.", "Base colorida em algo que não se toca: ela promete um clique que não existe."),
         t("A grey icon on a grey base on something that works: it looks disabled.", "Ícone cinza na base cinza em algo que funciona: parece desabilitado."),
         t("Colour as the only signal: the state also goes in text (visible or for screen readers).", "Cor como único sinal: o estado vai também em texto (visível ou para leitores de tela)."),
+        t("A grey base inside a glass card: the solid grey breaks the glass.", "Base cinza dentro de um card de vidro: o cinza sólido quebra o vidro."),
       ]}
     >
       <div className="space-y-2">
@@ -127,6 +131,23 @@ import { Mail } from "lucide-react";
           </div>
         ))}
       </dl>
+      <div className="space-y-2">
+        <Subtitulo>{t("On glass", "Sobre vidro")}</Subtitulo>
+        <Apoio>{t(
+          "Inside a glass card (GlassCard), on a coloured background or in the dark theme with lights, the informative icon goes on a glass base: translucent white with blur and a light border, the icon in the brand colour (--primary-text). It is still informative: the card cannot be tapped. With reduced transparency, the base loses the blur.",
+          "Dentro de um card de vidro (GlassCard), sobre um fundo com cor ou no tema escuro com luzes, o ícone informativo vai numa base de vidro: branco translúcido com desfoque e borda clara, o ícone na cor da marca (--primary-text). Continua informativo: o card não se toca. Com menos transparência, a base fica sem desfoque.",
+        )}</Apoio>
+      </div>
+      <GlassScene dark data-slot="icone-sobre-vidro" className="grid gap-4 md:grid-cols-2">
+        {[t("Your pieces found nearby", "Suas peças encontradas por perto"), t("More conversations with customers", "Mais conversas com clientes")].map((titulo) => (
+          <GlassCard key={titulo} tone="escura" className="flex items-center gap-4">
+            <IconeComBase tom="vidro" tamanho="lg"><Sparkles /></IconeComBase>
+            <p className="m-0 text-body font-semibold">{titulo}</p>
+          </GlassCard>
+        ))}
+      </GlassScene>
+      <p className="m-0 text-caption text-muted-foreground"><Mono>tom="vidro"</Mono> · {t("sample texts", "textos de exemplo")}</p>
+
       <Apoio>{t(
         "A small icon next to text (16 to 20 px) has no base and takes the colour of its context. The state tones (sucesso, aviso, erro, info) stay for icons that say a state. The old names still work: marca = clicavel and neutro = informativo.",
         "Ícone pequeno ao lado do texto (16 a 20 px) fica sem base, na cor do contexto. Os tons de estado (sucesso, aviso, erro, info) continuam para o ícone que diz um estado. Os nomes antigos ainda valem: marca = clicavel e neutro = informativo.",
@@ -135,7 +156,7 @@ import { Mail } from "lucide-react";
       <DataTable
         head={[t("Prop", "Prop"), t("What it does", "O que faz")]}
         rows={[
-          [<Mono>tom</Mono>, t("\"desabilitado\" · \"informativo\" · \"clicavel\"; the old \"marca\" (= clicavel) and \"neutro\" (= informativo); and the state tones \"sucesso\" · \"aviso\" · \"erro\" · \"info\". data-tom shows the resolved tone.", "\"desabilitado\" · \"informativo\" · \"clicavel\"; os antigos \"marca\" (= clicavel) e \"neutro\" (= informativo); e os tons de estado \"sucesso\" · \"aviso\" · \"erro\" · \"info\". data-tom mostra o tom já resolvido.")],
+          [<Mono>tom</Mono>, t("\"desabilitado\" · \"informativo\" · \"clicavel\" · \"vidro\" (informative inside a glass card); the old \"marca\" (= clicavel) and \"neutro\" (= informativo); and the state tones \"sucesso\" · \"aviso\" · \"erro\" · \"info\". data-tom shows the resolved tone.", "\"desabilitado\" · \"informativo\" · \"clicavel\" · \"vidro\" (informativo dentro de card de vidro); os antigos \"marca\" (= clicavel) e \"neutro\" (= informativo); e os tons de estado \"sucesso\" · \"aviso\" · \"erro\" · \"info\". data-tom mostra o tom já resolvido.")],
           [<Mono>tamanho · redonda</Mono>, t("\"sm\" · \"md\" (default) · \"lg\"; redonda: a round base (list rows).", "\"sm\" · \"md\" (padrão) · \"lg\"; redonda: base redonda (linhas de lista).")],
           [<Mono>children</Mono>, t("The Lucide icon.", "O ícone Lucide.")],
           [<Mono>resolverTomDoIcone · tomSemClique</Mono>, t("Helpers: the first turns the old names into the new ones; the second gives the tone of an icon in a piece that cannot be tapped (informative, unless disabled).", "Auxiliares: o primeiro troca os nomes antigos pelos novos; o segundo dá o tom de um ícone numa peça que não se toca (informativo, a não ser que esteja desabilitada).")],

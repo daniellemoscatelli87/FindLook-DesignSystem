@@ -2,10 +2,10 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * Barra de ação fixa do celular (FindLook)
+ * Barra de ação fixa do celular
  *
  * Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta
- * (por exemplo, "Encontrar peças" na página inicial e "Cadastrar minha loja" na página do lojista).
+ * (por exemplo, "Encontrar peças" numa página inicial e "Cadastrar minha loja" numa página para parceiros).
  * - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).
  * - Respeita a área segura do aparelho (env(safe-area-inset-bottom)) e fica em z-40, abaixo de menus e gavetas.
  * - aria-haspopup="dialog": avisa leitores de tela que o botão abre uma janela.

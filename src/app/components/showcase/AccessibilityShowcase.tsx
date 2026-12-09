@@ -214,7 +214,7 @@ function FocusDemo() {
 /* ── Keyboard: roving tablist ── */
 function TabsDemo() {
   const { t, bi } = useI18n();
-  const tabs: Bi[] = [{ en: "Overview", pt: "Visão geral" }, { en: "Tokens", pt: "Tokens" }, { en: "Components", pt: "Componentes" }];
+  const tabs: Bi[] = [{ en: "Summary", pt: "Resumo" }, { en: "Tokens", pt: "Tokens" }, { en: "Components", pt: "Componentes" }];
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
@@ -243,7 +243,7 @@ function TabsDemo() {
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={e => onKey(e, i)}
-            className={`h-8 px-3 rounded-sm text-body-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`h-8 whitespace-nowrap px-3 rounded-sm text-body-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active === i ? "bg-card text-foreground border border-border shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
