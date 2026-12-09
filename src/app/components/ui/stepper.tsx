@@ -43,9 +43,11 @@ import { ExclamationMark } from "./icones-complementares";
  *   cadeado cinza (--disabled-foreground) no lugar do número ou do ícone, nome no mesmo cinza; nunca é botão
  *   (aria-disabled). Na barra: o cadeado num círculo cinza, igual ao marcador dos outros modelos, no meio da parte cinza.
  *   Diga perto do Stepper quando ela vai abrir.
- * Linha das etapas (abas, trilha com ícones e lista vertical): sem linha entre os marcadores. Uma linha cinza de base
- * embaixo das etapas (ao lado, na lista vertical), de um tom só, que nunca escurece conforme a pessoa avança, e o trecho
- * da etapa atual marcado na primária, que desliza de uma etapa para a outra.
+ * Linha das etapas (abas e trilha com ícones): sem linha entre os marcadores. Uma linha cinza de base embaixo das
+ * etapas, de um tom só, que nunca escurece conforme a pessoa avança, e o trecho da etapa atual marcado na primária, que
+ * desliza de uma etapa para a outra.
+ * Na lista vertical: uma linha cinza clara (--border) liga um marcador ao seguinte, de um tom só, que nunca muda de cor;
+ * a etapa atual se destaca só pelo marcador.
  * Nas abas numeradas, a legenda "Etapa N", no menor tamanho de texto, fica embaixo do nome: a posição continua à vista
  * mesmo quando o check ou o "!" ocupa o lugar do número.
  * - Todas feitas: `atual` igual ao número de etapas.
@@ -377,14 +379,15 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   if (variante === "vertical") {
     return (
       <nav aria-label={rotulo} data-slot="stepper" data-variante="vertical" className={cn("w-full", className)}>
-        <ol className="relative flex flex-col border-l border-border">
+        <ol className="relative flex flex-col">
           {etapas.map((et, i) => {
             const e = estado(i);
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative pb-2 last:pb-0">
-                {/* O trecho da etapa atual, na primária, sobre a linha de base ao lado da lista. */}
-                {e === "atual" && (
-                  <span aria-hidden data-slot="stepper-sublinhado" className="absolute -left-0.5 inset-y-1 w-1 rounded-full bg-primary animate-in fade-in zoom-in-95 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none" />
+                {/* Linha que liga este marcador ao seguinte: cinza claro, de um tom só, do pé deste marcador (12 px de
+                    margem + 40 px) até o topo do próximo, com 4 px de folga em cada ponta. Não muda de cor. */}
+                {i < total - 1 && (
+                  <span aria-hidden data-slot="stepper-ligacao" className="absolute left-8 top-14 -bottom-2 w-0.5 -translate-x-1/2 rounded-full bg-border" />
                 )}
                 {embrulho(
                   i,
