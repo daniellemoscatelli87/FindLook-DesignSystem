@@ -292,7 +292,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
             <ul className="list-disc space-y-1 pl-5">
               <li>{t("On each step change, move focus to the step title (tituloRef): screen readers announce the new step.", "A cada troca de etapa, leve o foco ao título da etapa (tituloRef): leitores de tela anunciam a nova etapa.")}</li>
               <li>{t("Field errors are linked by aria-describedby and the first invalid field gets focus.", "Erros dos campos ficam ligados por aria-describedby e o primeiro campo inválido recebe o foco.")}</li>
-              <li>Com 2 erros ou mais, o resumo (Alerta de erro, role=&quot;alert&quot;) aparece no topo da etapa, com um link para cada campo.</li>
+              <li>Os erros aparecem só embaixo de cada campo, mesmo com 2 ou mais, sem resumo no topo da etapa; o leitor de tela ouve quantos campos conferir (AnuncioDeErros, invisível na tela).</li>
               <li>{t("Edit reads with the step name (“Edit store data”); the loading button says so in text and is disabled.", "Editar é lido com o nome da etapa (“Editar dados da loja”); o botão em carregamento diz isso em texto e fica desativado.")}</li>
             </ul>
           </Callout>
@@ -303,7 +303,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
 
 <MolduraDoCadastro etapas={etapas} atual={etapa} concluidas={feitas} onIrPara={ir}>
   <EtapaDoCadastro titulo="Agora, queremos conhecer sua loja." tituloRef={titulo} obrigatorios="* Campos obrigatórios"
-    resumoDeErros={erros}   // [{ id, rotulo, mensagem }]; aparece com 2 ou mais
+    resumoDeErros={erros}   // [{ id, rotulo, mensagem }]; só para o leitor de tela ouvir quantos campos conferir
     lateral={<LateralDaEtapa icone={<Store />} titulo="Seu cadastro, sua vitrine." destaque="…" />}
     barra={<BarraDaEtapa onVoltar={() => ir(0)} carregando={salvando} />} onSubmit={continuar}>
     <GradeDeCampos>

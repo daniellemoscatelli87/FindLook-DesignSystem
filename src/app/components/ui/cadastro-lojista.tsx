@@ -7,7 +7,7 @@ import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
-import { Campo, MensagemDeErro, GradeDeCampos, ResumoDeErros, type CampoProps, type ErroDoResumo } from "./campo";
+import { Campo, MensagemDeErro, GradeDeCampos, ResumoDeErros, AnuncioDeErros, type CampoProps, type ErroDoResumo } from "./campo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "./drawer";
 
@@ -21,9 +21,11 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
  * - MolduraDoCadastro: card com o Stepper do design system no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
  * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
- *   resumo dos erros (2 ou mais), formulário, coluna lateral e a barra de ações presa ao pé.
+ *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
+ *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.
- * - ResumoDeErros: Alerta de erro com a lista dos campos a conferir (cada item leva ao campo).
+ * - ResumoDeErros: Alerta de erro com a lista dos campos a conferir (cada item leva ao campo). Fica fora do cadastro em
+ *   etapas: nas etapas, cada erro aparece só embaixo do seu campo, mesmo com 2 ou mais.
  *
  * Responsivo pela largura do próprio cadastro (container queries), não pela
  * largura da tela: o mesmo cadastro funciona na página inteira, num card estreito ou ao lado de outra coluna.
@@ -273,7 +275,10 @@ type EtapaDoCadastroProps = {
   /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
    *  descrição: o que a pessoa pode fazer. É o padrão de todo alerta (título + descrição). */
   tituloDoErro?: React.ReactNode;
-  /** Erros dos campos, para o resumo no topo. O resumo só aparece com 2 erros ou mais (com 1, basta o erro no campo). */
+  /**
+   * Erros dos campos ao Continuar. Na tela, cada erro fica só embaixo do seu campo, mesmo com 2 ou mais (sem resumo no
+   * topo); esta lista serve para o leitor de tela ouvir quantos campos conferir (AnuncioDeErros, invisível na tela).
+   */
   resumoDeErros?: ErroDoResumo[];
   lateral?: React.ReactNode;
   barra?: React.ReactNode;
@@ -303,7 +308,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
               <AlertDescription>{erro}</AlertDescription>
             </Alert>
           )}
-          {resumoDeErros && resumoDeErros.length >= 2 && <ResumoDeErros erros={resumoDeErros} className="mt-5" />}
+          {resumoDeErros && <AnuncioDeErros quantidade={resumoDeErros.length} />}
           <div className="mt-6">{children}</div>
         </div>
         {lateral}

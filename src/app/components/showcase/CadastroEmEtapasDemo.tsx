@@ -737,11 +737,11 @@ const COMBINACOES: { etapa: string; titulo: string; formula: string; pecas: Peca
     ],
   },
   {
-    etapa: "✓", titulo: "Em todas as etapas", formula: "Stepper + erros nos campos + resumo dos erros",
+    etapa: "✓", titulo: "Em todas as etapas", formula: "Stepper + erros só embaixo dos campos",
     pecas: [
       { nome: "Stepper", por: "Nomes inteiros quando cabem; senão, “Etapa X de N” e os números.", secao: "stepper", ancora: "stepper-demo" },
       { nome: "Erro no campo", por: "aria-invalid, texto com ícone e foco no primeiro erro.", secao: "buttons", ancora: "inputs" },
-      { nome: "Resumo dos erros (Alerta de erro)", por: "Com 2 erros ou mais, no topo, com link para cada campo.", secao: "feedback", ancora: "alerts" },
+      { nome: "Aviso para o leitor de tela (AnuncioDeErros)", por: "Diz quantos campos conferir, sem aparecer na tela: cada erro fica só embaixo do seu campo, mesmo com 2 ou mais.", secao: "overlays", ancora: "mensagem-abaixo" },
       { nome: "Tokens de movimento", por: "Entrada de cada etapa e do sucesso; parados com menos movimento.", secao: "motion", ancora: "motion-tokens" },
     ],
   },

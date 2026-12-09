@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Check, CircleAlert, Clock, Lock } from "lucide-react";
+import { Check, Clock, Lock } from "lucide-react";
 import { cn } from "./utils";
-import { DivisorSuave } from "./painel-dados";
+import { ExclamationMark } from "./icones-complementares";
 
 /**
  * Stepper (indicador de etapas) — progresso de um formulário em várias telas.
@@ -13,15 +13,16 @@ import { DivisorSuave } from "./painel-dados";
  * dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.
  *
  * Cinco modelos com a mesma API e os mesmos estados (`variante`, e o StepperAcordeao):
- * - "abas" (padrão): abas numeradas ("01", "02"…) lado a lado sobre uma linha, todas com a mesma largura; o sublinhado
- *   da etapa atual desliza de uma aba para a outra.
- * - "icones": trilha com um ícone por etapa, ligados por uma linha. Movimento da Timeline: a linha se preenche até a
- *   próxima etapa e só então o marcador dela acende e cresce.
+ * - "abas" (padrão): abas numeradas ("01", "02"…) lado a lado sobre uma linha de base, todas com a mesma largura; o
+ *   sublinhado da etapa atual desliza de uma aba para a outra.
+ * - "icones": trilha com um ícone por etapa, sobre a mesma linha de base das abas, com o trecho da etapa atual que
+ *   desliza; o marcador da etapa atual acende e cresce depois que o trecho chega até ela.
  * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e a próxima. Para celular, gaveta,
- *   janela e qualquer espaço estreito. Verde claro (passou), rosa claro (ativa), vermelho com sinal de alerta (erro),
- *   âmbar claro com o relógio num círculo (aguardando), cinza (ainda vem) e o cadeado num círculo cinza (desabilitada).
- * - "vertical": lista vertical com descrição e resumo do que já foi preenchido, com o mesmo movimento da Timeline. Vai
- *   numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
+ *   janela e qualquer espaço estreito. Verde claro (passou), rosa claro (ativa), rosa claro de erro com contorno
+ *   vermelho e o "!" num círculo (precisa de atenção), âmbar claro com o relógio num círculo (aguardando), cinza (ainda
+ *   vem) e o cadeado num círculo cinza (desabilitada).
+ * - "vertical": lista vertical com descrição e resumo do que já foi preenchido, com a linha de base ao lado da lista e o
+ *   trecho da etapa atual. Vai numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
  * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
  *
  * Estados (iguais em todos os modelos, só com tokens do DS; o estado nunca depende só da cor):
@@ -30,10 +31,11 @@ import { DivisorSuave } from "./painel-dados";
  * - Feita (já passou): verde claro (--success-muted, check em --success-text) com check no lugar do número ou do ícone.
  *   Partes da barra em verde claro. Com `onIrPara`, vira botão e reabre a etapa. Hover muda a cor dos elementos
  *   (contorno do marcador na cor do estado e nome sublinhado), nunca um bloco de fundo; anel de foco.
- * - Precisa de atenção (`comAtencao`): fundo rosa claro de erro (--error-muted), contorno contínuo (--error-text) e "!"
- *   no lugar do número ou do ícone, com o pulso das bolinhas da Lista de pilares (parado com "menos movimento"). Texto
- *   "Precisa de atenção" em --error-text onde há espaço. Na barra: parte vermelha (--error) com o sinal de alerta no
- *   meio, que pulsa. Também reabre com `onIrPara`.
+ * - Precisa de atenção (`comAtencao`): fundo rosa claro de erro (--error-muted), contorno contínuo (--error-text) e o
+ *   "!" sozinho, sem círculo (ExclamationMark, de ui/icones-complementares), no lugar do número ou do ícone, com o pulso
+ *   das bolinhas da Lista de pilares (parado com "menos movimento"). Texto "Precisa de atenção" em --error-text onde há
+ *   espaço, com o mesmo "!". Na barra: a parte no mesmo rosa claro, com contorno vermelho, e o "!" num círculo igual ao
+ *   marcador dos outros modelos, que pulsa. Também reabre com `onIrPara`.
  * - Aguardando (`aguardando`): a etapa espera algo que não depende da pessoa (uma análise, uma confirmação). Fundo âmbar
  *   claro (--warning-muted) e relógio (--warning-text) no lugar do número ou do ícone, sem pulso. Na barra: parte no
  *   mesmo âmbar claro, com o relógio num círculo igual ao marcador dos outros modelos. Reabre com `onIrPara`.
@@ -41,12 +43,9 @@ import { DivisorSuave } from "./painel-dados";
  *   cadeado cinza (--disabled-foreground) no lugar do número ou do ícone, nome no mesmo cinza; nunca é botão
  *   (aria-disabled). Na barra: o cadeado num círculo cinza, igual ao marcador dos outros modelos, no meio da parte cinza.
  *   Diga perto do Stepper quando ela vai abrir.
- * Linhas entre as etapas: sempre cinza. A parte que já foi percorrida fica num cinza um tom mais forte e anda até a
- * próxima etapa como a Timeline. `ligacao` troca esse desenho (trilha com ícones, lista vertical e abas):
- * - "linha" (padrão): o desenho acima.
- * - "suave": uma linha só, de um tom, que some nas pontas (o DivisorSuave do DS), passando por trás dos marcadores.
- * - "embaixo": sem linha entre os marcadores; uma linha cinza de base embaixo (ao lado, na lista vertical) e o trecho da
- *   etapa atual marcado na primária, que desliza como o sublinhado das abas.
+ * Linha das etapas (abas, trilha com ícones e lista vertical): sem linha entre os marcadores. Uma linha cinza de base
+ * embaixo das etapas (ao lado, na lista vertical), de um tom só, que nunca escurece conforme a pessoa avança, e o trecho
+ * da etapa atual marcado na primária, que desliza de uma etapa para a outra.
  * Nas abas numeradas, a legenda "Etapa N", no menor tamanho de texto, fica embaixo do nome: a posição continua à vista
  * mesmo quando o check ou o "!" ocupa o lugar do número.
  * - Todas feitas: `atual` igual ao número de etapas.
@@ -73,9 +72,6 @@ export type StepperEtapa = {
 
 export type StepperVariante = "abas" | "icones" | "barra" | "vertical";
 
-/** Desenho da ligação entre as etapas (ver o comentário do Stepper). */
-export type StepperLigacao = "linha" | "suave" | "embaixo";
-
 export type StepperTextos = {
   etapa?: string;
   de?: string;
@@ -97,7 +93,7 @@ export type StepperProps = {
   atual: number;
   /** Índices das etapas concluídas. Padrão: todas as anteriores à atual. */
   concluidas?: number[];
-  /** Etapas feitas que precisam de atenção (algo a corrigir): contorno vermelho com "!" e pulso. */
+  /** Etapas feitas que precisam de atenção (algo a corrigir): contorno vermelho com o "!" e pulso. */
   comAtencao?: number[];
   /** Etapas que esperam algo que não depende da pessoa (uma análise, uma confirmação): âmbar com relógio. */
   aguardando?: number[];
@@ -107,11 +103,6 @@ export type StepperProps = {
   onIrPara?: (indice: number) => void;
   /** Desenho do Stepper. Padrão: "abas". */
   variante?: StepperVariante;
-  /**
-   * Ligação entre as etapas na trilha com ícones, na lista vertical e nas abas: "linha" (padrão), "suave" (uma linha de
-   * um tom que some nas pontas) ou "embaixo" (linha de base com o trecho da etapa atual). Nunca escurece ao avançar.
-   */
-  ligacao?: StepperLigacao;
   /** Nome da navegação para leitores de tela (padrão: "Etapas"). */
   rotulo?: string;
   /** Textos da interface. */
@@ -177,16 +168,18 @@ const corDoMarcador: Record<Estado, string> = {
   aguardando: "border-transparent bg-warning-muted text-warning-text",
   desabilitada: "border-transparent bg-disabled text-disabled-foreground",
 };
-/* Linha entre etapas: sempre cinza. O trilho é a borda do DS; a parte percorrida (depois de uma etapa por onde a pessoa
-   já passou) fica no cinza de texto de apoio a 50%, um tom mais forte, e anda até a próxima etapa, como a Timeline. */
-const linhaCheia = passou;
 /* Âmbar claro da etapa aguardando na barra: o --warning-muted dos marcadores, sobre o fundo do card (o token é
    translúcido; assim a parte e o círculo ficam com a mesma cor do marcador, sem o cinza do trilho por baixo). */
 const ambarClaro = "bg-card bg-[linear-gradient(var(--warning-muted),var(--warning-muted))]";
-const corDaLinha = "bg-muted-foreground/50";
+/* O "!" é um traço só, no meio da caixa de 16 px do ícone: nos textos, as margens negativas o aproximam da borda e
+   do texto, para ele ficar à mesma distância que o relógio e o cadeado. */
+const exclamacaoNoTexto = "-ml-1.5 -mr-1 size-4 shrink-0";
+/* Rosa claro de erro da etapa que precisa de atenção na barra: o --error-muted dos marcadores, sobre o fundo do card,
+   pelo mesmo motivo do âmbar. O contorno vermelho é o --error-text dos marcadores. */
+const rosaDeErro = "bg-card bg-[linear-gradient(var(--error-muted),var(--error-muted))]";
 
 const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-/* Movimento das linhas: o mesmo da Timeline (escala a partir da origem, curva rápida no começo). */
+/* Movimento das partes da barra: o mesmo da Timeline (escala a partir da origem, curva rápida no começo). */
 const linhaAnimada = "transition-transform duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none";
 /* Nome de uma etapa clicável: no hover ganha sublinhado e a cor do texto, sem bloco de fundo. */
 const nomeClicavel = "decoration-current/40 underline-offset-4 transition-colors duration-[var(--duration-fast)] group-hover:text-foreground group-hover:underline motion-reduce:transition-none";
@@ -203,18 +196,16 @@ const corDoNome = (e: Estado) => (e === "atual" ? "font-bold text-foreground" : 
 const pulsoDeAtencao = "[--ds-pilares-halo:6px] [--ds-pilares-pulso:color-mix(in_srgb,var(--error)_22%,transparent)] motion-safe:animate-[ds-pilares-pulso_2.8s_ease-in-out_infinite]";
 
 /**
- * Marcador redondo: o ícone ou o número da etapa; no lugar dele, um check (feita), "!" com o pulso (atenção), um relógio
- * (aguardando) ou um cadeado (desabilitada). Nos modelos com número, a legenda "Etapa N" embaixo do nome mantém a
- * posição à vista.
- * `timeline`: a etapa atual cresce e ganha sombra com curva de mola, depois que a linha chega até ela (o atraso é a
- * duração da linha), como o Step Indicator da Timeline.
- * `fundo`: põe o marcador sobre o fundo do card, para uma linha que passa por trás dele não aparecer por dentro (as
- * bases claras dos estados são translúcidas).
+ * Marcador redondo: o ícone ou o número da etapa; no lugar dele, um check (feita), o "!" com o pulso (atenção), um
+ * relógio (aguardando) ou um cadeado (desabilitada). Nos modelos com número, a legenda "Etapa N" embaixo do nome mantém
+ * a posição à vista.
+ * `timeline`: a etapa atual cresce e ganha sombra com curva de mola, depois que o trecho da linha chega até ela (o
+ * atraso é a duração do movimento), como o Step Indicator da Timeline.
  */
-function Marcador({ estado, indice, icone, tamanho, clicavel, timeline, fundo }: { estado: Estado; indice: number; icone?: React.ReactNode; comCheck?: boolean; tamanho: string; clicavel?: boolean; timeline?: boolean; fundo?: boolean }) {
+function Marcador({ estado, indice, icone, tamanho, clicavel, timeline }: { estado: Estado; indice: number; icone?: React.ReactNode; comCheck?: boolean; tamanho: string; clicavel?: boolean; timeline?: boolean }) {
   const entrar = "animate-in zoom-in-50 fade-in duration-[var(--duration-slow)] ease-[var(--ease-back)] motion-reduce:animate-none";
   const conteudo =
-    estado === "atencao" ? "!" :
+    estado === "atencao" ? <ExclamationMark key="atencao" className={cn("size-[45%]", entrar)} strokeWidth={3} /> :
     estado === "feita" ? <Check key="check" className={cn("size-[45%]", entrar)} strokeWidth={3} /> :
     estado === "aguardando" ? <Clock key="relogio" className={cn("size-[45%]", entrar)} strokeWidth={2.5} /> :
     estado === "desabilitada" ? <Lock key="cadeado" className="size-[42%]" strokeWidth={2.5} /> :
@@ -237,7 +228,7 @@ function Marcador({ estado, indice, icone, tamanho, clicavel, timeline, fundo }:
       {conteudo}
     </span>
   );
-  return fundo ? <span aria-hidden className="relative z-10 flex shrink-0 rounded-full bg-card">{marcador}</span> : marcador;
+  return marcador;
 }
 
 /** "auto": antes da medida (regra por largura do Stepper); "completo": todos os nomes cabem; "compacto": só marcadores. */
@@ -282,7 +273,7 @@ function useModo(navRef: React.RefObject<HTMLElement | null>, medidaRef: React.R
   return modo;
 }
 
-export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, variante = "abas", ligacao = "linha", rotulo = "Etapas", textos, className }: StepperProps) {
+export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, variante = "abas", rotulo = "Etapas", textos, className }: StepperProps) {
   const { tx, estado, clicavel, falado, total } = useEstados({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, textos });
   const corrente = etapas[atual];
   const navRef = React.useRef<HTMLElement>(null);
@@ -311,22 +302,16 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
     ) : (
       <span className={cn(classe, estado(i) === "desabilitada" && "cursor-not-allowed")}>{filhos}</span>
     );
-  /* Ligação "suave": uma linha de um tom que some nas pontas, por trás dos marcadores (que ficam sobre o fundo do card).
-     Ligação "embaixo": a linha de base com o trecho da etapa atual, o mesmo sublinhado das abas. */
-  const suave = ligacao === "suave";
-  const embaixo = ligacao === "embaixo";
   /* Sublinhado da etapa atual: um só, que desliza de uma etapa para a outra (as etapas têm a mesma largura). */
   const sublinhado = atual >= 0 && atual < total && (
     <li aria-hidden data-slot="stepper-sublinhado" className="pointer-events-none absolute -bottom-px h-1 rounded-full bg-primary transition-[left] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none" style={{ left: `${(atual * 100) / total}%`, width: `${100 / total}%` }} />
   );
   /* aria-disabled vai no item da lista da etapa desabilitada. */
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
-  /* Sinal redondo no meio de uma parte da barra (alerta, relógio ou cadeado). No celular (Stepper com menos de 40rem),
-     círculo de 24 px; a partir de 40rem, 32 px. O alerta ocupa o círculo (ícone de 16 e 24 px); o relógio e o cadeado
-     ficam dentro de um círculo igual ao marcador dos outros modelos: a mesma base clara e o ícone a cerca de 45% do
-     círculo (12 e 14 px). */
+  /* Sinal redondo no meio de uma parte da barra ("!", relógio ou cadeado). No celular (Stepper com menos de 40rem),
+     círculo de 24 px; a partir de 40rem, 32 px. Os três ficam dentro de um círculo igual ao marcador dos outros
+     modelos: a mesma base clara (o "!" também com o contorno vermelho) e o ícone a cerca de 45% do círculo (12 e 14 px). */
   const sinal = "absolute left-1/2 top-1/2 z-10 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full @min-[40rem]/stepper:size-8";
-  const iconeCheio = "[&>svg]:size-4 @min-[40rem]/stepper:[&>svg]:size-6";
   const iconeNoCirculo = "[&>svg]:size-3 @min-[40rem]/stepper:[&>svg]:size-3.5";
 
   if (variante === "barra") {
@@ -351,22 +336,23 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
             const e = estado(i);
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative h-2 rounded-full bg-secondary">
-                {/* Cores da barra: verde claro (passou), rosa claro (ativa), vermelho com o sinal de alerta no meio (erro),
-                    âmbar claro com o relógio num círculo (aguardando), cinza (ainda vem, o próprio trilho) e o cadeado
-                    num círculo cinza (desabilitada). A ativa se acende depois que a anterior termina, como a Timeline. */}
+                {/* Cores da barra: verde claro (passou), rosa claro (ativa), rosa claro de erro com contorno vermelho e o
+                    "!" num círculo (precisa de atenção), âmbar claro com o relógio num círculo (aguardando), cinza (ainda
+                    vem, o próprio trilho) e o cadeado num círculo cinza (desabilitada). A ativa se acende depois que a
+                    anterior termina, como a Timeline. */}
                 <span
                   aria-hidden
                   data-estado={e}
                   className={cn(
                     "absolute inset-0 origin-left rounded-full",
                     linhaAnimada,
-                    e === "atual" ? "bg-primary-muted" : e === "atencao" ? "bg-error" : e === "aguardando" ? ambarClaro : "bg-success/40",
+                    e === "atual" ? "bg-primary-muted" : e === "atencao" ? cn(rosaDeErro, "shadow-[inset_0_0_0_1px_var(--error-text)]") : e === "aguardando" ? ambarClaro : "bg-success/40",
                     e === "pendente" || e === "desabilitada" ? "scale-x-0" : e === "atual" ? "scale-x-100 delay-[var(--duration-slow)]" : "scale-x-100",
                   )}
                 />
                 {e === "atencao" && (
-                  <span aria-hidden data-slot="stepper-alerta" className={cn(sinal, iconeCheio, "bg-error text-error-foreground", pulsoDeAtencao)}>
-                    <CircleAlert strokeWidth={2} />
+                  <span aria-hidden data-slot="stepper-alerta" className={cn(sinal, iconeNoCirculo, rosaDeErro, "border-2 border-[var(--error-text)] text-error-text", pulsoDeAtencao)}>
+                    <ExclamationMark strokeWidth={3} />
                   </span>
                 )}
                 {e === "aguardando" && (
@@ -391,32 +377,20 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   if (variante === "vertical") {
     return (
       <nav aria-label={rotulo} data-slot="stepper" data-variante="vertical" className={cn("w-full", className)}>
-        <ol className={cn("relative flex flex-col", embaixo && "border-l border-border")}>
-          {suave && (
-            <li aria-hidden data-slot="stepper-ligacao" className="pointer-events-none absolute inset-y-0 left-8 -translate-x-1/2">
-              <DivisorSuave orientacao="vertical" />
-            </li>
-          )}
+        <ol className="relative flex flex-col border-l border-border">
           {etapas.map((et, i) => {
             const e = estado(i);
-            const ultima = i === total - 1;
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative pb-2 last:pb-0">
-                {/* Ligação "embaixo": o trecho da etapa atual, na primária, sobre a linha de base ao lado da lista. */}
-                {embaixo && e === "atual" && (
+                {/* O trecho da etapa atual, na primária, sobre a linha de base ao lado da lista. */}
+                {e === "atual" && (
                   <span aria-hidden data-slot="stepper-sublinhado" className="absolute -left-0.5 inset-y-1 w-1 rounded-full bg-primary animate-in fade-in zoom-in-95 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none" />
-                )}
-                {/* Linha até a próxima etapa: cinza; a parte percorrida, num cinza mais forte, desce até a próxima etapa. */}
-                {!ultima && ligacao === "linha" && (
-                  <span aria-hidden className="absolute -bottom-2 left-8 top-14 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border">
-                    <span className={cn("absolute inset-0 origin-top", corDaLinha, linhaAnimada, linhaCheia(e) ? "scale-y-100" : "scale-y-0")} />
-                  </span>
                 )}
                 {embrulho(
                   i,
                   "relative flex w-full items-start gap-4 rounded-lg p-3 text-left",
                   <>
-                    <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" clicavel={clicavel(i)} timeline fundo={suave} />
+                    <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" clicavel={clicavel(i)} timeline />
                     <span aria-hidden className="flex min-w-0 flex-col pt-2">
                       <span className={cn("text-body leading-tight", corDoNome(e), clicavel(i) && nomeClicavel)}>{et.titulo}</span>
                       {passou(e) && et.resumo ? (
@@ -424,7 +398,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
                       ) : et.descricao ? (
                         <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>
                       ) : null}
-                      {e === "atencao" && <span className="mt-1 text-body-sm font-semibold text-error-text">! {comMaiuscula(tx.atencao)}</span>}
+                      {e === "atencao" && <span className="mt-1 inline-flex items-center gap-1 text-body-sm font-semibold text-error-text"><ExclamationMark aria-hidden className={exclamacaoNoTexto} strokeWidth={3} />{comMaiuscula(tx.atencao)}</span>}
                       {e === "aguardando" && <span className="mt-1 inline-flex items-center gap-1 text-body-sm font-semibold text-warning-text"><Clock aria-hidden className="size-4" strokeWidth={2.5} />{comMaiuscula(tx.aguardando)}</span>}
                       {e === "desabilitada" && <span className="mt-1 inline-flex items-center gap-1 text-body-sm font-semibold text-disabled-foreground"><Lock aria-hidden className="size-4" strokeWidth={2.5} />{comMaiuscula(tx.desabilitada)}</span>}
                     </span>
@@ -469,28 +443,16 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
         {cabecalho}
       </p>
       {icones ? (
-        <ol className={cn("relative grid", embaixo && "border-b border-border")} style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
-          {suave && (
-            <li aria-hidden data-slot="stepper-ligacao" className={cn("pointer-events-none absolute inset-x-0", modo === "compacto" ? "top-5" : modo === "completo" ? "top-6" : "top-5 @min-[40rem]/stepper:top-6")}>
-              <DivisorSuave />
-            </li>
-          )}
+        <ol className="relative grid border-b border-border" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((et, i) => {
             const e = estado(i);
-            const ultima = i === total - 1;
             return (
               <li key={i} aria-current={e === "atual" ? "step" : undefined} aria-disabled={desab(e)} className="relative flex min-w-0 justify-center">
-                {/* Linha até a próxima etapa, do centro deste marcador ao centro do próximo, com folga em volta. */}
-                {!ultima && ligacao === "linha" && (
-                  <span aria-hidden className={cn("absolute -right-1/2 left-1/2 h-0.5 overflow-hidden rounded-full bg-border", modo === "compacto" ? "top-5 mx-6" : modo === "completo" ? "top-6 mx-8" : "top-5 mx-6 @min-[40rem]/stepper:top-6 @min-[40rem]/stepper:mx-8")}>
-                    <span className={cn("absolute inset-0 origin-left", corDaLinha, linhaAnimada, linhaCheia(e) ? "scale-x-100" : "scale-x-0")} />
-                  </span>
-                )}
                 {embrulho(
                   i,
                   /* Compacto: 4 px acima do marcador de 32 px, para o alvo de toque de 44 px terminar 8 px abaixo dele (o
                      espaço até o conteúdo fica no grid de 8). */
-                  cn("relative flex min-h-11 w-full min-w-0 flex-col items-center rounded-lg px-1", embaixo ? "pb-4" : "pb-2", modo === "compacto" ? "pt-1" : modo === "completo" ? "pt-0" : "pt-1 @min-[40rem]/stepper:pt-0"),
+                  cn("relative flex min-h-11 w-full min-w-0 flex-col items-center rounded-lg px-1 pb-4", modo === "compacto" ? "pt-1" : modo === "completo" ? "pt-0" : "pt-1 @min-[40rem]/stepper:pt-0"),
                   <>
                     <Marcador
                       estado={e}
@@ -499,7 +461,6 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
                       comCheck
                       clicavel={clicavel(i)}
                       timeline
-                      fundo={suave}
                       tamanho={modo === "compacto" ? "size-8" : modo === "completo" ? "size-12" : "size-8 @min-[40rem]/stepper:size-12"}
                     />
                     <span aria-hidden className={cn("mt-3 min-w-0 flex-col items-center text-center", porModo.nome[modo])}>
@@ -512,16 +473,10 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
               </li>
             );
           })}
-          {embaixo && sublinhado}
+          {sublinhado}
         </ol>
       ) : (
-        <ol className={cn("relative grid", !suave && "border-b border-border")} style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
-          {/* Ligação "suave" nas abas: a linha de base some nas pontas. */}
-          {suave && (
-            <li aria-hidden data-slot="stepper-ligacao" className="pointer-events-none absolute inset-x-0 bottom-0">
-              <DivisorSuave />
-            </li>
-          )}
+        <ol className="relative grid border-b border-border" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((et, i) => {
             const e = estado(i);
             return (
@@ -602,7 +557,7 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                   ) : et.descricao && e !== "feita" ? (
                     <p aria-hidden className="mt-1 text-body-sm text-muted-foreground">{et.descricao}</p>
                   ) : null}
-                  {e === "atencao" && <p aria-hidden className="mt-1 text-body-sm font-semibold text-error-text">! {tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</p>}
+                  {e === "atencao" && <p aria-hidden className="mt-1 inline-flex items-center gap-1 text-body-sm font-semibold text-error-text"><ExclamationMark className={exclamacaoNoTexto} strokeWidth={3} />{tx.atencao[0]!.toUpperCase() + tx.atencao.slice(1)}</p>}
                 </div>
                 {clicavel(i) && (
                   <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current toque:min-h-11", foco)}>

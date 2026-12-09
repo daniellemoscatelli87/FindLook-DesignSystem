@@ -3,6 +3,8 @@ import * as LucideIcons from "lucide-react";
 import { categoriasLucide, versaoLucide } from "../ui/lucide-catalogo";
 import * as IconesPreservados from "../ui/icones-preservados";
 import { nomesIconesPreservados } from "../ui/icones-preservados";
+import * as IconesComplementares from "../ui/icones-complementares";
+import { nomesIconesComplementares } from "../ui/icones-complementares";
 import { useI18n } from "../../i18n";
 import { Dica } from "../ui/tooltip";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
@@ -29,6 +31,11 @@ const iconCategories: IconCategory[] = [
     name: "Brands (kept in the DS)",
     pt: "Marcas (mantidas no DS)",
     icons: nomesIconesPreservados.map(n => ({ icon: IconesPreservados[n] as React.ElementType, label: n })),
+  },
+  {
+    name: "Signs (drawn in the DS)",
+    pt: "Sinais (desenhados no DS)",
+    icons: nomesIconesComplementares.map(n => ({ icon: IconesComplementares[n] as React.ElementType, label: n })),
   },
 ];
 
@@ -258,7 +265,7 @@ export function IconsShowcase() {
             </h2>
             <p className="text-body text-muted-foreground">
               {search ? t(`${filteredTotal} of ${totalIcons}`, `${filteredTotal} de ${totalIcons}`) : totalIcons} {t("icons in", "ícones em")}{" "}
-              {safeCategories.length} {t(`categories · Lucide ${versaoLucide} complete, plus brand icons kept in the DS · Click to copy the name`, `categorias · Lucide ${versaoLucide} completa, mais os ícones de marca mantidos no DS · Clique para copiar o nome`)}
+              {safeCategories.length} {t(`categories · Lucide ${versaoLucide} complete, plus brand icons kept in the DS and signs drawn in the DS · Click to copy the name`, `categorias · Lucide ${versaoLucide} completa, mais os ícones de marca mantidos no DS e os sinais desenhados no DS · Clique para copiar o nome`)}
             </p>
           </div>
           <div className="relative w-full sm:w-64 shrink-0">
