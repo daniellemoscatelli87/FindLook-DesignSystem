@@ -41,3 +41,9 @@ A barra no topo no celular continua valendo para os cards soltos (como o da base
 
 ## Base do ícone mais visível (02/12/2026)
 Resposta da dona do produto: "Pode manter assim (o tamanho), mas achei o fundo cinza do ícone muito claro, não sei se é o print ou se está realmente muito claro." Medido no navegador: era a cor, não o print. A base informativa usa --muted, que no DS FindLook é #F6F6F7 sobre o card #FFFFFF (contraste 1,08:1, quase invisível) e no DS Dani Moscatelli é #E8EDF3 (1,17:1). No card com barra lateral, a base do ícone informativo passa para --secondary, o cinza um tom mais forte do próprio DS: #E9E9EC no FindLook (1,22:1) e #E4E9F0 no Dani Moscatelli (1,21:1). O ícone continua na cor da marca (contraste do ícone sobre a base: 5,3:1 no FindLook e 5,0:1 no Dani Moscatelli). As outras bases informativas (indicadores, títulos de card) não mudaram.
+
+## A base cinza mais forte vale para a categoria (02/12/2026)
+Resposta da dona do produto: "Quero a versão cinza mais escuro, mas quero que essa base cinza mais escuro se aplique a essa CATEGORIA de ícones no DS e não que seja uma mudança só nesse componente. [...] Quero que o ícone no FindLook seja do mesmo tamanho do Dani Moscatelli." O ajuste feito só no card com barra lateral saiu: a base do IconeComBase "informativo" passa para --secondary em todo o DS (ui/painel-dados.tsx). No DS FindLook, o tamanho "lg" passa a 48 px com ícone de 24 px, igual ao Dani Moscatelli.
+
+## Cantos (02/12/2026)
+Correção da dona do produto: "Os cantos da direita desse modelo de card são arredondados. Apenas os cantos onde tem a barra colorida é que são retos pra encaixar na barra." Medido: no computador, o canto de baixo à direita estava reto (0 px), porque `sm:rounded-b-none` e `sm:rounded-r-md` disputavam o mesmo canto. Trocado por cantos explícitos (`sm:rounded-bl-none sm:rounded-tr-md sm:rounded-br-md`): computador, os dois da direita com 12 px; celular, os de baixo com 12 px.

@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: os dois cantos do lado oposto à barra arredondados"),
+    desc: pt("O canto de baixo à direita saía reto no computador; agora os dois cantos do lado oposto à barra são arredondados."),
+    detalhes: pt("Correção da dona do produto (02/12/2026): \"Os cantos da direita desse modelo de card são arredondados. Apenas os cantos onde tem a barra colorida é que são retos pra encaixar na barra.\" Medido no navegador: no computador, o canto de baixo à direita saía reto (0 px; o de cima à direita, 12 px), porque duas classes disputavam o mesmo canto. Agora: no computador, os dois cantos da direita com 12 px e os da esquerda (a barra) retos; no celular, com a barra no topo, os de cima retos e os de baixo com 12 px."),
+    page: "cards", anchor: "card-barra-lateral",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Ícone com base: a base informativa no cinza mais forte; lg com 48 px"),
+    desc: pt("A base do ícone que só informa passa para o cinza um tom mais forte em todo o DS, para aparecer sobre o branco do card. O tamanho lg fica com 48 px, igual ao do DS Dani Moscatelli."),
+    detalhes: pt("Resposta da dona do produto (02/12/2026): \"Quero a versão cinza mais escuro, mas quero que essa base cinza mais escuro se aplique a essa CATEGORIA de ícones no DS e não que seja uma mudança só nesse componente. Notei que no Dani Moscatelli o ícone é maior e no FindLook o ícone é menor. Quero que o ícone no FindLook seja do mesmo tamanho do Dani Moscatelli.\" A base do IconeComBase informativo passa de --muted para --secondary em todo o DS (IconeComBase: indicadores, títulos de card, avisos, linhas; e o ícone do CardMidia); o ajuste só no card com barra lateral sai. No DS FindLook, o tamanho lg passa de 44 para 48 px (ícone de 24 px), igual ao Dani Moscatelli."),
+    page: "icons", anchor: "icon-base",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: menu na vertical, ferramentas em link e abas que deslizam"),
     desc: pt("O menu da linha usa os 3 pontinhos na vertical, na primeira linha; Filtros, Colunas e Ordenar viram links com divisórias; no celular, as abas deslizam para o lado."),
     detalhes: pt("Correção da dona do produto (02/12/2026): \"Botão 3 pontinhos fica sempre na primeira linha do grid no canto direito. Mude para os 3 pontinhos vertical tanto no desk quanto no mobile. Mude os botões colunas, filtros e ordenação para button link tanto no desk quanto no mobile. Separados por um divider vertical. As abas no mobile são carrossel, ou seja, elas não quebram linha, elas deslizam para o lado.\" Menu da linha com MoreVertical, na altura da primeira linha (no celular, no topo do registro, à direita do nome). Filtros, Colunas e Ordenar em Button variant=\"link\" com Separator vertical entre eles. As abas da tabela passam a ser as AbasDaPagina (deslizam para o lado quando não cabem); antes eram a TabsList estilo=\"sublinhado\", que quebra de linha. Regras de Abas e Guidelines atualizadas com a exceção."),

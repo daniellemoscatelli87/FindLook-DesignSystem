@@ -43,8 +43,8 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
     {
       tom: "informativo",
       titulo: t("2. Informative", "2. Informativo"),
-      texto: t("Coloured icon on a light grey base. A component that only informs and cannot be clicked.", "Ícone colorido na base cinza clara. Componente que só informa e não é clicável."),
-      tokens: "--muted + --primary-text",
+      texto: t("Coloured icon on a grey base. A component that only informs and cannot be clicked.", "Ícone colorido na base cinza. Componente que só informa e não é clicável."),
+      tokens: "--secondary + --primary-text",
       exemplos: t("Benefits block, indicator card without a link, header of a card that is not clickable, empty state.", "Bloco de benefícios, card de indicador sem link, cabeçalho de card que não se toca, estado vazio."),
     },
     {
@@ -60,8 +60,8 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
       id={id}
       titulo={t("Icon with base", "Ícone com base")}
       quando={t(
-        "Use it for an icon on a base (a card's icon, a list row's icon, an empty state). It has three states, chosen by what the component does, never by taste: disabled (grey icon on a grey base), informative (coloured icon on a light grey base) and clickable (coloured icon on a light coloured base). Don't use it for a small icon next to text (16 to 20 px): that one has no base and takes the colour of its context.",
-        "Use para um ícone sobre uma base (o ícone de um card, de uma linha de lista, de um estado vazio). Ele tem três estados, escolhidos pelo que o componente faz, nunca por gosto: desabilitado (ícone cinza na base cinza), informativo (ícone colorido na base cinza clara) e clicável (ícone colorido na base colorida clara). Não use para um ícone pequeno ao lado do texto (16 a 20 px): esse fica sem base, na cor do contexto.",
+        "Use it for an icon on a base (a card's icon, a list row's icon, an empty state). It has three states, chosen by what the component does, never by taste: disabled (grey icon on a grey base), informative (coloured icon on a grey base) and clickable (coloured icon on a light coloured base). Don't use it for a small icon next to text (16 to 20 px): that one has no base and takes the colour of its context.",
+        "Use para um ícone sobre uma base (o ícone de um card, de uma linha de lista, de um estado vazio). Ele tem três estados, escolhidos pelo que o componente faz, nunca por gosto: desabilitado (ícone cinza na base cinza), informativo (ícone colorido na base cinza) e clicável (ícone colorido na base colorida clara). Não use para um ícone pequeno ao lado do texto (16 a 20 px): esse fica sem base, na cor do contexto.",
       )}
       arquivo="ui/painel-dados.tsx"
       nomes={["IconeComBase", "resolverTomDoIcone", "tomSemClique"]}

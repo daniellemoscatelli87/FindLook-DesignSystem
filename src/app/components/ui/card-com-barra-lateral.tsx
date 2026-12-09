@@ -16,8 +16,8 @@ import { IconeComBase, type TomDaBase } from "./painel-dados";
  * - livre: o conteúdo que você quiser em `children` (por exemplo, os DetalhesDaLinha da tabela);
  * - aviso com ícone: `icone`, `titulo` e `descricao`. O ícone fica grande (IconeComBase tamanho "lg"), à esquerda,
  *   alinhado ao topo do título; o título em negrito e o texto ficam à direita, sem divisória entre eles. O ícone segue
- *   a regra da base do ícone: num card que só informa, `tomDoIcone="informativo"` (o padrão), com a base no cinza um
- *   tom mais forte (--secondary) para aparecer sobre o branco do card. `children`, se houver, vem embaixo do texto.
+ *   a regra da base do ícone: num card que só informa, `tomDoIcone="informativo"` (o padrão). `children`, se houver,
+ *   vem embaixo do texto.
  *
  * - `tom`: a cor da barra: "marca" (padrão), "neutro" (cinza), "sucesso", "aviso", "erro" ou "info". A barra nunca é o
  *   único sinal: o conteúdo diz o que é (título, rótulo ou ícone).
@@ -63,7 +63,7 @@ function CardComBarraLateral({ tom = "marca", as: Comp = "div", icone, tomDoIcon
       className={cn(
         // A barra ocupa a borda esquerda inteira (de 1 px acima a 1 px abaixo), então o canto esquerdo fica reto e justo.
         // No celular, o mesmo desenho girado: a barra no topo (de 1 px à esquerda a 1 px à direita), cantos embaixo.
-        "relative rounded-b-md border border-t-0 border-border bg-card pt-1 sm:rounded-b-none sm:rounded-r-md sm:border-l-0 sm:border-t sm:pl-1 sm:pt-0",
+        "relative rounded-b-md border border-t-0 border-border bg-card pt-1 sm:rounded-bl-none sm:rounded-tr-md sm:rounded-br-md sm:border-l-0 sm:border-t sm:pl-1 sm:pt-0",
         "before:pointer-events-none before:absolute before:-left-px before:-right-px before:top-0 before:h-1 before:content-['']",
         "sm:before:-bottom-px sm:before:-top-px sm:before:left-0 sm:before:right-auto sm:before:h-auto sm:before:w-1",
         BARRA[tom],
@@ -74,11 +74,7 @@ function CardComBarraLateral({ tom = "marca", as: Comp = "div", icone, tomDoIcon
     >
       {aviso ? (
         <div className="flex items-start gap-4">
-          {icone != null && (
-            // No branco do card, a base cinza do ícone que só informa usa o cinza um tom mais forte (--secondary), para a
-            // base aparecer; o ícone continua na cor da marca.
-            <IconeComBase tom={tomDoIcone} tamanho="lg" className={tomDoIcone === "informativo" || tomDoIcone === "neutro" ? "bg-secondary" : undefined}>{icone}</IconeComBase>
-          )}
+          {icone != null && <IconeComBase tom={tomDoIcone} tamanho="lg">{icone}</IconeComBase>}
           <div className="min-w-0 flex-1">
             {titulo != null && <Titulo className="m-0 text-body font-bold leading-snug text-foreground">{titulo}</Titulo>}
             {descricao != null && <p className="m-0 mt-1 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>}

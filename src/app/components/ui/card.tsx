@@ -61,8 +61,8 @@ const Card = React.forwardRef<HTMLDivElement, React.ComponentProps<"div"> & { or
  * Vertical: no topo. Horizontal: à esquerda, na altura inteira.
  */
 const TOM_DA_MIDIA = {
-  auto: "[&>svg]:bg-muted [:is(a,button,[data-clicavel])_&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
-  informativo: "[&>svg]:bg-muted [&>svg]:text-[var(--primary-text,var(--primary))]",
+  auto: "[&>svg]:bg-secondary [:is(a,button,[data-clicavel])_&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
+  informativo: "[&>svg]:bg-secondary [&>svg]:text-[var(--primary-text,var(--primary))]",
   clicavel: "[&>svg]:bg-[var(--primary-muted)] [&>svg]:text-[var(--primary-text,var(--primary))]",
   desabilitado: "[&>svg]:bg-disabled [&>svg]:text-disabled-foreground",
 } as const;

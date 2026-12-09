@@ -29,7 +29,8 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
  * O tom diz o que o componente faz, nunca a importância do ícone:
  * clicavel: ícone colorido (--primary-text) na base colorida clara (--primary-muted). Para o que se pode tocar: card
  *           clicável, linha de lista clicável, link.
- * informativo: ícone colorido (--primary-text) na base cinza clara (--muted). Para o que só informa e não se toca:
+ * informativo: ícone colorido (--primary-text) na base cinza (--secondary, um tom mais forte que o fundo cinza claro,
+ *   para a base aparecer sobre o branco do card). Para o que só informa e não se toca:
  *           bloco de benefícios, card parado, cabeçalho de card que não é clicável.
  * desabilitado: ícone cinza na base cinza (--disabled e --disabled-foreground). Para card ou item desabilitado ou
  *           indisponível.
@@ -44,7 +45,7 @@ type TomDaBase = TomDoIcone | "sucesso" | "aviso" | "erro" | "info";
 type TomResolvido = Exclude<TomDaBase, "marca" | "neutro">;
 const CORES_DA_BASE: Record<TomResolvido, string> = {
   clicavel: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]",
-  informativo: "bg-muted text-[var(--primary-text,var(--primary))]",
+  informativo: "bg-secondary text-[var(--primary-text,var(--primary))]",
   desabilitado: "bg-disabled text-disabled-foreground",
   sucesso: "bg-success-muted text-success-text",
   aviso: "bg-warning-muted text-warning-text",
@@ -62,7 +63,7 @@ function tomSemClique(tom: TomDaBase | undefined): TomResolvido {
   const r = resolverTomDoIcone(tom);
   return r === "clicavel" ? "informativo" : r;
 }
-const TAMANHO_DA_BASE = { sm: "h-8 w-8 [&>svg]:h-4 [&>svg]:w-4", md: "h-9 w-9 [&>svg]:h-[18px] [&>svg]:w-[18px]", lg: "h-11 w-11 [&>svg]:h-5 [&>svg]:w-5" };
+const TAMANHO_DA_BASE = { sm: "h-8 w-8 [&>svg]:h-4 [&>svg]:w-4", md: "h-9 w-9 [&>svg]:h-[18px] [&>svg]:w-[18px]", lg: "h-12 w-12 [&>svg]:h-6 [&>svg]:w-6" };
 function IconeComBase({ tom, tamanho = "md", redonda = false, children, className }: { tom: TomDaBase; tamanho?: keyof typeof TAMANHO_DA_BASE; redonda?: boolean; children: React.ReactNode; className?: string }) {
   const resolvido = resolverTomDoIcone(tom);
   return (
