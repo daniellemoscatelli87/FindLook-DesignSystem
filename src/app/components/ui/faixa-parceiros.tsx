@@ -5,14 +5,14 @@ import { Pause, Play, Store } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Faixa de parceiros (FindLook): só os logos das lojas e marcas parceiras, rolando devagar.
+ * Faixa de parceiros: só os logos das lojas e marcas parceiras, rolando devagar.
  * Sem parceiros, os espaços mostram o convite "Sua loja aqui".
  *
  * - O título fica só para leitores de tela ("Descubra a moda local"), com a lista dos nomes dos parceiros.
  * - A faixa que se move é decorativa (aria-hidden). Para sob o mouse e o foco.
  * - Movimento: o botão Pausar (WCAG 2.2.2, movimento que dura mais de 5 segundos) e, com "menos movimento"
  *   no sistema, a faixa fica parada.
- * - Tom escuro: para a página do lojista (tema escuro), com logos claros.
+ * - Tom escuro: para páginas no tema escuro, com logos claros.
  */
 
 type Parceiro = { nome: string; logo: string };

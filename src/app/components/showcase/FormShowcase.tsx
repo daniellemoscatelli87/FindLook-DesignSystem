@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
+import { CampoDeBusca } from "@/app/components/ui/campo-de-busca";
 import { Button } from "@/app/components/ui/button";
 import { Campo } from "@/app/components/ui/campo";
 import { Input } from "@/app/components/ui/input";
@@ -24,6 +25,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { DoDont } from "./shared/Guidance";
 import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigatoriaDemo";
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
+import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
@@ -461,7 +463,7 @@ const [confirmacao, setConfirmacao] = useState("");
             </p>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <div className="min-w-0">
-                <p id="escolha-perfil" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a FindLook?</p>
+                <p id="escolha-perfil" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a plataforma?</p>
                 <GrupoDeCartoesDeEscolha aria-labelledby="escolha-perfil" value={perfil} onValueChange={setPerfil}>
                   <CartaoDeEscolha valor="consumidor" icone={<Search />} titulo="Quero encontrar peças" descricao="Buscar, salvar e seguir lojas" />
                   <CartaoDeEscolha valor="lojista" icone={<Store />} titulo="Tenho uma loja ou brechó" descricao="Mostrar meu catálogo" />
@@ -479,7 +481,7 @@ const [confirmacao, setConfirmacao] = useState("");
               </div>
             </div>
             <div className="mt-8 min-w-0">
-              <p id="escolha-perfil-lado" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a FindLook?</p>
+              <p id="escolha-perfil-lado" className="mb-3 text-body-sm leading-5 font-semibold text-foreground">Como você vai usar a plataforma?</p>
               <GrupoDeCartoesDeEscolha aria-labelledby="escolha-perfil-lado" colunas={2} value={perfilLado} onValueChange={setPerfilLado}>
                 <CartaoDeEscolha valor="consumidor" icone={<Search />} titulo="Quero encontrar peças" descricao="Buscar, salvar e seguir lojas" />
                 <CartaoDeEscolha valor="lojista" icone={<Store />} titulo="Tenho uma loja ou brechó" descricao="Mostrar meu catálogo" />
@@ -488,11 +490,11 @@ const [confirmacao, setConfirmacao] = useState("");
             </div>
             <div id="cartoes-de-escolha-obrigatorio" className="mt-8 min-w-0 scroll-mt-32 border-t border-border pt-8">
               <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Num formulário, com escolha obrigatória (<code className="text-foreground">required</code>): toque em Continuar sem escolher. O erro aparece abaixo da pergunta, ligado ao grupo, e os cartões continuam do mesmo tamanho.</p>
-              <EscolhaObrigatoriaDemo pergunta="Como você vai usar a FindLook?" opcoes={opcoesDeExemplo("FL")} />
+              <EscolhaObrigatoriaDemo pergunta="Como você vai usar a plataforma?" opcoes={opcoesDeExemplo("FL")} />
             </div>
             <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GrupoDeCartoesDeEscolha, CartaoDeEscolha } from "@/app/components/ui/cartao-de-escolha";
 
-<p id="pergunta">Como você vai usar a FindLook?</p>
+<p id="pergunta">Como você vai usar a plataforma?</p>
 <GrupoDeCartoesDeEscolha aria-labelledby="pergunta" value={perfil} onValueChange={setPerfil}>
   <CartaoDeEscolha
     valor="consumidor" icone={<Search />}
@@ -541,6 +543,14 @@ const [confirmacao, setConfirmacao] = useState("");
               <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("With icons", "Com ícones")}</label>
                 <SegmentedControl aria-label={t("View mode", "Modo de exibição")} options={[{ value: "lista", label: "Lista", icon: <List /> }, { value: "grade", label: "Grade", icon: <LayoutGrid /> }, { value: "mapa", label: "Mapa", icon: <MapIcon /> }]} />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-body-sm font-medium text-foreground">{t("Icons only, next to a search field (narrow screens)", "Só ícones, ao lado de um campo de busca (telas estreitas)")} <span className="text-muted-foreground font-normal">· soIcone</span></label>
+                <div className="flex max-w-sm items-center gap-3">
+                  <CampoDeBusca valor="" onValorChange={() => {}} rotulo={t("Search", "Buscar")} className="flex-1" />
+                  <SegmentedControl soIcone aria-label={t("View as", "Ver como")} options={[{ value: "mapa", label: "Mapa", icon: <MapIcon /> }, { value: "lista", label: "Lista", icon: <List /> }]} />
+                </div>
+                <p className="text-label text-muted-foreground">{t("The name of each option stays for screen readers; each option is square, 44 px on touch. Use it only when the icons are obvious (map and list) and the field next to it needs the space; with room, keep icon and name.", "O nome de cada opção continua para leitores de tela; cada opção é quadrada, com 44 px no toque. Use só quando os ícones são óbvios (mapa e lista) e o campo ao lado precisa do espaço; com espaço, mantenha ícone e nome.")}</p>
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Full width", "Largura total")} <span className="text-muted-foreground font-normal">· fullWidth</span></label>
@@ -733,6 +743,7 @@ export function FormShowcase() {
       {(
         <div className="mt-20 space-y-20">
         <SecaoBotaoQuebra />
+        <SecaoMaisAcoes marca="fl" />
         </div>
       )}
     </>

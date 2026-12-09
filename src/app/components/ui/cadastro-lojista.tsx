@@ -12,11 +12,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "./drawer";
 
 /**
- * Cadastro do lojista (FindLook)
+ * Cadastro do lojista
  *
- * 1º passo, na gaveta "Vamos apresentar sua loja?" (página do lojista):
- * - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e "Sem fidelidade: cancele quando quiser."
- * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro na página do lojista).
+ * 1º passo, na gaveta "Vamos apresentar sua loja?" (página para parceiros):
+ * - FormularioApresentarLoja: nome da loja e e-mail, botão Continuar e, se o produto passar, frases de tranquilidade.
+ * - GavetaApresentarLoja: a gaveta inferior com o formulário (tom escuro em páginas no tema escuro).
  *
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
  * - MolduraDoCadastro: card com o Stepper do design system no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
@@ -56,7 +56,7 @@ const textosPadraoApresentar = {
   email: "E-mail",
   emailPlaceholder: "nome@exemplo.com",
   botao: "Continuar",
-  tranquilidade: ["Sem fidelidade: cancele quando quiser."],
+  tranquilidade: [] as string[],
   jaTem: "Já tem conta?",
   entrar: "Entrar",
   fechar: "Fechar",
@@ -160,7 +160,7 @@ function FormularioApresentarLoja({ variante = "card", idTitulo, valoresIniciais
 type GavetaApresentarLojaProps = Omit<FormularioApresentarLojaProps, "variante" | "idTitulo"> & {
   aberta: boolean;
   onAbertaChange: (aberta: boolean) => void;
-  /** escuro: na página do lojista, que usa o tema escuro. */
+  /** escuro: em páginas que usam o tema escuro. */
   tom?: "claro" | "escuro";
   container?: HTMLElement | null;
 };
@@ -249,6 +249,9 @@ type EtapaDoCadastroProps = {
   obrigatorios?: string;
   /** Erro geral da etapa (por exemplo, falha ao salvar), num Alerta de erro. */
   erro?: React.ReactNode;
+  /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
+   *  descrição: o que a pessoa pode fazer. É o padrão de todo alerta (título + descrição). */
+  tituloDoErro?: React.ReactNode;
   /** Erros dos campos, para o resumo no topo. O resumo só aparece com 2 erros ou mais (com 1, basta o erro no campo). */
   resumoDeErros?: ErroDoResumo[];
   lateral?: React.ReactNode;
@@ -257,7 +260,7 @@ type EtapaDoCadastroProps = {
   children?: React.ReactNode;
 };
 
-function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
+function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
@@ -275,6 +278,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, re
           {erro && (
             <Alert variant="error" className="mt-5">
               <XCircle aria-hidden />
+              {tituloDoErro && <AlertTitle>{tituloDoErro}</AlertTitle>}
               <AlertDescription>{erro}</AlertDescription>
             </Alert>
           )}

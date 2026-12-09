@@ -63,7 +63,7 @@ function useExemplos() {
 export function SecaoCardDeResultado() {
   const { t, N, pct, unica, multipla, formatar, tabela } = useExemplos();
   const EXEMPLO = t("Example data", "Dados de exemplo");
-  const perguntaUnica = t("What would make you shop more in your city?", "O que faria você comprar mais em Curitiba?");
+  const perguntaUnica = t("What would make you shop more in your city?", "O que faria você comprar mais na sua cidade?");
   const perguntaMultipla = t("Where do you start looking for a piece?", "Por onde você começa a procurar uma peça?");
   return (
     <SectionBlock

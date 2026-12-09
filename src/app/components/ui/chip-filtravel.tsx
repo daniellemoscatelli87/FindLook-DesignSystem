@@ -6,7 +6,7 @@ import { cn } from "./utils";
 
 /**
  * Chips de filtro (Rótulos › Chips filtráveis, como componente). ChipFiltravel e GrupoDeChipsFiltraveis têm a mesma
- * API do design system Dani Moscatelli; GrupoDeChips, ChipDeFiltro e ListaDeFiltrosAtivos são do FindLook.
+ * API do design system Dani Moscatelli; GrupoDeChips, ChipDeFiltro e ListaDeFiltrosAtivos são só deste DS.
  * - ChipFiltravel: liga e desliga um filtro ou uma classificação (aria-pressed). Ligado: fundo no rosa do selecionado
  *   (--primary-suave), texto --primary-text, borda rosa e o check, e continua rosa com o mouse em cima; desligado com o
  *   mouse em cima: cinza claro (--accent), nunca rosa. Nunca preenchido de pink. `contagem` mostra quantos itens o

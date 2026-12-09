@@ -111,10 +111,10 @@ export function DemonstracoesShowcase() {
       </section>
 
       <section id="miniatura-do-painel" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Miniatura do painel" description="Ilustração conceitual do painel da loja para páginas de venda: janela, menu fechado, cards de resumo com o número subindo, gráfico que se desenha e a tabela de peças. Fica fora da leitura de tela; o aviso embaixo é lido." />
+        <SectionHeader title="Miniatura do painel" description="Ilustração conceitual de um painel administrativo para páginas de venda: janela, menu fechado, cards de resumo com o número subindo, gráfico que se desenha e a tabela de peças. Fica fora da leitura de tela; o aviso embaixo é lido." />
         <div className="mx-auto max-w-2xl">
           <MiniaturaDoPainel
-            titulo="Painel da loja"
+            titulo="Painel de gestão"
             logo={<Logo className="h-full" />}
             menu={[{ rotulo: "Início", icone: <House /> }, { rotulo: "Peças", icone: <Shirt /> }, { rotulo: "Estoque", icone: <Package /> }, { rotulo: "Relatórios", icone: <BarChart3 /> }, { rotulo: "Configurações", icone: <Settings /> }]}
           >

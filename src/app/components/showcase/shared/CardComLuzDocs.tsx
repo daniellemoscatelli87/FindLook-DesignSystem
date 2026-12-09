@@ -8,8 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../..
 
 /*
  * Documentação do card com luz (CardDeFrente + LuzDoCursor), 30/11/2026. Arquivo igual nos dois DS: cada página passa
- * o próprio exemplo (no Dani Moscatelli, as frentes reais do Projeto Piloto; no FindLook, um exemplo identificado como
- * tal) e o contraste medido no próprio DS. Segue o padrão de documentação de componente do DS (SectionBlock).
+ * o próprio exemplo (fictício) e o contraste medido no próprio DS. Segue o padrão de documentação de componente do DS (SectionBlock).
  */
 
 export type ExemploDeFrente = {

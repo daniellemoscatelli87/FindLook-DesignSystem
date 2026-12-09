@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { ItemDeLoja } from "./card-loja";
 
 /**
- * Mapa de lojas (FindLook): o bloco "Lojas e brechós no mapa", com o mapa, a lista "Lojas no mapa" e o convite
+ * Mapa de lojas: o bloco "Lojas e brechós no mapa", com o mapa, a lista "Lojas no mapa" e o convite
  * "Sua loja não está no mapa?".
  *
  * MapaDeLojas: moldura e lista. O mapa entra por `mapa` (slot): no produto, o mapa interativo (Leaflet com

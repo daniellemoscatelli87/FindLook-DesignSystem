@@ -16,7 +16,7 @@ import { Button, classeDoCarregando } from "./button";
  * desabilitado, que quer dizer "não disponível"); em "feito" fica no verde de sucesso (--success, texto branco 4,6:1) com o
  * check; `voltarApos` (ms, padrão 2400) chama onVoltar para o produto trocar o estado para "parado". Em "erro", o
  * texto vira `textos.erro` e o clique tenta de novo. A largura fica fixa na maior das quatro mensagens.
- * A mais no FindLook: useEstadoDoEnvio(acao) cuida do ciclo inteiro ({ estado, enviar, voltar }).
+ * A mais neste DS: useEstadoDoEnvio(acao) cuida do ciclo inteiro ({ estado, enviar, voltar }).
  * O anúncio para leitores de tela sai numa região aria-live dentro do botão. Menos movimento: sem giro nem entrada.
  */
 export type EstadoDoEnvio = "parado" | "enviando" | "feito" | "erro";
@@ -74,7 +74,7 @@ function BotaoDeEnvio({ estado = "parado", children, textos, icone, voltarApos =
   );
 }
 
-/** FindLook: cuida do ciclo do botão (enviando → feito ou erro). `voltar` vai no onVoltar do botão. */
+/** Só neste DS: cuida do ciclo do botão (enviando → feito ou erro). `voltar` vai no onVoltar do botão. */
 function useEstadoDoEnvio(acao: () => Promise<unknown> | unknown) {
   const [estado, setEstado] = React.useState<EstadoDoEnvio>("parado");
   const enviar = React.useCallback(async () => {

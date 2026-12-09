@@ -467,6 +467,8 @@ const itemDoMenu = {}; // âncora -> { pagina, rotulo }
   const navFim = navIni >= 0 ? app.indexOf("\n];", navIni) : -1;
   const nav = navIni >= 0 ? app.slice(navIni, navFim) : "";
   let grupo = "";
+  let pai = null; // último item com ícone do menu
+  const soAgrupam = new Set(); // itens que só agrupam páginas (Navegação, Estrutura de página): não são páginas
   const re = /group:\s*"([^"]+)"|\{\s*id:\s*"([^"]+)",\s*label:\s*"([^"]+)",\s*(icon|sectionId):\s*"?([\w-]+)"?/g;
   let m;
   while ((m = re.exec(nav))) {
@@ -475,11 +477,23 @@ const itemDoMenu = {}; // âncora -> { pagina, rotulo }
       const p = { id: m[2], rotulo: pt(m[3]), grupo, itens: [] };
       paginas.push(p);
       paginaPorId[p.id] = p;
+      pai = p;
     } else {
+      // Subitem que é uma página inteira (id igual ao da página), dentro de um item que só agrupa páginas.
+      if (m[2] === m[5] && pai && m[5] !== pai.id && !paginaPorId[m[5]]) {
+        const pg = { id: m[5], rotulo: pt(m[3]), grupo: `${grupo} › ${pai.rotulo}`, itens: [] };
+        paginas.push(pg);
+        paginaPorId[pg.id] = pg;
+        soAgrupam.add(pai.id);
+      }
       const p = paginaPorId[m[5]];
       if (p && !p.itens.some((i) => i.id === m[2])) p.itens.push({ id: m[2], rotulo: pt(m[3]) });
       if (!itemDoMenu[m[2]]) itemDoMenu[m[2]] = { pagina: m[5], rotulo: pt(m[3]) };
     }
+  }
+  for (const id of soAgrupam) {
+    paginas.splice(paginas.findIndex((p) => p.id === id), 1);
+    delete paginaPorId[id];
   }
 }
 const ordemDaPagina = (id) => { const k = paginas.findIndex((p) => p.id === id); return k < 0 ? 999 : k; };
@@ -686,6 +700,33 @@ function resolverNome(arquivo, nome) {
 }
 const ehDoDS = (arquivo) => (nome) => resolverNome(arquivo, nome)?.tipo === "ui";
 
+// Seções feitas num arquivo e mostradas por outra página: um componente local exportado que o próprio arquivo não mostra
+// e que outros arquivos mostram (todos na mesma página) pertence à página que o mostra. Ex.: a página Cabeçalhos e menus
+// monta seções que ficam em outros arquivos (barra superior, menu lateral), sem um item do menu para cada uma.
+const paginaDeQuemMostra = {}; // "arquivo#Nome" -> Set de páginas
+const mostradoNoProprioArquivo = new Set();
+for (const [arquivo, f] of Object.entries(fontes)) {
+  for (const t of tagsDeComponente(f.mascarado)) {
+    const r = resolverNome(arquivo, t.nome);
+    if (!r || r.tipo !== "local") continue;
+    const l = locais[r.chave];
+    if (!l?.exportado) continue;
+    if (l.arquivo === arquivo) {
+      if (t.pos < l.inicio || t.pos >= l.fim) mostradoNoProprioArquivo.add(r.chave);
+      continue;
+    }
+    const pg = (paginasDoArquivo[arquivo] || [])[0]?.pagina;
+    if (pg) (paginaDeQuemMostra[r.chave] ??= new Set()).add(pg);
+  }
+}
+function paginaDoLocal(l) {
+  if (!l) return null;
+  const chave = `${l.arquivo}#${l.nome}`;
+  const quem = paginaDeQuemMostra[chave];
+  if (!quem || quem.size !== 1 || mostradoNoProprioArquivo.has(chave)) return null;
+  return [...quem][0];
+}
+
 // Âncoras: <section id="x">, componentes da documentação com id="x" (PageSection, Parte...) e itens do menu.
 const ancoras = []; // { id, arquivo, pagina, titulo, inicio, fim, linha }
 for (const [arquivo, f] of Object.entries(fontes)) {
@@ -727,7 +768,9 @@ for (const [arquivo, f] of Object.entries(fontes)) {
     let titulo = itemDoMenu[a.id]?.rotulo || textoPt(atributo(a.tag, "title")) || textoPt(atributo(a.tag, "titulo"));
     let tituloEn = itemDoMenu[a.id] ? null : textoEn(atributo(a.tag, "title")) || textoEn(atributo(a.tag, "titulo"));
     if (!titulo) {
-      const sh = inicioDoCorpo.match(/<(SectionHeader|TemplateLabel|PageHeader|Titulo\w*)\s[\s\S]*?(\/>|>)/);
+      // Título num componente da documentação: SectionHeader e afins em qualquer ponto do começo; SubSection e Cabecalho só
+      // quando abrem a seção (logo depois da tag), para não tomar o título de uma parte de dentro.
+      const sh = inicioDoCorpo.match(/<(SectionHeader|TemplateLabel|PageHeader|Titulo\w*)\s[\s\S]*?(\/>|>)/) || inicioDoCorpo.match(/^\s*<(SubSection|Cabecalho)\s[\s\S]*?(\/>|>)/);
       if (sh) {
         titulo = textoPt(atributo(sh[0], "title")) || textoPt(atributo(sh[0], "label")) || textoPt(atributo(sh[0], "titulo"));
         tituloEn = textoEn(atributo(sh[0], "title")) || textoEn(atributo(sh[0], "label")) || textoEn(atributo(sh[0], "titulo"));
@@ -738,7 +781,7 @@ for (const [arquivo, f] of Object.entries(fontes)) {
       if (h) { titulo = h[1].trim(); const he = inicioDoCorpo.match(/<h[234][^>]*>\s*\{\s*t\(\s*"([^"]*)"\s*,/); tituloEn = he ? he[1].trim() : null; }
     }
     // Página: menu; senão a parte do arquivo (FeedbackShowcase parte="rotulos"); senão a página do arquivo.
-    let pagina = itemDoMenu[a.id]?.pagina || null;
+    let pagina = itemDoMenu[a.id]?.pagina || paginaDoLocal(dono) || null;
     if (!pagina) {
       const opcoes = paginasDoArquivo[arquivo] || [];
       if (opcoes.length > 1) {
@@ -865,8 +908,16 @@ for (const c of componentes) {
     if (!direto && !indireto) continue;
     const alvo = normalizar(a.id) + "|" + normalizar(a.titulo || "");
     const fala = nomesNorm.some((n) => n.length > 2 && alvo.includes(n));
+    // A seção do componente principal do arquivo (o primeiro exportado) vem antes das seções das peças secundárias.
+    const principal = c.exports.find((e) => e.tipo === "componente");
+    const nomeDoPrincipal = principal ? normalizar(principal.nome) : "";
+    const paginaDaAncora = paginaPorId[a.pagina];
+    // Página com o nome do componente principal (ex.: "Cabeçalho da página" para CabecalhoDaPagina): a primeira seção
+    // dela vem antes de tudo, as outras logo depois.
+    const paginaDoPrincipal = nomeDoPrincipal.length > 2 && normalizar(paginaDaAncora?.rotulo || "") === nomeDoPrincipal;
+    const falaDoPrincipal = nomeDoPrincipal.length > 2 && normalizar(a.titulo || "").includes(nomeDoPrincipal);
     const exportsUsados = c.exports.filter((e) => a.ui.has(`${c.arquivo}#${e.nome}`)).map((e) => e.nome);
-    lista.push({ ...refAncora(a), relevancia: fala ? 0 : direto ? 1 : 2, uso: direto ? "direto" : "dentro de outro exemplo", exports: exportsUsados });
+    lista.push({ ...refAncora(a), relevancia: paginaDoPrincipal ? (paginaDaAncora.itens[0]?.id === a.id ? -3 : -2) : falaDoPrincipal ? -1 : fala ? 0 : direto ? 1 : 2, uso: direto ? "direto" : "dentro de outro exemplo", exports: exportsUsados });
   }
   for (const a of foraDasSecoes) {
     if (lista.some((x) => x.pagina === a.pagina)) continue;

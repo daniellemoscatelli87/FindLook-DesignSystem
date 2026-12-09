@@ -12,7 +12,7 @@ function Rotulo({ children }: { children: React.ReactNode }) {
   return <h4 className="mb-4 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</h4>;
 }
 
-/* Exemplo do painel da loja, com a ação simulada: carregando, depois o alerta passa para sucesso. */
+/* Exemplo de painel administrativo, com a ação simulada: carregando, depois o alerta passa para sucesso. */
 function DemoAvisoDaLoja() {
   const [fase, setFase] = useState<"aviso" | "confirmando" | "confirmado">("aviso");
   const area = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ function DemoAvisoDaLoja() {
             <LinkDoAlerta onClick={() => setFase("aviso")}>Ver o aviso de novo</LinkDoAlerta>
           </>}
         >
-          Elas continuam aparecendo para quem procura no FindLook.
+          Elas continuam aparecendo para quem procura na plataforma.
         </AlertaComAcao>
       ) : (
         <AlertaComAcao
@@ -54,7 +54,7 @@ function DemoAvisoDaLoja() {
             </BotaoDoAlerta>
           }
         >
-          <p>Faz 3 dias úteis que não recebemos notícias das suas vendas. Com a loja pausada, as peças deixam de aparecer para quem procura no FindLook, para ninguém procurar uma peça que já foi vendida. Confirme para elas continuarem aparecendo.</p>
+          <p>Faz alguns dias que não recebemos notícias das suas vendas. Com a loja pausada, as peças deixam de aparecer para quem procura na plataforma, para ninguém procurar uma peça que já foi vendida. Confirme para elas continuarem aparecendo.</p>
           <p><strong>Vendeu alguma peça?</strong> Marque como <strong>“vendida”</strong> antes de confirmar.</p>
         </AlertaComAcao>
       )}
@@ -96,10 +96,10 @@ function DemoInfoFechavel() {
 }
 
 const CONTRASTES: { tom: TomDoAlerta; nome: string; token: string; valor: string; contraste: string }[] = [
-  { tom: "info", nome: "Info", token: "--info-text", valor: "#2E6E98", contraste: "5,1:1" },
-  { tom: "sucesso", nome: "Sucesso", token: "--success-text", valor: "#2B7553", contraste: "5,1:1" },
-  { tom: "aviso", nome: "Aviso", token: "--warning-text", valor: "#A66200", contraste: "4,5:1" },
-  { tom: "erro", nome: "Erro", token: "--error-text", valor: "#BC0A41 (= --primary-text)", contraste: "5,8:1" },
+  { tom: "info", nome: "Info", token: "--info-text", valor: "#2E6E98", contraste: "7,2:1 · 6,5:1" },
+  { tom: "sucesso", nome: "Sucesso", token: "--success-text", valor: "#2B7553", contraste: "7,2:1 · 6,6:1" },
+  { tom: "aviso", nome: "Aviso", token: "--warning-text", valor: "#A66200", contraste: "6,7:1 · 5,5:1" },
+  { tom: "erro", nome: "Erro", token: "--error-text", valor: "#BC0A41 (= --primary-text)", contraste: "7,5:1 · 8,4:1" },
 ];
 
 const BORDA_DO_TOM: Record<TomDoAlerta, string> = {
@@ -128,12 +128,12 @@ export function AlertaComAcaoDoc() {
       <div>
         <h3 className="font-[family-name:var(--font-display)] text-h4 font-semibold tracking-[-0.01em] text-foreground">Alerta com ação</h3>
         <p className="mt-1 max-w-3xl text-body leading-relaxed text-muted-foreground">
-          Aviso que pede uma ação de quem lê: ícone com base, título, descrição e, embaixo do texto, uma ação principal de contorno e, se precisar, uma secundária em forma de link. Componente <Mono>AlertaComAcao</Mono>, com <Mono>BotaoDoAlerta</Mono> e <Mono>LinkDoAlerta</Mono>, em <Mono>ui/alerta-com-acao.tsx</Mono>.
+          Aviso que pede uma ação de quem lê: ícone com base, título, descrição e, embaixo do texto, uma ação principal cheia no tom e, se precisar, uma secundária em forma de link. Componente <Mono>AlertaComAcao</Mono>, com <Mono>BotaoDoAlerta</Mono> e <Mono>LinkDoAlerta</Mono>, em <Mono>ui/alerta-com-acao.tsx</Mono>.
         </p>
       </div>
 
       <div>
-        <Rotulo>Exemplo: aviso no painel da loja</Rotulo>
+        <Rotulo>Exemplo: aviso no painel administrativo</Rotulo>
         <DemoAvisoDaLoja />
       </div>
 
@@ -158,13 +158,13 @@ export function AlertaComAcaoDoc() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <DemoInfoFechavel />
           <AlertaComAcao tom="sucesso" titulo="Peças conferidas hoje" acoes={<BotaoDoAlerta><ArrowRight aria-hidden />Ver peças</BotaoDoAlerta>}>
-            Elas continuam aparecendo para quem procura no FindLook.
+            Elas continuam aparecendo para quem procura na plataforma.
           </AlertaComAcao>
           <AlertaComAcao tom="aviso" titulo="WhatsApp sem confirmação" acoes={<><BotaoDoAlerta>Confirmar número</BotaoDoAlerta><LinkDoAlerta>Lembrar depois</LinkDoAlerta></>}>
             O número da loja ainda não foi confirmado. Sem ele, não dá para cadastrar peças.
           </AlertaComAcao>
           <AlertaComAcao tom="erro" titulo="Sua loja está pausada" acoes={<><BotaoDoAlerta>Confirmar e voltar a aparecer</BotaoDoAlerta><LinkDoAlerta>Ver peças</LinkDoAlerta></>}>
-            Suas peças não aparecem para quem procura no FindLook. Confirme para elas voltarem a aparecer.
+            Suas peças não aparecem para quem procura na plataforma. Confirme para elas voltarem a aparecer.
           </AlertaComAcao>
         </div>
       </div>
@@ -175,22 +175,22 @@ export function AlertaComAcaoDoc() {
           dos={[
             "Coloque as ações embaixo do texto, nunca ao lado.",
             "No celular (abaixo de 640 px) há uma borda esquerda só: a base do ícone, menor, fica na linha do título, centralizada com ele, e a descrição, o botão e o link começam todos no respiro do card, alinhados com o ícone. Botão e link ficam lado a lado, centralizados um com o outro, e só quebram de linha quando não cabem. A partir de 640 px, o ícone tem a coluna dele e o resto fica na coluna do texto (o componente já faz isso).",
-            "Use uma só ação principal, de contorno (BotaoDoAlerta), na cor do estado. Ela tem a altura dos botões do design system (40 px), com o texto de 14 px do alerta.",
+            "Use uma só ação principal (BotaoDoAlerta), cheia no tom: o mesmo fundo da base do ícone, com a cor de texto do estado um pouco mais funda. Ela tem a altura dos botões do design system (40 px), com o texto de 14 px do alerta.",
             "Se precisar de uma segunda ação, use o link (LinkDoAlerta).",
-            "Destaque com <strong> só o que a pessoa precisa ver: seminegrito, na cor do texto principal.",
+            "Deixe o título em negrito e a descrição em peso regular; destaque com <strong> só o que a pessoa precisa ver: negrito, na cor do tom.",
             "Use role=\"alert\" em aviso e erro e role=\"status\" em info e sucesso (o componente já faz isso).",
           ]}
           donts={[
             "Variar o tamanho do texto dentro do card: só o título tem 15 px; descrição, nota e botões têm 14 px.",
-            "Preencher o botão principal ou usar mais de um botão de contorno.",
-            "Usar a cor do estado no texto do botão: o texto usa a cor de texto do estado (tabela abaixo).",
+            "Usar botão de contorno ou cheio na cor forte do estado, ou mais de um botão.",
+            "Usar a cor do estado no texto do botão: o texto usa a cor de texto do estado com 30% de --foreground (tabela abaixo).",
             "Usar o alerta com ação só para informar: sem ação, use o Alerta simples.",
           ]}
         />
       </div>
 
       <div>
-        <Rotulo>Cores de texto dos botões e contraste</Rotulo>
+        <Rotulo>Texto do botão e contraste no fundo cheio</Rotulo>
         <Panel className="divide-y divide-border">
           {CONTRASTES.map(c => (
             <div key={c.tom} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
@@ -198,7 +198,7 @@ export function AlertaComAcaoDoc() {
               <span className="min-w-[7.5rem] text-body-sm font-semibold text-foreground">{c.nome}</span>
               <Mono>{c.token}</Mono>
               <span className="text-body-sm text-muted-foreground">{c.valor}</span>
-              <span className="text-body-sm font-semibold text-foreground xl:ml-auto">{c.contraste} no fundo do alerta</span>
+              <span className="text-body-sm font-semibold text-foreground xl:ml-auto">{c.contraste} no botão (claro · escuro)</span>
             </div>
           ))}
         </Panel>

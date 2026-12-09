@@ -24,7 +24,7 @@ import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDasLinhas } from "./shared/RegraDasLinhas";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoGradeDeMiniaturas } from "./shared/PecasDoProdutoDocs";
-import { SecaoMapaComFaixas, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
+import { SecaoMapaComFaixas, SecaoCartaoSobreOMapa, SecaoBarrasHorizontaisComLink } from "./PecasDoPainelDocs";
 
 function ShowcaseCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -206,7 +206,7 @@ function DataShowcaseBase() {
 
       {/* ── INDICADOR DO PAINEL ── */}
       <section id="kpi-painel">
-        <SectionHeader title="Indicador do painel" description="Card de KPI do painel da loja: mesma anatomia dos Cards de KPI, sem o gráfico, com explicação opcional do termo." />
+        <SectionHeader title="Indicador do painel" description="Card de KPI do painel administrativo: mesma anatomia dos Cards de KPI, sem o gráfico, com explicação opcional do termo." />
         <VejaEm secao="cards" ancora="card-ia" titulo="O indicador do painel agora fica em Cards" texto="É um padrão de card (métrica com explicação): veja em Cards › Arquitetura de informação." />
       </section>
 
@@ -214,7 +214,7 @@ function DataShowcaseBase() {
       <section id="charts">
         <SectionHeader title={t("Charts", "Gráficos")} description={t("Minimal analytics charts using thin strokes and tones of the primary pink.", "Gráficos de analytics minimalistas, com traços finos e tons do pink primário.")} />
         <div className="mb-4">
-          <VejaEm secao="graficos" titulo="Mais gráficos, cores e o card de descoberta" texto="A rosca redesenhada, os 10 gráficos recomendados para a inteligência e a regra de cor ficam em Gráficos e visualizações." rotuloBotao="Ver em Gráficos" />
+          <VejaEm secao="graficos" titulo="Mais gráficos, cores e o card de descoberta" texto="A rosca redesenhada, os 10 gráficos recomendados para a inteligência e a regra de cor ficam em Gráficos." rotuloBotao="Ver em Gráficos" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
@@ -306,7 +306,7 @@ function DataShowcaseBase() {
 
       {/* ── GRÁFICO DE DESEMPENHO ── */}
       <section id="grafico-desempenho">
-        <SectionHeader title="Gráfico de desempenho" description="Gráfico de área do painel da loja, com legenda que liga e desliga cada série e destaque do valor mais recente." />
+        <SectionHeader title="Gráfico de desempenho" description="Gráfico de área do painel administrativo, com legenda que liga e desliga cada série e destaque do valor mais recente." />
         <ShowcaseCard>
           <div className="mb-4">
             <h3 className="text-body font-semibold text-foreground">Desempenho da descoberta</h3>
@@ -363,7 +363,7 @@ function DataShowcaseBase() {
         </ShowcaseCard>
         <ShowcaseCard className="mt-4">
           <h3 className="mb-1 text-body font-semibold text-foreground">Mapa coroplético</h3>
-          <p className="mb-4 text-body-sm text-muted-foreground">Regiões pintadas por um valor, do claro ao escuro; toque numa região para escolher. As formas vêm do produto (no FindLook, os bairros de Curitiba). Formas e números de exemplo.</p>
+          <p className="mb-4 text-body-sm text-muted-foreground">Regiões pintadas por um valor, do claro ao escuro; toque numa região para escolher. As formas vêm do produto (por exemplo, os bairros de uma cidade). Formas e números de exemplo.</p>
           <MapaDeExemplo />
         </ShowcaseCard>
       </section>
@@ -505,7 +505,7 @@ function DataShowcaseBase() {
 
       {/* ── TABELA DE PRODUTOS ── */}
       <section id="tabela-produtos">
-        <SectionHeader title="Tabela de produtos" description="Tabela do painel da loja, no mesmo desenho da Tabela de dados, com abas por status, busca, seleção com ações em lote e menu por linha." />
+        <SectionHeader title="Tabela de produtos" description="Tabela do painel administrativo, no mesmo desenho da Tabela de dados, com abas por status, busca, seleção com ações em lote e menu por linha." />
         <TabelaDeProdutos titulo="Produtos" produtos={produtosExemplo} total={137} contagens={contagensExemplo} limite={5} />
       </section>
 
@@ -598,7 +598,7 @@ export function CardsDeKpi() {
   );
 }
 
-/** Indicadores do painel da loja (CardIndicador), usados na página Cards. */
+/** Indicadores do painel administrativo (CardIndicador), usados na página Cards. */
 export function IndicadoresDoPainel() {
   return (
     <GradeDeCards className="sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -717,6 +717,7 @@ export function DataShowcase() {
       <div className="mt-20 space-y-20">
         <SecaoGradeDeMiniaturas />
         <SecaoMapaComFaixas />
+        <SecaoCartaoSobreOMapa />
         <SecaoBarrasHorizontaisComLink />
       </div>
     </>

@@ -324,7 +324,7 @@ export function CadastroEmEtapasDemo() {
               {etapa === 0 && (
                 <EtapaDoCadastro
                   titulo="Primeiro, seu acesso."
-                  explicacao="Informe os dados de quem será responsável pela conta e pelo contato com a FindLook."
+                  explicacao="Informe os dados de quem será responsável pela conta e pelo contato com a plataforma."
                   tituloRef={titulo}
                   obrigatorios="* Campos obrigatórios"
                   resumoDeErros={resumo}
@@ -534,8 +534,8 @@ export function CadastroEmEtapasDemo() {
                     {erros.plano && <MensagemDeErro id={`${base}-plano-erro`}>{erros.plano}</MensagemDeErro>}
                     <Alert variant="info">
                       <Info aria-hidden />
-                      <AlertTitle>Sem fidelidade: cancele quando quiser.</AlertTitle>
-                      <AlertDescription>Você pode trocar de plano depois, pelo painel da loja.</AlertDescription>
+                      <AlertTitle>Confira as condições do plano antes de escolher.</AlertTitle>
+                      <AlertDescription>Você pode trocar de plano depois, pelo painel.</AlertDescription>
                     </Alert>
                   </div>
                 </EtapaDoCadastro>
@@ -717,7 +717,7 @@ const COMBINACOES: { etapa: string; titulo: string; formula: string; pecas: Peca
     pecas: [
       { nome: "Card de preço (CardDePreco)", por: "O mesmo card do template Planos e assinatura, em modo rádio: um plano por vez.", secao: "templates", ancora: "template-dashboard" },
       { nome: "Controle segmentado", por: "Mensal ou anual muda o período de todos os cards.", secao: "buttons", ancora: "segmented" },
-      { nome: "Alerta (info)", por: "“Sem fidelidade” tranquiliza antes da escolha.", secao: "feedback", ancora: "alerts" },
+      { nome: "Alerta (info)", por: "Um aviso tranquiliza antes da escolha.", secao: "feedback", ancora: "alerts" },
     ],
   },
   {

@@ -338,14 +338,27 @@ function montarIndice(menu: GrupoDoMenu[], tl: (s: string) => string, ptLabels: 
   for (const g of menu) {
     for (const item of g.items) {
       const rotulo = tl(item.label);
+      // Subitens que são páginas inteiras (Header global, Hero…): o item de cima só agrupa e leva à primeira delas.
+      const paginasDosSubitens = (item.items ?? []).filter((sub) => sub.id === sub.sectionId && sub.id !== item.id);
       paginaInfo[item.id] = { rotulo, grupo: tl(g.group) };
       saida.push({
         chave: `pagina:${item.id}`, tipo: "pagina", rotulo,
         alternativos: unicos([item.label, ptLabels[item.label]], rotulo), nomes: [],
         onde: tl(g.group) !== rotulo ? tl(g.group) : "", grupoDoMenu: tl(g.group),
-        secao: item.id, ordem: ordem++,
+        secao: paginasDosSubitens[0]?.sectionId ?? item.id, ordem: ordem++,
       });
+      for (const sub of paginasDosSubitens) {
+        const r = tl(sub.label);
+        paginaInfo[sub.id] = { rotulo: r, grupo: `${tl(g.group)} › ${rotulo}` };
+        saida.push({
+          chave: `pagina:${sub.id}`, tipo: "pagina", rotulo: r,
+          alternativos: unicos([sub.label, ptLabels[sub.label]], r), nomes: [],
+          onde: `${tl(g.group)} › ${rotulo}`, grupoDoMenu: tl(g.group),
+          secao: sub.id, ordem: ordem++,
+        });
+      }
       for (const sub of item.items ?? []) {
+        if (paginasDosSubitens.includes(sub)) continue;
         const chave = `${sub.sectionId}#${sub.id}`;
         if (porAncora[chave]) continue;
         const r = tl(sub.label);

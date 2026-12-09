@@ -25,7 +25,7 @@ type StateSpec = {
 
 const textosDosEstados: Record<InfoState, { quando: string; oQueDizer: string; acao: string }> = {
   "confirmado": {
-    quando: "A loja validou a informação (preço, tamanho, disponibilidade) no painel do lojista.",
+    quando: "A loja validou a informação (preço, tamanho, disponibilidade) no painel administrativo.",
     oQueDizer: "Informação validada pelo lojista, com data da confirmação quando houver.",
     acao: "Nenhuma: o consumidor pode seguir para o contato com a loja.",
   },
@@ -55,7 +55,7 @@ export const states: StateSpec[] = estadosDeInformacao.map(e => ({ ...e, ...text
 
 /* O StatusChip fica em ui/status-chip.tsx (o produto copia de lá). */
 
-/* ── Status de publicação do produto (painel da loja) ── */
+/* ── Status de publicação do produto (painel administrativo) ── */
 const statusPublicacao: { status: StatusProduto; motivo?: string; quando: string }[] = [
   { status: "publicado", quando: "A peça está na vitrine e aparece nas buscas." },
   { status: "pendente", motivo: "Foto em baixa qualidade", quando: "Falta algo para publicar. Mostre sempre o motivo, logo abaixo do status." },
@@ -167,7 +167,7 @@ export function StatesShowcase() {
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {[
             ["Texto e ícone sempre juntos", "A cor reforça; o ícone e o rótulo comunicam. Sem eles, o estado não existe."],
-            ["Mesmo nome em todo lugar", "“A confirmar” é “A confirmar” no card, no filtro, no painel do lojista e na notificação."],
+            ["Mesmo nome em todo lugar", "“A confirmar” é “A confirmar” no card, no filtro, no painel administrativo e na notificação."],
             ["Um estado por dado", "Uma peça pode ter o preço confirmado e o tamanho sugerido por IA. Marque cada dado, não a peça inteira."],
             ["Data quando houver", "Confirmado e desatualizado ganham a data da última ação da loja, no formato dd/mm/aaaa."],
             ["Ação ao lado do estado", "Todo estado que depende da loja oferece o próximo passo: confirmar, corrigir, falar com a loja."],

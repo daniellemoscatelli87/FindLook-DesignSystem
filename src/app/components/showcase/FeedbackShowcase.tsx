@@ -11,6 +11,7 @@ import {
 import { Search, Heart, CalendarCheck, MessageCircle, Camera, Ruler, TrendingUp } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
+import { DataTable, DoDont } from "./shared/Guidance";
 import { AbasComContador } from "@/app/components/ui/painel-produtos";
 import { BannerPromocional } from "@/app/components/ui/painel-cabecalho";
 import { ItemDeAtividade, ItemDeAcao, ListaDeTendencias } from "@/app/components/ui/painel-dados";
@@ -57,28 +58,28 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
 type AlertKind = "success" | "error" | "warning" | "info";
 const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: Bi; bg: string; border: string; iconColor: string; titleColor: string }> = {
   success: {
-    icon: CheckCircle2, title: { en: "Changes saved", pt: "Alterações salvas" },
-    msg: { en: "Your configuration has been updated successfully.", pt: "Sua configuração foi atualizada com sucesso." },
+    icon: CheckCircle2, title: { en: "Alterações salvas", pt: "Alterações salvas" },
+    msg: { en: "Você pode continuar editando ou voltar ao painel.", pt: "Você pode continuar editando ou voltar ao painel." },
     bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
-    border: "border-success/20", iconColor: "text-success", titleColor: "text-foreground",
+    border: "border-success/20", iconColor: "text-success", titleColor: "text-success-text",
   },
   info: {
-    icon: Info, title: { en: "New features available", pt: "Novos recursos disponíveis" },
-    msg: { en: "We've shipped several improvements to the dashboard.", pt: "Lançamos várias melhorias no painel." },
+    icon: Info, title: { en: "Novos recursos disponíveis", pt: "Novos recursos disponíveis" },
+    msg: { en: "Veja o que mudou no painel em Novidades.", pt: "Veja o que mudou no painel em Novidades." },
     bg: "bg-[var(--info-muted,rgba(29,78,216,0.07))]",
-    border: "border-info/20", iconColor: "text-info", titleColor: "text-foreground",
+    border: "border-info/20", iconColor: "text-info", titleColor: "text-info-text",
   },
   warning: {
-    icon: AlertCircle, title: { en: "Subscription expiring", pt: "Assinatura prestes a expirar" },
-    msg: { en: "Your plan renews in 3 days. Update billing to avoid interruptions.", pt: "Seu plano renova em 3 dias. Atualize o pagamento para evitar interrupções." },
+    icon: AlertCircle, title: { en: "Assinatura prestes a expirar", pt: "Assinatura prestes a expirar" },
+    msg: { en: "Atualize o pagamento em até 3 dias para evitar interrupções.", pt: "Atualize o pagamento em até 3 dias para evitar interrupções." },
     bg: "bg-[var(--warning-muted,rgba(180,83,9,0.07))]",
-    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-foreground",
+    border: "border-warning/20", iconColor: "text-warning-text", titleColor: "text-warning-text",
   },
   error: {
-    icon: XCircle, title: { en: "Photo not sent", pt: "Não foi possível enviar a foto" },
-    msg: { en: "Check your connection and try again.", pt: "Verifique sua conexão e tente de novo." },
+    icon: XCircle, title: { en: "Não foi possível enviar a foto", pt: "Não foi possível enviar a foto" },
+    msg: { en: "Confira sua internet e tente novamente.", pt: "Confira sua internet e tente novamente." },
     bg: "bg-[var(--error-muted,rgba(140,27,27,0.07))]",
-    border: "border-primary/20", iconColor: "text-primary", titleColor: "text-foreground",
+    border: "border-primary/20", iconColor: "text-primary", titleColor: "text-error-text",
   },
 };
 
@@ -213,14 +214,14 @@ const timelineItems = [
 
 function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   const { t, bi, lang } = useI18n();
-  /* Exemplos das etiquetas: textos da FindLook já aprovados (landing, página do lojista) e estados que já aparecem nos
+  /* Exemplos das etiquetas: textos de exemplo (de landing e de página para parceiros) e estados que já aparecem nos
      templates e demonstrações deste DS. */
   const exemplosFl: ExemplosDeEtiquetas = {
     abertura: { texto: "Ponto de encontro da moda", icone: MapPin },
     aberturaEscura: { texto: "Para lojas e marcas", icone: Store },
     sobreFoto: { texto: "Novo", alt: "", ilustracao: <IconeModa nome="jaqueta" size={56} /> },
     secoes: ["Para quem vende", "Para quem procura", "Como funciona"],
-    tituloDaSecao: "Sua presença na FindLook",
+    tituloDaSecao: "Sua presença na plataforma",
     temas: ["Loja", "Brechó", "Ateliê", "Outlet"],
     pilulas: [
       { icone: MapPin, texto: "Curitiba, PR" },
@@ -276,7 +277,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── ALERTS ── */}
       {parte === "feedback" && (
       <section id="alerts">
-        <SectionHeader title={t("Alerts", "Alertas")} description="Mensagens de status para feedback, avisos e erros. Todos os alertas seguem o mesmo padrão: ícone com base, título de 15 px, texto de 14 px e fundo com a cor do estado. Sem ação, use o Alerta simples; quando a pessoa precisa agir, use o Alerta com ação." />
+        <SectionHeader title={t("Alerts", "Alertas")} description="Mensagens de status para feedback, avisos e erros. Todos os alertas seguem o mesmo padrão: ícone com base, um título curto em negrito que diz o que aconteceu, uma descrição em peso regular que diz o que a pessoa pode fazer e fundo com a cor do estado. Sem ação, use o Alerta simples; quando a pessoa precisa agir, use o Alerta com ação." />
         <SubSection title={t("Alert Variants", "Variantes de alerta")}>
           <ShowcaseCard>
             <div className="space-y-3">
@@ -297,18 +298,78 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           </ShowcaseCard>
         </SubSection>
 
-        <SubSection title="Alerta só com descrição">
+        <SubSection title="Mensagem: título e descrição">
+          <div id="titulo-e-descricao" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Toda mensagem de alerta tem duas partes. O título é curto, em negrito, e diz o que aconteceu. A descrição fica em peso regular e diz o que a pessoa pode fazer. Uma frase só, em negrito ou não, não é o padrão: separe em título e descrição.
+            </p>
+            <DataTable
+              head={["Parte", "O que diz", "Como aparece", "Exemplo"]}
+              rows={[
+                ["Título (AlertTitle)", "O que aconteceu, em poucas palavras", "Negrito, 15 px, na cor do tom", "Sem conexão com o servidor"],
+                ["Descrição (AlertDescription)", "O que a pessoa pode fazer", "Regular, 14 px, na cor do tom", "Confira sua internet e tente novamente."],
+              ]}
+            />
+            <div className="mt-6 space-y-3">
+              <UiAlert tom="erro"><AlertTitle>Sem conexão com o servidor</AlertTitle><AlertDescription>Confira sua internet e tente novamente.</AlertDescription></UiAlert>
+              <UiAlert tom="erro"><AlertTitle>E-mail ou senha incorretos</AlertTitle><AlertDescription>Confira os dados e tente novamente.</AlertDescription></UiAlert>
+            </div>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Título: o que aconteceu (\"Sem conexão com o servidor\").", "Descrição: o que fazer (\"Confira sua internet e tente novamente.\")."]}
+            donts={["Escrever a mensagem inteira numa frase só (\"Sem conexão com o servidor. Confira sua internet e tente de novo.\").", "Inventar uma descrição quando não há nada a fazer: use só o título."]}
+          />
+        </SubSection>
+
+        <SubSection title="Exceções: só título, só descrição">
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              Quando a mensagem cabe numa frase, use o Alert sem AlertTitle. A frase passa a ser a informação principal: fica na cor do texto principal, centralizada na altura do ícone e com a quebra de linha equilibrada. É automático: basta não usar o título.
+              Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone. Só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, um destaque numa coluna lateral); fica em peso regular, centralizada na altura do ícone. As duas são exceções, não o padrão.
             </p>
             <div className="space-y-3">
-              <UiAlert variant="error"><XCircle aria-hidden /><AlertDescription>E-mail ou senha incorretos. Confira e tente de novo.</AlertDescription></UiAlert>
-              <UiAlert variant="success"><CheckCircle2 aria-hidden /><AlertDescription>Alterações salvas.</AlertDescription></UiAlert>
-              <UiAlert variant="info"><Info aria-hidden /><AlertDescription>A disponibilidade das peças deve ser confirmada com a loja.</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>Alterações salvas</AlertTitle></UiAlert>
+              <UiAlert tom="info"><AlertDescription>A disponibilidade das peças deve ser confirmada com a loja.</AlertDescription></UiAlert>
             </div>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title="Cor e peso do texto">
+          <div id="cor-do-texto-do-alerta" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              O texto de todo alerta fica na cor do seu tom, no título e na descrição: erro --error-text, aviso --warning-text, informação --info-text, sucesso --success-text (o alerta neutro continua com --foreground e --muted-foreground). O título fica em negrito, para se separar bem da descrição, que fica em peso regular; um &lt;strong&gt; dentro da descrição também vai em negrito. Igual em todos os alertas e no alerta com ação. A base do ícone mistura o tom com o card em sRGB, para manter o rosa da FindLook (em oklab, puxava para o vermelho).
+            </p>
+            <DataTable
+              head={["Tom", "Claro", "Escuro"]}
+              rows={[["Erro", "5,7:1", "7,5:1"], ["Aviso", "4,5:1", "8,0:1"], ["Informação", "5,1:1", "6,2:1"], ["Sucesso", "5,1:1", "6,2:1"]]}
+            />
+            <p className="mt-3 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">Contraste do texto no fundo de cada alerta, medido no navegador.</p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Escreva o texto do alerta na cor do tom (o componente já faz).", "Título em negrito (o que aconteceu) e descrição em peso regular (o que fazer), em todos os alertas."]}
+            donts={["Escrever o texto de um alerta colorido em preto ou cinza.", "Escrever o título e a descrição com o mesmo peso."]}
+          />
+        </SubSection>
+
+        <SubSection title="Erro no formulário">
+          <div id="erro-no-formulario" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Quando o formulário não pode ser enviado (campo obrigatório vazio, e-mail inválido, falha no envio), a mensagem vai num Alert de erro (tom="erro": o X no círculo) perto do botão de envio. Como em todo alerta, o texto fica na cor do tom: --error-text, a mesma cor de erro da MensagemDeErro do campo. Com 2 erros ou mais, use o ResumoDeErros, que lista cada campo com um link para ele. Cada campo continua com a própria mensagem.
+            </p>
+            <div className="space-y-3">
+              <UiAlert tom="erro"><AlertTitle>Não foi possível enviar</AlertTitle><AlertDescription>Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.</AlertDescription></UiAlert>
+            </div>
+            <p className="mt-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Contraste do texto de erro no fundo do alerta de erro: cerca de 5,7:1 no tema claro e 7,5:1 no escuro (o AA pede 4,5:1).
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Use o Alert de erro (tom=\"erro\") para a mensagem do formulário, com o texto na cor de erro.", "O título diz o que aconteceu (\"Não foi possível enviar\"); a descrição diz o que fazer (\"Preencha os campos obrigatórios (*)\")."]}
+            donts={["Escrever a mensagem de erro em preto ou numa caixa feita à mão.", "Usar o Alert de aviso (amarelo, \"!\" no círculo) para um erro."]}
+          />
         </SubSection>
 
         <div id="alerta-com-acao" className="scroll-mt-32 mb-12">
@@ -611,7 +672,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       {/* ── LISTAS DO PAINEL ── */}
       {parte === "rotulos" && (
       <section id="listas-painel">
-        <SectionHeader title="Listas de atividade e ações" description="Três listas do painel da loja: o que aconteceu, o que fazer agora e o que está em alta nas buscas." />
+        <SectionHeader title="Listas de atividade e ações" description="Três listas de um painel administrativo: o que aconteceu, o que fazer agora e o que está em alta nas buscas." />
         <SubSection title="Atividade, ações e tendências">
           <GradeDeCards className="lg:grid-cols-3 gap-4">
             <ShowcaseCard>

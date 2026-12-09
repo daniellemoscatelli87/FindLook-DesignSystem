@@ -26,7 +26,7 @@ export function ChipsEstadosShowcase() {
     <div className="space-y-16 pb-16">
       <section id="chip-de-estado" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Chip de estado" description="A etiqueta de estado: o estado de um item (etapa da loja, situação da peça) sempre em texto e sempre com ícone (um por estado), na pílula do tom, com as cores dos alertas. Mesma API do Chip de estado do DS Dani Moscatelli. Para os cinco estados de informação fixos, use o StatusChip." />
-        <VejaEm secao="badges" ancora="etiqueta-de-estado" titulo="A regra completa fica em Etiquetas" texto="Tons, a tabela estado → tom → ícone e a etiqueta novo (a única preenchida) estão em Etiquetas e rótulos › Etiquetas, com os outros tipos de etiqueta." rotuloBotao="Ver Etiquetas" />
+        <VejaEm secao="badges" ancora="etiqueta-de-estado" titulo="A regra completa fica em Etiquetas" texto="Tons, a tabela estado → tom → ícone e a etiqueta novo (a única preenchida) estão em Rótulos › Etiquetas, com os outros tipos de etiqueta." rotuloBotao="Ver Etiquetas" />
         <Panel className="space-y-4 p-6 sm:p-8">
           <div className="flex flex-wrap gap-2">
             <ChipDeEstado icone={<Circle />}>A contatar</ChipDeEstado>
@@ -122,11 +122,11 @@ export function ChipsEstadosShowcase() {
       </section>
 
       <section id="alerta-tom" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Alerta com tom" description="O Alert aceita tom (info, sucesso, aviso, erro), com os mesmos nomes do Alerta com ação, e põe sozinho o ícone de cada estado. Sem título, a frase vira a mensagem principal." />
+        <SectionHeader title="Alerta com tom" description="O Alert aceita tom (info, sucesso, aviso, erro), com os mesmos nomes do Alerta com ação, e põe sozinho o ícone de cada estado. Toda mensagem tem um título curto em negrito (o que aconteceu) e uma descrição em peso regular (o que fazer)." />
         <GradeDeCards className="gap-4 md:grid-cols-2">
-          <Alert tom="erro"><AlertDescription>E-mail ou senha incorretos.</AlertDescription></Alert>
+          <Alert tom="erro"><AlertTitle>E-mail ou senha incorretos</AlertTitle><AlertDescription>Confira os dados e tente novamente.</AlertDescription></Alert>
           <Alert tom="sucesso"><AlertTitle>Alterações salvas</AlertTitle><AlertDescription>A ficha da loja foi atualizada.</AlertDescription></Alert>
-          <Alert tom="aviso"><AlertDescription>Sem internet. As mudanças serão enviadas quando a conexão voltar.</AlertDescription></Alert>
+          <Alert tom="aviso"><AlertTitle>Sem internet</AlertTitle><AlertDescription>As mudanças serão enviadas quando a conexão voltar.</AlertDescription></Alert>
           <Alert tom="info"><AlertTitle>Busca em andamento</AlertTitle><AlertDescription>Novas lojas aparecem na lista assim que forem encontradas.</AlertDescription></Alert>
         </GradeDeCards>
         <DataTable head={["Prop", "O que faz"]} rows={[[<Mono>tom</Mono>, "info · sucesso · aviso · erro: liga a variante e o ícone"], [<Mono>icone</Mono>, "troca o ícone; icone={false} tira"]]} />
@@ -135,14 +135,14 @@ export function ChipsEstadosShowcase() {
       <section id="estado-vazio" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Estado vazio" description="O que aparece quando uma lista, uma busca ou uma área ainda não tem nada: o que está vazio, por quê (quando ajuda) e o próximo passo. Com ilustração do mascote, ícone ou só texto." />
         <GradeDeCards className="gap-4 md:grid-cols-2">
-          <EstadoVazio moldura="card" ilustracao={`${import.meta.env.BASE_URL}ilustracoes/findlook-sem-lojas-locais.webp`} titulo="Nenhuma loja por perto ainda" descricao="Quando lojas do seu bairro entrarem na FindLook, elas aparecem aqui." acoes={<Button variant="outline" className="h-10 toque:h-11">Indicar uma loja</Button>} />
+          <EstadoVazio moldura="card" ilustracao={`${import.meta.env.BASE_URL}ilustracoes/findlook-sem-lojas-locais.webp`} titulo="Nenhuma loja por perto ainda" descricao="Quando lojas do seu bairro entrarem na plataforma, elas aparecem aqui." acoes={<Button variant="outline" className="h-10 toque:h-11">Indicar uma loja</Button>} />
           <EstadoVazio moldura="card" icone={<SearchX />} titulo="Nenhuma loja com esses filtros" descricao="Tire um filtro ou procure por outro bairro." acoes={<Button variant="outline" className="h-10 toque:h-11">Limpar filtros</Button>} />
         </GradeDeCards>
         <GradeDeCards className="gap-4 md:grid-cols-2">
           <EstadoVazio moldura="tracejado" icone={<Plus />} tom="marca" titulo="Cadastre sua primeira peça" descricao="Peças publicadas aparecem para quem procura na região." acoes={<Button className="h-10 toque:h-11"><Plus aria-hidden /> Cadastrar peça</Button>} />
           <EstadoVazio moldura="tracejado" tamanho="sm" titulo="Nada agendado para hoje" descricao="Os contatos e visitas marcados aparecem aqui." />
         </GradeDeCards>
-        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>variante</Mono>, "pagina (padrão, centralizado) · lista (dentro de um card, como uma linha)"], [<Mono>moldura</Mono>, "FindLook: nenhuma (padrão) · tracejado (no lugar de uma lista) · card (sozinho na página)"], [<Mono>ilustracao · icone · tom</Mono>, "imagem do mascote, ou ícone informativo (colorido na base cinza); tom=\"desabilitado\" quando a área está indisponível"], [<Mono>tamanho</Mono>, "md (padrão) · sm (colunas estreitas)"], [<Mono>acoes</Mono>, "botões ou links (um principal no máximo)"], [<Mono>descricao · nivel</Mono>, "a frase de apoio; o nível do título (padrão h2)"]]} />
+        <DataTable head={["Prop", "Valores"]} rows={[[<Mono>variante</Mono>, "pagina (padrão, centralizado) · lista (dentro de um card, como uma linha)"], [<Mono>moldura</Mono>, "Só neste DS: nenhuma (padrão) · tracejado (no lugar de uma lista) · card (sozinho na página)"], [<Mono>ilustracao · icone · tom</Mono>, "imagem do mascote, ou ícone informativo (colorido na base cinza); tom=\"desabilitado\" quando a área está indisponível"], [<Mono>tamanho</Mono>, "md (padrão) · sm (colunas estreitas)"], [<Mono>acoes</Mono>, "botões ou links (um principal no máximo)"], [<Mono>descricao · nivel</Mono>, "a frase de apoio; o nível do título (padrão h2)"]]} />
         <DoDont dos={["Diga o próximo passo.", "Uma ação principal só."]} donts={["\"Ops!\" ou culpa em quem usa.", "Inventar números ou motivos."]} />
       </section>
 
