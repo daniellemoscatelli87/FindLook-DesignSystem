@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
 import { Separator } from "./separator";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "./dropdown-menu";
 import { Dica, SetaDoBalao } from "./tooltip";
 
 /**
@@ -25,9 +26,24 @@ import { Dica, SetaDoBalao } from "./tooltip";
  * - A contagem é anunciada aos leitores de tela (aria-live) e o balão é uma região com nome. Entra com um esmaecimento
  *   curto (tokens de movimento); com "menos movimento", aparece sem animação.
  * - `children`: um link a mais depois da contagem (por exemplo, "Selecionar os 48 registros").
+ * - Ação com opções (`opcoes`): quando a ação precisa de uma escolha (por exemplo, "Mudar etapa" para A contatar,
+ *   Contato ou Visita), o link ganha a seta para baixo e abre o menu do DS com as opções; escolher uma aplica a ação a
+ *   todos os itens selecionados (`onEscolher`). A opção que todos já têm pode vir marcada como `atual`.
  */
 
-export type AcaoDoBalao = { rotulo: string; icone?: React.ReactNode; onClick?: () => void; destrutiva?: boolean; desabilitada?: boolean };
+export type OpcaoDaAcaoDoBalao = { valor: string; rotulo: string; icone?: React.ReactNode; atual?: boolean };
+export type AcaoDoBalao = {
+  rotulo: string;
+  icone?: React.ReactNode;
+  onClick?: () => void;
+  destrutiva?: boolean;
+  desabilitada?: boolean;
+  /** Opções da ação (abre um menu): por exemplo, as etapas de "Mudar etapa". */
+  opcoes?: OpcaoDaAcaoDoBalao[];
+  /** Com `opcoes`: o título do menu (padrão: o rótulo da ação). */
+  tituloDasOpcoes?: string;
+  onEscolher?: (valor: string) => void;
+};
 
 export type BalaoDeAcoesEmLoteProps = {
   selecionados: number;
@@ -84,6 +100,32 @@ function BalaoDeAcoesEmLote({
         {acoes.map((a, i) => (
           <React.Fragment key={a.rotulo}>
             {i > 0 && <Separator orientation="vertical" className="hidden h-6 sm:block data-[orientation=vertical]:h-6" />}
+            {a.opcoes?.length ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    disabled={a.desabilitada}
+                    className="px-2 font-semibold text-foreground underline decoration-1 underline-offset-[3px] hover:text-foreground hover:decoration-2 [&[data-state=open]>svg:last-child]:rotate-180"
+                  >
+                    {a.icone}
+                    {a.rotulo}
+                    <ChevronDown aria-hidden className="transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="min-w-52">
+                  <DropdownMenuLabel className="text-label text-muted-foreground">{a.tituloDasOpcoes ?? a.rotulo}</DropdownMenuLabel>
+                  {a.opcoes.map((o) => (
+                    <DropdownMenuItem key={o.valor} onSelect={() => a.onEscolher?.(o.valor)} aria-current={o.atual ? "true" : undefined} className="toque:min-h-11">
+                      {o.icone}
+                      {o.rotulo}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
             <Button
               type="button"
               variant="link"
@@ -95,6 +137,7 @@ function BalaoDeAcoesEmLote({
               {a.icone}
               {a.rotulo}
             </Button>
+            )}
           </React.Fragment>
         ))}
       </div>

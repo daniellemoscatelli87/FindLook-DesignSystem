@@ -115,6 +115,11 @@ export type TabelaAdaptavelProps<T> = {
   onExpandidasChange?: (s: Set<string>) => void;
   /** "confortavel" (padrão) ou "compacta". */
   densidade?: "confortavel" | "compacta";
+  /**
+   * Aparência limpa, na lista do celular: quantas informações cada registro mostra (a principal conta; padrão 3). As
+   * outras ficam só em "Ver detalhes", pela ordem de `prioridade`.
+   */
+  camposNoCelular?: number;
   /** Toda célula numa linha só, com reticências e dica (menos as colunas com truncar: false). */
   umaLinha?: boolean;
   /** A linha inteira se toca: abre a página do item ou abre os detalhes (escolha um dos dois). */
@@ -254,6 +259,7 @@ export function TabelaAdaptavel<T>({
   expandidas,
   onExpandidasChange,
   densidade = "confortavel",
+  camposNoCelular = 3,
   umaLinha = false,
   onLinhaClick,
   linhaDeTotal,
@@ -298,29 +304,139 @@ export function TabelaAdaptavel<T>({
   const selecionavel = Boolean(selecionadas && onSelecionadasChange);
   const lista = largura !== null && largura < larguraDaLista;
 
+  // A largura de cada título de coluna (medida nos títulos escondidos, com o mesmo texto): o título nunca quebra de
+  // linha, então a coluna nunca fica mais estreita que ele.
+  const titulosRef = React.useRef<HTMLDivElement>(null);
+  const [titulos, setTitulos] = React.useState<Map<string, number> | null>(null);
+  useLayoutSeguro(() => {
+    const el = titulosRef.current;
+    if (!el) return;
+    const m = new Map<string, number>();
+    el.querySelectorAll<HTMLElement>("[data-titulo]").forEach((t) => m.set(t.dataset.titulo!, Math.ceil(t.getBoundingClientRect().width)));
+    setTitulos((a) => (a && a.size === m.size && [...m].every(([k, v]) => a.get(k) === v) ? a : m));
+  }, [colunas, largura]);
+  // Respiro da célula (16 px de cada lado) e a seta de ordenar (20 px) somados ao título.
+  const minimaDoTitulo = (c: ColunaDaTabela<T>) => (titulos?.get(c.id) ?? 0) + 32 + (c.ordenavel ? 20 : 0);
+  const minima = (c: ColunaDaTabela<T>) => Math.max(c.largura ?? 140, limpa ? minimaDoTitulo(c) : 0);
+
   // Colunas que cabem, por importância; mantém a ordem original na tela.
   const visiveis = React.useMemo(() => {
     if (largura === null) return new Set(colunas.map((c) => c.id));
     let livre = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0) - (expandir ? LARGURA_DA_EXPANSAO : 0);
     const cabem = new Set<string>();
-    for (const c of colunas.filter((c) => c.principal)) { cabem.add(c.id); livre -= c.largura ?? 140; }
+    for (const c of colunas.filter((c) => c.principal)) { cabem.add(c.id); livre -= minima(c); }
     const resto = colunas.filter((c) => !c.principal).sort((a, b) => (a.prioridade ?? 99) - (b.prioridade ?? 99));
     for (const c of resto) {
-      if ((c.largura ?? 140) <= livre) { cabem.add(c.id); livre -= c.largura ?? 140; }
+      if (minima(c) <= livre) { cabem.add(c.id); livre -= minima(c); }
     }
     return cabem;
-  }, [largura, colunas, selecionavel, acoes, larguraDasAcoes, expandir]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [largura, colunas, selecionavel, acoes, larguraDasAcoes, expandir, titulos, limpa]);
 
-  const mostradas = colunas.filter((c) => lista || visiveis.has(c.id));
+  // Lista do celular na aparência limpa: só as `camposNoCelular` informações mais importantes (a principal e as de menor
+  // `prioridade`); as outras vão para "Ver detalhes".
+  const noCelular = React.useMemo(() => {
+    if (!limpa) return null;
+    const principais = colunas.filter((c) => c.principal);
+    const resto = colunas.filter((c) => !c.principal).sort((a, b) => (a.prioridade ?? 99) - (b.prioridade ?? 99));
+    return new Set([...principais, ...resto.slice(0, Math.max(0, camposNoCelular - principais.length))].map((c) => c.id));
+  }, [limpa, colunas, camposNoCelular]);
+  const mostradas = colunas.filter((c) => (lista ? !noCelular || noCelular.has(c.id) : visiveis.has(c.id)));
 
-  // `distribuir`: cada coluna começa na largura mínima e recebe uma parte do espaço que sobra, pelo peso, até a
-  // largura máxima; o que ainda sobrar vai para a coluna principal.
+  // `distribuir`: a largura de cada coluna segue o que ela precisa mostrar. A tabela mede o conteúdo de cada coluna (o
+  // maior texto e o título) e:
+  // - se tudo cabe, cada coluna recebe o que precisa e o espaço que sobra é dividido na proporção de cada uma (até a
+  //   `larguraMaxima`), sem uma coluna ficar com o espaço todo;
+  // - se não cabe, as colunas que precisam de pouco ficam com o que precisam e as maiores dividem o resto por igual
+  //   (só elas cortam o texto, com reticências e a dica). Nunca uma coluna com espaço em branco sobrando enquanto outra
+  //   corta o texto.
+  // Antes da primeira medida, cada coluna começa na largura mínima e o que sobra é dividido pelo peso.
+  const tabelaRef = React.useRef<HTMLTableElement>(null);
+  const [naturais, setNaturais] = React.useState<Map<string, number> | null>(null);
+  const idsMostradas = mostradas.map((c) => c.id).join("|");
+  useLayoutSeguro(() => {
+    const tabela = tabelaRef.current;
+    const raiz = ref.current;
+    if (!distribuir || lista || !tabela || !raiz) return;
+    const desloc = (selecionavel ? 1 : 0) + (expandir ? 1 : 0);
+    const medidor = document.createElement("div");
+    medidor.setAttribute("aria-hidden", "true");
+    medidor.style.cssText = "position:absolute;left:-100000px;top:0;visibility:hidden;width:max-content;pointer-events:none";
+    raiz.appendChild(medidor);
+    const m = new Map<string, number>();
+    mostradas.forEach((c, i) => {
+      const n = i + desloc + 1;
+      const celulas = tabela.querySelectorAll<HTMLElement>(`tbody > tr:not([data-detalhes]):not([data-linha-de-total]):not([data-ultima-linha]) > td:nth-child(${n})`);
+      if (!celulas.length) return;
+      const t = document.createElement("table");
+      t.style.cssText = "width:max-content;table-layout:auto;border-collapse:collapse";
+      const corpo = document.createElement("tbody");
+      celulas.forEach((td) => { const tr = document.createElement("tr"); tr.appendChild(td.cloneNode(true)); corpo.appendChild(tr); });
+      t.appendChild(corpo);
+      medidor.appendChild(t);
+      m.set(c.id, Math.ceil(t.getBoundingClientRect().width) + 2);
+    });
+    medidor.remove();
+    setNaturais((a) => (a && a.size === m.size && [...m].every(([k, v]) => Math.abs((a.get(k) ?? 0) - v) <= 1) ? a : m));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [distribuir, lista, largura, idsMostradas, linhasNaOrdem, selecionavel, expandir]);
+
   const larguras = React.useMemo(() => {
     if (!distribuir || largura === null || lista) return null;
     const cols = colunas.filter((c) => visiveis.has(c.id));
-    const mapa = new Map(cols.map((c) => [c.id, c.largura ?? 140] as [string, number]));
+    const disponivel = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0) - (expandir ? LARGURA_DA_EXPANSAO : 0);
     const peso = (c: ColunaDaTabela<T>) => c.peso ?? (c.principal ? 2 : 1);
-    let sobra = largura - (selecionavel ? LARGURA_DA_SELECAO : 0) - (acoes ? larguraDasAcoes : 0) - (expandir ? LARGURA_DA_EXPANSAO : 0) - [...mapa.values()].reduce((a, b) => a + b, 0);
+    const medidas = naturais && cols.every((c) => naturais.has(c.id)) ? naturais : null;
+    if (medidas) {
+      // O que cada coluna precisa: o conteúdo ou o título, o que for maior.
+      const precisa = new Map(cols.map((c) => [c.id, Math.max(medidas.get(c.id)!, limpa ? minimaDoTitulo(c) : 0)] as [string, number]));
+      const total = [...precisa.values()].reduce((a, b) => a + b, 0);
+      const mapa = new Map<string, number>();
+      if (total <= disponivel) {
+        // Tudo cabe: cada uma com o que precisa; a sobra, na proporção do que cada uma precisa (até a largura máxima).
+        cols.forEach((c) => mapa.set(c.id, precisa.get(c.id)!));
+        let sobra = disponivel - total;
+        let abertas = cols.filter((c) => c.larguraMaxima === undefined || mapa.get(c.id)! < c.larguraMaxima);
+        for (let volta = 0; volta < 6 && sobra > 0.5 && abertas.length; volta++) {
+          const soma = abertas.reduce((a, c) => a + precisa.get(c.id)!, 0);
+          const proximas: ColunaDaTabela<T>[] = [];
+          let usada = 0;
+          for (const c of abertas) {
+            const atual = mapa.get(c.id)!;
+            const nova = Math.min(atual + (sobra * precisa.get(c.id)!) / soma, c.larguraMaxima ?? Infinity);
+            usada += nova - atual;
+            mapa.set(c.id, nova);
+            if (c.larguraMaxima === undefined || nova < c.larguraMaxima) proximas.push(c);
+          }
+          sobra -= usada;
+          abertas = proximas;
+        }
+        const principal = cols.find((c) => c.principal) ?? cols[0];
+        if (sobra > 0.5 && principal) mapa.set(principal.id, mapa.get(principal.id)! + sobra);
+      } else {
+        // Não cabe: começa no mínimo de cada uma (nunca menor que o título) e divide o resto por igual entre as que ainda
+        // precisam; quem precisa de pouco fica com o que precisa.
+        const piso = (c: ColunaDaTabela<T>) => Math.min(precisa.get(c.id)!, Math.max(limpa ? minimaDoTitulo(c) : 0, Math.min(c.largura ?? 140, precisa.get(c.id)!)));
+        cols.forEach((c) => mapa.set(c.id, piso(c)));
+        let resto = disponivel - [...mapa.values()].reduce((a, b) => a + b, 0);
+        let faltando = cols.filter((c) => mapa.get(c.id)! < precisa.get(c.id)!);
+        for (let volta = 0; volta < 12 && resto > 0.5 && faltando.length; volta++) {
+          const parte = resto / faltando.length;
+          const proximas: ColunaDaTabela<T>[] = [];
+          for (const c of faltando) {
+            const atual = mapa.get(c.id)!;
+            const nova = Math.min(atual + parte, precisa.get(c.id)!);
+            resto -= nova - atual;
+            mapa.set(c.id, nova);
+            if (nova < precisa.get(c.id)!) proximas.push(c);
+          }
+          faltando = proximas;
+        }
+      }
+      return mapa;
+    }
+    const mapa = new Map(cols.map((c) => [c.id, minima(c)] as [string, number]));
+    let sobra = disponivel - [...mapa.values()].reduce((a, b) => a + b, 0);
     let abertasAoEspaco = cols.filter((c) => c.larguraMaxima === undefined || mapa.get(c.id)! < c.larguraMaxima);
     for (let volta = 0; volta < 6 && sobra > 0.5 && abertasAoEspaco.length; volta++) {
       const total = abertasAoEspaco.reduce((a, c) => a + peso(c), 0);
@@ -339,9 +455,10 @@ export function TabelaAdaptavel<T>({
     const principal = cols.find((c) => c.principal);
     if (sobra > 0.5 && principal) mapa.set(principal.id, mapa.get(principal.id)! + sobra);
     return mapa;
-  }, [distribuir, largura, lista, colunas, visiveis, selecionavel, acoes, larguraDasAcoes, expandir]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [distribuir, largura, lista, colunas, visiveis, selecionavel, acoes, larguraDasAcoes, expandir, naturais, titulos, limpa]);
   const conteudoDaCelula = (c: ColunaDaTabela<T>, l: T) => ((c.truncar ?? umaLinha) && !lista ? <TextoCortado>{c.celula(l)}</TextoCortado> : c.celula(l));
-  const ocultas = lista ? [] : colunas.filter((c) => !visiveis.has(c.id));
+  const ocultas = lista ? (noCelular ? colunas.filter((c) => !noCelular.has(c.id)) : []) : colunas.filter((c) => !visiveis.has(c.id));
   // Linha que se toca: o clique em botões, links e caixas de dentro da linha continua sendo deles.
   const tocarNaLinha = (l: T) => (e: React.MouseEvent) => {
     if (!onLinhaClick) return;
@@ -360,7 +477,11 @@ export function TabelaAdaptavel<T>({
   };
   const marcarTodas = (v: boolean) => onSelecionadasChange?.(v ? new Set(linhas.map(chave)) : new Set());
   const nome = (l: T) => rotuloDaLinha?.(l) ?? chave(l);
-  const detalhesDe = (l: T) => (expandir ? expandir(l, { ocultas }) : null);
+  // Sem `expandir`, a lista do celular da aparência limpa mostra as informações que ficaram de fora em "Ver detalhes".
+  const detalhesDe = (l: T) =>
+    expandir ? expandir(l, { ocultas })
+    : lista && limpa && ocultas.length ? <DetalhesDaLinha itens={ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(l) }))} />
+    : null;
   const totalDeColunas = mostradas.length + (selecionavel ? 1 : 0) + (acoes ? 1 : 0) + (expandir ? 1 : 0);
 
   const cabecalhoDaColuna = (c: ColunaAdaptavel<T>) => {
@@ -381,7 +502,13 @@ export function TabelaAdaptavel<T>({
   };
 
   return (
-    <div ref={ref} data-slot="tabela-adaptavel" data-modo={lista ? "lista" : "tabela"} className={cn("min-w-0", moldura === "card" && "overflow-hidden rounded-xl border border-border bg-card", className)}>
+    <div ref={ref} data-slot="tabela-adaptavel" data-modo={lista ? "lista" : "tabela"} className={cn("relative min-w-0", moldura === "card" && "overflow-hidden rounded-xl border border-border bg-card", className)}>
+      {limpa && (
+        // Os títulos das colunas, escondidos, só para medir a largura de cada um (o título nunca quebra de linha).
+        <div ref={titulosRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 flex h-0 w-max overflow-hidden">
+          {colunas.map((c) => <span key={c.id} data-titulo={c.id} className="whitespace-nowrap text-label font-semibold uppercase tracking-[0.06em]">{c.titulo}</span>)}
+        </div>
+      )}
       {linhas.length === 0 && vazio ? (
         <div className="p-4">{vazio}</div>
       ) : lista ? (
@@ -499,7 +626,7 @@ export function TabelaAdaptavel<T>({
         </>
       ) : (
         <>
-          <table className="w-full table-fixed border-collapse text-body-sm">
+          <table ref={tabelaRef} className="w-full table-fixed border-collapse text-body-sm">
             <caption className={mostrarLegenda ? "px-4 pb-2 pt-4 text-left text-body-sm font-semibold text-foreground" : "sr-only"}>{legenda}</caption>
             <colgroup>
               {selecionavel && <col style={{ width: LARGURA_DA_SELECAO }} />}
@@ -520,7 +647,7 @@ export function TabelaAdaptavel<T>({
                     key={c.id}
                     scope="col"
                     aria-sort={ordemAtual?.coluna === c.id ? (ordemAtual.direcao === "asc" ? "ascending" : "descending") : undefined}
-                    className={cn("px-4 text-label font-semibold uppercase", limpa ? "py-1.5" : "py-2", " tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
+                    className={cn("px-4 text-label font-semibold uppercase", limpa ? "py-1.5 whitespace-nowrap" : "py-2", " tracking-[0.06em] text-muted-foreground", c.alinhar === "fim" ? "text-right" : c.alinhar === "centro" ? "text-center" : "text-left", c.destaque && "bg-[var(--primary-suave)] text-primary-text")}
                   >
                     {cabecalhoDaColuna(c)}
                   </th>

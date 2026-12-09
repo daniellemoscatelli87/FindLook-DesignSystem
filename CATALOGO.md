@@ -57,7 +57,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `AlertTitle` (props: `className`)
   - `AlertDescription` (props: `className`)
 - **Variantes:** `variant` = `default` · `destructive` · `success` · `info` · `warning` · `error`
-- **Onde ver:** Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Chips e estados › Alerta com tom (`chips-e-estados#alerta-tom`) · e mais 2 seções (ver `catalogo.json`)
+- **Onde ver:** Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Chips e estados › Alerta com tom (`chips-e-estados#alerta-tom`) · e mais 4 seções (ver `catalogo.json`)
 
 ### alert-dialog
 
@@ -139,7 +139,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Badge` (props: `className`, `variant`, `asChild`): forwardRef: funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).
 - **Funções e constantes:** `badgeVariants`
 - **Variantes:** `variant` = `default` · `secondary` · `destructive` · `outline` · `marca` · `neutro` · `sucesso` · `aviso` · `erro` · `info`
-- **Onde ver:** Rótulos › Contadores (Badge) (`badges#badge-contador`) · Rótulos › (`badges#badges`) · Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · e mais 8 seções (ver `catalogo.json`)
+- **Onde ver:** Rótulos › Contadores (Badge) (`badges#badge-contador`) · Rótulos › (`badges#badges`) · Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) · e mais 9 seções (ver `catalogo.json`)
 
 ### balao-de-acoes-em-lote
 
@@ -506,7 +506,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Chip de estado (a etiqueta de estado): o estado de um item (etapa da loja, situação da peça, cadastro) sempre em texto e com um ícone, no tom do estado. Mesma API do ChipDeEstado do design system Dani Moscatelli. Regra: estado nunca só por cor ou forma; o texto é obrigatório. Vai na coluna do fim de uma LinhaDeLista (tags e ações), que no celular desce para uma linha própria embaixo do texto.
 - **Componentes:**
   - `ChipDeEstado` (props: `tom`, `icone`, `tamanho`, `ponto`, `className`, `children`)
-- **Onde ver:** Chips e estados › Chip de estado (`chips-e-estados#chip-de-estado`) · Exibição de dados › Mapa com faixas e números (`data#mapa-com-faixas`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · e mais 11 seções (ver `catalogo.json`)
+- **Onde ver:** Chips e estados › Chip de estado (`chips-e-estados#chip-de-estado`) · Exibição de dados › Mapa com faixas e números (`data#mapa-com-faixas`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · e mais 12 seções (ver `catalogo.json`)
 
 ### chip-filtravel
 
@@ -1717,7 +1717,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`). A tabela das listas do painel (lojas, peças, agendamentos) que nunca rola para o lado.
 - **Componentes:**
   - `TextoCortado` (props: `children`): Texto de uma linha só: o que não cabe termina em reticências. Só quando o texto foi cortado, ele ganha o foco do teclado e a dica do DS com o texto inteiro (mouse, foco e toque).
-  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `umaLinha`, `onLinhaClick`, `linhaDeTotal`, `ultimaLinha`, `aparencia`, `cabecalhoFixo`, `className`)
+  - `TabelaAdaptavel` (props: `colunas`, `linhas`, `chave`, `legenda`, `mostrarLegenda`, `ordemInicial`, `textos`, `rotuloDaLinha`, `selecionadas`, `onSelecionadasChange`, `linhaAtual`, `acoes`, `larguraDasAcoes`, `ordem`, `onOrdenar`, `moldura`, `larguraDaLista`, `vazio`, `distribuir`, `expandir`, `expandidas`, `onExpandidasChange`, `densidade`, `camposNoCelular`, `umaLinha`, `onLinhaClick`, `linhaDeTotal`, `ultimaLinha`, `aparencia`, `cabecalhoFixo`, `className`)
   - `BarraDeFerramentasDaTabela` (props: `busca`, `children`, `filtrosAtivos`, `inicio`, `className`): `inicio` (opcional): o que fica à esquerda (por exemplo, o total "48 registros"); com ele, a busca e os botões ficam juntos à direita. Busca e botões com a mesma altura (40 px; 44 px no toque): use o Button de tamanho padrão.
   - `DetalhesDaLinha` (props: `itens`, `variante`, `className`): DetalhesDaLinha: o conteúdo dos detalhes de uma linha aberta. Mostre só o que ainda não está na linha (as colunas `ocultas` que a tabela passa ao `expandir` e informações a mais).
 - **Onde ver:** Quadro, conversa e tabela › Tabela adaptável (`painel-e-admin#tabela-adaptavel`) · Cards › Card com barra lateral (`cards#card-barra-lateral`) · Exibição de dados › Tabela mestre (`data#tabela-mestre`) · e mais 9 seções (ver `catalogo.json`)
@@ -1727,7 +1727,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/tabela-mestre.tsx](src/app/components/ui/tabela-mestre.tsx)
 - **Quando usar:** Tabela mestre (datagrid): a tabela de onde partem todas as outras, num card só: título, abas com a busca e os filtros dentro, o total antes e depois dos filtros, seleção com ações em lote, editar e excluir pela linha, linhas que abrem, somente leitura com botões no rodapé, por página e paginação. Mesma API nos dois DS (Dani Moscatelli e FindLook); só os tokens mudam. Ela junta as peças que já existem no DS:
 - **Componentes:**
-  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `abrirLinha`, `linhaDeTotal`, `ultimaLinha`, `umaLinha`, `mostrarTotal`, `opcoesDeOrdem`, `balaoDasAcoes`, `distanciaDoTopo`, `alturaMaxima`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
+  - `TabelaMestre` (props: `linhas`, `colunas`, `chave`, `rotuloDaLinha`, `item`, `titulo`, `descricao`, `nivel`, `acaoDoCabecalho`, `legenda`, `abas`, `abaInicial`, `buscarEm`, `textoDaBusca`, `filtros`, `escolherColunas`, `filtrosEm`, `aviso`, `selecionavel`, `acoesEmLote`, `acoesDaLinha`, `edicao`, `exclusao`, `expandir`, `abrirLinha`, `linhaDeTotal`, `ultimaLinha`, `umaLinha`, `linhaAtual`, `camposNoCelular`, `mostrarTotal`, `opcoesDeOrdem`, `balaoDasAcoes`, `distanciaDoTopo`, `alturaMaxima`, `somenteLeitura`, `rodape`, `paginar`, `porPagina`, `opcoesPorPagina`, `carregando`, `vazio`, `densidade`, `larguraDaLista`, `ordemInicial`, `textos`, `className`)
   - `CelulaCopiavel` (props: `valor`, `rotulo`, `copiado`, `className`): CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.
 - **Funções e constantes:** `TEXTOS_DA_TABELA_MESTRE`
 - **Onde ver:** Exibição de dados › Tabela mestre (`data#tabela-mestre`)
@@ -1941,7 +1941,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
-| `BalaoSozinho`<br>O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:353](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L353) | `BalaoDeAcoesEmLote` | 1 |
+| `BalaoSozinho`<br>O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:360](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L360) | `BalaoDeAcoesEmLote` | 1 |
 | `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:65](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L65) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
 | `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:125](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L125) | `AlertaComAcao`, `BotaoDoAlerta`, `GradeDeCards`, `LinkDoAlerta` | 1 |
 | `Alert` | Feedback › Alertas (`feedback#alerts`) | [src/app/components/showcase/FeedbackShowcase.tsx:86](src/app/components/showcase/FeedbackShowcase.tsx#L86) | `Alert`, `AlertDescription`, `AlertTitle` | 1 |

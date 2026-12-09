@@ -26,6 +26,8 @@ import {
   AlertDialogHeader, AlertDialogTitle,
 } from "./alert-dialog";
 import { SidePanel, SidePanelActions, SidePanelBody, SidePanelContent, SidePanelHeader } from "./side-panel";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
+import { Checkbox } from "./checkbox";
 import { EstadoVazio } from "./estado-vazio";
 import { Skeleton } from "./skeleton";
 import { AcoesDoCard } from "./acoes-do-card";
@@ -89,7 +91,13 @@ export type FiltroDaTabelaMestre<T> = {
 export type AcaoEmLoteDaTabela<T> = {
   rotulo: string;
   icone?: React.ReactNode;
-  onAcionar: (linhas: T[]) => void;
+  /** Ação de um toque. Para uma ação que precisa de uma escolha, use `opcoes` e `onEscolher`. */
+  onAcionar?: (linhas: T[]) => void;
+  /** Ação com opções (por exemplo, "Mudar etapa" › A contatar, Contato, Visita): abre um menu no balão. */
+  opcoes?: { valor: string; rotulo: string; icone?: React.ReactNode }[];
+  /** Título do menu das opções (padrão: o rótulo da ação). */
+  tituloDasOpcoes?: string;
+  onEscolher?: (linhas: T[], valor: string) => void;
 };
 
 export type TextosDaTabelaMestre = {
@@ -140,6 +148,10 @@ export type TextosDaTabelaMestre = {
   carregandoMais: string;
   crescente: string;
   decrescente: string;
+  filtrosDescricao: string;
+  fechar: string;
+  verResultados: (n: number, singular: string, plural: string) => string;
+  marcados: (n: number) => string;
 };
 
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -192,6 +204,10 @@ export const TEXTOS_DA_TABELA_MESTRE: TextosDaTabelaMestre = {
   carregandoMais: "carregando mais…",
   crescente: "crescente",
   decrescente: "decrescente",
+  fechar: "Fechar",
+  filtrosDescricao: "Combine quantos quiser. A lista se atualiza na hora.",
+  verResultados: (n, s, p) => `Ver ${fmt(n)} ${n === 1 ? s : p}`,
+  marcados: (n) => `${fmt(n)} ${n === 1 ? "marcado" : "marcados"}`,
 };
 
 export type TabelaMestreProps<T> = {
@@ -223,6 +239,17 @@ export type TabelaMestreProps<T> = {
   buscarEm?: (linha: T) => string;
   textoDaBusca?: string;
   filtros?: FiltroDaTabelaMestre<T>[];
+  /**
+   * Onde os filtros abrem: "menu" (padrão, o menu com caixas, para poucos filtros) ou "painel" (o painel lateral do DS,
+   * com o cabeçalho em degradê, para muitos filtros ou várias dimensões ao mesmo tempo). No painel, cada filtro é uma
+   * sanfona; o título mostra quantas opções estão marcadas; a lista se atualiza na hora.
+   */
+  filtrosEm?: "menu" | "painel";
+  /**
+   * Aviso dentro da tabela, entre as abas e a busca (por exemplo, o que é a aba, uma importação em andamento ou dados
+   * atrasados): use o Alert do DS. Pode depender da aba: (aba) => aviso. Fica com respiro em cima e embaixo.
+   */
+  aviso?: React.ReactNode | ((aba: string) => React.ReactNode);
   /** Mostra o menu Colunas (mostrar ou esconder colunas que não são a principal). */
   escolherColunas?: boolean;
 
@@ -281,6 +308,13 @@ export type TabelaMestreProps<T> = {
   mostrarTotal?: boolean;
   /** Uma linha só em cada célula, com reticências e dica (padrão: sim). Uma coluna pode pedir truncar: false. */
   umaLinha?: boolean;
+  /**
+   * A linha que é "a atual" para quem está olhando (por exemplo, a própria pessoa numa lista de equipe, ou o plano que a
+   * conta usa hoje): fica no rosa do selecionado, sem caixa marcada, e os leitores de tela ouvem "atual". Pela chave.
+   */
+  linhaAtual?: string;
+  /** No celular, quantas informações cada registro mostra (a principal conta; padrão 3); as outras ficam em "Ver detalhes". */
+  camposNoCelular?: number;
 
   /* Modo e rodapé */
   /** Só leitura: sem seleção, sem ações de linha, sem editar e excluir. */
@@ -389,6 +423,8 @@ export function TabelaMestre<T>({
   textoDaBusca,
   filtros,
   escolherColunas = false,
+  filtrosEm = "menu",
+  aviso,
   selecionavel = false,
   acoesEmLote,
   acoesDaLinha,
@@ -399,6 +435,8 @@ export function TabelaMestre<T>({
   linhaDeTotal,
   ultimaLinha,
   umaLinha = true,
+  linhaAtual,
+  camposNoCelular = 3,
   mostrarTotal = true,
   opcoesDeOrdem,
   balaoDasAcoes = "no-topo",
@@ -565,13 +603,23 @@ export function TabelaMestre<T>({
     { id: `${c.id}-desc`, rotulo: `${c.titulo} (${tx.decrescente})`, ordem: { coluna: c.id, direcao: "desc" as const } },
   ]);
   const [folhaDeOrdem, setFolhaDeOrdem] = React.useState(false);
+  const [painelDeFiltros, setPainelDeFiltros] = React.useState(false);
   const ordemAtualId = ordem ? ordens.find((o) => o.ordem.coluna === ordem.coluna && o.ordem.direcao === ordem.direcao)?.id : undefined;
   const ferramentasLigadas = !!(buscarEm || (filtros && filtros.length > 0) || escolherColunas || ordens.length > 0);
   const comAbrir = !!abrirLinha && !expandir;
   const ferramentas = ferramentasLigadas && !carregando && linhas.length > 0;
 
-  const botaoFiltros = filtros && filtros.length > 0 && (
-    <DropdownMenu>
+  const conteudoDoBotaoFiltros = (
+    <>
+      <SlidersHorizontal aria-hidden /> {tx.filtros}
+      {quantosFiltros > 0 && <Badge className="tabular-nums">{quantosFiltros}<span className="sr-only"> {tx.filtrosAtivos}</span></Badge>}
+    </>
+  );
+  const botaoFiltros = filtros && filtros.length > 0 && (filtrosEm === "painel" ? (
+    <Button type="button" variant="link" size="sm" onClick={() => setPainelDeFiltros(true)} aria-haspopup="dialog">
+      {conteudoDoBotaoFiltros}
+    </Button>
+  ) : (    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="link" size="sm">
           <SlidersHorizontal aria-hidden /> {tx.filtros}
@@ -604,8 +652,7 @@ export function TabelaMestre<T>({
         )}
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-
+  ));
   const botaoOrdenar = ordens.length > 0 && (
     <Button type="button" variant="link" size="sm" onClick={() => setFolhaDeOrdem(true)} aria-haspopup="dialog">
       <ArrowUpDown aria-hidden /> {tx.ordenar}
@@ -688,7 +735,14 @@ export function TabelaMestre<T>({
         rotuloLimpar={tx.limparSelecao}
         rotuloDaRegiao={`${tx.acoesEmLote}${titulo ? `: ${titulo}` : ""}`}
         acoes={[
-          ...(acoesEmLote ?? []).map((a) => ({ rotulo: a.rotulo, icone: a.icone ?? null, onClick: () => a.onAcionar(linhasSelecionadas) })),
+          ...(acoesEmLote ?? []).map((a) => ({
+            rotulo: a.rotulo,
+            icone: a.icone ?? null,
+            onClick: a.onAcionar ? () => a.onAcionar?.(linhasSelecionadas) : undefined,
+            opcoes: a.opcoes,
+            tituloDasOpcoes: a.tituloDasOpcoes,
+            onEscolher: a.onEscolher ? (v: string) => a.onEscolher?.(linhasSelecionadas, v) : undefined,
+          })),
           ...(comExclusao ? [{ rotulo: tx.excluir, icone: <Trash2 aria-hidden />, destrutiva: true, onClick: () => pedirExclusao(linhasSelecionadas) }] : []),
         ]}
       >
@@ -744,8 +798,13 @@ export function TabelaMestre<T>({
     mudarEstado({ pagina: Math.min(Math.max(1, p), totalDePaginas) });
   };
 
+  const avisoDaAba = typeof aviso === "function" ? aviso(aba) : aviso;
   const corpo = (
     <>
+      {avisoDaAba && (
+        // O aviso da tabela: com respiro em cima (longe das abas) e embaixo (longe da busca e das linhas).
+        <div data-slot="tabela-mestre-aviso" className={cn(LADOS, "pt-4", !ferramentas && "pb-4")}>{avisoDaAba}</div>
+      )}
       {ferramentas ? (
         <div className={LADOS}>
         <BarraDeFerramentasDaTabela
@@ -852,6 +911,8 @@ export function TabelaMestre<T>({
           onExpandidasChange={setExpandidas}
           onLinhaClick={aoTocar}
           umaLinha={umaLinha}
+          linhaAtual={linhaAtual}
+          camposNoCelular={camposNoCelular}
           linhaDeTotal={linhaDeTotal}
           ultimaLinha={linhaDoMais || ultimaLinha || undefined}
           densidade={densidade}
@@ -991,6 +1052,52 @@ export function TabelaMestre<T>({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Filtros no painel lateral: cada filtro numa sanfona, com quantas opções estão marcadas no título. */}
+      {filtros && filtros.length > 0 && filtrosEm === "painel" && (
+        <SidePanel open={painelDeFiltros} onOpenChange={setPainelDeFiltros}>
+          <SidePanelContent closeLabel={tx.fechar}>
+            <SidePanelHeader title={tx.filtros} description={tx.filtrosDescricao} />
+            <SidePanelBody>
+              <Accordion type="multiple" defaultValue={filtros.filter((f) => (estado.filtros[f.id] ?? []).length > 0).map((f) => f.id).concat(filtros[0] ? [filtros[0].id] : [])} data-slot="tabela-mestre-painel-de-filtros" className="space-y-1">
+                {filtros.map((f) => {
+                  const marcados = (estado.filtros[f.id] ?? []).length;
+                  return (
+                    <AccordionItem key={f.id} value={f.id} className="border-b-0">
+                      <AccordionTrigger className="py-3 hover:no-underline">
+                        <span className="flex items-center gap-2">
+                          {f.rotulo}
+                          {marcados > 0 && <Badge className="tabular-nums" aria-label={tx.marcados(marcados)}>{fmt(marcados)}</Badge>}
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-2">
+                        <ul className="m-0 list-none p-0">
+                          {f.opcoes.map((o) => {
+                            const idDaOpcao = `${idBase}-filtro-${f.id}-${o.valor}`;
+                            const marcado = (estado.filtros[f.id] ?? []).includes(o.valor);
+                            return (
+                              <li key={o.valor}>
+                                <label htmlFor={idDaOpcao} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-body-sm text-foreground transition-colors hover:bg-muted">
+                                  <Checkbox id={idDaOpcao} checked={marcado} onCheckedChange={(v) => mudarFiltro(f.id, o.valor, v === true)} />
+                                  {o.rotulo}
+                                </label>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </AccordionContent>
+                    </AccordionItem>
+                  );
+                })}
+              </Accordion>
+            </SidePanelBody>
+            <SidePanelActions className="flex gap-3">
+              <Button type="button" variant="outline" className="flex-1" disabled={quantosFiltros === 0} onClick={limparFiltros}>{tx.limparFiltros}</Button>
+              <Button type="button" className="flex-1" onClick={() => setPainelDeFiltros(false)}>{tx.verResultados(ordenadas.length, item.singular, item.plural)}</Button>
+            </SidePanelActions>
+          </SidePanelContent>
+        </SidePanel>
+      )}
 
       {/* Editar: painel lateral */}
       {comEdicao && (

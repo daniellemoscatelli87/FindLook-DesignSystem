@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: a largura das colunas segue o conteúdo; 3 informações no celular"),
+    desc: pt("Nenhuma coluna fica com espaço sobrando enquanto outra corta o texto; o título nunca quebra de linha. No celular, cada registro mostra as 3 informações principais; o resto fica em Ver detalhes."),
+    detalhes: pt("Correção da dona do produto (02/12/2026): \"Precisamos ter uma regra para impedir que algumas colunas tenham espaço em branco sobrando enquanto outras estão faltando, tanto no mobile quanto no desktop. E no mobile prevalece a regra de mostrar os 3 principais campos e esconder os demais, que serão exibidos somente no detalhar.\" TabelaAdaptavel (distribuir): mede o conteúdo de cada coluna; se tudo cabe, cada uma recebe o que precisa e a sobra é dividida na proporção; se não cabe, as que precisam de pouco ficam com o que precisam e as maiores dividem o resto. O título da coluna nunca quebra de linha e a coluna nunca fica mais estreita que ele. Na lista do celular da aparência limpa, camposNoCelular (padrão 3) e as outras colunas em Ver detalhes (sem expandir, a tabela mostra sozinha as que ficaram de fora). Respostas: contador das abas no estilo das abas da página, \"sim\"."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Tabela mestre: filtros no painel lateral, ação em lote com opções, aviso e linha atual"),
+    desc: pt("Opções novas: filtrosEm=\"painel\" (painel lateral com uma sanfona por filtro e a quantidade no título), ação em lote com opções, aviso entre as abas e a busca, e linhaAtual."),
+    detalhes: pt("Respostas da dona do produto (02/12/2026), cards tm-extra: (1) \"Verifique o componente original publicado e redesenhe essa modal. Também não use dividers para dividir as seções. Uma das possibilidades é a modal de filtros ter accordions dentro dela [...] E no título dos accordions também mostrar a quantidade de filtros selecionados.\" O painel usa o SidePanel do DS (cabeçalho e barra de ação em degradê), uma sanfona por filtro, sem linhas entre elas, e a quantidade marcada no título. (2) Ação em lote com opções no balão (BalaoDeAcoesEmLote: opcoes e onEscolher; o link ganha a seta e abre o menu do DS). (3) \"Podemos prever um espaço para notificações na tabela com margem superior e inferior\": aviso, com quatro cenários na documentação. (4) Linha atual com um exemplo de equipe (você destacado, etiqueta \"Você\" na mesma linha do nome); o título da coluna nunca quebra de linha. (5) Duas informações numa célula: exemplos com parceiros e ocorrências, cada informação numa coluna ou em Ver detalhes."),
+    page: "data", anchor: "tabela-mestre",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Card com barra lateral: os dois cantos do lado oposto à barra arredondados"),
     desc: pt("O canto de baixo à direita saía reto no computador; agora os dois cantos do lado oposto à barra são arredondados."),
     detalhes: pt("Correção da dona do produto (02/12/2026): \"Os cantos da direita desse modelo de card são arredondados. Apenas os cantos onde tem a barra colorida é que são retos pra encaixar na barra.\" Medido no navegador: no computador, o canto de baixo à direita saía reto (0 px; o de cima à direita, 12 px), porque duas classes disputavam o mesmo canto. Agora: no computador, os dois cantos da direita com 12 px e os da esquerda (a barra) retos; no celular, com a barra no topo, os de cima retos e os de baixo com 12 px."),

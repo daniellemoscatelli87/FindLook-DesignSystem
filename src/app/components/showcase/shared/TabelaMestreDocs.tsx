@@ -1,5 +1,5 @@
 import React from "react";
-import { Trash2 as Trash, CircleCheck, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
+import { Trash2 as Trash, CircleCheck, CircleAlert, CircleX, Info, RefreshCw, CirclePause, Archive, Download, Mail, Printer, Plus, Tag, Check, Minus, MapPin, Phone, CalendarDays, MessageCircle, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "../../../i18n";
 import { SectionBlock, ShowcaseCard } from "./SectionBlock";
@@ -11,6 +11,8 @@ import { BalaoDeAcoesEmLote } from "../../ui/balao-de-acoes-em-lote";
 import { Progress } from "../../ui/progress";
 import { ChipDeEstado } from "../../ui/chip-de-estado";
 import { Button } from "../../ui/button";
+import { Badge } from "../../ui/badge";
+import { Alert, AlertTitle, AlertDescription } from "../../ui/alert";
 import { Switch } from "../../ui/switch";
 import { Label } from "../../ui/label";
 import { SegmentedControl } from "../../ui/segmented-control";
@@ -224,12 +226,13 @@ function useRegistros() {
   });
   const salvar = (r: RegistroDeExemplo) => new Promise<void>((ok) => window.setTimeout(() => { setRegistros((rs) => rs.map((x) => (x.id === r.id ? r : x))); ok(); }, 600));
   const arquivar = (alvo: RegistroDeExemplo[]) => setRegistros((rs) => rs.map((r) => (alvo.some((a) => a.id === r.id) ? { ...r, situacao: "arquivado" } : r)));
-  return { registros, excluir, desfazer, salvar, arquivar };
+  const mudarSituacao = (alvo: RegistroDeExemplo[], s: Situacao) => setRegistros((rs) => rs.map((r) => (alvo.some((a) => a.id === r.id) ? { ...r, situacao: s } : r)));
+  return { registros, excluir, desfazer, salvar, arquivar, mudarSituacao };
 }
 
 type Recursos = {
   titulo: boolean; abas: boolean; busca: boolean; filtros: boolean; colunas: boolean; selecao: boolean;
-  editarExcluir: boolean; somenteLeitura: boolean; porPagina: boolean; paginacao: boolean; compacta: boolean;
+  editarExcluir: boolean; somenteLeitura: boolean; porPagina: boolean; paginacao: boolean; compacta: boolean; filtrosPainel: boolean;
 };
 
 function Interruptor({ id, rotulo, ligado, onChange }: { id: string; rotulo: string; ligado: boolean; onChange: (v: boolean) => void }) {
@@ -255,10 +258,10 @@ const abrirPagina = (t: T) => (x: RegistroDeExemplo) => toast(t(`Aqui abriria a 
 
 function DemoInterativa() {
   const { t } = useI18n();
-  const { registros, excluir, desfazer, salvar, arquivar } = useRegistros();
+  const { registros, excluir, desfazer, salvar, arquivar, mudarSituacao } = useRegistros();
   const [r, setR] = React.useState<Recursos>({
     titulo: true, abas: true, busca: true, filtros: true, colunas: true, selecao: true,
-    editarExcluir: true, somenteLeitura: false, porPagina: true, paginacao: true, compacta: false,
+    editarExcluir: true, somenteLeitura: false, porPagina: true, paginacao: true, compacta: false, filtrosPainel: false,
   });
   const [estado, setEstado] = React.useState("dados");
   const [largura, setLargura] = React.useState("toda");
@@ -269,6 +272,7 @@ function DemoInterativa() {
     ["abas", t("Abas (busca e filtros dentro)", "Abas (busca e filtros dentro)")],
     ["busca", t("Busca", "Busca")],
     ["filtros", t("Filtros", "Filtros")],
+    ["filtrosPainel", t("Filtros no painel lateral", "Filtros no painel lateral")],
     ["colunas", t("Escolher colunas", "Escolher colunas")],
     ["selecao", t("Seleção e ações em lote", "Seleção e ações em lote")],
     ["editarExcluir", t("Editar e excluir na linha", "Editar e excluir na linha")],
@@ -311,11 +315,14 @@ function DemoInterativa() {
           buscarEm={r.busca ? (x) => `${x.nome} ${x.email} ${x.cidade}` : undefined}
           textoDaBusca={t("Nome, e-mail ou cidade", "Nome, e-mail ou cidade")}
           filtros={r.filtros ? filtrosDeExemplo(t) : undefined}
+          filtrosEm={r.filtrosPainel ? "painel" : "menu"}
+          aviso={(aba) => (aba === "arquivado" ? <Alert variant="info"><Info aria-hidden /><AlertTitle>{t("Registros arquivados ficam fora das outras abas", "Registros arquivados ficam fora das outras abas")}</AlertTitle><AlertDescription>{t("Para trazer um de volta, selecione e use Mudar situação.", "Para trazer um de volta, selecione e use Mudar situação.")}</AlertDescription></Alert> : null)}
           escolherColunas={r.colunas}
           selecionavel={r.selecao}
           acoesEmLote={[
             { rotulo: t("Enviar e-mail", "Enviar e-mail"), icone: <Mail aria-hidden />, onAcionar: () => undefined },
             { rotulo: t("Arquivar", "Arquivar"), icone: <Archive aria-hidden />, onAcionar: arquivar },
+            { rotulo: t("Mudar situação", "Mudar situação"), icone: <RefreshCw aria-hidden />, tituloDasOpcoes: t("Mover para", "Mover para"), opcoes: (["ativo", "pausado", "arquivado"] as Situacao[]).map((s) => ({ valor: s, rotulo: rotuloDaSituacao(s, t) })), onEscolher: (alvo, v) => mudarSituacao(alvo, v as Situacao) },
           ]}
           edicao={r.editarExcluir ? {
             descricao: t("As mudanças aparecem na tabela assim que você salva.", "As mudanças aparecem na tabela assim que você salva."),
@@ -648,6 +655,11 @@ function LigarEDesligar() {
           linha(t("Linha de total / botão na última linha", "Linha de total / botão na última linha"), "linhaDeTotal={…} ultimaLinha={…}", t("não passar", "não passar")),
           linha(t("Botões no rodapé", "Botões no rodapé"), "rodape={…}", t("não passar", "não passar")),
           linha(t("Ordenar no celular", "Ordenar no celular"), t("colunas com ordenavel (ou opcoesDeOrdem)", "colunas com ordenavel (ou opcoesDeOrdem)"), t("nenhuma coluna com ordenavel", "nenhuma coluna com ordenavel")),
+          linha(t("Filtros no painel lateral", "Filtros no painel lateral"), 'filtrosEm="painel"', t("não passar (menu)", "não passar (menu)")),
+          linha(t("Aviso dentro da tabela", "Aviso dentro da tabela"), "aviso={…} | aviso={(aba) => …}", t("não passar", "não passar")),
+          linha(t("Ação em lote com opções", "Ação em lote com opções"), "acoesEmLote={[{ opcoes, onEscolher }]}", t("onAcionar (um toque)", "onAcionar (um toque)")),
+          linha(t("Linha atual", "Linha atual"), "linhaAtual={chave}", t("não passar", "não passar")),
+          linha(t("Informações no celular", "Informações no celular"), t("3 por padrão", "3 por padrão"), "camposNoCelular={2}"),
         ]}
       />
       <div className="grid gap-4 lg:grid-cols-3">
@@ -683,6 +695,8 @@ function Responsividade() {
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]" data-responsividade>
       <ul className="m-0 list-none space-y-2 p-0 text-body-sm text-muted-foreground">
         <li>• {t("No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.", "No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.")}</li>
+        <li>• {t("No celular, cada registro mostra as 3 informações principais (o nome e as 2 colunas mais importantes); as outras aparecem só em Ver detalhes.", "No celular, cada registro mostra as 3 informações principais (o nome e as 2 colunas mais importantes); as outras aparecem só em Ver detalhes.")}</li>
+        <li>• {t("A largura das colunas segue o conteúdo, no computador e no celular: nenhuma coluna fica com espaço em branco sobrando enquanto outra corta o texto. O título da coluna nunca quebra de linha.", "A largura das colunas segue o conteúdo, no computador e no celular: nenhuma coluna fica com espaço em branco sobrando enquanto outra corta o texto. O título da coluna nunca quebra de linha.")}</li>
         <li>• {t("Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.", "Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.")}</li>
         <li>• {t("No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.", "No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.")}</li>
         <li>• {t("As abas deslizam para o lado como um carrossel quando não cabem: nunca quebram de linha, o canto esmaecido mostra que há mais e a aba escolhida fica sempre à vista.", "As abas deslizam para o lado como um carrossel quando não cabem: nunca quebram de linha, o canto esmaecido mostra que há mais e a aba escolhida fica sempre à vista.")}</li>
@@ -729,50 +743,134 @@ function Rotulo({ children }: { children: React.ReactNode }) {
   return <p className="m-0 mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{children}</p>;
 }
 
-function CenariosEmEstudo() {
+/** Avisos dentro da tabela: entre as abas e a busca, com respiro em cima e embaixo. Quatro cenários comuns. */
+function AvisosNaTabela() {
   const { t } = useI18n();
   const dados = React.useMemo(() => registrosDeExemplo(), []);
-  const cols = colunasDeExemplo(t);
-  const so = (...ids: string[]) => cols.filter((c) => ids.includes(c.id));
-  const comuns = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("registro", "registro"), plural: t("registros", "registros") }, textos: textosDaDemo(t), nivel: 4 as const };
+  const cols = colunasDeExemplo(t).filter((c) => ["nome", "situacao", "valor"].includes(c.id));
+  const base = { chave: (x: RegistroDeExemplo) => x.id, rotuloDaLinha: (x: RegistroDeExemplo) => x.nome, item: { singular: t("registro", "registro"), plural: t("registros", "registros") }, textos: textosDaDemo(t), nivel: 4 as const, linhas: dados, colunas: cols, paginar: false as const, porPagina: 3, buscarEm: (x: RegistroDeExemplo) => x.nome, textoDaBusca: t("Nome", "Nome") };
+  const cenarios: { id: string; rotulo: string; titulo: string; aviso: React.ReactNode }[] = [
+    { id: "explica", rotulo: t("Explica a aba", "Explica a aba"), titulo: t("Registros arquivados", "Registros arquivados"), aviso: (
+      <Alert variant="info"><Info aria-hidden /><AlertTitle>{t("Registros arquivados ficam fora das outras abas", "Registros arquivados ficam fora das outras abas")}</AlertTitle><AlertDescription>{t("Para trazer um de volta, abra o menu dele e escolha Restaurar.", "Para trazer um de volta, abra o menu dele e escolha Restaurar.")}</AlertDescription></Alert>
+    ) },
+    { id: "andamento", rotulo: t("Algo em andamento", "Algo em andamento"), titulo: t("Registros importados", "Registros importados"), aviso: (
+      <Alert variant="warning"><CircleAlert aria-hidden /><AlertTitle>{t("Importação em andamento: 120 de 480 registros", "Importação em andamento: 120 de 480 registros")}</AlertTitle><AlertDescription>{t("A lista se completa sozinha; você pode continuar trabalhando.", "A lista se completa sozinha; você pode continuar trabalhando.")}</AlertDescription></Alert>
+    ) },
+    { id: "feito", rotulo: t("Algo concluído", "Algo concluído"), titulo: t("Planilha de novembro", "Planilha de novembro"), aviso: (
+      <Alert variant="success"><CircleCheck aria-hidden /><AlertTitle>{t("Planilha importada: 48 registros novos", "Planilha importada: 48 registros novos")}</AlertTitle><AlertDescription>{t("Eles ficam marcados como Novo por 7 dias.", "Eles ficam marcados como Novo por 7 dias.")}</AlertDescription></Alert>
+    ) },
+    { id: "erro", rotulo: t("Algo deu errado", "Algo deu errado"), titulo: t("Registros de hoje", "Registros de hoje"), aviso: (
+      <Alert variant="error"><CircleX aria-hidden /><AlertTitle>{t("Não deu para atualizar a lista", "Não deu para atualizar a lista")}</AlertTitle><AlertDescription>{t("Confira sua conexão; os registros mostrados são das 10h42.", "Confira sua conexão; os registros mostrados são das 10h42.")}</AlertDescription></Alert>
+    ) },
+  ];
   return (
-    <div className="space-y-12" data-cenarios-em-estudo>
-      <div className="space-y-4">
-        <SubTitle>{t("No celular: hoje e a sugestão", "No celular: hoje e a sugestão")}</SubTitle>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-hoje">
-            <Rotulo>{t("Hoje: cada registro mostra todas as informações; não dá para ordenar", "Hoje: cada registro mostra todas as informações; não dá para ordenar")}</Rotulo>
-            <TabelaMestre<RegistroDeExemplo> {...comuns} linhas={dados} colunas={cols.map((c) => ({ ...c, ordenavel: false }))} titulo={t("Registros hoje", "Registros hoje")} selecionavel paginar={false} porPagina={3} rodape={<LinkVerTudo onClick={() => undefined}>{t("Ver todos", "Ver todos")}</LinkVerTudo>} />
-          </div>
-          <div className="mx-auto w-full max-w-[390px]" data-estudo="celular-sugestao">
-            <Rotulo>{t("Sugestão: 3 informações principais, o resto em Ver detalhes, e o botão Ordenar", "Sugestão: 3 informações principais, o resto em Ver detalhes, e o botão Ordenar")}</Rotulo>
-            <TabelaMestre<RegistroDeExemplo>
-              {...comuns}
-              linhas={dados}
-              colunas={so("nome", "situacao", "valor")}
-              titulo={t("Registros com a sugestão", "Registros com a sugestão")}
-              opcoesDeOrdem={ordensDeExemplo(t).filter((o) => o.ordem.coluna !== "cadastro")}
-              ordemInicial={{ coluna: "nome", direcao: "asc" }}
-              selecionavel
-              paginar={false}
-              porPagina={3}
-              expandir={(x) => (
-                <DetalhesDaLinha
-                  variante="blocos"
-                  itens={[
-                    { rotulo: t("E-mail", "E-mail"), valor: <CelulaCopiavel valor={x.email} rotulo={t("Copiar e-mail", "Copiar e-mail")} copiado={t("E-mail copiado", "E-mail copiado")} />, icone: <Mail /> },
-                    { rotulo: t("Cidade", "Cidade"), valor: x.cidade, icone: <MapPin /> },
-                    { rotulo: t("Categoria", "Categoria"), valor: <span className="ds-etiqueta-tema">{x.categoria}</span>, icone: <Tag /> },
-                    { rotulo: t("Cadastro", "Cadastro"), valor: <span className="tabular-nums">{data(x.cadastro)}</span>, icone: <CalendarDays /> },
-                  ]}
-                />
-              )}
-              rodape={<LinkVerTudo onClick={() => undefined}>{t("Ver todos", "Ver todos")}</LinkVerTudo>}
-            />
-          </div>
+    <div className="grid gap-8" data-avisos-na-tabela>
+      {cenarios.map((c) => (
+        <div key={c.id} className="min-w-0" data-aviso={c.id}>
+          <Rotulo>{c.rotulo}</Rotulo>
+          <TabelaMestre<RegistroDeExemplo> {...base} titulo={c.titulo} abas={abasDeExemplo(t)} abaInicial={c.id === "explica" ? "arquivado" : undefined} aviso={c.aviso} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type Membro = { id: string; nome: string; papel: string; email: string; acesso: string };
+/** Linha atual: a linha que é "a sua" ou "a de agora" fica destacada, sem caixa marcada. Exemplo: a equipe, com você. */
+function LinhaAtual() {
+  const { t } = useI18n();
+  const voce = "m2";
+  const membros: Membro[] = [
+    { id: "m1", nome: "Ana Ferraz", papel: t("Administradora", "Administradora"), email: "ana.ferraz@exemplo.com", acesso: "02/12/2026" },
+    { id: "m2", nome: "Bruno Gomes", papel: t("Editor", "Editor"), email: "bruno.gomes@exemplo.com", acesso: "02/12/2026" },
+    { id: "m3", nome: "Carla Almeida", papel: t("Leitora", "Leitora"), email: "carla.almeida@exemplo.com", acesso: "28/11/2026" },
+    { id: "m4", nome: "Diego Souza", papel: t("Editor", "Editor"), email: "diego.souza@exemplo.com", acesso: "25/11/2026" },
+  ];
+  const colunas: ColunaDaTabelaMestre<Membro>[] = [
+    { id: "nome", titulo: t("Nome", "Nome"), principal: true, largura: 180, truncar: false, celula: (m) => (
+      // A etiqueta "Você" fica na mesma linha do nome (nunca entre duas informações que andam juntas).
+      <span className="inline-flex min-w-0 max-w-full items-center gap-2"><span className="truncate">{m.nome}</span>{m.id === voce && <Badge variant="secondary" className="shrink-0">{t("Você", "Você")}</Badge>}</span>
+    ) },
+    { id: "papel", titulo: t("Papel", "Papel"), celula: (m) => m.papel, prioridade: 1, largura: 130 },
+    { id: "email", titulo: t("E-mail", "E-mail"), celula: (m) => <span className="text-muted-foreground">{m.email}</span>, prioridade: 2, largura: 180 },
+    { id: "acesso", titulo: t("Último acesso", "Último acesso"), celula: (m) => <span className="tabular-nums text-muted-foreground">{m.acesso}</span>, prioridade: 3, largura: 130 },
+  ];
+  return (
+    <div className="grid items-start gap-8" data-linha-atual>
+      <div className="min-w-0 space-y-3">
+        <p className="max-w-3xl text-body-sm text-muted-foreground">{t(
+          "When one row of the list is \"yours\" or \"the current one\" (you in the team list, the plan the account uses today, this month's invoice), it gets the light pink of the selected row, without a ticked box, and the cell says it in words (\"You\"). It is not a selection: nothing happens when the person taps elsewhere.",
+          "Quando uma linha da lista é \"a sua\" ou \"a de agora\" (você na lista da equipe, o plano que a conta usa hoje, a fatura deste mês), ela fica no rosa claro do selecionado, sem caixa marcada, e a célula diz isso em palavras (\"Você\"). Não é uma seleção: nada muda quando a pessoa toca em outra linha.",
+        )}</p>
+        <TabelaMestre<Membro> chave={(m) => m.id} rotuloDaLinha={(m) => m.nome} item={{ singular: t("pessoa", "pessoa"), plural: t("pessoas", "pessoas"), feminino: true }} textos={textosDaDemo(t)} nivel={4}
+          titulo={t("Equipe do projeto", "Equipe do projeto")} linhas={membros} colunas={colunas} linhaAtual={voce} paginar={false} porPagina={4} />
+      </div>
+      <div className="mx-auto w-full max-w-[390px]">
+        <Rotulo>{t("Celular", "Celular")}</Rotulo>
+        <TabelaMestre<Membro> chave={(m) => m.id} rotuloDaLinha={(m) => m.nome} item={{ singular: t("pessoa", "pessoa"), plural: t("pessoas", "pessoas"), feminino: true }} textos={textosDaDemo(t)} nivel={4}
+          titulo={t("Equipe do projeto no celular", "Equipe do projeto no celular")} linhas={membros} colunas={colunas} linhaAtual={voce} paginar={false} porPagina={4} />
+      </div>
+    </div>
+  );
+}
+
+type Parceiro = { id: string; nome: string; area: string; senioridade: string; experiencia: string; disponibilidade: string };
+type Ocorrencia = { id: string; titulo: string; explicacao: string; criterio: string; resultado: "positivo" | "negativo"; data: string };
+/** Duas informações numa célula: com a tabela mestre, cada informação vira uma coluna ou vai para os detalhes. */
+function DuasInformacoes() {
+  const { t } = useI18n();
+  const parceiros: Parceiro[] = [
+    { id: "p1", nome: "Diego Souza", area: t("Pesquisa", "Pesquisa"), senioridade: t("Sênior", "Sênior"), experiencia: t("6 a 10 anos", "6 a 10 anos"), disponibilidade: t("Imediata, 10 a 20 h/semana", "Imediata, 10 a 20 h/semana") },
+    { id: "p2", nome: "Elisa Prado", area: t("Redação de UX", "Redação de UX"), senioridade: t("Pleno", "Pleno"), experiencia: t("3 a 5 anos", "3 a 5 anos"), disponibilidade: t("Parcial", "Parcial") },
+    { id: "p3", nome: "Fábio Lima", area: t("Design de serviços", "Design de serviços"), senioridade: t("Especialista", "Especialista"), experiencia: t("Mais de 20 anos", "Mais de 20 anos"), disponibilidade: "—" },
+  ];
+  const colsP: ColunaDaTabelaMestre<Parceiro>[] = [
+    { id: "nome", titulo: t("Parceiro", "Parceiro"), principal: true, largura: 150, celula: (x) => x.nome },
+    { id: "area", titulo: t("Área", "Área"), celula: (x) => x.area, prioridade: 1, largura: 130 },
+    { id: "senioridade", titulo: t("Senioridade", "Senioridade"), celula: (x) => x.senioridade, prioridade: 2, largura: 120 },
+    { id: "experiencia", titulo: t("Experiência", "Experiência"), celula: (x) => <span className="text-muted-foreground">{x.experiencia}</span>, prioridade: 3, largura: 130 },
+    { id: "disponibilidade", titulo: t("Disponibilidade", "Disponibilidade"), celula: (x) => x.disponibilidade, prioridade: 4, largura: 150 },
+  ];
+  const ocorrencias: Ocorrencia[] = [
+    { id: "o1", titulo: t("Chamado respondido no prazo", "Chamado respondido no prazo"), explicacao: t("Resposta enviada em 1,5 h.", "Resposta enviada em 1,5 h."), criterio: t("Atendimento", "Atendimento"), resultado: "positivo", data: "30/11/2026" },
+    { id: "o2", titulo: t("Documento devolvido", "Documento devolvido"), explicacao: t("O arquivo estava ilegível; foi pedida uma nova cópia.", "O arquivo estava ilegível; foi pedida uma nova cópia."), criterio: t("Conferência", "Conferência"), resultado: "negativo", data: "30/11/2026" },
+    { id: "o3", titulo: t("Chamado encerrado sem resposta", "Chamado encerrado sem resposta"), explicacao: t("O chamado não foi respondido em 24 horas.", "O chamado não foi respondido em 24 horas."), criterio: t("Atendimento", "Atendimento"), resultado: "negativo", data: "29/11/2026" },
+  ];
+  const colsO: ColunaDaTabelaMestre<Ocorrencia>[] = [
+    { id: "titulo", titulo: t("Ocorrência", "Ocorrência"), principal: true, largura: 200, celula: (x) => x.titulo },
+    { id: "criterio", titulo: t("Critério", "Critério"), celula: (x) => x.criterio, prioridade: 2, largura: 140 },
+    { id: "resultado", titulo: t("Resultado", "Resultado"), celula: (x) => <ChipDeEstado tom={x.resultado === "positivo" ? "sucesso" : "erro"}>{x.resultado === "positivo" ? t("Positivo", "Positivo") : t("Negativo", "Negativo")}</ChipDeEstado>, prioridade: 1, largura: 120 },
+    { id: "data", titulo: t("Data", "Data"), celula: (x) => <span className="tabular-nums text-muted-foreground">{x.data}</span>, prioridade: 3, largura: 110 },
+  ];
+  const comuns = { textos: textosDaDemo(t), nivel: 4 as const, paginar: false as const, porPagina: 3 };
+  return (
+    <div className="space-y-8" data-duas-informacoes>
+      <p className="max-w-3xl text-body-sm text-muted-foreground">{t(
+        "Each cell has one line. When a cell would carry two pieces of information (\"Senior\" and \"6 to 10 years\"; the occurrence and its explanation), each one becomes its own column, or the supporting one goes to Show details. On phones, the 3 main pieces stay in the record and the rest opens in Show details.",
+        "Cada célula tem uma linha só. Quando uma célula levaria duas informações (\"Sênior\" e \"6 a 10 anos\"; a ocorrência e a explicação dela), cada uma vira uma coluna, ou a de apoio vai para Ver detalhes. No celular, as 3 informações principais ficam no registro e o resto abre em Ver detalhes.",
+      )}</p>
+      <div className="grid items-start gap-8">
+        <div className="min-w-0" data-caso="parceiros">
+          <Rotulo>{t("Parceiros: senioridade e experiência em duas colunas", "Parceiros: senioridade e experiência em duas colunas")}</Rotulo>
+          <TabelaMestre<Parceiro> {...comuns} chave={(x) => x.id} rotuloDaLinha={(x) => x.nome} item={{ singular: t("parceiro", "parceiro"), plural: t("parceiros", "parceiros") }} titulo={t("Parceiros", "Parceiros")} linhas={parceiros} colunas={colsP} />
+        </div>
+        <div className="mx-auto w-full max-w-[390px]" data-caso="parceiros-celular">
+          <Rotulo>{t("Celular", "Celular")}</Rotulo>
+          <TabelaMestre<Parceiro> {...comuns} chave={(x) => x.id} rotuloDaLinha={(x) => x.nome} item={{ singular: t("parceiro", "parceiro"), plural: t("parceiros", "parceiros") }} titulo={t("Parceiros no celular", "Parceiros no celular")} linhas={parceiros} colunas={colsP} />
         </div>
       </div>
-
+      <div className="grid items-start gap-8">
+        <div className="min-w-0" data-caso="ocorrencias">
+          <Rotulo>{t("Ocorrências: a explicação em Ver detalhes", "Ocorrências: a explicação em Ver detalhes")}</Rotulo>
+          <TabelaMestre<Ocorrencia> {...comuns} chave={(x) => x.id} rotuloDaLinha={(x) => x.titulo} item={{ singular: t("ocorrência", "ocorrência"), plural: t("ocorrências", "ocorrências"), feminino: true }} titulo={t("Ocorrências", "Ocorrências")} linhas={ocorrencias} colunas={colsO}
+            expandir={(x, { ocultas }) => <DetalhesDaLinha variante="blocos" itens={[{ rotulo: t("O que aconteceu", "O que aconteceu"), valor: x.explicacao }, ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(x) }))]} />} />
+        </div>
+        <div className="mx-auto w-full max-w-[390px]" data-caso="ocorrencias-celular">
+          <Rotulo>{t("Celular", "Celular")}</Rotulo>
+          <TabelaMestre<Ocorrencia> {...comuns} chave={(x) => x.id} rotuloDaLinha={(x) => x.titulo} item={{ singular: t("ocorrência", "ocorrência"), plural: t("ocorrências", "ocorrências"), feminino: true }} titulo={t("Ocorrências no celular", "Ocorrências no celular")} linhas={ocorrencias} colunas={colsO}
+            expandir={(x, { ocultas }) => <DetalhesDaLinha variante="blocos" itens={[{ rotulo: t("O que aconteceu", "O que aconteceu"), valor: x.explicacao }, ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(x) }))]} />} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -853,8 +951,17 @@ export function SecaoTabelaMestre() {
         <ListasLongas />
       </div>
       <div className="space-y-4">
-        <SubTitle>{t("Cenário em estudo (para decisão; não é o padrão)", "Cenário em estudo (para decisão; não é o padrão)")}</SubTitle>
-        <CenariosEmEstudo />
+        <SubTitle>{t("Avisos dentro da tabela", "Avisos dentro da tabela")}</SubTitle>
+        <p className="m-0 max-w-3xl text-body-sm text-muted-foreground">{t("O aviso fica entre as abas e a busca, com respiro em cima e embaixo, para não colar em nenhum dos dois. Use o Alert do DS: um título curto, em negrito, com o que está acontecendo, e a descrição com o que a pessoa pode fazer. Ele pode mudar com a aba.", "O aviso fica entre as abas e a busca, com respiro em cima e embaixo, para não colar em nenhum dos dois. Use o Alert do DS: um título curto, em negrito, com o que está acontecendo, e a descrição com o que a pessoa pode fazer. Ele pode mudar com a aba.")}</p>
+        <AvisosNaTabela />
+      </div>
+      <div className="space-y-4">
+        <SubTitle>{t("Linha atual", "Linha atual")}</SubTitle>
+        <LinhaAtual />
+      </div>
+      <div className="space-y-4">
+        <SubTitle>{t("Duas informações numa célula", "Duas informações numa célula")}</SubTitle>
+        <DuasInformacoes />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Callout title={t("Tocar na linha", "Tocar na linha")}>
