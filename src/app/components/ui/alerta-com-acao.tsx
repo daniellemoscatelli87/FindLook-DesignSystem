@@ -3,10 +3,12 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { AlertCircle, Check, CheckCircle2, Clock, Info, XCircle } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Clock, EllipsisVertical, Info, XCircle } from "lucide-react";
 
 import { cn } from "./utils";
 import { BotaoFecharDoAlerta, CorpoRecolhivel, TituloRecolhivel, baseDoIconeDoAlerta, useDescricaoRecolhivel } from "./alert";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
+import { Dica } from "./tooltip";
 
 /**
  * Alerta com ação
@@ -15,17 +17,23 @@ import { BotaoFecharDoAlerta, CorpoRecolhivel, TituloRecolhivel, baseDoIconeDoAl
  * se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.
  * Regras:
  *  - compacto no computador e no celular: respiro de 12 × 16 px, ícone com base de 40 px à esquerda, título em 14 px
- *    negrito na cor de texto do tom e descrição em 14 px, peso regular, em cinza (--muted-foreground), 4 px abaixo do
- *    título; descrição maior: o título fica alinhado com o topo do ícone;
+ *    negrito e descrição em 14 px, peso regular, 4 px abaixo do título, os dois na cor de texto do tom (com ações, a
+ *    descrição segue a paleta do alerta; sem ações, fica cinza como no Alert); descrição maior: o título fica
+ *    alinhado com o topo do ícone;
+ *  - a descrição pode ter tópicos (<ul>) ou etapas (<ol>), com marcadores na cor do tom e 4 px entre os itens;
+ *  - o alerta tem a altura do próprio conteúdo: numa grade, não estica para ficar da altura do vizinho;
  *  - o texto ocupa toda a largura que sobra ao lado do ícone, e cada linha vai até o fim antes de quebrar; as ações
  *    ficam na coluna do texto, alinhadas com o título (nunca com o ícone), em computador e celular; no celular, o
  *    ícone pode sair (`ocultarIconeNoCelular`);
  *  - as ações ficam sempre embaixo do texto, nunca ao lado; uma só ação principal, cheia no tom (32 px de altura no
  *    computador; 44 px no toque, a regra de toque do DS): o fundo é o mesmo da base do ícone; o link fica na cor de
- *    texto do tom (alerta azul, link azul; alerta vermelho, link vermelho); rótulos de no máximo 2 palavras;
+ *    texto do tom (alerta azul, link azul; alerta vermelho, link vermelho); rótulos de no máximo 2 palavras, numa linha só (o rótulo do botão nunca quebra);
+ *  - uma ação nunca fica embaixo da outra, nem no celular: quando a principal e a secundária não cabem lado a lado,
+ *    a secundária vai para um botão de 3 pontinhos verticais ("Mais ações"), ao lado da principal, que abre o menu
+ *    do DS (DropdownMenu); volta para a linha quando há espaço de novo;
  *  - Fechar ("x") opcional, na cor de texto do tom;
  *  - acordeão: só sem ações (alerta com ação nunca vira acordeão). Sem ações, no celular, uma descrição com mais de
- *    duas linhas fica recolhida e abre pelo título; com o "x", ele fica numa linha própria, acima de tudo.
+ *    duas linhas fica recolhida e abre pelo título; alerta com seta não se fecha (o "x" some enquanto é acordeão).
  *    `recolhivel` força (true) ou desliga (false);
  *  - uma lista de requisitos (o que já foi cumprido e o que falta) é um status, não um alerta: mostre-a fora do alerta;
  *  - role="alert" para aviso e erro; role="status" para info e sucesso.
@@ -44,7 +52,7 @@ const variaveisDoTom = cva("", {
     tom: {
       info: "[--alerta-cor:var(--info)] [--alerta-texto:var(--info-text)] [--alerta-icone:var(--info)] [--alerta-fundo:7%] [--alerta-base:18%]",
       sucesso: "[--alerta-cor:var(--success)] [--alerta-texto:var(--success-text)] [--alerta-icone:var(--success)] [--alerta-fundo:7%] [--alerta-base:18%]",
-      aviso: "[--alerta-cor:var(--warning)] [--alerta-texto:var(--warning-text)] [--alerta-icone:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:14%]",
+      aviso: "[--alerta-cor:var(--warning)] [--alerta-texto:var(--warning-text)] [--alerta-icone:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
       erro: "[--alerta-cor:var(--error)] [--alerta-texto:var(--error-text)] [--alerta-icone:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
     },
   },
@@ -85,6 +93,8 @@ type AlertaComAcaoProps = Omit<React.ComponentProps<"div">, "title"> & {
   itens?: { texto: React.ReactNode; cumprido: boolean }[];
   /** Prefixos lidos pelos leitores de tela antes de cada condição. */
   rotulosDosItens?: { cumprido: string; pendente: string };
+  /** Nome do botão de 3 pontinhos que guarda a ação secundária quando as ações não cabem lado a lado. */
+  rotuloMaisAcoes?: string;
 };
 
 function AlertaComAcao({
@@ -99,6 +109,7 @@ function AlertaComAcao({
   recolhivel,
   itens,
   rotulosDosItens = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " },
+  rotuloMaisAcoes = "Mais ações",
   className,
   children,
   ...props
@@ -114,9 +125,9 @@ function AlertaComAcao({
         className={cn(
           variaveisDoTom({ tom }),
           "[--alerta-tinta:color-mix(in_oklab,var(--alerta-cor)_var(--alerta-fundo),transparent)]",
-          "@container/alerta relative grid grid-cols-[2.5rem_minmax(0,1fr)] content-center items-start gap-x-3 text-wrap rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5",
+          "@container/alerta relative grid h-fit w-full self-start grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3 text-wrap rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5",
           ocultarIconeNoCelular && "max-sm:grid-cols-[minmax(0,1fr)]",
-          onFechar && (estado.ativo ? "pt-11" : "pr-12"),
+          onFechar && !estado.ativo && "pr-12",
           className,
         )}
         {...props}
@@ -130,7 +141,14 @@ function AlertaComAcao({
           </div>
           {children != null && (
             <CorpoRecolhivel data-slot="alerta-com-acao-descricao" estado={estado}>
-              <div className="text-muted-foreground [&_strong]:font-bold [&_strong]:text-current [&>p+p]:mt-1">{children}</div>
+              <div
+                className={cn(
+                  "[&_strong]:font-bold [&_strong]:text-current [&>p+p]:mt-1 [&_ol]:m-0 [&_ol]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current",
+                  acoes != null ? "text-[color:var(--alerta-texto)]" : "text-muted-foreground",
+                )}
+              >
+                {children}
+              </div>
             </CorpoRecolhivel>
           )}
           {/* Condições embaixo do texto, em cartões brancos (cumprida: check verde; pendente: relógio). */}
@@ -159,14 +177,100 @@ function AlertaComAcao({
         </div>
         {/* Ações sempre embaixo do texto, na coluna do texto (alinhadas com o título, nunca com o ícone), lado a lado e
             centralizadas na altura uma da outra; quebram só se não couberem. */}
-        {acoes != null && (
-          <div data-slot="alerta-com-acao-acoes" className={cn("col-start-2 mt-3 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 [&>[data-slot=link-do-alerta]]:px-0", ocultarIconeNoCelular && "max-sm:col-start-1")}>
-            {acoes}
-          </div>
-        )}
-        {onFechar && <BotaoFecharDoAlerta onClick={onFechar} rotulo={rotuloFechar} className={cn(estado.ativo ? "top-2 toque:top-0" : "top-4 toque:top-2.5", !estado.ativo && ocultarIconeNoCelular && "max-sm:!top-0")} />}
+        {acoes != null && <AcoesDoAlerta acoes={acoes} ocultarIconeNoCelular={ocultarIconeNoCelular} rotuloMaisAcoes={rotuloMaisAcoes} />}
+        {/* Alerta com seta (acordeão) não se fecha: o "x" só aparece fora do acordeão. */}
+        {onFechar && !estado.ativo && <BotaoFecharDoAlerta onClick={onFechar} rotulo={rotuloFechar} className={cn("top-4 toque:top-2.5", ocultarIconeNoCelular && "max-sm:!top-0")} />}
       </div>
     </ContextoDoAlerta.Provider>
+  );
+}
+
+/** Separa as ações: a principal (BotaoDoAlerta e o que não for LinkDoAlerta) e as secundárias (LinkDoAlerta). */
+function separarAcoes(acoes: React.ReactNode) {
+  const lista: React.ReactNode[] = [];
+  const abrir = (n: React.ReactNode) =>
+    React.Children.forEach(n, (c) => {
+      if (React.isValidElement(c) && c.type === React.Fragment) abrir((c.props as { children?: React.ReactNode }).children);
+      else if (c != null && c !== false) lista.push(c);
+    });
+  abrir(acoes);
+  const ehLink = (c: React.ReactNode) => React.isValidElement(c) && c.type === LinkDoAlerta;
+  return { principais: lista.filter((c) => !ehLink(c)), secundarias: lista.filter(ehLink) as React.ReactElement<LinkDoAlertaProps>[] };
+}
+
+/** Linha das ações: lado a lado, nunca uma embaixo da outra. Quando não cabem, as secundárias (LinkDoAlerta) vão para
+ *  o botão de 3 pontinhos, que abre o menu do DS; voltam para a linha quando há espaço de novo. A largura de que a linha
+ *  inteira precisa fica guardada, para a decisão não ficar indo e voltando. */
+function AcoesDoAlerta({ acoes, ocultarIconeNoCelular, rotuloMaisAcoes }: { acoes: React.ReactNode; ocultarIconeNoCelular: boolean; rotuloMaisAcoes: string }) {
+  const { principais, secundarias } = separarAcoes(acoes);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const precisa = React.useRef(0);
+  const [recolher, setRecolher] = React.useState(false);
+  const temSecundarias = secundarias.length > 0;
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !temSecundarias) return;
+    const medir = () => {
+      const largura = el.clientWidth;
+      setRecolher((agora) => {
+        if (!agora) {
+          if (el.scrollWidth > largura + 1) { precisa.current = el.scrollWidth; return true; }
+          return false;
+        }
+        return largura < precisa.current;
+      });
+    };
+    medir();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(medir) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, [temSecundarias, recolher]);
+  return (
+    <div
+      ref={ref}
+      data-slot="alerta-com-acao-acoes"
+      data-recolhidas={recolher ? "" : undefined}
+      className={cn("col-start-2 mt-3 flex min-w-0 flex-nowrap items-center gap-x-4 [&>[data-slot=link-do-alerta]]:px-0", temSecundarias && !recolher && "[&>*]:shrink-0", ocultarIconeNoCelular && "max-sm:col-start-1")}
+    >
+      {principais}
+      {!recolher && secundarias}
+      {recolher && (
+        <DropdownMenu>
+          <Dica texto={rotuloMaisAcoes} abrirNoToque={false}>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={rotuloMaisAcoes}
+                data-slot="alerta-mais-acoes"
+                className={cn(
+                  "-ml-2 flex size-8 shrink-0 items-center justify-center rounded-full toque:-mr-3 toque:size-11 text-[color:var(--alerta-texto)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)] data-[state=open]:bg-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)] [&_svg]:size-4",
+                  transicao,
+                  foco,
+                )}
+              >
+                <EllipsisVertical aria-hidden />
+              </button>
+            </DropdownMenuTrigger>
+          </Dica>
+          <DropdownMenuContent align="start" className="min-w-48">
+            {secundarias.map((l, i) => {
+              const { children, onClick, disabled, asChild } = l.props;
+              return (
+                <DropdownMenuItem
+                  key={i}
+                  disabled={disabled}
+                  asChild={asChild}
+                  className="toque:min-h-11"
+                  onSelect={onClick ? () => (onClick as () => void)() : undefined}
+                >
+                  {children}
+                </DropdownMenuItem>
+              );
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </div>
   );
 }
 
@@ -176,7 +280,7 @@ type BotaoDoAlertaProps = React.ComponentProps<"button"> & {
   asChild?: boolean;
 };
 
-/** Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 14%
+/** Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30%
  *  no aviso). 32 px de altura no computador e 44 px no toque. Texto e ícone na cor de texto do estado com 30% de --foreground (um tom mais fundo da mesma cor): só a
  *  cor de texto do estado ficava abaixo de 4,5:1 nesse fundo; assim passa de 4,5:1 nos temas claro e escuro, também
  *  com o mouse em cima, quando o fundo fica um pouco mais forte. */
@@ -191,7 +295,7 @@ function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAle
       className={cn(
         variaveisDoTom({ tom: tomFinal }),
         "[--alerta-botao:color-mix(in_srgb,var(--alerta-cor)_var(--alerta-base),var(--card))] [--alerta-texto-botao:color-mix(in_srgb,var(--alerta-texto)_70%,var(--foreground))]",
-        "inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 rounded-full toque:min-h-11 border-[length:1.5px] border-transparent bg-[color:var(--alerta-botao)] px-3 py-1 text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto-botao)]",
+        "inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 rounded-full toque:min-h-11 border-[length:1.5px] border-transparent bg-[color:var(--alerta-botao)] px-3 py-1 text-left text-body-sm font-semibold leading-snug whitespace-nowrap text-[color:var(--alerta-texto-botao)]",
         "hover:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:border-transparent aria-disabled:bg-disabled aria-disabled:text-disabled-foreground",
         // Ocupado (aria-busy): como o Button carregando, fica na cor do tom, um pouco esmaecido e sem clique.

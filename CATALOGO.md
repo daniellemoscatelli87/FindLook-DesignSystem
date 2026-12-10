@@ -87,8 +87,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/alerta-com-acao.tsx](src/app/components/ui/alerta-com-acao.tsx)
 - **Quando usar:** Alerta com ação: O mesmo desenho do Alert (ui/alert), com ações embaixo do texto: uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.
 - **Componentes:**
-  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `className`, `children`)
-  - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 14% no aviso). 32 px de altura no computador e 44 px no toque.
+  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `rotuloMaisAcoes`, `className`, `children`)
+  - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.
   - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.
 - **Funções e constantes:** `variaveisDoAlerta`
 - **Variantes:** `tom` = `info` · `sucesso` · `aviso` · `erro`
@@ -1121,7 +1121,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/mapa-lojas.tsx](src/app/components/ui/mapa-lojas.tsx)
 - **Quando usar:** Mapa de lojas: o bloco "Lojas e brechós no mapa", com o mapa, a lista "Lojas no mapa" e o convite "Sua loja não está no mapa?".
 - **Componentes:**
-  - `MapaDeLojas` (props: `mapa`, `lojas`, `selecionada`, `onSelecionar`, `rotuloLista`, `aviso`, `convite`, `className`)
+  - `MapaDeLojas` (props: `mapa`, `lojas`, `selecionada`, `onSelecionar`, `rotuloLista`, `aviso`, `rotuloDoAviso`, `convite`, `className`)
   - `MapaIlustrativo` (props: `pinos`, `selecionada`, `onSelecionar`, `rotulo`, `selo`, `detalhe`, `onFecharDetalhe`, `className`)
   - `ConviteAoMapa` (props: `titulo`, `texto`, `link`, `className`)
 - **Onde ver:** Padrões do produto › Card de loja e mapa (`produto#produto-loja-mapa`)
@@ -1223,9 +1223,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### nota
 
 - **Arquivo:** [src/app/components/ui/nota.tsx](src/app/components/ui/nota.tsx)
-- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação ("Exemplo fictício: ...", "A disponibilidade deve ser confirmada..."), um "Para quem: ..." num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não se parece com eles: - sem caixa: sem fundo, sem borda e sem cantos;
+- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem: ..." num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado nem a base colorida do ícone dos alertas. - Sempre três partes: ícone, termo em destaque e descrição.
 - **Componentes:**
-  - `Nota` (props: `tipo`, `rotulo`, `icone`, `className`, `children`)
+  - `Nota` (props: `tipo`, `rotulo`, `icone`, `aparencia`, `className`, `children`)
 - **Onde ver:** Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Rótulos (`badges`, fora das seções)
 
 ### numero-animado
@@ -1902,7 +1902,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `AberturaDeDesempenho`<br>Abertura de uma página de desempenho: página de exemplo inteira, com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto. | Padrões do produto › Abertura de página de desempenho (`produto#produto-abertura-desempenho`) | [src/app/components/showcase/AberturaDeDesempenho.tsx:39](src/app/components/showcase/AberturaDeDesempenho.tsx#L39) | `BadgeDeFaixa`, `Button`, `CabecalhoComIlustracao`, `CardComCabecalho`, `CardDeInformacao`, `CardDeNota`, `FaixaDeBeneficios`, `IconeEstrela` +4 | 6 |
 | `CadastroEmEtapasDemo`<br>Demonstração | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:179](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L179) | `Alert`, `AlertDescription`, `AlertTitle`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `CardDePreco`, `CartaoDeEscolha` +17 | 2 |
 | `CombinacoesDoCadastro` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:750](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L750) | `GradeDeCards` | 4 |
-| `VitrineDeExemplo` | Padrões do produto › Vitrine da loja (`produto#produto-vitrine`) | [src/app/components/showcase/ProdutoShowcase.tsx:434](src/app/components/showcase/ProdutoShowcase.tsx#L434) | `BarraDeSelecao`, `CabecalhoDaVitrine`, `ProductCard` | 3 |
+| `VitrineDeExemplo` | Padrões do produto › Vitrine da loja (`produto#produto-vitrine`) | [src/app/components/showcase/ProdutoShowcase.tsx:435](src/app/components/showcase/ProdutoShowcase.tsx#L435) | `BarraDeSelecao`, `CabecalhoDaVitrine`, `ProductCard` | 3 |
 | `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/BackgroundsShowcase.tsx:498](src/app/components/showcase/BackgroundsShowcase.tsx#L498) | `SegmentedControl` | 4 |
 | `EscolhaEmLista`<br>Escolha com mais de 3 opções nas demonstrações: rótulo em cima e a lista de seleção do DS (Select). | Cards › Testar o vidro (`cards#card-glass-teste`) | [src/app/components/showcase/CardShowcase.tsx:52](src/app/components/showcase/CardShowcase.tsx#L52) | `Select`, `SelectContent`, `SelectItem`, `SelectTrigger`, `SelectValue` | 1 |
 | `CenaDoVidro`<br>Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene). | Cards › Vidro: acabamentos (`cards#card-glass`) (+3) | [src/app/components/showcase/CardShowcase.tsx:139](src/app/components/showcase/CardShowcase.tsx#L139) | `DoodleTexture`, `GlassScene` | 2 |
@@ -1928,7 +1928,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
 | `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:67](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L67) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
-| `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:127](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L127) | `AlertaComAcao`, `BotaoDoAlerta`, `CardComCabecalho`, `GradeDeCards`, `LinkDoAlerta`, `ListaDeRequisitos` | 1 |
+| `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:126](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L126) | `AlertaComAcao`, `BotaoDoAlerta`, `CardComCabecalho`, `GradeDeCards`, `LinkDoAlerta`, `ListaDeRequisitos` | 1 |
 | `DemoAbasComContador` | Feedback › Abas com contador (`feedback#abas-contador`) | [src/app/components/showcase/FeedbackShowcase.tsx:136](src/app/components/showcase/FeedbackShowcase.tsx#L136) | `AbasComContador` | 1 |
 | `DemoBannerPromocional`<br>Banner promocional | Feedback › Banner promocional (`feedback#banner-promocional`) | [src/app/components/showcase/FeedbackShowcase.tsx:153](src/app/components/showcase/FeedbackShowcase.tsx#L153) | `BannerPromocional`, `IconeModa` | 2 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |
@@ -2050,7 +2050,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Movimento › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1323](src/app/components/showcase/MotionShowcase.tsx#L1323) |  | 7 |
 | Movimento › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1669](src/app/components/showcase/MotionShowcase.tsx#L1669) |  | 6 |
 | Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:157](src/app/components/showcase/CatalogoShowcase.tsx#L157) | `Input` | 5 |
-| Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:343](src/app/components/showcase/ProdutoShowcase.tsx#L343) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
+| Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) | [src/app/components/showcase/ProdutoShowcase.tsx:344](src/app/components/showcase/ProdutoShowcase.tsx#L344) | `BadgeDeFaixa`, `CardIndicador`, `FormularioDeRelato`, `MarcaFind`, `ProgressoDeRequisitos`, `SeloDeReconhecimento`, `Termometro` | 4 |
 | Botões › Botão suave (`buttons#botao-suave`) | [src/app/components/showcase/FormShowcase.tsx:170](src/app/components/showcase/FormShowcase.tsx#L170) | `Button`, `Campo` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670) | `Card`, `DivisorSuave`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:1030](src/app/components/showcase/CardShowcase.tsx#L1030) | `BrilhoDeSelecionado`, `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards` +3 | 3 |

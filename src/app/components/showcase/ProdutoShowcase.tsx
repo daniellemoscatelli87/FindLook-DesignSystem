@@ -160,7 +160,8 @@ export function ProdutoShowcase() {
           )}
         />
         <MapaDeLojas
-          aviso={t("Fictitious example: illustrative stores and positions.", "Exemplo fictício: lojas e posições ilustrativas.")}
+          rotuloDoAviso={t("Fictitious example:", "Exemplo fictício:")}
+          aviso={t("illustrative stores and positions.", "lojas e posições ilustrativas.")}
           lojas={PINOS}
           selecionada={lojaSelecionada}
           onSelecionar={setLojaSelecionada}

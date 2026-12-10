@@ -79,7 +79,6 @@ function DemoInfoFechavel() {
           tom="info"
           titulo="Nova versão do catálogo"
           onFechar={() => setAberto(false)}
-          className="h-full"
           acoes={<>
             <BotaoDoAlerta>Ver novidades</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setAberto(false)}>Agora não</LinkDoAlerta>
@@ -170,6 +169,26 @@ export function AlertaComAcaoDoc() {
           </AlertaComAcao>
           <AlertaComAcao tom="erro" titulo="Sua loja está pausada" acoes={<><BotaoDoAlerta>Reativar loja</BotaoDoAlerta><LinkDoAlerta>Ver peças</LinkDoAlerta></>}>
             Suas peças não aparecem para quem procura na plataforma. Confirme para elas voltarem a aparecer.
+          </AlertaComAcao>
+        </div>
+      </div>
+
+      <div>
+        <Rotulo>Com tópicos e etapas (textos de exemplo)</Rotulo>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <AlertaComAcao tom="aviso" titulo="Faltam dados da loja" acoes={<><BotaoDoAlerta>Completar perfil</BotaoDoAlerta><LinkDoAlerta>Depois</LinkDoAlerta></>}>
+            <p>Para a loja aparecer nas buscas, preencha:</p>
+            <ul>
+              <li>Horário de funcionamento</li>
+              <li>Foto da fachada</li>
+            </ul>
+          </AlertaComAcao>
+          <AlertaComAcao tom="info" titulo="Como publicar uma peça" acoes={<BotaoDoAlerta>Publicar peça</BotaoDoAlerta>}>
+            <ol>
+              <li>Tire a foto da peça.</li>
+              <li>Preencha o tamanho e o preço.</li>
+              <li>Toque em Publicar.</li>
+            </ol>
           </AlertaComAcao>
         </div>
       </div>

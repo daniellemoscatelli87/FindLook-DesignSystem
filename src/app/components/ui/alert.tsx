@@ -12,8 +12,8 @@ import { cn } from "./utils";
  * Um tamanho só, compacto no computador e no celular, para o alerta nunca ocupar espaço demais na tela.
  *  - Fundo e borda na cor do cenário (informação, sucesso, aviso, erro ou neutro): fundo do card com a cor do estado a 7%
  *    (9% no aviso) e borda a 22%. Respiro de 12 × 16 px e cantos de 16 px.
- *  - Ícone sempre presente, à esquerda: base de 40 px (cantos --radius-md) na cor do estado a 18% (14% no aviso, a
- *    mesma força do âmbar das etapas) e ícone de 20 px na cor de ícone do estado. Sem ícone filho, o alerta põe o ícone do estado. No celular, o ícone
+ *  - Ícone sempre presente, à esquerda: base de 40 px (cantos --radius-md) na cor do estado a 18% (30% no aviso: o
+ *    âmbar claro some no fundo amarelo com menos que isso) e ícone de 20 px na cor de ícone do estado. Sem ícone filho, o alerta põe o ícone do estado. No celular, o ícone
  *    pode sair para o alerta ficar menor (`ocultarIconeNoCelular`).
  *  - Título em 14 px, negrito, na cor de texto do estado; descrição em 14 px, peso regular, em cinza (--muted-foreground).
  *    Linhas de 20 px e 4 px entre o título e a descrição. Descrição maior: o título fica alinhado com o topo do ícone.
@@ -21,14 +21,15 @@ import { cn } from "./utils";
  *    Texto de apoio sem título (uma dica, uma observação) não é alerta: use a Nota (ui/nota).
  *  - O texto ocupa toda a largura que sobra no card, ao lado do ícone, e cada linha vai até o fim antes de quebrar:
  *    nada de linha de cima curta com espaço sobrando à direita.
- *  - Alerta mais alto que o texto (cards lado a lado com a mesma altura): o conteúdo fica no meio da altura, para não
- *    sobrar espaço só embaixo.
+ *  - O alerta tem sempre a altura do próprio conteúdo, com o mesmo respiro em cima e embaixo: numa grade, ele não
+ *    estica para ficar da altura do vizinho.
  *  - Fechar ("x") opcional (`onFechar`): botão de 32 px na cor de texto do estado, com o nome `rotuloFechar`. Use o "x"
- *    só quando fechar não esconde nada que a pessoa ainda precisa resolver.
+ *    só quando fechar não esconde nada que a pessoa ainda precisa resolver. Nunca junto com a seta do acordeão.
  *  - Acordeão: no celular, uma descrição com mais de duas linhas fica recolhida e abre pelo título (com a seta à
- *    direita do título). Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. Com o "x", o "x"
- *    fica numa linha própria, acima de tudo, para a seta e o "x" nunca ficarem lado a lado. `recolhivel` força o
- *    acordeão em qualquer tela (true) ou desliga (false). Alerta com ação nunca vira acordeão.
+ *    direita do título). Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. A seta tem uma
+ *    coluna só dela, à direita: a descrição nunca passa por baixo da seta. Alerta com seta não se fecha: enquanto é
+ *    acordeão, o "x" não aparece. `recolhivel` força o acordeão em qualquer tela (true) ou desliga (false). Alerta com
+ *    ação nunca vira acordeão.
  *  - Ações (botão e link): use o AlertaComAcao, com o mesmo desenho.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  * `tamanho` continua aceito ("padrao" e "compacto" têm hoje o mesmo desenho).
@@ -36,7 +37,7 @@ import { cn } from "./utils";
 const alertVariants = cva(
   [
     "[--alerta-tinta:color-mix(in_oklab,var(--alerta-cor)_var(--alerta-fundo),transparent)]",
-    "relative grid w-full grid-cols-[minmax(0,1fr)] content-center items-start gap-x-3 text-wrap rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5 text-foreground",
+    "relative grid h-fit w-full self-start grid-cols-[minmax(0,1fr)] items-start gap-x-3 text-wrap rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5 text-foreground",
     "has-[>[data-slot=alert-icone]]:grid-cols-[2.5rem_minmax(0,1fr)]",
   ],
   {
@@ -47,7 +48,7 @@ const alertVariants = cva(
         destructive: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
         success: "[--alerta-cor:var(--success)] [--alerta-icone:var(--success)] [--alerta-texto-principal:var(--success-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
         info: "[--alerta-cor:var(--info)] [--alerta-icone:var(--info)] [--alerta-texto-principal:var(--info-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
-        warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-texto-principal:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:14%]",
+        warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-texto-principal:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
         error: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
       },
       tamanho: { padrao: "", compacto: "" },
@@ -89,8 +90,8 @@ function useDescricaoRecolhivel(recolhivel: boolean | undefined, podeRecolher: b
     const el = refMedida.current;
     if (!el || typeof window.matchMedia !== "function") return;
     const celular = window.matchMedia("(max-width: 639.98px)");
-    /* Decide pela largura do alerta: quando o acordeão liga, o "x" sobe para a linha de cima e o texto ganha largura;
-       sem esta trava, o texto caberia em duas linhas, o acordeão desligaria e o alerta ficaria indo e voltando. */
+    /* Decide pela largura do alerta: quando o acordeão liga, o "x" sai e o texto ganha largura; sem esta trava, o
+       texto caberia em duas linhas, o acordeão desligaria e o alerta ficaria indo e voltando. */
     let largura = -1;
     const medir = () => {
       const alerta = el.closest("[data-slot=alert], [data-slot=alerta-com-acao]");
@@ -152,6 +153,8 @@ function CorpoRecolhivel({ estado, children, className, ...props }: { estado: Es
       className={cn(
         "grid min-w-0 transition-[grid-template-rows,opacity,visibility,margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
         recolhido ? "invisible mt-0 grid-rows-[0fr] opacity-0" : "mt-1 grid-rows-[1fr] opacity-100",
+        // A coluna da seta (16 px + 8 px de folga) fica livre também embaixo do título.
+        estado?.ativo && "pr-6",
         className,
       )}
       {...props}
@@ -225,7 +228,7 @@ function Alert({
         data-variant={variant}
         data-tom={tom}
         role={urgente ? "alert" : "status"}
-        className={cn(alertVariants({ variant, tamanho }), onFechar && (estado.ativo ? "pt-11" : "pr-12"), ocultarIconeNoCelular && "max-sm:has-[>[data-slot=alert-icone]]:grid-cols-[minmax(0,1fr)]", className)}
+        className={cn(alertVariants({ variant, tamanho }), onFechar && !estado.ativo && "pr-12", ocultarIconeNoCelular && "max-sm:has-[>[data-slot=alert-icone]]:grid-cols-[minmax(0,1fr)]", className)}
         {...props}
       >
         {iconeFinal && (
@@ -239,11 +242,12 @@ function Alert({
         >
           {texto}
         </div>
-        {onFechar && (
+        {/* Alerta com seta (acordeão) não se fecha: o "x" só aparece fora do acordeão. */}
+        {onFechar && !estado.ativo && (
           <BotaoFecharDoAlerta
             onClick={onFechar}
             rotulo={rotuloFechar}
-            className={cn(estado.ativo ? "top-2 toque:top-0" : iconeFinal ? "top-4 toque:top-2.5" : "top-1.5 toque:top-0", !estado.ativo && iconeFinal && ocultarIconeNoCelular && "max-sm:!top-0")}
+            className={cn(iconeFinal ? "top-4 toque:top-2.5" : "top-1.5 toque:top-0", iconeFinal && ocultarIconeNoCelular && "max-sm:!top-0")}
           />
         )}
       </div>

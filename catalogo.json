@@ -216,7 +216,7 @@
         {
           "nome": "baseDoIconeDoAlerta",
           "tipo": "utilitário",
-          "linha": 73,
+          "linha": 74,
           "descricao": "Base do ícone: a cor do estado misturada com o card em sRGB (como a tinta do fundo); em oklab, o rosa do FindLook puxava para o vermelho e parecia de outra paleta.",
           "props": [],
           "reexportaDe": null
@@ -224,7 +224,7 @@
         {
           "nome": "useDescricaoRecolhivel",
           "tipo": "utilitário",
-          "linha": 82,
+          "linha": 83,
           "descricao": "Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.",
           "props": [],
           "reexportaDe": null
@@ -232,7 +232,7 @@
         {
           "nome": "TituloRecolhivel",
           "tipo": "componente",
-          "linha": 122,
+          "linha": 123,
           "descricao": "Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da linha, colado no topo do ícone.",
           "props": [
             "estado",
@@ -244,7 +244,7 @@
         {
           "nome": "CorpoRecolhivel",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 147,
           "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
           "props": [
             "estado",
@@ -256,7 +256,7 @@
         {
           "nome": "BotaoFecharDoAlerta",
           "tipo": "componente",
-          "linha": 167,
+          "linha": 170,
           "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
           "props": [
             "onClick",
@@ -268,7 +268,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 188,
+          "linha": 191,
           "descricao": "",
           "props": [
             "className",
@@ -287,7 +287,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 254,
+          "linha": 258,
           "descricao": "",
           "props": [
             "className",
@@ -298,7 +298,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 267,
+          "linha": 271,
           "descricao": "",
           "props": [
             "className",
@@ -373,7 +373,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -539,7 +539,7 @@
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 42,
+          "linha": 50,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -547,7 +547,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 100,
           "descricao": "",
           "props": [
             "tom",
@@ -561,6 +561,7 @@
             "recolhivel",
             "itens",
             "rotulosDosItens",
+            "rotuloMaisAcoes",
             "className",
             "children"
           ],
@@ -569,8 +570,8 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 183,
-          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 14% no aviso). 32 px de altura no computador e 44 px no toque.",
+          "linha": 287,
+          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.",
           "props": [
             "tom",
             "asChild",
@@ -581,7 +582,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 211,
+          "linha": 315,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.",
           "props": [
             "asChild",
@@ -1150,7 +1151,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -2383,7 +2384,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2395,7 +2396,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2848,7 +2849,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoComIlustracao"
@@ -3254,7 +3255,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "direto",
           "exports": [
             "CampoDoCadastro",
@@ -5036,7 +5037,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNota"
@@ -5113,7 +5114,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -5660,7 +5661,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5977,7 +5978,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -8929,7 +8930,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "FormularioDeRelato"
@@ -10004,7 +10005,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12948,7 +12949,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -13549,7 +13550,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IlustracaoEstrela",
@@ -13804,7 +13805,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -14436,7 +14437,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeProgresso"
@@ -14784,7 +14785,7 @@
         {
           "nome": "MapaDeLojas",
           "tipo": "componente",
-          "linha": 39,
+          "linha": 41,
           "descricao": "",
           "props": [
             "mapa",
@@ -14793,6 +14794,7 @@
             "onSelecionar",
             "rotuloLista",
             "aviso",
+            "rotuloDoAviso",
             "convite",
             "className"
           ],
@@ -14801,7 +14803,7 @@
         {
           "nome": "MapaIlustrativo",
           "tipo": "componente",
-          "linha": 88,
+          "linha": 90,
           "descricao": "",
           "props": [
             "pinos",
@@ -14818,7 +14820,7 @@
         {
           "nome": "ConviteAoMapa",
           "tipo": "componente",
-          "linha": 156,
+          "linha": 158,
           "descricao": "",
           "props": [
             "titulo",
@@ -14889,7 +14891,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "MarcaFind"
@@ -15686,18 +15688,19 @@
     {
       "arquivo": "src/app/components/ui/nota.tsx",
       "nome": "nota",
-      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação (\"Exemplo fictício: ...\", \"A disponibilidade deve ser confirmada...\"), um \"Para quem: ...\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não se parece com eles: - sem caixa: sem fundo, sem borda e sem cantos;",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem: ...\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado nem a base colorida do ícone dos alertas. - Sempre três partes: ícone, termo em destaque e descrição.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 32,
+          "linha": 37,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
+            "aparencia",
             "className",
             "children"
           ],
@@ -15705,6 +15708,7 @@
         }
       ],
       "tipos": [
+        "AparenciaDaNota",
         "NotaProps",
         "TipoDaNota"
       ],
@@ -16692,7 +16696,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "CardIndicador"
@@ -16829,7 +16833,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
@@ -16842,7 +16846,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
@@ -17885,7 +17889,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PasswordConfirm"
@@ -18111,7 +18115,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416,
+          "linha": 417,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ProductCard"
@@ -18214,7 +18218,7 @@
         {
           "nome": "ProgressoDeRequisitos",
           "tipo": "componente",
-          "linha": 13,
+          "linha": 14,
           "descricao": "",
           "props": [
             "titulo",
@@ -18229,7 +18233,7 @@
         {
           "nome": "ListaDeRequisitos",
           "tipo": "componente",
-          "linha": 53,
+          "linha": 57,
           "descricao": "",
           "props": [
             "itens",
@@ -18251,7 +18255,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "ProgressoDeRequisitos"
@@ -18495,7 +18499,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup"
@@ -19400,7 +19404,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "SeloDeReconhecimento"
@@ -20999,7 +21003,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "faixaDoValor",
@@ -21014,7 +21018,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 322,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BadgeDeFaixa"
@@ -22476,7 +22480,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ImageUpload"
@@ -22601,7 +22605,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22804,7 +22808,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416,
+          "linha": 417,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaVitrine",
@@ -24209,7 +24213,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321
+          "linha": 322
         }
       ],
       "usaComponentes": [
@@ -24243,7 +24247,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         }
       ],
       "usaComponentes": [
@@ -24290,7 +24294,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         }
       ],
       "usaComponentes": [
@@ -24302,7 +24306,7 @@
       "nome": "VitrineDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 434,
+      "linha": 435,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -24313,7 +24317,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416
+          "linha": 417
         }
       ],
       "usaComponentes": [
@@ -25099,7 +25103,7 @@
       "nome": "AlertaComAcaoDoc",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 127,
+      "linha": 126,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -26881,7 +26885,7 @@
       "ancora": "produto-termometro",
       "titulo": "Termômetro, selo e relato",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 343,
+      "linha": 344,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "BadgeDeFaixa",
@@ -30313,25 +30317,25 @@
           "id": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         },
         {
           "id": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321
+          "linha": 322
         },
         {
           "id": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343
+          "linha": 344
         },
         {
           "id": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416
+          "linha": 417
         }
       ]
     },
