@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Check, Clock, Lock } from "lucide-react";
+import { Check, ChevronLeft, Clock, Lock, Pencil } from "lucide-react";
+import { Button } from "./button";
 import { cn } from "./utils";
 import { ExclamationMark } from "./icones-complementares";
 
@@ -99,6 +100,8 @@ export type StepperTextos = {
   todasConcluidas?: string;
   proxima?: string;
   editar?: string;
+  voltar?: string;
+  salvar?: string;
 };
 
 export type StepperProps = {
@@ -133,12 +136,14 @@ const TEXTOS_PADRAO: Required<StepperTextos> = {
   atualTexto: "etapa atual",
   pendente: "pendente",
   atencao: "precisa de atenção",
-  aguardando: "aguardando",
+  aguardando: "em análise",
   desabilitada: "indisponível por enquanto",
   voltarPara: "Voltar para",
   todasConcluidas: "Todas as etapas concluídas",
   proxima: "Próxima",
   editar: "Editar",
+  voltar: "Voltar",
+  salvar: "Salvar",
 };
 
 const numero = (i: number) => String(i + 1).padStart(2, "0");
@@ -228,10 +233,10 @@ const tomDaMensagem = {
  * pode ser reaberta, a ação "Editar" fica dentro dela, à direita, depois de um divisor. No computador a caixa não aparece: quem dá o contexto é o aviso da área de conteúdo. O texto fica fora
  * da leitura (aria-hidden), porque o leitor de tela já ouve o estado e o contexto na etapa; a ação continua acessível.
  */
-function MensagemDoEstado({ estado, nome, contexto, acao }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string; acao?: React.ReactNode }) {
+function MensagemDoEstado({ estado, nome, contexto, acao, sempre, className }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string; acao?: React.ReactNode; sempre?: boolean; className?: string }) {
   const tom = tomDaMensagem[estado];
   return (
-    <span data-slot="stepper-mensagem" className={cn("mt-4 flex w-full items-stretch gap-4 rounded-lg border px-4 py-3 text-left text-body-sm leading-5 md:hidden", tom.caixa)}>
+    <span data-slot="stepper-mensagem" data-sempre={sempre ? "" : undefined} className={cn("mt-4 flex w-full items-stretch gap-4 rounded-lg border px-4 py-3 text-left text-body-sm leading-5", !sempre && "md:hidden", tom.caixa, className)}>
       <span aria-hidden className="block min-w-0 flex-1 self-center">
         <span className={cn("block font-bold", tom.nome)}>{nome}.</span>
         {contexto && <span className="mt-1 block text-muted-foreground">{contexto}</span>}
@@ -533,19 +538,50 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
 }
 
 /* ── Acordeão ───────────────────────────────────────────────────────── */
+export type StepperAcordeaoAcoes = {
+  /** Volta para a etapa anterior. Sem esta função, "Voltar" não aparece (por exemplo, na primeira etapa). */
+  onVoltar?: () => void;
+  /** Salva a etapa e segue. Com `formulario`, "Salvar" envia esse formulário (type="submit"). */
+  onSalvar?: () => void;
+  /** id do formulário da etapa: "Salvar" passa a enviá-lo, e o Enter nos campos também funciona. */
+  formulario?: string;
+  /** Texto do botão de salvar na etapa atual (padrão: textos.salvar, "Salvar"); por exemplo, "Enviar" na última. */
+  rotuloSalvar?: string;
+};
+
 export type StepperAcordeaoProps = Omit<StepperProps, "variante"> & {
-  /** Conteúdo da etapa atual (campos e a BarraDaEtapa). Só a atual fica aberta. */
+  /** Conteúdo da etapa atual (os campos). Só a atual fica aberta. */
   children: React.ReactNode;
+  /** Voltar e Salvar no rodapé da etapa atual. Sem esta propriedade, o rodapé não aparece. */
+  acoes?: StepperAcordeaoAcoes;
   /** Nível do título de cada etapa (padrão 3). */
   nivel?: 2 | 3 | 4;
 };
 
+/** Linha divisória dentro do card da etapa: nunca encosta na borda. */
+const divisorDaEtapa = "mx-4 block h-px bg-border @min-[40rem]/etapa:mx-6";
+/** Botão de link do acordeão (Editar, Voltar e o Salvar estreito), com altura boa para o toque. */
+const linkDaEtapa = "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm px-2 text-body-sm font-semibold underline underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none toque:min-h-11 [&>svg]:size-4 [&>svg]:shrink-0";
+const linkPrimario = "text-primary-text decoration-primary/30";
+const linkNeutro = "text-foreground decoration-foreground/25";
+
 /**
- * StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o
- * conteúdo; as feitas mostram o resumo do que foi preenchido e "Editar"; as próximas ficam fechadas e bloqueadas.
- * A cada troca de etapa, o foco vai para o título da etapa aberta.
+ * StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. Cada etapa é um card.
+ * - Fechada, a etapa mostra sempre o título e a descrição curta (nunca os dados preenchidos), sem chevron.
+ * - A etapa atual fica sempre aberta, com os campos e, no rodapé, Voltar e Salvar (`acoes`).
+ * - As etapas já preenchidas (feita, com atenção e aguardando) mostram "Editar", com o ícone de lápis: é o único jeito
+ *   de voltar a elas, e a etapa aberta passa a ser a atual. As próximas e as bloqueadas não têm ação.
+ * - Com atenção e aguardando, uma caixa no formato dos alertas, sem o "x" de fechar, com o nome do estado e o contexto
+ *   breve (`contexto` da etapa). A caixa não fecha: ela some quando o problema é resolvido.
+ * Largo (do card de 640 px em diante): "Editar" à direita, na linha do título; a caixa alinhada ao título; "Voltar" em
+ * botão de link, com o chevron para a esquerda, e "Salvar" no botão cápsula, juntos no canto inferior direito, sem linha
+ * acima deles.
+ * Estreito (celular): "Editar" centralizado embaixo (depois de uma linha divisória quando não há caixa); "Voltar" e
+ * "Salvar" em botões de link no rodapé, depois de uma linha divisória.
+ * As linhas divisórias dentro do card nunca encostam na borda. A cada troca de etapa, o foco vai para o título da etapa
+ * aberta.
  */
-export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo = "Etapas", textos, nivel = 3, children, className }: StepperAcordeaoProps) {
+export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo = "Etapas", textos, acoes, nivel = 3, children, className }: StepperAcordeaoProps) {
   const { tx, estado, clicavel, falado } = useEstados({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, textos });
   const tituloRef = React.useRef<HTMLHeadingElement>(null);
   const primeira = React.useRef(true);
@@ -559,17 +595,28 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
   }, [atual]);
   const Titulo = `h${nivel}` as "h3";
   const botaoEditar = (i: number, titulo: string, classe?: string) => (
-    <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current toque:min-h-11", foco, classe)}>
+    <button type="button" onClick={() => onIrPara!(i)} className={cn(linkDaEtapa, linkPrimario, classe)}>
+      <Pencil aria-hidden />
       {tx.editar}
       <span className="sr-only"> {titulo.toLowerCase()}</span>
     </button>
   );
+  const rotuloSalvar = acoes?.rotuloSalvar ?? tx.salvar;
+  const salvar = acoes?.formulario ? { type: "submit" as const, form: acoes.formulario, onClick: acoes.onSalvar } : { type: "button" as const, onClick: acoes?.onSalvar };
+  const voltar = acoes?.onVoltar ? (
+    <button type="button" onClick={acoes.onVoltar} className={cn(linkDaEtapa, linkNeutro, "[&>svg]:text-muted-foreground")}>
+      <ChevronLeft aria-hidden />
+      {tx.voltar}
+    </button>
+  ) : null;
   return (
     <nav aria-label={rotulo} data-slot="stepper-acordeao" className={cn("w-full", className)}>
       <ol className="flex flex-col gap-3">
         {etapas.map((et, i) => {
           const e = estado(i);
           const aberta = e === "atual";
+          const comCaixa = e === "atencao" || e === "aguardando";
+          const pode = clicavel(i);
           return (
             <li
               key={i}
@@ -579,30 +626,49 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                 aberta ? "border-border-strong shadow-[var(--shadow-sm)]" : "border-border",
               )}
             >
-              <div className="p-4 @min-[40rem]/etapa:px-6">
-              <div className="flex items-center gap-4">
-                <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
-                <div className="min-w-0 flex-1">
-                  <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body leading-tight outline-none", aberta ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : "font-semibold text-foreground")}>
-                    <span className="sr-only">{falado(i, true)}</span>
-                    <span aria-hidden>{et.titulo}</span>
-                  </Titulo>
-                  {(e === "feita" || e === "atencao") && et.resumo ? (
-                    <p aria-hidden className="mt-1 line-clamp-2 text-body-sm text-muted-foreground [overflow-wrap:anywhere]">{et.resumo}</p>
-                  ) : et.descricao && e !== "feita" ? (
-                    <p aria-hidden className="mt-1 text-body-sm text-muted-foreground">{et.descricao}</p>
-                  ) : null}
+              <div className={cn("px-4 pt-4 @min-[40rem]/etapa:pb-4 @min-[40rem]/etapa:pl-6 @min-[40rem]/etapa:pr-4", pode && comCaixa ? "pb-2" : "pb-4")}>
+                <div className="flex items-center gap-4">
+                  <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
+                  <div className="min-w-0 flex-1">
+                    <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body leading-tight outline-none", aberta ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : e === "desabilitada" ? "font-semibold text-disabled-foreground" : "font-semibold text-foreground")}>
+                      <span className="sr-only">{falado(i, true)}</span>
+                      <span aria-hidden>{et.titulo}</span>
+                    </Titulo>
+                    {et.descricao && <p aria-hidden className={cn("mt-1 text-body-sm", e === "desabilitada" ? "text-disabled-foreground" : "text-muted-foreground")}>{et.descricao}</p>}
+                  </div>
+                  {/* Largo: "Editar" na linha do título. */}
+                  {pode && botaoEditar(i, et.titulo, "hidden @min-[40rem]/etapa:inline-flex")}
                 </div>
-                {/* Com mensagem, no celular o "Editar" fica dentro dela; aqui ele aparece só do 768 px em diante. */}
-                {clicavel(i) && botaoEditar(i, et.titulo, comMensagem(e) ? "max-md:hidden" : undefined)}
+                {comCaixa && <MensagemDoEstado sempre estado={e} nome={tx[e][0]!.toUpperCase() + tx[e].slice(1)} contexto={et.contexto} className="@min-[40rem]/etapa:ml-14 @min-[40rem]/etapa:w-auto" />}
               </div>
-              {/* Mensagem do celular na largura toda da etapa, a partir da borda do marcador (como o Alerta com ação no
-                  celular), para o nome do estado e o contexto caberem numa linha cada. */}
-              {comMensagem(e) && <MensagemDoEstado estado={e} nome={tx[e][0]!.toUpperCase() + tx[e].slice(1)} contexto={et.contexto} acao={clicavel(i) ? botaoEditar(i, et.titulo) : undefined} />}
-              </div>
+              {/* Estreito: "Editar" centralizado embaixo; sem caixa, depois de uma linha divisória. */}
+              {pode && (
+                <div className="@min-[40rem]/etapa:hidden">
+                  {!comCaixa && <span aria-hidden className={divisorDaEtapa} />}
+                  <div className={cn("flex justify-center px-4 pb-3", comCaixa ? "pt-0" : "pt-2")}>{botaoEditar(i, et.titulo)}</div>
+                </div>
+              )}
               {aberta && (
-                <div key={atual} className="border-t border-border animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none">
+                <div key={atual} className="animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none">
+                  <span aria-hidden className={divisorDaEtapa} />
                   {children}
+                  {acoes && (
+                    <>
+                      {/* Estreito: linha divisória e dois botões de link. */}
+                      <div className="@min-[40rem]/etapa:hidden">
+                        <span aria-hidden className={divisorDaEtapa} />
+                        <div className={cn("flex items-center px-4 py-2", voltar ? "justify-around" : "justify-center")}>
+                          {voltar}
+                          <button {...salvar} className={cn(linkDaEtapa, linkPrimario)}>{rotuloSalvar}</button>
+                        </div>
+                      </div>
+                      {/* Largo: Voltar em link e Salvar em cápsula, juntos no canto inferior direito, sem linha acima. */}
+                      <div className="hidden items-center justify-end gap-4 px-6 pb-6 @min-[40rem]/etapa:flex">
+                        {voltar}
+                        <Button {...salvar} forma="pilula">{rotuloSalvar}</Button>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
             </li>
