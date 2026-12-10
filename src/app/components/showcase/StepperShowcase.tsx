@@ -358,7 +358,7 @@ function TelaDoExemplo({ tela, children }: { tela: Tela; children: React.ReactNo
       className={cn(
         "mt-6",
         reduzido && "overflow-hidden",
-        tela === "celular" ? "[&_[data-slot=stepper-mensagem]]:!flex" : "[&_[data-slot=stepper-mensagem]:not([data-sempre])]:!hidden",
+        tela === "celular" ? "[&_[data-slot=stepper-mensagem]]:!flex" : "[&_[data-slot=stepper-mensagem]]:!hidden",
       )}
       style={{ height: reduzido ? Math.ceil(altura * escala) : undefined }}
     >

@@ -25,6 +25,24 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt('Alerta: “x” opcional e tamanho compacto'),
+    desc: pt('O alerta não tem “x” por padrão; com onFechar, ele aparece. O tamanho compacto serve para alertas dentro de cards, etapas e listas.'),
+    detalhes: pt('Card alerta-sem-fechar (vinculado ao Stepper), 10/12/2026, escolha da dona do produto: “Alerta compacto (Recomendado)”. Novas props onFechar, rotuloFechar (padrão “Fechar”) e tamanho (“padrao” | “compacto”). Compacto: respiro 12 × 16 px, título e descrição de 14 px com linhas de 20 px, descrição em --muted-foreground, base do ícone de 36 px; mesmos cantos, borda, fundo e cor do título. A demonstração de Alertas dispensáveis deixa de montar o “x” à mão. Proposta: propostas/2026-12-10-alerta-compacto-e-fechar.md.'),
+    page: "feedback", anchor: "alerta-compacto",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt('Ações do card: links no celular'),
+    desc: pt('Para o card que ocupa a tela do celular: no card estreito, as ações viram links espaçados depois de uma linha; no largo, link e pílula à direita.'),
+    detalhes: pt('Card card-acoes-link (vinculado ao Stepper), 10/12/2026, escolha da dona do produto: “Nova opção nas Ações (Recomendado)”. Nova prop linksNoCelular ({ principal, secundaria? }) no AcoesDoCard e novo LinkDaAcao (tom marca ou neutro). Largura medida no card (consulta de contêiner), limite de 640 px. Classes .ds-acoes-do-card-links (+ __largo, __estreito) no theme.css. Proposta: propostas/2026-12-10-acoes-em-link.md.'),
+    page: "cards", anchor: "acoes-em-link",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): o acordeão usa o Alerta compacto e as Ações do card'),
+    desc: pt('O acordeão passa a usar o Alerta compacto e as Ações do card com links no celular. O visual não muda.'),
+    detalhes: pt('Cards vinculados ao Stepper (alerta-sem-fechar e card-acoes-link), 10/12/2026. As caixas “Precisa de atenção.” e “Em análise.” viram Alert tamanho “compacto”, sem ícone e sem “x”; o rodapé Voltar e Salvar vira AcoesDoCard linksNoCelular; Editar usa o LinkDaAcao. Comparação pixel a pixel antes e depois no acordeão (1280 e 390 px): diferença máxima de 5 em 255 nos tons de fundo. Nos outros modelos, a mensagem do celular continua com o desenho do Alerta compacto, mas sem o componente, porque fica dentro do botão da etapa.'),
+    page: "stepper", anchor: "stepper-modelo-acordeao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): descrição menor e mais leve na lista lateral'),
     desc: pt('Na lista lateral, a descrição da etapa fica em 12 px e com peso leve, abaixo do título.'),
     detalhes: pt('Rodada 15 (10/12/2026), pedido da dona do produto: "a descrição da etapa pode ter uma fonte menor e peso mais light". A descrição passa de --text-body-sm (14 px) em peso normal para --text-label (12 px) com font-light (300), no --muted-foreground; contraste de cerca de 5,5:1 no fundo do card nos dois design systems.'),

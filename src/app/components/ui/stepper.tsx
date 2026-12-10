@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { Check, ChevronLeft, Clock, Lock, Pencil } from "lucide-react";
-import { Button } from "./button";
+import { AcoesDoCard, LinkDaAcao } from "./acoes-do-card";
+import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { cn } from "./utils";
 import { ExclamationMark } from "./icones-complementares";
 
@@ -228,14 +229,15 @@ const tomDaMensagem = {
 /**
  * Mensagem do estado, só em telas de celular (menos de 768 px), no formato dos alertas: uma caixa na cor do estado com o
  * nome do estado em negrito (com ponto final) e, embaixo, o contexto breve da etapa, em cinza. Sem ícone: o marcador já
- * mostra o sinal. No acordeão, a caixa ocupa a largura toda da etapa, a partir da borda do marcador, e, quando a etapa
- * pode ser reaberta, a ação "Editar" fica dentro dela, à direita, depois de um divisor. No computador a caixa não aparece: quem dá o contexto é o aviso da área de conteúdo. O texto fica fora
+ * mostra o sinal. No computador a caixa não aparece: quem dá o contexto é o aviso da área de conteúdo. O texto fica fora
  * da leitura (aria-hidden), porque o leitor de tela já ouve o estado e o contexto na etapa; a ação continua acessível.
+ * A caixa fica dentro do botão da etapa, onde só cabem elementos de linha; por isso ela tem o desenho do Alerta compacto,
+ * mas não usa o componente (o acordeão, que não tem esse limite, usa o Alerta).
  */
-function MensagemDoEstado({ estado, nome, contexto, acao, sempre, className }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string; acao?: React.ReactNode; sempre?: boolean; className?: string }) {
+function MensagemDoEstado({ estado, nome, contexto, acao }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string; acao?: React.ReactNode }) {
   const tom = tomDaMensagem[estado];
   return (
-    <span data-slot="stepper-mensagem" data-sempre={sempre ? "" : undefined} className={cn("mt-4 flex w-full items-stretch gap-4 rounded-lg border px-4 py-3 text-left text-body-sm leading-5", !sempre && "md:hidden", tom.caixa, className)}>
+    <span data-slot="stepper-mensagem" className={cn("mt-4 flex w-full items-stretch gap-4 rounded-lg border px-4 py-3 text-left text-body-sm leading-5 md:hidden", tom.caixa)}>
       <span aria-hidden className="block min-w-0 flex-1 self-center">
         <span className={cn("block font-bold", tom.nome)}>{nome}.</span>
         {contexto && <span className="mt-1 block text-muted-foreground">{contexto}</span>}
@@ -555,10 +557,6 @@ export type StepperAcordeaoProps = Omit<StepperProps, "variante"> & {
 
 /** Linha divisória dentro do card da etapa: nunca encosta na borda. */
 const divisorDaEtapa = "mx-4 block h-px bg-border @min-[40rem]/etapa:mx-6";
-/** Botão de link do acordeão (Editar, Voltar e o Salvar estreito), com altura boa para o toque. */
-const linkDaEtapa = "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm px-2 text-body-sm font-semibold underline underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none toque:min-h-11 [&>svg]:size-4 [&>svg]:shrink-0";
-const linkPrimario = "text-primary-text decoration-primary/30";
-const linkNeutro = "text-foreground decoration-foreground/25";
 
 /**
  * StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. Cada etapa é um card.
@@ -566,13 +564,14 @@ const linkNeutro = "text-foreground decoration-foreground/25";
  * - A etapa atual fica sempre aberta, com os campos e, no rodapé, Voltar e Salvar (`acoes`).
  * - As etapas já preenchidas (feita, com atenção e aguardando) mostram "Editar", com o ícone de lápis: é o único jeito
  *   de voltar a elas, e a etapa aberta passa a ser a atual. As próximas e as bloqueadas não têm ação.
- * - Com atenção e aguardando, uma caixa no formato dos alertas, sem o "x" de fechar, com o nome do estado e o contexto
- *   breve (`contexto` da etapa). A caixa não fecha: ela some quando o problema é resolvido.
- * Largo (do card de 640 px em diante): "Editar" à direita, na linha do título; a caixa alinhada ao título; "Voltar" em
- * botão de link, com o chevron para a esquerda, e "Salvar" no botão cápsula, juntos no canto inferior direito, sem linha
- * acima deles.
- * Estreito (celular): "Editar" centralizado embaixo (depois de uma linha divisória quando não há caixa); "Voltar" e
- * "Salvar" em botões de link no rodapé, depois de uma linha divisória.
+ * - Com atenção e aguardando, o Alerta compacto (ui/alert, tamanho "compacto"), sem ícone e sem o "x" de fechar, com o
+ *   nome do estado e o contexto breve (`contexto` da etapa). Ele não fecha: some quando o problema é resolvido.
+ * - Voltar e Salvar: as Ações do card em links no celular (ui/acoes-do-card, `linksNoCelular`). "Editar" e "Voltar"
+ *   usam o LinkDaAcao.
+ * Largo (do card de 640 px em diante): "Editar" à direita, na linha do título; o alerta alinhado ao título; "Voltar" em
+ * link, com o chevron para a esquerda, e "Salvar" na pílula, juntos no canto inferior direito, sem linha acima deles.
+ * Estreito (celular): "Editar" centralizado embaixo (depois de uma linha divisória quando não há alerta); "Voltar" e
+ * "Salvar" em links no rodapé, depois de uma linha divisória.
  * As linhas divisórias dentro do card nunca encostam na borda. A cada troca de etapa, o foco vai para o título da etapa
  * aberta.
  */
@@ -590,20 +589,16 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
   }, [atual]);
   const Titulo = `h${nivel}` as "h3";
   const botaoEditar = (i: number, titulo: string, classe?: string) => (
-    <button type="button" onClick={() => onIrPara!(i)} className={cn(linkDaEtapa, linkPrimario, classe)}>
+    <LinkDaAcao onClick={() => onIrPara!(i)} className={classe}>
       <Pencil aria-hidden />
       {tx.editar}
       <span className="sr-only"> {titulo.toLowerCase()}</span>
-    </button>
+    </LinkDaAcao>
   );
-  const rotuloSalvar = acoes?.rotuloSalvar ?? tx.salvar;
-  const salvar = acoes?.formulario ? { type: "submit" as const, form: acoes.formulario, onClick: acoes.onSalvar } : { type: "button" as const, onClick: acoes?.onSalvar };
-  const voltar = acoes?.onVoltar ? (
-    <button type="button" onClick={acoes.onVoltar} className={cn(linkDaEtapa, linkNeutro, "[&>svg]:text-muted-foreground")}>
-      <ChevronLeft aria-hidden />
-      {tx.voltar}
-    </button>
-  ) : null;
+  const rodape = acoes && {
+    principal: { rotulo: acoes.rotuloSalvar ?? tx.salvar, onClick: acoes.onSalvar, ...(acoes.formulario ? { type: "submit" as const, form: acoes.formulario } : {}) },
+    secundaria: acoes.onVoltar ? { rotulo: tx.voltar, onClick: acoes.onVoltar, icone: <ChevronLeft aria-hidden /> } : undefined,
+  };
   return (
     <nav aria-label={rotulo} data-slot="stepper-acordeao" className={cn("w-full", className)}>
       <ol className="flex flex-col gap-3">
@@ -634,7 +629,13 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                   {/* Largo: "Editar" na linha do título. */}
                   {pode && botaoEditar(i, et.titulo, "hidden @min-[40rem]/etapa:inline-flex")}
                 </div>
-                {comCaixa && <MensagemDoEstado sempre estado={e} nome={tx[e][0]!.toUpperCase() + tx[e].slice(1)} contexto={et.contexto} className="@min-[40rem]/etapa:ml-14 @min-[40rem]/etapa:w-auto" />}
+                {comCaixa && (
+                  /* O texto fica fora da leitura: o leitor de tela já ouve o estado e o contexto no título da etapa. */
+                  <Alert aria-hidden role={undefined} tom={e === "atencao" ? "erro" : "aviso"} icone={false} tamanho="compacto" className="mt-4 @min-[40rem]/etapa:ml-14 @min-[40rem]/etapa:w-auto">
+                    <AlertTitle>{tx[e][0]!.toUpperCase() + tx[e].slice(1)}.</AlertTitle>
+                    {et.contexto && <AlertDescription>{et.contexto}</AlertDescription>}
+                  </Alert>
+                )}
               </div>
               {/* Estreito: "Editar" centralizado embaixo; sem caixa, depois de uma linha divisória. */}
               {pode && (
@@ -647,23 +648,7 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                 <div key={atual} className="animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none">
                   <span aria-hidden className={divisorDaEtapa} />
                   {children}
-                  {acoes && (
-                    <>
-                      {/* Estreito: linha divisória e dois botões de link. */}
-                      <div className="@min-[40rem]/etapa:hidden">
-                        <span aria-hidden className={divisorDaEtapa} />
-                        <div className={cn("flex items-center px-4 py-2", voltar ? "justify-around" : "justify-center")}>
-                          {voltar}
-                          <button {...salvar} className={cn(linkDaEtapa, linkPrimario)}>{rotuloSalvar}</button>
-                        </div>
-                      </div>
-                      {/* Largo: Voltar em link e Salvar em cápsula, juntos no canto inferior direito, sem linha acima. */}
-                      <div className="hidden items-center justify-end gap-4 px-6 pb-6 @min-[40rem]/etapa:flex">
-                        {voltar}
-                        <Button {...salvar} forma="pilula">{rotuloSalvar}</Button>
-                      </div>
-                    </>
-                  )}
+                  {rodape && <AcoesDoCard linksNoCelular={rodape} />}
                 </div>
               )}
             </li>

@@ -1253,6 +1253,32 @@
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
 
+  /* Links no celular (AcoesDoCard linksNoCelular): rodapé de card que ocupa a tela toda no celular.
+     <div class="ds-acoes-do-card-links">
+       <div class="ds-acoes-do-card-links__largo">     (card largo: secundária em link + principal na pílula, no canto inferior direito)
+       <div class="ds-acoes-do-card-links__estreito">  (card estreito: linha divisória e as duas ações em link, espaçadas)
+     A largura que conta é a do card (consulta de contêiner), não a da tela. */
+  .ds-acoes-do-card-links { container-type: inline-size; }
+  .ds-acoes-do-card-links__largo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    padding: 0 var(--space-6) var(--space-6);
+  }
+  .ds-acoes-do-card-links__estreito { display: none; }
+  @container (max-width: 39.99rem) {
+    .ds-acoes-do-card-links__largo { display: none; }
+    .ds-acoes-do-card-links__estreito {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 0 var(--space-4);
+      padding: var(--space-2) 0;
+      border-top: 1px solid var(--border);
+    }
+  }
+
   /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
      <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
        <article class="ds-card-publicacao__cartao">

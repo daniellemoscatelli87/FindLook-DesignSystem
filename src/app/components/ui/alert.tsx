@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { AlertCircle, CheckCircle2, Info, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, XCircle, X } from "lucide-react";
 
 import { cn } from "./utils";
 
@@ -30,6 +30,16 @@ import { cn } from "./utils";
  *    cadastro). A frase fica em peso regular, na cor da mensagem principal, centralizada na altura do ícone, com
  *    quebra de linha equilibrada (text-pretty).
  * Texto de apoio do alerta neutro: --muted-foreground.
+ *
+ * Fechar ("x"): sem "x" por padrão. Com `onFechar`, o alerta mostra o "x" no canto superior direito (botão de 32 px,
+ * com o nome `rotuloFechar`, padrão "Fechar"); quem usa o alerta esconde o alerta no onFechar. Use o "x" só quando
+ * fechar não esconde nada que a pessoa ainda precisa resolver: um aviso sobre um problema que continua (uma etapa que
+ * precisa de atenção, um dado em análise) fica sem "x" e some sozinho quando o problema é resolvido.
+ *
+ * Tamanho (`tamanho`): "padrao" (o de sempre) ou "compacto", para alertas dentro de outra peça (um card, uma etapa,
+ * uma lista), onde o padrão pesaria demais: respiro de 12 × 16 px, título e descrição de 14 px com linhas de 20 px,
+ * a descrição em --muted-foreground e, com ícone, a base de 36 px com o ícone de 20 px. Mesmos cantos, mesma borda,
+ * mesmo fundo e mesma cor de título do padrão. A mensagem segue a mesma regra (título curto e descrição).
  */
 const alertVariants = cva(
   [
@@ -52,9 +62,15 @@ const alertVariants = cva(
         warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-texto-principal:var(--warning-text)] [--alerta-texto-apoio:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
         error: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-texto-apoio:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
       },
+      tamanho: {
+        padrao: "",
+        compacto:
+          "px-4 py-3 has-[>svg]:grid-cols-[2.25rem_1fr] has-[>svg]:gap-x-3 [&>svg]:size-9 [&>svg]:p-2 [&>[data-slot=alert-title]]:pt-0 [&>[data-slot=alert-title]]:text-body-sm [&>[data-slot=alert-title]]:leading-5 [&>[data-slot=alert-description]]:leading-5 [&>[data-slot=alert-description]]:text-muted-foreground [&:has(>[data-slot=alert-description])>svg~[data-slot=alert-title]]:pt-2",
+      },
     },
     defaultVariants: {
       variant: "default",
+      tamanho: "padrao",
     },
   },
 );
@@ -73,11 +89,14 @@ const ICONE_DO_TOM = { neutro: Info, info: Info, sucesso: CheckCircle2, aviso: A
 function Alert({
   className,
   variant,
+  tamanho,
   tom,
   icone,
+  onFechar,
+  rotuloFechar = "Fechar",
   children,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants> & { tom?: TomDoAlerta; icone?: React.ReactNode | false }) {
+}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants> & { tom?: TomDoAlerta; icone?: React.ReactNode | false; onFechar?: () => void; rotuloFechar?: string }) {
   const v = tom ? VARIANTE_DO_TOM[tom] : variant;
   const urgente = v === "warning" || v === "error" || v === "destructive";
   const Icone = tom ? ICONE_DO_TOM[tom] : null;
@@ -87,11 +106,24 @@ function Alert({
       data-variant={v ?? "default"}
       data-tom={tom}
       role={urgente ? "alert" : "status"}
-      className={cn(alertVariants({ variant: v }), className)}
+      className={cn(alertVariants({ variant: v, tamanho }), onFechar && (tamanho === "compacto" ? "pr-12" : "pr-[52px]"), className)}
       {...props}
     >
       {tom && icone !== false && (icone ?? (Icone && <Icone aria-hidden />))}
       {children}
+      {onFechar && (
+        <button
+          type="button"
+          aria-label={rotuloFechar}
+          onClick={onFechar}
+          className={cn(
+            "absolute flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors duration-[var(--duration-fast)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor,var(--foreground))_10%,transparent)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none [&>svg]:size-4",
+            tamanho === "compacto" ? "right-2 top-2" : "right-3 top-3",
+          )}
+        >
+          <X aria-hidden />
+        </button>
+      )}
     </div>
   );
 }
