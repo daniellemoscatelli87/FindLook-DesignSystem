@@ -25,9 +25,11 @@ import { MolduraCelular } from "./shared/MolduraCelular";
 
 type Modelo = StepperVariante | "acordeao";
 type T = (en: string, pt: string) => string;
+/** Etapa dos exemplos, com o que foi preenchido nela (usado só na etapa Revisão; o Stepper não mostra o que foi preenchido). */
+type EtapaDoExemplo = StepperEtapa & { resumo?: string };
 
 /* ── Dados de exemplo ─────────────────────────────────────────────── */
-function etapasDeExemplo(t: T): StepperEtapa[] {
+function etapasDeExemplo(t: T): EtapaDoExemplo[] {
   return [
     { titulo: t("Your details", "Seus dados"), descricao: t("Name and contact", "Nome e contato"), icone: <UserRound />, resumo: "Ana Souza · ana@exemplo.com" },
     { titulo: t("Company", "Empresa"), descricao: t("Name and team size", "Nome e tamanho da equipe"), icone: <Building2 />, resumo: t("Ateliê Exemplo · 2 to 5 people", "Ateliê Exemplo · 2 a 5 pessoas"), contexto: t("We are checking the details.", "Estamos conferindo os dados.") },
@@ -38,14 +40,14 @@ function etapasDeExemplo(t: T): StepperEtapa[] {
 }
 
 /** Contexto breve da etapa de empresa quando ela precisa de atenção (nos exemplos de todos os estados). */
-const empresaComAtencao = (t: T, e: StepperEtapa): StepperEtapa => ({ ...e, contexto: t("Check the company name.", "Confira o nome da empresa.") });
+const empresaComAtencao = (t: T, e: EtapaDoExemplo): EtapaDoExemplo => ({ ...e, contexto: t("Check the company name.", "Confira o nome da empresa.") });
 
 /** Seis etapas para mostrar os seis estados de uma vez (preenchida, em alerta, em análise, em preenchimento, a preencher e
  *  bloqueada). Nomes
  *  curtos, para as seis abas caberem com a mesma largura no computador. */
-function etapasDosEstados(t: T): StepperEtapa[] {
+function etapasDosEstados(t: T): EtapaDoExemplo[] {
   const [dados, empresa, endereco, preferencias, revisao] = etapasDeExemplo(t);
-  const anexos: StepperEtapa = { titulo: t("Files", "Anexos"), descricao: t("Proof of address", "Comprovante de endereço"), icone: <FileText />, resumo: t("proof.pdf · under review", "comprovante.pdf · em análise"), contexto: t("The proof is under review.", "O comprovante está em análise.") };
+  const anexos: EtapaDoExemplo = { titulo: t("Files", "Anexos"), descricao: t("Proof of address", "Comprovante de endereço"), icone: <FileText />, resumo: t("proof.pdf · under review", "comprovante.pdf · em análise"), contexto: t("The proof is under review.", "O comprovante está em análise.") };
   return [{ ...dados!, titulo: t("Details", "Dados") }, empresaComAtencao(t, empresa!), anexos, endereco!, { ...preferencias!, titulo: t("Notices", "Avisos") }, { ...revisao!, contexto: t("It opens after the previous steps.", "Abre depois das etapas anteriores.") }];
 }
 /** Etapa de cada uma das seis (a de documentos não tem campos no exemplo). */
@@ -612,14 +614,14 @@ export function StepperShowcase() {
     },
     {
       id: "stepper-modelo-lateral", modelo: "vertical", selo: t("Model 3", "Modelo 3"),
-      titulo: t("Side list with summary", "Lista lateral com resumo"),
-      ideia: t("The steps in a column on the left, with a description; done steps show what was filled in. A light gray line connects one marker to the next and never changes color.", "As etapas numa coluna à esquerda, com descrição; as feitas mostram o que foi preenchido. Uma linha cinza clara liga um marcador ao seguinte e nunca muda de cor."),
+      titulo: t("Side list", "Lista lateral"),
+      ideia: t("The steps in a column on the left, each with its icon, title and short description (never what was filled in). A light gray line connects one marker to the next and never changes color.", "As etapas numa coluna à esquerda, cada uma com o ícone, o título e a descrição curta (nunca o que foi preenchido). Uma linha cinza clara liga um marcador ao seguinte e nunca muda de cor."),
       estados: [
         [t("To fill in", "A preencher"), t("Light blue circle with the blue icon; gray name and description.", "Círculo azul claro com o ícone azul; nome e descrição em cinza.")],
         [t("Being filled in", "Em preenchimento"), t("Red circle, a little bigger, pulsing like the pillar dots, and the name in bold; the line stays gray.", "Círculo vermelho, um pouco maior, pulsando como as bolinhas da Lista de pilares, e o nome em negrito; a linha continua cinza.")],
-        [t("Filled in", "Preenchida"), t("Light green circle with a green check and the summary of what was filled in; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com check verde e o resumo do que foi preenchido; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
+        [t("Filled in", "Preenchida"), t("Light green circle with a green check, the name and the short description; with the mouse over, the outline turns green and the name is underlined.", "Círculo verde clarinho com check verde, o nome e a descrição curta; com o mouse em cima, o contorno fica verde e o nome ganha sublinhado.")],
         [t("Alert", "Em alerta"), t("Solid light pink circle, without an outline, with the “!” inside. On the phone, a box in the format of the alerts, in light pink, with “Needs attention.” in red and a brief context, without an icon.", "Círculo rosa claro sólido, sem contorno, com o “!” dentro. No celular, uma caixa no formato dos alertas, rosa clara, com “Precisa de atenção.” em vermelho e um contexto breve, sem ícone.")],
-        [t("Under review", "Em análise"), t("Light amber circle with the clock and the summary. On the phone, a box in the format of the alerts, in light amber, with “Under review.” in amber and a brief context, without an icon.", "Círculo âmbar claro com o relógio e o resumo. No celular, uma caixa no formato dos alertas, âmbar clara, com “Em análise.” em âmbar e um contexto breve, sem ícone.")],
+        [t("Under review", "Em análise"), t("Light amber circle with the clock, the name and the short description. On the phone, a box in the format of the alerts, in light amber, with “Under review.” in amber and a brief context, without an icon.", "Círculo âmbar claro com o relógio, o nome e a descrição curta. No celular, uma caixa no formato dos alertas, âmbar clara, com “Em análise.” em âmbar e um contexto breve, sem ícone.")],
         [t("Blocked", "Bloqueada"), t("Gray base with the lock and the name in the disabled gray; no click. On the phone, a gray box with “Unavailable for now.” and a brief context, without an icon.", "Base cinza com o cadeado e o nome no cinza de desabilitado; sem clique. No celular, uma caixa cinza com “Indisponível por enquanto.” e um contexto breve, sem ícone.")],
       ],
       larguras: [

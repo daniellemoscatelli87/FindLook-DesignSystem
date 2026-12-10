@@ -22,7 +22,8 @@ import { ExclamationMark } from "./icones-complementares";
  *   janela e qualquer espaço estreito. Só as partes coloridas, sem ícones: verde claro (passou), a primária cheia com o
  *   pulso (atual), rosa claro (precisa de atenção), âmbar claro (aguardando), azul claro (próxima) e o cinza claro de
  *   desabilitado (desabilitada).
- * - "vertical": lista vertical com descrição e resumo do que já foi preenchido, com a linha de base ao lado da lista e o
+ * - "vertical": lista vertical com o ícone, o título e a descrição curta de cada etapa (nunca o que foi preenchido), com a
+ *   linha de base ao lado da lista e o
  *   trecho da etapa atual. Vai numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
  * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
  *
@@ -75,8 +76,6 @@ export type StepperEtapa = {
   detalhe?: string;
   /** Ícone da etapa (lucide, sem tamanho): usado no "icones"; no "vertical", entra no lugar do número. */
   icone?: React.ReactNode;
-  /** O que já foi preenchido ("Ana Souza · ana@exemplo.com"): aparece nas etapas feitas do "vertical" e do acordeão. */
-  resumo?: string;
   /**
    * Contexto breve do estado, uma frase curta ("Confira o CEP.", "Estamos conferindo o CNPJ."): vai depois do nome do
    * estado na mensagem do celular (vertical e acordeão) e é lido pelos leitores de tela. Vale para as etapas com
@@ -167,13 +166,13 @@ function useEstados({ etapas, atual, concluidas, comAtencao, aguardando, desabil
   const falado = (i: number, semAcao = false) => {
     const e = etapas[i]!;
     const st = estado(i);
-    const extra = [e.detalhe, passou(st) && e.resumo ? e.resumo : e.descricao, comMensagem(st) ? e.contexto : undefined].filter(Boolean).join(", ");
+    const extra = [e.detalhe, e.descricao, comMensagem(st) ? e.contexto : undefined].filter(Boolean).join(", ");
     return `${clicavel(i) && !semAcao ? `${tx.voltarPara} ${tx.etapa.toLowerCase()}` : tx.etapa} ${i + 1} ${tx.de} ${total}, ${e.titulo}${extra ? `, ${extra}` : ""} (${textoDoEstado(st)})`;
   };
   return { tx, estado, clicavel, falado, total };
 }
 
-/** Etapas por onde a pessoa já passou: reabrem com `onIrPara` e mostram o resumo do que foi preenchido. */
+/** Etapas por onde a pessoa já passou: reabrem com `onIrPara`. */
 const passou = (e: Estado) => e === "feita" || e === "atencao" || e === "aguardando";
 /** Estados com mensagem no celular (vertical e acordeão). */
 const comMensagem = (e: Estado): e is "atencao" | "aguardando" | "desabilitada" => e === "atencao" || e === "aguardando" || e === "desabilitada";
@@ -428,11 +427,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
                     <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" clicavel={clicavel(i)} timeline />
                     <span aria-hidden className="flex min-w-0 flex-col pt-2">
                       <span className={cn("text-body leading-tight", corDoNome(e), clicavel(i) && nomeClicavel)}>{et.titulo}</span>
-                      {passou(e) && et.resumo ? (
-                        <span className="mt-1 text-body-sm leading-snug text-muted-foreground [overflow-wrap:anywhere]">{et.resumo}</span>
-                      ) : et.descricao ? (
-                        <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>
-                      ) : null}
+                      {et.descricao && <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>}
                       {comMensagem(e) && <MensagemDoEstado estado={e} nome={comMaiuscula(tx[e])} contexto={et.contexto} />}
                     </span>
                     <span className="sr-only">{falado(i)}</span>

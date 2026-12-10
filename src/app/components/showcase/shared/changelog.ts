@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): lista lateral sem os dados preenchidos'),
+    desc: pt('Na lista lateral, cada etapa mostra só o ícone, o título e a descrição curta, como no acordeão.'),
+    detalhes: pt('Rodada 14 (10/12/2026), pedido da dona do produto: "essa variação do stepper deve seguir a mesma regra adotada para o anterior, a etapa mostra icone, titulo e breve descrição da etapa. Não mostra dados preenchidos". O modelo passa a se chamar Lista lateral; a propriedade resumo sai das etapas, porque nenhum modelo mostra mais o que foi preenchido (o leitor de tela também lê a descrição).'),
+    page: "stepper", anchor: "stepper-modelo-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): acordeão novo, no celular e no computador, e novos nomes dos estados'),
     desc: pt('No acordeão, a etapa fechada mostra só título e descrição; a atual fica sempre aberta, com Voltar e Salvar, e Editar tem lápis.'),
     detalhes: pt('Rodada 13 (10/12/2026), modelo aprovado pela dona do produto ("aprovado!") a partir dos esboços dela. Acordeão: etapa fechada só com título e descrição curta, nunca os dados preenchidos; sem chevron em nenhuma etapa; a atual sempre aberta; Editar (ícone de lápis) é o único jeito de voltar a uma etapa preenchida; caixas de “Precisa de atenção.” e “Em análise.” no formato dos alertas, sem o “x”, sempre visíveis; linhas divisórias que nunca encostam na borda do card. Computador (card de 640 px ou mais): Editar à direita na linha do título, caixa alinhada ao título, Voltar em link com chevron cinza e Salvar em cápsula no canto inferior direito, sem linha acima. Celular: Editar centralizado embaixo, caixa na largura toda, rodapé com linha divisória e Voltar e Salvar em botões de link espaçados. Nova propriedade acoes (onVoltar, onSalvar, formulario, rotuloSalvar). Nomes dos estados na documentação: Preenchida, Em alerta, Em análise, Em preenchimento, A preencher e Bloqueada (no produto, cada etapa leva o nome da regra do negócio); texto padrão do estado aguardando passa a “em análise”. Demonstração “Ver no”: o acordeão mostra os seis estados, e Computador ou Tablet escolhidos no celular mostram o formato do aparelho escolhido, reduzido para caber.'),
