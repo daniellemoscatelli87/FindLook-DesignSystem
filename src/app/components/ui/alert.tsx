@@ -12,17 +12,23 @@ import { cn } from "./utils";
  * Um tamanho só, compacto no computador e no celular, para o alerta nunca ocupar espaço demais na tela.
  *  - Fundo e borda na cor do cenário (informação, sucesso, aviso, erro ou neutro): fundo do card com a cor do estado a 7%
  *    (9% no aviso) e borda a 22%. Respiro de 12 × 16 px e cantos de 16 px.
- *  - Ícone sempre presente, à esquerda: base de 40 px (cantos --radius-md) na cor do estado a 18% (30% no aviso) e
- *    ícone de 20 px na cor de ícone do estado. Sem ícone filho, o alerta põe o ícone do estado. No celular, o ícone
+ *  - Ícone sempre presente, à esquerda: base de 40 px (cantos --radius-md) na cor do estado a 18% (14% no aviso, a
+ *    mesma força do âmbar das etapas) e ícone de 20 px na cor de ícone do estado. Sem ícone filho, o alerta põe o ícone do estado. No celular, o ícone
  *    pode sair para o alerta ficar menor (`ocultarIconeNoCelular`).
  *  - Título em 14 px, negrito, na cor de texto do estado; descrição em 14 px, peso regular, em cinza (--muted-foreground).
- *    Linhas de 20 px: título + uma linha de descrição somam 40 px, a altura do ícone. Descrição maior: o título fica
- *    alinhado com o topo do ícone. Só o título (ou só a descrição): o texto fica centralizado na altura do ícone.
- *  - O texto ocupa toda a largura que sobra no card, ao lado do ícone.
+ *    Linhas de 20 px e 4 px entre o título e a descrição. Descrição maior: o título fica alinhado com o topo do ícone.
+ *    Só o título: o título fica centralizado na altura do ícone e termina com ponto, porque é a mensagem inteira.
+ *    Texto de apoio sem título (uma dica, uma observação) não é alerta: use a Nota (ui/nota).
+ *  - O texto ocupa toda a largura que sobra no card, ao lado do ícone, e cada linha vai até o fim antes de quebrar:
+ *    nada de linha de cima curta com espaço sobrando à direita.
+ *  - Alerta mais alto que o texto (cards lado a lado com a mesma altura): o conteúdo fica no meio da altura, para não
+ *    sobrar espaço só embaixo.
  *  - Fechar ("x") opcional (`onFechar`): botão de 32 px na cor de texto do estado, com o nome `rotuloFechar`. Use o "x"
  *    só quando fechar não esconde nada que a pessoa ainda precisa resolver.
- *  - Acordeão: no celular, uma descrição com mais de duas linhas fica recolhida e abre pelo título (com a seta).
- *    `recolhivel` força o acordeão em qualquer tela (true) ou desliga (false).
+ *  - Acordeão: no celular, uma descrição com mais de duas linhas fica recolhida e abre pelo título (com a seta à
+ *    direita do título). Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. Com o "x", o "x"
+ *    fica numa linha própria, acima de tudo, para a seta e o "x" nunca ficarem lado a lado. `recolhivel` força o
+ *    acordeão em qualquer tela (true) ou desliga (false). Alerta com ação nunca vira acordeão.
  *  - Ações (botão e link): use o AlertaComAcao, com o mesmo desenho.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  * `tamanho` continua aceito ("padrao" e "compacto" têm hoje o mesmo desenho).
@@ -30,7 +36,7 @@ import { cn } from "./utils";
 const alertVariants = cva(
   [
     "[--alerta-tinta:color-mix(in_oklab,var(--alerta-cor)_var(--alerta-fundo),transparent)]",
-    "relative grid w-full grid-cols-[minmax(0,1fr)] items-start gap-x-3 rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5 text-foreground",
+    "relative grid w-full grid-cols-[minmax(0,1fr)] content-center items-start gap-x-3 text-wrap rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_22%,transparent)] bg-card bg-[image:linear-gradient(var(--alerta-tinta),var(--alerta-tinta))] px-4 py-3 text-left text-body-sm leading-5 text-foreground",
     "has-[>[data-slot=alert-icone]]:grid-cols-[2.5rem_minmax(0,1fr)]",
   ],
   {
@@ -41,7 +47,7 @@ const alertVariants = cva(
         destructive: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
         success: "[--alerta-cor:var(--success)] [--alerta-icone:var(--success)] [--alerta-texto-principal:var(--success-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
         info: "[--alerta-cor:var(--info)] [--alerta-icone:var(--info)] [--alerta-texto-principal:var(--info-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
-        warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-texto-principal:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
+        warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-texto-principal:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:14%]",
         error: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
       },
       tamanho: { padrao: "", compacto: "" },
@@ -83,14 +89,24 @@ function useDescricaoRecolhivel(recolhivel: boolean | undefined, podeRecolher: b
     const el = refMedida.current;
     if (!el || typeof window.matchMedia !== "function") return;
     const celular = window.matchMedia("(max-width: 639.98px)");
-    const medir = () => setLonga(celular.matches && el.scrollHeight > 44);
+    /* Decide pela largura do alerta: quando o acordeão liga, o "x" sobe para a linha de cima e o texto ganha largura;
+       sem esta trava, o texto caberia em duas linhas, o acordeão desligaria e o alerta ficaria indo e voltando. */
+    let largura = -1;
+    const medir = () => {
+      const alerta = el.closest("[data-slot=alert], [data-slot=alerta-com-acao]");
+      const atual = Math.round(alerta?.getBoundingClientRect().width ?? 0);
+      if (atual === largura) return;
+      largura = atual;
+      setLonga(celular.matches && el.scrollHeight > 44);
+    };
+    const mudouDeTela = () => { largura = -1; medir(); };
     medir();
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(medir) : null;
     ro?.observe(el);
-    celular.addEventListener("change", medir);
+    celular.addEventListener("change", mudouDeTela);
     return () => {
       ro?.disconnect();
-      celular.removeEventListener("change", medir);
+      celular.removeEventListener("change", mudouDeTela);
     };
   }, [recolhivel, podeRecolher]);
   const ativo = podeRecolher && (recolhivel === true || (recolhivel === undefined && longa));
@@ -100,16 +116,19 @@ function useDescricaoRecolhivel(recolhivel: boolean | undefined, podeRecolher: b
 type EstadoDoAcordeao = ReturnType<typeof useDescricaoRecolhivel>;
 const ContextoDoAlerta = React.createContext<EstadoDoAcordeao | null>(null);
 
-/** Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone (alvo de 40 px). */
+/** Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da
+ *  linha, colado no topo do ícone. O alvo de toque passa de 44 px por uma margem invisível (data-alvo-compacto), para a
+ *  regra de toque não empurrar o texto para o meio do ícone. */
 function TituloRecolhivel({ estado, children, className }: { estado: EstadoDoAcordeao; children: React.ReactNode; className?: string }) {
   return (
     <button
       type="button"
+      data-alvo-compacto=""
       aria-expanded={estado.aberto}
       aria-controls={estado.idDescricao}
       onClick={estado.alternar}
       className={cn(
-        "relative flex w-full items-center justify-between gap-2 rounded-sm text-left font-bold text-[color:inherit] outline-none before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "relative flex w-full items-center justify-between gap-2 rounded-sm text-left font-bold text-[color:inherit] outline-none before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         !estado.aberto && "min-h-10",
         className,
       )}
@@ -131,8 +150,8 @@ function CorpoRecolhivel({ estado, children, className, ...props }: { estado: Es
       id={estado?.idDescricao}
       data-recolhido={recolhido ? "" : undefined}
       className={cn(
-        "grid min-w-0 transition-[grid-template-rows,opacity,visibility] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-        recolhido ? "invisible grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+        "grid min-w-0 transition-[grid-template-rows,opacity,visibility,margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+        recolhido ? "invisible mt-0 grid-rows-[0fr] opacity-0" : "mt-1 grid-rows-[1fr] opacity-100",
         className,
       )}
       {...props}
@@ -206,7 +225,7 @@ function Alert({
         data-variant={variant}
         data-tom={tom}
         role={urgente ? "alert" : "status"}
-        className={cn(alertVariants({ variant, tamanho }), onFechar && "pr-12", ocultarIconeNoCelular && "max-sm:has-[>[data-slot=alert-icone]]:grid-cols-[minmax(0,1fr)]", className)}
+        className={cn(alertVariants({ variant, tamanho }), onFechar && (estado.ativo ? "pt-11" : "pr-12"), ocultarIconeNoCelular && "max-sm:has-[>[data-slot=alert-icone]]:grid-cols-[minmax(0,1fr)]", className)}
         {...props}
       >
         {iconeFinal && (
@@ -224,7 +243,7 @@ function Alert({
           <BotaoFecharDoAlerta
             onClick={onFechar}
             rotulo={rotuloFechar}
-            className={cn(iconeFinal ? "top-4 toque:top-2.5" : "top-1.5 toque:top-0", iconeFinal && ocultarIconeNoCelular && "max-sm:!top-0")}
+            className={cn(estado.ativo ? "top-2 toque:top-0" : iconeFinal ? "top-4 toque:top-2.5" : "top-1.5 toque:top-0", !estado.ativo && iconeFinal && ocultarIconeNoCelular && "max-sm:!top-0")}
           />
         )}
       </div>
@@ -237,7 +256,7 @@ function AlertTitle({ className, children, ...props }: React.ComponentProps<"div
   return (
     <div
       data-slot="alert-title"
-      className={cn("min-w-0 font-bold text-[color:var(--alerta-texto-principal,var(--foreground))] text-pretty", className)}
+      className={cn("min-w-0 font-bold text-[color:var(--alerta-texto-principal,var(--foreground))]", className)}
       {...props}
     >
       {estado?.ativo ? <TituloRecolhivel estado={estado}>{children}</TituloRecolhivel> : children}
@@ -251,7 +270,7 @@ function AlertDescription({ className, children, ...props }: React.ComponentProp
     <CorpoRecolhivel data-slot="alert-description" estado={estado} {...props}>
       <div
         className={cn(
-          "grid justify-items-start gap-1 text-pretty text-muted-foreground [&_p]:leading-5 [&_strong]:font-bold [&_strong]:text-current",
+          "grid gap-1 text-muted-foreground [&_p]:leading-5 [&_strong]:font-bold [&_strong]:text-current",
           className,
         )}
       >

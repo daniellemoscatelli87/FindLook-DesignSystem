@@ -17,6 +17,7 @@ import { BannerPromocional } from "@/app/components/ui/painel-cabecalho";
 import { ItemDeAtividade, ItemDeAcao, ListaDeTendencias } from "@/app/components/ui/painel-dados";
 import { IconeModa } from "@/app/components/ui/fashion-icons";
 import { SectionHeader } from "./shared/SectionHeader";
+import { Nota } from "../ui/nota";
 import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { toast } from "sonner";
@@ -58,8 +59,8 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
 type AlertKind = "success" | "error" | "warning" | "info";
 const alertConfig: Record<AlertKind, { icon: React.ElementType; title: Bi; msg: Bi; bg: string; border: string; iconColor: string; titleColor: string }> = {
   success: {
-    icon: CheckCircle2, title: { en: "Alterações salvas", pt: "Alterações salvas" },
-    msg: { en: "Você pode continuar editando ou voltar ao painel.", pt: "Você pode continuar editando ou voltar ao painel." },
+    icon: CheckCircle2, title: { en: "Peças conferidas hoje", pt: "Peças conferidas hoje" },
+    msg: { en: "Elas continuam aparecendo para quem procura na plataforma.", pt: "Elas continuam aparecendo para quem procura na plataforma." },
     bg: "bg-[var(--success-muted,rgba(21,128,61,0.07))]",
     border: "border-success/20", iconColor: "text-success", titleColor: "text-success-text",
   },
@@ -103,12 +104,12 @@ function Alert({ kind, dismissible = false }: { kind: AlertKind; dismissible?: b
 function AlertaCompactoComFechar() {
   const [visivel, setVisivel] = useState(true);
   if (!visivel) return <Button variant="link" size="sm" className="justify-self-start" onClick={() => setVisivel(true)}>Mostrar o alerta de novo</Button>;
-  return <UiAlert tom="sucesso" tamanho="compacto" onFechar={() => setVisivel(false)}><AlertTitle>Alterações salvas</AlertTitle></UiAlert>;
+  return <UiAlert tom="sucesso" tamanho="compacto" onFechar={() => setVisivel(false)}><AlertTitle>Peças conferidas hoje.</AlertTitle></UiAlert>;
 }
 
 /* ── Toast ── */
 const toastTypes = [
-  { label: { en: "Success", pt: "Sucesso" }, tipo: "success", icon: CheckCircle, color: "text-success", bg: "bg-card", msg: { en: "Item saved.", pt: "Peça salva." } },
+  { label: { en: "Success", pt: "Sucesso" }, tipo: "success", icon: CheckCircle, color: "text-success", bg: "bg-card", msg: { en: "Alterações salvas com sucesso.", pt: "Alterações salvas com sucesso." } },
   { label: { en: "Error", pt: "Erro" },      tipo: "error",   icon: XCircle, color: "text-error-text",   bg: "bg-card", msg: { en: "Could not save the item. Try again.", pt: "Não foi possível salvar a peça. Tente de novo." } },
   { label: { en: "Warning", pt: "Aviso" },   tipo: "warning", icon: AlertCircle, color: "text-warning-text", bg: "bg-card", msg: { en: "2 items without size.", pt: "2 peças sem tamanho." } },
   { label: "Loading",                         tipo: "loading", icon: Loader2,     color: "text-info",    bg: "bg-card", msg: { en: "Sending photos…", pt: "Enviando fotos…" } },
@@ -303,7 +304,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             </div>
           </ShowcaseCard>
           <DoDont
-            dos={["Use o \"x\" para uma mensagem que é só notícia (\"Alterações salvas\").", "Dê ao \"x\" um nome que diga o que ele fecha quando houver mais de um alerta na página."]}
+            dos={["Use o \"x\" para uma mensagem que é só notícia (\"Peças conferidas hoje\").", "Dê ao \"x\" um nome que diga o que ele fecha quando houver mais de um alerta na página."]}
             donts={["Pôr \"x\" num aviso sobre um problema que continua aberto: a pessoa perderia o aviso sem resolver o problema.", "Montar o \"x\" à mão: use onFechar."]}
           />
         </SubSection>
@@ -355,15 +356,15 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           />
         </SubSection>
 
-        <SubSection title="Exceções: só título, só descrição">
+        <SubSection title="Exceção: só título">
           <div id="alerta-sem-titulo" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone. Só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, um destaque numa coluna lateral); fica em peso regular, centralizada na altura do ícone. As duas são exceções, não o padrão.
+              Só o título: quando não há nada para a pessoa fazer e uma descrição inventaria conteúdo. O título fica centralizado na altura do ícone e termina com ponto, porque é a mensagem inteira. Uma frase de apoio sem título (uma dica, uma observação) não é alerta: use a Nota.
             </p>
             <div className="space-y-3">
-              <UiAlert tom="sucesso"><AlertTitle>Alterações salvas</AlertTitle></UiAlert>
-              <UiAlert tom="info"><AlertDescription>A disponibilidade das peças deve ser confirmada com a loja.</AlertDescription></UiAlert>
+              <UiAlert tom="sucesso"><AlertTitle>Peças conferidas hoje.</AlertTitle></UiAlert>
+              <Nota tipo="observacao">A disponibilidade das peças deve ser confirmada com a loja.</Nota>
             </div>
           </ShowcaseCard>
         </SubSection>

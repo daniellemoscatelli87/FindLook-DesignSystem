@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ClipboardCheck, Loader2 } from "lucide-react";
+import { ListaDeRequisitos } from "../ui/progresso-de-requisitos";
+import { CardComCabecalho } from "../ui/painel-dados";
+import { ArrowRight, ClipboardCheck, ListChecks, Loader2 } from "lucide-react";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "../ui/alerta-com-acao";
 import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
@@ -37,7 +39,7 @@ function DemoAvisoDaLoja() {
           titulo="Peças conferidas hoje"
           acoes={<>
             <BotaoDoAlerta><ArrowRight aria-hidden />Ver peças</BotaoDoAlerta>
-            <LinkDoAlerta onClick={() => setFase("aviso")}>Ver o aviso de novo</LinkDoAlerta>
+            <LinkDoAlerta onClick={() => setFase("aviso")}>Rever aviso</LinkDoAlerta>
           </>}
         >
           Elas continuam aparecendo para quem procura na plataforma.
@@ -45,12 +47,12 @@ function DemoAvisoDaLoja() {
       ) : (
         <AlertaComAcao
           tom="aviso"
-          titulo="Sua loja vai ficar pausada na quarta-feira"
+          titulo={<>Sua loja vai ficar pausada na <span className="whitespace-nowrap">quarta-feira</span></>}
           acoes={
             <BotaoDoAlerta onClick={() => fase === "aviso" && setFase("confirmando")} aria-busy={fase === "confirmando"}>
               {fase === "confirmando"
                 ? <><Loader2 aria-hidden className="animate-spin motion-reduce:animate-none" />Confirmando…</>
-                : <><ClipboardCheck aria-hidden />Confirmar que estão em dia</>}
+                : <><ClipboardCheck aria-hidden />Confirmar peças</>}
             </BotaoDoAlerta>
           }
         >
@@ -79,7 +81,7 @@ function DemoInfoFechavel() {
           onFechar={() => setAberto(false)}
           className="h-full"
           acoes={<>
-            <BotaoDoAlerta>Ver o que mudou</BotaoDoAlerta>
+            <BotaoDoAlerta>Ver novidades</BotaoDoAlerta>
             <LinkDoAlerta onClick={() => setAberto(false)}>Agora não</LinkDoAlerta>
           </>}
         >
@@ -88,7 +90,7 @@ function DemoInfoFechavel() {
       ) : (
         <div className="flex h-full min-h-[120px] flex-col items-start justify-center gap-3 rounded-lg border border-dashed border-border px-6 py-5">
           <p className="text-body-sm text-muted-foreground">Você fechou o aviso.</p>
-          <LinkDoAlerta onClick={() => setAberto(true)}>Mostrar de novo</LinkDoAlerta>
+          <LinkDoAlerta onClick={() => setAberto(true)}>Mostrar aviso</LinkDoAlerta>
         </div>
       )}
     </div>
@@ -138,19 +140,22 @@ export function AlertaComAcaoDoc() {
       </div>
 
       <div>
-        <Rotulo>Com destaque e lista de condições (destaque, itens; textos de exemplo)</Rotulo>
-        <AlertaComAcao
-          tom="info"
-          destaque
+        <Rotulo>Lista de requisitos não é alerta: é um status. Use a Lista de requisitos (textos de exemplo)</Rotulo>
+        <CardComCabecalho
+          icone={<ListChecks />}
           titulo="Requisitos para participar"
-          itens={[
-            { texto: "Pelo menos 15 dias de cadastro", cumprido: true },
-            { texto: "8 pedidos respondidos", cumprido: true },
-            { texto: "3 avaliações recebidas", cumprido: false },
-          ]}
+          descricao="Para participar, sua conta precisa:"
+          acao={<span className="text-body-sm font-semibold tabular-nums text-muted-foreground">2 de 3</span>}
+          nivel={3}
         >
-          Para participar, sua conta precisa:
-        </AlertaComAcao>
+          <ListaDeRequisitos
+            itens={[
+              { rotulo: "Dias de cadastro", atual: 15, meta: 15, unidade: "dias" },
+              { rotulo: "Pedidos respondidos", atual: 8, meta: 8 },
+              { rotulo: "Avaliações recebidas", atual: 1, meta: 3 },
+            ]}
+          />
+        </CardComCabecalho>
       </div>
 
       <div>
@@ -163,7 +168,7 @@ export function AlertaComAcaoDoc() {
           <AlertaComAcao tom="aviso" titulo="WhatsApp sem confirmação" acoes={<><BotaoDoAlerta>Confirmar número</BotaoDoAlerta><LinkDoAlerta>Lembrar depois</LinkDoAlerta></>}>
             O número da loja ainda não foi confirmado. Sem ele, não dá para cadastrar peças.
           </AlertaComAcao>
-          <AlertaComAcao tom="erro" titulo="Sua loja está pausada" acoes={<><BotaoDoAlerta>Confirmar e voltar a aparecer</BotaoDoAlerta><LinkDoAlerta>Ver peças</LinkDoAlerta></>}>
+          <AlertaComAcao tom="erro" titulo="Sua loja está pausada" acoes={<><BotaoDoAlerta>Reativar loja</BotaoDoAlerta><LinkDoAlerta>Ver peças</LinkDoAlerta></>}>
             Suas peças não aparecem para quem procura na plataforma. Confirme para elas voltarem a aparecer.
           </AlertaComAcao>
         </div>
