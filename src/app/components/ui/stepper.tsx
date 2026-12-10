@@ -45,9 +45,10 @@ import { ExclamationMark } from "./icones-complementares";
  * Barra de progresso: cada etapa é uma parte da barra na cor do estado, sólida, sem contorno e sem ícone. Quem diz o
  *   estado em palavras é o cabeçalho da barra (etapa e nome), o aviso na área de conteúdo e, no celular, a mensagem.
  * Mensagens do estado ("Precisa de atenção", "Aguardando", "Indisponível por enquanto"), na lista vertical e no
- *   acordeão: só em telas de celular (menos de 768 px), sem ícone, com o nome do estado na cor dele e, embaixo, um
- *   contexto breve (`contexto` da etapa, por exemplo "Confira o CEP."). No computador, o contexto maior vai no aviso
- *   da área de conteúdo (Alerta com ação).
+ *   acordeão: só em telas de celular (menos de 768 px), no formato dos alertas e sem ícone: uma caixa na cor do estado,
+ *   o nome do estado em negrito na cor dele e, embaixo, um contexto breve em cinza (`contexto` da etapa, por exemplo
+ *   "Confira o CEP."). No acordeão, a caixa ocupa a largura toda da etapa e o "Editar" fica dentro dela, à direita,
+ *   depois de um divisor. No computador, o contexto maior vai no aviso da área de conteúdo (Alerta com ação).
  * Linha das etapas (abas e trilha com ícones): sem linha entre os marcadores. Uma linha cinza de base embaixo das
  * etapas, de um tom só, que nunca escurece conforme a pessoa avança, e o trecho da etapa atual marcado na primária, que
  * desliza de uma etapa para a outra.
@@ -212,19 +213,35 @@ const corDoNome = (e: Estado) => (e === "atual" ? "font-bold text-foreground" : 
  */
 const pulsoDaAtual = "[--ds-pilares-halo:6px] [--ds-pilares-pulso:color-mix(in_srgb,var(--primary)_22%,transparent)] motion-safe:animate-[ds-pilares-pulso_2.8s_ease-in-out_infinite]";
 
-/* Cor do nome do estado na mensagem do celular. */
-const corDaMensagem = { atencao: "text-error-text", aguardando: "text-warning-text", desabilitada: "text-disabled-foreground" } as const;
+/* Tom da mensagem do celular, no formato dos alertas: borda na cor do estado a 22%, fundo do card com a cor do estado
+   a 7% (9% no aviso) e o nome do estado na cor de texto dele. A desabilitada fica neutra, nos cinzas de desabilitado. */
+const tomDaMensagem = {
+  atencao: { caixa: "border-[color:color-mix(in_oklab,var(--error)_22%,transparent)] bg-[color:color-mix(in_oklab,var(--error)_7%,var(--card))]", nome: "text-error-text", divisor: "bg-[color:color-mix(in_oklab,var(--error)_30%,transparent)]" },
+  aguardando: { caixa: "border-[color:color-mix(in_oklab,var(--warning)_22%,transparent)] bg-[color:color-mix(in_oklab,var(--warning)_9%,var(--card))]", nome: "text-warning-text", divisor: "bg-[color:color-mix(in_oklab,var(--warning)_30%,transparent)]" },
+  desabilitada: { caixa: "border-border bg-muted", nome: "text-disabled-foreground", divisor: "bg-border" },
+} as const;
 
 /**
- * Mensagem do estado, só em telas de celular (menos de 768 px): o nome do estado na cor dele e, na linha de baixo, o
- * contexto breve da etapa, em cinza. Sem ícone: o marcador já mostra o sinal. No computador, quem dá o contexto é o aviso da área
- * de conteúdo. Fica fora da leitura (aria-hidden): o leitor de tela já ouve o estado e o contexto na etapa.
+ * Mensagem do estado, só em telas de celular (menos de 768 px), no formato dos alertas: uma caixa na cor do estado com o
+ * nome do estado em negrito (com ponto final) e, embaixo, o contexto breve da etapa, em cinza. Sem ícone: o marcador já
+ * mostra o sinal. No acordeão, a caixa ocupa a largura toda da etapa, a partir da borda do marcador, e, quando a etapa
+ * pode ser reaberta, a ação "Editar" fica dentro dela, à direita, depois de um divisor. No computador a caixa não aparece: quem dá o contexto é o aviso da área de conteúdo. O texto fica fora
+ * da leitura (aria-hidden), porque o leitor de tela já ouve o estado e o contexto na etapa; a ação continua acessível.
  */
-function MensagemDoEstado({ estado, nome, contexto }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string }) {
+function MensagemDoEstado({ estado, nome, contexto, acao }: { estado: "atencao" | "aguardando" | "desabilitada"; nome: string; contexto?: string; acao?: React.ReactNode }) {
+  const tom = tomDaMensagem[estado];
   return (
-    <span aria-hidden data-slot="stepper-mensagem" className="mt-1 block text-body-sm leading-snug md:hidden">
-      <span className={cn("block font-semibold", corDaMensagem[estado])}>{nome}</span>
-      {contexto && <span className="block text-muted-foreground">{contexto}</span>}
+    <span data-slot="stepper-mensagem" className={cn("mt-4 flex w-full items-stretch gap-4 rounded-lg border px-4 py-3 text-left text-body-sm leading-5 md:hidden", tom.caixa)}>
+      <span aria-hidden className="block min-w-0 flex-1 self-center">
+        <span className={cn("block font-bold", tom.nome)}>{nome}.</span>
+        {contexto && <span className="mt-1 block text-muted-foreground">{contexto}</span>}
+      </span>
+      {acao && (
+        <>
+          <span aria-hidden className={cn("w-px shrink-0 self-stretch", tom.divisor)} />
+          <span className="flex shrink-0 items-center">{acao}</span>
+        </>
+      )}
     </span>
   );
 }
@@ -541,6 +558,12 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
     tituloRef.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [atual]);
   const Titulo = `h${nivel}` as "h3";
+  const botaoEditar = (i: number, titulo: string, classe?: string) => (
+    <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current toque:min-h-11", foco, classe)}>
+      {tx.editar}
+      <span className="sr-only"> {titulo.toLowerCase()}</span>
+    </button>
+  );
   return (
     <nav aria-label={rotulo} data-slot="stepper-acordeao" className={cn("w-full", className)}>
       <ol className="flex flex-col gap-3">
@@ -556,7 +579,8 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                 aberta ? "border-border-strong shadow-[var(--shadow-sm)]" : "border-border",
               )}
             >
-              <div className="flex items-center gap-4 p-4 @min-[40rem]/etapa:px-6">
+              <div className="p-4 @min-[40rem]/etapa:px-6">
+              <div className="flex items-center gap-4">
                 <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" />
                 <div className="min-w-0 flex-1">
                   <Titulo ref={aberta ? tituloRef : undefined} tabIndex={aberta ? -1 : undefined} className={cn("text-body leading-tight outline-none", aberta ? "font-bold text-foreground" : e === "pendente" ? "font-semibold text-muted-foreground" : "font-semibold text-foreground")}>
@@ -568,14 +592,13 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                   ) : et.descricao && e !== "feita" ? (
                     <p aria-hidden className="mt-1 text-body-sm text-muted-foreground">{et.descricao}</p>
                   ) : null}
-                  {comMensagem(e) && <MensagemDoEstado estado={e} nome={tx[e][0]!.toUpperCase() + tx[e].slice(1)} contexto={et.contexto} />}
                 </div>
-                {clicavel(i) && (
-                  <button type="button" onClick={() => onIrPara!(i)} className={cn("inline-flex min-h-10 shrink-0 items-center rounded-sm px-2 text-body-sm font-semibold text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors duration-[var(--duration-fast)] hover:decoration-current toque:min-h-11", foco)}>
-                    {tx.editar}
-                    <span className="sr-only"> {et.titulo.toLowerCase()}</span>
-                  </button>
-                )}
+                {/* Com mensagem, no celular o "Editar" fica dentro dela; aqui ele aparece só do 768 px em diante. */}
+                {clicavel(i) && botaoEditar(i, et.titulo, comMensagem(e) ? "max-md:hidden" : undefined)}
+              </div>
+              {/* Mensagem do celular na largura toda da etapa, a partir da borda do marcador (como o Alerta com ação no
+                  celular), para o nome do estado e o contexto caberem numa linha cada. */}
+              {comMensagem(e) && <MensagemDoEstado estado={e} nome={tx[e][0]!.toUpperCase() + tx[e].slice(1)} contexto={et.contexto} acao={clicavel(i) ? botaoEditar(i, et.titulo) : undefined} />}
               </div>
               {aberta && (
                 <div key={atual} className="border-t border-border animate-in fade-in slide-in-from-top-2 duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:animate-none">

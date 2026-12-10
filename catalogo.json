@@ -20083,7 +20083,7 @@
         {
           "nome": "Stepper",
           "tipo": "componente",
-          "linha": 310,
+          "linha": 327,
           "descricao": "",
           "props": [
             "etapas",
@@ -20103,7 +20103,7 @@
         {
           "nome": "StepperAcordeao",
           "tipo": "componente",
-          "linha": 531,
+          "linha": 548,
           "descricao": "StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. A atual fica aberta com o conteúdo; as feitas mostram o resumo do que foi preenchido e \"Editar\"; as próximas ficam fechadas e bloqueadas.",
           "props": [
             "etapas",

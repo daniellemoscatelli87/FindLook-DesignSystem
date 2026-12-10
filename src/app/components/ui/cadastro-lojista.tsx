@@ -226,7 +226,7 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
   const conteudo = (
     <div data-slot="conteudo-do-cadastro" className="@container/conteudo min-w-0">
       {aviso && (
-        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-8 @min-[40rem]/conteudo:px-7 @min-[40rem]/conteudo:pt-12">
+        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-8 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-12">
           {aviso}
         </div>
       )}
@@ -244,7 +244,7 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
             </div>
           </div>
           <div className="min-w-0">
-            <div className="px-4 pt-6 @min-[40rem]/moldura:px-7 @min-[40rem]/moldura:pt-8 @min-[56rem]/moldura:hidden">
+            <div className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8 @min-[56rem]/moldura:hidden">
               <Stepper {...comuns} variante="barra" />
             </div>
             {conteudo}
@@ -255,7 +255,7 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
   }
   return (
     <div data-slot="moldura-do-cadastro" data-variante={variante} className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
-      <div className={cn("px-4 pt-6 @min-[40rem]/moldura:px-7", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
+      <div className={cn("px-4 pt-6 @min-[40rem]/moldura:px-8", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
         <Stepper {...comuns} variante={variante} />
       </div>
       {conteudo}
@@ -291,7 +291,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
         className={cn(
-          "grid gap-8 px-4 pt-8 pb-10 @min-[40rem]/etapa:px-7 @min-[40rem]/etapa:pt-12",
+          "grid gap-8 px-4 pt-8 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-12",
           lateral && "@min-[56rem]/etapa:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)] @min-[56rem]/etapa:gap-8",
         )}
       >
@@ -371,7 +371,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none @min-[40rem]/etapa:px-7",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none @min-[40rem]/etapa:px-8",
           className,
         )}
       >
