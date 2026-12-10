@@ -631,7 +631,7 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                 </div>
                 {comCaixa && (
                   /* O texto fica fora da leitura: o leitor de tela já ouve o estado e o contexto no título da etapa. */
-                  <Alert aria-hidden role={undefined} tom={e === "atencao" ? "erro" : "aviso"} icone={false} tamanho="compacto" className="mt-4 @min-[40rem]/etapa:ml-14 @min-[40rem]/etapa:w-auto">
+                  <Alert aria-hidden role={undefined} tom={e === "atencao" ? "erro" : "aviso"} ocultarIconeNoCelular className="mt-4 @min-[40rem]/etapa:ml-14 @min-[40rem]/etapa:w-auto">
                     <AlertTitle>{tx[e][0]!.toUpperCase() + tx[e].slice(1)}.</AlertTitle>
                     {et.contexto && <AlertDescription>{et.contexto}</AlertDescription>}
                   </Alert>

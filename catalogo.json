@@ -5,8 +5,8 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 175,
-    "componentesExportados": 552,
+    "arquivosDeComponentes": 176,
+    "componentesExportados": 556,
     "templatesEPadroesSoEmDemonstracao": 125,
     "secoesComMarcacaoAMao": 54,
     "tokens": 199,
@@ -210,22 +210,76 @@
     {
       "arquivo": "src/app/components/ui/alert.tsx",
       "nome": "alert",
-      "quandoUsar": "Alerta (padrão de todos os alertas): Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base (caixa de 44 px, cantos --radius-md, base na cor do estado a 18% ou 30% no aviso, ícone de 20 px na cor de ícone do estado), título de 15 px em negrito e o resto em 14 …",
+      "quandoUsar": "Alerta (padrão de todos os alertas): Um tamanho só, compacto no computador e no celular, para o alerta nunca ocupar espaço demais na tela. - Fundo e borda na cor do cenário (informação, sucesso, aviso, erro ou neutro): fundo do card com a cor do estado a 7% (9% no aviso) e borda a 22%. Respiro de 12 × 16 px e cantos de 16 px.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "baseDoIconeDoAlerta",
+          "tipo": "utilitário",
+          "linha": 67,
+          "descricao": "Base do ícone: a cor do estado misturada com o card em sRGB (como a tinta do fundo); em oklab, o rosa do FindLook puxava para o vermelho e parecia de outra paleta.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "useDescricaoRecolhivel",
+          "tipo": "utilitário",
+          "linha": 76,
+          "descricao": "Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "TituloRecolhivel",
+          "tipo": "componente",
+          "linha": 104,
+          "descricao": "Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone (alvo de 40 px).",
+          "props": [
+            "estado",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CorpoRecolhivel",
+          "tipo": "componente",
+          "linha": 127,
+          "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
+          "props": [
+            "estado",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BotaoFecharDoAlerta",
+          "tipo": "componente",
+          "linha": 148,
+          "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
+          "props": [
+            "onClick",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 89,
+          "linha": 169,
           "descricao": "",
           "props": [
             "className",
             "variant",
             "tamanho",
-            "tom",
             "icone",
+            "tom",
             "onFechar",
             "rotuloFechar",
+            "ocultarIconeNoCelular",
+            "recolhivel",
             "children"
           ],
           "reexportaDe": null
@@ -233,20 +287,22 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 131,
+          "linha": 235,
           "descricao": "",
           "props": [
-            "className"
+            "className",
+            "children"
           ],
           "reexportaDe": null
         },
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 248,
           "descricao": "",
           "props": [
-            "className"
+            "className",
+            "children"
           ],
           "reexportaDe": null
         }
@@ -477,13 +533,13 @@
     {
       "arquivo": "src/app/components/ui/alerta-com-acao.tsx",
       "nome": "alerta-com-acao",
-      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;",
+      "quandoUsar": "Alerta com ação: O mesmo desenho do Alert (ui/alert), com ações embaixo do texto: uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 40,
+          "linha": 39,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -491,7 +547,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 87,
           "descricao": "",
           "props": [
             "tom",
@@ -501,6 +557,8 @@
             "onFechar",
             "rotuloFechar",
             "destaque",
+            "ocultarIconeNoCelular",
+            "recolhivel",
             "itens",
             "rotulosDosItens",
             "className",
@@ -511,7 +569,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 201,
+          "linha": 180,
           "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso).",
           "props": [
             "tom",
@@ -523,8 +581,8 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 229,
-          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
+          "linha": 208,
+          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.",
           "props": [
             "asChild",
             "className"
@@ -1505,7 +1563,7 @@
         {
           "nome": "textosPadraoBusca",
           "tipo": "utilitário",
-          "linha": 30,
+          "linha": 31,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1513,7 +1571,7 @@
         {
           "nome": "BuscaDePecas",
           "tipo": "componente",
-          "linha": 75,
+          "linha": 76,
           "descricao": "",
           "props": [
             "variante",
@@ -1533,7 +1591,7 @@
         {
           "nome": "BuscaNoCelular",
           "tipo": "componente",
-          "linha": 274,
+          "linha": 272,
           "descricao": "Barra fixa \"Encontrar peças\" que abre a busca numa gaveta inferior (celular).",
           "props": [
             "aberta",
@@ -4995,7 +5053,7 @@
         {
           "nome": "ListaDeRecursos",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "ListaDeRecursos: a lista de recursos de um plano (incluído: check colorido na base cinza, o tom informativo; não incluído: traço cinza na base cinza, o tom desabilitado, e o texto em cinza), a mesma do CardDePreco.",
           "props": [
             "recursos",
@@ -5007,7 +5065,7 @@
         {
           "nome": "CardDePreco",
           "tipo": "componente",
-          "linha": 123,
+          "linha": 124,
           "descricao": "",
           "props": [
             "valor",
@@ -14726,7 +14784,7 @@
         {
           "nome": "MapaDeLojas",
           "tipo": "componente",
-          "linha": 38,
+          "linha": 39,
           "descricao": "",
           "props": [
             "mapa",
@@ -14743,7 +14801,7 @@
         {
           "nome": "MapaIlustrativo",
           "tipo": "componente",
-          "linha": 90,
+          "linha": 88,
           "descricao": "",
           "props": [
             "pinos",
@@ -14760,7 +14818,7 @@
         {
           "nome": "ConviteAoMapa",
           "tipo": "componente",
-          "linha": 158,
+          "linha": 156,
           "descricao": "",
           "props": [
             "titulo",
@@ -15622,6 +15680,34 @@
         }
       ],
       "tipos": [],
+      "variantes": {},
+      "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/nota.tsx",
+      "nome": "nota",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, um esclarecimento (\"Exemplo fictício: ...\"), um \"Para quem: ...\" num card. Não é um alerta: não conta um acontecimento nem um estado (sucesso, aviso, erro), por isso não usa as cores de estado. Para avisar algo que aconteceu ou que pede atenção, use o Alert.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "Nota",
+          "tipo": "componente",
+          "linha": 31,
+          "descricao": "",
+          "props": [
+            "tipo",
+            "rotulo",
+            "icone",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "NotaProps",
+        "TipoDaNota"
+      ],
       "variantes": {},
       "ondeVer": []
     },

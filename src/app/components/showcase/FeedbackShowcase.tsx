@@ -324,7 +324,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             />
             <div className="mt-6 grid gap-3 md:grid-cols-2">
               <UiAlert tom="erro" tamanho="compacto"><AlertTitle>Precisa de atenção.</AlertTitle><AlertDescription>O CNPJ não confere com o nome da empresa.</AlertDescription></UiAlert>
-              <UiAlert tom="aviso" tamanho="compacto" icone={false}><AlertTitle>Em análise.</AlertTitle><AlertDescription>Estamos conferindo os documentos enviados.</AlertDescription></UiAlert>
+              <UiAlert tom="aviso" tamanho="compacto" ocultarIconeNoCelular><AlertTitle>Em análise.</AlertTitle><AlertDescription>Estamos conferindo os documentos enviados.</AlertDescription></UiAlert>
               <UiAlert tom="info" tamanho="compacto"><AlertTitle>Rascunho salvo</AlertTitle><AlertDescription>Você pode terminar depois.</AlertDescription></UiAlert>
               <AlertaCompactoComFechar />
             </div>

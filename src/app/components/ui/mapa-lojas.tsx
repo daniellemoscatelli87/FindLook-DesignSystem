@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowRight, Info, MapPin, Store, X } from "lucide-react";
 import { cn } from "./utils";
+import { Nota } from "./nota";
 import { ItemDeLoja } from "./card-loja";
 
 /**
@@ -40,10 +41,7 @@ function MapaDeLojas({ mapa, lojas, selecionada = null, onSelecionar, rotuloList
   return (
     <div data-slot="mapa-de-lojas" className={cn("min-w-0", className)}>
       {aviso && (
-        <p className="mb-4 flex items-start gap-2 rounded-md border border-warning/30 bg-warning-muted px-3 py-2 text-body-sm text-foreground">
-          <Info className="mt-1 size-4 shrink-0 text-warning-text" aria-hidden />
-          <span>{aviso}</span>
-        </p>
+        <Nota className="mb-4">{aviso}</Nota>
       )}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="isolate min-w-0 overflow-hidden rounded-xl border border-border bg-card">

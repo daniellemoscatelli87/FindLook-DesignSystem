@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ChevronRight, ImagePlus, Info, Lightbulb, MessageCircleQuestion, Search, X, XCircle } from "lucide-react";
+import { ChevronRight, ImagePlus, Info, MessageCircleQuestion, Search, X, XCircle } from "lucide-react";
 import { cn } from "./utils";
+import { Nota } from "./nota";
 import { Button } from "./button";
 import { Label } from "./label";
 import { Textarea } from "./textarea";
@@ -164,10 +165,7 @@ function BuscaDePecas({
           }}
           className="min-h-24 resize-y bg-card text-body"
         />
-        <div className="flex items-start gap-3 rounded-md border border-warning/20 bg-warning-muted px-4 py-3">
-          <Lightbulb className="mt-1 size-5 shrink-0 text-warning-text" aria-hidden />
-          <p id={idDica} className="flex-1 text-body-sm leading-relaxed text-foreground">{tx.dica}</p>
-        </div>
+        <Nota id={idDica} tipo="dica">{tx.dica}</Nota>
         {erroDescricao && (
           <p id={idErro} role="alert" className="flex items-start gap-1 text-body-sm leading-5 font-medium text-primary-text">
             <XCircle className="mt-1 size-4 shrink-0" aria-hidden />
