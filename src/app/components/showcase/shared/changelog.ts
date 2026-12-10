@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): descrição menor e mais leve na lista lateral'),
+    desc: pt('Na lista lateral, a descrição da etapa fica em 12 px e com peso leve, abaixo do título.'),
+    detalhes: pt('Rodada 15 (10/12/2026), pedido da dona do produto: "a descrição da etapa pode ter uma fonte menor e peso mais light". A descrição passa de --text-body-sm (14 px) em peso normal para --text-label (12 px) com font-light (300), no --muted-foreground; contraste de cerca de 5,5:1 no fundo do card nos dois design systems.'),
+    page: "stepper", anchor: "stepper-modelo-lateral",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): lista lateral sem os dados preenchidos'),
     desc: pt('Na lista lateral, cada etapa mostra só o ícone, o título e a descrição curta, como no acordeão.'),
     detalhes: pt('Rodada 14 (10/12/2026), pedido da dona do produto: "essa variação do stepper deve seguir a mesma regra adotada para o anterior, a etapa mostra icone, titulo e breve descrição da etapa. Não mostra dados preenchidos". O modelo passa a se chamar Lista lateral; a propriedade resumo sai das etapas, porque nenhum modelo mostra mais o que foi preenchido (o leitor de tela também lê a descrição).'),

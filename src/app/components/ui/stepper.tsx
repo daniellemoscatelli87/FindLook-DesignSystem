@@ -427,7 +427,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
                     <Marcador estado={e} indice={i} icone={et.icone} comCheck tamanho="size-10 text-body-sm" clicavel={clicavel(i)} timeline />
                     <span aria-hidden className="flex min-w-0 flex-col pt-2">
                       <span className={cn("text-body leading-tight", corDoNome(e), clicavel(i) && nomeClicavel)}>{et.titulo}</span>
-                      {et.descricao && <span className="mt-1 text-body-sm leading-snug text-muted-foreground">{et.descricao}</span>}
+                      {et.descricao && <span className="mt-1 text-label font-light leading-snug text-muted-foreground">{et.descricao}</span>}
                       {comMensagem(e) && <MensagemDoEstado estado={e} nome={comMaiuscula(tx[e])} contexto={et.contexto} />}
                     </span>
                     <span className="sr-only">{falado(i)}</span>
