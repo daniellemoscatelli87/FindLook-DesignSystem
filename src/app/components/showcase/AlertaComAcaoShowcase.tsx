@@ -1,8 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ListaDeRequisitos } from "../ui/progresso-de-requisitos";
+import { ContagemDeRequisitos, ListaDeRequisitos } from "../ui/progresso-de-requisitos";
+
+const REQUISITOS_DE_EXEMPLO = [
+  { rotulo: "Dias de cadastro", atual: 15, meta: 15, unidade: "dias" },
+  { rotulo: "Pedidos respondidos", atual: 8, meta: 8 },
+  { rotulo: "Avaliações recebidas", atual: 1, meta: 3, comoAvancar: "Faltam 2. Peça uma avaliação a quem já concluiu um pedido com você." },
+];
 import { CardComCabecalho } from "../ui/painel-dados";
-import { ChipDeEstado } from "../ui/chip-de-estado";
-import { ArrowRight, ClipboardCheck, Clock, ListChecks, Loader2 } from "lucide-react";
+import { ArrowRight, ClipboardCheck, ListChecks, Loader2 } from "lucide-react";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "../ui/alerta-com-acao";
 import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
@@ -145,16 +150,13 @@ export function AlertaComAcaoDoc() {
           icone={<ListChecks />}
           titulo="Requisitos para participar"
           descricao="Para participar, sua conta precisa:"
-          acao={<ChipDeEstado tom="aviso" icone={<Clock />}>2 de 3 cumpridos</ChipDeEstado>}
+          recorte={<ContagemDeRequisitos itens={REQUISITOS_DE_EXEMPLO} />}
           nivel={3}
         >
           <ListaDeRequisitos
-            itens={[
-              { rotulo: "Dias de cadastro", atual: 15, meta: 15, unidade: "dias" },
-              { rotulo: "Pedidos respondidos", atual: 8, meta: 8 },
-              { rotulo: "Avaliações recebidas", atual: 1, meta: 3, comoAvancar: "Faltam 2. Peça uma avaliação a quem já concluiu um pedido com você." },
-            ]}
-            aoCumprir="o recurso é liberado na sua conta."
+            itens={REQUISITOS_DE_EXEMPLO}
+            aoCumprir={<><strong>Cumpra todos os requisitos</strong> e libere o recurso na sua conta.</>}
+            aoConcluir={<>Tudo pronto! O recurso foi <strong>liberado na sua conta</strong>.</>}
           />
         </CardComCabecalho>
       </div>

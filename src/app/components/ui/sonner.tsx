@@ -35,31 +35,71 @@ function useCelular() {
 }
 
 /**
+ * Altura do cabeçalho que está no topo da tela (o cabeçalho do site ou a barra do painel), para a faixa do aviso
+ * cobri-lo por inteiro. Mede de novo ao rolar e ao mudar o tamanho da tela (o cabeçalho pode encolher ou sumir).
+ * Sem cabeçalho no topo, usa --altura-cabecalho ou 64 px.
+ */
+function useAlturaDoCabecalho(ativo: boolean) {
+  const [altura, setAltura] = React.useState(64);
+  React.useEffect(() => {
+    if (!ativo) return;
+    let quadro = 0;
+    const medir = () => {
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() => {
+        let baixo = 0;
+        document.querySelectorAll<HTMLElement>("header, [data-slot='barra-superior-do-painel']").forEach((el) => {
+          if (el.closest("[data-sonner-toaster]")) return;
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.height <= 120 && r.top <= 1 && r.bottom > 0 && r.width >= window.innerWidth * 0.6) baixo = Math.max(baixo, r.bottom);
+        });
+        const variavel = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-cabecalho"));
+        setAltura(Math.round(baixo || variavel || 64));
+      });
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    window.addEventListener("scroll", medir, { passive: true, capture: true });
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("resize", medir);
+      window.removeEventListener("scroll", medir, { capture: true });
+    };
+  }, [ativo]);
+  return altura;
+}
+
+/**
  * Aviso temporário (toast)
  *
  * Conta o resultado de uma ação e some sozinho. Monte <Toaster /> uma vez na raiz do app e chame toast.success(),
  * toast.error(), toast.warning(), toast.info() ou toast.loading() de "sonner" (prefira sempre um tipo: o tipo dá a cor
  * e o ícone).
- *  - Computador e tablet: uma faixa de ponta a ponta no topo da tela, por cima do cabeçalho, com o ícone e o texto
- *    centralizados e o Fechar ("x") no canto direito. Desce de cima e, no fim do tempo, some subindo.
- *  - Celular: uma barra no rodapé, na largura da tela com 16 px de margem, cantos retos, com o ícone e o texto à
- *    esquerda e o Fechar à direita. Sobe de baixo e some descendo.
+ *  - Computador e tablet: uma faixa de ponta a ponta no topo da tela, da altura do cabeçalho, cobrindo-o por inteiro,
+ *    com o ícone e o texto centralizados e o Fechar ("x") no canto direito. O texto é uma frase só, em negrito, numa
+ *    linha: o título e a descrição aparecem juntos, com um ponto entre eles. Por isso, escreva o título sem ponto final
+ *    e a descrição como frase completa (ex.: título "Não foi possível salvar o registro", descrição "Confira a conexão
+ *    e tente novamente."). Desce de cima e, no fim do tempo, some subindo.
+ *  - Celular: uma barra no rodapé, na largura da tela com 16 px de margem, cantos retos, borda discreta e sombra, com
+ *    o ícone e o texto à esquerda e o Fechar à direita; o título em negrito em cima e a descrição embaixo, em cinza.
+ *    Sobe de baixo e some descendo.
  *  - Cor: a mesma linguagem do alerta, com o mesmo sentido: sucesso verde, erro vermelho, aviso âmbar, informação azul.
- *    Fundo claro na cor do tipo, borda na cor do tipo, ícone e título na cor de texto do tipo, descrição em cinza.
- *    O carregando usa o tom de informação.
+ *    Fundo claro na cor do tipo, borda na cor do tipo, ícone e texto em negrito na cor de texto do tipo. O carregando
+ *    usa o tom de informação.
  *  - Tempo: uma linha fina no pé, na cor do tipo, cresce da esquerda para a direita (o sentido da leitura) e, quando
  *    chega ao fim, o aviso some; para enquanto o mouse está em cima. Sem a linha no carregando (não tem prazo) e com
  *    "menos movimento".
  *  - Movimento: entra e sai deslizando, com os tempos do DS; com "menos movimento", só aparece e some.
  *  - O Fechar tem 32 px de desenho e 44 px de área de toque no celular.
- * Tudo vem dos tokens do alerta (--success, --error, --warning, --info e as cores de texto), --popover, --shadow-md e
- * os tokens de movimento. O arquivo é o mesmo nos dois design systems.
+ * Tudo vem dos tokens do alerta (--success, --error, --warning, --info e as cores de texto), --popover,
+ * --shadow-md, --shadow-xl e os tokens de movimento. O arquivo é o mesmo nos dois design systems.
  */
 const tom = (t: "sucesso" | "erro" | "aviso" | "info") => variaveisDoAlerta({ tom: t });
 
 const Toaster = ({ duration = 5000, ...props }: ToasterProps) => {
   const tema = useTemaDoDocumento();
   const celular = useCelular();
+  const alturaDoCabecalho = useAlturaDoCabecalho(!celular);
 
   return (
     <Sonner
@@ -83,17 +123,20 @@ const Toaster = ({ duration = 5000, ...props }: ToasterProps) => {
         classNames: {
           toast: cn(
             "[--aviso-tinta:color-mix(in_oklab,var(--alerta-cor)_calc(var(--alerta-fundo)+5%),transparent)]",
-            "relative flex w-full items-center gap-3 overflow-hidden bg-popover bg-[image:linear-gradient(var(--aviso-tinta),var(--aviso-tinta))] py-3 pr-14 pl-4 text-left font-sans text-body-sm leading-5 shadow-[var(--shadow-md)]",
-            // Computador: faixa do topo, centralizada, com borda só embaixo. Celular: barra de cantos retos com borda inteira.
-            "border-[color:color-mix(in_oklab,var(--alerta-cor)_35%,transparent)] sm:justify-center sm:border-b sm:pl-14 max-sm:border",
+            "relative flex w-full items-center gap-3 overflow-hidden bg-popover bg-[image:linear-gradient(var(--aviso-tinta),var(--aviso-tinta))] py-3 pr-14 pl-4 text-left font-sans text-body-sm leading-5",
+            // Computador: faixa do topo, da altura do cabeçalho, centralizada, com borda só embaixo e sombra leve.
+            "sm:min-h-[var(--aviso-altura)] sm:justify-center sm:border-b sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_35%,transparent)] sm:pl-14 sm:shadow-[var(--shadow-md)]",
+            // Celular: barra de cantos retos, borda discreta e sombra mais forte (ela fica perto do pé da tela).
+            "max-sm:border max-sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_18%,transparent)] max-sm:shadow-[var(--shadow-xl)]",
             // Linha do tempo: cresce da esquerda para a direita no tempo do aviso e para com o mouse em cima.
             "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-[color:var(--alerta-cor)] after:opacity-70 after:content-['']",
             "after:animate-[ds-progresso_var(--aviso-duracao)_linear_both] group-hover/toaster:after:[animation-play-state:paused] motion-reduce:after:hidden",
           ),
           icon: "!m-0 flex !size-6 shrink-0 items-center justify-center text-[color:var(--alerta-texto)] [&>svg]:!size-6",
-          content: "flex min-w-0 flex-col gap-0.5 max-sm:flex-1",
-          title: "font-bold text-[color:var(--alerta-texto)] sm:text-body sm:leading-6",
-          description: "text-muted-foreground",
+          // Computador: título e descrição numa frase só (ponto entre eles), em negrito; celular: um embaixo do outro.
+          content: "flex min-w-0 flex-col gap-0.5 max-sm:flex-1 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-1 sm:gap-y-0",
+          title: "font-bold text-[color:var(--alerta-texto)] sm:text-body sm:leading-6 sm:[&:has(+[data-description])]:after:content-['.']",
+          description: "text-muted-foreground sm:text-body sm:leading-6 sm:font-bold sm:text-[color:var(--alerta-texto)]",
           closeButton:
             "!absolute !top-1/2 !right-3 !left-auto !flex !size-8 !-translate-y-1/2 !transform-none items-center justify-center rounded-full !border-0 !bg-transparent text-[color:var(--alerta-texto)] transition-colors duration-[var(--duration-fast)] hover:!bg-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none toque:after:absolute toque:after:top-1/2 toque:after:left-1/2 toque:after:size-11 toque:after:-translate-x-1/2 toque:after:-translate-y-1/2 toque:after:content-[''] [&>svg]:size-4",
           actionButton:
@@ -112,6 +155,7 @@ const Toaster = ({ duration = 5000, ...props }: ToasterProps) => {
         {
           "--width": "100%",
           "--aviso-duracao": `${duration}ms`,
+          "--aviso-altura": `${alturaDoCabecalho}px`,
         } as React.CSSProperties
       }
       {...props}

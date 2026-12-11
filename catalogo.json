@@ -6,7 +6,7 @@
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
     "arquivosDeComponentes": 176,
-    "componentesExportados": 556,
+    "componentesExportados": 557,
     "templatesEPadroesSoEmDemonstracao": 125,
     "secoesComMarcacaoAMao": 54,
     "tokens": 200,
@@ -6123,18 +6123,6 @@
           ]
         },
         {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": "alerta-com-acao",
-          "titulo": "Alerta com ação",
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 409,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "badges",
@@ -6190,6 +6178,18 @@
           "arquivo": "src/app/components/showcase/HeroShowcase.tsx",
           "linha": 107,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 851,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
           ]
@@ -15694,13 +15694,14 @@
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 82,
+          "linha": 84,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
             "variante",
+            "borda",
             "className",
             "children"
           ],
@@ -16516,7 +16517,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 804,
+          "linha": 846,
           "descricao": "",
           "props": [
             "icone",
@@ -16528,6 +16529,7 @@
             "fundo",
             "iconeGrande",
             "rodape",
+            "recorte",
             "children",
             "className",
             "id",
@@ -16540,7 +16542,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 843,
+          "linha": 886,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -16559,7 +16561,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 931,
+          "linha": 974,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -16575,7 +16577,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 957,
+          "linha": 1000,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -16590,7 +16592,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 976,
+          "linha": 1019,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -16603,7 +16605,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 996,
+          "linha": 1039,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -16614,7 +16616,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1044,
+          "linha": 1087,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -16632,7 +16634,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1092,
+          "linha": 1135,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -18231,13 +18233,25 @@
           "reexportaDe": null
         },
         {
+          "nome": "ContagemDeRequisitos",
+          "tipo": "componente",
+          "linha": 78,
+          "descricao": "Contagem de requisitos cumpridos, para o recorte do card: check verde enquanto falta algum, troféu quando todos estão cumpridos.",
+          "props": [
+            "itens",
+            "rotulo"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "ListaDeRequisitos",
           "tipo": "componente",
-          "linha": 71,
+          "linha": 89,
           "descricao": "",
           "props": [
             "itens",
             "aoCumprir",
+            "aoConcluir",
             "rotulos",
             "className"
           ],
@@ -18271,6 +18285,7 @@
           "linha": 409,
           "uso": "dentro de outro exemplo",
           "exports": [
+            "ContagemDeRequisitos",
             "ListaDeRequisitos"
           ]
         },
@@ -18283,6 +18298,7 @@
           "linha": 851,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
+            "ContagemDeRequisitos",
             "ListaDeRequisitos"
           ]
         }
@@ -20187,7 +20203,7 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 60,
+          "linha": 99,
           "descricao": "",
           "props": [
             "duration"
@@ -25081,7 +25097,7 @@
       "nome": "DemoInfoFechavel",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 68,
+      "linha": 73,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25106,7 +25122,7 @@
       "nome": "AlertaComAcaoDoc",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 127,
+      "linha": 132,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25124,7 +25140,7 @@
         "AlertaComAcao",
         "BotaoDoAlerta",
         "CardComCabecalho",
-        "ChipDeEstado",
+        "ContagemDeRequisitos",
         "GradeDeCards",
         "LinkDoAlerta",
         "ListaDeRequisitos"

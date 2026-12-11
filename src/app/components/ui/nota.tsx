@@ -25,12 +25,12 @@ import { IconeComBase } from "./painel-dados";
  *    (escondida dos leitores de tela).
  *  - Ocupa a largura do conteúdo em volta; não tem fechar nem ação.
  *
- * Variante "branca" (`variante="branca"`): o mesmo conteúdo num card branco (--card), sem borda.
+ * Variante "branca" (`variante="branca"`): o mesmo conteúdo num card branco (--card).
  *  - O ícone fica sozinho à esquerda, numa base redonda de 40 px; à direita, o termo em negrito em cima e a descrição
  *    embaixo. Sem linha de separação.
  *  - A onda fica no canto inferior esquerdo, perto do ícone, na mesma cor da base do ícone (--primary-muted).
- *  - Sem borda, o card só se separa do que está em volta pelo fundo: use sobre um fundo que não seja branco (a página
- *    cinza, por exemplo). Sobre o branco, use a variante padrão, com caixa.
+ *  - Sobre um fundo cinza (a página, por exemplo), fica sem borda: o fundo já separa o card. Sobre um fundo branco ou
+ *    muito claro, use `borda`: uma borda fina de 1 px na cor das bordas, para o card não se misturar com a página.
  */
 type TipoDaNota = "dica" | "observacao";
 type VarianteDaNota = "caixa" | "branca";
@@ -43,8 +43,10 @@ type NotaProps = React.ComponentProps<"div"> & {
   rotulo?: React.ReactNode;
   /** Troca o ícone do tipo (ícone lucide). */
   icone?: React.ReactNode;
-  /** "caixa" (padrão): caixa com borda, termo embaixo do ícone. "branca": card branco sem borda, termo acima da descrição. */
+  /** "caixa" (padrão): caixa com borda, termo embaixo do ícone. "branca": card branco (sem borda; com `borda`, borda fina), termo acima da descrição. */
   variante?: VarianteDaNota;
+  /** Só na variante "branca": borda fina, para usar sobre fundo branco ou muito claro. */
+  borda?: boolean;
 };
 
 /** Onda da variante branca: canto inferior esquerdo, na cor da base do ícone. */
@@ -79,7 +81,7 @@ function OndaDaNota() {
   );
 }
 
-function Nota({ tipo = "observacao", rotulo, icone, variante = "caixa", className, children, ...props }: NotaProps) {
+function Nota({ tipo = "observacao", rotulo, icone, variante = "caixa", borda = false, className, children, ...props }: NotaProps) {
   const Icone = ICONE_DO_TIPO[tipo];
   const termo = rotulo ?? TERMO_DO_TIPO[tipo];
   const termoLimpo = typeof termo === "string" ? termo.replace(/\s*:\s*$/, "") : termo;
@@ -89,7 +91,8 @@ function Nota({ tipo = "observacao", rotulo, icone, variante = "caixa", classNam
         data-slot="nota"
         data-tipo={tipo}
         data-variante="branca"
-        className={cn("@container/nota relative isolate min-w-0 overflow-hidden rounded-lg bg-card text-left text-body-sm leading-5 text-wrap", className)}
+        data-borda={borda || undefined}
+        className={cn("@container/nota relative isolate min-w-0 overflow-hidden rounded-lg bg-card text-left text-body-sm leading-5 text-wrap", borda && "border border-border", className)}
         {...props}
       >
         <OndaDaNotaBranca />

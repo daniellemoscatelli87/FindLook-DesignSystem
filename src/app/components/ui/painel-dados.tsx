@@ -783,6 +783,44 @@ function DivisorSuave({ className, orientacao = "horizontal" }: { className?: st
   );
 }
 
+/* ── Recorte do canto do card ──────── */
+/* A marcação fica num recorte do canto superior direito: a borda do card desce em curva (canto côncavo embaixo do
+   recorte, cantos convexos nas pontas), sempre com a mesma borda de 1 px e o raio do card. A largura do recorte vai
+   para --largura-do-recorte, para o título do card não passar por baixo dele. */
+function RecorteDoCard({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    const card = el?.parentElement;
+    if (!el || !card) return;
+    const medir = () => card.style.setProperty("--largura-do-recorte", `${Math.max(0, el.offsetWidth - 8)}px`);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const fundo = "bg-[var(--fundo-do-recorte,var(--background))]";
+  return (
+    <>
+      <div
+        ref={ref}
+        data-slot="recorte-do-card"
+        className={cn("absolute -top-px -right-px z-[1] flex h-8 items-center gap-1.5 rounded-bl-lg border-b border-l border-border px-4 text-body-sm font-bold whitespace-nowrap text-muted-foreground tabular-nums [&_svg]:size-4 [&_svg]:shrink-0", fundo)}
+      >
+        {children}
+      </div>
+      {/* Canto convexo antes do recorte (onde a borda de cima do card começa a descer). */}
+      <span aria-hidden className={cn("absolute -top-px z-[2] size-[var(--radius-lg)]", fundo)} style={{ right: "calc(var(--largura-do-recorte, 0px) + 6px)" }}>
+        <span className="block size-full rounded-tr-lg border-t border-r border-border bg-card" />
+      </span>
+      {/* Canto convexo depois do recorte (onde a borda volta a descer pela direita). */}
+      <span aria-hidden className={cn("absolute -right-px z-[2] size-[var(--radius-lg)] top-[calc(2rem-2px)]", fundo)}>
+        <span className="block size-full rounded-tr-lg border-t border-r border-border bg-card" />
+      </span>
+    </>
+  );
+}
+
 /* ── Card com cabeçalho de ícone ──────── */
 /**
  * Card branco das páginas do painel (padrão "Só borda": 1 px, sem sombra): ícone na base rosa clara (a mesma do
@@ -799,19 +837,24 @@ function DivisorSuave({ className, orientacao = "horizontal" }: { className?: st
  * iconeGrande: base do ícone de 44 px (itens de destaque), para cards de abertura de página.
  * rodape: a ação do card embaixo do conteúdo (ex.: "Ver detalhes"), na linha da ação (AcoesDoCard: divisor e o botão à
  * direita; no celular, na largura toda).
+ * recorte: uma marcação curta (ícone e poucas palavras) num recorte do canto superior direito: a borda do card desce em
+ * curva e a marcação fica fora do card, sobre o fundo da página. Serve para um estado que resume o card inteiro (ex.:
+ * "2 de 3 cumpridos"). O recorte usa a cor do fundo da página (--background); sobre outro fundo, defina
+ * --fundo-do-recorte no card. Em card estreito, o cabeçalho desce para baixo do recorte. Não use junto com acao.
  */
 type EstiloDoCabecalhoDoCard = "divisor" | "simples" | "destaque";
-function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo", cabecalho = "divisor", fundo = "card", iconeGrande = false, rodape, children, className, id, nivel = 2, sangria = false, idDoTitulo }: { icone: React.ReactNode; titulo: React.ReactNode; descricao?: React.ReactNode; acao?: React.ReactNode; tom?: TomDoIcone; cabecalho?: EstiloDoCabecalhoDoCard; fundo?: "card" | "marca"; iconeGrande?: boolean; /** A ação do card, embaixo do conteúdo (ex.: "Ver detalhes"). */ rodape?: React.ReactNode; children?: React.ReactNode; className?: string; id?: string; nivel?: 2 | 3 | 4; /** O conteúdo vai de ponta a ponta do card (listas com hover de linha inteira). */ sangria?: boolean; /** Id do título (aria-labelledby da seção). */ idDoTitulo?: string }) {
+function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo", cabecalho = "divisor", fundo = "card", iconeGrande = false, rodape, recorte, children, className, id, nivel = 2, sangria = false, idDoTitulo }: { icone: React.ReactNode; titulo: React.ReactNode; descricao?: React.ReactNode; acao?: React.ReactNode; /** Marcação curta num recorte do canto superior direito do card (ex.: a contagem de uma lista de requisitos). */ recorte?: React.ReactNode; tom?: TomDoIcone; cabecalho?: EstiloDoCabecalhoDoCard; fundo?: "card" | "marca"; iconeGrande?: boolean; /** A ação do card, embaixo do conteúdo (ex.: "Ver detalhes"). */ rodape?: React.ReactNode; children?: React.ReactNode; className?: string; id?: string; nivel?: 2 | 3 | 4; /** O conteúdo vai de ponta a ponta do card (listas com hover de linha inteira). */ sangria?: boolean; /** Id do título (aria-labelledby da seção). */ idDoTitulo?: string }) {
   const gerado = React.useId();
   const tid = idDoTitulo ?? gerado;
   const Titulo = `h${nivel}` as "h2" | "h3" | "h4";
   const temConteudo = children !== undefined && children !== null && children !== false;
   const destaque = cabecalho === "destaque";
   return (
-    <section id={id} aria-labelledby={tid} data-slot="card-com-cabecalho" data-cabecalho={cabecalho} className={cn("@container min-w-0 rounded-lg p-4 @xl:p-5", fundo === "marca" ? "border border-primary/10 bg-[linear-gradient(160deg,var(--primary-muted),var(--card)_75%)]" : superficieDoCard, className)}>
+    <section id={id} aria-labelledby={tid} data-slot="card-com-cabecalho" data-cabecalho={cabecalho} className={cn("@container min-w-0 rounded-lg p-4 @xl:p-5", recorte && "relative", fundo === "marca" ? "border border-primary/10 bg-[linear-gradient(160deg,var(--primary-muted),var(--card)_75%)]" : superficieDoCard, className)}>
       {/* Cabeçalho: ícone, título e descrição; a ação fica à direita quando o card tem espaço (448 px ou
           mais) e, em card estreito, desce para baixo da descrição, na coluna do texto (mesma borda do título). */}
-      <div data-slot="cabecalho-do-card" className={cn("grid items-start gap-x-3", destaque ? "grid-cols-[auto_auto_minmax(0,1fr)]" : "grid-cols-[auto_minmax(0,1fr)]", acao && (destaque ? "@md:grid-cols-[auto_auto_minmax(0,1fr)_auto]" : "@md:grid-cols-[auto_minmax(0,1fr)_auto]"), temConteudo && (cabecalho === "simples" || destaque) && "mb-5")}>
+      {recorte && <RecorteDoCard>{recorte}</RecorteDoCard>}
+      <div data-slot="cabecalho-do-card" className={cn("grid items-start gap-x-3", recorte && "mt-7 @md:mt-0 @md:pr-[var(--largura-do-recorte)]", destaque ? "grid-cols-[auto_auto_minmax(0,1fr)]" : "grid-cols-[auto_minmax(0,1fr)]", acao && (destaque ? "@md:grid-cols-[auto_auto_minmax(0,1fr)_auto]" : "@md:grid-cols-[auto_minmax(0,1fr)_auto]"), temConteudo && (cabecalho === "simples" || destaque) && "mb-5")}>
         {/* Mesma base de ícone do CardIndicador ("Produtos publicados"): IconeComBase no tamanho padrão (44 px com
             iconeGrande ou no cabeçalho destaque). O card não se toca: ícone informativo (ou desabilitado). */}
         <IconeComBase tom={tomSemClique(tom)} tamanho={iconeGrande || destaque ? "lg" : "md"}>{icone}</IconeComBase>
