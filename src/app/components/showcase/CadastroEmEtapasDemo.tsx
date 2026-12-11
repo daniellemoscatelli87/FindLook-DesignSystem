@@ -334,8 +334,7 @@ export function CadastroEmEtapasDemo() {
                       icone={<UserRoundCog />}
                       titulo="Quem deve ser o responsável?"
                       paragrafos={["A pessoa que vai administrar a conta da loja: configurações, assinatura e cobrança."]}
-                      destaque="Seus dados pessoais não aparecem no perfil público da loja."
-                     
+                      nota="Seus dados pessoais não aparecem no perfil público da loja."
                     />
                   }
                   barra={barra()}

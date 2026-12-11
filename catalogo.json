@@ -3039,7 +3039,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 51,
+          "linha": 52,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3047,7 +3047,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 54,
+          "linha": 55,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3055,7 +3055,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 73,
+          "linha": 74,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3063,7 +3063,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 96,
+          "linha": 97,
           "descricao": "",
           "props": [
             "variante",
@@ -3080,7 +3080,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 170,
+          "linha": 171,
           "descricao": "",
           "props": [
             "aberta",
@@ -3094,7 +3094,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 223,
+          "linha": 224,
           "descricao": "",
           "props": [
             "etapas",
@@ -3116,7 +3116,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 289,
+          "linha": 290,
           "descricao": "",
           "props": [
             "titulo",
@@ -3136,7 +3136,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 339,
+          "linha": 340,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3154,13 +3154,14 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 416,
+          "linha": 420,
           "descricao": "",
           "props": [
             "icone",
             "titulo",
             "paragrafos",
             "destaque",
+            "nota",
             "tom",
             "iconeDestaque",
             "className"
@@ -3170,7 +3171,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 436,
+          "linha": 445,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3182,7 +3183,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 459,
+          "linha": 468,
           "descricao": "",
           "props": [
             "valor",
@@ -3199,7 +3200,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 483,
+          "linha": 492,
           "descricao": "",
           "props": [
             "rotulo",
@@ -24302,7 +24303,7 @@
       "nome": "CombinacoesDoCadastro",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
-      "linha": 750,
+      "linha": 749,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",

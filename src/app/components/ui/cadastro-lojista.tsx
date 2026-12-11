@@ -7,6 +7,7 @@ import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
+import { Nota } from "./nota";
 import { Campo, MensagemDeErro, GradeDeCampos, ResumoDeErros, AnuncioDeErros, type CampoProps, type ErroDoResumo } from "./campo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "./drawer";
@@ -406,6 +407,9 @@ type LateralDaEtapaProps = {
   titulo: string;
   paragrafos?: string[];
   destaque?: string;
+  /** Explicação curta que não é um aviso (por exemplo, "Seus dados não aparecem no perfil público."): vai numa Nota
+      do tipo observação, e não num Alerta. */
+  nota?: string;
   tom?: keyof typeof TONS_LATERAL;
   /** Ícone do Alerta (lucide). Sem ele, o Alerta fica sem ícone, o recomendado na coluna lateral: o texto ganha a
       largura toda (com ícone, numa lateral de 18rem, sobram cerca de 130 px para o texto). */
@@ -413,7 +417,7 @@ type LateralDaEtapaProps = {
   className?: string;
 };
 
-function LateralDaEtapa({ icone, titulo, paragrafos = [], destaque, tom = "info", iconeDestaque, className }: LateralDaEtapaProps) {
+function LateralDaEtapa({ icone, titulo, paragrafos = [], destaque, nota, tom = "info", iconeDestaque, className }: LateralDaEtapaProps) {
   const id = React.useId();
   return (
     <aside data-slot="lateral-da-etapa" aria-labelledby={id} className={cn("@container/lateral min-w-0 self-start rounded-xl border border-border bg-card p-5 @min-[56rem]/etapa:p-6", className)}>
@@ -427,6 +431,11 @@ function LateralDaEtapa({ icone, titulo, paragrafos = [], destaque, tom = "info"
           {iconeDestaque}
           <AlertDescription>{destaque}</AlertDescription>
         </Alert>
+      )}
+      {nota && (
+        <Nota tipo="observacao" className="mt-4">
+          {nota}
+        </Nota>
       )}
     </aside>
   );
