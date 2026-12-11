@@ -296,7 +296,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
         )}
       >
         <div className="min-w-0">
-          <h2 ref={tituloRef} tabIndex={-1} className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none [text-wrap:pretty]">
+          <h2 ref={tituloRef} tabIndex={-1} className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none">
             {titulo}
           </h2>
           {explicacao && <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{explicacao}</p>}

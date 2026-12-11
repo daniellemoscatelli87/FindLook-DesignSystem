@@ -16,7 +16,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 }
 
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 export function SecaoBeneficiosDosDoisLados({ id, lados, ficticio = false, api, html }: { id: string; lados: LadoDosBeneficios[]; ficticio?: boolean; api: string; html: string }) {

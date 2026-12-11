@@ -87,8 +87,7 @@ function useAlturaDoCabecalho(ativo: boolean) {
  *  - Cor: a mesma linguagem do alerta, com o mesmo sentido: sucesso verde, erro vermelho, aviso âmbar, informação azul.
  *    Fundo claro na cor do tipo, borda na cor do tipo, ícone e texto em negrito na cor de texto do tipo. O carregando
  *    usa o tom de informação.
- *  - Quebra de linha: o texto preenche cada linha até o fim, como no alerta (sem jogar palavras para a linha de baixo
- *    para equilibrar as linhas).
+ *  - Quebra de linha: o texto preenche cada linha até o fim, como todo texto do DS.
  *  - Tempo: uma linha fina no pé, na cor do tipo, cresce da esquerda para a direita (o sentido da leitura) e, quando
  *    chega ao fim, o aviso some; para enquanto o mouse está em cima. Sem a linha no carregando (não tem prazo) e com
  *    "menos movimento".

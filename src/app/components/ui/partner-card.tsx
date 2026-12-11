@@ -105,7 +105,7 @@ export function PartnerCard({
             <EtiquetaComMarcador tamanho="pequena" variante={dark ? "contorno" : "clara"}>{eyebrow}</EtiquetaComMarcador>
           </div>
         )}
-        <h3 className={cn("font-bold [text-wrap:pretty]", titleSize[size], dark ? "text-white" : "text-foreground")} style={{ fontFamily: "var(--font-sans)" }}>
+        <h3 className={cn("font-bold", titleSize[size], dark ? "text-white" : "text-foreground")} style={{ fontFamily: "var(--font-sans)" }}>
           {/* Destaque no tom do lenço só em texto grande; o título pequeno (18 px) no fundo claro usa o pink de texto */}
           {withHighlight(title, size === "p" && !dark ? "text-primary-text" : "text-primary-destaque")}
         </h3>

@@ -138,7 +138,7 @@ export function Novidades({ onNavigate }: { onNavigate: (page: string, anchor?: 
       titulo: bi(e.title),
       descricao: (
         <>
-          <span className="block [text-wrap:pretty]">{bi(e.desc)}</span>
+          <span className="block">{bi(e.desc)}</span>
           <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <ChipDeEstado tom={tipo.tom} icone={<tipo.Icone />}>{t(tipo.en, tipo.pt)}</ChipDeEstado>
             <time className="text-label text-muted-foreground">{data(e.date)}</time>

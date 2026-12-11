@@ -19,7 +19,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 }
 
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 export function MenuDaContaDocs() {

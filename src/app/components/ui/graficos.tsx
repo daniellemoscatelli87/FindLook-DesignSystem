@@ -644,7 +644,7 @@ function MapaCoropletico({
         >
           <span className="inline-flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-full border border-border bg-card py-2 pl-2 pr-4 text-body-sm font-semibold text-foreground shadow-[var(--shadow-md)]">
             <IconeComBase tom="clicavel" redonda><Pointer aria-hidden /></IconeComBase>
-            <span className="[text-wrap:balance]">{avisoDaTrava}</span>
+            <span>{avisoDaTrava}</span>
           </span>
         </button>
       )}

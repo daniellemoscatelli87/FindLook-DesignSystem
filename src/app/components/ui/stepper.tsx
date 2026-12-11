@@ -374,7 +374,7 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
             <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
             </p>
-            {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground [text-wrap:pretty] animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
+            {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
           </div>
           {proxima && (
             <p className="hidden shrink-0 text-body-sm text-muted-foreground @min-[24rem]/stepper:block">

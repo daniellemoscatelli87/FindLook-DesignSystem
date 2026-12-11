@@ -54,7 +54,7 @@ function CartaoSobreOMapa({ titulo, numero, texto, acoes, ativo = false, nivel =
           <span className="inline-flex shrink-0 items-center rounded-full bg-primary px-2 text-body-sm font-bold tabular-nums text-primary-foreground">{numero}</span>
         )}
       </div>
-      {texto && <p className="m-0 mt-1 text-label leading-snug text-muted-foreground [text-wrap:pretty]">{texto}</p>}
+      {texto && <p className="m-0 mt-1 text-label leading-snug text-muted-foreground">{texto}</p>}
       {acoes && <div className="mt-2 flex flex-wrap items-center gap-2">{acoes}</div>}
     </section>
   );
