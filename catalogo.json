@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 174,
-    "componentesExportados": 550,
-    "templatesEPadroesSoEmDemonstracao": 123,
+    "arquivosDeComponentes": 176,
+    "componentesExportados": 557,
+    "templatesEPadroesSoEmDemonstracao": 124,
     "secoesComMarcacaoAMao": 54,
-    "tokens": 197,
+    "tokens": 200,
     "paginas": 41,
-    "ancoras": 338,
-    "propostas": 81
+    "ancoras": 343,
+    "propostas": 88
   },
   "componentes": [
     {
@@ -62,7 +62,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasOuAcordeao"
@@ -162,13 +162,25 @@
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "LinkDaAcao",
+          "tipo": "componente",
+          "linha": 62,
+          "descricao": "",
+          "props": [
+            "tom",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "AcoesDoCard",
           "tipo": "componente",
-          "linha": 30,
+          "linha": 102,
           "descricao": "",
           "props": [
             "info",
             "divisor",
+            "linksNoCelular",
             "className",
             "children"
           ],
@@ -176,6 +188,7 @@
         }
       ],
       "tipos": [
+        "AcaoEmLink",
         "AcoesDoCardProps"
       ],
       "variantes": {},
@@ -186,7 +199,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "AcoesDoCard"
@@ -197,19 +210,76 @@
     {
       "arquivo": "src/app/components/ui/alert.tsx",
       "nome": "alert",
-      "quandoUsar": "Alerta (padrão de todos os alertas): Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base (caixa de 44 px, cantos --radius-md, base na cor do estado a 18% ou 30% no aviso, ícone de 20 px na cor de ícone do estado), título de 15 px em negrito e o resto em 14 …",
+      "quandoUsar": "Alerta (padrão de todos os alertas): Um tamanho só, compacto no computador e no celular, para o alerta nunca ocupar espaço demais na tela. - Fundo e borda na cor do cenário (informação, sucesso, aviso, erro ou neutro): fundo do card com a cor do estado a 7% (9% no aviso) e borda a 22%. Respiro de 12 × 16 px e cantos de 16 px.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
+          "nome": "baseDoIconeDoAlerta",
+          "tipo": "utilitário",
+          "linha": 74,
+          "descricao": "Base do ícone: a cor do estado misturada com o card em sRGB (como a tinta do fundo); em oklab, o rosa do FindLook puxava para o vermelho e parecia de outra paleta.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "useDescricaoRecolhivel",
+          "tipo": "utilitário",
+          "linha": 83,
+          "descricao": "Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "TituloRecolhivel",
+          "tipo": "componente",
+          "linha": 123,
+          "descricao": "Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da linha, colado no topo do ícone.",
+          "props": [
+            "estado",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "CorpoRecolhivel",
+          "tipo": "componente",
+          "linha": 147,
+          "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
+          "props": [
+            "estado",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "BotaoFecharDoAlerta",
+          "tipo": "componente",
+          "linha": 170,
+          "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
+          "props": [
+            "onClick",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 73,
+          "linha": 191,
           "descricao": "",
           "props": [
             "className",
             "variant",
-            "tom",
+            "tamanho",
             "icone",
+            "tom",
+            "onFechar",
+            "rotuloFechar",
+            "ocultarIconeNoCelular",
+            "recolhivel",
             "children"
           ],
           "reexportaDe": null
@@ -217,20 +287,22 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 258,
           "descricao": "",
           "props": [
-            "className"
+            "className",
+            "children"
           ],
           "reexportaDe": null
         },
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 114,
+          "linha": 271,
           "descricao": "",
           "props": [
-            "className"
+            "className",
+            "children"
           ],
           "reexportaDe": null
         }
@@ -246,6 +318,10 @@
           "info",
           "warning",
           "error"
+        ],
+        "tamanho": [
+          "padrao",
+          "compacto"
         ]
       },
       "ondeVer": [
@@ -255,8 +331,8 @@
           "ancora": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 279,
-          "uso": "dentro de outro exemplo",
+          "linha": 318,
+          "uso": "direto",
           "exports": [
             "Alert",
             "AlertTitle",
@@ -269,7 +345,7 @@
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 302,
+          "linha": 406,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -297,7 +373,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -311,7 +387,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -457,13 +533,13 @@
     {
       "arquivo": "src/app/components/ui/alerta-com-acao.tsx",
       "nome": "alerta-com-acao",
-      "quandoUsar": "Alerta com ação: Aviso que pede uma ação de quem lê: ícone com base, título, descrição (com nota opcional) e, embaixo do texto, uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta). Regras: - as ações ficam sempre embaixo do texto, nunca ao lado; - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;",
+      "quandoUsar": "Alerta com ação: O mesmo desenho do Alert (ui/alert), com ações embaixo do texto: uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 40,
+          "linha": 50,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -471,7 +547,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 104,
           "descricao": "",
           "props": [
             "tom",
@@ -481,8 +557,11 @@
             "onFechar",
             "rotuloFechar",
             "destaque",
+            "ocultarIconeNoCelular",
+            "recolhivel",
             "itens",
             "rotulosDosItens",
+            "rotuloMaisAcoes",
             "className",
             "children"
           ],
@@ -491,8 +570,8 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 201,
-          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso).",
+          "linha": 307,
+          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "tom",
             "asChild",
@@ -503,8 +582,8 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 229,
-          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, em --foreground.",
+          "linha": 338,
+          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "asChild",
             "className"
@@ -533,7 +612,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 375,
+          "linha": 479,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -542,12 +621,48 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "AlertaComAcao"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AlertaComAcao"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AlertaComAcao"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -757,7 +872,7 @@
           "ancora": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 606,
+          "linha": 959,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -862,7 +977,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -946,7 +1061,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1036,7 +1151,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1122,7 +1237,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1134,7 +1249,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "BotaoDeAcoes"
@@ -1449,7 +1564,7 @@
         {
           "nome": "textosPadraoBusca",
           "tipo": "utilitário",
-          "linha": 30,
+          "linha": 31,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -1457,7 +1572,7 @@
         {
           "nome": "BuscaDePecas",
           "tipo": "componente",
-          "linha": 75,
+          "linha": 76,
           "descricao": "",
           "props": [
             "variante",
@@ -1477,7 +1592,7 @@
         {
           "nome": "BuscaNoCelular",
           "tipo": "componente",
-          "linha": 274,
+          "linha": 272,
           "descricao": "Barra fixa \"Encontrar peças\" que abre a busca numa gaveta inferior (celular).",
           "props": [
             "aberta",
@@ -1801,7 +1916,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1823,9 +1938,9 @@
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
           "ancora": "toasts",
-          "titulo": "Notificações (toast)",
+          "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 390,
+          "linha": 599,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1849,7 +1964,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 650,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1934,18 +2049,6 @@
           "titulo": "Lista de passos",
           "arquivo": "src/app/components/showcase/shared/PecasDoProdutoDocs.tsx",
           "linha": 70,
-          "uso": "direto",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "stepper",
-          "paginaRotulo": "Etapas (Stepper)",
-          "ancora": "stepper-demo",
-          "titulo": "Demonstração",
-          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 26,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2281,7 +2384,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2293,7 +2396,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2408,12 +2511,36 @@
           ]
         },
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 318,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "alerta-com-acao",
+          "titulo": "Alerta com ação",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 479,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2425,7 +2552,7 @@
           "ancora": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 552,
+          "linha": 905,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2546,6 +2673,42 @@
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
           "linha": 246,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2698,7 +2861,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoComIlustracao"
@@ -2888,7 +3051,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 48,
+          "linha": 52,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -2896,7 +3059,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 51,
+          "linha": 55,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -2904,7 +3067,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 70,
+          "linha": 74,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -2912,7 +3075,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 93,
+          "linha": 97,
           "descricao": "",
           "props": [
             "variante",
@@ -2929,7 +3092,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 167,
+          "linha": 171,
           "descricao": "",
           "props": [
             "aberta",
@@ -2943,14 +3106,20 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 201,
+          "linha": 224,
           "descricao": "",
           "props": [
             "etapas",
             "atual",
             "concluidas",
+            "comAtencao",
+            "aguardando",
+            "desabilitadas",
             "onIrPara",
             "rotulo",
+            "variante",
+            "tituloDaLista",
+            "aviso",
             "children",
             "className"
           ],
@@ -2959,7 +3128,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 232,
+          "linha": 290,
           "descricao": "",
           "props": [
             "titulo",
@@ -2979,7 +3148,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 282,
+          "linha": 340,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -2997,13 +3166,14 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 324,
+          "linha": 420,
           "descricao": "",
           "props": [
             "icone",
             "titulo",
             "paragrafos",
             "destaque",
+            "nota",
             "tom",
             "iconeDestaque",
             "className"
@@ -3013,7 +3183,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 344,
+          "linha": 445,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3025,7 +3195,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 367,
+          "linha": 468,
           "descricao": "",
           "props": [
             "valor",
@@ -3042,7 +3212,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 391,
+          "linha": 492,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3098,7 +3268,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "direto",
           "exports": [
             "CampoDoCadastro",
@@ -3115,6 +3285,41 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774,
+          "uso": "direto",
+          "exports": [
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa",
+            "ListaDeRevisao",
+            "BlocoDeRevisao",
+            "LinhaDeDado"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa",
+            "LateralDaEtapa",
+            "ListaDeRevisao",
+            "BlocoDeRevisao",
+            "LinhaDeDado"
+          ]
+        },
+        {
           "pagina": "campos",
           "paginaRotulo": "Campos e formulários",
           "ancora": "campo-padrao",
@@ -3124,6 +3329,40 @@
           "uso": "direto",
           "exports": [
             "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa",
+            "ListaDeRevisao",
+            "BlocoDeRevisao",
+            "LinhaDeDado"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa",
+            "ListaDeRevisao",
+            "BlocoDeRevisao",
+            "LinhaDeDado"
           ]
         }
       ]
@@ -3507,6 +3746,21 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "Campo",
+            "irAoPrimeiroErro",
+            "AnuncioDeErros",
+            "GradeDeCampos"
+          ]
+        },
+        {
           "pagina": "site",
           "paginaRotulo": "Moldura do site",
           "ancora": "site-conta",
@@ -3561,6 +3815,49 @@
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
           "linha": 246,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "irAoPrimeiroErro",
+            "AnuncioDeErros",
+            "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "irAoPrimeiroErro",
+            "AnuncioDeErros",
+            "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -4099,7 +4396,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "Card",
@@ -4623,7 +4920,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -4637,7 +4934,7 @@
           "ancora": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246,
+          "linha": 253,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card"
@@ -4753,7 +5050,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeNota"
@@ -4770,7 +5067,7 @@
         {
           "nome": "ListaDeRecursos",
           "tipo": "componente",
-          "linha": 65,
+          "linha": 66,
           "descricao": "ListaDeRecursos: a lista de recursos de um plano (incluído: check colorido na base cinza, o tom informativo; não incluído: traço cinza na base cinza, o tom desabilitado, e o texto em cinza), a mesma do CardDePreco.",
           "props": [
             "recursos",
@@ -4782,7 +5079,7 @@
         {
           "nome": "CardDePreco",
           "tipo": "componente",
-          "linha": 123,
+          "linha": 124,
           "descricao": "",
           "props": [
             "valor",
@@ -4830,7 +5127,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -4889,7 +5186,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "CardDePublicacao"
@@ -5346,6 +5643,19 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "GrupoDeCartoesDeEscolha",
+            "CartaoDeEscolha"
+          ]
+        },
+        {
           "pagina": "templates",
           "paginaRotulo": "Templates",
           "ancora": "template-dashboard",
@@ -5364,7 +5674,46 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GrupoDeCartoesDeEscolha",
+            "CartaoDeEscolha"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GrupoDeCartoesDeEscolha",
+            "CartaoDeEscolha"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GrupoDeCartoesDeEscolha",
+            "CartaoDeEscolha"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5642,7 +5991,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5792,7 +6141,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -5852,7 +6201,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -5949,7 +6298,7 @@
           "ancora": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 529,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "ChipFiltravel",
@@ -6002,7 +6351,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel",
@@ -6281,7 +6630,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -7445,15 +7794,15 @@
         {
           "nome": "DropdownMenuTrigger",
           "tipo": "componente",
-          "linha": 23,
-          "descricao": "",
+          "linha": 24,
+          "descricao": "forwardRef: funciona como filho de um Radix com asChild (por exemplo, dentro da Dica, o balão de ajuda).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "DropdownMenuContent",
           "tipo": "componente",
-          "linha": 34,
+          "linha": 30,
           "descricao": "",
           "props": [
             "className",
@@ -7464,7 +7813,7 @@
         {
           "nome": "DropdownMenuGroup",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 50,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7472,7 +7821,7 @@
         {
           "nome": "DropdownMenuItem",
           "tipo": "componente",
-          "linha": 62,
+          "linha": 58,
           "descricao": "",
           "props": [
             "className",
@@ -7484,7 +7833,7 @@
         {
           "nome": "DropdownMenuCheckboxItem",
           "tipo": "componente",
-          "linha": 85,
+          "linha": 81,
           "descricao": "",
           "props": [
             "className",
@@ -7496,7 +7845,7 @@
         {
           "nome": "DropdownMenuRadioGroup",
           "tipo": "componente",
-          "linha": 111,
+          "linha": 107,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7504,7 +7853,7 @@
         {
           "nome": "DropdownMenuRadioItem",
           "tipo": "componente",
-          "linha": 122,
+          "linha": 118,
           "descricao": "",
           "props": [
             "className",
@@ -7515,7 +7864,7 @@
         {
           "nome": "DropdownMenuLabel",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 142,
           "descricao": "",
           "props": [
             "className",
@@ -7526,7 +7875,7 @@
         {
           "nome": "DropdownMenuSeparator",
           "tipo": "componente",
-          "linha": 166,
+          "linha": 162,
           "descricao": "",
           "props": [
             "className"
@@ -7536,7 +7885,7 @@
         {
           "nome": "DropdownMenuShortcut",
           "tipo": "componente",
-          "linha": 179,
+          "linha": 175,
           "descricao": "",
           "props": [
             "className"
@@ -7546,7 +7895,7 @@
         {
           "nome": "DropdownMenuSub",
           "tipo": "componente",
-          "linha": 195,
+          "linha": 191,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7554,7 +7903,7 @@
         {
           "nome": "DropdownMenuSubTrigger",
           "tipo": "componente",
-          "linha": 201,
+          "linha": 197,
           "descricao": "",
           "props": [
             "className",
@@ -7566,7 +7915,7 @@
         {
           "nome": "DropdownMenuSubContent",
           "tipo": "componente",
-          "linha": 225,
+          "linha": 221,
           "descricao": "",
           "props": [
             "className"
@@ -7893,10 +8242,22 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 650,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "EstadoFinal"
           ]
         },
         {
@@ -7954,6 +8315,30 @@
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
           "linha": 1221,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "EstadoFinal"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "EstadoFinal"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -8088,7 +8473,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8223,7 +8608,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 136,
+          "linha": 137,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -8247,7 +8632,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8363,7 +8748,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 674,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -8375,7 +8760,7 @@
           "ancora": "icon-sizes",
           "titulo": "Tamanhos e cores",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 125,
+          "linha": 132,
           "uso": "direto",
           "exports": [
             "iconesModa",
@@ -8412,7 +8797,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 379,
+          "linha": 483,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -8558,7 +8943,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "FormularioDeRelato"
@@ -8730,7 +9115,7 @@
           "ancora": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246,
+          "linha": 253,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GlassCard",
@@ -9178,7 +9563,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -9191,7 +9576,7 @@
           "ancora": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386,
+          "linha": 426,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9296,12 +9681,24 @@
           ]
         },
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "lista-de-requisitos",
+          "titulo": "Lista de requisitos",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 753,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 650,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9313,7 +9710,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 674,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9388,6 +9785,18 @@
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/TimelineShowcase.tsx",
           "linha": 107,
+          "uso": "direto",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9621,7 +10030,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9846,10 +10255,22 @@
         {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 318,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 302,
+          "linha": 406,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9861,7 +10282,31 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 375,
+          "linha": 479,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "nota",
+          "titulo": "Nota",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 494,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "toasts",
+          "titulo": "Aviso temporário (toast)",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 599,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -9909,7 +10354,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -9986,7 +10431,7 @@
           "ancora": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246,
+          "linha": 253,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10260,10 +10705,22 @@
         {
           "pagina": "stepper",
           "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
           "ancora": "stepper-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 86,
+          "linha": 903,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12541,7 +12998,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -12673,7 +13130,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 136,
+          "linha": 137,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -12810,6 +13267,82 @@
       "tipos": [],
       "variantes": {},
       "ondeVer": []
+    },
+    {
+      "arquivo": "src/app/components/ui/icones-complementares.tsx",
+      "nome": "icones-complementares",
+      "quandoUsar": "Sinais simples desenhados no DS no traço da Lucide, como o ponto de exclamação sozinho (ExclamationMark).",
+      "fonteDescricao": "catálogo do site",
+      "exports": [
+        {
+          "nome": "ExclamationMark",
+          "tipo": "utilitário",
+          "linha": 16,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "nomesIconesComplementares",
+          "tipo": "utilitário",
+          "linha": 22,
+          "descricao": "Nomes dos ícones complementares, em ordem alfabética.",
+          "props": [],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-usage",
+          "titulo": "Uso",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 903,
+          "uso": "direto",
+          "exports": [
+            "ExclamationMark"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ExclamationMark"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ExclamationMark"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ExclamationMark"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/icones-preservados.tsx",
@@ -13066,7 +13599,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IlustracaoEstrela",
@@ -13142,7 +13675,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 156,
+          "linha": 157,
           "uso": "direto",
           "exports": [
             "Input"
@@ -13321,7 +13854,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -13953,7 +14486,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeProgresso"
@@ -14136,7 +14669,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 253,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "versaoLucide"
@@ -14301,7 +14834,7 @@
         {
           "nome": "MapaDeLojas",
           "tipo": "componente",
-          "linha": 38,
+          "linha": 41,
           "descricao": "",
           "props": [
             "mapa",
@@ -14310,6 +14843,7 @@
             "onSelecionar",
             "rotuloLista",
             "aviso",
+            "rotuloDoAviso",
             "convite",
             "className"
           ],
@@ -14406,7 +14940,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "MarcaFind"
@@ -15201,6 +15735,72 @@
       "ondeVer": []
     },
     {
+      "arquivo": "src/app/components/ui/nota.tsx",
+      "nome": "nota",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Card branco (--card) com cantos --radius-lg. - Três partes: ícone, termo em destaque e descrição.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "Nota",
+          "tipo": "componente",
+          "linha": 58,
+          "descricao": "",
+          "props": [
+            "tipo",
+            "rotulo",
+            "icone",
+            "borda",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "NotaProps",
+        "TipoDaNota"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "nota",
+          "titulo": "Nota",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 494,
+          "uso": "direto",
+          "exports": [
+            "Nota"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "titulo-e-descricao",
+          "titulo": "Mensagem do alerta",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 406,
+          "uso": "direto",
+          "exports": [
+            "Nota"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 1169,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Nota"
+          ]
+        }
+      ]
+    },
+    {
       "arquivo": "src/app/components/ui/numero-animado.tsx",
       "nome": "numero-animado",
       "quandoUsar": "Número animado: sobe de 0 até o valor quando aparece na tela e, depois, acompanha as mudanças do valor (por exemplo, as visualizações de uma demonstração \"ao vivo\"). Formato pt-BR (1.284) por padrão. Leitores de tela ouvem só o valor final (o número que corre fica oculto para eles). Com \"menos movimento\", o valor aparece direto. Números tabulares, para a largura não pular enquanto conta.",
@@ -15517,7 +16117,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 379,
+          "linha": 483,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BannerPromocional"
@@ -15612,7 +16212,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -15965,17 +16565,18 @@
         {
           "nome": "DivisorSuave",
           "tipo": "componente",
-          "linha": 769,
+          "linha": 770,
           "descricao": "Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.",
           "props": [
-            "className"
+            "className",
+            "orientacao"
           ],
           "reexportaDe": null
         },
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 797,
+          "linha": 853,
           "descricao": "",
           "props": [
             "icone",
@@ -15987,6 +16588,7 @@
             "fundo",
             "iconeGrande",
             "rodape",
+            "recorte",
             "children",
             "className",
             "id",
@@ -15999,7 +16601,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 836,
+          "linha": 893,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -16018,7 +16620,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 924,
+          "linha": 981,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -16034,7 +16636,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 950,
+          "linha": 1007,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -16049,7 +16651,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 969,
+          "linha": 1026,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -16062,7 +16664,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 989,
+          "linha": 1046,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -16073,7 +16675,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1037,
+          "linha": 1094,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -16091,7 +16693,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1085,
+          "linha": 1142,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -16155,7 +16757,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "CardIndicador"
@@ -16224,12 +16826,24 @@
           ]
         },
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "lista-de-requisitos",
+          "titulo": "Lista de requisitos",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 753,
+          "uso": "direto",
+          "exports": [
+            "CardComCabecalho"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 674,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "ItemDeAtividade",
@@ -16292,7 +16906,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
@@ -16305,7 +16919,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ItemDeAcao",
@@ -16387,7 +17001,7 @@
           "ancora": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246,
+          "linha": 253,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
@@ -16478,20 +17092,6 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeComBase"
-          ]
-        },
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": null,
-          "titulo": null,
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
-          "uso": "na página, dentro de outro exemplo",
-          "exports": [
-            "ItemDeAtividade",
-            "ItemDeAcao",
-            "ListaDeTendencias"
           ]
         }
       ]
@@ -16619,7 +17219,7 @@
           "ancora": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 262,
+          "linha": 301,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -16703,7 +17303,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -17085,7 +17685,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -17119,7 +17719,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -17350,7 +17950,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PasswordConfirm"
@@ -17434,7 +18034,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -17447,7 +18047,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -17576,7 +18176,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416,
+          "linha": 418,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ProductCard"
@@ -17692,12 +18292,25 @@
           "reexportaDe": null
         },
         {
+          "nome": "ContagemDeRequisitos",
+          "tipo": "componente",
+          "linha": 78,
+          "descricao": "Contagem de requisitos cumpridos, para o recorte do card: check verde enquanto falta algum, troféu quando todos estão cumpridos.",
+          "props": [
+            "itens",
+            "rotulo"
+          ],
+          "reexportaDe": null
+        },
+        {
           "nome": "ListaDeRequisitos",
           "tipo": "componente",
-          "linha": 53,
+          "linha": 89,
           "descricao": "",
           "props": [
             "itens",
+            "aoCumprir",
+            "aoConcluir",
             "rotulos",
             "className"
           ],
@@ -17711,15 +18324,41 @@
       "variantes": {},
       "ondeVer": [
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "lista-de-requisitos",
+          "titulo": "Lista de requisitos",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 753,
+          "uso": "direto",
+          "exports": [
+            "ContagemDeRequisitos",
+            "ListaDeRequisitos"
+          ]
+        },
+        {
           "pagina": "produto",
           "paginaRotulo": "Padrões do produto",
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "ProgressoDeRequisitos"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 1169,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "ContagemDeRequisitos",
+            "ListaDeRequisitos"
           ]
         }
       ]
@@ -17936,7 +18575,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "RadioGroup"
@@ -18302,6 +18941,18 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "direto",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
           "pagina": "upload",
           "paginaRotulo": "Upload",
           "ancora": "recorte-de-foto",
@@ -18416,6 +19067,18 @@
           "titulo": "Testar o vidro",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
           "linha": 1598,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -18817,7 +19480,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "SeloDeReconhecimento"
@@ -19520,7 +20183,7 @@
           "ancora": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 477,
+          "linha": 830,
           "uso": "direto",
           "exports": [
             "Skeleton"
@@ -19544,7 +20207,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -19599,9 +20262,11 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 23,
-          "descricao": "Notificações temporárias (toast). Monte <Toaster /> uma vez na raiz do app e chame toast(), toast.success(), toast.error(), toast.warning(), toast.info() ou toast.loading() de \"sonner\". Ícone e texto sempre juntos.",
-          "props": [],
+          "linha": 103,
+          "descricao": "",
+          "props": [
+            "duration"
+          ],
           "reexportaDe": null
         }
       ],
@@ -19671,29 +20336,59 @@
     {
       "arquivo": "src/app/components/ui/stepper.tsx",
       "nome": "stepper",
-      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas, como um cadastro em etapas.",
+      "quandoUsar": "Stepper (indicador de etapas) — progresso de um formulário em várias telas: Mostra em que etapa a pessoa está, o que já fez e o que vem depois, com etapas de mesma largura, em quatro desenhos (abas numeradas, trilha com ícones, barra de progresso e lista vertical) e no StepperAcordeao. O mesmo arquivo nos dois design systems (Dani Moscatelli e FindLook), com os tokens de cada marca.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Stepper",
           "tipo": "componente",
-          "linha": 73,
+          "linha": 333,
           "descricao": "",
           "props": [
             "etapas",
             "atual",
             "concluidas",
+            "comAtencao",
+            "aguardando",
+            "desabilitadas",
+            "onIrPara",
+            "variante",
+            "rotulo",
+            "textos",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "StepperAcordeao",
+          "tipo": "componente",
+          "linha": 578,
+          "descricao": "StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. Cada etapa é um card. - Fechada, a etapa mostra sempre o título e a descrição curta (nunca os dados preenchidos), sem chevron.",
+          "props": [
+            "etapas",
+            "atual",
+            "concluidas",
+            "comAtencao",
+            "aguardando",
+            "desabilitadas",
             "onIrPara",
             "rotulo",
             "textos",
+            "acoes",
+            "nivel",
+            "children",
             "className"
           ],
           "reexportaDe": null
         }
       ],
       "tipos": [
+        "StepperAcordeaoAcoes",
+        "StepperAcordeaoProps",
         "StepperEtapa",
-        "StepperProps"
+        "StepperProps",
+        "StepperTextos",
+        "StepperVariante"
       ],
       "variantes": {},
       "ondeVer": [
@@ -19701,9 +20396,22 @@
           "pagina": "stepper",
           "paginaRotulo": "Etapas (Stepper)",
           "ancora": "stepper-demo",
-          "titulo": "Demonstração",
+          "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 26,
+          "linha": 664,
+          "uso": "direto",
+          "exports": [
+            "Stepper",
+            "StepperAcordeao"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-estados",
+          "titulo": "Estados das etapas",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 691,
           "uso": "direto",
           "exports": [
             "Stepper"
@@ -19712,10 +20420,23 @@
         {
           "pagina": "stepper",
           "paginaRotulo": "Etapas (Stepper)",
-          "ancora": "stepper-usage",
-          "titulo": "Uso",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 86,
+          "linha": 720,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Stepper",
+            "StepperAcordeao"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
           "uso": "direto",
           "exports": [
             "Stepper"
@@ -20245,12 +20966,27 @@
           ]
         },
         {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Tabs",
+            "TabsList",
+            "TabsTrigger",
+            "TabsContent"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 817,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -20345,7 +21081,7 @@
           "ancora": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343,
+          "linha": 345,
           "uso": "direto",
           "exports": [
             "faixaDoValor",
@@ -20360,7 +21096,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321,
+          "linha": 323,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BadgeDeFaixa"
@@ -20864,7 +21600,7 @@
           "ancora": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 253,
+          "linha": 260,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -21500,7 +22236,7 @@
           "ancora": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 724,
+          "linha": 1077,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21512,7 +22248,7 @@
           "ancora": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 735,
+          "linha": 1088,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21524,7 +22260,7 @@
           "ancora": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 327,
+          "linha": 334,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21561,18 +22297,6 @@
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/TimelineShowcase.tsx",
           "linha": 107,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Dica"
-          ]
-        },
-        {
-          "pagina": "stepper",
-          "paginaRotulo": "Etapas (Stepper)",
-          "ancora": "stepper-usage",
-          "titulo": "Uso",
-          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 86,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -21834,7 +22558,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ImageUpload"
@@ -21959,7 +22683,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229,
+          "linha": 230,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22043,7 +22767,7 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135,
+          "linha": 150,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22092,6 +22816,18 @@
           "titulo": "Hero",
           "arquivo": "src/app/components/showcase/HeroShowcase.tsx",
           "linha": 107,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -22150,7 +22886,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416,
+          "linha": 418,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaVitrine",
@@ -23555,7 +24291,7 @@
           "ancora": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321
+          "linha": 323
         }
       ],
       "usaComponentes": [
@@ -23589,7 +24325,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         }
       ],
       "usaComponentes": [
@@ -23625,7 +24361,7 @@
       "nome": "CombinacoesDoCadastro",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
-      "linha": 750,
+      "linha": 752,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -23636,7 +24372,7 @@
           "ancora": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         }
       ],
       "usaComponentes": [
@@ -23648,7 +24384,7 @@
       "nome": "VitrineDeExemplo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 434,
+      "linha": 436,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -23659,7 +24395,7 @@
           "ancora": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416
+          "linha": 418
         }
       ],
       "usaComponentes": [
@@ -24038,12 +24774,39 @@
           "ancora": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135
+          "linha": 150
         }
       ],
       "usaComponentes": [
         "Card",
         "CardContent",
+        "CardDescription",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "CardDeEtapaExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
+      "linha": 60,
+      "descricao": "Card de etapa de cadastro (exemplo das ações em link): título, texto e o rodapé com Voltar e Salvar.",
+      "pagina": "cards",
+      "paginaRotulo": "Cards",
+      "onde": [
+        {
+          "pagina": "cards",
+          "paginaRotulo": "Cards",
+          "ancora": "card-acao",
+          "titulo": "A ação no card",
+          "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
+          "linha": 150
+        }
+      ],
+      "usaComponentes": [
+        "AcoesDoCard",
+        "Card",
         "CardDescription",
         "CardHeader",
         "CardTitle"
@@ -24404,64 +25167,13 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 375
+          "linha": 479
         }
       ],
       "usaComponentes": [
         "AlertaComAcao",
         "BotaoDoAlerta",
         "LinkDoAlerta"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
-      "nome": "AlertaComAcaoDoc",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 125,
-      "descricao": "",
-      "pagina": "feedback",
-      "paginaRotulo": "Feedback",
-      "onde": [
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": "alerta-com-acao",
-          "titulo": "Alerta com ação",
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 375
-        }
-      ],
-      "usaComponentes": [
-        "AlertaComAcao",
-        "BotaoDoAlerta",
-        "GradeDeCards",
-        "LinkDoAlerta"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
-      "nome": "Alert",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 86,
-      "descricao": "",
-      "pagina": "feedback",
-      "paginaRotulo": "Feedback",
-      "onde": [
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": "alerts",
-          "titulo": "Alertas",
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 279
-        }
-      ],
-      "usaComponentes": [
-        "Alert",
-        "AlertDescription",
-        "AlertTitle"
       ],
       "elementosFeitosAMao": 1
     },
@@ -24469,7 +25181,7 @@
       "nome": "DemoAbasComContador",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 133,
+      "linha": 172,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -24480,7 +25192,7 @@
           "ancora": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 262
+          "linha": 301
         }
       ],
       "usaComponentes": [
@@ -24492,7 +25204,7 @@
       "nome": "DemoBannerPromocional",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 150,
+      "linha": 189,
       "descricao": "Banner promocional",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -24503,7 +25215,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 379
+          "linha": 483
         }
       ],
       "usaComponentes": [
@@ -24527,7 +25239,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525
+          "linha": 878
         },
         {
           "pagina": "badges",
@@ -24591,7 +25303,7 @@
           "ancora": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246
+          "linha": 253
         }
       ],
       "usaComponentes": [
@@ -25646,6 +26358,72 @@
       "elementosFeitosAMao": 1
     },
     {
+      "nome": "FluxoDeExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+      "linha": 178,
+      "descricao": "Fluxo de exemplo (um por modelo)",
+      "pagina": "stepper",
+      "paginaRotulo": "Etapas (Stepper)",
+      "onde": [
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-demo",
+          "titulo": "Visão geral",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 664
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720
+        }
+      ],
+      "usaComponentes": [
+        "AlertaComAcao",
+        "AnuncioDeErros",
+        "BarraDaEtapa",
+        "BlocoDeRevisao",
+        "Button",
+        "Campo",
+        "CartaoDeEscolha",
+        "EstadoFinal",
+        "EtapaDoCadastro",
+        "GradeDeCampos",
+        "GrupoDeCartoesDeEscolha",
+        "LinhaDeDado",
+        "ListaDeRevisao",
+        "MolduraDoCadastro",
+        "StepperAcordeao"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "BarraDeExemplo",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+      "linha": 315,
+      "descricao": "Controles: os estados da barra",
+      "pagina": "stepper",
+      "paginaRotulo": "Etapas (Stepper)",
+      "onde": [
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774
+        }
+      ],
+      "usaComponentes": [],
+      "elementosFeitosAMao": 1
+    },
+    {
       "nome": "CardComLuzDocs",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/CardComLuzDocs.tsx",
@@ -26145,7 +26923,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 156,
+      "linha": 157,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -26157,7 +26935,7 @@
       "ancora": "produto-termometro",
       "titulo": "Termômetro, selo e relato",
       "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-      "linha": 343,
+      "linha": 345,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "BadgeDeFaixa",
@@ -26254,7 +27032,7 @@
       "ancora": "card-acao",
       "titulo": "A ação no card",
       "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-      "linha": 135,
+      "linha": 150,
       "elementosFeitosAMao": 4,
       "usaComponentes": [
         "AcoesDoCard",
@@ -26353,7 +27131,7 @@
       "ancora": "progress",
       "titulo": "Progresso",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 434,
+      "linha": 713,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -26363,7 +27141,7 @@
       "ancora": "skeleton",
       "titulo": "Carregamento (skeleton)",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 477,
+      "linha": 830,
       "elementosFeitosAMao": 7,
       "usaComponentes": [
         "Skeleton"
@@ -26375,7 +27153,7 @@
       "ancora": "avatar",
       "titulo": "Avatar",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 559,
+      "linha": 912,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -26400,7 +27178,7 @@
       "ancora": "icon-sizes",
       "titulo": "Tamanhos e cores",
       "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-      "linha": 125,
+      "linha": 132,
       "elementosFeitosAMao": 8,
       "usaComponentes": []
     },
@@ -26477,14 +27255,15 @@
     {
       "pagina": "stepper",
       "paginaRotulo": "Etapas (Stepper)",
-      "ancora": "stepper-demo",
-      "titulo": "Demonstração",
+      "ancora": "stepper-controles",
+      "titulo": "Voltar e Continuar",
       "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-      "linha": 26,
+      "linha": 774,
       "elementosFeitosAMao": 3,
       "usaComponentes": [
-        "Button",
-        "Stepper"
+        "BarraDaEtapa",
+        "EtapaDoCadastro",
+        "MolduraDoCadastro"
       ]
     },
     {
@@ -27496,6 +28275,13 @@
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
+        "nome": "--base-do-icone",
+        "claro": "color-mix(in oklab, var(--muted) 50%, var(--secondary))",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
         "nome": "--row-hover",
         "claro": "var(--graphite-50)",
         "escuro": "rgba(255, 255, 255, 0.04)",
@@ -27588,9 +28374,9 @@
       },
       {
         "nome": "--warning-text",
-        "claro": "#A66200",
+        "claro": "#A15F00",
         "escuro": "var(--warning)",
-        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 4,8:1 no branco, 4,5:1 no warning-muted",
+        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no branco, 4,8:1 no fundo do alerta, 4,6:1 no fundo do aviso temporário",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
@@ -27942,6 +28728,20 @@
         "escuro": "var(--graphite-800)",
         "papel": "",
         "grupoCss": ""
+      },
+      {
+        "nome": "--painel-lateral-faixa-vidro",
+        "claro": "color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent)",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": ""
+      },
+      {
+        "nome": "--painel-lateral-desfoque",
+        "claro": "12px",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": ""
       }
     ],
     "escalaTipografica": [
@@ -28071,7 +28871,7 @@
         "titulo": "Alertas",
         "resumo": "Alertas: tipos e quando usar cada um",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 279
+        "linha": 318
       },
       {
         "ancora": "alerta-com-acao",
@@ -28080,7 +28880,7 @@
         "titulo": "Alerta com ação",
         "resumo": "Alerta com ação: ações sempre embaixo do texto",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 375
+        "linha": 479
       },
       {
         "ancora": "grid-colunas",
@@ -28261,7 +29061,7 @@
         "ancora": "stepper-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-        "linha": 86
+        "linha": 903
       }
     ],
     "arquivos": [
@@ -28734,6 +29534,12 @@
       "componente": "MapaCoropletico (props previa, onPrevia, teclado) em src/app/components/ui/graficos.tsx · TooltipInformacional (prop previa) em src/app/components/ui/tooltip-informacional.tsx (igual no DS Dani Moscatelli)"
     },
     {
+      "arquivo": "propostas/2026-12-01-stepper-modelos.md",
+      "titulo": "Etapas (Stepper): padronização e quatro modelos",
+      "status": "proposta",
+      "componente": "Stepper (variantes abas, icones, barra, vertical), StepperAcordeao em src/app/components/ui/stepper.tsx; MolduraDoCadastro e BarraDaEtapa em src/app/components/ui/cadastro-lojista.tsx"
+    },
+    {
       "arquivo": "propostas/2026-12-01-trilha.md",
       "titulo": "Trilha (breadcrumb)",
       "status": "proposta",
@@ -28756,6 +29562,42 @@
       "titulo": "Mapa: nomes no zoom e ir até a região · Card de convite com números",
       "status": "em revisão",
       "componente": "MapaCoropletico (props nomesNoZoom, escalaDosNomes, focar) em src/app/components/ui/graficos.tsx · PartnerCard (props numeros, divisorDaAcao, cta.variante, cta.desabilitado) em src/app/components/ui/partner-card.tsx · Button (variant contorno-marca, o mesmo da revisão dos cards) em src/app/components/ui/button.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-10-acoes-em-link.md",
+      "titulo": "Ações do card: links no celular",
+      "status": "proposta",
+      "componente": "AcoesDoCard (nova prop linksNoCelular) e o novo LinkDaAcao, em src/app/components/ui/acoes-do-card.tsx; classes .ds-acoes-do-card-links (+ __largo, __estreito) no theme.css (bloco @ds-css-puro:cards-acao)"
+    },
+    {
+      "arquivo": "propostas/2026-12-10-alerta-compacto-e-fechar.md",
+      "titulo": "Alerta: \"x\" opcional e tamanho compacto",
+      "status": "proposta",
+      "componente": "Alert em src/app/components/ui/alert.tsx (novas props onFechar, rotuloFechar e tamanho)"
+    },
+    {
+      "arquivo": "propostas/2026-12-11-alerta-revisao.md",
+      "titulo": "Alerta: revisão (um tamanho só, descrição em cinza, acordeão no celular)",
+      "status": "proposta",
+      "componente": "Alert em src/app/components/ui/alert.tsx e AlertaComAcao (com BotaoDoAlerta e LinkDoAlerta) em src/app/components/ui/alerta-com-acao.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-11-aviso-temporario.md",
+      "titulo": "Aviso temporário (toast): faixa no topo e barra no rodapé",
+      "status": "proposta",
+      "componente": "Toaster em src/app/components/ui/sonner.tsx (chamadas toast.success, toast.error, toast.warning, toast.info e toast.loading de \"sonner\")"
+    },
+    {
+      "arquivo": "propostas/2026-12-11-lista-de-requisitos.md",
+      "titulo": "Lista de requisitos, contagem e recorte do card",
+      "status": "proposta",
+      "componente": "ListaDeRequisitos e ContagemDeRequisitos (novo) em src/app/components/ui/progresso-de-requisitos.tsx; prop recorte (nova) do CardComCabecalho em src/app/components/ui/painel-dados.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-11-nota.md",
+      "titulo": "Nota",
+      "status": "proposta",
+      "componente": "Nota em src/app/components/ui/nota.tsx"
     }
   ],
   "paginas": [
@@ -29531,7 +30373,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 156
+          "linha": 157
         }
       ]
     },
@@ -29556,25 +30398,25 @@
           "id": "produto-cadastro",
           "titulo": "Cadastro do lojista",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 229
+          "linha": 230
         },
         {
           "id": "produto-abertura-desempenho",
           "titulo": "Abertura de página de desempenho",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 321
+          "linha": 323
         },
         {
           "id": "produto-termometro",
           "titulo": "Termômetro, selo e relato",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 343
+          "linha": 345
         },
         {
           "id": "produto-vitrine",
           "titulo": "Vitrine da loja",
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
-          "linha": 416
+          "linha": 418
         }
       ]
     },
@@ -29886,13 +30728,13 @@
           "id": "card-acao",
           "titulo": "A ação no card",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 135
+          "linha": 150
         },
         {
           "id": "card-publicacao",
           "titulo": "Card de publicação",
           "arquivo": "src/app/components/showcase/shared/AcaoNoCardDocs.tsx",
-          "linha": 386
+          "linha": 426
         }
       ]
     },
@@ -30124,55 +30966,67 @@
           "id": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 262
+          "linha": 301
         },
         {
           "id": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 279
+          "linha": 318
         },
         {
           "id": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 302
+          "linha": 406
         },
         {
           "id": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 375
+          "linha": 479
         },
         {
           "id": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 379
+          "linha": 483
+        },
+        {
+          "id": "nota",
+          "titulo": "Nota",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 494
         },
         {
           "id": "toasts",
-          "titulo": "Notificações (toast)",
+          "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 390
+          "linha": 599
         },
         {
           "id": "progress",
           "titulo": "Progresso",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 434
+          "linha": 713
+        },
+        {
+          "id": "lista-de-requisitos",
+          "titulo": "Lista de requisitos",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 753
         },
         {
           "id": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 477
+          "linha": 830
         },
         {
           "id": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 724
+          "linha": 1077
         },
         {
           "id": "tabs",
@@ -30203,49 +31057,49 @@
           "id": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 525
+          "linha": 878
         },
         {
           "id": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 529
+          "linha": 882
         },
         {
           "id": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 552
+          "linha": 905
         },
         {
           "id": "avatar",
           "titulo": "Avatar",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 559
+          "linha": 912
         },
         {
           "id": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 606
+          "linha": 959
         },
         {
           "id": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 650
+          "linha": 1003
         },
         {
           "id": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 674
+          "linha": 1027
         },
         {
           "id": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 735
+          "linha": 1088
         },
         {
           "id": "etiquetas",
@@ -30300,25 +31154,25 @@
           "id": "icon-sizes",
           "titulo": "Tamanhos e cores",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 125
+          "linha": 132
         },
         {
           "id": "icon-base",
           "titulo": "Base do ícone",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 246
+          "linha": 253
         },
         {
           "id": "icon-library",
           "titulo": "Biblioteca",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 253
+          "linha": 260
         },
         {
           "id": "icons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/IconsShowcase.tsx",
-          "linha": 327
+          "linha": 334
         }
       ]
     },
@@ -30675,27 +31529,45 @@
       "ancoras": [
         {
           "id": "stepper-demo",
-          "titulo": "Demonstração",
+          "titulo": "Visão geral",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 26
+          "linha": 664
         },
         {
-          "id": "stepper-anatomy",
-          "titulo": "Anatomia e estados",
+          "id": "stepper-estados",
+          "titulo": "Estados das etapas",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 60
+          "linha": 691
+        },
+        {
+          "id": "stepper-modelos",
+          "titulo": "Modelos",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 720
+        },
+        {
+          "id": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774
+        },
+        {
+          "id": "stepper-conteudo",
+          "titulo": "Área de conteúdo",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 828
         },
         {
           "id": "stepper-a11y",
           "titulo": "Acessibilidade",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 73
+          "linha": 886
         },
         {
           "id": "stepper-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 86
+          "linha": 903
         }
       ]
     },

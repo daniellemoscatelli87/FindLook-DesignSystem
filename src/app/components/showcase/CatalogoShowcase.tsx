@@ -77,6 +77,7 @@ const itens: Item[] = [
   { nome: "glass-card", en: "Glass card in the approved finishes.", pt: "Card de vidro nos acabamentos aprovados.", pagina: P.cards },
   { nome: "heading", en: "Title with the highlighted word in the brand color.", pt: "Título com a palavra de destaque na cor da marca.", pagina: P.fundamentos },
   { nome: "hover-card", en: "Preview card that opens when hovering a link.", pt: "Card de prévia que abre ao passar o mouse num link." },
+  { nome: "icones-complementares", en: "Simple signs drawn in the DS in the Lucide stroke, such as the exclamation mark alone (ExclamationMark).", pt: "Sinais simples desenhados no DS no traço da Lucide, como o ponto de exclamação sozinho (ExclamationMark).", pagina: P.icones },
   { nome: "icones-preservados", en: "Brand icons kept as files (for example social networks).", pt: "Ícones de marcas guardados como arquivo (por exemplo redes sociais).", pagina: P.icones },
   { nome: "input-otp", en: "Field for verification codes, one box per digit.", pt: "Campo de código de verificação, uma caixa por dígito." },
   { nome: "input", en: "Text field: 40 px, visible border and focus ring.", pt: "Campo de texto: 40 px, borda visível e anel de foco.", pagina: P.form },

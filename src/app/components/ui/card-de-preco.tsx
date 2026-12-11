@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { ArrowRight, Check, ChevronDown, Lightbulb, Minus, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Minus, Star } from "lucide-react";
 import { cn } from "./utils";
+import { Nota } from "./nota";
 import { BrilhoDeSelecionado, molduraDoSelecionavel } from "./shine-border";
 import { IconeComBase } from "./painel-dados";
 
@@ -169,15 +170,10 @@ export function CardDePreco({
       <h3 className="mb-2 text-h3 font-black leading-tight tracking-[-0.03em] text-foreground">{nome}</h3>
       <p className="mb-4 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>
 
-      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Caixa neutra em cinza,
-          nos dois temas: é uma dica, não um aviso */}
+      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Nota (é uma dica,
+          não um aviso), com borda, porque fica sobre o card branco */}
       {paraQuem && (
-        <div className="mb-5 flex gap-2 sm:gap-2 rounded-md border border-border bg-muted px-2 sm:px-3 py-2">
-          <Lightbulb aria-hidden className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
-          <p className="min-h-[5.5em] text-body-sm leading-snug text-foreground">
-            <strong className="font-bold">{tx.paraQuem}</strong> {paraQuem}
-          </p>
-        </div>
+        <Nota borda tipo="dica" rotulo={tx.paraQuem} className="mb-5 min-h-24">{paraQuem}</Nota>
       )}
 
       {/* Ocultar / expandir os recursos do plano */}

@@ -55,7 +55,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 
 /** Texto de apoio dentro de um bloco. */
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 /** Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). */
@@ -356,7 +356,7 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         <ShowcaseCard rotulo={t("Above a section title", "Acima do título de uma seção")}>
           <div className="px-2 py-6 text-center">
             <EtiquetaDeSecao className="mb-4">{ex.secoes[0]}</EtiquetaDeSecao>
-            <p className="mx-auto max-w-[32ch] font-[family-name:var(--font-display)] text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground [text-wrap:balance]">{ex.tituloDaSecao}</p>
+            <p className="mx-auto max-w-[32ch] font-[family-name:var(--font-display)] text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground">{ex.tituloDaSecao}</p>
           </div>
         </ShowcaseCard>
 

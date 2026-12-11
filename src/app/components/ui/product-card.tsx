@@ -139,7 +139,7 @@ export function ProductCard({
           <div>
             {horizontal && tagEstoque && <div className="mb-2">{tagEstoque}</div>}
             {/* Nome inteiro, quebrando a linha: cortar com reticências escondia o resto num title do navegador. */}
-            <h3 className={cn("font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
+            <h3 className={cn("font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
             <p className="mt-1 truncate text-body-sm text-muted-foreground">{loja}{estilo ? ` · ${estilo}` : ""}</p>
           </div>
           <div>

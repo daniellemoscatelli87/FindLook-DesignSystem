@@ -31,7 +31,7 @@ function Ficha({ itens }: { itens: Item[] }) {
       {itens.map(([t, d]) => (
         <div key={t} className="min-w-0">
           <dt className="font-semibold text-foreground">{t}</dt>
-          <dd className="m-0 mt-1 leading-relaxed text-muted-foreground [text-wrap:pretty]">{d}</dd>
+          <dd className="m-0 mt-1 leading-relaxed text-muted-foreground">{d}</dd>
         </div>
       ))}
     </dl>
