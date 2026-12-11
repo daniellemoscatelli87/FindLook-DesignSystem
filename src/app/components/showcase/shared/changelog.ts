@@ -61,12 +61,6 @@ export const changelog: ChangeEntry[] = [
     page: "grid", anchor: "grid-celular",
   },
   {
-    date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): no celular, Editar à direita'),
-    desc: pt('No acordeão, no celular, o Editar fica à direita, no mesmo lugar do Salvar da etapa aberta.'),
-    detalhes: pt('11/12/2026. No acordeão estreito, o Editar deixou de ficar centralizado embaixo e passou a ocupar o lugar do Salvar da etapa aberta (um Salvar invisível guarda a posição), depois de uma linha divisória ou logo abaixo da caixa da etapa.'),
-    page: "stepper", anchor: "stepper-modelo-acordeao",
-  },
-  {
     date: "Dec 2026", kind: "Updated", title: pt('Cadastro em etapas: explicação na coluna lateral vira Nota'),
     desc: pt('Na coluna lateral do cadastro, uma explicação que não é aviso aparece numa Nota, e não num alerta.'),
     detalhes: pt('11/12/2026. LateralDaEtapa ganha a prop nota (Nota do tipo observação); destaque continua para avisos (Alerta info ou aviso). Na demonstração, “Seus dados pessoais não aparecem no perfil público da loja.” passou de destaque para nota, e as Combinações do cadastro dizem o que cada etapa usa de fato.'),

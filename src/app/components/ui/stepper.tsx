@@ -50,8 +50,8 @@ import { ExclamationMark } from "./icones-complementares";
  * Mensagens do estado ("Precisa de atenção", "Aguardando", "Indisponível por enquanto"), na lista vertical e no
  *   acordeão: só em telas de celular (menos de 768 px), no formato dos alertas e sem ícone: uma caixa na cor do estado,
  *   o nome do estado em negrito na cor dele e, embaixo, um contexto breve em cinza (`contexto` da etapa, por exemplo
- *   "Confira o CEP."). No acordeão, a caixa ocupa a largura toda da etapa e o "Editar" fica logo abaixo dela, à
- *   direita, no mesmo lugar do "Salvar" da etapa aberta. No computador, o contexto maior vai no aviso da área de conteúdo (Alerta com ação).
+ *   "Confira o CEP."). No acordeão, a caixa ocupa a largura toda da etapa e o "Editar" fica dentro dela, à direita,
+ *   depois de um divisor. No computador, o contexto maior vai no aviso da área de conteúdo (Alerta com ação).
  * Linha das etapas (abas e trilha com ícones): sem linha entre os marcadores. Uma linha cinza de base embaixo das
  * etapas, de um tom só, que nunca escurece conforme a pessoa avança, e o trecho da etapa atual marcado na primária, que
  * desliza de uma etapa para a outra.
@@ -570,8 +570,8 @@ const divisorDaEtapa = "mx-4 block h-px bg-border @min-[40rem]/etapa:mx-6";
  *   usam o LinkDaAcao.
  * Largo (do card de 640 px em diante): "Editar" à direita, na linha do título; o alerta alinhado ao título; "Voltar" em
  * link, com o chevron para a esquerda, e "Salvar" na pílula, juntos no canto inferior direito, sem linha acima deles.
- * Estreito (celular): "Editar" embaixo, à direita, no mesmo lugar do "Salvar" da etapa aberta (depois de uma linha
- * divisória quando não há alerta); "Voltar" e "Salvar" em links no rodapé, depois de uma linha divisória.
+ * Estreito (celular): "Editar" centralizado embaixo (depois de uma linha divisória quando não há alerta); "Voltar" e
+ * "Salvar" em links no rodapé, depois de uma linha divisória.
  * As linhas divisórias dentro do card nunca encostam na borda. A cada troca de etapa, o foco vai para o título da etapa
  * aberta.
  */
@@ -637,22 +637,11 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                   </Alert>
                 )}
               </div>
-              {/* Estreito: "Editar" embaixo, à direita, no mesmo lugar do "Salvar" da etapa aberta (a mesma fileira das
-                  Ações do card em links, com o lugar do "Voltar" vazio); sem caixa, depois de uma linha divisória. */}
+              {/* Estreito: "Editar" centralizado embaixo; sem caixa, depois de uma linha divisória. */}
               {pode && (
                 <div className="@min-[40rem]/etapa:hidden">
                   {!comCaixa && <span aria-hidden className={divisorDaEtapa} />}
-                  <div className={cn("mx-4 flex items-center justify-around pb-3", comCaixa ? "pt-0" : "pt-2")}>
-                    <LinkDaAcao tom="neutro" aria-hidden tabIndex={-1} className="invisible">
-                      <ChevronLeft aria-hidden />
-                      {tx.voltar}
-                    </LinkDaAcao>
-                    {/* O "Salvar" invisível guarda o lugar: o "Editar" fica centrado exatamente sobre ele. */}
-                    <span className="relative inline-flex">
-                      <LinkDaAcao aria-hidden tabIndex={-1} className="invisible">{acoes?.rotuloSalvar ?? tx.salvar}</LinkDaAcao>
-                      {botaoEditar(i, et.titulo, "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap")}
-                    </span>
-                  </div>
+                  <div className={cn("flex justify-center px-4 pb-3", comCaixa ? "pt-0" : "pt-2")}>{botaoEditar(i, et.titulo)}</div>
                 </div>
               )}
               {aberta && (
