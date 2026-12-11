@@ -160,6 +160,11 @@ const Toaster = ({ duration = 5000, ...props }: ToasterProps) => {
           "--width": "100%",
           "--aviso-duracao": `${duration}ms`,
           "--aviso-altura": `${alturaDoCabecalho}px`,
+          // A biblioteca declara as próprias cores de texto com estes mesmos nomes; "inherit" devolve as cores dos tokens.
+          "--success-text": "inherit",
+          "--info-text": "inherit",
+          "--warning-text": "inherit",
+          "--error-text": "inherit",
         } as React.CSSProperties
       }
       {...props}

@@ -112,7 +112,7 @@ function AlertaComFechar({ tom, children }: { tom: "info" | "sucesso"; children:
 /* Contraste medido no navegador (Playwright, cor do texto sobre o fundo pintado do alerta, tema claro e escuro). */
 const CONTRASTE_DO_ALERTA: { tom: string; titulo: string; descricao: string }[] = [
   { tom: "Erro", titulo: "5,7:1 · 7,5:1", descricao: "4,80:1 · 8,2:1" },
-  { tom: "Aviso", titulo: "4,55:1 · 8,0:1", descricao: "5,1:1 · 7,3:1" },
+  { tom: "Aviso", titulo: "4,8:1 · 8,0:1", descricao: "5,1:1 · 7,3:1" },
   { tom: "Informação", titulo: "5,1:1 · 6,2:1", descricao: "4,96:1 · 7,7:1" },
   { tom: "Sucesso", titulo: "5,1:1 · 6,2:1", descricao: "4,93:1 · 7,7:1" },
 ];
@@ -1112,7 +1112,7 @@ const feedbackTokenGroups = (t: TFn): TokenGroup[] => [
       { name: "--warning",              description: t("Caution / pending action", "Atenção / ação pendente"),       light: "#F0B135", dark: "#F0B135", isColor: true },
       { name: "--warning-foreground",   description: t("Text on warning", "Texto sobre aviso"),               light: "#FFFFFF", dark: "#FFFFFF", isColor: true },
       { name: "--warning-muted",        description: t("Warning tinted background", "Fundo com tom de aviso"),      light: "rgba(229,169,78,0.10)", dark: "rgba(245,179,32,0.12)", isColor: true },
-      { name: "--warning-text",         description: "Texto e ícone de aviso sobre fundo claro (ícone e botão dos alertas)", light: "#A66200", dark: "#F0B135", isColor: true },
+      { name: "--warning-text",         description: "Texto e ícone de aviso sobre fundo claro (ícone e botão dos alertas)", light: "#A15F00", dark: "#F0B135", isColor: true },
       { name: "--error",                description: t("Error / failure state", "Estado de erro / falha"),          light: "#FC0256", dark: "#FC0256", isColor: true },
       { name: "--error-foreground",     description: t("Icon or large text on error (3.98:1); filled error buttons use --destructive", "Ícone ou texto grande sobre o erro (3,98:1); botão cheio de erro usa --destructive"), light: "#FFFFFF", dark: "#000000", isColor: true },
       { name: "--error-muted",          description: t("Error tinted background", "Fundo com tom de erro"),        light: "rgba(252,2,86,0.10)",  dark: "rgba(252,2,86,0.15)",  isColor: true },

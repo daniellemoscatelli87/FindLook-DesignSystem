@@ -28,6 +28,8 @@ Revisão dos alertas (card "alerta-revisao"): retorno de salvar, enviar e carreg
 - "x" com nome, 32 px de desenho e 44 px de área de toque no celular.
 - "Menos movimento": sem deslizar, sem a linha do tempo e com o ícone do carregando parado.
 
+- **Cores e contraste:** dentro do aviso, a biblioteca sonner declara as próprias `--success-text`, `--info-text`, `--warning-text` e `--error-text`, que valiam no lugar dos tokens (título de 2,8:1 a 4,0:1). O `Toaster` passa `inherit` nesses quatro nomes, e o aviso usa os tokens do DS. O `--warning-text` do tema claro passou de `#A66200` para `#A15F00` (opção 1 aprovada em 11/12/2026). Título medido no navegador, no computador e no celular: sucesso 4,78:1, erro 5,24:1, aviso 4,63:1, informação 4,74:1.
+
 ## Testes
 - `pnpm build` sem erros e `pnpm catalogo:check` OK.
 - Feedback › Aviso temporário conferida com Playwright em 1280 e 390 px, clicando no botão Erro do Experimente: no computador, faixa de 1280 × 64 px no topo com "Não foi possível salvar. Verifique a conexão." numa linha; no celular, barra de 358 px de largura no rodapé (16 px de margem) com o título e a descrição em duas linhas. Sem erros no console e sem rolagem horizontal.

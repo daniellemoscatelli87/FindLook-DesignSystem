@@ -28376,9 +28376,9 @@
       },
       {
         "nome": "--warning-text",
-        "claro": "#A66200",
+        "claro": "#A15F00",
         "escuro": "var(--warning)",
-        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 4,8:1 no branco, 4,5:1 no warning-muted",
+        "papel": "âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no branco, 4,8:1 no fundo do alerta, 4,6:1 no fundo do aviso temporário",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {

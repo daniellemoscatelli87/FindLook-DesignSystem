@@ -2145,7 +2145,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--warning` | `#F0B135` | igual | âmbar de sinalização: texto grafite 11:1 (nenhum âmbar aceita texto branco) |
 | `--warning-foreground` | `--graphite-900 (#19191C)` | `#000000` |  |
 | `--warning-muted` | `rgba(240, 177, 53, 0.14)` | igual |  |
-| `--warning-text` | `#A66200` | `--warning (#F0B135)` | âmbar escuro só para texto e ícone sobre fundo claro: 4,8:1 no branco, 4,5:1 no warning-muted |
+| `--warning-text` | `#A15F00` | `--warning (#F0B135)` | âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no branco, 4,8:1 no fundo do alerta, 4,6:1 no fundo do aviso temporário |
 | `--error` | `--pink-500 (#FC0256)` | igual | erro em pink cereja, como a marca |
 | `--error-foreground` | `#FFFFFF` | `#000000` | só para ícone ou texto grande sobre --error (3,98:1); botão cheio de erro usa --destructive |
 | `--error-muted` | `rgba(252, 2, 86, 0.1)` | `rgba(252, 2, 86, 0.15)` |  |
