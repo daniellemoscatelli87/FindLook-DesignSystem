@@ -165,7 +165,7 @@ function BuscaDePecas({
           }}
           className="min-h-24 resize-y bg-card text-body"
         />
-        <Nota id={idDica} tipo="dica">{tx.dica}</Nota>
+        <Nota borda id={idDica} tipo="dica">{tx.dica}</Nota>
         {erroDescricao && (
           <p id={idErro} role="alert" className="flex items-start gap-1 text-body-sm leading-5 font-medium text-primary-text">
             <XCircle className="mt-1 size-4 shrink-0" aria-hidden />

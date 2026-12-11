@@ -62,7 +62,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasOuAcordeao"
@@ -387,7 +387,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -662,7 +662,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -872,7 +872,7 @@
           "ancora": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 963,
+          "linha": 959,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -977,7 +977,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1940,7 +1940,7 @@
           "ancora": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 603,
+          "linha": 599,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1964,7 +1964,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1007,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2540,7 +2540,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2552,7 +2552,7 @@
           "ancora": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 909,
+          "linha": 905,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -4920,7 +4920,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -6141,7 +6141,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6201,7 +6201,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6298,7 +6298,7 @@
           "ancora": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 886,
+          "linha": 882,
           "uso": "direto",
           "exports": [
             "ChipFiltravel",
@@ -6351,7 +6351,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel",
@@ -6630,7 +6630,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -8242,7 +8242,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1007,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
@@ -8473,7 +8473,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8632,7 +8632,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8748,7 +8748,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1031,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -9686,7 +9686,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 757,
+          "linha": 753,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9698,7 +9698,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1007,
+          "linha": 1003,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9710,7 +9710,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1031,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10306,7 +10306,7 @@
           "ancora": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 603,
+          "linha": 599,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10354,7 +10354,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -15737,19 +15737,18 @@
     {
       "arquivo": "src/app/components/ui/nota.tsx",
       "nome": "nota",
-      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Card branco (--card) com cantos --radius-lg. - Três partes: ícone, termo em destaque e descrição.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 84,
+          "linha": 58,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
-            "variante",
             "borda",
             "className",
             "children"
@@ -15759,8 +15758,7 @@
       ],
       "tipos": [
         "NotaProps",
-        "TipoDaNota",
-        "VarianteDaNota"
+        "TipoDaNota"
       ],
       "variantes": {},
       "ondeVer": [
@@ -15794,7 +15792,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Nota"
@@ -16214,7 +16212,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -16833,7 +16831,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 757,
+          "linha": 753,
           "uso": "direto",
           "exports": [
             "CardComCabecalho"
@@ -16845,7 +16843,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1031,
+          "linha": 1027,
           "uso": "direto",
           "exports": [
             "ItemDeAtividade",
@@ -17305,7 +17303,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -17687,7 +17685,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -17721,7 +17719,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -18036,7 +18034,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 878,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -18049,7 +18047,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -18331,7 +18329,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 757,
+          "linha": 753,
           "uso": "direto",
           "exports": [
             "ContagemDeRequisitos",
@@ -18356,7 +18354,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ContagemDeRequisitos",
@@ -20185,7 +20183,7 @@
           "ancora": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 834,
+          "linha": 830,
           "uso": "direto",
           "exports": [
             "Skeleton"
@@ -20209,7 +20207,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -20988,7 +20986,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1173,
+          "linha": 1169,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -22238,7 +22236,7 @@
           "ancora": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1081,
+          "linha": 1077,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22250,7 +22248,7 @@
           "ancora": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1092,
+          "linha": 1088,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -25241,7 +25239,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882
+          "linha": 878
         },
         {
           "pagina": "badges",
@@ -27133,7 +27131,7 @@
       "ancora": "progress",
       "titulo": "Progresso",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 717,
+      "linha": 713,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -27143,7 +27141,7 @@
       "ancora": "skeleton",
       "titulo": "Carregamento (skeleton)",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 834,
+      "linha": 830,
       "elementosFeitosAMao": 7,
       "usaComponentes": [
         "Skeleton"
@@ -27155,7 +27153,7 @@
       "ancora": "avatar",
       "titulo": "Avatar",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 916,
+      "linha": 912,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -31004,31 +31002,31 @@
           "id": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 603
+          "linha": 599
         },
         {
           "id": "progress",
           "titulo": "Progresso",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 717
+          "linha": 713
         },
         {
           "id": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 757
+          "linha": 753
         },
         {
           "id": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 834
+          "linha": 830
         },
         {
           "id": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1081
+          "linha": 1077
         },
         {
           "id": "tabs",
@@ -31059,49 +31057,49 @@
           "id": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882
+          "linha": 878
         },
         {
           "id": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 886
+          "linha": 882
         },
         {
           "id": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 909
+          "linha": 905
         },
         {
           "id": "avatar",
           "titulo": "Avatar",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 916
+          "linha": 912
         },
         {
           "id": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 963
+          "linha": 959
         },
         {
           "id": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1007
+          "linha": 1003
         },
         {
           "id": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1031
+          "linha": 1027
         },
         {
           "id": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1092
+          "linha": 1088
         },
         {
           "id": "etiquetas",

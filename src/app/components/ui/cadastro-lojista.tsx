@@ -433,7 +433,7 @@ function LateralDaEtapa({ icone, titulo, paragrafos = [], destaque, nota, tom = 
         </Alert>
       )}
       {nota && (
-        <Nota tipo="observacao" className="mt-4">
+        <Nota borda tipo="observacao" className="mt-4">
           {nota}
         </Nota>
       )}

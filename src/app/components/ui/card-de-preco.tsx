@@ -170,10 +170,10 @@ export function CardDePreco({
       <h3 className="mb-2 text-h3 font-black leading-tight tracking-[-0.03em] text-foreground">{nome}</h3>
       <p className="mb-4 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>
 
-      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Caixa neutra em cinza,
-          nos dois temas: é uma dica, não um aviso */}
+      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Nota (é uma dica,
+          não um aviso), com borda, porque fica sobre o card branco */}
       {paraQuem && (
-        <Nota tipo="dica" rotulo={tx.paraQuem} className="mb-5 min-h-24">{paraQuem}</Nota>
+        <Nota borda tipo="dica" rotulo={tx.paraQuem} className="mb-5 min-h-24">{paraQuem}</Nota>
       )}
 
       {/* Ocultar / expandir os recursos do plano */}

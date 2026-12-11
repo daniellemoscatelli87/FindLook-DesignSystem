@@ -118,7 +118,7 @@ const CONTRASTE_DO_ALERTA: { tom: string; titulo: string; descricao: string }[] 
 ];
 
 /* Contraste da descrição da Nota (--muted-foreground), medido no navegador como o do alerta. */
-const CONTRASTE_DA_NOTA = { caixa: "5,2:1 (escuro 8,2:1)", branca: "5,4:1 (escuro 8,3:1)" };
+const CONTRASTE_DA_NOTA = "5,4:1 (escuro 8,3:1)";
 
 /* ── Aviso temporário (toast): textos de exemplo dentro da regra das duas linhas (até 30 caracteres cada) ── */
 type TipoDoAviso = "success" | "error" | "warning" | "info" | "loading";
@@ -434,7 +434,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             </p>
             <div className="space-y-3">
               <UiAlert tom="sucesso"><AlertTitle>Peças conferidas hoje.</AlertTitle></UiAlert>
-              <Nota tipo="observacao">A disponibilidade das peças deve ser confirmada com a loja.</Nota>
+              <Nota borda tipo="observacao">A disponibilidade das peças deve ser confirmada com a loja.</Nota>
             </div>
           </ShowcaseCard>
         </SubSection>
@@ -494,35 +494,32 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
       <section id="nota" className="scroll-mt-32">
         <SectionHeader title="Nota" description="Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um “Para quem” num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado e não some. Por isso não usa as cores de estado." />
 
-        <SubSection title="Variantes: caixa e branca">
+        <SubSection title="Modelo">
+          <div id="nota-branca" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              A caixa (padrão) tem borda fina e fundo claro, com o ícone e o termo numa coluna à esquerda, separada da descrição por uma linha. A branca é o mesmo conteúdo num card branco: o ícone sozinho à esquerda e, à direita, o termo em cima e a descrição embaixo, sem linha de separação.
+              Card branco com cantos de 16 px, em três partes: ícone, termo em destaque e descrição. O ícone fica sozinho à esquerda, numa base redonda de 40 px (base rosa clara, ícone na cor da marca); à direita, o termo em negrito em cima e a descrição embaixo, sem linha de separação. Uma onda decorativa fica no canto inferior esquerdo, perto do ícone, na cor da base do ícone. Sobre um fundo cinza (a página, por exemplo), fica sem borda: o fundo já separa o card. Sobre um fundo branco ou muito claro (dentro de um card, por exemplo), use borda: uma borda fina de 1 px na cor das bordas, para a nota não se misturar com o fundo.
             </p>
-            <div className="grid gap-4">
-              <Nota tipo="dica">Fotos com luz natural e fundo neutro mostram melhor a cor e o caimento da peça.</Nota>
-              <Nota tipo="observacao">A disponibilidade das peças deve ser confirmada com a loja.</Nota>
-            </div>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2">
               <div className="min-w-0 rounded-lg bg-muted p-4">
-                <p className="mb-3 text-caption font-semibold text-muted-foreground">variante="branca", sobre fundo cinza: sem borda</p>
-                <Nota variante="branca" tipo="dica">Descreva a peça como você contaria a uma amiga: cor, tecido e ocasião.</Nota>
+                <p className="mb-3 text-caption font-semibold text-muted-foreground">Sobre fundo cinza: sem borda</p>
+                <Nota tipo="dica">Descreva a peça como você contaria a uma amiga: cor, tecido e ocasião.</Nota>
               </div>
               <div className="min-w-0 rounded-lg border border-border p-4">
-                <p className="mb-3 text-caption font-semibold text-muted-foreground">variante="branca" com borda, sobre fundo branco</p>
-                <Nota variante="branca" borda tipo="observacao">O horário de funcionamento aparece no perfil público.</Nota>
+                <p className="mb-3 text-caption font-semibold text-muted-foreground">Sobre fundo branco: com borda</p>
+                <Nota borda tipo="observacao">O horário de funcionamento aparece no perfil público.</Nota>
               </div>
             </div>
             <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo.</p>
           </ShowcaseCard>
           <DataTable
-            head={["Parte", "Caixa (padrão)", "Branca"]}
+            head={["Parte", "Como é"]}
             rows={[
-              ["Fundo e borda", "Fundo claro (--muted clareado sobre o card), borda fina (--border) e cantos --radius-lg.", "Card branco (--card), cantos --radius-lg. Sem borda sobre fundo cinza; com borda, uma linha fina de 1 px na cor das bordas, para fundo branco ou muito claro."],
-              ["Ícone", "Base redonda de 44 px, rosa clara, com o ícone na cor da marca.", "Base redonda de 40 px, rosa clara, com o ícone na cor da marca, sozinho à esquerda."],
-              ["Termo", "Em negrito, centralizado embaixo do ícone; uma linha vertical o separa da descrição.", "Em negrito, em cima da descrição. Sem linha de separação."],
-              ["Descrição", "14 px, linhas de 20 px, em cinza (--muted-foreground); cada linha vai até o fim antes de quebrar.", "Igual à caixa."],
-              ["Onda", "Duas camadas de cinza bem claro, no canto inferior direito, por trás do texto.", "Na cor da base do ícone (--primary-muted), no canto inferior esquerdo, perto do ícone."],
+              ["Fundo e borda", "Card branco (--card), cantos --radius-lg. Sem borda sobre fundo cinza; com borda, uma linha fina de 1 px na cor das bordas, para fundo branco ou muito claro."],
+              ["Ícone", "Base redonda de 40 px, rosa clara, com o ícone na cor da marca, sozinho à esquerda."],
+              ["Termo", "Em negrito, em cima da descrição. Sem linha de separação."],
+              ["Descrição", "14 px, linhas de 20 px, em cinza (--muted-foreground); cada linha vai até o fim antes de quebrar."],
+              ["Onda", "Na cor da base do ícone (--primary-muted), no canto inferior esquerdo, perto do ícone."],
             ]}
           />
         </SubSection>
@@ -533,8 +530,8 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               O tipo escolhe o ícone e o termo. "dica" (lâmpada, termo "Dica") é uma sugestão de como fazer; "observacao" (bloco de anotação, termo "Observação", o padrão) é um esclarecimento. O "i" fica para os alertas de informação, para o mesmo sinal não ter dois sentidos. O termo pode ser trocado por rotulo ("Para quem", "Exemplo fictício"); um ":" no fim do termo é tirado, porque o termo fica sozinho. icone troca o ícone.
             </p>
             <div className="grid gap-4 md:grid-cols-2">
-              <Nota tipo="dica" rotulo="Para quem">Lojas que estão começando e querem testar a plataforma com poucas peças.</Nota>
-              <Nota rotulo="Exemplo fictício:">Lojas e posições ilustrativas.</Nota>
+              <Nota borda tipo="dica" rotulo="Para quem">Lojas que estão começando e querem testar a plataforma com poucas peças.</Nota>
+              <Nota borda rotulo="Exemplo fictício:">Lojas e posições ilustrativas.</Nota>
             </div>
             <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo. O segundo termo foi escrito com ":" e aparece sem ele.</p>
           </ShowcaseCard>
@@ -543,11 +540,11 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
         <SubSection title="Espaço estreito">
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              A Nota se ajusta à largura dela, não à da tela. Com menos de 28 rem (no celular ou num card de preço), o ícone fica com 32 px e, na caixa, o ícone e o termo ficam lado a lado no topo, com uma linha horizontal embaixo deles, e a descrição desce para a largura toda.
+              A Nota se ajusta à largura dela, não à da tela. Com menos de 28 rem (no celular ou num card de preço), o ícone continua à esquerda, com base de 32 px, e os respiros diminuem.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="min-w-0 max-w-[20rem]"><Nota tipo="dica">Fotos com luz natural mostram melhor a cor da peça.</Nota></div>
-              <div className="min-w-0 max-w-[20rem]"><Nota variante="branca" borda tipo="observacao">O CNPJ não aparece no perfil público.</Nota></div>
+              <div className="min-w-0 max-w-[20rem]"><Nota borda tipo="dica">Fotos com luz natural mostram melhor a cor da peça.</Nota></div>
+              <div className="min-w-0 max-w-[20rem]"><Nota borda tipo="observacao">O CNPJ não aparece no perfil público.</Nota></div>
             </div>
             <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo, em colunas de até 20 rem.</p>
           </ShowcaseCard>
@@ -558,7 +555,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
             dos={[
               "Use para uma dica de preenchimento, uma observação ou um “Para quem” num card.",
               "Escolha o tipo pelo sentido: dica para sugerir como fazer, observação para esclarecer.",
-              "Sobre fundo branco ou muito claro, use a variante branca com borda.",
+              "Sobre fundo branco ou muito claro, use a nota com borda.",
             ]}
             donts={[
               "Usar a Nota para contar um acontecimento ou um estado (sucesso, aviso, erro): use o Alerta.",
@@ -579,8 +576,7 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               [<Mono>tipo</Mono>, "\"observacao\" (padrão, bloco de anotação) · \"dica\" (lâmpada)."],
               [<Mono>rotulo</Mono>, "Troca o termo em destaque (padrão: \"Observação\" ou \"Dica\"). Um \":\" no fim é tirado."],
               [<Mono>icone</Mono>, "Troca o ícone do tipo (ícone Lucide)."],
-              [<Mono>variante</Mono>, "\"caixa\" (padrão) · \"branca\"."],
-              [<Mono>borda</Mono>, "Só na branca: borda fina, para fundo branco ou muito claro."],
+              [<Mono>borda</Mono>, "Borda fina, para fundo branco ou muito claro."],
               [<Mono>children</Mono>, "A descrição."],
             ]}
           />
@@ -588,10 +584,10 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
 
 <Nota tipo="dica">Fotos com luz natural mostram melhor a cor da peça.</Nota>
 <Nota rotulo="Para quem" tipo="dica">Lojas que estão começando.</Nota>
-<Nota variante="branca" borda>O CNPJ não aparece no perfil público.</Nota>`}</code></pre>
+<Nota borda>O CNPJ não aparece no perfil público.</Nota>`}</code></pre>
           <div>
             <Callout title="Acessibilidade">
-              O termo vem em negrito e, para leitores de tela, seguido de dois pontos: a leitura fica “Dica: …”. O ícone e a onda são enfeite e ficam escondidos dos leitores de tela. A Nota não recebe foco e não tem nada para clicar. A descrição em cinza fica com {CONTRASTE_DA_NOTA.caixa} no fundo da caixa e {CONTRASTE_DA_NOTA.branca} no card branco (medido no navegador; o AA pede 4,5:1).
+              O termo vem em negrito e, para leitores de tela, seguido de dois pontos: a leitura fica “Dica: …”. O ícone e a onda são enfeite e ficam escondidos dos leitores de tela. A Nota não recebe foco e não tem nada para clicar. A descrição em cinza fica com {CONTRASTE_DA_NOTA} no card branco (medido no navegador; o AA pede 4,5:1).
             </Callout>
           </div>
         </SubSection>

@@ -43,7 +43,7 @@ function MapaDeLojas({ mapa, lojas, selecionada = null, onSelecionar, rotuloList
   return (
     <div data-slot="mapa-de-lojas" className={cn("min-w-0", className)}>
       {aviso && (
-        <Nota rotulo={rotuloDoAviso} className="mb-4">{aviso}</Nota>
+        <Nota borda rotulo={rotuloDoAviso} className="mb-4">{aviso}</Nota>
       )}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="isolate min-w-0 overflow-hidden rounded-xl border border-border bg-card">
