@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
 import { AlertCircle, Check, CheckCircle2, Clock, EllipsisVertical, Info, XCircle } from "lucide-react";
 
 import { cn } from "./utils";
-import { BotaoFecharDoAlerta, CorpoRecolhivel, TituloRecolhivel, baseDoIconeDoAlerta, useDescricaoRecolhivel } from "./alert";
+import { BotaoFecharDoAlerta, CorpoRecolhivel, LinkDoAcordeao, baseDoIconeDoAlerta, useDescricaoRecolhivel, type RotulosDoAcordeao } from "./alert";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
 import { Dica } from "./tooltip";
 
@@ -32,9 +32,10 @@ import { Dica } from "./tooltip";
  *    a secundária vai para um botão redondo de 3 pontinhos verticais ("Mais ações"), de 32 px, com o mesmo fundo do
  *    botão principal, no lugar dela, à esquerda da principal, que abre o menu do DS (DropdownMenu); volta para a linha quando há espaço de novo;
  *  - Fechar ("x") opcional, na cor de texto do tom;
- *  - acordeão: só sem ações (alerta com ação nunca vira acordeão). Sem ações, no celular, uma descrição com mais de
- *    duas linhas fica recolhida e abre pelo título; alerta com seta não se fecha (o "x" some enquanto é acordeão).
- *    `recolhivel` força (true) ou desliga (false);
+ *  - só um link, sem botão principal: vale quando a única ação é secundária (por exemplo, "Começar do zero"); o link
+ *    fica embaixo do texto, alinhado com o título, na cor de texto do tom;
+ *  - acordeão: só sem ações e só quando ligado (`recolhivel`), para um erro que precisa de muita explicação; fechado,
+ *    mostra o título e o "Saiba mais"; alerta com acordeão não se fecha (o "x" não aparece);
  *  - uma lista de requisitos (o que já foi cumprido e o que falta) é um status, não um alerta: mostre-a fora do alerta;
  *  - role="alert" para aviso e erro; role="status" para info e sucesso.
  * Tudo vem dos tokens: cor do estado (--info, --success, --warning, --error), cor de texto do estado
@@ -91,8 +92,10 @@ type AlertaComAcaoProps = Omit<React.ComponentProps<"div">, "title"> & {
   destaque?: boolean;
   /** No celular (abaixo de 640 px), tira o ícone para o alerta ficar menor. */
   ocultarIconeNoCelular?: boolean;
-  /** Acordeão: true em qualquer tela, false nunca; sem a prop, só no celular com descrição de mais de duas linhas. */
+  /** Acordeão (só sem ações, para um erro que precisa de muita explicação): true liga; sem a prop, fica aberto. */
   recolhivel?: boolean;
+  /** Textos do link do acordeão (padrão "Saiba mais" e "Ver menos"). */
+  rotulosDoAcordeao?: RotulosDoAcordeao;
   /** Lista de condições embaixo do texto, cada uma marcada como cumprida ou não. Prefira mostrar requisitos fora do alerta. */
   itens?: { texto: React.ReactNode; cumprido: boolean }[];
   /** Prefixos lidos pelos leitores de tela antes de cada condição. */
@@ -111,6 +114,7 @@ function AlertaComAcao({
   destaque: _destaque,
   ocultarIconeNoCelular = false,
   recolhivel,
+  rotulosDoAcordeao,
   itens,
   rotulosDosItens = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " },
   rotuloMaisAcoes = "Mais ações",
@@ -119,7 +123,7 @@ function AlertaComAcao({
   ...props
 }: AlertaComAcaoProps) {
   const Icone = ICONE_DO_TOM[tom];
-  const estado = useDescricaoRecolhivel(acoes != null ? false : recolhivel, children != null);
+  const estado = useDescricaoRecolhivel(acoes != null ? false : recolhivel, children != null, rotulosDoAcordeao);
   return (
     <ContextoDoAlerta.Provider value={tom}>
       <div
@@ -141,7 +145,7 @@ function AlertaComAcao({
         </span>
         <div data-slot="alerta-com-acao-conteudo" className={cn("flex min-h-10 min-w-0 flex-col justify-center", ocultarIconeNoCelular && "max-sm:min-h-0")}>
           <div data-slot="alerta-com-acao-titulo" className="min-w-0 font-bold text-[color:var(--alerta-texto)]">
-            {estado.ativo ? <TituloRecolhivel estado={estado}>{titulo}</TituloRecolhivel> : titulo}
+            {titulo}
           </div>
           {children != null && (
             <CorpoRecolhivel data-slot="alerta-com-acao-descricao" estado={estado}>
@@ -150,6 +154,7 @@ function AlertaComAcao({
               </div>
             </CorpoRecolhivel>
           )}
+          {estado.ativo && <LinkDoAcordeao estado={estado} />}
           {/* Condições embaixo do texto, em cartões brancos (cumprida: check verde; pendente: relógio). */}
           {itens && itens.length > 0 && (
             <ul data-slot="alerta-com-acao-itens" className="m-0 mt-3 flex min-w-0 list-none flex-wrap gap-2 p-0">
