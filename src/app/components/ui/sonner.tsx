@@ -82,10 +82,13 @@ function useAlturaDoCabecalho(ativo: boolean) {
  *    e tente novamente."). Desce de cima e, no fim do tempo, some subindo.
  *  - Celular: uma barra no rodapé, na largura da tela com 16 px de margem, cantos retos, borda discreta e sombra, com
  *    o ícone e o texto à esquerda e o Fechar à direita; o título em negrito em cima e a descrição embaixo, em cinza.
+ *    Com mais de uma linha, o ícone fica alinhado com o título (no alto), não com o meio do texto.
  *    Sobe de baixo e some descendo.
  *  - Cor: a mesma linguagem do alerta, com o mesmo sentido: sucesso verde, erro vermelho, aviso âmbar, informação azul.
  *    Fundo claro na cor do tipo, borda na cor do tipo, ícone e texto em negrito na cor de texto do tipo. O carregando
  *    usa o tom de informação.
+ *  - Quebra de linha: o texto preenche cada linha até o fim, como no alerta (sem jogar palavras para a linha de baixo
+ *    para equilibrar as linhas).
  *  - Tempo: uma linha fina no pé, na cor do tipo, cresce da esquerda para a direita (o sentido da leitura) e, quando
  *    chega ao fim, o aviso some; para enquanto o mouse está em cima. Sem a linha no carregando (não tem prazo) e com
  *    "menos movimento".
@@ -123,16 +126,16 @@ const Toaster = ({ duration = 5000, ...props }: ToasterProps) => {
         classNames: {
           toast: cn(
             "[--aviso-tinta:color-mix(in_oklab,var(--alerta-cor)_calc(var(--alerta-fundo)+5%),transparent)]",
-            "relative flex w-full items-center gap-3 overflow-hidden bg-popover bg-[image:linear-gradient(var(--aviso-tinta),var(--aviso-tinta))] py-3 pr-14 pl-4 text-left font-sans text-body-sm leading-5",
+            "relative flex w-full items-center gap-3 overflow-hidden text-wrap bg-popover bg-[image:linear-gradient(var(--aviso-tinta),var(--aviso-tinta))] py-3 pr-14 pl-4 text-left font-sans text-body-sm leading-5",
             // Computador: faixa do topo, da altura do cabeçalho, centralizada, com borda só embaixo e sombra leve.
             "sm:min-h-[var(--aviso-altura)] sm:justify-center sm:border-b sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_35%,transparent)] sm:pl-14 sm:shadow-[var(--shadow-md)]",
             // Celular: barra de cantos retos, borda discreta e sombra mais forte (ela fica perto do pé da tela).
-            "max-sm:border max-sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_18%,transparent)] max-sm:shadow-[var(--shadow-xl)]",
+            "max-sm:items-start max-sm:border max-sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_18%,transparent)] max-sm:shadow-[var(--shadow-xl)]",
             // Linha do tempo: cresce da esquerda para a direita no tempo do aviso e para com o mouse em cima.
             "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-[color:var(--alerta-cor)] after:opacity-70 after:content-['']",
             "after:animate-[ds-progresso_var(--aviso-duracao)_linear_both] group-hover/toaster:after:[animation-play-state:paused] motion-reduce:after:hidden",
           ),
-          icon: "!m-0 flex !size-6 shrink-0 items-center justify-center text-[color:var(--alerta-texto)] [&>svg]:!size-6",
+          icon: "!m-0 max-sm:!-mt-0.5 flex !size-6 shrink-0 items-center justify-center text-[color:var(--alerta-texto)] [&>svg]:!size-6",
           // Computador: título e descrição numa frase só (ponto entre eles), em negrito; celular: um embaixo do outro.
           content: "flex min-w-0 flex-col gap-0.5 max-sm:flex-1 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-1 sm:gap-y-0",
           title: "font-bold text-[color:var(--alerta-texto)] sm:text-body sm:leading-6 sm:[&:has(+[data-description])]:after:content-['.']",

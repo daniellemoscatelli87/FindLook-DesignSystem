@@ -16517,7 +16517,7 @@
         {
           "nome": "CardComCabecalho",
           "tipo": "componente",
-          "linha": 846,
+          "linha": 853,
           "descricao": "",
           "props": [
             "icone",
@@ -16542,7 +16542,7 @@
         {
           "nome": "ConteudoRecolhivel",
           "tipo": "componente",
-          "linha": 886,
+          "linha": 893,
           "descricao": "Conteúdo de card sem rolagem própria (cards com rolagem por dentro prendem a roda do mouse e dificultam rolar a página). O que não cabe fica escondido sob um degradê.",
           "props": [
             "children",
@@ -16561,7 +16561,7 @@
         {
           "nome": "LinkVerTudo",
           "tipo": "componente",
-          "linha": 974,
+          "linha": 981,
           "descricao": "Link \"ver tudo\" com seta. tom=\"marca\" ou \"clicavel\" (padrão) para o principal; tom=\"neutro\" ou \"informativo\" (cinza) para o secundário, quando há dois lado a lado e um não pode competir com o outro.",
           "props": [
             "children",
@@ -16577,7 +16577,7 @@
         {
           "nome": "FaixaDeEstado",
           "tipo": "componente",
-          "linha": 1000,
+          "linha": 1007,
           "descricao": "Faixa de estado: o chip do estado (ícone + texto, nunca só cor), uma divisória e, ao lado, o que está acontecendo e o que vem depois.",
           "props": [
             "estado",
@@ -16592,7 +16592,7 @@
         {
           "nome": "ProgressoRotulado",
           "tipo": "componente",
-          "linha": 1019,
+          "linha": 1026,
           "descricao": "Progresso com rótulo: o nome à esquerda, a porcentagem à direita e a barra fina (trilho cinza, preenchimento na primária).",
           "props": [
             "rotulo",
@@ -16605,7 +16605,7 @@
         {
           "nome": "ResumoEmLinha",
           "tipo": "componente",
-          "linha": 1039,
+          "linha": 1046,
           "descricao": "Resumo em linha: poucos números (2 a 4) lado a lado, cada um com o ícone informativo (colorido na base cinza), o valor e o rótulo embaixo, separados por divisórias. Em telas estreitas, um embaixo do outro.",
           "props": [
             "itens",
@@ -16616,7 +16616,7 @@
         {
           "nome": "PainelDeUso",
           "tipo": "componente",
-          "linha": 1087,
+          "linha": 1094,
           "descricao": "Destaque do uso do mês, no padrão clean dos templates: card branco, ícone informativo (colorido na base cinza: o card não se toca), a porcentagem grande com a barra e o estado do limite numa linha discreta (neutra) ou em alerta.",
           "props": [
             "icone",
@@ -16634,7 +16634,7 @@
         {
           "nome": "CardDeUso",
           "tipo": "componente",
-          "linha": 1135,
+          "linha": 1142,
           "descricao": "Um tipo de uso do mês, no formato do CardIndicador: rótulo, número e ícone informativo (colorido na base cinza); embaixo, a barra e a porcentagem do limite.",
           "props": [
             "icone",
@@ -20203,7 +20203,7 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 102,
           "descricao": "",
           "props": [
             "duration"
