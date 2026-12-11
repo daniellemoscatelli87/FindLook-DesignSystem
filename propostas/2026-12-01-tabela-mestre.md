@@ -126,3 +126,6 @@ Correção da dona do produto: "Botão 3 pontinhos fica sempre na primeira linha
 - **Aviso dentro da tabela** (tm-extra-3): `aviso` (ou `(aba) => aviso`), entre as abas e a busca, com respiro em cima e embaixo; Alert do DS. Quatro cenários na documentação: explica a aba, algo em andamento, algo concluído, algo deu errado.
 - **Linha atual** (tm-extra-4): `linhaAtual` passa para a TabelaAdaptavel. Exemplo novo: a equipe, com você destacado e a etiqueta "Você" na mesma linha do nome.
 - **Duas informações numa célula** (tm-extra-5): exemplos com parceiros (senioridade e experiência em duas colunas) e ocorrências (a explicação em Ver detalhes).
+
+## Atualização de 11/12/2026: explicação da aba numa Nota
+Depois da revisão do alerta, texto que só explica algo não é alerta. No aviso dentro da tabela, a explicação da aba (registros arquivados) passa a ser uma Nota (observação, com borda, porque fica no card branco). Os avisos que contam um acontecimento (em andamento, concluído e erro) continuam como Alert.

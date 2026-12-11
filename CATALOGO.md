@@ -62,7 +62,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `AlertDescription` (props: `className`, `children`)
 - **Funções e constantes:** `baseDoIconeDoAlerta`, `useDescricaoRecolhivel`
 - **Variantes:** `variant` = `default` · `destructive` · `success` · `info` · `warning` · `error`; `tamanho` = `padrao` · `compacto`
-- **Onde ver:** Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Chips e estados › Alerta com tom (`chips-e-estados#alerta-tom`) · e mais 4 seções (ver `catalogo.json`)
+- **Onde ver:** Feedback › Alertas (`feedback#alerts`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Chips e estados › Alerta com tom (`chips-e-estados#alerta-tom`) · e mais 3 seções (ver `catalogo.json`)
 
 ### alert-dialog
 
@@ -1250,7 +1250,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Card branco (--card) com cantos --radius-lg. - Três partes: ícone, termo em destaque e descrição.
 - **Componentes:**
   - `Nota` (props: `tipo`, `rotulo`, `icone`, `borda`, `className`, `children`)
-- **Onde ver:** Feedback › Nota (`feedback#nota`) · Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Rótulos (`badges`, fora das seções)
+- **Onde ver:** Feedback › Nota (`feedback#nota`) · Exibição de dados › Largura da tabela (`data#tm-largura`) · Exibição de dados › Tabela mestre (`data#tabela-mestre`) · e mais 2 seções (ver `catalogo.json`)
 
 ### numero-animado
 
@@ -1964,7 +1964,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
-| `BalaoSozinho`<br>O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:360](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L360) | `BalaoDeAcoesEmLote` | 1 |
+| `BalaoSozinho`<br>O balão das ações em lote, sozinho: branco, sombra difusa, ações em links com divisórias. | Exibição de dados › Tabela mestre (`data#tabela-mestre`) | [src/app/components/showcase/shared/TabelaMestreDocs.tsx:361](src/app/components/showcase/shared/TabelaMestreDocs.tsx#L361) | `BalaoDeAcoesEmLote` | 1 |
 | `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:65](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L65) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
 | `DemoAbasComContador` | Feedback › Abas com contador (`feedback#abas-contador`) | [src/app/components/showcase/FeedbackShowcase.tsx:172](src/app/components/showcase/FeedbackShowcase.tsx#L172) | `AbasComContador` | 1 |
 | `DemoBannerPromocional`<br>Banner promocional | Feedback › Banner promocional (`feedback#banner-promocional`) | [src/app/components/showcase/FeedbackShowcase.tsx:189](src/app/components/showcase/FeedbackShowcase.tsx#L189) | `BannerPromocional`, `IconeModa` | 2 |

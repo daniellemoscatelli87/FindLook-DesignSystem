@@ -246,8 +246,9 @@ export type TabelaMestreProps<T> = {
    */
   filtrosEm?: "menu" | "painel";
   /**
-   * Aviso dentro da tabela, entre as abas e a busca (por exemplo, o que é a aba, uma importação em andamento ou dados
-   * atrasados): use o Alert do DS. Pode depender da aba: (aba) => aviso. Fica com respiro em cima e embaixo.
+   * Aviso dentro da tabela, entre as abas e a busca. Texto que só explica a aba: Nota com borda. Algo que acontece
+   * (uma importação em andamento, dados atrasados, um erro): Alert do DS. Pode depender da aba: (aba) => aviso.
+   * Fica com respiro em cima e embaixo.
    */
   aviso?: React.ReactNode | ((aba: string) => React.ReactNode);
   /** Mostra o menu Colunas (mostrar ou esconder colunas que não são a principal). */
