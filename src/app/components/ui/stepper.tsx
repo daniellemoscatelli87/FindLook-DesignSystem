@@ -647,7 +647,11 @@ export function StepperAcordeao({ etapas, atual, concluidas, comAtencao, aguarda
                       <ChevronLeft aria-hidden />
                       {tx.voltar}
                     </LinkDaAcao>
-                    {botaoEditar(i, et.titulo)}
+                    {/* O "Salvar" invisível guarda o lugar: o "Editar" fica centrado exatamente sobre ele. */}
+                    <span className="relative inline-flex">
+                      <LinkDaAcao aria-hidden tabIndex={-1} className="invisible">{acoes?.rotuloSalvar ?? tx.salvar}</LinkDaAcao>
+                      {botaoEditar(i, et.titulo, "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap")}
+                    </span>
                   </div>
                 </div>
               )}
