@@ -24,13 +24,13 @@ import { Dica } from "./tooltip";
  *  - o texto ocupa toda a largura que sobra ao lado do ícone, e cada linha vai até o fim antes de quebrar; as ações
  *    ficam na coluna do texto, alinhadas com o título (nunca com o ícone), em computador e celular; no celular, o
  *    ícone pode sair (`ocultarIconeNoCelular`);
- *  - as ações ficam sempre embaixo do texto, nunca ao lado; uma só ação principal, cheia no tom (32 px de altura no
- *    computador; 44 px no toque, a regra de toque do DS): o fundo é o mesmo da base do ícone; o link fica na cor de
+ *  - as ações ficam sempre embaixo do texto, nunca ao lado; uma só ação principal, cheia no tom (32 px de altura em
+ *    todas as telas; no toque, a área de toque cresce para 44 px por fora, sem aparecer, e o desenho não muda): o fundo é o mesmo da base do ícone; o link fica na cor de
  *    texto do tom (alerta azul, link azul; alerta vermelho, link vermelho); rótulos de no máximo 2 palavras, numa linha só (o rótulo do botão nunca quebra);
  *    ordem fixa: o link (secundária) sempre à esquerda e o botão cheio (principal) sempre à direita;
  *  - uma ação nunca fica embaixo da outra, nem no celular: quando a principal e a secundária não cabem lado a lado,
- *    a secundária vai para um botão redondo de 3 pontinhos verticais ("Mais ações"), no lugar dela, à esquerda da
- *    principal, que abre o menu do DS (DropdownMenu); volta para a linha quando há espaço de novo;
+ *    a secundária vai para um botão redondo de 3 pontinhos verticais ("Mais ações"), de 32 px, com o mesmo fundo do
+ *    botão principal, no lugar dela, à esquerda da principal, que abre o menu do DS (DropdownMenu); volta para a linha quando há espaço de novo;
  *  - Fechar ("x") opcional, na cor de texto do tom;
  *  - acordeão: só sem ações (alerta com ação nunca vira acordeão). Sem ações, no celular, uma descrição com mais de
  *    duas linhas fica recolhida e abre pelo título; alerta com seta não se fecha (o "x" some enquanto é acordeão).
@@ -70,6 +70,10 @@ const transicao =
   "transition-[background-color,color,border-color,text-decoration-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none";
 const foco =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+/** Toque (celular ou tela de dedo): a área de toque cresce para 44 × 44 px por fora do desenho, sem aparecer; o botão
+ *  continua com 32 px. Com data-alvo-compacto, a regra global de 44 px não aumenta o desenho. */
+const areaDeToque =
+  "toque:after:absolute toque:after:top-1/2 toque:after:left-1/2 toque:after:h-11 toque:after:w-full toque:after:min-w-11 toque:after:-translate-x-1/2 toque:after:-translate-y-1/2 toque:after:content-['']";
 
 const ContextoDoAlerta = React.createContext<TomDoAlerta | null>(null);
 
@@ -95,11 +99,7 @@ type AlertaComAcaoProps = Omit<React.ComponentProps<"div">, "title"> & {
   rotulosDosItens?: { cumprido: string; pendente: string };
   /** Nome do botão de 3 pontinhos que guarda a ação secundária quando as ações não cabem lado a lado. */
   rotuloMaisAcoes?: string;
-  /** Proposta em avaliação: círculo dos 3 pontinhos com fundo na cor do alerta ("cheio") ou só com contorno ("contorno"). */
-  aparenciaMaisAcoes?: AparenciaMaisAcoes;
 };
-
-type AparenciaMaisAcoes = "cheio" | "contorno";
 
 function AlertaComAcao({
   tom = "info",
@@ -114,7 +114,6 @@ function AlertaComAcao({
   itens,
   rotulosDosItens = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " },
   rotuloMaisAcoes = "Mais ações",
-  aparenciaMaisAcoes = "cheio",
   className,
   children,
   ...props
@@ -178,7 +177,7 @@ function AlertaComAcao({
         {/* Ações sempre embaixo do texto, na coluna do texto (alinhadas com o título, nunca com o ícone), lado a lado e
             centralizadas na altura uma da outra: link à esquerda, botão cheio à direita. */}
         {acoes != null && (
-          <AcoesDoAlerta acoes={acoes} ocultarIconeNoCelular={ocultarIconeNoCelular} rotuloMaisAcoes={rotuloMaisAcoes} aparenciaMaisAcoes={aparenciaMaisAcoes} />
+          <AcoesDoAlerta acoes={acoes} ocultarIconeNoCelular={ocultarIconeNoCelular} rotuloMaisAcoes={rotuloMaisAcoes} />
         )}
         {/* Alerta com seta (acordeão) não se fecha: o "x" só aparece fora do acordeão. */}
         {onFechar && !estado.ativo && <BotaoFecharDoAlerta onClick={onFechar} rotulo={rotuloFechar} className={cn("top-4 toque:top-2.5", ocultarIconeNoCelular && "max-sm:!top-0")} />}
@@ -193,7 +192,8 @@ function separarAcoes(acoes: React.ReactNode) {
   const abrir = (n: React.ReactNode) =>
     React.Children.forEach(n, (c) => {
       if (React.isValidElement(c) && c.type === React.Fragment) abrir((c.props as { children?: React.ReactNode }).children);
-      else if (c != null && c !== false) lista.push(c);
+      // Cada ação ganha uma chave, porque elas são mostradas em duas listas (secundárias e principal).
+      else if (c != null && c !== false) lista.push(React.isValidElement(c) && c.key == null ? React.cloneElement(c, { key: `acao-${lista.length}` }) : c);
     });
   abrir(acoes);
   const ehLink = (c: React.ReactNode) => React.isValidElement(c) && c.type === LinkDoAlerta;
@@ -208,12 +208,10 @@ function AcoesDoAlerta({
   acoes,
   ocultarIconeNoCelular,
   rotuloMaisAcoes,
-  aparenciaMaisAcoes,
 }: {
   acoes: React.ReactNode;
   ocultarIconeNoCelular: boolean;
   rotuloMaisAcoes: string;
-  aparenciaMaisAcoes: AparenciaMaisAcoes;
 }) {
   const { principais, secundarias } = separarAcoes(acoes);
   const ref = React.useRef<HTMLDivElement>(null);
@@ -259,13 +257,12 @@ function AcoesDoAlerta({
                 type="button"
                 aria-label={rotuloMaisAcoes}
                 data-slot="alerta-mais-acoes"
-                data-aparencia={aparenciaMaisAcoes}
+                data-alvo-compacto
                 className={cn(
                   "[--alerta-botao:color-mix(in_srgb,var(--alerta-cor)_var(--alerta-base),var(--card))] [--alerta-texto-botao:color-mix(in_srgb,var(--alerta-texto)_70%,var(--foreground))]",
-                  "flex size-8 shrink-0 items-center justify-center rounded-full toque:size-11 [&_svg]:size-4",
-                  aparenciaMaisAcoes === "cheio"
-                    ? "bg-[color:var(--alerta-botao)] text-[color:var(--alerta-texto-botao)] hover:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))] data-[state=open]:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))]"
-                    : "border-[length:1.5px] border-[color:var(--alerta-texto)] bg-transparent text-[color:var(--alerta-texto)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)] data-[state=open]:bg-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)]",
+                  "relative flex size-8 shrink-0 items-center justify-center rounded-full [&_svg]:size-4",
+                  areaDeToque,
+                  "bg-[color:var(--alerta-botao)] text-[color:var(--alerta-texto-botao)] hover:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))] data-[state=open]:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))]",
                   transicao,
                   foco,
                 )}
@@ -304,7 +301,7 @@ type BotaoDoAlertaProps = React.ComponentProps<"button"> & {
 };
 
 /** Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30%
- *  no aviso). 32 px de altura no computador e 44 px no toque. Texto e ícone na cor de texto do estado com 30% de --foreground (um tom mais fundo da mesma cor): só a
+ *  no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer. Texto e ícone na cor de texto do estado com 30% de --foreground (um tom mais fundo da mesma cor): só a
  *  cor de texto do estado ficava abaixo de 4,5:1 nesse fundo; assim passa de 4,5:1 nos temas claro e escuro, também
  *  com o mouse em cima, quando o fundo fica um pouco mais forte. */
 function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAlertaProps) {
@@ -315,14 +312,16 @@ function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAle
     <Comp
       data-slot="botao-do-alerta"
       data-tom={tomFinal}
+      data-alvo-compacto
       className={cn(
         variaveisDoTom({ tom: tomFinal }),
         "[--alerta-botao:color-mix(in_srgb,var(--alerta-cor)_var(--alerta-base),var(--card))] [--alerta-texto-botao:color-mix(in_srgb,var(--alerta-texto)_70%,var(--foreground))]",
-        "inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 rounded-full toque:min-h-11 border-[length:1.5px] border-transparent bg-[color:var(--alerta-botao)] px-3 py-1 text-left text-body-sm font-semibold leading-snug whitespace-nowrap text-[color:var(--alerta-texto-botao)]",
+        "relative inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 rounded-full border-[length:1.5px] border-transparent bg-[color:var(--alerta-botao)] px-3 py-1 text-left text-body-sm font-semibold leading-snug whitespace-nowrap text-[color:var(--alerta-texto-botao)]",
         "hover:bg-[color:color-mix(in_srgb,var(--alerta-cor)_6%,var(--alerta-botao))] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:border-transparent aria-disabled:bg-disabled aria-disabled:text-disabled-foreground",
         // Ocupado (aria-busy): como o Button carregando, fica na cor do tom, um pouco esmaecido e sem clique.
         "aria-busy:pointer-events-none aria-busy:opacity-80",
+        areaDeToque,
         transicao,
         foco,
         className,
@@ -334,15 +333,18 @@ function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAle
 
 type LinkDoAlertaProps = React.ComponentProps<"button"> & { asChild?: boolean };
 
-/** Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. */
+/** Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma
+ *  altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer. */
 function LinkDoAlerta({ asChild = false, className, ...props }: LinkDoAlertaProps) {
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
       data-slot="link-do-alerta"
+      data-alvo-compacto
       className={cn(
-        "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full bg-transparent toque:min-h-11 px-2 text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto,var(--alerta-texto-principal,var(--foreground)))] underline decoration-[color:color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-4 hover:decoration-current [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full bg-transparent px-2 text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto,var(--alerta-texto-principal,var(--foreground)))] underline decoration-[color:color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-4 hover:decoration-current [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:text-disabled-foreground disabled:no-underline aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground aria-disabled:no-underline",
+        areaDeToque,
         transicao,
         foco,
         className,
@@ -353,4 +355,4 @@ function LinkDoAlerta({ asChild = false, className, ...props }: LinkDoAlertaProp
 }
 
 export { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, variaveisDoTom as variaveisDoAlerta };
-export type { TomDoAlerta, AparenciaMaisAcoes, AlertaComAcaoProps, BotaoDoAlertaProps, LinkDoAlertaProps };
+export type { TomDoAlerta, AlertaComAcaoProps, BotaoDoAlertaProps, LinkDoAlertaProps };

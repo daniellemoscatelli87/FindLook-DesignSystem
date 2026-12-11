@@ -29,7 +29,7 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
  * O tom diz o que o componente faz, nunca a importância do ícone:
  * clicavel: ícone colorido (--primary-text) na base colorida clara (--primary-muted). Para o que se pode tocar: card
  *           clicável, linha de lista clicável, link.
- * informativo: ícone colorido (--primary-text) na base cinza clara (--muted). Para o que só informa e não se toca:
+ * informativo: ícone colorido (--primary-text) na base cinza (--base-do-icone, meio a meio de --muted e --secondary). Para o que só informa e não se toca:
  *           bloco de benefícios, card parado, cabeçalho de card que não é clicável.
  * desabilitado: ícone cinza na base cinza (--disabled e --disabled-foreground). Para card ou item desabilitado ou
  *           indisponível.
@@ -47,7 +47,7 @@ type TomDaBase = TomDoIcone | "sucesso" | "aviso" | "erro" | "info";
 type TomResolvido = Exclude<TomDaBase, "marca" | "neutro">;
 const CORES_DA_BASE: Record<TomResolvido, string> = {
   clicavel: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]",
-  informativo: "bg-muted text-[var(--primary-text,var(--primary))]",
+  informativo: "bg-base-do-icone text-[var(--primary-text,var(--primary))]",
   vidro: "border border-white/70 bg-white/50 text-[var(--primary-text,var(--primary))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
   desabilitado: "bg-disabled text-disabled-foreground",
   sucesso: "bg-success-muted text-success-text",
@@ -495,7 +495,7 @@ function CarrosselDeDicas({ dicas, onFechar, className }: { dicas: Dica[]; onFec
     <div data-slot="carrossel-de-dicas" role="region" aria-roledescription="carrossel" aria-label="Dicas para vender mais" className={cn("@container/dicas min-w-0", className)}>
       <div role="group" aria-roledescription="dica" aria-label={`${i + 1} de ${dicas.length}`} className={cn("relative flex gap-4 rounded-lg border border-border bg-card p-3", onFechar && "pr-12")}>
         {/* Em espaço estreito (menos de 320 px), a imagem decorativa sai para o texto ter largura */}
-        {dica.midia && <div aria-hidden className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-md bg-muted text-[var(--primary-text,var(--primary))] @xs/dicas:flex @md/dicas:h-24 @md/dicas:w-24">{dica.midia}</div>}
+        {dica.midia && <div aria-hidden className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-md bg-base-do-icone text-[var(--primary-text,var(--primary))] @xs/dicas:flex @md/dicas:h-24 @md/dicas:w-24">{dica.midia}</div>}
         <div className="min-w-0 flex-1">
           <p className="text-body font-bold text-foreground">{dica.titulo}</p>
           <p className="mt-1 text-body-sm leading-snug text-muted-foreground">{dica.texto}</p>

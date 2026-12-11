@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 176 arquivos de componentes em `src/app/components/ui/` com 556 componentes exportados · 125 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 199 tokens · 41 páginas e 341 âncoras no site (https://designsystem.findlook.com.br) · 84 propostas de componente.
+**Resumo:** 176 arquivos de componentes em `src/app/components/ui/` com 556 componentes exportados · 125 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 200 tokens · 41 páginas e 341 âncoras no site (https://designsystem.findlook.com.br) · 84 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -87,9 +87,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/alerta-com-acao.tsx](src/app/components/ui/alerta-com-acao.tsx)
 - **Quando usar:** Alerta com ação: O mesmo desenho do Alert (ui/alert), com ações embaixo do texto: uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.
 - **Componentes:**
-  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `rotuloMaisAcoes`, `aparenciaMaisAcoes`, `className`, `children`)
-  - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.
-  - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.
+  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `rotuloMaisAcoes`, `className`, `children`)
+  - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer.
+  - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer.
 - **Funções e constantes:** `variaveisDoAlerta`
 - **Variantes:** `tom` = `info` · `sucesso` · `aviso` · `erro`
 - **Onde ver:** Feedback › Alerta com ação (`feedback#alerta-com-acao`) · Etapas (Stepper) › Área de conteúdo (`stepper#stepper-conteudo`) · Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) · e mais 2 seções (ver `catalogo.json`)
@@ -1225,7 +1225,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/nota.tsx](src/app/components/ui/nota.tsx)
 - **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
 - **Componentes:**
-  - `Nota` (props: `tipo`, `rotulo`, `icone`, `className`, `children`)
+  - `Nota` (props: `tipo`, `rotulo`, `icone`, `variante`, `className`, `children`)
 - **Onde ver:** Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Rótulos (`badges`, fora das seções)
 
 ### numero-animado
@@ -1414,7 +1414,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Progresso de requisitos: quanto falta para cumprir uma lista de metas (por exemplo, para liberar um recurso). CardComCabecalho com um ProgressoRotulado por requisito e a contagem de requisitos cumpridos no canto. As metas e os textos vêm do produto.
 - **Componentes:**
   - `ProgressoDeRequisitos` (props: `titulo`, `descricao`, `itens`, `icone`, `rotuloCumprido`, `className`)
-  - `ListaDeRequisitos` (props: `itens`, `rotulos`, `className`)
+  - `ListaDeRequisitos` (props: `itens`, `aoCumprir`, `rotulos`, `className`)
 - **Onde ver:** Padrões do produto › Termômetro, selo e relato (`produto#produto-termometro`) · Feedback › Alerta com ação (`feedback#alerta-com-acao`) · Rótulos (`badges`, fora das seções)
 
 ### prosa
@@ -2131,6 +2131,7 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--disabled` | `color-mix(in srgb, var(--graphite-100) 50%, var(--graphite-50))` | `color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800))` |  |
 | `--disabled-foreground` | `color-mix(in srgb, var(--graphite-500) 55%, var(--graphite-400))` | `color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400))` |  |
 | `--muted` | `--graphite-50 (#F6F6F7)` | `rgba(44, 44, 51, 0.6)` |  |
+| `--base-do-icone` | `color-mix(in oklab, var(--muted) 50%, var(--secondary))` | igual |  |
 | `--row-hover` | `--graphite-50 (#F6F6F7)` | `rgba(255, 255, 255, 0.04)` |  |
 | `--muted-foreground` | `--graphite-500 (#696977)` | `--graphite-300 (#B3B3BC)` |  |
 | `--accent` | `--graphite-100 (#E9E9EC)` | `rgba(44, 44, 51, 0.6)` |  |

@@ -152,8 +152,9 @@ export function AlertaComAcaoDoc() {
             itens={[
               { rotulo: "Dias de cadastro", atual: 15, meta: 15, unidade: "dias" },
               { rotulo: "Pedidos respondidos", atual: 8, meta: 8 },
-              { rotulo: "Avaliações recebidas", atual: 1, meta: 3 },
+              { rotulo: "Avaliações recebidas", atual: 1, meta: 3, comoAvancar: "Faltam 2. Peça uma avaliação a quem já concluiu um pedido com você." },
             ]}
+            aoCumprir="o recurso é liberado na sua conta."
           />
         </CardComCabecalho>
       </div>

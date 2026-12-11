@@ -133,6 +133,9 @@
   --disabled:            color-mix(in srgb, var(--graphite-100) 50%, var(--graphite-50));
   --disabled-foreground: color-mix(in srgb, var(--graphite-500) 55%, var(--graphite-400));
   --muted:            var(--graphite-50);
+  /* Base do ícone informativo (IconeComBase tom="informativo" e as bases cinza de ícone dos componentes): o meio a
+     meio entre --muted e --secondary, para a base aparecer sobre o branco do card sem pesar. */
+  --base-do-icone:    color-mix(in oklab, var(--muted) 50%, var(--secondary));
   /* Hover de linha ou item dentro de um card (listas, tabelas, avisos): o cinza mais claro */
   --row-hover:        var(--graphite-50);
   --muted-foreground: var(--graphite-500);
@@ -299,6 +302,7 @@
   --disabled:            color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800));
   --disabled-foreground: color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400));
   --muted:            rgba(44, 44, 51, 0.6);
+  --base-do-icone:    color-mix(in oklab, var(--muted) 50%, var(--secondary));
   --row-hover:        rgba(255, 255, 255, 0.04);
   --muted-foreground: var(--graphite-300);
   --accent:           rgba(44, 44, 51, 0.6);
@@ -444,6 +448,7 @@
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-muted: var(--muted);
+  --color-base-do-icone: var(--base-do-icone);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);

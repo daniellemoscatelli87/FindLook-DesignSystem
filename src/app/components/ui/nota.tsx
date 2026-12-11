@@ -24,8 +24,16 @@ import { IconeComBase } from "./painel-dados";
  *  - Uma onda decorativa em dois tons de cinza fica no canto inferior direito, por trás do texto, só como enfeite
  *    (escondida dos leitores de tela).
  *  - Ocupa a largura do conteúdo em volta; não tem fechar nem ação.
+ *
+ * Variante "branca" (`variante="branca"`): o mesmo conteúdo num card branco (--card), sem borda.
+ *  - O ícone fica sozinho à esquerda, numa base redonda de 40 px; à direita, o termo em negrito em cima e a descrição
+ *    embaixo. Sem linha de separação.
+ *  - A onda fica no canto inferior esquerdo, perto do ícone, na mesma cor da base do ícone (--primary-muted).
+ *  - Sem borda, o card só se separa do que está em volta pelo fundo: use sobre um fundo que não seja branco (a página
+ *    cinza, por exemplo). Sobre o branco, use a variante padrão, com caixa.
  */
 type TipoDaNota = "dica" | "observacao";
+type VarianteDaNota = "caixa" | "branca";
 const ICONE_DO_TIPO: Record<TipoDaNota, React.ElementType> = { dica: Lightbulb, observacao: StickyNote };
 const TERMO_DO_TIPO: Record<TipoDaNota, string> = { dica: "Dica", observacao: "Observação" };
 
@@ -35,7 +43,25 @@ type NotaProps = React.ComponentProps<"div"> & {
   rotulo?: React.ReactNode;
   /** Troca o ícone do tipo (ícone lucide). */
   icone?: React.ReactNode;
+  /** "caixa" (padrão): caixa com borda, termo embaixo do ícone. "branca": card branco sem borda, termo acima da descrição. */
+  variante?: VarianteDaNota;
 };
+
+/** Onda da variante branca: canto inferior esquerdo, na cor da base do ícone. */
+function OndaDaNotaBranca() {
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 240 120"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute bottom-0 left-0 h-8 w-28 -scale-x-100 @min-[28rem]/nota:h-10 @min-[28rem]/nota:w-44"
+    >
+      <path d="M0 120 C 70 112, 120 92, 170 70 S 228 22, 240 0 L 240 120 Z" className="fill-[color:var(--primary-muted)] opacity-60" />
+      <path d="M70 120 C 130 114, 175 100, 205 80 S 236 46, 240 34 L 240 120 Z" className="fill-[color:var(--primary-muted)]" />
+    </svg>
+  );
+}
 
 /** Onda do canto: duas camadas de cinza bem claro, sem cor de marca nem de estado. */
 function OndaDaNota() {
@@ -53,10 +79,33 @@ function OndaDaNota() {
   );
 }
 
-function Nota({ tipo = "observacao", rotulo, icone, className, children, ...props }: NotaProps) {
+function Nota({ tipo = "observacao", rotulo, icone, variante = "caixa", className, children, ...props }: NotaProps) {
   const Icone = ICONE_DO_TIPO[tipo];
   const termo = rotulo ?? TERMO_DO_TIPO[tipo];
   const termoLimpo = typeof termo === "string" ? termo.replace(/\s*:\s*$/, "") : termo;
+  if (variante === "branca") {
+    return (
+      <div
+        data-slot="nota"
+        data-tipo={tipo}
+        data-variante="branca"
+        className={cn("@container/nota relative isolate min-w-0 overflow-hidden rounded-lg bg-card text-left text-body-sm leading-5 text-wrap", className)}
+        {...props}
+      >
+        <OndaDaNotaBranca />
+        <div className="relative flex items-start gap-4 p-4 @min-[28rem]/nota:px-6 @min-[28rem]/nota:py-5">
+          <IconeComBase tom="clicavel" redonda tamanho="sm" className="@min-[28rem]/nota:h-10 @min-[28rem]/nota:w-10 @min-[28rem]/nota:[&>svg]:h-5 @min-[28rem]/nota:[&>svg]:w-5">
+            {icone ?? <Icone />}
+          </IconeComBase>
+          <p className="m-0 flex min-w-0 flex-1 flex-col gap-1 self-center">
+            <strong className="font-bold text-foreground @min-[28rem]/nota:text-body @min-[28rem]/nota:leading-6">{termoLimpo}</strong>
+            <span className="sr-only">: </span>
+            <span className="text-muted-foreground">{children}</span>
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       data-slot="nota"
@@ -88,4 +137,4 @@ function Nota({ tipo = "observacao", rotulo, icone, className, children, ...prop
 }
 
 export { Nota };
-export type { NotaProps, TipoDaNota };
+export type { NotaProps, TipoDaNota, VarianteDaNota };

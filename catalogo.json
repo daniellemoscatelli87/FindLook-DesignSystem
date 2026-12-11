@@ -9,7 +9,7 @@
     "componentesExportados": 556,
     "templatesEPadroesSoEmDemonstracao": 125,
     "secoesComMarcacaoAMao": 54,
-    "tokens": 199,
+    "tokens": 200,
     "paginas": 41,
     "ancoras": 341,
     "propostas": 84
@@ -562,7 +562,6 @@
             "itens",
             "rotulosDosItens",
             "rotuloMaisAcoes",
-            "aparenciaMaisAcoes",
             "className",
             "children"
           ],
@@ -571,8 +570,8 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 310,
-          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.",
+          "linha": 307,
+          "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "tom",
             "asChild",
@@ -584,7 +583,7 @@
           "nome": "LinkDoAlerta",
           "tipo": "componente",
           "linha": 338,
-          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.",
+          "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "asChild",
             "className"
@@ -594,7 +593,6 @@
       ],
       "tipos": [
         "AlertaComAcaoProps",
-        "AparenciaMaisAcoes",
         "BotaoDoAlertaProps",
         "LinkDoAlertaProps",
         "TomDoAlerta"
@@ -15696,12 +15694,13 @@
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 56,
+          "linha": 82,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
+            "variante",
             "className",
             "children"
           ],
@@ -15710,7 +15709,8 @@
       ],
       "tipos": [
         "NotaProps",
-        "TipoDaNota"
+        "TipoDaNota",
+        "VarianteDaNota"
       ],
       "variantes": {},
       "ondeVer": [
@@ -18218,7 +18218,7 @@
         {
           "nome": "ProgressoDeRequisitos",
           "tipo": "componente",
-          "linha": 14,
+          "linha": 13,
           "descricao": "",
           "props": [
             "titulo",
@@ -18233,10 +18233,11 @@
         {
           "nome": "ListaDeRequisitos",
           "tipo": "componente",
-          "linha": 57,
+          "linha": 71,
           "descricao": "",
           "props": [
             "itens",
+            "aoCumprir",
             "rotulos",
             "className"
           ],
@@ -20186,7 +20187,7 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 58,
+          "linha": 60,
           "descricao": "",
           "props": [
             "duration"
@@ -28224,6 +28225,13 @@
         "nome": "--muted",
         "claro": "var(--graphite-50)",
         "escuro": "rgba(44, 44, 51, 0.6)",
+        "papel": "",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
+        "nome": "--base-do-icone",
+        "claro": "color-mix(in oklab, var(--muted) 50%, var(--secondary))",
+        "escuro": null,
         "papel": "",
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
