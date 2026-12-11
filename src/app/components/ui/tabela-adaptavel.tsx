@@ -44,9 +44,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
  *   cantos arredondados, sem linhas; as linhas da tabela não têm fio entre elas (só a lista do celular, um fio suave); a
  *   seta de abrir fica na cor da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à
  *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima. Na lista do celular,
- *   cada registro é uma sanfona (Accordion do DS): a primeira linha mostra só o dado principal, o menu de três
- *   pontinhos e a seta na cor da marca; tocar abre o registro completo logo abaixo, na mesma régua de rótulo e valor,
- *   sem card em volta, e a seta gira.
+ *   cada registro é uma sanfona (Accordion do DS): a primeira linha mostra a seta na cor da marca à esquerda (como no
+ *   computador), o dado principal e o menu de três pontinhos à direita; tocar abre o registro completo logo abaixo, na
+ *   mesma régua de rótulo e valor, sem card em volta, e a seta gira.
  */
 
 export type ColunaDaTabela<T> = {
@@ -543,20 +543,20 @@ export function TabelaAdaptavel<T>({
                   <div className="min-w-0 flex-1">
                     {limpa ? (
                       // Tabela mestre no celular: cada registro é uma sanfona (Accordion do DS). A primeira linha mostra só o
-                      // dado principal, o menu de três pontinhos e a seta; tocar abre o registro completo logo abaixo, na
-                      // mesma régua de rótulo e valor, sem card em volta. Sem `onLinhaClick`, a linha toda abre a sanfona.
+                      // dado principal, com a seta à esquerda (como no computador) e o menu de três pontinhos à direita; tocar
+                      // abre o registro completo logo abaixo, na mesma régua de rótulo e valor, sem card em volta. Sem
+                      // `onLinhaClick`, a linha toda abre a sanfona.
                       <Accordion type="single" collapsible value={abertas.has(id) ? "detalhes" : ""} onValueChange={(v) => { if ((v === "detalhes") !== abertas.has(id)) alternarAberta(id); }}>
                         <AccordionItem value="detalhes" data-slot="registro-sanfona" className="border-b-0">
+                          {/* A seta fica à esquerda do nome, como no computador; os três pontinhos, à direita. */}
                           <div className="relative flex min-h-9 items-center gap-1 toque:min-h-11">
-                            <div className="min-w-0 flex-1 pr-1 text-body-sm font-semibold text-foreground">{titulo?.celula(l)}</div>
-                            {acoes && <div data-slot="acoes-do-registro" className="relative z-10 -my-2 shrink-0">{acoes(l)}</div>}
                             {detalhesDe(l) != null && (
                               <AccordionTrigger
                                 semTitulo
                                 semIcone
                                 aria-label={`${abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`}
                                 className={cn(
-                                  "-my-2 -mr-2 size-9 flex-none justify-center rounded-md p-0 text-primary-text transition-colors hover:bg-accent focus-visible:ring-offset-0 toque:size-11 [&[data-state=open]>svg]:rotate-180",
+                                  "-my-2 -ml-2 size-9 flex-none justify-center rounded-md p-0 text-primary-text transition-colors hover:bg-accent focus-visible:ring-offset-0 toque:size-11 [&[data-state=open]>svg]:rotate-180",
                                   !onLinhaClick && "after:absolute after:inset-0 after:content-['']",
                                   foco,
                                 )}
@@ -564,6 +564,8 @@ export function TabelaAdaptavel<T>({
                                 <ChevronDown aria-hidden className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none" />
                               </AccordionTrigger>
                             )}
+                            <div className="min-w-0 flex-1 px-1 text-body-sm font-semibold text-foreground">{titulo?.celula(l)}</div>
+                            {acoes && <div data-slot="acoes-do-registro" className="relative z-10 -my-2 shrink-0">{acoes(l)}</div>}
                           </div>
                           {resto.length > 0 && (
                             <dl className={cn("m-0 mt-2 grid gap-x-3 gap-y-1.5 text-body-sm", GRADE_DA_LISTA)}>
