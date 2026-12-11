@@ -21,7 +21,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 }
 
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 export function RegraDoIconeComBase({ id, medidas, contraste }: {
@@ -44,8 +44,8 @@ export function RegraDoIconeComBase({ id, medidas, contraste }: {
     {
       tom: "informativo",
       titulo: t("2. Informative", "2. Informativo"),
-      texto: t("Coloured icon on a grey base. A component that only informs and cannot be clicked.", "Ícone colorido na base cinza. Componente que só informa e não é clicável."),
-      tokens: "--secondary + --primary-text",
+      texto: t("Coloured icon on a grey base (halfway between --muted and --secondary, so it shows on the white of the card without weighing). A component that only informs and cannot be clicked.", "Ícone colorido na base cinza (meio a meio entre --muted e --secondary, para a base aparecer sobre o branco do card sem pesar). Componente que só informa e não é clicável."),
+      tokens: "--base-do-icone + --primary-text",
       exemplos: t("Benefits block, indicator card without a link, header of a card that is not clickable, empty state.", "Bloco de benefícios, card de indicador sem link, cabeçalho de card que não se toca, estado vazio."),
     },
     {

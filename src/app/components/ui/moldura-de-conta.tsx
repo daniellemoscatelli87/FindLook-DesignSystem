@@ -69,8 +69,8 @@ function MolduraDeConta({
             {logo ?? <Logo variante="horizontal" superficie="auto" className="h-9" />}
           </Link>
           {selo && <div className="mb-3">{typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}</div>}
-          <h1 className="m-0 text-h3 font-extrabold leading-tight tracking-[-0.02em] text-foreground text-balance">{titulo}</h1>
-          {descricao && <p className="m-0 mt-2 text-pretty text-body-sm leading-relaxed text-muted-foreground sm:text-body">{descricao}</p>}
+          <h1 className="m-0 text-h3 font-extrabold leading-tight tracking-[-0.02em] text-foreground">{titulo}</h1>
+          {descricao && <p className="m-0 mt-2 text-body-sm leading-relaxed text-muted-foreground sm:text-body">{descricao}</p>}
           <div className="mt-6">{children}</div>
           {rodape && (
             <div data-slot="moldura-de-conta-rodape" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-body-sm">

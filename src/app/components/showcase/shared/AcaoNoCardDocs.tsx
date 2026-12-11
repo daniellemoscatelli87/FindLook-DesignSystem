@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive } from "lucide-react";
+import { Check, ChevronLeft, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui/card";
 import { Button } from "../../ui/button";
@@ -52,6 +52,21 @@ function CardExemplo({ titulo, texto, children }: { titulo: string; texto: strin
         <CardDescription className="text-body-sm leading-relaxed">{texto}</CardDescription>
       </CardHeader>
       <CardContent className="mt-auto">{children}</CardContent>
+    </Card>
+  );
+}
+
+/** Card de etapa de cadastro (exemplo das ações em link): título, texto e o rodapé com Voltar e Salvar. */
+function CardDeEtapaExemplo() {
+  const { t } = useI18n();
+  const nada = () => {};
+  return (
+    <Card className="gap-0 border-border pb-0">
+      <CardHeader className="gap-1 pb-6">
+        <CardTitle className={`${display} text-body font-semibold`}>{t("Contact details (example)", "Dados de contato (exemplo)")}</CardTitle>
+        <CardDescription className="text-body-sm leading-relaxed">{t("Step 2 of 4 of a sign-up form.", "Etapa 2 de 4 de um cadastro.")}</CardDescription>
+      </CardHeader>
+      <AcoesDoCard linksNoCelular={{ secundaria: { rotulo: t("Back", "Voltar"), icone: <ChevronLeft aria-hidden />, onClick: nada }, principal: { rotulo: t("Save", "Salvar"), onClick: nada } }} />
     </Card>
   );
 }
@@ -237,6 +252,31 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
               </CardExemplo>
             </NoCelular>
           </div>
+        </div>
+
+        <div id="acoes-em-link" className="scroll-mt-32">
+          <h3 className={`${display} mb-1 text-body font-semibold text-foreground`}>{t("Card that fills the phone screen: actions as links", "Card que ocupa a tela do celular: ações em link")}</h3>
+          <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "For a card that takes the whole screen on a phone, such as a step of a sign-up form (linksNoCelular). On a wide card, the secondary action is a link and the main one is the filled pill, together in the bottom right corner, with no line above. On a narrow card, a divider that does not touch the edges and the two actions as links, evenly spaced: the main one in the brand colour, the secondary in the text colour. What counts is the width of the card, not of the screen.",
+              "Para o card que ocupa a tela toda no celular, como uma etapa de cadastro (linksNoCelular). No card largo, a ação secundária fica em link e a principal na pílula preenchida, juntas no canto inferior direito, sem linha em cima. No card estreito, uma linha divisória que não encosta nas bordas e as duas ações em link, com o mesmo espaço em volta: a principal na cor da marca e a secundária na cor do texto. O que conta é a largura do card, não a da tela.",
+            )}
+          </p>
+          <div className="flex flex-wrap items-start gap-5">
+            <div className="min-w-0 flex-[1_1_40rem]">
+              <Rotulo>{t("Wide card", "Card largo")}</Rotulo>
+              <CardDeEtapaExemplo />
+            </div>
+            <NoCelular rotulo={t("Narrow card", "Card estreito")}>
+              <CardDeEtapaExemplo />
+            </NoCelular>
+          </div>
+          <div className="mt-4"><CodeBlockSimples>{`<AcoesDoCard
+  linksNoCelular={{
+    secundaria: { rotulo: "Voltar", icone: <ChevronLeft />, onClick: voltar },
+    principal: { rotulo: "Salvar", type: "submit", form: "dados-de-contato" },
+  }}
+/>`}</CodeBlockSimples></div>
         </div>
 
         <div>

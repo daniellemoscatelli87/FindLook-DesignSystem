@@ -160,7 +160,8 @@ export function ProdutoShowcase() {
           )}
         />
         <MapaDeLojas
-          aviso={t("Fictitious example: illustrative stores and positions.", "Exemplo fictício: lojas e posições ilustrativas.")}
+          rotuloDoAviso={t("Fictitious example:", "Exemplo fictício:")}
+          aviso={t("illustrative stores and positions.", "lojas e posições ilustrativas.")}
           lojas={PINOS}
           selecionada={lojaSelecionada}
           onSelecionar={setLojaSelecionada}
@@ -285,6 +286,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
               <li>{t("GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.", "GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.")}</li>
               <li>{t("Each step of the registration is an EtapaDoCadastro inside MolduraDoCadastro; the side column is optional.", "Cada etapa do cadastro é uma EtapaDoCadastro dentro da MolduraDoCadastro; a coluna lateral é opcional.")}</li>
               <li>Tudo se adapta à largura do próprio cadastro (container queries): a coluna lateral só fica ao lado com 896 px ou mais; os campos, dentro da GradeDeCampos, ficam dois por linha só quando cada um tem 240 px ou mais.</li>
+              <li>Coluna lateral (LateralDaEtapa): ícone com base, título e explicação. Uma explicação curta que não é aviso (por exemplo, “Seus dados pessoais não aparecem no perfil público.”) vai na propriedade nota e aparece numa Nota do tipo observação. Um destaque que é aviso vai em destaque e aparece num Alerta (info; com tom="aviso", no Alerta de aviso).</li>
               <li>{t("Data, CNPJ lookup, account creation and payment stay in the product.", "Dados, consulta do CNPJ, criação da conta e pagamento ficam no produto.")}</li>
             </ul>
           </Callout>
@@ -292,7 +294,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
             <ul className="list-disc space-y-1 pl-5">
               <li>{t("On each step change, move focus to the step title (tituloRef): screen readers announce the new step.", "A cada troca de etapa, leve o foco ao título da etapa (tituloRef): leitores de tela anunciam a nova etapa.")}</li>
               <li>{t("Field errors are linked by aria-describedby and the first invalid field gets focus.", "Erros dos campos ficam ligados por aria-describedby e o primeiro campo inválido recebe o foco.")}</li>
-              <li>Com 2 erros ou mais, o resumo (Alerta de erro, role=&quot;alert&quot;) aparece no topo da etapa, com um link para cada campo.</li>
+              <li>Os erros aparecem só embaixo de cada campo, mesmo com 2 ou mais, sem resumo no topo da etapa; o leitor de tela ouve quantos campos conferir (AnuncioDeErros, invisível na tela).</li>
               <li>{t("Edit reads with the step name (“Edit store data”); the loading button says so in text and is disabled.", "Editar é lido com o nome da etapa (“Editar dados da loja”); o botão em carregamento diz isso em texto e fica desativado.")}</li>
             </ul>
           </Callout>
@@ -303,8 +305,8 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
 
 <MolduraDoCadastro etapas={etapas} atual={etapa} concluidas={feitas} onIrPara={ir}>
   <EtapaDoCadastro titulo="Agora, queremos conhecer sua loja." tituloRef={titulo} obrigatorios="* Campos obrigatórios"
-    resumoDeErros={erros}   // [{ id, rotulo, mensagem }]; aparece com 2 ou mais
-    lateral={<LateralDaEtapa icone={<Store />} titulo="Seu cadastro, sua vitrine." destaque="…" />}
+    resumoDeErros={erros}   // [{ id, rotulo, mensagem }]; só para o leitor de tela ouvir quantos campos conferir
+    lateral={<LateralDaEtapa icone={<Store />} titulo="Seu cadastro, sua vitrine." nota="…" />}   // destaque="…" para um aviso (Alerta)
     barra={<BarraDaEtapa onVoltar={() => ir(0)} carregando={salvando} />} onSubmit={continuar}>
     <GradeDeCampos>
       <CampoDoCadastro id="loja" rotulo="Nome da loja *" erro={erroLoja} />

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, Flag } from "lucide-react";
+import { Check, Flag, Gift, Trophy } from "lucide-react";
 import { CardComCabecalho, ProgressoRotulado } from "./painel-dados";
 import { cn } from "./utils";
 
@@ -44,42 +44,114 @@ export function ProgressoDeRequisitos({ titulo, descricao, itens, icone = <Flag 
 }
 
 /**
- * Lista de requisitos: um requisito por linha, com o estado (círculo com check quando cumprido, vazio quando não), o nome
- * e a meta, a barra de progresso (verde quando cumprido, na cor da marca quando em andamento), a contagem e um selo com o
- * estado escrito. Em telas estreitas, a barra e o selo descem para baixo do nome. Metas e textos vêm do produto.
+ * Lista de requisitos: o caminho até liberar algo. Uma linha por requisito, mostrando o que já foi cumprido, o que
+ * falta e o que fazer para avançar. Só informa: nada nela se clica nem se marca.
+ *  - Sinal de cada linha: cumprido é um check na base quadrada verde clara (o sinal de sucesso do DS); o que falta é um
+ *    círculo tracejado vazio ("a fazer"). Não usa caixa de seleção, que convidaria a marcar.
+ *  - Peso: o que falta fica em destaque (nome em negrito, contagem forte e, se houver, a dica de como avançar); o que
+ *    já foi cumprido fica mais discreto (nome e contagem em cinza).
+ *  - Barra: verde suave quando o requisito está cumprido (para não disputar atenção com o que falta); âmbar enquanto
+ *    está em andamento (a mesma cor do "em andamento" das etiquetas de estado). Não usa a cor da marca, para não ser
+ *    lida como alerta.
+ *  - Pé da lista: numa caixa cinza, com o ícone de presente e um traço, `aoCumprir` diz o que a pessoa ganha ao cumprir
+ *    tudo; quando todos estão cumpridos, aparece `aoConcluir` (se não vier, continua `aoCumprir`). O trecho principal
+ *    vai em <strong> e fica em negrito na cor da marca.
+ *  - Contagem: ContagemDeRequisitos ("2 de 3 cumpridos", com check; troféu quando tudo está cumprido) vai no recorte
+ *    do canto do card (CardComCabecalho com recorte).
+ *  - Até o tablet, a barra fica embaixo do nome; do tablet em diante, na mesma linha, entre o nome e a contagem
+ *    (coluna fixa, para as barras terem o mesmo comprimento).
+ *  - O estado escrito ("Cumprido", "Em andamento") é lido pelos leitores de tela. Metas e textos vêm do produto.
  */
-export type RequisitoDaLista = { rotulo: React.ReactNode; detalhe?: React.ReactNode; atual: number; meta: number; unidade?: string };
+export type RequisitoDaLista = {
+  rotulo: React.ReactNode;
+  detalhe?: React.ReactNode;
+  atual: number;
+  meta: number;
+  unidade?: string;
+  /** O que fazer para avançar; aparece só enquanto o requisito não foi cumprido. */
+  comoAvancar?: React.ReactNode;
+};
 
-export function ListaDeRequisitos({ itens, rotulos = { cumprido: "Cumprido", andamento: "Em andamento" }, className }: {
+const cumprido = (r: { atual: number; meta: number }) => r.atual >= r.meta;
+
+/** Contagem de requisitos cumpridos, para o recorte do card: check verde enquanto falta algum, troféu quando todos estão cumpridos. */
+export function ContagemDeRequisitos({ itens, rotulo = "cumpridos" }: { itens: { atual: number; meta: number }[]; rotulo?: string }) {
+  const feitos = itens.filter(cumprido).length;
+  const todos = itens.length > 0 && feitos === itens.length;
+  return (
+    <span data-slot="contagem-de-requisitos" data-tudo-cumprido={todos} className="inline-flex items-center gap-1.5">
+      {todos ? <Trophy aria-hidden className="text-warning" /> : <Check aria-hidden strokeWidth={3} className="text-success" />}
+      {feitos} de {itens.length} {rotulo}
+    </span>
+  );
+}
+
+export function ListaDeRequisitos({
+  itens,
+  aoCumprir,
+  aoConcluir,
+  rotulos = { cumprido: "Cumprido", andamento: "Em andamento" },
+  className,
+}: {
   itens: RequisitoDaLista[];
+  /** O que a pessoa ganha quando cumprir todos os requisitos (o trecho principal em <strong>). */
+  aoCumprir?: React.ReactNode;
+  /** A mensagem quando todos os requisitos estão cumpridos (o trecho principal em <strong>). */
+  aoConcluir?: React.ReactNode;
   rotulos?: { cumprido: string; andamento: string };
   className?: string;
 }) {
   const fmt = (n: number) => n.toLocaleString("pt-BR");
+  const todos = itens.length > 0 && itens.every(cumprido);
+  const pe = todos ? (aoConcluir ?? aoCumprir) : aoCumprir;
   return (
-    <ul data-slot="lista-de-requisitos" className={cn("@container m-0 list-none divide-y divide-border p-0", className)}>
-      {itens.map((r, i) => {
-        const ok = r.atual >= r.meta;
-        const pct = r.meta > 0 ? Math.min(100, (r.atual / r.meta) * 100) : 0;
-        return (
-          <li key={i} data-cumprido={ok} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-3 @2xl:grid-cols-[auto_minmax(0,14rem)_minmax(0,1fr)_auto_7.5rem]">
-            <span aria-hidden className={cn("flex size-7 items-center justify-center rounded-full", ok ? "bg-success text-white" : "border-2 border-[var(--border-strong,var(--border))]")}>
-              {ok && <Check className="size-4" strokeWidth={3} />}
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[0.9375rem] font-bold text-foreground">{r.rotulo}</span>
-              {r.detalhe && <span className="block text-[0.8125rem] text-muted-foreground">{r.detalhe}</span>}
-            </span>
-            <span aria-hidden className="col-span-2 block h-2 overflow-hidden rounded-full bg-muted @2xl:col-span-1">
-              <span className={cn("block h-full rounded-full", ok ? "bg-success" : "bg-primary")} style={{ width: `${pct}%` }} />
-            </span>
-            <span className="col-start-2 text-[0.875rem] tabular-nums text-foreground @2xl:col-start-auto @2xl:text-right">{fmt(r.atual)} de {fmt(r.meta)}{r.unidade ? ` ${r.unidade}` : ""}</span>
-            <span className={cn("col-start-2 w-fit rounded-full px-2.5 py-1 text-[0.75rem] font-semibold @2xl:col-start-auto @2xl:justify-self-end", ok ? "bg-[color:color-mix(in_oklab,var(--success)_14%,var(--card))] text-[color:var(--success-text,var(--success))]" : "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]")}>
-              {ok ? rotulos.cumprido : rotulos.andamento}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <div data-slot="lista-de-requisitos" className={cn("@container", className)}>
+      <ul className="m-0 list-none divide-y divide-border p-0">
+        {itens.map((r, i) => {
+          const ok = cumprido(r);
+          const pct = r.meta > 0 ? Math.min(100, (r.atual / r.meta) * 100) : 0;
+          return (
+            <li
+              key={i}
+              data-cumprido={ok}
+              className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-4 @2xl:grid-cols-[2rem_minmax(0,16rem)_minmax(0,1fr)_7.5rem] @2xl:gap-x-4"
+            >
+              {ok ? (
+                <span aria-hidden className="flex size-8 items-center justify-center rounded-md bg-success-muted text-success-text [&>svg]:size-4">
+                  <Check strokeWidth={3} />
+                </span>
+              ) : (
+                <span aria-hidden className="m-1 size-6 rounded-full border-2 border-dashed border-[color:var(--border-strong,var(--border))]" />
+              )}
+              <span className="min-w-0 self-center">
+                <span className={cn("block text-body-sm leading-6", ok ? "font-medium text-muted-foreground" : "font-bold text-foreground")}>{r.rotulo}</span>
+                {r.detalhe && <span className="block text-label leading-4 text-muted-foreground">{r.detalhe}</span>}
+                <span className="sr-only"> ({ok ? rotulos.cumprido : rotulos.andamento})</span>
+              </span>
+              <span className={cn("col-start-3 row-start-1 self-center text-body-sm leading-6 tabular-nums @2xl:col-start-4 @2xl:text-right", ok ? "text-muted-foreground" : "font-semibold text-foreground")}>
+                {fmt(r.atual)} de {fmt(r.meta)}{r.unidade ? ` ${r.unidade}` : ""}
+              </span>
+              <span aria-hidden className="col-span-2 col-start-2 block h-2 overflow-hidden rounded-full bg-secondary @2xl:col-span-1 @2xl:col-start-3 @2xl:row-start-1 @2xl:self-center">
+                <span className={cn("block h-full rounded-full", ok ? "bg-[color:color-mix(in_oklab,var(--success)_45%,var(--secondary))]" : "bg-warning")} style={{ width: `${pct}%` }} />
+              </span>
+              {!ok && r.comoAvancar && (
+                <span className="col-[2/-1] text-body-sm leading-5 text-muted-foreground">{r.comoAvancar}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {pe && (
+        <div
+          data-slot="lista-de-requisitos-ao-cumprir"
+          data-tudo-cumprido={todos}
+          className="mt-2 flex items-center gap-3 rounded-md bg-muted px-4 py-3 text-body-sm leading-5"
+        >
+          <Gift aria-hidden className="size-5 shrink-0 text-[var(--primary-text,var(--primary))]" />
+          <span aria-hidden className="w-px self-stretch bg-[color:var(--border-strong,var(--border))]" />
+          <p className="m-0 min-w-0 text-muted-foreground [&_strong]:font-bold [&_strong]:text-[var(--primary-text,var(--primary))]">{pe}</p>
+        </div>
+      )}
+    </div>
   );
 }
