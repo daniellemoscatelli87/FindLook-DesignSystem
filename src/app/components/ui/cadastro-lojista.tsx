@@ -411,8 +411,8 @@ type LateralDaEtapaProps = {
       do tipo observação, e não num Alerta. */
   nota?: string;
   tom?: keyof typeof TONS_LATERAL;
-  /** Ícone do Alerta (lucide). Sem ele, o Alerta fica sem ícone, o recomendado na coluna lateral: o texto ganha a
-      largura toda (com ícone, numa lateral de 18rem, sobram cerca de 130 px para o texto). */
+  /** Troca o ícone do Alerta (lucide). Sem ele, o Alerta mostra o ícone do estado (o ícone do alerta está sempre
+      presente; ver ui/alert). */
   iconeDestaque?: React.ReactElement;
   className?: string;
 };

@@ -25,6 +25,54 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt('Alerta revisado: um tamanho só, descrição em cinza e acordeão no celular'),
+    desc: pt('O alerta tem um tamanho só, com título na cor do tom e descrição em cinza. No celular, uma descrição longa recolhe e abre pelo título.'),
+    detalhes: pt('Card alerta-revisao (rodadas 3 a 7, 10 e 11/12/2026). Alert (ui/alert): um tamanho só, compacto no computador e no celular (respiro 12 × 16 px, cantos 16 px, fundo do card com a cor do estado a 7% e 9% no aviso, borda a 22%); ícone sempre presente numa base de 40 px na cor do estado a 18% (30% no aviso), com ícone de 20 px, e nova prop ocultarIconeNoCelular; título de 14 px em negrito na cor de texto do tom (antes 15 px) e descrição de 14 px em --muted-foreground (antes na cor do tom); altura do próprio conteúdo (não estica na grade); tamanho continua aceito, com o mesmo desenho nos dois valores. Acordeão: abaixo de 640 px, descrição com mais de duas linhas recolhe e abre pelo título, com a seta numa coluna própria; com seta não há “x”; nova prop recolhivel (true força, false desliga). AlertaComAcao: link à esquerda e botão em cápsula à direita, botão, link e três pontinhos com 32 px de desenho e 44 px de toque, três pontinhos num círculo cheio com o fundo do botão quando as ações não cabem, descrição em cinza, tópicos e etapas, nunca vira acordeão; prop destaque mantida só por compatibilidade. Documentação de Feedback › Alertas e Alerta com ação reescrita; contraste medido de novo no navegador (Playwright, tema claro e escuro): título de 4,55:1 a 5,73:1 no claro e de 6,2:1 a 8,0:1 no escuro; descrição de 4,80:1 a 5,11:1 no claro e de 7,3:1 a 8,3:1 no escuro; texto do botão de 6,7:1 a 7,5:1 no claro e de 5,5:1 a 8,4:1 no escuro. Proposta: propostas/2026-12-11-alerta-revisao.md.'),
+    page: "feedback", anchor: "alerta-compacto",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt('Nota'),
+    desc: pt('Novo componente para um texto de apoio curto, como uma dica ou uma observação. Não é alerta: não usa as cores de estado e não some.'),
+    detalhes: pt('Card alerta-revisao (rodadas 4 a 7, 10 e 11/12/2026). Novo ui/nota.tsx: tipos dica (lâmpada) e observacao (bloco de anotação, padrão), termo em destaque trocável por rotulo (o “:” final é tirado), icone; variante caixa (padrão: borda fina, fundo claro, ícone de 44 px e termo numa coluna à esquerda, linha vertical, onda cinza no canto inferior direito) e branca (card branco, ícone de 40 px, termo em cima da descrição, onda rosa clara no canto inferior esquerdo; borda opcional com a prop borda, para fundo branco ou muito claro); em menos de 28 rem, ícone de 32 px e termo no topo. Já usada no CardDePreco (“Para quem”), no aviso do MapaDeLojas (nova prop rotuloDoAviso), na dica da BuscaPecas e na LateralDaEtapa (prop nota). Contraste da descrição medido no navegador: 5,22:1 na caixa e 5,4:1 na branca (escuro 8,2:1 e 8,3:1). Seção nova Feedback › Nota. Proposta: propostas/2026-12-11-nota.md.'),
+    page: "feedback", anchor: "nota",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Aviso temporário (toast) redesenhado'),
+    desc: pt('No computador, uma faixa no topo da altura do cabeçalho; no celular, uma barra no rodapé com no máximo duas linhas de texto.'),
+    detalhes: pt('Card alerta-revisao (rodadas 5 a 7 e 11/12/2026). Toaster (ui/sonner): computador e tablet com faixa de ponta a ponta no topo, da altura do cabeçalho (medida ao rolar e ao mudar o tamanho da tela; sem cabeçalho, --altura-cabecalho ou 64 px), ícone e frase única em negrito centralizados (título e descrição juntos, com ponto entre eles), borda só embaixo e --shadow-md; celular (abaixo de 640 px) com barra no rodapé, 16 px de margem, cantos retos, borda discreta e --shadow-xl, título em cima e descrição em cinza embaixo, ícone alinhado com o título. Cores do alerta por tipo (sucesso, erro, aviso, info; carregando e sem tipo no tom de informação), linha do tempo de 3 px que cresce da esquerda para a direita e para com o mouse em cima (sem ela no carregando e com menos movimento), “x” de 32 px com 44 px de toque. Regra de escrita: no celular, no máximo duas linhas, título e descrição com até 30 caracteres cada, contando os espaços; título sem ponto final. A seção Toasts deixou de desenhar variantes à mão: o Experimente usa o componente de verdade. Proposta: propostas/2026-12-11-aviso-temporario.md.'),
+    page: "feedback", anchor: "toasts",
+  },
+  {
+    date: "Dec 2026", kind: "New", title: pt('Lista de requisitos, contagem e recorte do card'),
+    desc: pt('A lista de requisitos mostra o que já foi cumprido, o que falta e como avançar; a contagem fica num recorte no canto do card.'),
+    detalhes: pt('Card alerta-revisao (rodadas 4 a 7, 11/12/2026). ListaDeRequisitos (ui/progresso-de-requisitos) refeita: check na base quadrada verde clara para o cumprido, círculo tracejado para o que falta (sem caixa de seleção), o que falta em destaque e o cumprido em cinza, barra verde suave ou âmbar (nunca a cor da marca), nova prop comoAvancar em cada item e pé da lista com aoCumprir e aoConcluir (ícone de presente, trecho em <strong> na cor da marca). Novo ContagemDeRequisitos (“2 de 3 cumpridos”, troféu quando tudo está cumprido). CardComCabecalho ganha a prop recorte: marcação curta num recorte vazado do canto superior direito, com o contorno desenhado em SVG e sem fundo; não usar com acao nem com fundo marca. DivisorSuave ganha orientacao vertical. Documentação nova em Feedback › Barras de progresso › Lista de requisitos. Proposta: propostas/2026-12-11-lista-de-requisitos.md.'),
+    page: "feedback", anchor: "lista-de-requisitos",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Base do ícone informativo um pouco mais escura'),
+    desc: pt('A base cinza dos ícones que só informam ficou um tom mais escura, para aparecer melhor sobre o branco do card.'),
+    detalhes: pt('Card alerta-revisao (rodada 6, 11/12/2026). Novo token --base-do-icone (meio a meio entre --muted e --secondary; #EFEFF1 sobre o card branco), usado por IconeComBase tom informativo, Card com ícone informativo, CarrosselDeDicas, ListaDeVantagens, FaixaDeParceiros, MiniaturaDoPainel e Conversa. Contraste do ícone --primary-text na base, medido no navegador: 5,6:1 (escuro 6,7:1). Ícones › Base do ícone atualizada.'),
+    page: "icons", anchor: "icon-base",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Quebra de linha: cada linha vai até o fim'),
+    desc: pt('Todo texto preenche cada linha até o fim antes de quebrar. Às vezes uma palavra fica sozinha na última linha, e tudo bem.'),
+    detalhes: pt('11/12/2026, card alerta-revisao. Saíram todos os text-wrap: pretty e balance do theme.css, dos componentes de ui/ e das páginas (inclusive a regra global do body e dos títulos). A regra escrita em Grid e espaçamento › Celular e nas guidelines passa a dizer que o texto preenche cada linha com a quebra normal.'),
+    page: "grid", anchor: "grid-celular",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Etapas (Stepper): no celular, Editar à direita'),
+    desc: pt('No acordeão, no celular, o Editar fica à direita, no mesmo lugar do Salvar da etapa aberta.'),
+    detalhes: pt('11/12/2026. No acordeão estreito, o Editar deixou de ficar centralizado embaixo e passou a ocupar o lugar do Salvar da etapa aberta (um Salvar invisível guarda a posição), depois de uma linha divisória ou logo abaixo da caixa da etapa.'),
+    page: "stepper", anchor: "stepper-modelo-acordeao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt('Cadastro em etapas: explicação na coluna lateral vira Nota'),
+    desc: pt('Na coluna lateral do cadastro, uma explicação que não é aviso aparece numa Nota, e não num alerta.'),
+    detalhes: pt('11/12/2026. LateralDaEtapa ganha a prop nota (Nota do tipo observação); destaque continua para avisos (Alerta info ou aviso). Na demonstração, “Seus dados pessoais não aparecem no perfil público da loja.” passou de destaque para nota, e as Combinações do cadastro dizem o que cada etapa usa de fato.'),
+    page: "produto", anchor: "produto-cadastro",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt('Alerta: “x” opcional e tamanho compacto'),
     desc: pt('O alerta não tem “x” por padrão; com onFechar, ele aparece. O tamanho compacto serve para alertas dentro de cards, etapas e listas.'),
     detalhes: pt('Card alerta-sem-fechar (vinculado ao Stepper), 10/12/2026, escolha da dona do produto: “Alerta compacto (Recomendado)”. Novas props onFechar, rotuloFechar (padrão “Fechar”) e tamanho (“padrao” | “compacto”). Compacto: respiro 12 × 16 px, título e descrição de 14 px com linhas de 20 px, descrição em --muted-foreground, base do ícone de 36 px; mesmos cantos, borda, fundo e cor do título. A demonstração de Alertas dispensáveis deixa de montar o “x” à mão. Proposta: propostas/2026-12-10-alerta-compacto-e-fechar.md.'),
@@ -195,6 +243,8 @@ export const changelog: ChangeEntry[] = [
     desc: pt("O PartnerCard ganha numeros (dois ou três números grandes com divisória) e cta.variante \"secundaria\" (botão de contorno)."),
     detalhes: pt("Nova proposta para o mapa de bairros da FindLook: o destaque \"O bairro X é o bairro com mais lojas\" com os números (lojas e novas lojas) e a ação de contorno \"Conferir lojas\", desenhado a partir do card de convite. numeros: valor grande (24 px no tamanho P, 30 px nos outros), rótulo embaixo, divisória entre eles, destaque no tom do lenço (só texto grande). cta.variante \"secundaria\": o botão de contorno do DS, para quando outra ação cheia já está na área. Documentado em Cards › Card de convite ao parceiro."),
     page: "cards", anchor: "card-partner",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cabeçalho: botões alinhados ao pré-título"),
     desc: pt("No padrão, os botões ficam sempre à direita, alinhados ao pré-título, com ou sem trilha. Todo cabeçalho tem pré-título, título e descrição."),
     detalhes: pt("Pedido da dona do produto (06/12/2026): os botões ficam sempre alinhados ao pré-título, e não à trilha; todo cabeçalho tem pré-título, título e descrição. CabecalhoDaPagina, variação padrão: a trilha fica sozinha na linha de cima (encolhe de 3 para 2 e 1 nível, e no último caso o nome corta com reticências) e as ações ficam à direita do pré-título (abaixo de 768 px de largura do cabeçalho, logo abaixo do texto); no padrão, a largura não leva mais ao desenho compacto (só a tela abaixo de 1280 px). O temático não muda (a pedido dela): com trilha, as ações na linha da trilha; sem trilha, logo abaixo do texto. Documentação do cabeçalho (ajuste à largura em 4 passos, tabelas, faça e não faça) e exemplos dos templates com pré-título e descrição."),
@@ -505,6 +555,8 @@ export const changelog: ChangeEntry[] = [
     date: "Nov 2026", kind: "Updated", title: pt("Tooltip do menu da conta, \"Mais ações\", ícone sobre vidro e um balão por vez"),
     desc: pt("Correções da dona do produto (30/11/2026), nos dois DS. 1) Menu da conta: \"O tooltip que aparece quando o usuário toca no avatar está errado, faltou a seta, e ele não deve ter linhas dentro dele. Crie um modelo de tooltip que tem cabeçalho numa cor cinza claro e depois coloque a lista de links abaixo do cabeçalho sem divisórias com espaçamento adequado.\" O MenuDaConta passa a ser o tipo 6 dos tooltips (Overlays › Tooltips, \"Tooltip do menu da conta\"): o balão do DS (branco, borda fina --border-strong, cantos de 12 px, --shadow-md) com a seta com borda apontando para o avatar, um cabeçalho em --muted com o nome e o e-mail (texto, nunca link) e, embaixo, a lista de links sem divisórias, com 8 px de respiro, 40 px por link (44 px no toque), destaque cinza claro e o anel de foco só pelo teclado. O SeparadorDaConta passa a separar grupos por espaço, sem linha. 2) BotaoDeAcoes: \"o nome desse tooltip é 'Mais ações'\". Só com ícone, o botão se chama \"Mais ações\" (padrão) e a dica mostra esse nome; a prop nova contexto acrescenta o que a linha mostra só para o leitor de tela (\"Mais ações: Loja Aurora\"). 3) IconeComBase: \"Ícone informativo, o fundo do ícone não deve ser cinza deve ser glassmorphism\". Tom novo vidro: o informativo dentro de um card de vidro, com o ícone na cor da marca numa base de vidro (branco translúcido com desfoque e borda clara), no lugar da base cinza (Ícones › Base do ícone, \"Sobre vidro\"). 4) TooltipInformacional: a âncora aceita um retângulo calculado e o cartão pode ficar dentro de um bloco (limite), para abrir o cartão ao lado do mapa no computador (no celular e no tablet, por cima do mapa), e a regra \"um balão por vez\": com o cartão aberto, as dicas curtas do mesmo lugar ficam desligadas (\"parece que tem dois tooltips sendo mostrados no mapa\")."),
     page: "overlays", anchor: "tooltip-menu-da-conta",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Busca do site: por componente, numa lista só"),
     desc: pt("A busca mostra componentes e páginas numa lista só, sem grupos de seções; o nome de uma seção leva ao componente ou à página dela."),
     page: "catalogo",

@@ -848,7 +848,7 @@ export function StepperShowcase() {
           head={[t("Content", "Conteúdo"), t("DS pieces", "Peças do DS"), t("When", "Quando")]}
           rows={[
             [t("Form", "Formulário"), "Campo · GradeDeCampos", t("Up to 7 related fields; two per line only when each has 240 px or more.", "Até 7 campos ligados; dois por linha só quando cada um tem 240 px ou mais.")],
-            [t("Form + side card", "Formulário + card ao lado"), "EtapaDoCadastro lateral · LateralDaEtapa · Alert", t("Data that needs a reason (document, address).", "Dado que precisa de motivo (documento, endereço).")],
+            [t("Form + side card", "Formulário + card ao lado"), "EtapaDoCadastro lateral · LateralDaEtapa · Alert (destaque) ou Nota (nota)", t("Data that needs a reason (document, address).", "Dado que precisa de motivo (documento, endereço).")],
             [t("Choice cards", "Cartões de escolha"), "GrupoDeCartoesDeEscolha · CartaoDeEscolha", t("2 to 4 options, one sentence each.", "2 a 4 opções, uma frase cada.")],
             [t("Short choice", "Escolha curta"), "SegmentedControl", t("2 or 3 options of one or two words.", "2 ou 3 opções de uma ou duas palavras.")],
             [t("Review", "Revisão"), "ListaDeRevisao · BlocoDeRevisao · LinhaDeDado", t("Last step before sending.", "Última etapa antes de enviar.")],

@@ -694,21 +694,23 @@ function Sucesso({ tituloRef, email, onRecomecar }: { tituloRef: React.Ref<HTMLH
 type Peca = { nome: string; por: string; secao?: string; ancora?: string };
 const COMBINACOES: { etapa: string; titulo: string; formula: string; pecas: Peca[] }[] = [
   {
-    etapa: "01", titulo: "Responsável", formula: "Campos + Senha com confirmação + Coluna lateral com Alerta",
+    etapa: "01", titulo: "Responsável", formula: "Campos + Senha com confirmação + Coluna lateral com Nota",
     pecas: [
       { nome: "Campo de texto (CampoDoCadastro)", por: "Rótulo, ajuda e erro ligados ao campo; celular com máscara.", secao: "buttons", ancora: "inputs" },
       { nome: "Senha com confirmação (PasswordConfirm)", por: "Força, dicas com check e confirmação em tempo real.", secao: "buttons", ancora: "password" },
-      { nome: "Coluna lateral: Ícone com base + Alerta (info)", por: "Explica para que servem os dados, sem tirar o foco do formulário.", secao: "feedback", ancora: "alerts" },
+      { nome: "Coluna lateral (LateralDaEtapa): Ícone com base + texto", por: "Explica para que servem os dados, sem tirar o foco do formulário.", secao: "icons", ancora: "icon-base" },
+      { nome: "Nota (observação)", por: "“Seus dados pessoais não aparecem no perfil público da loja.” é uma explicação, não um aviso: vai na Nota (propriedade nota).", secao: "feedback", ancora: "nota" },
     ],
   },
   {
-    etapa: "02", titulo: "Dados da loja", formula: "Campos + caixa de seleção + Controle segmentado + chips + Upload",
+    etapa: "02", titulo: "Dados da loja", formula: "Campos + caixa de seleção + Controle segmentado + chips + Upload + Coluna lateral com Alerta",
     pecas: [
       { nome: "Caixa de seleção", por: "“Ainda não tenho CNPJ” desativa o campo, sem esconder a regra.", secao: "buttons", ancora: "inputs" },
       { nome: "Controle segmentado", por: "Três opções curtas e exclusivas: Loja, Brechó ou Os dois.", secao: "buttons", ancora: "segmented" },
       { nome: "Chips filtráveis", por: "Várias categorias ao mesmo tempo, com check.", secao: "badges", ancora: "badges" },
       { nome: "Campo com ícone", por: "CEP, Instagram e site reconhecidos pelo ícone.", secao: "buttons", ancora: "inputs" },
       { nome: "Imagem única (ImageUpload)", por: "Logo com prévia, troca e remoção.", secao: "upload", ancora: "upload-image" },
+      { nome: "Coluna lateral com Alerta (info)", por: "Destaca que o CNPJ não aparece para o público (propriedade destaque).", secao: "feedback", ancora: "alerts" },
     ],
   },
   {
@@ -720,17 +722,18 @@ const COMBINACOES: { etapa: string; titulo: string; formula: string; pecas: Peca
     ],
   },
   {
-    etapa: "04", titulo: "Revisão", formula: "Lista de revisão (Accordion) + Editar por bloco + caixa de seleção com links",
+    etapa: "04", titulo: "Revisão", formula: "Lista de revisão (Accordion) + Editar por bloco + caixa de seleção com links + Coluna lateral com Alerta",
     pecas: [
       { nome: "ListaDeRevisao e BlocoDeRevisao", por: "Um bloco por etapa; Editar volta e retorna à revisão.", secao: "overlays", ancora: "accordion" },
       { nome: "Caixa de seleção com links", por: "Aceite dos termos, obrigatório e com erro no padrão.", secao: "buttons", ancora: "inputs" },
+      { nome: "Coluna lateral com Alerta (info)", por: "Lembra que dá para voltar com Editar e que nada é cobrado nesta etapa.", secao: "feedback", ancora: "alerts" },
     ],
   },
   {
     etapa: "05", titulo: "Pagamento", formula: "Cartões de escolha + campos com máscara + Alertas + carregando e sucesso",
     pecas: [
       { nome: "Cartões de escolha (CartaoDeEscolha)", por: "Cartão de crédito ou Pix: ícone, título, uma frase e o rádio; a escolhida fica com a borda na primária.", secao: "buttons", ancora: "cartoes-de-escolha" },
-      { nome: "Alerta (info e aviso)", por: "Explica o Pix e avisa que é demonstração.", secao: "feedback", ancora: "alerts" },
+      { nome: "Alerta (info) e coluna lateral com Alerta (aviso)", por: "Explica o Pix e avisa que é demonstração.", secao: "feedback", ancora: "alerts" },
       { nome: "Barra da etapa carregando", por: "Confirmando… com o botão desativado.", secao: "motion", ancora: "micro" },
       { nome: "Sucesso: Alerta de sucesso + Itens de ação", por: "Confirmação e os próximos passos, na mesma moldura.", secao: "badges", ancora: "listas-painel" },
     ],
