@@ -20203,7 +20203,7 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 101,
+          "linha": 103,
           "descricao": "",
           "props": [
             "duration"

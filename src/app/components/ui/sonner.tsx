@@ -78,12 +78,14 @@ function useAlturaDoCabecalho(ativo: boolean) {
  *  - Computador e tablet: uma faixa de ponta a ponta no topo da tela, da altura do cabeçalho, cobrindo-o por inteiro,
  *    com o ícone e o texto centralizados e o Fechar ("x") no canto direito. O texto é uma frase só, em negrito, numa
  *    linha: o título e a descrição aparecem juntos, com um ponto entre eles. Por isso, escreva o título sem ponto final
- *    e a descrição como frase completa (ex.: título "Não foi possível salvar o registro", descrição "Confira a conexão
- *    e tente novamente."). Desce de cima e, no fim do tempo, some subindo.
+ *    e a descrição como frase completa (ex.: título "Não foi possível salvar", descrição "Verifique a conexão.").
+ *    Desce de cima e, no fim do tempo, some subindo.
  *  - Celular: uma barra no rodapé, na largura da tela com 16 px de margem, cantos retos, borda discreta e sombra, com
  *    o ícone e o texto à esquerda e o Fechar à direita; o título em negrito em cima e a descrição embaixo, em cinza.
- *    Com mais de uma linha, o ícone fica alinhado com o título (no alto), não com o meio do texto.
- *    Sobe de baixo e some descendo.
+ *    O ícone fica alinhado com o título (no alto), não com o meio do texto. Sobe de baixo e some descendo.
+ *  - Tamanho do texto: no celular, no máximo duas linhas, o título numa e a descrição na outra. Escreva cada um com até
+ *    30 caracteres, contando os espaços, para caber numa linha até nos celulares menores. O aviso não corta o texto:
+ *    quem garante as duas linhas é a escrita.
  *  - Cor: a mesma linguagem do alerta, com o mesmo sentido: sucesso verde, erro vermelho, aviso âmbar, informação azul.
  *    Fundo claro na cor do tipo, borda na cor do tipo, ícone e texto em negrito na cor de texto do tipo. O carregando
  *    usa o tom de informação.
