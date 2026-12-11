@@ -637,6 +637,7 @@ function LigarEDesligar() {
   const linha = (parte: string, liga: string, desliga: string) => [parte, <code key="l" className="text-body-sm">{liga}</code>, <code key="d" className="text-body-sm">{desliga}</code>];
   return (
     <div className="space-y-6" data-ligar-desligar>
+      <Nota borda tipo="observacao" rotulo={t("Partes opcionais", "Partes opcionais")}>{t("Toda parte da tabela mestre é opcional. Uma tabela pode ou não ter título, abas, busca, filtros, caixas de seleção, linhas que abrem, ações na linha, páginas ou botões no rodapé: ela liga só o que precisa, e o resto segue o mesmo desenho.", "Toda parte da tabela mestre é opcional. Uma tabela pode ou não ter título, abas, busca, filtros, caixas de seleção, linhas que abrem, ações na linha, páginas ou botões no rodapé: ela liga só o que precisa, e o resto segue o mesmo desenho.")}</Nota>
       <DataTable
         head={[t("Parte", "Parte"), t("Para ligar", "Para ligar"), t("Para desligar", "Para desligar")]}
         rows={[
@@ -660,7 +661,7 @@ function LigarEDesligar() {
           linha(t("Aviso dentro da tabela", "Aviso dentro da tabela"), "aviso={…} | aviso={(aba) => …}", t("não passar", "não passar")),
           linha(t("Ação em lote com opções", "Ação em lote com opções"), "acoesEmLote={[{ opcoes, onEscolher }]}", t("onAcionar (um toque)", "onAcionar (um toque)")),
           linha(t("Linha atual", "Linha atual"), "linhaAtual={chave}", t("não passar", "não passar")),
-          linha(t("Informações no celular", "Informações no celular"), t("3 por padrão", "3 por padrão"), "camposNoCelular={2}"),
+          linha(t("Informações à vista no celular", "Informações à vista no celular"), t("1 por padrão (só a principal)", "1 por padrão (só a principal)"), "camposNoCelular={2}"),
         ]}
       />
       <div className="grid gap-4 lg:grid-cols-3">
@@ -687,7 +688,7 @@ function LigarEDesligar() {
 }
 
 /* ── Cenários em estudo (para decisão; não são o padrão) ── */
-/** Responsividade: como a tabela fica no celular (a lista com "Ver detalhes" em sanfona e o botão Ordenar). */
+/** Responsividade: como a tabela fica no celular (cada registro em sanfona e o botão Ordenar). */
 function Responsividade() {
   const { t } = useI18n();
   const dados = React.useMemo(() => registrosDeExemplo(), []);
@@ -695,20 +696,20 @@ function Responsividade() {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]" data-responsividade>
       <ul className="m-0 list-none space-y-2 p-0 text-body-sm text-muted-foreground">
-        <li>• {t("No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.", "No celular, cada linha vira um registro: o nome em cima e as outras colunas embaixo, em rótulo e valor.")}</li>
-        <li>• {t("No celular, cada registro mostra as 3 informações principais (o nome e as 2 colunas mais importantes); as outras aparecem só em Ver detalhes.", "No celular, cada registro mostra as 3 informações principais (o nome e as 2 colunas mais importantes); as outras aparecem só em Ver detalhes.")}</li>
+        <li>• {t("No celular, cada linha vira um registro em sanfona: a primeira linha mostra só o dado principal (o nome), o menu de três pontinhos e a seta.", "No celular, cada linha vira um registro em sanfona: a primeira linha mostra só o dado principal (o nome), o menu de três pontinhos e a seta.")}</li>
+        <li>• {t("Tocar na seta (ou na linha) abre o registro completo logo abaixo, com as outras informações em rótulo e valor, na mesma régua, sem card em volta; a seta gira. Tocar de novo fecha.", "Tocar na seta (ou na linha) abre o registro completo logo abaixo, com as outras informações em rótulo e valor, na mesma régua, sem card em volta; a seta gira. Tocar de novo fecha.")}</li>
         <li>• {t("A largura das colunas segue o conteúdo, no computador e no celular: nenhuma coluna fica com espaço em branco sobrando enquanto outra corta o texto. O título da coluna nunca quebra de linha.", "A largura das colunas segue o conteúdo, no computador e no celular: nenhuma coluna fica com espaço em branco sobrando enquanto outra corta o texto. O título da coluna nunca quebra de linha.")}</li>
-        <li>• {t("Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.", "Ver detalhes é uma sanfona dentro do próprio registro: as informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta. O botão desce e vira Esconder detalhes; a seta gira.")}</li>
+        <li>• {t("A seta é a mesma do computador: na cor da marca, aponta para baixo e gira quando o registro abre.", "A seta é a mesma do computador: na cor da marca, aponta para baixo e gira quando o registro abre.")}</li>
         <li>• {t("No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.", "No computador, a linha aberta continua como está: os detalhes num card com a barra da marca, logo abaixo da linha.")}</li>
         <li>• {t("As abas deslizam para o lado como um carrossel quando não cabem: nunca quebram de linha, o canto esmaecido mostra que há mais e a aba escolhida fica sempre à vista.", "As abas deslizam para o lado como um carrossel quando não cabem: nunca quebram de linha, o canto esmaecido mostra que há mais e a aba escolhida fica sempre à vista.")}</li>
         <li>• {t("Filtros, Colunas e Ordenar são botões link do DS, separados por divisórias verticais finas, no computador e no celular.", "Filtros, Colunas e Ordenar são botões link do DS, separados por divisórias verticais finas, no computador e no celular.")}</li>
-        <li>• {t("O menu de cada registro é o de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (no celular, no topo do registro, à direita do nome).", "O menu de cada registro é o de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (no celular, no topo do registro, à direita do nome).")}</li>
+        <li>• {t("O menu de cada registro é o de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (no celular, no topo do registro, à direita do nome).", "O menu de cada registro é o de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (no celular, na linha do nome, antes da seta).")}</li>
         <li>• {t("Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.", "Ordenar abre a folha de opções que sobe da base da tela, com a ordem atual marcada; escolher ordena e fecha.")}</li>
         <li>• {t("O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.", "O card com barra lateral, com a barra no topo no celular, vale para os cards soltos (como os avisos), não para a tabela.")}</li>
         <li>• {t("Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.", "Movimento: a sanfona abre e fecha com a animação de altura do DS; com menos movimento, aparece sem deslizar.")}</li>
       </ul>
       <div className="mx-auto w-full max-w-[390px]" data-demo-celular-sanfona>
-        <Rotulo>{t("Celular: toque em Ver detalhes", "Celular: toque em Ver detalhes")}</Rotulo>
+        <Rotulo>{t("Celular: toque num registro para abrir", "Celular: toque num registro para abrir")}</Rotulo>
         <TabelaMestre<RegistroDeExemplo>
           chave={(x) => x.id}
           rotuloDaLinha={(x) => x.nome}
@@ -722,10 +723,11 @@ function Responsividade() {
           ordemInicial={{ coluna: "nome", direcao: "asc" }}
           paginar={false}
           porPagina={3}
-          expandir={(x) => (
+          expandir={(x, { ocultas }) => (
             <DetalhesDaLinha
               variante="blocos"
               itens={[
+                ...ocultas.map((c) => ({ rotulo: c.titulo, valor: c.celula(x) })),
                 { rotulo: t("E-mail", "E-mail"), valor: <CelulaCopiavel valor={x.email} rotulo={t("Copiar e-mail", "Copiar e-mail")} copiado={t("E-mail copiado", "E-mail copiado")} />, icone: <Mail /> },
                 { rotulo: t("Cidade", "Cidade"), valor: x.cidade, icone: <MapPin /> },
                 { rotulo: t("Categoria", "Categoria"), valor: <span className="ds-etiqueta-tema">{x.categoria}</span>, icone: <Tag /> },
@@ -847,8 +849,8 @@ function DuasInformacoes() {
   return (
     <div className="space-y-8" data-duas-informacoes>
       <p className="max-w-3xl text-body-sm text-muted-foreground">{t(
-        "Each cell has one line. When a cell would carry two pieces of information (\"Senior\" and \"6 to 10 years\"; the occurrence and its explanation), each one becomes its own column, or the supporting one goes to Show details. On phones, the 3 main pieces stay in the record and the rest opens in Show details.",
-        "Cada célula tem uma linha só. Quando uma célula levaria duas informações (\"Sênior\" e \"6 a 10 anos\"; a ocorrência e a explicação dela), cada uma vira uma coluna, ou a de apoio vai para Ver detalhes. No celular, as 3 informações principais ficam no registro e o resto abre em Ver detalhes.",
+        "Cada célula tem uma linha só. Quando uma célula levaria duas informações (\"Sênior\" e \"6 a 10 anos\"; a ocorrência e a explicação dela), cada uma vira uma coluna, ou a de apoio vai para Ver detalhes. No celular, o registro mostra só o dado principal e o resto abre na sanfona do registro.",
+        "Cada célula tem uma linha só. Quando uma célula levaria duas informações (\"Sênior\" e \"6 a 10 anos\"; a ocorrência e a explicação dela), cada uma vira uma coluna, ou a de apoio vai para Ver detalhes. No celular, o registro mostra só o dado principal e o resto abre na sanfona do registro.",
       )}</p>
       <div className="grid items-start gap-8">
         <div className="min-w-0" data-caso="parceiros">

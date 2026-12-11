@@ -44,8 +44,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
  *   cantos arredondados, sem linhas; as linhas da tabela não têm fio entre elas (só a lista do celular, um fio suave); a
  *   seta de abrir fica na cor da marca; os detalhes da linha aberta ficam num CardComBarraLateral (barra da marca à
  *   esquerda), da seta até o fim da linha; o aviso das colunas de fora fica sem linha em cima. Na lista do celular,
- *   "Ver detalhes" é uma sanfona (Accordion do DS) dentro do próprio registro: as informações abrem logo abaixo das
- *   que já aparecem, na mesma régua de rótulo e valor, sem card em volta, e o botão vira "Esconder detalhes".
+ *   cada registro é uma sanfona (Accordion do DS): a primeira linha mostra só o dado principal, o menu de três
+ *   pontinhos e a seta na cor da marca; tocar abre o registro completo logo abaixo, na mesma régua de rótulo e valor,
+ *   sem card em volta, e a seta gira.
  */
 
 export type ColunaDaTabela<T> = {
@@ -116,8 +117,8 @@ export type TabelaAdaptavelProps<T> = {
   /** "confortavel" (padrão) ou "compacta". */
   densidade?: "confortavel" | "compacta";
   /**
-   * Aparência limpa, na lista do celular: quantas informações cada registro mostra (a principal conta; padrão 3). As
-   * outras ficam só em "Ver detalhes", pela ordem de `prioridade`.
+   * Aparência limpa, na lista do celular: quantas informações ficam à vista em cada registro (a principal conta;
+   * padrão 1, só a principal). As outras aparecem quando a sanfona do registro abre, pela ordem de `prioridade`.
    */
   camposNoCelular?: number;
   /** Toda célula numa linha só, com reticências e dica (menos as colunas com truncar: false). */
@@ -259,7 +260,7 @@ export function TabelaAdaptavel<T>({
   expandidas,
   onExpandidasChange,
   densidade = "confortavel",
-  camposNoCelular = 3,
+  camposNoCelular = 1,
   umaLinha = false,
   onLinhaClick,
   linhaDeTotal,
@@ -333,8 +334,8 @@ export function TabelaAdaptavel<T>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [largura, colunas, selecionavel, acoes, larguraDasAcoes, expandir, titulos, limpa]);
 
-  // Lista do celular na aparência limpa: só as `camposNoCelular` informações mais importantes (a principal e as de menor
-  // `prioridade`); as outras vão para "Ver detalhes".
+  // Lista do celular na aparência limpa: só as `camposNoCelular` informações mais importantes à vista (padrão: só a
+  // principal); as outras aparecem quando a sanfona do registro abre.
   const noCelular = React.useMemo(() => {
     if (!limpa) return null;
     const principais = colunas.filter((c) => c.principal);
@@ -535,17 +536,55 @@ export function TabelaAdaptavel<T>({
                   onClick={tocarNaLinha(l)}
                   className={cn("flex gap-3 border-b px-4 transition-colors last:border-b-0", fioDaLista, py, classeDoToque, marcada || atual ? cn("bg-[var(--primary-suave)]", CHIPS_NA_SELECAO) : abertas.has(id) ? undefined : "hover:bg-[var(--row-hover)]")}
                 >
-                  {selecionavel && <div className="pt-1"><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>}
+                  {selecionavel && (
+                    // Na sanfona, a caixa fica no meio da primeira linha (a do nome).
+                    <div className={limpa ? "flex min-h-9 items-center self-start toque:min-h-11" : "pt-1"}><CaixaDeSelecao marcada={marcada} onMarcadaChange={(v) => marcar(id, v)} rotulo={`${tx.selecionar} ${nome(l)}`} /></div>
+                  )}
                   <div className="min-w-0 flex-1">
-                    {limpa && acoes ? (
-                      // Aparência limpa: o menu do registro no topo, à direita do nome (na altura da primeira linha).
-                      <div className="flex items-start gap-2">
-                        <div className="min-w-0 flex-1 text-body-sm font-semibold text-foreground">{titulo?.celula(l)}</div>
-                        <div data-slot="acoes-do-registro" className="-my-3 -mr-2 shrink-0">{acoes(l)}</div>
-                      </div>
+                    {limpa ? (
+                      // Tabela mestre no celular: cada registro é uma sanfona (Accordion do DS). A primeira linha mostra só o
+                      // dado principal, o menu de três pontinhos e a seta; tocar abre o registro completo logo abaixo, na
+                      // mesma régua de rótulo e valor, sem card em volta. Sem `onLinhaClick`, a linha toda abre a sanfona.
+                      <Accordion type="single" collapsible value={abertas.has(id) ? "detalhes" : ""} onValueChange={(v) => { if ((v === "detalhes") !== abertas.has(id)) alternarAberta(id); }}>
+                        <AccordionItem value="detalhes" data-slot="registro-sanfona" className="border-b-0">
+                          <div className="relative flex min-h-9 items-center gap-1 toque:min-h-11">
+                            <div className="min-w-0 flex-1 pr-1 text-body-sm font-semibold text-foreground">{titulo?.celula(l)}</div>
+                            {acoes && <div data-slot="acoes-do-registro" className="relative z-10 -my-2 shrink-0">{acoes(l)}</div>}
+                            {detalhesDe(l) != null && (
+                              <AccordionTrigger
+                                semTitulo
+                                semIcone
+                                aria-label={`${abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`}
+                                className={cn(
+                                  "-my-2 -mr-2 size-9 flex-none justify-center rounded-md p-0 text-primary-text transition-colors hover:bg-accent focus-visible:ring-offset-0 toque:size-11 [&[data-state=open]>svg]:rotate-180",
+                                  !onLinhaClick && "after:absolute after:inset-0 after:content-['']",
+                                  foco,
+                                )}
+                              >
+                                <ChevronDown aria-hidden className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none" />
+                              </AccordionTrigger>
+                            )}
+                          </div>
+                          {resto.length > 0 && (
+                            <dl className={cn("m-0 mt-2 grid gap-x-3 gap-y-1.5 text-body-sm", GRADE_DA_LISTA)}>
+                              {resto.map((c) => (
+                                <React.Fragment key={c.id}>
+                                  <dt className="text-muted-foreground">{c.titulo}</dt>
+                                  <dd className="m-0 min-w-0 text-foreground [overflow-wrap:anywhere]">{c.celula(l)}</dd>
+                                </React.Fragment>
+                              ))}
+                            </dl>
+                          )}
+                          {detalhesDe(l) != null && (
+                            <AccordionContent classeDaRegiao="motion-reduce:animate-none" className="pb-1 pt-2">
+                              <ContextoDosDetalhes.Provider value="sanfona">{detalhesDe(l)}</ContextoDosDetalhes.Provider>
+                            </AccordionContent>
+                          )}
+                        </AccordionItem>
+                      </Accordion>
                     ) : titulo && <div className="min-w-0 text-body-sm font-semibold text-foreground">{titulo.celula(l)}</div>}
-                    {resto.length > 0 && (
-                      <dl className={cn("m-0 mt-2 grid gap-x-3 gap-y-1.5 text-body-sm", limpa ? GRADE_DA_LISTA : "grid-cols-[auto_minmax(0,1fr)]")}>
+                    {!limpa && resto.length > 0 && (
+                      <dl className="m-0 mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-body-sm">
                         {resto.map((c) => (
                           <React.Fragment key={c.id}>
                             <dt className="text-muted-foreground">{c.titulo}</dt>
@@ -554,29 +593,7 @@ export function TabelaAdaptavel<T>({
                         ))}
                       </dl>
                     )}
-                    {limpa && detalhesDe(l) != null ? (
-                      // Tabela mestre no celular: "Ver detalhes" é uma sanfona (Accordion do DS) dentro do próprio registro. As
-                      // informações abrem logo abaixo das que já aparecem, na mesma régua de rótulo e valor, sem card em volta;
-                      // o botão desce e vira "Esconder detalhes".
-                      <Accordion type="single" collapsible value={abertas.has(id) ? "detalhes" : ""} onValueChange={(v) => { if ((v === "detalhes") !== abertas.has(id)) alternarAberta(id); }}>
-                        <AccordionItem value="detalhes" data-slot="detalhes-da-linha-sanfona" className="border-b-0">
-                          <AccordionContent classeDaRegiao="motion-reduce:animate-none" className="pb-0 pt-1.5">
-                            <ContextoDosDetalhes.Provider value="sanfona">{detalhesDe(l)}</ContextoDosDetalhes.Provider>
-                          </AccordionContent>
-                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                            <AccordionTrigger
-                              semTitulo
-                              semIcone
-                              aria-label={`${abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}: ${nome(l)}`}
-                              className={cn("-mx-2 min-h-9 flex-none justify-start gap-1 rounded-sm px-2 py-0 text-body-sm font-medium text-primary-text transition-colors hover:bg-accent focus-visible:ring-offset-0 toque:min-h-11", foco)}
-                            >
-                              {abertas.has(id) ? tx.esconderDetalhes : tx.verDetalhes}
-                              <ChevronDown aria-hidden className="size-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none" />
-                            </AccordionTrigger>
-                          </div>
-                        </AccordionItem>
-                      </Accordion>
-                    ) : (
+                    {limpa ? null : (
                     <>
                     {((acoes && !limpa) || detalhesDe(l) != null) && (
                       // Ações e "Ver detalhes" numa linha só, alinhadas à borda esquerda do texto (regra das linhas no celular).
@@ -753,11 +770,13 @@ export function BarraDeFerramentasDaTabela({ busca, children, filtrosAtivos, ini
   return (
     <div data-slot="barra-de-ferramentas-da-tabela" className={cn("@container border-b border-border", className)}>
       {inicio ? (
-        <div className="flex flex-col gap-3 px-4 py-4 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:gap-6">
-          <div className="min-w-0 @3xl:flex-1">{inicio}</div>
-          <div className="flex min-w-0 flex-col gap-3 @3xl:flex-row @3xl:items-center @3xl:gap-2">
-            {busca && <div className="min-w-0 @3xl:w-72">{busca}</div>}
-            {botoes}
+        // Com o total à esquerda: total, busca e botões numa linha só a partir de 42rem (por exemplo, numa tela de 900 px);
+        // mais estreito, um embaixo do outro.
+        <div className="flex flex-col gap-3 px-4 py-4 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-6">
+          <div className="min-w-0 @2xl:shrink-0">{inicio}</div>
+          <div className="flex min-w-0 flex-col gap-3 @2xl:flex-1 @2xl:flex-row @2xl:items-center @2xl:justify-end @2xl:gap-2">
+            {busca && <div className="min-w-0 @2xl:max-w-80 @2xl:flex-1">{busca}</div>}
+            {children && <div className="grid auto-cols-fr grid-flow-col gap-2 @2xl:flex @2xl:flex-nowrap @2xl:items-center">{children}</div>}
           </div>
         </div>
       ) : (

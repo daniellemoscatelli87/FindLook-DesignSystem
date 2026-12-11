@@ -40,7 +40,7 @@ import { AcoesDoCard } from "./acoes-do-card";
  *
  * - título e descrição no topo, com uma ação do cabeçalho opcional (por exemplo, "Novo registro");
  * - abas sublinhadas (AbasDaPagina: a exceção da regra das abas, porque na tabela a aba sublinhada fica mais
- *   harmoniosa) com a quantidade de cada uma; quando não cabem (no celular), deslizam para o lado, como um carrossel,
+ *   harmoniosa) com a quantidade de cada uma, dividindo a largura da tabela em partes iguais; quando não cabem (no celular), deslizam para o lado, como um carrossel,
  *   com o canto esmaecido mostrando que há mais e a aba escolhida sempre à vista; a busca e os filtros ficam DENTRO da aba, e cada aba guarda a própria
  *   busca e os próprios filtros;
  * - busca (CampoDeBusca), filtros num menu (DropdownMenu) com os filtros aplicados em chips (ChipFiltravel) e
@@ -54,7 +54,8 @@ import { AcoesDoCard } from "./acoes-do-card";
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
  * - tocar na linha faz UMA de duas coisas, nunca as duas: abre os detalhes (acordeão, `expandir`) ou leva à página do
  *   item (`abrirLinha`). Os detalhes mostram só o que ainda não está na linha: no computador, num card com a barra da
- *   marca, logo abaixo da linha; no celular, numa sanfona dentro do próprio registro, sem card;
+ *   marca, logo abaixo da linha; no celular, cada registro é uma sanfona: a primeira linha mostra só o dado principal,
+ *   os três pontinhos e a seta, e tocar abre o registro completo logo abaixo, sem card;
  * - uma linha só por célula, com reticências e dica; colunas que dividem o espaço sem se sobrepor, colunas que saem
  *   por importância com aviso e lista no celular (TabelaAdaptavel); CelulaCopiavel para e-mail, link ou código;
  * - linha de totais e uma linha com botão no fim ("Mostrar mais" com paginar="mais", ou "Adicionar");
@@ -314,7 +315,7 @@ export type TabelaMestreProps<T> = {
    * conta usa hoje): fica no rosa do selecionado, sem caixa marcada, e os leitores de tela ouvem "atual". Pela chave.
    */
   linhaAtual?: string;
-  /** No celular, quantas informações cada registro mostra (a principal conta; padrão 3); as outras ficam em "Ver detalhes". */
+  /** No celular, quantas informações ficam à vista em cada registro (padrão 1: só a principal); as outras aparecem quando a sanfona do registro abre. */
   camposNoCelular?: number;
 
   /* Modo e rodapé */
@@ -437,7 +438,7 @@ export function TabelaMestre<T>({
   ultimaLinha,
   umaLinha = true,
   linhaAtual,
-  camposNoCelular = 3,
+  camposNoCelular = 1,
   mostrarTotal = true,
   opcoesDeOrdem,
   balaoDasAcoes = "no-topo",
@@ -1001,6 +1002,7 @@ export function TabelaMestre<T>({
           <div className={cn(LADOS, !(titulo || descricao || acaoDoCabecalho) && "pt-4")}>
             <AbasDaPagina
               idBase={`${idBase}-abas`}
+              distribuir
               rotulo={titulo ? `${titulo}: ${tx.filtros.toLocaleLowerCase("pt-BR")}` : tx.filtros}
               valor={aba}
               onChange={(v) => { setAba(v); limparSelecao(); }}

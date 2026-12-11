@@ -574,6 +574,11 @@ type AbasDaPaginaProps = {
   /** Liga cada aba ao painel: id `${idBase}-aba-${valor}`; o painel usa id `${idBase}-painel` e role="tabpanel". */
   idBase?: string;
   componenteDeLink?: React.ElementType;
+  /**
+   * As abas dividem a largura toda em partes iguais (o rótulo de cada uma fica centralizado). Use quando as abas são
+   * poucas e ficam dentro de um card, como numa tabela. Quando não cabem, continuam deslizando para o lado.
+   */
+  distribuir?: boolean;
   className?: string;
 };
 
@@ -584,7 +589,7 @@ type AbasDaPaginaProps = {
  * ativa fica sempre à vista. Sem href: role="tablist", setas, Home e End trocam de aba. Com href: links numa <nav>.
  * 44 px de toque; com "menos movimento", o indicador muda sem deslizar.
  */
-function AbasDaPagina({ abas, valor, onChange, rotulo = "Seções da página", idBase, componenteDeLink, className }: AbasDaPaginaProps) {
+function AbasDaPagina({ abas, valor, onChange, rotulo = "Seções da página", idBase, componenteDeLink, distribuir = false, className }: AbasDaPaginaProps) {
   const trilho = React.useRef<HTMLDivElement>(null);
   const refs = React.useRef<(HTMLElement | null)[]>([]);
   const [indicador, setIndicador] = React.useState<{ x: number; w: number } | null>(null);
@@ -640,7 +645,7 @@ function AbasDaPagina({ abas, valor, onChange, rotulo = "Seções da página", i
     : undefined;
 
   // O mesmo desenho das abas sublinhadas da TabsList (tabs.tsx): uma só aba sublinhada no DS.
-  const classeDaAba = (ativo: boolean) => cn(abasSublinhadas.aba, ativo ? abasSublinhadas.ativa : abasSublinhadas.inativa);
+  const classeDaAba = (ativo: boolean) => cn(abasSublinhadas.aba, ativo ? abasSublinhadas.ativa : abasSublinhadas.inativa, distribuir && "flex-1");
   // O rótulo reserva a largura do negrito, para a aba não mudar de tamanho quando fica ativa.
   const conteudo = (a: AbaDaPagina, ativo: boolean) => (
     <>
@@ -662,8 +667,8 @@ function AbasDaPagina({ abas, valor, onChange, rotulo = "Seções da página", i
     if (comoLinks) {
       const L = componenteDeLink ?? "a";
       return (
-        <li key={a.valor} className="flex">
-          <L ref={ref} href={a.href} aria-current={ativo ? "page" : undefined} onClick={() => onChange?.(a.valor)} className={classeDaAba(ativo)}>
+        <li key={a.valor} className={cn("flex", distribuir && "flex-1")}>
+          <L ref={ref} href={a.href} aria-current={ativo ? "page" : undefined} onClick={() => onChange?.(a.valor)} className={cn(classeDaAba(ativo), distribuir && "w-full")}>
             {conteudo(a, ativo)}
           </L>
         </li>
