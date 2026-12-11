@@ -87,7 +87,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/alerta-com-acao.tsx](src/app/components/ui/alerta-com-acao.tsx)
 - **Quando usar:** Alerta com ação: O mesmo desenho do Alert (ui/alert), com ações embaixo do texto: uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta), na cor de texto do tom.
 - **Componentes:**
-  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `rotuloMaisAcoes`, `className`, `children`)
+  - `AlertaComAcao` (props: `tom`, `titulo`, `icone`, `acoes`, `onFechar`, `rotuloFechar`, `destaque`, `ocultarIconeNoCelular`, `recolhivel`, `itens`, `rotulosDosItens`, `rotuloMaisAcoes`, `aparenciaMaisAcoes`, `className`, `children`)
   - `BotaoDoAlerta` (props: `tom`, `asChild`, `className`): Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.
   - `LinkDoAlerta` (props: `asChild`, `className`): Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.
 - **Funções e constantes:** `variaveisDoAlerta`
@@ -675,7 +675,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `DropdownMenu`
   - `DropdownMenuPortal`
-  - `DropdownMenuTrigger`
+  - `DropdownMenuTrigger`: forwardRef: funciona como filho de um Radix com asChild (por exemplo, dentro da Dica, o balão de ajuda).
   - `DropdownMenuContent` (props: `className`, `sideOffset`)
   - `DropdownMenuGroup`
   - `DropdownMenuItem` (props: `className`, `inset`, `variant`)
@@ -1223,9 +1223,9 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### nota
 
 - **Arquivo:** [src/app/components/ui/nota.tsx](src/app/components/ui/nota.tsx)
-- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem: ..." num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado nem a base colorida do ícone dos alertas. - Sempre três partes: ícone, termo em destaque e descrição.
+- **Quando usar:** Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
 - **Componentes:**
-  - `Nota` (props: `tipo`, `rotulo`, `icone`, `aparencia`, `className`, `children`)
+  - `Nota` (props: `tipo`, `rotulo`, `icone`, `className`, `children`)
 - **Onde ver:** Feedback › Mensagem do alerta (`feedback#titulo-e-descricao`) · Rótulos (`badges`, fora das seções)
 
 ### numero-animado
@@ -1669,7 +1669,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/sonner.tsx](src/app/components/ui/sonner.tsx)
 - **Quando usar:** Tema atual: segue a classe .dark do documento (sem depender de next-themes).
 - **Componentes:**
-  - `Toaster`: Notificações temporárias (toast). Monte <Toaster /> uma vez na raiz do app e chame toast(), toast.success(), toast.error(), toast.warning(), toast.info() ou toast.loading() de "sonner". Ícone e texto sempre juntos.
+  - `Toaster` (props: `duration`)
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
 ### status-chip
@@ -1927,8 +1927,8 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `ListaCerta`<br>Exemplo certo, com LinhaDeLista: tags e ações numa linha própria embaixo do texto, hover e seleção na linha inteira, sem cantos. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:85](src/app/components/showcase/shared/RegraDasLinhas.tsx#L85) | `Badge`, `Checkbox`, `LinhaDeLista` | 2 |
 | `ListaErrada`<br>Exemplo errado (o erro que originou a regra): áreas de grid "l1 sit" / "res res" no celular. A segunda linha do texto passa por baixo da tag e da lixeira, e o hover é uma caixa cinza arredondada só no bloco do texto. | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:130](src/app/components/showcase/shared/RegraDasLinhas.tsx#L130) | `Badge` | 2 |
 | `ListaDescricaoLonga` | Exibição de dados › Linhas com tags e ações (`data#linhas-colunas`) | [src/app/components/showcase/shared/RegraDasLinhas.tsx:196](src/app/components/showcase/shared/RegraDasLinhas.tsx#L196) | `Badge`, `LinhaDeLista` | 2 |
-| `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:67](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L67) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
-| `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:126](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L126) | `AlertaComAcao`, `BotaoDoAlerta`, `CardComCabecalho`, `GradeDeCards`, `LinkDoAlerta`, `ListaDeRequisitos` | 1 |
+| `DemoInfoFechavel` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:68](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L68) | `AlertaComAcao`, `BotaoDoAlerta`, `LinkDoAlerta` | 1 |
+| `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:127](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L127) | `AlertaComAcao`, `BotaoDoAlerta`, `CardComCabecalho`, `ChipDeEstado`, `GradeDeCards`, `LinkDoAlerta`, `ListaDeRequisitos` | 1 |
 | `DemoAbasComContador` | Feedback › Abas com contador (`feedback#abas-contador`) | [src/app/components/showcase/FeedbackShowcase.tsx:136](src/app/components/showcase/FeedbackShowcase.tsx#L136) | `AbasComContador` | 1 |
 | `DemoBannerPromocional`<br>Banner promocional | Feedback › Banner promocional (`feedback#banner-promocional`) | [src/app/components/showcase/FeedbackShowcase.tsx:153](src/app/components/showcase/FeedbackShowcase.tsx#L153) | `BannerPromocional`, `IconeModa` | 2 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |

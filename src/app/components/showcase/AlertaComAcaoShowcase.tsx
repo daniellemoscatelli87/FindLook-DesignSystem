@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ListaDeRequisitos } from "../ui/progresso-de-requisitos";
 import { CardComCabecalho } from "../ui/painel-dados";
-import { ArrowRight, ClipboardCheck, ListChecks, Loader2 } from "lucide-react";
+import { ChipDeEstado } from "../ui/chip-de-estado";
+import { ArrowRight, ClipboardCheck, Clock, ListChecks, Loader2 } from "lucide-react";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta, type TomDoAlerta } from "../ui/alerta-com-acao";
 import { Callout, DoDont, Mono, Panel } from "./shared/Guidance";
 
@@ -144,7 +145,7 @@ export function AlertaComAcaoDoc() {
           icone={<ListChecks />}
           titulo="Requisitos para participar"
           descricao="Para participar, sua conta precisa:"
-          acao={<span className="text-body-sm font-semibold tabular-nums text-muted-foreground">2 de 3</span>}
+          acao={<ChipDeEstado tom="aviso" icone={<Clock />}>2 de 3 cumpridos</ChipDeEstado>}
           nivel={3}
         >
           <ListaDeRequisitos

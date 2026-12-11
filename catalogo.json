@@ -547,7 +547,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 104,
           "descricao": "",
           "props": [
             "tom",
@@ -562,6 +562,7 @@
             "itens",
             "rotulosDosItens",
             "rotuloMaisAcoes",
+            "aparenciaMaisAcoes",
             "className",
             "children"
           ],
@@ -570,7 +571,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 287,
+          "linha": 310,
           "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura no computador e 44 px no toque.",
           "props": [
             "tom",
@@ -582,7 +583,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 315,
+          "linha": 338,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta.",
           "props": [
             "asChild",
@@ -593,6 +594,7 @@
       ],
       "tipos": [
         "AlertaComAcaoProps",
+        "AparenciaMaisAcoes",
         "BotaoDoAlertaProps",
         "LinkDoAlertaProps",
         "TomDoAlerta"
@@ -6123,6 +6125,18 @@
           ]
         },
         {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "alerta-com-acao",
+          "titulo": "Alerta com ação",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 409,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
           "pagina": "badges",
           "paginaRotulo": "Rótulos",
           "ancora": "badges",
@@ -6178,18 +6192,6 @@
           "arquivo": "src/app/components/showcase/HeroShowcase.tsx",
           "linha": 107,
           "uso": "dentro de outro exemplo",
-          "exports": [
-            "ChipDeEstado"
-          ]
-        },
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
-          "ancora": null,
-          "titulo": null,
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 851,
-          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
           ]
@@ -7781,15 +7783,15 @@
         {
           "nome": "DropdownMenuTrigger",
           "tipo": "componente",
-          "linha": 23,
-          "descricao": "",
+          "linha": 24,
+          "descricao": "forwardRef: funciona como filho de um Radix com asChild (por exemplo, dentro da Dica, o balão de ajuda).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "DropdownMenuContent",
           "tipo": "componente",
-          "linha": 34,
+          "linha": 30,
           "descricao": "",
           "props": [
             "className",
@@ -7800,7 +7802,7 @@
         {
           "nome": "DropdownMenuGroup",
           "tipo": "componente",
-          "linha": 54,
+          "linha": 50,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7808,7 +7810,7 @@
         {
           "nome": "DropdownMenuItem",
           "tipo": "componente",
-          "linha": 62,
+          "linha": 58,
           "descricao": "",
           "props": [
             "className",
@@ -7820,7 +7822,7 @@
         {
           "nome": "DropdownMenuCheckboxItem",
           "tipo": "componente",
-          "linha": 85,
+          "linha": 81,
           "descricao": "",
           "props": [
             "className",
@@ -7832,7 +7834,7 @@
         {
           "nome": "DropdownMenuRadioGroup",
           "tipo": "componente",
-          "linha": 111,
+          "linha": 107,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7840,7 +7842,7 @@
         {
           "nome": "DropdownMenuRadioItem",
           "tipo": "componente",
-          "linha": 122,
+          "linha": 118,
           "descricao": "",
           "props": [
             "className",
@@ -7851,7 +7853,7 @@
         {
           "nome": "DropdownMenuLabel",
           "tipo": "componente",
-          "linha": 146,
+          "linha": 142,
           "descricao": "",
           "props": [
             "className",
@@ -7862,7 +7864,7 @@
         {
           "nome": "DropdownMenuSeparator",
           "tipo": "componente",
-          "linha": 166,
+          "linha": 162,
           "descricao": "",
           "props": [
             "className"
@@ -7872,7 +7874,7 @@
         {
           "nome": "DropdownMenuShortcut",
           "tipo": "componente",
-          "linha": 179,
+          "linha": 175,
           "descricao": "",
           "props": [
             "className"
@@ -7882,7 +7884,7 @@
         {
           "nome": "DropdownMenuSub",
           "tipo": "componente",
-          "linha": 195,
+          "linha": 191,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -7890,7 +7892,7 @@
         {
           "nome": "DropdownMenuSubTrigger",
           "tipo": "componente",
-          "linha": 201,
+          "linha": 197,
           "descricao": "",
           "props": [
             "className",
@@ -7902,7 +7904,7 @@
         {
           "nome": "DropdownMenuSubContent",
           "tipo": "componente",
-          "linha": 225,
+          "linha": 221,
           "descricao": "",
           "props": [
             "className"
@@ -15688,19 +15690,18 @@
     {
       "arquivo": "src/app/components/ui/nota.tsx",
       "nome": "nota",
-      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem: ...\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado nem a base colorida do ícone dos alertas. - Sempre três partes: ícone, termo em destaque e descrição.",
+      "quandoUsar": "Nota: Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um \"Para quem\" num card. Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some. Por isso não usa as cores de estado. - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Nota",
           "tipo": "componente",
-          "linha": 37,
+          "linha": 56,
           "descricao": "",
           "props": [
             "tipo",
             "rotulo",
             "icone",
-            "aparencia",
             "className",
             "children"
           ],
@@ -15708,7 +15709,6 @@
         }
       ],
       "tipos": [
-        "AparenciaDaNota",
         "NotaProps",
         "TipoDaNota"
       ],
@@ -20186,9 +20186,11 @@
         {
           "nome": "Toaster",
           "tipo": "componente",
-          "linha": 23,
-          "descricao": "Notificações temporárias (toast). Monte <Toaster /> uma vez na raiz do app e chame toast(), toast.success(), toast.error(), toast.warning(), toast.info() ou toast.loading() de \"sonner\". Ícone e texto sempre juntos.",
-          "props": [],
+          "linha": 58,
+          "descricao": "",
+          "props": [
+            "duration"
+          ],
           "reexportaDe": null
         }
       ],
@@ -25078,7 +25080,7 @@
       "nome": "DemoInfoFechavel",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 67,
+      "linha": 68,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25103,7 +25105,7 @@
       "nome": "AlertaComAcaoDoc",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/AlertaComAcaoShowcase.tsx",
-      "linha": 126,
+      "linha": 127,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25121,6 +25123,7 @@
         "AlertaComAcao",
         "BotaoDoAlerta",
         "CardComCabecalho",
+        "ChipDeEstado",
         "GradeDeCards",
         "LinkDoAlerta",
         "ListaDeRequisitos"

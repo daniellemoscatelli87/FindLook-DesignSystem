@@ -71,7 +71,8 @@ export function ListaDeRequisitos({ itens, rotulos = { cumprido: "Cumprido", and
             data-cumprido={ok}
             className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-4 @2xl:grid-cols-[1.25rem_minmax(0,16rem)_minmax(0,1fr)_7.5rem] @2xl:items-center @2xl:gap-x-4"
           >
-            <Checkbox checked={ok} tabIndex={-1} aria-hidden className="pointer-events-none mt-0.5 @2xl:mt-0" />
+            {/* Até o tablet, o topo da caixa fica na altura do topo das letras do nome (a linha do nome tem 24 px). */}
+            <Checkbox checked={ok} tabIndex={-1} aria-hidden className="pointer-events-none mt-1.5 toque:-mt-1.5 @2xl:mt-0 toque:@2xl:-mt-3" />
             <span className="min-w-0">
               <span className="block text-body-sm font-bold leading-6 text-foreground">{r.rotulo}</span>
               {r.detalhe && <span className="block text-label leading-4 text-muted-foreground">{r.detalhe}</span>}

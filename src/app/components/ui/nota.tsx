@@ -2,61 +2,90 @@ import * as React from "react";
 import { Lightbulb, StickyNote } from "lucide-react";
 
 import { cn } from "./utils";
+import { IconeComBase } from "./painel-dados";
 
 /**
  * Nota
  *
- * Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem: ..." num card.
+ * Texto de apoio curto ao lado de um conteúdo: uma dica de preenchimento, uma observação, um "Para quem" num card.
  * Não é um alerta nem um aviso temporário: não conta um acontecimento nem um estado (sucesso, aviso, erro) e não some.
- * Por isso não usa as cores de estado nem a base colorida do ícone dos alertas.
- *  - Sempre três partes: ícone, termo em destaque e descrição. O termo vem do tipo ("Dica:" ou "Observação:") e pode
- *    ser trocado por `rotulo` ("Para quem:", "Exemplo fictício:").
- *  - Ícone de 16 px, sem base, alinhado com a primeira linha: "dica" (lâmpada) para uma sugestão de como fazer;
- *    "observacao" (bloco de anotação) para um esclarecimento. O "i" fica para os alertas de informação, para o mesmo
- *    sinal não ter dois sentidos. `icone` troca o ícone.
- *  - Termo em negrito, em --foreground; descrição em 14 px, linhas de 20 px, em cinza (--muted-foreground); cada linha
- *    vai até o fim antes de quebrar.
- *  - Aparência (proposta em avaliação): "barra" (traço cinza de 2 px à esquerda, sem fundo) ou "fundo" (fundo cinza
- *    claro, sem borda, cantos --radius-md).
+ * Por isso não usa as cores de estado.
+ *  - Caixa com borda fina (--border), fundo claro (--muted clareado sobre o card) e cantos --radius-lg.
+ *  - Três partes: ícone, termo em destaque e descrição. O termo vem do tipo ("Dica" ou "Observação") e pode ser trocado
+ *    por `rotulo` ("Para quem", "Exemplo fictício"); um ":" no fim do termo é tirado, porque o termo fica sozinho.
+ *  - Coluna da esquerda: o ícone numa base redonda de 44 px (base rosa clara, ícone na cor da marca) e, embaixo, o
+ *    termo em negrito, centralizado. Uma linha vertical separa essa coluna da descrição, à direita.
+ *  - Em espaço estreito (menos de 28 rem, como no celular ou num card de preço): ícone de 32 px e termo lado a lado no
+ *    topo, linha horizontal embaixo deles e a descrição abaixo, na largura toda.
+ *  - Ícone: "dica" (lâmpada) para uma sugestão de como fazer; "observacao" (bloco de anotação) para um esclarecimento.
+ *    O "i" fica para os alertas de informação, para o mesmo sinal não ter dois sentidos. `icone` troca o ícone.
+ *  - Descrição em 14 px, linhas de 20 px, em --foreground suave (--muted-foreground); cada linha vai até o fim antes de
+ *    quebrar.
+ *  - Uma onda decorativa em dois tons de cinza fica no canto inferior direito, por trás do texto, só como enfeite
+ *    (escondida dos leitores de tela).
  *  - Ocupa a largura do conteúdo em volta; não tem fechar nem ação.
  */
 type TipoDaNota = "dica" | "observacao";
-type AparenciaDaNota = "barra" | "fundo";
 const ICONE_DO_TIPO: Record<TipoDaNota, React.ElementType> = { dica: Lightbulb, observacao: StickyNote };
-const TERMO_DO_TIPO: Record<TipoDaNota, string> = { dica: "Dica:", observacao: "Observação:" };
+const TERMO_DO_TIPO: Record<TipoDaNota, string> = { dica: "Dica", observacao: "Observação" };
 
 type NotaProps = React.ComponentProps<"div"> & {
   tipo?: TipoDaNota;
-  /** Termo em destaque no começo (padrão: "Dica:" ou "Observação:", conforme o tipo). */
+  /** Termo em destaque (padrão: "Dica" ou "Observação", conforme o tipo). */
   rotulo?: React.ReactNode;
   /** Troca o ícone do tipo (ícone lucide). */
   icone?: React.ReactNode;
-  aparencia?: AparenciaDaNota;
 };
 
-function Nota({ tipo = "observacao", rotulo, icone, aparencia = "barra", className, children, ...props }: NotaProps) {
+/** Onda do canto: duas camadas de cinza bem claro, sem cor de marca nem de estado. */
+function OndaDaNota() {
+  return (
+    <svg
+      aria-hidden
+      focusable="false"
+      viewBox="0 0 240 120"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute right-0 bottom-0 h-12 w-28 @min-[28rem]/nota:h-20 @min-[28rem]/nota:w-48"
+    >
+      <path d="M0 120 C 70 112, 120 92, 170 70 S 228 22, 240 0 L 240 120 Z" className="fill-[color:color-mix(in_oklab,var(--foreground)_2.5%,transparent)]" />
+      <path d="M70 120 C 130 114, 175 100, 205 80 S 236 46, 240 34 L 240 120 Z" className="fill-[color:color-mix(in_oklab,var(--foreground)_4.5%,transparent)]" />
+    </svg>
+  );
+}
+
+function Nota({ tipo = "observacao", rotulo, icone, className, children, ...props }: NotaProps) {
   const Icone = ICONE_DO_TIPO[tipo];
+  const termo = rotulo ?? TERMO_DO_TIPO[tipo];
+  const termoLimpo = typeof termo === "string" ? termo.replace(/\s*:\s*$/, "") : termo;
   return (
     <div
       data-slot="nota"
       data-tipo={tipo}
-      data-aparencia={aparencia}
       className={cn(
-        "flex min-w-0 items-start gap-2 text-left text-body-sm leading-5 text-wrap text-muted-foreground",
-        aparencia === "barra" ? "border-l-2 border-[color:var(--border-strong)] py-0.5 pl-3" : "rounded-md bg-secondary px-3 py-2",
+        "@container/nota relative isolate min-w-0 overflow-hidden rounded-lg border border-border bg-[color:color-mix(in_oklab,var(--muted)_45%,var(--card))] text-left text-body-sm leading-5 text-wrap",
         className,
       )}
       {...props}
     >
-      <span aria-hidden className="flex h-5 shrink-0 items-center text-muted-foreground [&>svg]:size-4">
-        {icone ?? <Icone />}
-      </span>
-      <p className="m-0 min-w-0">
-        <strong className="font-bold text-foreground">{rotulo ?? TERMO_DO_TIPO[tipo]}</strong> {children}
-      </p>
+      <OndaDaNota />
+      <div className="relative flex flex-col gap-3 p-4 @min-[28rem]/nota:flex-row @min-[28rem]/nota:items-stretch @min-[28rem]/nota:gap-6 @min-[28rem]/nota:px-6 @min-[28rem]/nota:py-5">
+        <div
+          data-slot="nota-termo"
+          className="flex items-center gap-3 border-b border-border pb-3 @min-[28rem]/nota:w-28 @min-[28rem]/nota:shrink-0 @min-[28rem]/nota:flex-col @min-[28rem]/nota:justify-center @min-[28rem]/nota:gap-2 @min-[28rem]/nota:border-r @min-[28rem]/nota:border-b-0 @min-[28rem]/nota:pr-6 @min-[28rem]/nota:pb-0 @min-[28rem]/nota:box-content"
+        >
+          <IconeComBase tom="clicavel" redonda tamanho="sm" className="@min-[28rem]/nota:h-11 @min-[28rem]/nota:w-11 @min-[28rem]/nota:[&>svg]:h-5 @min-[28rem]/nota:[&>svg]:w-5">
+            {icone ?? <Icone />}
+          </IconeComBase>
+          <strong className="min-w-0 font-bold text-foreground @min-[28rem]/nota:text-center @min-[28rem]/nota:text-body @min-[28rem]/nota:leading-6">{termoLimpo}</strong>
+        </div>
+        <p className="m-0 min-w-0 text-muted-foreground @min-[28rem]/nota:flex-1 @min-[28rem]/nota:self-center">
+          <span className="sr-only">: </span>
+          {children}
+        </p>
+      </div>
     </div>
   );
 }
 
 export { Nota };
-export type { NotaProps, TipoDaNota, AparenciaDaNota };
+export type { NotaProps, TipoDaNota };
