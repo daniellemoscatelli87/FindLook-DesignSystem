@@ -17,7 +17,8 @@ import {
  *
  * Quando usar: ações que valem para a página toda (exportar, importar, arquivar, excluir em lote) e que não cabem
  * nos dois botões da área: o CabecalhoDaPagina usa este botão, no topo e na barra flutuante do celular. Para as ações
- * de um card, de uma linha de lista ou de tabela, use o BotaoDeAcoes (menu preso ao próprio item).
+ * de um card ou de uma linha de lista, use o BotaoDeAcoes (menu preso ao próprio item). Os três pontinhos de cada registro
+ * da tabela mestre também abrem esta janela, com o nome do registro no título.
  *
  * - BotaoMaisAcoes: o botão com os três pontinhos (o mesmo sinal de "mais ações" do DS) que abre a janela.
  *   forma "botao" (padrão): botão secundário com o texto "Mais ações"; "icone": só os pontinhos, redondo, com o nome

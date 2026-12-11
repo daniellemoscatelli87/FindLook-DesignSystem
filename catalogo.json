@@ -15087,7 +15087,7 @@
         {
           "nome": "JanelaDeAcoes",
           "tipo": "componente",
-          "linha": 72,
+          "linha": 73,
           "descricao": "",
           "props": [
             "aberta",
@@ -15104,7 +15104,7 @@
         {
           "nome": "BotaoMaisAcoes",
           "tipo": "componente",
-          "linha": 216,
+          "linha": 217,
           "descricao": "",
           "props": [
             "acoes",
@@ -21359,7 +21359,7 @@
         {
           "nome": "TEXTOS_DA_TABELA_MESTRE",
           "tipo": "utilitário",
-          "linha": 160,
+          "linha": 161,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -21367,7 +21367,7 @@
         {
           "nome": "TabelaMestre",
           "tipo": "componente",
-          "linha": 411,
+          "linha": 420,
           "descricao": "",
           "props": [
             "linhas",
@@ -21423,7 +21423,7 @@
         {
           "nome": "CelulaCopiavel",
           "tipo": "componente",
-          "linha": 1135,
+          "linha": 1144,
           "descricao": "CelulaCopiavel: um valor numa linha só (e-mail, link, código) com o botão de copiar ao lado. O texto cortado mostra o valor inteiro numa dica; a dica do botão diz o que ele copia.",
           "props": [
             "valor",

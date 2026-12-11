@@ -496,8 +496,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("Actions button", "Botão de ações")}
         description={t(
-          "When there are more actions than fit, they go in one standard button: \"Actions\" with an arrow pointing down. Tapping it opens the menu of options. On phones the word does not appear and the button becomes three vertical dots. Inspired by the Actions menu of admin areas. It is for the actions of one card, one list row or one table row; for the actions of the whole page, use More actions (it opens a window).",
-          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações das áreas administrativas. É para as ações de um card, de uma linha de lista ou de tabela; para as ações da página toda, use o Mais ações (abre uma janela).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações das áreas administrativas. É para as ações de um card ou de uma linha de lista; para as ações da página toda e para os três pontinhos de cada registro da tabela mestre, use o Mais ações (abre uma janela).",
+          "Quando há mais ações do que cabem, elas vão para um botão padrão: \"Ações\", com uma seta apontando para baixo. Ao tocar, abre o menu de opções. No celular a palavra não aparece e o botão vira três pontinhos verticais. Inspirado no menu Ações das áreas administrativas. É para as ações de um card ou de uma linha de lista; para as ações da página toda e para os três pontinhos de cada registro da tabela mestre, use o Mais ações (abre uma janela).",
         )}
       />
       <div className="grid gap-5 md:grid-cols-2">

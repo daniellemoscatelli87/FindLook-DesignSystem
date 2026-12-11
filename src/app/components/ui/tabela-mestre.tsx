@@ -13,6 +13,7 @@ import { CampoDeBusca } from "./campo-de-busca";
 import { ChipFiltravel } from "./chip-filtravel";
 import type { OpcaoDeAcao } from "./botao-de-acoes";
 import { Dica } from "./tooltip";
+import { JanelaDeAcoes } from "./mais-acoes";
 import { BalaoDeAcoesEmLote } from "./balao-de-acoes-em-lote";
 import { FolhaDeOpcoes } from "./folha-de-opcoes";
 import {
@@ -50,7 +51,7 @@ import { AcoesDoCard } from "./acoes-do-card";
  *   (Separator), no computador e no celular;
  * - seleção com o balão de ações em lote (BalaoDeAcoesEmLote: branco, sombra difusa, ações em links), com "Selecionar os 48 registros"
  *   quando a página inteira está marcada;
- * - ações de cada linha no botão de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (o da tabela de dados, com o menu do BotaoDeAcoes): Editar abre o painel lateral (SidePanel) com o
+ * - ações de cada linha no botão de 3 pontinhos na vertical, sempre na primeira linha do registro, no canto direito (o da tabela de dados), que abre a janela de ações do DS (JanelaDeAcoes), como os três pontinhos do cabeçalho: Editar abre o painel lateral (SidePanel) com o
  *   formulário; Excluir pede confirmação (AlertDialog) e depois oferece Desfazer no aviso (toast);
  * - tocar na linha faz UMA de duas coisas, nunca as duas: abre os detalhes (acordeão, `expandir`) ou leva à página do
  *   item (`abrirLinha`). Os detalhes mostram só o que ainda não está na linha: no computador, num card com a barra da
@@ -373,32 +374,40 @@ function paginasVisiveis(atual: number, total: number, estreita: boolean): (numb
 }
 
 /**
- * Menu de ações da linha: o botão só de ícone (3 pontinhos, sem borda) da tabela de dados do DS, com o nome numa dica,
- * e o menu do DS alinhado à direita; Excluir fica por último, em vermelho, depois de um separador (como no BotaoDeAcoes).
+ * Ações da linha: o botão só de ícone (3 pontinhos, sem borda) da tabela de dados do DS, com o nome numa dica. Ele abre
+ * a janela de ações do DS (JanelaDeAcoes, a mesma dos três pontinhos do cabeçalho da página): centralizada no tablet e
+ * no computador, folha presa à base no celular. O título da janela é o nome do registro; Excluir fica por último, em
+ * vermelho, depois de uma linha. O foco volta para os três pontinhos quando a janela fecha.
  */
-function MenuDaLinha({ rotulo, opcoes }: { rotulo: string; opcoes: OpcaoDeAcao[] }) {
-  const primeiraDestrutiva = opcoes.findIndex((o) => o.destrutiva);
+function MenuDaLinha({ rotulo, titulo, opcoes }: { rotulo: string; titulo: string; opcoes: OpcaoDeAcao[] }) {
+  const [aberta, setAberta] = React.useState(false);
+  const botao = React.useRef<HTMLButtonElement>(null);
   return (
-    <DropdownMenu>
+    <>
       <Dica texto={rotulo} abrirNoToque={false}>
-        <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon" aria-label={rotulo} className="text-muted-foreground hover:text-foreground">
-            <MoreVertical aria-hidden />
-          </Button>
-        </DropdownMenuTrigger>
+        <Button
+          ref={botao}
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={rotulo}
+          aria-haspopup="dialog"
+          aria-expanded={aberta}
+          onClick={() => setAberta(true)}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <MoreVertical aria-hidden />
+        </Button>
       </Dica>
-      <DropdownMenuContent align="end" className="min-w-48">
-        {opcoes.map((o, i) => (
-          <React.Fragment key={o.rotulo + i}>
-            {i > 0 && i === primeiraDestrutiva && <DropdownMenuSeparator />}
-            <DropdownMenuItem variant={o.destrutiva ? "destructive" : "default"} disabled={o.desabilitada} onSelect={o.onSelect} className="toque:min-h-11">
-              {o.icone}
-              {o.rotulo}
-            </DropdownMenuItem>
-          </React.Fragment>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      <JanelaDeAcoes
+        aberta={aberta}
+        onAbertaChange={setAberta}
+        titulo={titulo}
+        descricao={rotulo}
+        gatilho={botao}
+        acoes={opcoes.map((o) => ({ rotulo: o.rotulo, icone: o.icone, onSelect: o.onSelect, href: o.href, destrutiva: o.destrutiva, desabilitada: o.desabilitada }))}
+      />
+    </>
   );
 }
 
@@ -899,7 +908,7 @@ export function TabelaMestre<T>({
           onOrdenar={(o) => { setOrdem(o); mudarEstado({ pagina: 1 }); }}
           acoes={temAcoesDaLinha || comAbrir ? (l) => (
             <span className="inline-flex items-center justify-end gap-1">
-              {temAcoesDaLinha && <MenuDaLinha rotulo={`${tx.acoesDe} ${rotuloDaLinha(l)}`} opcoes={opcoesDaLinha(l)} />}
+              {temAcoesDaLinha && <MenuDaLinha rotulo={`${tx.acoesDe} ${rotuloDaLinha(l)}`} titulo={rotuloDaLinha(l)} opcoes={opcoesDaLinha(l)} />}
               {comAbrir && (
                 <Button type="button" variant="ghost" size="icon" aria-label={`${tx.abrir} ${rotuloDaLinha(l)}`} onClick={() => abrirLinha?.(l)} className="text-muted-foreground hover:text-foreground">
                   <ChevronRight aria-hidden />

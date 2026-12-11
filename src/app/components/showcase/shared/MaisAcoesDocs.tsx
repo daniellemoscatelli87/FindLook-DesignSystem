@@ -62,11 +62,12 @@ export function SecaoMaisAcoes({ marca }: { marca: Marca }) {
 <JanelaDeAcoes aberta={aberta} onAbertaChange={setAberta} acoes={acoes} gatilho={refDoGatilho} />`}
       faca={[
         t("Use it for the actions of the whole page or of a large area that do not fit in two buttons.", "Use para as ações da página toda ou de uma área grande que não cabem em dois botões."),
+        t("Use a janela sozinha (JanelaDeAcoes) nos três pontinhos de cada registro da tabela mestre, com o nome do registro no título.", "Use a janela sozinha (JanelaDeAcoes) nos três pontinhos de cada registro da tabela mestre, com o nome do registro no título."),
         t("Short verbs with an icon: Export, Import, Archive, Delete.", "Verbos curtos com ícone: Exportar, Importar, Arquivar, Excluir."),
         t("Destructive actions last, with confirmacao.", "Ações destrutivas por último, com confirmacao."),
       ]}
       naoFaca={[
-        t("Use it in a card, a list row or a table row: there the Actions button opens a menu next to the item.", "Usar num card, numa linha de lista ou de tabela: ali o Botão de ações abre um menu junto do item."),
+        t("Usar num card ou numa linha de lista: ali o Botão de ações abre um menu junto do item.", "Usar num card ou numa linha de lista: ali o Botão de ações abre um menu junto do item."),
         t("A window with a single action: show the action as a button.", "Uma janela com uma ação só: mostre a ação como botão."),
         t("Put the main action of the page inside the window.", "Pôr a ação principal da página dentro da janela."),
       ]}
@@ -92,8 +93,8 @@ export function SecaoMaisAcoes({ marca }: { marca: Marca }) {
       <DataTable
         head={[t("Component", "Componente"), t("Where", "Onde"), t("How it opens", "Como abre")]}
         rows={[
-          [<Mono key="m">BotaoMaisAcoes</Mono>, t("Actions of the whole page or of a large area (page header, top of a panel).", "Ações da página toda ou de uma área grande (cabeçalho da página, topo de um painel)."), t("A window in the style of the search: centred on tablet and computer, a sheet at the foot of the screen on the phone.", "Janela no estilo da busca: centralizada no tablet e no computador, folha no pé da tela no celular.")],
-          [<Mono key="b">BotaoDeAcoes</Mono>, t("Actions of one card, one list row or one table row.", "Ações de um card, de uma linha de lista ou de tabela."), t("A menu attached to the button, next to the item.", "Um menu preso ao botão, junto do item.")],
+          [<Mono key="m">BotaoMaisAcoes</Mono>, t("Ações da página toda ou de uma área grande (cabeçalho da página, topo de um painel). A janela sozinha (JanelaDeAcoes) também abre pelos três pontinhos de cada registro da tabela mestre.", "Ações da página toda ou de uma área grande (cabeçalho da página, topo de um painel). A janela sozinha (JanelaDeAcoes) também abre pelos três pontinhos de cada registro da tabela mestre."), t("A window in the style of the search: centred on tablet and computer, a sheet at the foot of the screen on the phone.", "Janela no estilo da busca: centralizada no tablet e no computador, folha no pé da tela no celular.")],
+          [<Mono key="b">BotaoDeAcoes</Mono>, t("Ações de um card ou de uma linha de lista.", "Ações de um card ou de uma linha de lista."), t("A menu attached to the button, next to the item.", "Um menu preso ao botão, junto do item.")],
         ]}
       />
 
