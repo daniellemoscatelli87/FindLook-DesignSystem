@@ -1064,7 +1064,7 @@ function AppShell() {
           href={import.meta.env.BASE_URL}
           onClick={irParaInicio}
           aria-label={t("FindLook Design System, página inicial", "FindLook Design System, página inicial")}
-          className="flex min-h-11 items-center gap-2 min-w-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex min-h-11 items-center gap-2 min-w-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
         >
           <img src={logoSimbolo} alt="" className="h-[34px] w-auto object-contain shrink-0" />
           {/* Celular: abaixo de 640 px, só o símbolo, como no DS Dani Moscatelli;
@@ -1277,7 +1277,7 @@ function AppShell() {
               <BreadcrumbList className="flex-nowrap">
                 <BreadcrumbItem className="shrink-0">
                   <BreadcrumbLink asChild>
-                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                       <img src={logoSimbolo} alt="" className="h-4 w-auto object-contain" />
                       FindLook
                     </a>
@@ -1286,7 +1286,7 @@ function AppShell() {
                 <BreadcrumbSeparator />
                 <BreadcrumbItem className="min-w-0">
                   <BreadcrumbLink asChild>
-                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Voltar ao topo desta página", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Voltar ao topo desta página", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                       <span className="block truncate">{currentLabel}</span>
                     </button>
                   </BreadcrumbLink>
