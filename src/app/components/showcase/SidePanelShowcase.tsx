@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store, FoldVertical } from "lucide-react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
   SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
@@ -203,6 +203,7 @@ export function SidePanelShowcase() {
                 [Keyboard, "Fecha com Esc, com o botão fechar, clicando no fundo e, em formulários, com o botão Fechar do estado de sucesso."],
                 [Lock, "Enquanto aberto: foco preso dentro, rolagem da página travada, diálogo aria-modal com título e descrição."],
                 [CheckCircle2, "Ao fechar: o foco volta ao elemento que abriu; um formulário mantém o rascunho, a menos que a tarefa tenha sido concluída."],
+                [FoldVertical, "Cabeçalho que encolhe ao rolar (compactOnScroll): com conteúdo extra embaixo do título, como o progresso de um cadastro, rolar o corpo deixa só esse conteúdo; de volta ao topo, o cabeçalho volta. O painel é o modelo \"lateral\" de Janelas e folhas e tem a mesma anatomia."],
                 [Smartphone, "Celular: largura e altura totais; a barra de ação fica acima do teclado; campos com 16 px para evitar zoom."],
               ].map(([Icon, text], i) => {
                 const I = Icon as React.ElementType;

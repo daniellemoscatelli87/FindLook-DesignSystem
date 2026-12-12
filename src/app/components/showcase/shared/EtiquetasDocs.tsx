@@ -210,8 +210,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
         id="etiqueta-com-marcador"
         titulo={t("Tag with marker", "Etiqueta com marcador")}
         quando={t(
-          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. White background, thin graphite-200 border, a small shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). Every hero tag has the same type size, height and colour.",
-          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. Fundo branco, borda fina graphite-200, sombra pequena, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor.",
+          "Use it for a) the opening tag at the top of a page (hero), one per page, right above the title; b) the highlight over a card's photo, at most one per card, in the top left corner. c) above the title of a window (dialog, side panel, bottom sheet), in size P on phones. White background, thin graphite-200 border, a small shadow, graphite-700 text in bold uppercase with wide letter spacing, and a marker before the text: the 8 px dot in the brand colour (default, always still, it never blinks) or a Lucide icon. It replaces the old hero tag (Selo) and the old highlight seal over photos. Don't use it above section titles (section tag), for states (status tag) or for counts (Badge). Every hero tag has the same type size, height and colour.",
+          "Use para a) a etiqueta de abertura no topo de uma página (hero), uma por página, logo acima do título; b) o destaque sobre a foto de um card, no máximo uma por card, no canto superior esquerdo. c) acima do título de uma janela (janela, painel lateral, folha inferior), no tamanho P no celular. Fundo branco, borda fina graphite-200, sombra pequena, texto graphite-700 em negrito, caixa alta e espaçamento largo, e um marcador antes do texto: o ponto de 8 px na cor da marca (padrão, sempre parado, nunca pisca) ou um ícone Lucide. Substitui o antigo Selo (tag do hero) e o antigo selo de destaque sobre fotos. Não use acima de título de seção (etiqueta de seção), para estado (etiqueta de estado) nem para contagem (Badge). Todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura e a mesma cor.",
         )}
         arquivo="ui/etiqueta.tsx · styles/theme.css (.ds-etiqueta-marcador)"
         nomes={["EtiquetaComMarcador", "htmlDaEtiquetaComMarcador"]}
@@ -219,7 +219,8 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
 
 <EtiquetaComMarcador>${ex.abertura.texto}</EtiquetaComMarcador>
 <EtiquetaComMarcador marcador={<MapPin />}>${ex.abertura.texto}</EtiquetaComMarcador>
-<EtiquetaComMarcador tamanho="pequena">${ex.sobreFoto.texto}</EtiquetaComMarcador>
+<EtiquetaComMarcador tamanho="m">${ex.sobreFoto.texto}</EtiquetaComMarcador>
+<EtiquetaComMarcador tamanho="auto-p">${ex.abertura.texto}</EtiquetaComMarcador>
 <EtiquetaComMarcador variante="contorno" marcador={<Store />}>${ex.aberturaEscura.texto}</EtiquetaComMarcador>`}
         faca={[
           t("One opening tag per page, right above the title.", "Uma etiqueta de abertura por página, logo acima do título."),
@@ -276,16 +277,28 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
             </div>
           </ShowcaseCard>
         </div>
+        <Subtitulo>{t("Sizes", "Tamanhos")}</Subtitulo>
+        <ShowcaseCard rotulo={t("P, M and G", "P, M e G")}>
+          <div className="flex flex-wrap items-center gap-4">
+            <EtiquetaComMarcador tamanho="p">{ex.abertura.texto}</EtiquetaComMarcador>
+            <EtiquetaComMarcador tamanho="m">{ex.abertura.texto}</EtiquetaComMarcador>
+            <EtiquetaComMarcador tamanho="g">{ex.abertura.texto}</EtiquetaComMarcador>
+          </div>
+        </ShowcaseCard>
         <DataTable
-          head={[t("Measure", "Medida"), t("Phone (up to 639 px)", "Celular (até 639 px)"), t("Computer (640 px or more)", "Computador (640 px ou mais)")]}
+          head={[t("Measure", "Medida"), "P", "M", "G"]}
           rows={[
-            [t("Height", "Altura"), "28 px", "32 px"],
-            [t("Text", "Texto"), t("11 px, bold, uppercase, 0.18em", "11 px, negrito, caixa alta, 0,18em"), t("12 px, bold, uppercase, 0.2em", "12 px, negrito, caixa alta, 0,2em")],
-            [t("Side padding", "Respiro dos lados"), "12 px", "16 px"],
-            [t("Marker", "Marcador"), t("8 px dot or 14 px icon, 8 px from the text", "ponto de 8 px ou ícone de 14 px, a 8 px do texto"), t("the same", "o mesmo")],
-            [t("Over a photo (pequena)", "Sobre foto (pequena)"), t("28 px at every width", "28 px em qualquer largura"), "—"],
+            [t("Height", "Altura"), "24 px", "28 px", "32 px"],
+            [t("Text", "Texto"), t("11 px, bold, uppercase, 0.14em", "11 px, negrito, caixa alta, 0,14em"), t("11 px, bold, uppercase, 0.18em", "11 px, negrito, caixa alta, 0,18em"), t("12 px, bold, uppercase, 0.2em", "12 px, negrito, caixa alta, 0,2em")],
+            [t("Side padding", "Respiro dos lados"), "8 px", "12 px", "16 px"],
+            [t("Marker", "Marcador"), t("6 px dot or 12 px icon", "ponto de 6 px ou ícone de 12 px"), t("8 px dot or 14 px icon", "ponto de 8 px ou ícone de 14 px"), t("8 px dot or 14 px icon", "ponto de 8 px ou ícone de 14 px")],
+            [t("Where", "Onde"), t("Compact headers, like a window's on the phone", "Cabeçalhos compactos, como o de uma janela no celular"), t("Phones; over the photo of a card", "Celular; sobre a foto de um card"), t("From 640 px", "A partir de 640 px")],
           ]}
         />
+        <Apoio>{t(
+          "Automatic sizes follow the screen: \"auto\" (the default) is M on phones and G from 640 px; \"auto-p\" is P on phones and M from 640 px, for the header of a window.",
+          "Os tamanhos automáticos acompanham a tela: \"auto\" (o padrão) é M no celular e G a partir de 640 px; \"auto-p\" é P no celular e M a partir de 640 px, para o cabeçalho de uma janela.",
+        )}</Apoio>
 
         <Subtitulo>{t("States", "Estados")}</Subtitulo>
         <DataTable
@@ -302,7 +315,7 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
           rows={[
             [<Mono>marcador</Mono>, t("\"ponto\" (default) or a Lucide icon (marcador={<MapPin />}), in the brand colour. One marker only.", "\"ponto\" (padrão) ou um ícone Lucide (marcador={<MapPin />}), na cor da marca. Um marcador só.")],
             [<Mono>variante</Mono>, t("\"clara\" (default) or \"contorno\" for dark backgrounds.", "\"clara\" (padrão) ou \"contorno\" para fundo escuro.")],
-            [<Mono>tamanho</Mono>, t("\"auto\" (default: 28 px on phones, 32 px from 640 px) or \"pequena\" (always 28 px, over photos).", "\"auto\" (padrão: 28 px no celular, 32 px a partir de 640 px) ou \"pequena\" (sempre 28 px, sobre fotos).")],
+            [<Mono>tamanho</Mono>, t("\"auto\" (default: M on phones, G from 640 px), \"auto-p\" (P on phones, M from 640 px), or fixed \"p\" (24 px), \"m\" (28 px, over photos) and \"g\" (32 px). \"pequena\" still works and is the same as \"m\".", "\"auto\" (padrão: M no celular, G a partir de 640 px), \"auto-p\" (P no celular, M a partir de 640 px), ou os fixos \"p\" (24 px), \"m\" (28 px, sobre fotos) e \"g\" (32 px). \"pequena\" continua valendo e é o mesmo que \"m\".")],
             [<Mono>Selo</Mono>, t("Obsolete: it still works and draws this tag, so nothing breaks. Use EtiquetaComMarcador in new work.", "Obsoleto: continua funcionando e desenha esta etiqueta, para nada quebrar. Em trabalho novo, use a EtiquetaComMarcador.")],
           ]}
         />
@@ -315,13 +328,14 @@ export function SecaoEtiquetas({ exemplos: ex }: { exemplos: ExemplosDeEtiquetas
           )}</Apoio>
           <CodeBlock>{`<span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">${ex.abertura.texto}</span></span>
 <!-- ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg> -->
-<!-- sobre foto: class="ds-etiqueta-marcador ds-etiqueta-marcador--pequena" · fundo escuro: ds-etiqueta-marcador--contorno -->`}</CodeBlock>
+<!-- tamanhos: ds-etiqueta-marcador--p · --m (sobre foto) · --g · --auto-p · fundo escuro: ds-etiqueta-marcador--contorno -->`}</CodeBlock>
           <DataTable
             head={[t("Class", "Classe"), t("What it does", "O que faz")]}
             rows={[
               [<Mono>.ds-etiqueta-marcador</Mono>, t("The tag (automatic size).", "A etiqueta (tamanho automático).")],
               [<Mono>__ponto · __icone</Mono>, t("The marker: the dot or the icon's svg (aria-hidden).", "O marcador: o ponto ou o svg do ícone (aria-hidden).")],
-              [<Mono>--pequena · --contorno</Mono>, t("Always 28 px (over photos) · outline for dark backgrounds.", "Sempre 28 px (sobre fotos) · contorno para fundo escuro.")],
+              [<Mono>--p · --m · --g · --auto-p</Mono>, t("Fixed sizes 24, 28 (over photos; --pequena is the old name) and 32 px · P on phones and M from 640 px.", "Tamanhos fixos de 24, 28 (sobre fotos; --pequena é o nome antigo) e 32 px · P no celular e M a partir de 640 px.")],
+              [<Mono>--contorno</Mono>, t("Outline for dark backgrounds.", "Contorno para fundo escuro.")],
               [<Mono>.ds-etiqueta__texto</Mono>, t("The text, with the ellipsis as a last resort.", "O texto, com as reticências como último recurso.")],
             ]}
           />

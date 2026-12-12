@@ -78,7 +78,7 @@ function Campo({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Label htmlFor={id} className={cn("inline text-body-sm font-semibold leading-snug", erro && "text-error-text")}>
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
           {opcional && <span className="font-normal text-muted-foreground"> (opcional)</span>}
         </Label>
         {acaoDoRotulo && <span className="text-body-sm">{acaoDoRotulo}</span>}

@@ -176,7 +176,19 @@ function Grupo({ titulo, descricao, children }: { titulo: string; descricao?: st
 const Chip = ChipFiltravel;
 
 /* ── Demonstração ── */
-export function CadastroEmEtapasDemo() {
+type CadastroEmEtapasDemoProps = {
+  /**
+   * Dentro de uma janela (Sobreposicao em tela cheia): sem a linha de instruções e sem a borda da moldura; a etapa
+   * ocupa o corpo da janela e a barra de botões fica no pé dela.
+   */
+  dentroDeJanela?: boolean;
+  /** Avisa quando há algo preenchido e o cadastro ainda não terminou, para a janela perguntar antes de fechar. */
+  onPendenteChange?: (pendente: boolean) => void;
+  /** Avisa enquanto uma etapa está sendo salva, para a janela não fechar no meio. */
+  onSalvandoChange?: (salvando: boolean) => void;
+};
+
+export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange, onSalvandoChange }: CadastroEmEtapasDemoProps = {}) {
   const base = useId();
   const id = (c: Campo) => `${base}-${c}`;
   const [etapa, setEtapa] = useState(0);
@@ -199,6 +211,10 @@ export function CadastroEmEtapasDemo() {
   const rolarParaOTopo = () => {
     const el = raiz.current;
     if (!el) return;
+    if (dentroDeJanela) {
+      el.closest<HTMLElement>('[data-slot="sobreposicao-corpo"]')?.scrollTo({ top: 0 });
+      return;
+    }
     const topo = el.getBoundingClientRect().top;
     if (topo < 0 || topo > window.innerHeight * 0.6) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -286,6 +302,10 @@ export function CadastroEmEtapasDemo() {
     irPara(0);
   };
 
+  const pendente = !concluido && (Object.keys(VAZIO) as Campo[]).some((c) => d[c] !== VAZIO[c]);
+  useEffect(() => { onPendenteChange?.(pendente); }, [pendente, onPendenteChange]);
+  useEffect(() => { onSalvandoChange?.(salvando); }, [salvando, onSalvandoChange]);
+
   const resumo: ErroDoResumo[] = ORDEM[etapa].filter((c) => erros[c]).map((c) => ({ id: id(c), rotulo: ROTULOS[c] ?? c, mensagem: erros[c]! }));
   const plano = plans.find((p) => p.id === d.plano);
   const nomeDoPlano = plano?.name.pt;
@@ -304,8 +324,8 @@ export function CadastroEmEtapasDemo() {
   );
 
   return (
-    <div ref={raiz} className="min-w-0 scroll-mt-32 space-y-3" data-demo-cadastro>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <div ref={raiz} className={dentroDeJanela ? "flex min-w-0 flex-1 flex-col" : "min-w-0 scroll-mt-32 space-y-3"} data-demo-cadastro>
+      {!dentroDeJanela && <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="min-w-0 flex-1 text-body-sm text-muted-foreground">
           Experimente: Continuar com campos vazios mostra os erros; o Stepper reabre as etapas concluídas; na Revisão, Editar volta à etapa.
         </p>
@@ -313,10 +333,10 @@ export function CadastroEmEtapasDemo() {
           <Button type="button" variant="outline" size="sm" onClick={preencher}><Wand2 aria-hidden /> Preencher com exemplo</Button>
           <Button type="button" variant="ghost" size="sm" onClick={recomecar}><RotateCcw aria-hidden /> Recomeçar</Button>
         </div>
-      </div>
+      </div>}
 
-      <MolduraDoCadastro etapas={ETAPAS} atual={concluido ? ETAPAS.length : etapa} concluidas={concluido ? [0, 1, 2, 3, 4] : concluidas} onIrPara={concluido ? undefined : irPara}>
-        <div key={concluido ? "fim" : etapa} className={entrada}>
+      <MolduraDoCadastro dentroDeJanela={dentroDeJanela} etapas={ETAPAS} atual={concluido ? ETAPAS.length : etapa} concluidas={concluido ? [0, 1, 2, 3, 4] : concluidas} onIrPara={concluido ? undefined : irPara}>
+        <div key={concluido ? "fim" : etapa} className={cn(entrada, dentroDeJanela && "flex flex-1 flex-col")}>
           {concluido ? (
             <Sucesso tituloRef={titulo} email={d.email} onRecomecar={recomecar} />
           ) : (
@@ -655,7 +675,7 @@ function Sucesso({ tituloRef, email, onRecomecar }: { tituloRef: React.Ref<HTMLH
     { icone: <Shirt />, titulo: "Publique suas primeiras peças", texto: "Elas passam a aparecer nas buscas da região." },
   ];
   return (
-    <div data-sucesso>
+    <div data-sucesso className="in-data-[janela]:flex in-data-[janela]:flex-1 in-data-[janela]:flex-col">
       <EtapaDoCadastro
         titulo="Pronto! Sua loja está cadastrada."
         explicacao="Agora faltam poucos passos para ela ser descoberta."

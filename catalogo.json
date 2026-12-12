@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 177,
-    "componentesExportados": 557,
-    "templatesEPadroesSoEmDemonstracao": 124,
+    "arquivosDeComponentes": 178,
+    "componentesExportados": 568,
+    "templatesEPadroesSoEmDemonstracao": 127,
     "secoesComMarcacaoAMao": 54,
     "tokens": 200,
-    "paginas": 41,
+    "paginas": 42,
     "ancoras": 343,
-    "propostas": 89
+    "propostas": 90
   },
   "componentes": [
     {
@@ -389,6 +389,20 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
           "linha": 1238,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Alert",
+            "AlertTitle",
+            "AlertDescription"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -980,7 +994,7 @@
           "ancora": "badge-contador",
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 733,
+          "linha": 747,
           "uso": "direto",
           "exports": [
             "Badge"
@@ -1016,7 +1030,7 @@
           "ancora": "etiqueta-de-tema",
           "titulo": "Etiqueta de tema",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 518,
+          "linha": 532,
           "uso": "direto",
           "exports": [
             "Badge"
@@ -1028,7 +1042,7 @@
           "ancora": "etiqueta-de-estado",
           "titulo": "Etiqueta de estado",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 612,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "Badge"
@@ -2015,7 +2029,7 @@
           "ancora": "pilula-de-destaque-tipo",
           "titulo": "Pílula de destaque",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 428,
+          "linha": 442,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2243,7 +2257,7 @@
           "ancora": "whats-new",
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 123,
+          "linha": 124,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2687,7 +2701,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2809,6 +2823,18 @@
           "arquivo": "src/app/components/showcase/PrinciplesShowcase.tsx",
           "linha": 91,
           "uso": "na página, fora das seções",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Button"
           ]
@@ -3066,7 +3092,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 57,
+          "linha": 58,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3074,7 +3100,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 60,
+          "linha": 61,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3082,7 +3108,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 79,
+          "linha": 80,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3090,7 +3116,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 102,
+          "linha": 103,
           "descricao": "",
           "props": [
             "variante",
@@ -3107,7 +3133,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 176,
+          "linha": 177,
           "descricao": "",
           "props": [
             "aberta",
@@ -3121,7 +3147,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 229,
+          "linha": 236,
           "descricao": "",
           "props": [
             "etapas",
@@ -3135,6 +3161,34 @@
             "variante",
             "tituloDaLista",
             "aviso",
+            "dentroDeJanela",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "ProgressoDoCadastro",
+          "tipo": "componente",
+          "linha": 305,
+          "descricao": "Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, \"Etapa X de N\" (embaixo do nome no celular e à direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser …",
+          "props": [
+            "etapas",
+            "atual",
+            "concluidas",
+            "comAtencao",
+            "aguardando",
+            "rotulo",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "AvisoDeObrigatorios",
+          "tipo": "componente",
+          "linha": 387,
+          "descricao": "O aviso de campos obrigatórios sozinho, para usar fora da etapa (por exemplo, no cabeçalho de uma janela, dentro de SobreposicaoRecolhivel). Sem texto, mostra o padrão.",
+          "props": [
             "children",
             "className"
           ],
@@ -3143,7 +3197,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 341,
+          "linha": 391,
           "descricao": "",
           "props": [
             "titulo",
@@ -3163,7 +3217,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 394,
+          "linha": 444,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3181,7 +3235,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 474,
+          "linha": 524,
           "descricao": "",
           "props": [
             "icone",
@@ -3198,7 +3252,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 499,
+          "linha": 549,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3210,7 +3264,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 522,
+          "linha": 572,
           "descricao": "",
           "props": [
             "valor",
@@ -3227,7 +3281,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 546,
+          "linha": 596,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3273,6 +3327,8 @@
         "FormularioApresentarLojaProps",
         "GavetaApresentarLojaProps",
         "LateralDaEtapaProps",
+        "MolduraDoCadastroProps",
+        "ProgressoDoCadastroProps",
         "TextosApresentar"
       ],
       "variantes": {},
@@ -3408,6 +3464,29 @@
             "MolduraDoCadastro",
             "EtapaDoCadastro",
             "BarraDaEtapa"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "CampoDoCadastro",
+            "MolduraDoCadastro",
+            "ProgressoDoCadastro",
+            "AvisoDeObrigatorios",
+            "EtapaDoCadastro",
+            "BarraDaEtapa",
+            "LateralDaEtapa",
+            "ListaDeRevisao",
+            "BlocoDeRevisao",
+            "LinhaDeDado",
+            "GradeDeCampos",
+            "MensagemDeErro"
           ]
         }
       ]
@@ -3872,7 +3951,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo",
@@ -3919,6 +3998,19 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "GradeDeCampos"
           ]
         }
       ]
@@ -5010,6 +5102,19 @@
             "Card",
             "CardContent"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "Card",
+            "CardContent"
+          ]
         }
       ]
     },
@@ -5174,6 +5279,18 @@
           "arquivo": "src/app/components/showcase/ProdutoShowcase.tsx",
           "linha": 230,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "CardDePreco"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CardDePreco"
           ]
@@ -5764,6 +5881,19 @@
             "GrupoDeCartoesDeEscolha",
             "CartaoDeEscolha"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "GrupoDeCartoesDeEscolha",
+            "CartaoDeEscolha"
+          ]
         }
       ]
     },
@@ -6053,6 +6183,18 @@
           "exports": [
             "Checkbox"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Checkbox"
+          ]
         }
       ]
     },
@@ -6114,7 +6256,7 @@
           "ancora": "etiqueta-de-estado",
           "titulo": "Etiqueta de estado",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 612,
+          "linha": 626,
           "uso": "direto",
           "exports": [
             "ChipDeEstado"
@@ -6174,7 +6316,7 @@
           "ancora": "whats-new",
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 123,
+          "linha": 124,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6247,6 +6389,18 @@
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
           "linha": 1238,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "ChipDeEstado"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6401,6 +6555,18 @@
           "exports": [
             "ChipFiltravel",
             "GrupoDeChips"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "ChipFiltravel"
           ]
         }
       ]
@@ -8388,6 +8554,19 @@
           "exports": [
             "EstadoFinal"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EstadoVazio",
+            "EstadoFinal"
+          ]
         }
       ]
     },
@@ -8400,7 +8579,7 @@
         {
           "nome": "EtiquetaComMarcador",
           "tipo": "componente",
-          "linha": 48,
+          "linha": 61,
           "descricao": "",
           "props": [
             "marcador",
@@ -8414,7 +8593,7 @@
         {
           "nome": "EtiquetaDeSecao",
           "tipo": "componente",
-          "linha": 78,
+          "linha": 91,
           "descricao": "A etiqueta acima do título de uma seção: uma por seção, sem ponto, sem ícone e sem clique.",
           "props": [
             "className",
@@ -8425,7 +8604,7 @@
         {
           "nome": "EtiquetaDeTema",
           "tipo": "componente",
-          "linha": 92,
+          "linha": 105,
           "descricao": "Um tema (área, segmento, assunto). É um item de lista (<li>): use dentro do GrupoDeEtiquetasDeTema. Para um tema sozinho no meio de um texto, use a classe .ds-etiqueta-tema num <span>.",
           "props": [
             "className"
@@ -8435,7 +8614,7 @@
         {
           "nome": "GrupoDeEtiquetasDeTema",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 112,
           "descricao": "A lista dos temas de um item (<ul>), quebrando de linha com 8 px entre eles. Dê um aria-label (\"Temas\", \"Áreas\").",
           "props": [
             "className"
@@ -8445,7 +8624,7 @@
         {
           "nome": "htmlDaEtiquetaComMarcador",
           "tipo": "utilitário",
-          "linha": 111,
+          "linha": 124,
           "descricao": "A mesma etiqueta com marcador em HTML puro (páginas sem React). `svgDoIcone` é o <svg> de um ícone Lucide, copiado da biblioteca de ícones do DS, sem width/height; sem ele, vai o ponto.",
           "props": [],
           "reexportaDe": null
@@ -8453,7 +8632,7 @@
         {
           "nome": "htmlDaEtiquetaDeSecao",
           "tipo": "utilitário",
-          "linha": 118,
+          "linha": 131,
           "descricao": "A etiqueta de seção em HTML puro.",
           "props": [],
           "reexportaDe": null
@@ -8461,7 +8640,7 @@
         {
           "nome": "htmlDasEtiquetasDeTema",
           "tipo": "utilitário",
-          "linha": 123,
+          "linha": 136,
           "descricao": "Os temas de um item em HTML puro (lista).",
           "props": [],
           "reexportaDe": null
@@ -8471,7 +8650,8 @@
         "EtiquetaComMarcadorProps",
         "EtiquetaDeSecaoProps",
         "EtiquetaDeTemaProps",
-        "GrupoDeEtiquetasDeTemaProps"
+        "GrupoDeEtiquetasDeTemaProps",
+        "TamanhoDaEtiqueta"
       ],
       "variantes": {},
       "ondeVer": [
@@ -8493,7 +8673,7 @@
           "ancora": "etiqueta-de-secao",
           "titulo": "Etiqueta de seção",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 340,
+          "linha": 354,
           "uso": "direto",
           "exports": [
             "EtiquetaDeSecao"
@@ -8505,7 +8685,7 @@
           "ancora": "etiqueta-de-tema",
           "titulo": "Etiqueta de tema",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 518,
+          "linha": 532,
           "uso": "direto",
           "exports": [
             "EtiquetaDeTema",
@@ -8533,7 +8713,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -8545,7 +8725,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 58,
+          "linha": 59,
           "uso": "na página, fora das seções",
           "exports": [
             "EtiquetaComMarcador"
@@ -8653,7 +8833,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 137,
+          "linha": 139,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador"
@@ -8684,6 +8864,18 @@
             "EtiquetaDeSecao",
             "EtiquetaDeTema",
             "GrupoDeEtiquetasDeTema"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "EtiquetaComMarcador"
           ]
         }
       ]
@@ -10412,7 +10604,7 @@
           "ancora": "etiqueta-de-secao",
           "titulo": "Etiqueta de seção",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 340,
+          "linha": 354,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -10425,7 +10617,7 @@
           "ancora": "pilula-de-destaque-tipo",
           "titulo": "Pílula de destaque",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 428,
+          "linha": 442,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -10438,7 +10630,7 @@
           "ancora": "etiqueta-de-tema",
           "titulo": "Etiqueta de tema",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 518,
+          "linha": 532,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -10451,7 +10643,7 @@
           "ancora": "etiqueta-de-estado",
           "titulo": "Etiqueta de estado",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 612,
+          "linha": 626,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -10464,7 +10656,7 @@
           "ancora": "badge-contador",
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 733,
+          "linha": 747,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10717,7 +10909,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246,
+          "linha": 247,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10729,7 +10921,7 @@
           "ancora": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 248,
+          "linha": 249,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11199,6 +11391,18 @@
           "arquivo": "src/app/components/showcase/VoiceShowcase.tsx",
           "linha": 97,
           "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, fora das seções",
           "exports": [
             "GradeDeCards"
           ]
@@ -13067,7 +13271,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 58,
+          "linha": 59,
           "uso": "na página, fora das seções",
           "exports": [
             "withHighlight"
@@ -13175,7 +13379,19 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 137,
+          "linha": 139,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Heading"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Heading"
@@ -13720,7 +13936,7 @@
           "ancora": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 157,
+          "linha": 159,
           "uso": "direto",
           "exports": [
             "Input"
@@ -13862,13 +14078,13 @@
     {
       "arquivo": "src/app/components/ui/label.tsx",
       "nome": "label",
-      "quandoUsar": "Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.",
+      "quandoUsar": "Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta direita num rótulo longo. O asterisco fica preso à última palavra (espaço que não quebra), nunca sozinho na linha de baixo. É só visual (aria-hidden); o campo leva required ou aria-required.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Label",
           "tipo": "componente",
-          "linha": 13,
+          "linha": 14,
           "descricao": "",
           "props": [
             "className",
@@ -13937,6 +14153,18 @@
           "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
           "linha": 159,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "Label"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Label"
           ]
@@ -17138,6 +17366,21 @@
           "exports": [
             "IconeComBase"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "IconeComBase",
+            "CardIndicador",
+            "ItemDeAcao",
+            "DivisorSuave"
+          ]
         }
       ]
     },
@@ -17662,7 +17905,7 @@
           "ancora": "badge-contador",
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 733,
+          "linha": 747,
           "uso": "direto",
           "exports": [
             "BotaoDeNotificacoes"
@@ -18000,6 +18243,18 @@
           "exports": [
             "PasswordConfirm"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "PasswordConfirm"
+          ]
         }
       ]
     },
@@ -18053,7 +18308,7 @@
           "ancora": "pilula-de-destaque-tipo",
           "titulo": "Pílula de destaque",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 428,
+          "linha": 442,
           "uso": "direto",
           "exports": [
             "PilulaDeDestaque",
@@ -18249,7 +18504,20 @@
       ],
       "tipos": [],
       "variantes": {},
-      "ondeVer": []
+      "ondeVer": [
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Progress"
+          ]
+        }
+      ]
     },
     {
       "arquivo": "src/app/components/ui/progresso-de-leitura.tsx",
@@ -18637,6 +18905,18 @@
           "exports": [
             "RadioGroup",
             "OpcaoDeRadio"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "RadioGroup"
           ]
         }
       ]
@@ -19821,21 +20101,21 @@
     {
       "arquivo": "src/app/components/ui/side-panel.tsx",
       "nome": "side-panel",
-      "quandoUsar": "SidePanel (painel lateral / gaveta): Padrão de um formulário de contato, generalizado: - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop; - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet; - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);",
+      "quandoUsar": "SidePanel (painel lateral / gaveta): o modelo \"lateral\" da Sobreposição (ui/sobreposicao.tsx), com nomes próprios.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "SidePanel",
           "tipo": "componente",
-          "linha": 25,
-          "descricao": "",
+          "linha": 26,
+          "descricao": "Raiz. Aceita também confirmarAoFechar e bloquearFechamento (da Sobreposição).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "SidePanelTrigger",
           "tipo": "componente",
-          "linha": 29,
+          "linha": 30,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -19843,19 +20123,17 @@
         {
           "nome": "SidePanelClose",
           "tipo": "componente",
-          "linha": 33,
-          "descricao": "",
+          "linha": 35,
+          "descricao": "Fecha o painel (respeita a confirmação e o bloqueio da raiz).",
           "props": [],
           "reexportaDe": null
         },
         {
           "nome": "SidePanelContent",
           "tipo": "componente",
-          "linha": 52,
-          "descricao": "Contêiner do painel: overlay + caixa deslizante com as três zonas em `children`.",
+          "linha": 49,
+          "descricao": "Contêiner do painel: o modelo \"lateral\" da Sobreposição, com as zonas em `children`.",
           "props": [
-            "className",
-            "children",
             "width",
             "side",
             "closeLabel"
@@ -19865,12 +20143,14 @@
         {
           "nome": "SidePanelHeader",
           "tipo": "componente",
-          "linha": 92,
-          "descricao": "Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio, numa faixa que se dissolve em degradê no corpo.",
+          "linha": 67,
+          "descricao": "Cabeçalho fixo: etiqueta (P no celular, M a partir de 640 px), título (20 px no celular, 32 px a partir de 640 px), texto de apoio e um conteúdo extra opcional em `children` (por exemplo, o progresso de um cadastro).",
           "props": [
             "eyebrow",
             "title",
             "description",
+            "compactOnScroll",
+            "children",
             "className"
           ],
           "reexportaDe": null
@@ -19878,17 +20158,15 @@
         {
           "nome": "SidePanelBody",
           "tipo": "componente",
-          "linha": 126,
+          "linha": 90,
           "descricao": "Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê.",
-          "props": [
-            "className"
-          ],
+          "props": [],
           "reexportaDe": null
         },
         {
           "nome": "SidePanelActions",
           "tipo": "componente",
-          "linha": 134,
+          "linha": 98,
           "descricao": "Barra de ação fixa na base (botão principal), sem linha em cima: a faixa espelha o cabeçalho, do transparente à cor cheia, e o conteúdo rola por baixo do degradê. Só o botão recebe o clique; o degradê deixa passar rolagem e toque.",
           "props": [
             "className"
@@ -19898,11 +20176,9 @@
         {
           "nome": "SidePanelFooter",
           "tipo": "componente",
-          "linha": 142,
+          "linha": 106,
           "descricao": "Nota discreta abaixo da barra de ação: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa da barra (sem linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).",
-          "props": [
-            "className"
-          ],
+          "props": [],
           "reexportaDe": null
         }
       ],
@@ -19933,7 +20209,7 @@
           "ancora": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 221,
+          "linha": 222,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SidePanel",
@@ -20284,6 +20560,18 @@
           "exports": [
             "Skeleton"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Skeleton"
+          ]
         }
       ]
     },
@@ -20321,6 +20609,161 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "Slider"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/sobreposicao.tsx",
+      "nome": "sobreposicao",
+      "quandoUsar": "Sobreposição: os quatro modelos de janela que abrem sobre a página sem tirar a pessoa de onde ela está.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "useSobreposicaoCompacta",
+          "tipo": "utilitário",
+          "linha": 68,
+          "descricao": "Diz se o cabeçalho da sobreposição está encolhido (para peças próprias que queiram reagir a isso).",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "Sobreposicao",
+          "tipo": "componente",
+          "linha": 81,
+          "descricao": "Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).",
+          "props": [
+            "open",
+            "defaultOpen",
+            "onOpenChange",
+            "confirmarAoFechar",
+            "textosDaConfirmacao",
+            "bloquearFechamento",
+            "children"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoGatilho",
+          "tipo": "componente",
+          "linha": 137,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoFechar",
+          "tipo": "componente",
+          "linha": 142,
+          "descricao": "Botão ou link que fecha (respeita a confirmação e o bloqueio).",
+          "props": [
+            "onClick",
+            "asChild"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoConteudo",
+          "tipo": "componente",
+          "linha": 215,
+          "descricao": "A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.",
+          "props": [
+            "modelo",
+            "modeloNoCelular",
+            "alturaFixa",
+            "lado",
+            "larguraDoLateral",
+            "rotuloFechar",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoCabecalho",
+          "tipo": "componente",
+          "linha": 338,
+          "descricao": "Cabeçalho fixo, numa faixa clara que se dissolve em degradê sobre o corpo (o conteúdo rola por baixo do degradê). Título 20 px no celular e 32 px a partir de 640 px; etiqueta P no celular e M a partir de 640 px.",
+          "props": [
+            "etiqueta",
+            "titulo",
+            "descricao",
+            "compactarAoRolar",
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoRecolhivel",
+          "tipo": "componente",
+          "linha": 395,
+          "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
+          "props": [
+            "children",
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoCorpo",
+          "tipo": "componente",
+          "linha": 404,
+          "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando). Com pouco conteúdo para rolar, o cabeçalho não encolhe.",
+          "props": [
+            "className",
+            "onScroll"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoAcoes",
+          "tipo": "componente",
+          "linha": 432,
+          "descricao": "Ações fixas na base: a principal à direita, a secundária antes dela; o conteúdo rola por baixo do degradê.",
+          "props": [
+            "className"
+          ],
+          "reexportaDe": null
+        },
+        {
+          "nome": "SobreposicaoRodape",
+          "tipo": "componente",
+          "linha": 437,
+          "descricao": "Nota discreta embaixo das ações (cadeado + \"Ambiente seguro.\"), centralizada.",
+          "props": [
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "ModeloDeSobreposicao",
+        "SobreposicaoCabecalhoProps",
+        "SobreposicaoConteudoProps",
+        "SobreposicaoProps",
+        "TextosDaConfirmacao"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, fora das seções",
+          "exports": [
+            "Sobreposicao",
+            "SobreposicaoGatilho",
+            "SobreposicaoFechar",
+            "SobreposicaoConteudo",
+            "SobreposicaoCabecalho",
+            "SobreposicaoRecolhivel",
+            "SobreposicaoCorpo",
+            "SobreposicaoAcoes",
+            "SobreposicaoRodape"
           ]
         }
       ]
@@ -20710,6 +21153,18 @@
           "exports": [
             "Switch"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "Switch"
+          ]
         }
       ]
     },
@@ -20862,6 +21317,18 @@
           "arquivo": "src/app/components/showcase/HeroShowcase.tsx",
           "linha": 107,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "TabelaAdaptavel"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "TabelaAdaptavel"
           ]
@@ -21320,7 +21787,7 @@
           "ancora": "whats-new",
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 123,
+          "linha": 124,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Timeline"
@@ -22356,7 +22823,7 @@
           "ancora": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 287,
+          "linha": 288,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22661,6 +23128,18 @@
             "UploadDropzone",
             "UploadList"
           ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "ImageUpload"
+          ]
         }
       ]
     },
@@ -22917,6 +23396,18 @@
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
           "linha": 720,
           "uso": "dentro de outro exemplo",
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "pagina": "sobreposicoes",
+          "paginaRotulo": "Janelas e folhas",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+          "linha": 517,
+          "uso": "na página, dentro de outro exemplo",
           "exports": [
             "cn"
           ]
@@ -24402,8 +24893,8 @@
       "nome": "CadastroEmEtapasDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
-      "linha": 179,
-      "descricao": "Demonstração",
+      "linha": 191,
+      "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
       "onde": [
@@ -24449,7 +24940,7 @@
       "nome": "CombinacoesDoCadastro",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
-      "linha": 752,
+      "linha": 772,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -25343,7 +25834,7 @@
           "ancora": "etiqueta-de-secao",
           "titulo": "Etiqueta de seção",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 340
+          "linha": 354
         },
         {
           "pagina": "badges",
@@ -25351,7 +25842,7 @@
           "ancora": "pilula-de-destaque-tipo",
           "titulo": "Pílula de destaque",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 428
+          "linha": 442
         },
         {
           "pagina": "badges",
@@ -25359,7 +25850,7 @@
           "ancora": "etiqueta-de-tema",
           "titulo": "Etiqueta de tema",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 518
+          "linha": 532
         },
         {
           "pagina": "badges",
@@ -25367,7 +25858,7 @@
           "ancora": "etiqueta-de-estado",
           "titulo": "Etiqueta de estado",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 612
+          "linha": 626
         }
       ],
       "usaComponentes": [
@@ -26383,6 +26874,64 @@
       "elementosFeitosAMao": 3
     },
     {
+      "nome": "DemoDeEstados",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+      "linha": 400,
+      "descricao": "",
+      "pagina": "sobreposicoes",
+      "paginaRotulo": "Janelas e folhas",
+      "onde": [],
+      "usaComponentes": [
+        "Alert",
+        "AlertDescription",
+        "AlertTitle",
+        "Button",
+        "Campo",
+        "ChipFiltravel",
+        "EstadoFinal",
+        "EstadoVazio",
+        "Progress",
+        "Skeleton",
+        "Sobreposicao",
+        "SobreposicaoAcoes",
+        "SobreposicaoCabecalho",
+        "SobreposicaoConteudo",
+        "SobreposicaoCorpo",
+        "SobreposicaoGatilho"
+      ],
+      "elementosFeitosAMao": 1
+    },
+    {
+      "nome": "EsbocoDaAnatomia",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+      "linha": 468,
+      "descricao": "Anatomia: a caixa desenhada com as mesmas classes, parada na página",
+      "pagina": "sobreposicoes",
+      "paginaRotulo": "Janelas e folhas",
+      "onde": [],
+      "usaComponentes": [
+        "Button",
+        "EtiquetaComMarcador",
+        "Progress",
+        "Skeleton"
+      ],
+      "elementosFeitosAMao": 4
+    },
+    {
+      "nome": "Miniatura",
+      "tipo": "padrão de componente",
+      "arquivo": "src/app/components/showcase/SobreposicoesShowcase.tsx",
+      "linha": 497,
+      "descricao": "Miniatura de cada modelo, para o comparativo",
+      "pagina": "sobreposicoes",
+      "paginaRotulo": "Janelas e folhas",
+      "onde": [],
+      "usaComponentes": [],
+      "elementosFeitosAMao": 8
+    },
+    {
       "nome": "StorePanelDemo",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
@@ -26405,7 +26954,7 @@
           "ancora": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 221
+          "linha": 222
         }
       ],
       "usaComponentes": [
@@ -26434,7 +26983,7 @@
           "ancora": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246
+          "linha": 247
         }
       ],
       "usaComponentes": [
@@ -27011,7 +27560,7 @@
       "ancora": "catalogo-lista",
       "titulo": "Todos os componentes",
       "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-      "linha": 157,
+      "linha": 159,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Input"
@@ -29136,7 +29685,7 @@
         "ancora": "sidepanel-usage",
         "titulo": "Uso",
         "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-        "linha": 270
+        "linha": 271
       },
       {
         "pagina": "timeline",
@@ -29695,6 +30244,12 @@
       "titulo": "Sem viúvas (12/12/2026)",
       "status": "sem status",
       "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-12-sobreposicao.md",
+      "titulo": "Sobreposição (Janelas e folhas)",
+      "status": "em revisão",
+      "componente": "Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx"
     }
   ],
   "paginas": [
@@ -29707,19 +30262,19 @@
           "id": "home-publicos",
           "titulo": null,
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 106
+          "linha": 107
         },
         {
           "id": "whats-new",
           "titulo": "Novidades",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 123
+          "linha": 124
         },
         {
           "id": "home-explore",
           "titulo": "Tudo no sistema",
           "arquivo": "src/app/components/showcase/HomeShowcase.tsx",
-          "linha": 134
+          "linha": 135
         }
       ]
     },
@@ -30470,7 +31025,7 @@
           "id": "catalogo-lista",
           "titulo": "Todos os componentes",
           "arquivo": "src/app/components/showcase/CatalogoShowcase.tsx",
-          "linha": 157
+          "linha": 159
         }
       ]
     },
@@ -31214,31 +31769,31 @@
           "id": "etiqueta-de-secao",
           "titulo": "Etiqueta de seção",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 340
+          "linha": 354
         },
         {
           "id": "pilula-de-destaque-tipo",
           "titulo": "Pílula de destaque",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 428
+          "linha": 442
         },
         {
           "id": "etiqueta-de-tema",
           "titulo": "Etiqueta de tema",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 518
+          "linha": 532
         },
         {
           "id": "etiqueta-de-estado",
           "titulo": "Etiqueta de estado",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 612
+          "linha": 626
         },
         {
           "id": "badge-contador",
           "titulo": "Contadores (Badge)",
           "arquivo": "src/app/components/showcase/shared/EtiquetasDocs.tsx",
-          "linha": 733
+          "linha": 747
         }
       ]
     },
@@ -31522,6 +32077,12 @@
       ]
     },
     {
+      "id": "sobreposicoes",
+      "rotulo": "Janelas e folhas",
+      "grupo": "Componentes",
+      "ancoras": []
+    },
+    {
       "id": "sidepanel",
       "rotulo": "Painel lateral",
       "grupo": "Componentes",
@@ -31542,37 +32103,37 @@
           "id": "sidepanel-store",
           "titulo": "Formulário em painel",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 221
+          "linha": 222
         },
         {
           "id": "sidepanel-faixas",
           "titulo": "Faixas do cabeçalho e da ação",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 246
+          "linha": 247
         },
         {
           "id": "sidepanel-qual-usar",
           "titulo": "Qual painel usar",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 248
+          "linha": 249
         },
         {
           "id": "sidepanel-a11y",
           "titulo": "Checklist de acessibilidade",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 250
+          "linha": 251
         },
         {
           "id": "sidepanel-usage",
           "titulo": "Uso",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 270
+          "linha": 271
         },
         {
           "id": "sidepanel-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
-          "linha": 287
+          "linha": 288
         }
       ]
     },

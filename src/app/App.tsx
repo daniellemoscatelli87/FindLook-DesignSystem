@@ -8,7 +8,7 @@ import {
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home, MessageCircle, BadgeCheck,
   PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
-  AppWindow, TextCursorInput, Tags, SquareKanban, Sparkles,
+  AppWindow, SquareStack, TextCursorInput, Tags, SquareKanban, Sparkles,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -35,6 +35,7 @@ import { UsabilityShowcase } from "./components/showcase/UsabilityShowcase";
 import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowcase";
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
+import { SobreposicoesShowcase } from "./components/showcase/SobreposicoesShowcase";
 import { HeaderGlobalShowcase } from "./components/showcase/HeaderGlobalShowcase";
 import { MenuLateralShowcase } from "./components/showcase/MenuLateralShowcase";
 import { CabecalhoInternoShowcase } from "./components/showcase/CabecalhoInternoShowcase";
@@ -202,6 +203,7 @@ const ptLabels: Record<string, string> = {
   "Dialogs": "Diálogos",
   "Accordion": "Sanfona (accordion)",
   "Labels & Patterns": "Rótulos e padrões",
+  "Dialogs and sheets": "Janelas e folhas",
   "Avatar Circles": "Círculos de avatares",
   "Movimento: Step Indicator": "Movimento: indicador de etapas",
 };
@@ -577,6 +579,11 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "hero",              label: "Hero",              sectionId: "hero" },
         ],
       },
+      { id: "sobreposicoes", label: "Janelas e folhas", icon: SquareStack,
+        items: [
+          { id: "sobreposicoes", label: "Janelas e folhas", sectionId: "sobreposicoes" },
+        ],
+      },
       { id: "sidepanel", label: "Painel lateral", icon: PanelRight,
         items: [
           { id: "sidepanel-anatomy",  label: "Anatomia",                   sectionId: "sidepanel" },
@@ -740,6 +747,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
   grid:      <GridShowcase />,
+  sobreposicoes: <SobreposicoesShowcase />,
   sidepanel: <SidePanelShowcase />,
   timeline:  <TimelineShowcase />,
   stepper:   <StepperShowcase />,
@@ -787,6 +795,7 @@ const sectionLabels: Record<string, string> = {
   "cabecalho-interno": "Cabeçalho interno",
   hero: "Hero",
   grid:      "Grid e espaçamento",
+  sobreposicoes: "Janelas e folhas",
   sidepanel: "Painel lateral",
   timeline:  "Linha do tempo",
   stepper:   "Etapas (Stepper)",
@@ -843,6 +852,7 @@ function AppShell() {
     icons:     false,
     overlays:  false,
     grid:      false,
+    sobreposicoes: false,
     sidepanel: false,
     upload:    false,
     produto:   false,
