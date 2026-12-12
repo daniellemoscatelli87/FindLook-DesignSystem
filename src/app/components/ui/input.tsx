@@ -69,7 +69,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
         data-slot="input"
         aria-describedby={[idPrefixo, idSufixo, descritos].filter(Boolean).join(" ") || undefined}
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent py-1 text-body text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+          // min-h-0: o alvo de toque de 44 px é a caixa inteira; o campo de dentro não cresce além dela (o texto
+          // ficaria abaixo do prefixo).
+          "h-full min-h-0 min-w-0 flex-1 bg-transparent py-1 text-body text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
           prefixo != null ? "pl-0" : "pl-3",
           sufixo != null ? "pr-0" : "pr-3",
         )}

@@ -1171,6 +1171,27 @@
 /* Conteúdo que começa logo abaixo do cabeçalho do site (32 px no celular, 64 px do desktop em diante) */
 .ds-abaixo-do-cabecalho { padding-top: var(--espaco-abaixo-do-cabecalho); }
 
+/* ── Espaço entre campos de formulário ──
+   Um padrão só para todo formulário, em múltiplos de 8:
+   - entre um campo e o de baixo (--campos-espaco-vertical): 24 px no celular e no tablet; 32 px do desktop (1024 px)
+     em diante;
+   - entre dois campos lado a lado (--campos-espaco-colunas): 16 px no celular; 24 px do tablet (640 px) em diante.
+   Dentro de cada campo, o rótulo fica a 8 px do campo e a dica ou o erro a 8 px abaixo dele: bem mais perto do
+   que o próximo campo, para que rótulo, campo e mensagem sejam lidos como um grupo.
+   Uso: .ds-campos (campos um embaixo do outro), .ds-grade-de-campos (grade; GradeDeCampos já usa) ou as variáveis. */
+:root {
+  --campos-espaco-vertical: var(--space-6);
+  --campos-espaco-colunas: var(--space-4);
+}
+@media (min-width: 640px) {
+  :root { --campos-espaco-colunas: var(--space-6); }
+}
+@media (min-width: 1024px) {
+  :root { --campos-espaco-vertical: var(--space-8); }
+}
+.ds-campos { display: flex; flex-direction: column; gap: var(--campos-espaco-vertical); }
+.ds-grade-de-campos { display: grid; column-gap: var(--campos-espaco-colunas); row-gap: var(--campos-espaco-vertical); }
+
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:cards-acao:inicio
    Ação nos cards e Card de publicação em CSS puro. Estas classes são a única
