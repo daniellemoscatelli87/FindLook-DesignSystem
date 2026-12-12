@@ -39,6 +39,8 @@ const classesDoCampo = cn(
         estadosDoCampo,
 );
 
+const ehTexto = (no: React.ReactNode) => typeof no === "string" || typeof no === "number";
+
 const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ className, type, prefixo, sufixo, "aria-describedby": descritos, ...props }, ref) {
   const id = React.useId();
   if (prefixo == null && sufixo == null) {
@@ -54,7 +56,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
       aria-disabled={props.disabled || undefined}
       className={cn(
         classesDoCampo,
-        "cursor-text items-stretch gap-0 p-0",
+        // items-baseline: um prefixo ou sufixo de texto se alinha pela linha de base do texto digitado (o navegador posiciona
+        // o texto de dentro do campo do jeito dele; centralizar os dois deixa o prefixo 1 px acima). Um ícone continua
+        // centralizado na altura (self-stretch).
+        "cursor-text items-baseline gap-0 p-0",
         "has-[input:focus-visible]:border-input-borda-foco has-[input:focus-visible]:bg-input-fundo-foco",
         "has-[input[aria-invalid=true]]:border-input-borda-erro has-[input[aria-invalid=true]:focus-visible]:shadow-[inset_0_0_0_1px_var(--input-borda-erro)]",
         "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input:disabled]:border-[var(--border-strong)]",
@@ -62,7 +67,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
       )}
       onPointerDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.querySelector("input")?.focus(); } }}
     >
-      {prefixo != null && <span id={idPrefixo} className={cn(afixo, "pl-3 pr-1")}>{prefixo}</span>}
+      {prefixo != null && <span id={idPrefixo} className={cn(afixo, !ehTexto(prefixo) && "self-stretch", "pl-3 pr-1")}>{prefixo}</span>}
       <input
         ref={ref}
         type={type}
@@ -77,7 +82,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
         )}
         {...props}
       />
-      {sufixo != null && <span id={idSufixo} className={cn(afixo, "pl-1 pr-3")}>{sufixo}</span>}
+      {sufixo != null && <span id={idSufixo} className={cn(afixo, !ehTexto(sufixo) && "self-stretch", "pl-1 pr-3")}>{sufixo}</span>}
     </div>
   );
 });
