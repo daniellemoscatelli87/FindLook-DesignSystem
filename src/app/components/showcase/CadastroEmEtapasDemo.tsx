@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import {
-  ArrowRight, AtSign, Camera, Check, CheckCircle2, CreditCard, Globe, Info, ListChecks, Loader2, Lock, MailCheck, MapPin, QrCode, RotateCcw, Shirt, Store, UserRoundCog, Wand2,
+  ArrowRight, AtSign, Camera, Check, CheckCircle2, ClipboardCheck, CreditCard, Info, ListChecks, Lock, MailCheck, QrCode, RotateCcw, Layers, Shirt, Store, UserRound, UserRoundCog, Wand2,
 } from "lucide-react";
 import { cn } from "../ui/utils";
 import { Button, buttonVariants } from "../ui/button";
@@ -25,6 +25,8 @@ import {
   LinhaDeDado, type ErroDoResumo,
 } from "../ui/cadastro-lojista";
 import { ChipFiltravel } from "../ui/chip-filtravel";
+import { CampoDeTelefone } from "../ui/campo";
+import { CampoDeCep, CampoDeEmail, CampoDeSite, CamposDeUfECidade, type EnderecoDoCep } from "../ui/campos-de-formulario";
 import { navegarPara } from "./shared/VejaEm";
 
 /*
@@ -33,25 +35,23 @@ import { navegarPara } from "./shared/VejaEm";
  * são exemplos (R$ 00,00). As regras de negócio (planos, preços, CNPJ, pagamento) ficam no produto.
  */
 
-const ETAPAS = [{ titulo: "Responsável" }, { titulo: "Dados da loja" }, { titulo: "Plano" }, { titulo: "Revisão" }, { titulo: "Pagamento" }];
+/* Stepper com ícones: um ícone por etapa, da mesma família (Lucide) e do mesmo tamanho. */
+const ETAPAS = [
+  { titulo: "Responsável", icone: <UserRound /> },
+  { titulo: "Dados da loja", icone: <Store /> },
+  { titulo: "Plano", icone: <Layers /> },
+  { titulo: "Revisão", icone: <ClipboardCheck /> },
+  { titulo: "Pagamento", icone: <CreditCard /> },
+];
 
-/* ── Máscaras (comportamento do campo; o design system ainda não tem um componente de máscara) ── */
+/* ── Máscaras do cartão e do CNPJ desta demonstração (telefone, CEP, e-mail e site usam os campos do DS) ── */
 const digitos = (v: string) => v.replace(/\D/g, "");
-const mascaraCelular = (v: string) => {
-  const d = digitos(v).slice(0, 11);
-  if (!d) return "";
-  if (d.length <= 2) return `(${d}`;
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-};
 const mascaraCnpj = (v: string) =>
   digitos(v).slice(0, 14)
     .replace(/^(\d{2})(\d)/, "$1.$2")
     .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
     .replace(/\.(\d{3})(\d)/, ".$1/$2")
     .replace(/(\d{4})(\d)/, "$1-$2");
-const mascaraCep = (v: string) => digitos(v).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
 const mascaraCartao = (v: string) => digitos(v).slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
 const mascaraValidade = (v: string) => digitos(v).slice(0, 4).replace(/^(\d{2})(\d)/, "$1/$2");
 
@@ -75,9 +75,9 @@ type Tipo = "loja" | "brecho" | "ambos";
 type Periodo = "mensal" | "anual";
 type Forma = "cartao" | "pix";
 type Dados = {
-  nome: string; email: string; celular: string; senha: string; confirmacao: string;
+  nome: string; email: string; celular: string; celularWhatsapp: boolean; senha: string; confirmacao: string;
   loja: string; cnpj: string; semCnpj: boolean; tipo: Tipo; categorias: string[]; cep: string; rua: string; numero: string; complemento: string;
-  bairro: string; cidade: string; logo: string | null; instagram: string; site: string;
+  bairro: string; cidade: string; uf: string; logo: string | null; instagram: string; site: string;
   plano: string; periodo: Periodo; termos: boolean;
   forma: Forma; cartaoNumero: string; cartaoNome: string; validade: string; cvv: string;
 };
@@ -85,8 +85,8 @@ type Campo = keyof Dados;
 type Erros = Partial<Record<Campo, string>>;
 
 const VAZIO: Dados = {
-  nome: "", email: "", celular: "", senha: "", confirmacao: "",
-  loja: "", cnpj: "", semCnpj: false, tipo: "loja", categorias: [], cep: "", rua: "", numero: "", complemento: "", bairro: "", cidade: "", logo: null, instagram: "", site: "",
+  nome: "", email: "", celular: "", celularWhatsapp: true, senha: "", confirmacao: "",
+  loja: "", cnpj: "", semCnpj: false, tipo: "loja", categorias: [], cep: "", rua: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "", logo: null, instagram: "", site: "",
   plano: "", periodo: "mensal", termos: false,
   forma: "cartao", cartaoNumero: "", cartaoNome: "", validade: "", cvv: "",
 };
@@ -95,7 +95,7 @@ const EXEMPLO: Dados = {
   ...VAZIO,
   nome: "Ana Exemplo", email: "ana@aurora.exemplo.com.br", celular: "(41) 90000-0000", senha: "Exemplo@2026", confirmacao: "Exemplo@2026",
   loja: "Brechó Aurora", cnpj: "11.222.333/0001-81", tipo: "brecho", categorias: ["Feminino", "Acessórios"], cep: "80000-000", rua: "Rua Exemplo", numero: "100",
-  bairro: "Centro", cidade: "Curitiba · PR", instagram: "brechoaurora", plano: "intermediario",
+  bairro: "Centro", cidade: "Cidade Exemplo", uf: "PR", instagram: "brechoaurora", plano: "intermediario",
 };
 
 const TIPOS = [
@@ -111,14 +111,14 @@ const PRECO_EXEMPLO = "R$ 00,00";
 
 const ORDEM: Campo[][] = [
   ["nome", "email", "celular", "senha", "confirmacao"],
-  ["loja", "cnpj", "categorias", "cep", "numero"],
+  ["loja", "cnpj", "categorias", "cep", "numero", "uf", "cidade"],
   ["plano"],
   ["termos"],
   ["cartaoNumero", "cartaoNome", "validade", "cvv"],
 ];
 const ROTULOS: Partial<Record<Campo, string>> = {
-  nome: "Nome completo", email: "E-mail de acesso", celular: "Celular (WhatsApp)", senha: "Senha", confirmacao: "Confirmar senha",
-  loja: "Nome da loja", cnpj: "CNPJ", categorias: "Categorias", cep: "CEP", numero: "Número",
+  nome: "Nome completo", email: "E-mail de acesso", celular: "Celular", senha: "Senha", confirmacao: "Confirmar senha",
+  loja: "Nome da loja", cnpj: "CNPJ", categorias: "Categorias", cep: "CEP", numero: "Número", uf: "UF", cidade: "Cidade",
   plano: "Plano", termos: "Termos de uso", cartaoNumero: "Número do cartão", cartaoNome: "Nome impresso no cartão", validade: "Validade", cvv: "Código de segurança",
 };
 
@@ -129,7 +129,7 @@ function validar(etapa: number, d: Dados): Erros {
     const email = d.email.trim();
     if (!email) e.email = "Informe seu e-mail.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "Confira o e-mail. Ele precisa ter o formato nome@exemplo.com.";
-    if (digitos(d.celular).length < 10) e.celular = "Informe o celular com DDD, como (41) 90000-0000.";
+    if (digitos(d.celular).length < 10) e.celular = "Informe o celular com DDD, como (41) 99999-9999.";
     if (!d.senha) e.senha = "Crie uma senha.";
     else if (!regrasPadrao.every((r) => r.test(d.senha))) e.senha = "A senha ainda não atende a todos os itens da lista.";
     if (!d.confirmacao) e.confirmacao = "Repita a senha para confirmar.";
@@ -144,6 +144,8 @@ function validar(etapa: number, d: Dados): Erros {
     if (!d.categorias.length) e.categorias = "Escolha pelo menos uma categoria.";
     if (digitos(d.cep).length !== 8) e.cep = "Informe o CEP com 8 números.";
     if (!d.numero.trim()) e.numero = "Informe o número (ou “s/n”).";
+    if (!d.uf) e.uf = "Escolha a UF.";
+    if (!d.cidade.trim()) e.cidade = "Escolha a cidade.";
   }
   if (etapa === 2 && !d.plano) e.plano = "Escolha um plano para continuar.";
   if (etapa === 3 && !d.termos) e.termos = "Para continuar, aceite os Termos de uso e a Política de privacidade.";
@@ -156,6 +158,18 @@ function validar(etapa: number, d: Dados): Erros {
   }
   return e;
 }
+
+/* ── Busca simulada (o produto usa buscaNoViaCep e buscaCidadesNoIbge, ou o próprio serviço) ── */
+const esperar = <T,>(ms: number, valor: () => T, sinal: AbortSignal) =>
+  new Promise<T>((ok, falha) => {
+    const t = window.setTimeout(() => ok(valor()), ms);
+    sinal.addEventListener("abort", () => { window.clearTimeout(t); falha(new DOMException("Cancelado", "AbortError")); });
+  });
+/** CEP de exemplo: 00000-000 simula um CEP que não existe; qualquer outro traz um endereço fictício. */
+const buscaDeExemplo = (cep: string, sinal: AbortSignal) =>
+  esperar<EnderecoDoCep | null>(700, () => (digitos(cep) === "00000000" ? null : { cep, logradouro: "Rua Exemplo", bairro: "Centro", cidade: "Cidade Exemplo", uf: "PR" }), sinal);
+const cidadesDeExemplo = (uf: string, sinal: AbortSignal) =>
+  esperar(400, () => ["Cidade Exemplo", "Vila Exemplo", `Outra Cidade (${uf})`], sinal);
 
 /* ── Peças de composição (só padrões que já existem no design system) ── */
 
@@ -200,7 +214,6 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
   const [salvando, setSalvando] = useState(false);
   const [concluido, setConcluido] = useState(false);
   const [vindoDaRevisao, setVindoDaRevisao] = useState(false);
-  const [cep, setCep] = useState<"parado" | "buscando" | "achou">("parado");
   const titulo = useRef<HTMLHeadingElement>(null);
   const raiz = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
@@ -234,17 +247,13 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
     });
   };
 
-  // CEP: ao completar 8 números, simula a consulta e preenche rua, bairro e cidade.
-  const mudarCep = (v: string) => {
-    const m = mascaraCep(v);
-    mudar("cep", m);
-    if (digitos(m).length === 8) {
-      setCep("buscando");
-      depois(700, () => {
-        setD((a) => ({ ...a, rua: a.rua || "Rua Exemplo", bairro: a.bairro || "Centro", cidade: a.cidade || "Curitiba · PR" }));
-        setCep("achou");
-      });
-    } else setCep("parado");
+  // CEP: o CampoDeCep do DS chama a busca ao completar 8 números; aqui ela é simulada e devolve um endereço de exemplo.
+  const preencherPeloCep = (e: EnderecoDoCep) => {
+    setD((a) => {
+      const novo = { ...a, rua: e.logradouro || a.rua, bairro: e.bairro || a.bairro, cidade: e.cidade || a.cidade, uf: e.uf || a.uf };
+      if (tentou[etapa]) setErros(validar(etapa, novo));
+      return novo;
+    });
   };
 
   const focarCampo = (campoId: string) => {
@@ -289,7 +298,6 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
   const preencher = () => {
     setD(EXEMPLO);
     setErros({});
-    setCep("achou");
   };
   const recomecar = () => {
     setD(VAZIO);
@@ -298,7 +306,6 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
     setConcluidas([]);
     setConcluido(false);
     setVindoDaRevisao(false);
-    setCep("parado");
     irPara(0);
   };
 
@@ -335,7 +342,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
         </div>
       </div>}
 
-      <MolduraDoCadastro dentroDeJanela={dentroDeJanela} etapas={ETAPAS} atual={concluido ? ETAPAS.length : etapa} concluidas={concluido ? [0, 1, 2, 3, 4] : concluidas} onIrPara={concluido ? undefined : irPara}>
+      <MolduraDoCadastro dentroDeJanela={dentroDeJanela} variante="icones" etapas={ETAPAS} atual={concluido ? ETAPAS.length : etapa} concluidas={concluido ? [0, 1, 2, 3, 4] : concluidas} onIrPara={concluido ? undefined : irPara}>
         <div key={concluido ? "fim" : etapa} className={cn(entrada, dentroDeJanela && "flex flex-1 flex-col")}>
           {concluido ? (
             <Sucesso tituloRef={titulo} email={d.email} onRecomecar={recomecar} />
@@ -361,10 +368,23 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                 >
                   <GradeDeCampos>
                     <CampoDoCadastro id={id("nome")} rotulo="Nome completo *" placeholder="Seu nome completo" autoComplete="name" maxLength={120} aria-required value={d.nome} onChange={(e) => mudar("nome", e.target.value)} erro={erros.nome} />
-                    <CampoDoCadastro id={id("email")} rotulo="E-mail de acesso *" placeholder="nome@exemplo.com" type="email" inputMode="email" autoComplete="email" maxLength={254} aria-required value={d.email} onChange={(e) => mudar("email", e.target.value)} erro={erros.email} ajuda="Vamos enviar um link para confirmar que o e-mail é seu." />
-                    <CampoDoCadastro id={id("celular")} rotulo="Celular (WhatsApp) *" placeholder="(41) 90000-0000" type="tel" inputMode="tel" autoComplete="tel-national" aria-required value={d.celular} onChange={(e) => mudar("celular", mascaraCelular(e.target.value))} erro={erros.celular} ajuda="Com DDD. Usamos para avisos importantes da conta." />
+                    <CampoDeEmail id={id("email")} rotulo="E-mail de acesso *" maxLength={254} aria-required valor={d.email} onValorChange={(v) => mudar("email", v)} erro={erros.email} ajuda="Vamos enviar um link para confirmar que o e-mail é seu." />
+                    <CampoDeTelefone
+                      id={id("celular")}
+                      rotulo="Celular *"
+                      aria-required
+                      valor={d.celular}
+                      onValorChange={(v) => mudar("celular", v)}
+                      erro={erros.celular}
+                      ajuda="Usamos para avisos importantes da conta."
+                      inteiro
+                      whatsapp={{ marcado: d.celularWhatsapp, onMarcadoChange: (v) => mudar("celularWhatsapp", v) }}
+                    />
+                    {/* Senha e Confirmar senha lado a lado no computador, cada uma com a largura de um campo da grade. */}
                     <div className="col-span-full min-w-0">
                       <PasswordConfirm
+                        lado
+
                         senha={d.senha}
                         confirmacao={d.confirmacao}
                         onSenhaChange={(v) => mudar("senha", v)}
@@ -445,32 +465,34 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                       {erros.categorias && <MensagemDeErro id={`${base}-categorias-erro`} className="mt-3">{erros.categorias}</MensagemDeErro>}
                     </Grupo>
                     <DivisorSuave />
-                    <Grupo titulo="Endereço" descricao="Digite o CEP: preenchemos a rua, o bairro e a cidade.">
+                    <Grupo titulo="Endereço" descricao="Digite o CEP: preenchemos a rua, o bairro, a cidade e a UF.">
                       <GradeDeCampos>
-                        <CampoDoCadastro
+                        <CampoDeCep
                           id={id("cep")}
                           rotulo="CEP *"
-                          placeholder="00000-000"
-                          inputMode="numeric"
-                          autoComplete="postal-code"
                           aria-required
-                          icone={<MapPin />}
-                          value={d.cep}
-                          onChange={(e) => mudarCep(e.target.value)}
+                          inteiro
+                          valor={d.cep}
+                          onValorChange={(v) => mudar("cep", v)}
+                          buscar={buscaDeExemplo}
+                          onEndereco={preencherPeloCep}
                           erro={erros.cep}
-                          ajuda={
-                            <span aria-live="polite" className="inline-flex items-start gap-1">
-                              {cep === "buscando" && <><Loader2 className="mt-1 size-4 shrink-0 motion-safe:animate-spin" aria-hidden /> Buscando o endereço…</>}
-                              {cep === "achou" && <><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Endereço de exemplo preenchido (simulação).</>}
-                              {cep === "parado" && "Só números; o traço entra sozinho."}
-                            </span>
-                          }
                         />
                         <CampoDoCadastro rotulo="Rua" placeholder="Preenchida pelo CEP" autoComplete="address-line1" value={d.rua} onChange={(e) => mudar("rua", e.target.value)} />
                         <CampoDoCadastro id={id("numero")} rotulo="Número *" placeholder="Ex.: 120 ou s/n" aria-required value={d.numero} onChange={(e) => mudar("numero", e.target.value)} erro={erros.numero} />
                         <CampoDoCadastro rotulo="Complemento" placeholder="Ex.: Loja 2" autoComplete="address-line2" value={d.complemento} onChange={(e) => mudar("complemento", e.target.value)} />
                         <CampoDoCadastro rotulo="Bairro" placeholder="Preenchido pelo CEP" value={d.bairro} onChange={(e) => mudar("bairro", e.target.value)} />
-                        <CampoDoCadastro rotulo="Cidade" placeholder="Preenchida pelo CEP" value={d.cidade} onChange={(e) => mudar("cidade", e.target.value)} />
+                        <CamposDeUfECidade
+                          idBase={base}
+                          obrigatorio
+                          uf={d.uf}
+                          onUfChange={(v) => mudar("uf", v)}
+                          cidade={d.cidade}
+                          onCidadeChange={(v) => mudar("cidade", v)}
+                          buscarCidades={cidadesDeExemplo}
+                          erroUf={erros.uf}
+                          erroCidade={erros.cidade}
+                        />
                       </GradeDeCampos>
                     </Grupo>
                     <DivisorSuave />
@@ -483,7 +505,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                         <div className="min-w-0 flex-[1_1_15rem]">
                           <GradeDeCampos>
                             <CampoDoCadastro rotulo="Instagram" placeholder="nomedaloja" icone={<AtSign />} autoCapitalize="none" spellCheck={false} value={d.instagram} onChange={(e) => mudar("instagram", e.target.value.replace(/^@/, ""))} ajuda="Sem o @." />
-                            <CampoDoCadastro rotulo="Site" placeholder="www.sualoja.com.br" icone={<Globe />} type="url" inputMode="url" autoCapitalize="none" value={d.site} onChange={(e) => mudar("site", e.target.value)} />
+                            <CampoDeSite rotulo="Site" valor={d.site} onValorChange={(v) => mudar("site", v)} />
                           </GradeDeCampos>
                         </div>
                       </div>
@@ -574,7 +596,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                     <BlocoDeRevisao valor="responsavel" titulo="01 · Responsável" nomeEtapa="Responsável" resumo={[d.nome, d.email]} onEditar={() => editar(0)}>
                       <LinhaDeDado rotulo="Nome" valor={d.nome} />
                       <LinhaDeDado rotulo="E-mail" valor={d.email} />
-                      <LinhaDeDado rotulo="Celular (WhatsApp)" valor={d.celular} />
+                      <LinhaDeDado rotulo="Celular" valor={d.celular ? `+55 ${d.celular}${d.celularWhatsapp ? " (WhatsApp)" : ""}` : undefined} />
                       <LinhaDeDado rotulo="Senha" valor={d.senha ? "Criada" : ""} />
                     </BlocoDeRevisao>
                     <BlocoDeRevisao valor="loja" titulo="02 · Dados da loja" nomeEtapa="Dados da loja" resumo={[d.loja, NOME_DO_TIPO[d.tipo]]} onEditar={() => editar(1)}>
@@ -583,7 +605,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                       <LinhaDeDado rotulo="Tipo" valor={NOME_DO_TIPO[d.tipo]} />
                       <LinhaDeDado rotulo="Categorias" valor={d.categorias.join(", ")} />
                       <LinhaDeDado rotulo="Endereço" valor={[d.rua, d.numero, d.complemento].filter(Boolean).join(", ")} className="@min-[30rem]/revisao:col-span-2" />
-                      <LinhaDeDado rotulo="Bairro e cidade" valor={[d.bairro, d.cidade].filter(Boolean).join(" · ")} />
+                      <LinhaDeDado rotulo="Bairro e cidade" valor={[d.bairro, [d.cidade, d.uf].filter(Boolean).join(" · ")].filter(Boolean).join(", ")} />
                       <LinhaDeDado rotulo="Instagram" valor={d.instagram && `@${d.instagram}`} />
                     </BlocoDeRevisao>
                     <BlocoDeRevisao valor="plano" titulo="03 · Plano" nomeEtapa="Plano" resumo={[nomeDoPlano, d.periodo === "mensal" ? "Mensal" : "Anual"]} onEditar={() => editar(2)}>
