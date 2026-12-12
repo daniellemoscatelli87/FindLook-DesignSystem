@@ -149,7 +149,7 @@ function PartnerCardEnxuto({ title, cta, visual, className }: Pick<PartnerCardPr
   const classe = cn(
     "group relative isolate flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 text-left text-foreground",
     "transition-[border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-xs)] active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
     className,
   );
   const corpo = (

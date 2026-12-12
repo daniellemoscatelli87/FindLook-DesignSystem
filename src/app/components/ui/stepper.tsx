@@ -204,7 +204,7 @@ const tomDaBarra: Record<Estado, string> = {
   desabilitada: "bg-disabled",
 };
 
-const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 /* Movimento das partes da barra: o mesmo da Timeline (escala a partir da origem, curva rápida no começo), e a troca
    de cor quando a etapa muda de estado. */
 const linhaAnimada = "transition-[transform,background-color] duration-[var(--duration-slow)] ease-[var(--ease-snappy)] motion-reduce:transition-none";

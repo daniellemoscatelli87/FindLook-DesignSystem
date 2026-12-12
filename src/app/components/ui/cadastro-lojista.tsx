@@ -49,7 +49,7 @@ import { useSobreposicaoCompacta } from "./sobreposicao";
  * formato (nome com 2 letras ou mais e e-mail no formato nome@exemplo.com); regras de negócio ficam no produto.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0";
 
 /* ── Campo com rótulo, ajuda e erro ─────────────────────────────── */
 /* O campo padrão do DS é o Campo (ui/campo.tsx): CampoDoCadastro e MensagemDeErro são os mesmos

@@ -14,7 +14,7 @@ import { cn } from "./utils";
  * quantas foram marcadas, "Limpar" e a ação principal ("Tenho interesse"). Respeita a área segura e "menos movimento".
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0";
 
 export type CabecalhoDaVitrineProps = {
   nome: string;

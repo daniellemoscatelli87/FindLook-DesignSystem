@@ -25,7 +25,7 @@ import { Input } from "./input";
  * Com "menos movimento", balões e folhas aparecem sem deslizar e os pontos ficam parados.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 /* ── Moldura ── */
 export function MolduraDeCelular({ className, children, rotulo = "Celular", ...props }: React.HTMLAttributes<HTMLElement> & { rotulo?: string }) {

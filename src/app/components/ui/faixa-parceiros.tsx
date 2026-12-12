@@ -110,7 +110,7 @@ function FaixaDeParceiros({
             type="button"
             onClick={() => setPausada((v) => !v)}
             aria-pressed={pausada}
-            className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-label font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-label font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
           >
             {pausada ? <Play className="size-3.5" aria-hidden /> : <Pause className="size-3.5" aria-hidden />}
             {pausada ? "Continuar movimento" : "Pausar movimento"}

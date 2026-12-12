@@ -126,7 +126,7 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
           <p className="text-body-sm text-muted-foreground">{t("This is a slide-in drawer panel. It overlays the content and provides contextual actions or additional details.", "Este é um painel lateral deslizante. Ele se sobrepõe ao conteúdo e oferece ações contextuais ou detalhes adicionais.")}</p>
           <div className="space-y-3">
             {[["Profile Settings", "Configurações do perfil"], ["Notifications", "Notificações"], ["Store data", "Dados da loja"], ["Opening hours", "Horário de funcionamento"]].map(([en, pt]) => (
-              <button key={en} className="flex w-full items-center justify-between rounded-md px-3 py-2 text-body-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              <button key={en} className="flex w-full items-center justify-between rounded-md px-3 py-2 text-body-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                 {t(en, pt)}
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </button>
@@ -700,7 +700,7 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
     tokens: [
       { name: "--border",       description: t("Default border", "Borda padrão"),              light: "rgba(25,25,28,0.09)",  dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",description: t("Active / hover border", "Borda ativa / hover"),       light: "rgba(25,25,28,0.16)",  dark: "rgba(255,255,255,0.12)", isColor: true },
-      { name: "--ring",         description: t("Keyboard focus ring", "Anel de foco do teclado"),         light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)",   isColor: true },
+      { name: "--ring",         description: t("Keyboard focus ring", "Anel de foco do teclado"),         light: "var(--graphite-900)", dark: "var(--graphite-50)",   isColor: true },
     ],
   },
   {

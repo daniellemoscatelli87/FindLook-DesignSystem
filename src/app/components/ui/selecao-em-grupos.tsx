@@ -66,7 +66,7 @@ export function SelecaoEmGrupos({ grupos, valor, onChange, rotulo, maxResumo = 8
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p role="status" className="m-0 text-[0.8125rem] font-medium text-foreground" data-contagem>{t.selecionados(valor.length, todos.length)}</p>
         {valor.length > 0 && (
-          <button type="button" disabled={disabled} onClick={() => onChange([])} className="rounded-sm text-[0.8125rem] font-medium text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          <button type="button" disabled={disabled} onClick={() => onChange([])} className="rounded-sm text-[0.8125rem] font-medium text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
             {t.limpar}
           </button>
         )}

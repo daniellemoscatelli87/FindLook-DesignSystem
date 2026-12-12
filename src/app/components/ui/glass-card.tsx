@@ -111,7 +111,7 @@ export function GlassCard({ finish = "padrao", intensity = "media", tone = "clar
         f?.extra,
         // fio de luz no topo, como o reflexo de um vidro
         "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/80 before:to-transparent dark:before:via-white/40",
-        interactive && "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        interactive && "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
         // sem transparência: card sólido
         "[@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
         escura

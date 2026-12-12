@@ -124,7 +124,7 @@ export function ProductCard({
           aria-label={fav ? `Remover ${nome} dos favoritos` : `Salvar ${nome} nos favoritos`}
           onClick={toggle}
           className={cn(
-            "absolute right-3 top-3 inline-flex items-center justify-center rounded-full border bg-card shadow-[var(--shadow-sm)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "absolute right-3 top-3 inline-flex items-center justify-center rounded-full border bg-card shadow-[var(--shadow-sm)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
             horizontal && compacto ? "h-8 w-8" : "h-10 w-10",
             fav ? "border-primary/20 text-primary" : "border-border text-muted-foreground hover:text-primary",
           )}
@@ -171,7 +171,7 @@ export function ProductCard({
               aria-label={`${selecao.marcada ? "Desmarcar" : "Marcar"} ${nome}`}
               onClick={() => selecao.onMarcar(!selecao.marcada)}
               className={cn(
-                "ds-acoes-do-card__botao inline-flex h-9 justify-center items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-semibold transition-colors duration-[var(--duration-fast,150ms)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "ds-acoes-do-card__botao inline-flex h-9 justify-center items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-semibold transition-colors duration-[var(--duration-fast,150ms)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
                 selecao.marcada ? "border-primary bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]" : "border-[var(--border-strong,var(--border))] text-foreground hover:bg-muted",
               )}
             >

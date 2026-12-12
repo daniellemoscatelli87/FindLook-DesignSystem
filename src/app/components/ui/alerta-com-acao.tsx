@@ -70,7 +70,7 @@ const ICONE_DO_TOM: Record<TomDoAlerta, React.ElementType> = {
 const transicao =
   "transition-[background-color,color,border-color,text-decoration-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none";
 const foco =
-  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 /** Toque (celular ou tela de dedo): a área de toque cresce para 44 × 44 px por fora do desenho, sem aparecer; o botão
  *  continua com 32 px. Com data-alvo-compacto, a regra global de 44 px não aumenta o desenho. */
 const areaDeToque =

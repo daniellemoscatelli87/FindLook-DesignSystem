@@ -36,7 +36,7 @@ export type RodapeDoSiteProps = {
   className?: string;
 };
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 const classeDoLink = cn("rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline", foco);
 
 function LinkOuTexto({ link, comoLink, className }: { link: LinkDoRodape; comoLink?: React.ElementType; className?: string }) {

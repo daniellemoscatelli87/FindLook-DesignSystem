@@ -52,7 +52,7 @@ type TextosDaBusca = typeof textosPadraoBusca;
 
 const TIPOS_FOTO = ["image/jpeg", "image/png", "image/webp"];
 const TAMANHO_FOTO = 10 * 1024 * 1024;
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0";
 
 type BuscaDePecasProps = {
   /** card: caixa aberta no hero. gaveta: dentro da gaveta do celular (o título fica no cabeçalho da gaveta). */

@@ -117,7 +117,7 @@ export type CardDePrecoProps = {
 
 const classeDaAcao = (ativo: boolean) =>
   cn(
-    "h-10 w-full @[19rem]:w-auto px-4 rounded-md border-primary text-body-sm font-semibold whitespace-nowrap text-[var(--primary-text,var(--primary))] transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    "h-10 w-full @[19rem]:w-auto px-4 rounded-md border-primary text-body-sm font-semibold whitespace-nowrap text-[var(--primary-text,var(--primary))] transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
     ativo ? "border-2 bg-[var(--primary-suave)]" : "border bg-card hover:bg-muted",
   );
 

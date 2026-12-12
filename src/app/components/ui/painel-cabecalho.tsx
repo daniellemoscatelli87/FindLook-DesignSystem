@@ -750,7 +750,7 @@ function SeletorDePeriodo({ valor, onChange, periodos = periodosPadrao, classNam
         aria-label={`Período: ${atual.rotulo}. Trocar período`}
         className={cn(
           "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-md border border-input bg-card px-3 text-button font-semibold text-foreground transition-colors hover:bg-accent toque:h-11",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
           className,
         )}
       >
@@ -772,7 +772,7 @@ function SeletorDePeriodo({ valor, onChange, periodos = periodosPadrao, classNam
 type AcaoDoMenu = { rotulo: string; icone?: React.ReactNode; onSelect?: () => void };
 
 function BotaoDividido({ rotulo, icone, onClick, acoes, rotuloMenu = "Mais opções", className }: { rotulo: string; icone?: React.ReactNode; onClick?: () => void; acoes: AcaoDoMenu[]; rotuloMenu?: string; className?: string }) {
-  const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
   return (
     <div data-slot="botao-dividido" className={cn("inline-flex h-10 rounded-md bg-primary text-primary-foreground shadow-sm toque:h-11", className)}>
       <button type="button" onClick={onClick} className={cn("inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-l-md pl-3 pr-4 text-button font-semibold transition-colors hover:bg-[var(--primary-hover)]", foco)}>
@@ -822,7 +822,7 @@ function BannerPromocional({ titulo, texto, acao, onAcao, onFechar, imagem, clas
           onClick={onAcao}
           // "Um botão principal por área visível": o banner usa o botão
           // secundário (contorno, fundo branco); o botão principal fica com a ação da página.
-          className="ml-auto mt-3 flex w-fit h-10 items-center justify-center gap-1 rounded-md max-sm:w-full border border-input bg-card px-4 text-button font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="ml-auto mt-3 flex w-fit h-10 items-center justify-center gap-1 rounded-md max-sm:w-full border border-input bg-card px-4 text-button font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background"
         >
           {acao} <ArrowRight aria-hidden className="h-4 w-4" />
         </button>

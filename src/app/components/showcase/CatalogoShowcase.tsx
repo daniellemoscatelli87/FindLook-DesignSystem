@@ -175,7 +175,7 @@ export function CatalogoShowcase() {
               <p className="text-body-sm leading-relaxed text-muted-foreground">{t(i.en, i.pt)}</p>
               <div className="flex items-start">
                 {i.pagina ? (
-                  <button type="button" onClick={() => navegarPara(i.pagina!.secao, i.pagina!.ancora)} className="inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <button type="button" onClick={() => navegarPara(i.pagina!.secao, i.pagina!.ancora)} className="inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                     {t(i.pagina.rotulo[0], i.pagina.rotulo[1])} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                   </button>
                 ) : (

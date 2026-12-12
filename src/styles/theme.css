@@ -191,15 +191,19 @@
   --input-borda:         var(--graphite-100);
   --input-borda-largura: 2px;
   /* Estados do campo: é sempre a própria borda que muda de cor, sem anel por fora (nada de borda dupla).
-     Hover: nada muda. Selecionado (em foco): borda na cor principal (4,6:1 no branco, acima dos 3:1 de um indicador de
-     foco) e fundo cinza claro (--input-fundo-foco).
+     Hover: nada muda. Selecionado (em foco): borda grafite (--input-borda-foco, grafite 500: 5,4:1 no branco e 5:1 no
+     fundo de foco, acima dos 3:1 de um indicador de foco) e fundo cinza claro (--input-fundo-foco). Grafite, e não a
+     cor da marca: o rosa na borda de um campo significa só erro.
      Erro: borda na cor de erro, o fundo continua branco; o rótulo também muda de cor e a mensagem fica embaixo. Com
-     erro e foco ao mesmo tempo, a borda de erro fica 1 px mais grossa, para o foco continuar visível. */
-  --input-borda-foco:    var(--primary);
+     erro e foco ao mesmo tempo, a borda continua a de erro, 1 px mais grossa, e o fundo fica cinza claro. */
+  --input-borda-foco:    var(--graphite-500);
   --input-borda-erro:    var(--error);
   --input-fundo-foco:    var(--muted);
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 3,49:1 no branco; bolinha branca 3,49:1 no trilho */
-  --ring:             rgba(252, 2, 86, 0.40);
+  /* Indicador de foco de botões, links, abas, cards e controles: um contorno só, grafite, encostado no elemento
+     (sem halo rosa e sem vão branco, que parecem borda dupla). Grafite 900: 17,5:1 no branco e 3,8:1 na cor principal (botão cheio). */
+  --foco-contorno:    var(--graphite-900);
+  --ring:             var(--foco-contorno);
 
   --radius: 0.75rem;
 
@@ -354,8 +358,10 @@
   --input-fundo:       rgba(25, 25, 28, 0.6);
   --input-borda:       var(--graphite-800);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card */
   --input-fundo-foco: var(--muted);
+  --input-borda-foco: var(--graphite-300);   /* selecionado no escuro: 8,4:1 sobre o grafite 900 */
   --switch-background: var(--graphite-500);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
-  --ring:             rgba(252, 2, 86, 0.45);
+  --foco-contorno:    var(--graphite-50);    /* foco no escuro: o grafite mais claro */
+  --ring:             var(--foco-contorno);
 
   --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -1022,7 +1028,7 @@
   .ds-menu-de-ancoras-item:hover { background: var(--accent); color: var(--foreground); }
   .ds-menu-de-ancoras-item[aria-current="true"],
   .ds-menu-de-ancoras-item[aria-current="true"]:hover { background: var(--primary-suave); border-color: var(--primary); color: var(--primary-text); }
-  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 0; }
   .ds-menu-de-ancoras-seletor { display: none; }
   .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-seletor { display: block; }
   .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-lista { display: none; }
@@ -1312,7 +1318,7 @@
      Formatos: destaque (foto e texto lado a lado, metade cada, a partir de 48rem do próprio card; título maior), horizontal
      (foto à esquerda, 2/5, a partir de 26rem) e vertical (foto em cima). Resumo: até 3 linhas (2 no horizontal).
      Hover: borda mais forte, título na cor de texto da primária, a foto aproxima um pouco e a seta se afasta; parado com
-     "menos movimento". Foco: anel --ring em volta do card. */
+     "menos movimento". Foco: contorno --ring encostado no card. */
   .ds-card-publicacao {
     container: card-publicacao / inline-size;
     box-sizing: border-box;
@@ -1334,7 +1340,7 @@
     transition: border-color var(--duration-normal) var(--ease-out);
   }
   .ds-card-publicacao__cartao:hover { border-color: var(--border-strong); }
-  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-card-publicacao__midia {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -1627,7 +1633,7 @@
   .ds-link-rede-social--md .ds-link-rede-social__icone { width: 16px; height: 16px; }
   .ds-link-rede-social:hover { background-color: var(--accent); translate: 0 -2px; }
   .ds-link-rede-social:hover .ds-link-rede-social__icone { scale: 1.1; }
-  .ds-link-rede-social:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-link-rede-social:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-link-rede-social:active { translate: 0 0; }
   /* Área de toque de 44 px no celular e em tela de dedo; o desenho continua com 32 px (ou 40 px no md). */
   @media (max-width: 639.98px), (pointer: coarse) {
@@ -2110,7 +2116,7 @@
   }
   .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
   .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
-  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
   .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
   .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
   .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
@@ -2225,7 +2231,7 @@
   .ds-botao-whatsapp--na-caixa { position: absolute; right: var(--space-5); bottom: var(--space-5); }
   .ds-botao-whatsapp__icone { display: block; width: 28px; height: 28px; }
   .ds-botao-whatsapp:hover { scale: 1.05; }
-  .ds-botao-whatsapp:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-botao-whatsapp:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   @media (min-width: 640px) {
     .ds-botao-whatsapp { right: calc(var(--space-6) + env(safe-area-inset-right, 0px)); bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); }
     .ds-botao-whatsapp--na-caixa { right: var(--space-6); bottom: var(--space-6); }
@@ -2306,7 +2312,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-aviso-whatsapp__icone {
     display: flex;
     flex: none;
@@ -2344,7 +2350,7 @@
   .ds-aviso-whatsapp__fechar::before { content: ""; position: absolute; inset: -6px; }
   .ds-aviso-whatsapp__fechar svg { display: block; width: 16px; height: 16px; }
   .ds-aviso-whatsapp__fechar:hover { background: var(--muted); color: var(--foreground); }
-  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-aviso-whatsapp--na-caixa {
     position: absolute;
     right: calc(var(--space-5) + 56px + var(--space-3));
@@ -2551,7 +2557,7 @@
     -webkit-tap-highlight-color: transparent;
     transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
   }
-  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-campo-com-botao__botao svg { display: block; flex: none; width: 16px; height: 16px; }
   .ds-campo-com-botao__botao [data-icone] { display: none; }
   .ds-campo-com-botao__botao[data-estado="ocioso"] [data-icone="ocioso"],
@@ -3154,7 +3160,7 @@
     color: var(--foreground);
   }
   .ds-beneficios-lados__opcao:has(> input:checked) > svg { color: var(--primary-text, var(--primary)); }
-  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 0; }
 
   /* Contêiner bem estreito (menos de 22rem, telas de 360 px ou menos): menos respiro, para o nome inteiro de cada lado
      caber na opção, com o ícone, sem reticências. */

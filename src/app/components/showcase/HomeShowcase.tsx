@@ -80,7 +80,7 @@ export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <button
                 onClick={() => onNavigate("get-started")}
-                className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-card"
               >
                 Começar
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

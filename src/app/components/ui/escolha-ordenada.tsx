@@ -112,7 +112,7 @@ function EscolhaOrdenada({
               data-travada={travada || undefined}
               className={cn(
                 "relative flex min-h-14 items-center gap-3 rounded-xl border-2 px-4 py-3 transition-[border-color,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
-                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-0 has-[:focus-visible]:ring-offset-background",
                 escolhida
                   ? "border-primary bg-primary-suave"
                   : travada

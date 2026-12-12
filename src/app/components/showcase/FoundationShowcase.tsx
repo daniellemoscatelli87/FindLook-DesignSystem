@@ -667,7 +667,7 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
     tokens: [
       { name: "--border",       description: t("Default border", "Borda padrão"),          light: "rgba(25,25,28,0.09)",  dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",description: t("Emphasized border", "Borda enfatizada"),       light: "rgba(25,25,28,0.16)",  dark: "rgba(255,255,255,0.12)", isColor: true },
-      { name: "--ring",         description: t("Focus ring / outline", "Anel de foco / contorno"),    light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)",   isColor: true },
+      { name: "--ring",         description: t("Focus ring / outline", "Anel de foco / contorno"),    light: "var(--graphite-900)", dark: "var(--graphite-50)",   isColor: true },
     ],
   },
   {
