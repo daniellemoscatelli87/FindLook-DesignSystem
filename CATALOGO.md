@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 176 arquivos de componentes em `src/app/components/ui/` com 557 componentes exportados · 124 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 200 tokens · 41 páginas e 343 âncoras no site (https://designsystem.findlook.com.br) · 88 propostas de componente.
+**Resumo:** 177 arquivos de componentes em `src/app/components/ui/` com 557 componentes exportados · 124 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 200 tokens · 41 páginas e 343 âncoras no site (https://designsystem.findlook.com.br) · 89 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1192,7 +1192,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### moldura-de-conta
 
 - **Arquivo:** [src/app/components/ui/moldura-de-conta.tsx](src/app/components/ui/moldura-de-conta.tsx)
-- **Quando usar:** MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli. A moldura de Entrar, Criar conta, Recuperar acesso, Redefinir senha, Minha conta e Área administrativa: página inteira no cinza da página (--muted), com um card só de borda (sem sombra sobre o cinza) centralizado: logo (link para o início), selo opcional ("Área administrativa"), título (h1, 24 px), uma frase de apoio, o …
+- **Quando usar:** MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli. A moldura de Entrar, Criar conta, Recuperar acesso, Redefinir senha, Minha conta e Área administrativa: página inteira no cinza da página (--muted), com o logo oficial centralizado no topo, fora do card (link para o início), e embaixo um card só de borda (sem sombra sobre o cinza) com a etiqueta opcional ("Área …
 - **Componentes:**
   - `MolduraDeConta` (props: `titulo`, `descricao`, `selo`, `logo`, `inicioHref`, `rotuloInicio`, `rodape`, `telaCheia`, `lateral`, `comoLink`, `children`, `className`)
 - **Onde ver:** Moldura do site › Moldura das telas de conta (`site#site-conta`) · Templates › Entrar e criar conta (`templates#template-auth`)
@@ -1569,6 +1569,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `SeloSecao` (props: `icon`, `size`)
 - **Onde ver:** Hero › Hero (`hero#hero`) · Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`)
 
+### sem-viuvas
+
+- **Arquivo:** [src/app/components/ui/sem-viuvas.ts](src/app/components/ui/sem-viuvas.ts)
+- **Quando usar:** Sem viúvas: uma linha nunca termina com uma palavra curta solta (artigo, preposição, conjunção ou pronome curto, como "e", "a", "o", "ou", "de", "no", "para", "com"). A palavra curta fica presa à palavra seguinte por um espaço que não quebra (U+00A0), e as duas mudam de linha juntas: "Não foi possível importar a planilha" nunca quebra em "importar a / planilha".
+- **Funções e constantes:** `semViuvas`, `semViuvasNos`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
 ### separator
 
 - **Arquivo:** [src/app/components/ui/separator.tsx](src/app/components/ui/separator.tsx)
@@ -1879,13 +1886,13 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 
 | Padrão | Onde ver | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|---|
-| `SettingsTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:130](src/app/components/showcase/TemplatesShowcase.tsx#L130) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `CartaoDeEscolha`, `GrupoDeCartoesDeEscolha`, `Switch` | 11 |
-| `AuthTemplate`<br>3. Entrar e criar conta (loja parceira) | Templates › Entrar e criar conta (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:355](src/app/components/showcase/TemplatesShowcase.tsx#L355) | `Button`, `Campo`, `Checkbox`, `EstadoFinal`, `LinkDeTexto`, `ListaDeVantagens`, `MolduraDeConta` | 0 |
-| `TeamTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:467](src/app/components/showcase/TemplatesShowcase.tsx#L467) | `CabecalhoDaPagina`, `CardComCabecalho`, `Dica`, `SegmentedControl` | 15 |
-| `InboxTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:732](src/app/components/showcase/TemplatesShowcase.tsx#L732) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho` | 10 |
-| `PricingTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:910](src/app/components/showcase/TemplatesShowcase.tsx#L910) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 3 |
-| `ContactTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1008](src/app/components/showcase/TemplatesShowcase.tsx#L1008) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
-| `LandingTemplate` | Templates › Landing page para parceiros (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1401](src/app/components/showcase/TemplatesShowcase.tsx#L1401) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
+| `SettingsTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:131](src/app/components/showcase/TemplatesShowcase.tsx#L131) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho`, `CartaoDeEscolha`, `GrupoDeCartoesDeEscolha`, `Switch` | 11 |
+| `AuthTemplate`<br>3. Entrar e criar conta (loja parceira) | Templates › Entrar e criar conta (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:356](src/app/components/showcase/TemplatesShowcase.tsx#L356) | `Button`, `Campo`, `Checkbox`, `EstadoFinal`, `LinkDeTexto`, `ListaDeVantagens`, `MolduraDeConta` | 0 |
+| `TeamTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:473](src/app/components/showcase/TemplatesShowcase.tsx#L473) | `CabecalhoDaPagina`, `CardComCabecalho`, `Dica`, `SegmentedControl` | 15 |
+| `InboxTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:738](src/app/components/showcase/TemplatesShowcase.tsx#L738) | `AbasDaPagina`, `CabecalhoDaPagina`, `CardComCabecalho` | 10 |
+| `PricingTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:916](src/app/components/showcase/TemplatesShowcase.tsx#L916) | `CabecalhoDaPagina`, `CardDePreco`, `GradeDeCards`, `SegmentedControl` | 3 |
+| `ContactTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1014](src/app/components/showcase/TemplatesShowcase.tsx#L1014) | `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 6 |
+| `LandingTemplate` | Templates › Landing page para parceiros (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1407](src/app/components/showcase/TemplatesShowcase.tsx#L1407) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
 ### 2.2 Padrões nas páginas de componentes (59)
 
@@ -1899,7 +1906,7 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `PrototipoDoPainel` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) (+2) | [src/app/components/showcase/PainelTemplates.tsx:254](src/app/components/showcase/PainelTemplates.tsx#L254) | `AnelDePontuacao`, `BannerPromocional`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `CardDePlano`, `CardDoPainel` +38 | 7 |
 | `PaginaInicio`<br>Páginas | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) (+2) | [src/app/components/showcase/PainelTemplates.tsx:366](src/app/components/showcase/PainelTemplates.tsx#L366) | `AnelDePontuacao`, `BannerPromocional`, `CabecalhoDaPagina`, `CardDoPainel`, `CardIndicador`, `CarrosselDeDicas`, `FaixaDeBeneficios`, `GradeDeCards` +10 | 1 |
 | `PaginaEmBreve` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) (+2) | [src/app/components/showcase/PainelTemplates.tsx:582](src/app/components/showcase/PainelTemplates.tsx#L582) | `CabecalhoDaPagina` | 3 |
-| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1173](src/app/components/showcase/TemplatesShowcase.tsx#L1173) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
+| `DemoBotoesFlutuantes`<br>Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo. | Templates › Botões flutuantes (`templates#template-flutuantes`) | [src/app/components/showcase/TemplatesShowcase.tsx:1179](src/app/components/showcase/TemplatesShowcase.tsx#L1179) | `BarraFixaDoCelular`, `VoltarAoTopo` | 1 |
 | `AberturaDeDesempenho`<br>Abertura de uma página de desempenho: página de exemplo inteira, com dados fictícios e genéricos. Nomes, regras e textos de cada programa vêm do produto. | Padrões do produto › Abertura de página de desempenho (`produto#produto-abertura-desempenho`) | [src/app/components/showcase/AberturaDeDesempenho.tsx:39](src/app/components/showcase/AberturaDeDesempenho.tsx#L39) | `BadgeDeFaixa`, `Button`, `CabecalhoComIlustracao`, `CardComCabecalho`, `CardDeInformacao`, `CardDeNota`, `FaixaDeBeneficios`, `IconeEstrela` +4 | 6 |
 | `CadastroEmEtapasDemo`<br>Demonstração | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:179](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L179) | `Alert`, `AlertDescription`, `AlertTitle`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `CardDePreco`, `CartaoDeEscolha` +17 | 2 |
 | `CombinacoesDoCadastro` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:752](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L752) | `GradeDeCards` | 4 |
@@ -2029,7 +2036,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Marca › Escala e legibilidade (`brand#brand-responsivo`) | [src/app/components/showcase/BrandShowcase.tsx:387](src/app/components/showcase/BrandShowcase.tsx#L387) |  | 7 |
 | Marca › Área de proteção (`brand#brand-respiro`) | [src/app/components/showcase/BrandShowcase.tsx:553](src/app/components/showcase/BrandShowcase.tsx#L553) |  | 6 |
 | Fundamentos › Paleta de cores (`colors#colors`) | [src/app/components/showcase/FoundationShowcase.tsx:127](src/app/components/showcase/FoundationShowcase.tsx#L127) |  | 8 |
-| Fundamentos › Tipografia (`colors#typography`) | [src/app/components/showcase/FoundationShowcase.tsx:232](src/app/components/showcase/FoundationShowcase.tsx#L232) | `GradeDeCards`, `Heading` | 35 |
+| Fundamentos › Tipografia (`colors#typography`) | [src/app/components/showcase/FoundationShowcase.tsx:232](src/app/components/showcase/FoundationShowcase.tsx#L232) | `GradeDeCards`, `Heading` | 38 |
 | Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) | [src/app/components/showcase/GridShowcase.tsx:185](src/app/components/showcase/GridShowcase.tsx#L185) | `GradeDeCards` | 3 |
 | Grid e espaçamento › Como usar (`grid#grid-uso`) | [src/app/components/showcase/GridShowcase.tsx:242](src/app/components/showcase/GridShowcase.tsx#L242) |  | 3 |
 | Tokens de design › O que são tokens (`tokens#tokens-intro`) | [src/app/components/showcase/TokensShowcase.tsx:115](src/app/components/showcase/TokensShowcase.tsx#L115) | `GradeDeCards`, `ItemDaGrade` | 8 |
@@ -2063,9 +2070,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1150](src/app/components/showcase/GraficosShowcase.tsx#L1150) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
 | Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:214](src/app/components/showcase/DataShowcase.tsx#L214) | `ConteudoDaDicaDeGrafico` | 3 |
 | Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:397](src/app/components/showcase/DataShowcase.tsx#L397) |  | 10 |
-| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:734](src/app/components/showcase/FeedbackShowcase.tsx#L734) |  | 4 |
-| Feedback › Carregamento (skeleton) (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:851](src/app/components/showcase/FeedbackShowcase.tsx#L851) | `Skeleton` | 7 |
-| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:933](src/app/components/showcase/FeedbackShowcase.tsx#L933) |  | 4 |
+| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:751](src/app/components/showcase/FeedbackShowcase.tsx#L751) |  | 4 |
+| Feedback › Carregamento (skeleton) (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:868](src/app/components/showcase/FeedbackShowcase.tsx#L868) | `Skeleton` | 7 |
+| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:950](src/app/components/showcase/FeedbackShowcase.tsx#L950) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:132](src/app/components/showcase/IconsShowcase.tsx#L132) |  | 8 |
 | Sobreposições › Menu suspenso (dropdown) (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:382](src/app/components/showcase/OverlaysShowcase.tsx#L382) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
@@ -2335,7 +2342,7 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:670](src/app/components/showcase/CardShowcase.tsx#L670)
 - **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1604](src/app/components/showcase/CardShowcase.tsx#L1604)
 - **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:319](src/app/components/showcase/FeedbackShowcase.tsx#L319)
-- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:500](src/app/components/showcase/FeedbackShowcase.tsx#L500)
+- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:517](src/app/components/showcase/FeedbackShowcase.tsx#L517)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:141](src/app/components/showcase/GridShowcase.tsx#L141)
 - **Grid e espaçamento: como usar** — Grid e espaçamento › Como usar (`grid#grid-uso`) · [src/app/components/showcase/GridShowcase.tsx:242](src/app/components/showcase/GridShowcase.tsx#L242)
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:305](src/app/components/showcase/GridShowcase.tsx#L305)
@@ -2457,6 +2464,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Aviso temporário (toast): faixa no topo e barra no rodapé](propostas/2026-12-11-aviso-temporario.md) | `Toaster em src/app/components/ui/sonner.tsx (chamadas toast.success, toast.error, toast.warning, toast.info e toast.loading de "sonner")` | proposta |
 | [Lista de requisitos, contagem e recorte do card](propostas/2026-12-11-lista-de-requisitos.md) | `ListaDeRequisitos e ContagemDeRequisitos (novo) em src/app/components/ui/progresso-de-requisitos.tsx; prop recorte (nova) do CardComCabecalho em src/app/components/ui/painel-dados.tsx` | proposta |
 | [Nota](propostas/2026-12-11-nota.md) | `Nota em src/app/components/ui/nota.tsx` | proposta |
+| [Sem viúvas (12/12/2026)](propostas/2026-12-12-sem-viuvas.md) | — | sem status |
 
 ## 6. Páginas e âncoras do site
 

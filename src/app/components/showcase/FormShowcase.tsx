@@ -218,7 +218,7 @@ function FormShowcaseBase() {
             <ShowcaseCard>
               <p className="text-body-sm font-semibold text-foreground mb-1">{t("Link button", "Botão link")}</p>
               <p className="text-body-sm leading-relaxed text-muted-foreground mb-5">
-                {t("Use for low-emphasis navigation. Keep mutation, submission and destructive actions in standard button variants.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão.")}
+                {t("Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão. O ícone é opcional: use quando ele ajuda a reconhecer a ação (como o cadeado em \"Esqueci minha senha\"); nos outros casos, só o texto.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão. O ícone é opcional: use quando ele ajuda a reconhecer a ação (como o cadeado em \"Esqueci minha senha\"); nos outros casos, só o texto.")}
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <Btn variant="link">{t("View documentation", "Ver documentação")}</Btn>

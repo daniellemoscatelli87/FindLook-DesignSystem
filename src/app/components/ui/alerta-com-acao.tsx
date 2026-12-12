@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority";
 import { AlertCircle, Check, CheckCircle2, Clock, EllipsisVertical, Info, XCircle } from "lucide-react";
 
 import { cn } from "./utils";
+import { semViuvasNos } from "./sem-viuvas";
 import { BotaoFecharDoAlerta, CorpoRecolhivel, LinkDoAcordeao, baseDoIconeDoAlerta, useDescricaoRecolhivel, type RotulosDoAcordeao } from "./alert";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
 import { Dica } from "./tooltip";
@@ -145,12 +146,12 @@ function AlertaComAcao({
         </span>
         <div data-slot="alerta-com-acao-conteudo" className={cn("flex min-h-10 min-w-0 flex-col justify-center", ocultarIconeNoCelular && "max-sm:min-h-0")}>
           <div data-slot="alerta-com-acao-titulo" className="min-w-0 font-bold text-[color:var(--alerta-texto)]">
-            {titulo}
+            {semViuvasNos(titulo)}
           </div>
           {children != null && (
             <CorpoRecolhivel data-slot="alerta-com-acao-descricao" estado={estado}>
               <div className="text-muted-foreground [&_strong]:font-bold [&_strong]:text-current [&>p+p]:mt-1 [&_ol]:m-0 [&_ol]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current">
-                {children}
+                {semViuvasNos(children)}
               </div>
             </CorpoRecolhivel>
           )}
@@ -180,7 +181,9 @@ function AlertaComAcao({
           )}
         </div>
         {/* Ações sempre embaixo do texto, na coluna do texto (alinhadas com o título, nunca com o ícone), lado a lado e
-            centralizadas na altura uma da outra: link à esquerda, botão cheio à direita. */}
+            centralizadas na altura uma da outra: link à esquerda, botão cheio à direita. Distância até o texto: 4 px
+            quando só há links (o link tem 32 px de altura, então o texto dele fica a cerca de 10 px da descrição) e
+            8 px quando há botão cheio. */}
         {acoes != null && (
           <AcoesDoAlerta acoes={acoes} ocultarIconeNoCelular={ocultarIconeNoCelular} rotuloMaisAcoes={rotuloMaisAcoes} />
         )}
@@ -247,7 +250,7 @@ function AcoesDoAlerta({
       data-slot="alerta-com-acao-acoes"
       data-recolhidas={recolher ? "" : undefined}
       className={cn(
-        "col-start-2 mt-3 flex min-w-0 flex-nowrap items-center [&>[data-slot=link-do-alerta]]:px-0",
+        "col-start-2 mt-1 flex min-w-0 flex-nowrap items-center has-[[data-slot=botao-do-alerta]]:mt-2 [&>[data-slot=link-do-alerta]]:px-0",
         recolher ? "gap-x-2" : "gap-x-4",
         temSecundarias && !recolher && "[&>*]:shrink-0",
         ocultarIconeNoCelular && "max-sm:col-start-1",

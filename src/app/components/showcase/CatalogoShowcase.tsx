@@ -141,7 +141,7 @@ export function CatalogoShowcase() {
     const termo = busca.trim().toLowerCase();
     return itens
       .filter(i => arquivos.includes(i.nome))
-      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).toLowerCase().includes(termo));
+      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).replace(/\u00A0/g, " ").toLowerCase().includes(termo));
   }, [busca, t]);
   const semPagina = itens.filter(i => arquivos.includes(i.nome) && !i.pagina).length;
   const total = itens.filter(i => arquivos.includes(i.nome)).length;

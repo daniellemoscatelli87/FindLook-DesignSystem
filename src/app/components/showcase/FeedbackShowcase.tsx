@@ -389,7 +389,11 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
               <AlertTitle>Não foi possível importar a planilha</AlertTitle>
               <AlertDescription>
                 <p>3 linhas têm problemas:</p>
-                <p>Linha 4: o preço está vazio. Linha 9: o tamanho tem letras demais. Linha 15: falta a foto da peça.</p>
+                <ul>
+                  <li>Linha 4: o preço está vazio</li>
+                  <li>Linha 9: o tamanho tem letras demais</li>
+                  <li>Linha 15: falta a foto da peça</li>
+                </ul>
                 <p>Corrija essas linhas na planilha e importe de novo.</p>
               </AlertDescription>
             </UiAlert>
@@ -398,6 +402,19 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           <DoDont
             dos={["Deixe o alerta aberto: a maioria das mensagens cabe num título e numa descrição curta.", "Use o acordeão num erro que precisa de muito detalhe, com o título à mostra e o link \"Saiba mais\"."]}
             donts={["Esconder uma mensagem curta num acordeão: a pessoa teria de abrir para ler duas linhas.", "Abrir o acordeão só pelo título, sem o link: a pessoa pode não perceber que há mais para ler."]}
+          />
+        </SubSection>
+
+        <SubSection title="Descrição longa: em tópicos">
+          <div id="alerta-topicos" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Quando a descrição explica vários problemas (um erro com detalhes, uma lista de pendências), ela segue sempre a mesma ordem, para a pessoa achar cada parte sem ler tudo: 1) uma frase de contexto, que diz quantos e onde ("3 linhas têm problemas:"); 2) os tópicos, um por problema, curtos e sem ponto final ("Linha 4: o preço está vazio"); 3) uma frase que diz o que fazer ("Corrija essas linhas na planilha e importe de novo."). Os tópicos usam a lista do próprio alerta (ul ou ol dentro da descrição), com o marcador na cor da descrição. Veja o exemplo do acordeão acima.
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Um tópico por problema, começando pelo lugar (linha, campo, peça) e depois o que está errado.", "Terminar com uma frase que diz o que fazer."]}
+            donts={["Juntar vários problemas numa frase corrida: a pessoa precisa ler tudo para achar o dela.", "Usar tópicos para uma mensagem de uma ou duas frases."]}
           />
         </SubSection>
 

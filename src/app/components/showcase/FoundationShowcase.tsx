@@ -332,6 +332,27 @@ export function FoundationShowcase() {
           ))}
         </GradeDeCards>
 
+        {/* ── Sem viúvas ── */}
+        <div id="sem-viuvas" className="scroll-mt-32 space-y-3">
+          <div className="flex items-center gap-3">
+            <h3 className="text-label font-bold text-foreground uppercase tracking-[0.07em]">Sem viúvas</h3>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t("Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção (e, a, o, ou, de, do, da, no, na, em, para, com…). A palavra curta fica presa à seguinte, e as duas mudam de linha juntas. Vale para todo texto: títulos, descrições, alertas, rótulos, textos de ajuda, botões, documentação e exemplos. Os componentes de texto do DS (alertas, moldura de conta, cabeçalho da página, estados vazios, campos e as etapas do cadastro) já aplicam a regra; em texto escrito à mão fora deles, use semViuvas (ui/sem-viuvas.ts), que prende a palavra curta à seguinte com um espaço que não quebra.", "Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção (e, a, o, ou, de, do, da, no, na, em, para, com…). A palavra curta fica presa à seguinte, e as duas mudam de linha juntas. Vale para todo texto: títulos, descrições, alertas, rótulos, textos de ajuda, botões, documentação e exemplos. Os componentes de texto do DS (alertas, moldura de conta, cabeçalho da página, estados vazios, campos e as etapas do cadastro) já aplicam a regra; em texto escrito à mão fora deles, use semViuvas (ui/sem-viuvas.ts), que prende a palavra curta à seguinte com um espaço que não quebra.")}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-error-text">Não faça</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">Não foi possível importar a<br />planilha</p>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-success-text">Faça</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">Não foi possível importar<br />a planilha</p>
+            </div>
+          </div>
+        </div>
+
         {/* ── Plus Jakarta Sans — escala ── */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">

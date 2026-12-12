@@ -594,7 +594,7 @@ export function StepperShowcase() {
     {
       id: "stepper-modelo-barra", modelo: "barra", selo: t("Model 2", "Modelo 2"),
       titulo: t("Progress bar", "Barra de progresso"),
-      ideia: t("“Step 2 of 5”, the name of the step and the next one, over a bar split into equal parts. Only the colored parts, without icons, each one solid and in the color of the state: light green (done), light pink (needs attention), light amber (waiting), the filled brand color, pulsing (current), light blue (next) and light gray (disabled). The notice in the content area explains the state.", "“Etapa 2 de 5”, o nome da etapa e a próxima, sobre uma barra dividida em partes iguais. Só as partes coloridas, sem ícones, cada uma sólida e na cor do estado: verde claro (feita), rosa claro (precisa de atenção), âmbar claro (aguardando), a cor da marca cheia, pulsando (atual), azul claro (próxima) e cinza claro (desabilitada). Quem explica o estado é o aviso da área de conteúdo."),
+      ideia: t("“Step 2 of 5” and the name of the step on the left, the percentage done on the right (“40% done”), over a bar split into equal parts. Only the colored parts, without icons, each one solid and in the color of the state: light green (done), light pink (needs attention), light amber (waiting), the filled brand color, pulsing (current), light blue (next) and light gray (disabled). The notice in the content area explains the state.", "“Etapa 2 de 5” e o nome da etapa à esquerda, o percentual concluído à direita (“40% concluído”), sobre uma barra dividida em partes iguais. Só as partes coloridas, sem ícones, cada uma sólida e na cor do estado: verde claro (feita), rosa claro (precisa de atenção), âmbar claro (aguardando), a cor da marca cheia, pulsando (atual), azul claro (próxima) e cinza claro (desabilitada). Quem explica o estado é o aviso da área de conteúdo."),
       estados: [
         [t("To fill in", "A preencher"), t("Light blue part.", "Parte azul clara.")],
         [t("Being filled in", "Em preenchimento"), t("Part in the filled brand color, pulsing like the pillar dots, and the name above.", "Parte na cor da marca cheia, pulsando como as bolinhas da Lista de pilares, e o nome em cima.")],
@@ -604,7 +604,7 @@ export function StepperShowcase() {
         [t("Blocked", "Bloqueada"), t("Part in the same light gray as the disabled marker of the other models.", "Parte no mesmo cinza claro do marcador desabilitado dos outros modelos.")],
       ],
       larguras: [
-        t("The same; “Next” hides below 384 px; the signs in the middle of the bar are 24 px (32 px from 640 px).", "Igual; “Próxima” some abaixo de 384 px; os sinais no meio da barra têm 24 px (32 px a partir de 640 px)."),
+        t("The same; the percentage stays on every width; the signs in the middle of the bar are 24 px (32 px from 640 px).", "Igual; o percentual aparece em todas as larguras; os sinais no meio da barra têm 24 px (32 px a partir de 640 px)."),
         t("The same.", "Igual."),
         t("The same.", "Igual."),
       ],
@@ -681,8 +681,8 @@ export function StepperShowcase() {
         <FluxoDeExemplo modelo="abas" rotulo={t("Steps of the sign-up", "Etapas do cadastro")} inicio={1} />
         <p className="text-body-sm text-muted-foreground">
           {t(
-            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost). After Company and Address, a notice appears above the title and stays on the next steps until you close it.",
-            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde). Depois de Empresa e de Endereço, um aviso aparece acima do título e fica nas etapas seguintes até você fechar.",
+            "Try it: Continue and Back move between steps; a done step opens again with a click (nothing typed is lost). After Company and Address, a notice appears at the top of the step and stays on the next steps until you close it.",
+            "Experimente: Continuar e Voltar mudam de etapa; uma etapa feita abre de novo com um clique (nada do que foi digitado se perde). Depois de Empresa e de Endereço, um aviso aparece no topo da etapa e fica nas etapas seguintes até você fechar.",
           )}
         </p>
       </section>
@@ -853,7 +853,7 @@ export function StepperShowcase() {
             [t("Short choice", "Escolha curta"), "SegmentedControl", t("2 or 3 options of one or two words.", "2 ou 3 opções de uma ou duas palavras.")],
             [t("Review", "Revisão"), "ListaDeRevisao · BlocoDeRevisao · LinhaDeDado", t("Last step before sending.", "Última etapa antes de enviar.")],
             [t("Errors", "Erros"), "Campo erro · irAoPrimeiroErro · AnuncioDeErros", t("On Continue: the error only below each field, even with 2 or more, and the focus on the first field with an error; screen readers hear how many fields to check.", "Ao Continuar: o erro só embaixo de cada campo, mesmo com 2 ou mais, e o foco no primeiro campo com erro; o leitor de tela ouve quantos campos conferir.")],
-            [t("Step notices", "Avisos da etapa"), "MolduraDoCadastro aviso · AlertaComAcao", t("A step needs attention (error) or is waiting (warning, with the clock): above the title, until the person closes it.", "Uma etapa precisa de atenção (erro) ou está aguardando (aviso, com o relógio): acima do título, até a pessoa fechar.")],
+            [t("Step notices", "Avisos da etapa"), "MolduraDoCadastro aviso · AlertaComAcao", t("A step needs attention (error) or is waiting (warning, with the clock): at the top of the step, until the person closes it.", "Uma etapa precisa de atenção (erro) ou está aguardando (aviso, com o relógio): no topo da etapa, até a pessoa fechar.")],
             [t("Completion", "Conclusão"), "EstadoFinal", t("After sending, in the same frame.", "Depois de enviar, na mesma moldura.")],
           ]}
         />
@@ -861,8 +861,8 @@ export function StepperShowcase() {
           <p className="text-subtitle font-bold text-foreground">{t("Step notices", "Avisos da etapa")}</p>
           <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
             {t(
-              "The Stepper only marks the step; the message goes in the content area. A notice box, the Alert with action of the DS, sits above the title of the step: red with the “!” when a step needs attention, amber with the clock when a step is waiting. It stays on the next steps until the person closes it with the X. The box is only for situations of the whole step; field errors appear only below each field, even with 2 or more, never in a box or a summary on top.",
-              "O Stepper só marca a etapa; a mensagem vai na área de conteúdo. Uma caixa de aviso, o Alerta com ação do DS, fica acima do título da etapa: vermelha com o “!” quando uma etapa precisa de atenção, âmbar com o relógio quando uma etapa está aguardando. Ela fica nas etapas seguintes até a pessoa fechar no X. A caixa é só para situações da etapa inteira; os erros de campo aparecem só embaixo de cada campo, mesmo com 2 ou mais, nunca numa caixa nem num resumo no topo.",
+              "The Stepper only marks the step; the message goes in the content area. A notice box, the Alert with action of the DS, sits at the top of the step, above the explanation: red with the “!” when a step needs attention, amber with the clock when a step is waiting. It stays on the next steps until the person closes it with the X. The box is only for situations of the whole step; field errors appear only below each field, even with 2 or more, never in a box or a summary on top.",
+              "O Stepper só marca a etapa; a mensagem vai na área de conteúdo. Uma caixa de aviso, o Alerta com ação do DS, fica no topo da etapa, acima da explicação: vermelha com o “!” quando uma etapa precisa de atenção, âmbar com o relógio quando uma etapa está aguardando. Ela fica nas etapas seguintes até a pessoa fechar no X. A caixa é só para situações da etapa inteira; os erros de campo aparecem só embaixo de cada campo, mesmo com 2 ou mais, nunca numa caixa nem num resumo no topo.",
             )}
           </p>
           <AvisosNaEtapa />

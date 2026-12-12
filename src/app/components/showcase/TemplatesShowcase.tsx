@@ -19,6 +19,7 @@ import {
   ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb, Star, ArrowRight,
   Store, Heart, MessageCircle, FileSpreadsheet, CalendarCheck,
   Smartphone, Shirt, LogOut, CheckCheck, MailOpen, LifeBuoy, BookOpen,
+  LockKeyhole,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar,
@@ -416,8 +417,13 @@ function AuthTemplate() {
               required
               minLength={entrar ? undefined : 8}
               autoComplete={entrar ? "current-password" : "new-password"}
-              ajuda={entrar ? <LinkDeTexto href="#template-auth">Esqueci minha senha</LinkDeTexto> : "Use pelo menos 8 caracteres."}
+              ajuda={entrar ? undefined : "Use pelo menos 8 caracteres."}
             />
+            {entrar && (
+              <Button variant="link" type="button" size="sm" className="!mt-1 gap-2 px-0 has-[>svg]:px-0">
+                <LockKeyhole aria-hidden /> Esqueci minha senha
+              </Button>
+            )}
             {!entrar && (
               <div className="flex items-start gap-3">
                 <Checkbox id={`${pre}-termos`} required className="mt-0.5" />
