@@ -775,7 +775,7 @@ toast.success("Fotos enviadas.", { id }); // quando terminar`}</code></pre>
         <SubSection title={t("Formulário com mais de 5 etapas", "Formulário com mais de 5 etapas")}>
           <div id="progress-etapas" className="scroll-mt-32 space-y-4">
             <p className="text-body-sm text-muted-foreground">
-              {t("Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+              {t("Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
             </p>
             <DemoProgressoDoCadastro />
           </div>

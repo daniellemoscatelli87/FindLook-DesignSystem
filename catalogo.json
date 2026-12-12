@@ -3066,7 +3066,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 56,
+          "linha": 57,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3074,7 +3074,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 59,
+          "linha": 60,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3082,7 +3082,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 78,
+          "linha": 79,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3090,7 +3090,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 101,
+          "linha": 102,
           "descricao": "",
           "props": [
             "variante",
@@ -3107,7 +3107,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 175,
+          "linha": 176,
           "descricao": "",
           "props": [
             "aberta",
@@ -3121,7 +3121,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 228,
+          "linha": 229,
           "descricao": "",
           "props": [
             "etapas",
@@ -3143,7 +3143,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 339,
+          "linha": 341,
           "descricao": "",
           "props": [
             "titulo",
@@ -3163,7 +3163,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 392,
+          "linha": 394,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3181,7 +3181,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 472,
+          "linha": 474,
           "descricao": "",
           "props": [
             "icone",
@@ -3198,7 +3198,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 497,
+          "linha": 499,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3210,7 +3210,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 520,
+          "linha": 522,
           "descricao": "",
           "props": [
             "valor",
@@ -3227,7 +3227,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 544,
+          "linha": 546,
           "descricao": "",
           "props": [
             "rotulo",
