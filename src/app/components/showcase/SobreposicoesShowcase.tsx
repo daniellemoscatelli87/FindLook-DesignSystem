@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import {
-  AppWindow, BarChart3, Bell, Clock, ClipboardList, Eye, FileText, Inbox, Lock, Maximize2, MessageCircle, PanelBottom, PanelRight,
+  AppWindow, BarChart3, Bell, Clock, ClipboardList, Download, Eye, FileText, Inbox, Lock, Maximize2, MessageCircle, PanelBottom, PanelRight,
   PencilLine, RefreshCw, Settings2, SlidersHorizontal, Smartphone, Store, UsersRound, X,
 } from "lucide-react";
 import { useI18n } from "../../i18n";
@@ -26,7 +26,6 @@ import { Progress } from "../ui/progress";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { Card, CardContent } from "../ui/card";
 import { CardIndicador, IconeComBase } from "../ui/painel-dados";
-import { EtiquetaComMarcador } from "../ui/etiqueta";
 import {
   MolduraDoCadastro, ProgressoDoCadastro, AvisoDeObrigatorios, EtapaDoCadastro, BarraDaEtapa, LinhaDeDado,
 } from "../ui/cadastro-lojista";
@@ -53,7 +52,7 @@ function DemoDoModelo({ modelo, rotulo, icone }: { modelo: ModeloDeSobreposicao;
   const { t } = useI18n();
   const textos: Record<ModeloDeSobreposicao, string> = {
     grande: t("No centro, com 840 px de largura e a página ainda visível em volta.", "No centro, com 840 px de largura e a página ainda visível em volta."),
-    "extra-grande": t("No centro, com 1200 px de largura e até quase a altura toda, para conteúdo largo.", "No centro, com 1200 px de largura e até quase a altura toda, para conteúdo largo."),
+    "extra-grande": t("No centro, com 1200 px de largura e até 90% da altura, para conteúdo largo.", "No centro, com 1200 px de largura e até 90% da altura, para conteúdo largo."),
     "tela-cheia": t("Ocupa a tela inteira; a página some até a tarefa terminar.", "Ocupa a tela inteira; a página some até a tarefa terminar."),
     lateral: t("Entra pela lateral; a página continua visível ao lado.", "Entra pela lateral; a página continua visível ao lado."),
     inferior: t("Sobe da parte de baixo; arraste a alça para baixo para fechar.", "Sobe da parte de baixo; arraste a alça para baixo para fechar."),
@@ -62,17 +61,18 @@ function DemoDoModelo({ modelo, rotulo, icone }: { modelo: ModeloDeSobreposicao;
     <Sobreposicao>
       <Abrir icone={icone}>{rotulo}</Abrir>
       <SobreposicaoConteudo modelo={modelo} rotuloFechar={t("Fechar", "Fechar")}>
-        <SobreposicaoCabecalho etiqueta={t("Exemplo", "Exemplo")} titulo={rotulo} descricao={textos[modelo]} />
+        <SobreposicaoCabecalho titulo={rotulo} descricao={textos[modelo]} />
         <SobreposicaoCorpo>
           <div className="space-y-4 pb-4 text-body leading-relaxed text-muted-foreground">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <p key={n}>
-                {t("O corpo é a única área que rola. O cabeçalho e a barra de ações ficam fixos, e o conteúdo passa por baixo dos degradês deles.", "O corpo é a única área que rola. O cabeçalho e a barra de ações ficam fixos, e o conteúdo passa por baixo dos degradês deles.")}
+                {t("O corpo é a única área que rola. Role e veja: o cabeçalho encolhe e ganha uma faixa clara; a barra de ações mostra a faixa enquanto há conteúdo embaixo.", "O corpo é a única área que rola. Role e veja: o cabeçalho encolhe e ganha uma faixa clara; a barra de ações mostra a faixa enquanto há conteúdo embaixo.")}
               </p>
             ))}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Fechar", "Fechar")}</Button></SobreposicaoFechar>
           <SobreposicaoFechar asChild><Button>{t("Entendi", "Entendi")}</Button></SobreposicaoFechar>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
@@ -139,7 +139,7 @@ function CadastroEmJanela() {
     >
       <Abrir icone={<ClipboardList aria-hidden />}>{t("Abrir o cadastro", "Abrir o cadastro")}</Abrir>
       <SobreposicaoConteudo modelo="grande" alturaFixa modeloNoCelular="lateral" rotuloFechar={t("Fechar cadastro", "Fechar cadastro")}>
-        <SobreposicaoCabecalho etiqueta={t("Parceiros", "Parceiros")} titulo={t("Quero ser parceiro", "Quero ser parceiro")} compactarAoRolar={!enviado}>
+        <SobreposicaoCabecalho titulo={t("Quero ser parceiro", "Quero ser parceiro")} compactarAoRolar={!enviado}>
           {!enviado && (
             <>
               <ProgressoDoCadastro etapas={etapas} atual={atual} rotulo={t("Etapas do cadastro", "Etapas do cadastro")} />
@@ -226,7 +226,7 @@ function CadastroDaLojaEmTelaCheia() {
     >
       <Abrir icone={<Store aria-hidden />}>{t("Abrir o cadastro da loja", "Abrir o cadastro da loja")}</Abrir>
       <SobreposicaoConteudo modelo="tela-cheia" rotuloFechar={t("Fechar cadastro", "Fechar cadastro")}>
-        <SobreposicaoCabecalho etiqueta={t("Lojas", "Lojas")} titulo={t("Cadastro da loja", "Cadastro da loja")} />
+        <SobreposicaoCabecalho titulo={t("Cadastro da loja", "Cadastro da loja")} />
         <SobreposicaoCorpo className="flex flex-col px-0 pb-0 sm:px-0">
           <CadastroEmEtapasDemo key={versao} dentroDeJanela onPendenteChange={setPendente} onSalvandoChange={setSalvando} />
         </SobreposicaoCorpo>
@@ -236,16 +236,31 @@ function CadastroDaLojaEmTelaCheia() {
 }
 
 /* ── 3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular ── */
-function DetalhesDoItem() {
+/* A ação de apoio (o comprovante) é um botão link com ícone, em dois lugares possíveis: no cabeçalho, como barra de
+   ferramentas, ou no fim do conteúdo. As ações da base ficam para fechar e para a ação principal. */
+type LugarDoComprovante = "cabecalho" | "fim";
+function DetalhesDoItem({ comprovante = "cabecalho", rotulo }: { comprovante?: LugarDoComprovante; rotulo?: string }) {
   const { t } = useI18n();
+  const botaoComprovante = (
+    <Button variant="link" className="h-auto px-0 py-1 has-[>svg]:px-0"><FileText aria-hidden />{t("Comprovante", "Comprovante")}</Button>
+  );
   return (
     <Sobreposicao>
-      <Abrir icone={<Eye aria-hidden />}>{t("Ver detalhes do pedido", "Ver detalhes do pedido")}</Abrir>
+      <Abrir icone={<Eye aria-hidden />}>{rotulo ?? t("Ver detalhes do pedido", "Ver detalhes do pedido")}</Abrir>
       <SobreposicaoConteudo modelo="grande" modeloNoCelular="inferior" rotuloFechar={t("Fechar detalhes", "Fechar detalhes")}>
-        <SobreposicaoCabecalho etiqueta={t("Pedido", "Pedido")} titulo={t("Pedido 1042", "Pedido 1042")} descricao={t("Feito em 3 de março, às 14h20.", "Feito em 3 de março, às 14h20.")} />
+        <SobreposicaoCabecalho
+          situacao={<ChipDeEstado tom="sucesso">{t("Entregue", "Entregue")}</ChipDeEstado>}
+          titulo={t("Pedido 1042", "Pedido 1042")}
+          descricao={t("Feito em 3 de março, às 14h20.", "Feito em 3 de março, às 14h20.")}
+        >
+          {comprovante === "cabecalho" && (
+            <div role="toolbar" aria-label={t("Ações do pedido", "Ações do pedido")} className="flex flex-wrap items-center gap-x-6">
+              {botaoComprovante}
+            </div>
+          )}
+        </SobreposicaoCabecalho>
         <SobreposicaoCorpo>
-          <div className="space-y-6 pb-4">
-            <ChipDeEstado tom="sucesso">{t("Entregue", "Entregue")}</ChipDeEstado>
+          <div className="flex flex-col gap-6 pb-4">
             <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <LinhaDeDado rotulo={t("Cliente", "Cliente")} valor="Ana Lima" />
               <LinhaDeDado rotulo={t("Pagamento", "Pagamento")} valor={t("Cartão, 2 parcelas", "Cartão, 2 parcelas")} />
@@ -253,10 +268,11 @@ function DetalhesDoItem() {
               <LinhaDeDado rotulo={t("Entrega", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
               <LinhaDeDado rotulo={t("Observações", "Observações")} vazio={t("Nenhuma", "Nenhuma")} />
             </dl>
+            {comprovante === "fim" && <div className="border-t border-border pt-4">{botaoComprovante}</div>}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
-          <Button variant="secondary"><FileText aria-hidden />{t("Comprovante", "Comprovante")}</Button>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Fechar", "Fechar")}</Button></SobreposicaoFechar>
           <Button><PencilLine aria-hidden />{t("Editar", "Editar")}</Button>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
@@ -277,7 +293,7 @@ function AnaliseEmJanela() {
     <Sobreposicao>
       <Abrir icone={<BarChart3 aria-hidden />}>{t("Abrir a análise", "Abrir a análise")}</Abrir>
       <SobreposicaoConteudo modelo="extra-grande" modeloNoCelular="tela-cheia" rotuloFechar={t("Fechar análise", "Fechar análise")}>
-        <SobreposicaoCabecalho etiqueta={t("Relatório", "Relatório")} titulo={t("De onde vêm os novos contatos", "De onde vêm os novos contatos")} descricao={t("Últimos 30 dias, comparados com os 30 anteriores.", "Últimos 30 dias, comparados com os 30 anteriores.")} />
+        <SobreposicaoCabecalho titulo={t("De onde vêm os novos contatos", "De onde vêm os novos contatos")} descricao={t("Últimos 30 dias, comparados com os 30 anteriores.", "Últimos 30 dias, comparados com os 30 anteriores.")} />
         <SobreposicaoCorpo>
           <div className="space-y-8 pb-6">
             <GradeDeCards colunas={{ base: 1, sm: 3 }}>
@@ -299,6 +315,10 @@ function AnaliseEmJanela() {
             </div>
           </div>
         </SobreposicaoCorpo>
+        <SobreposicaoAcoes>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Fechar", "Fechar")}</Button></SobreposicaoFechar>
+          <Button><Download aria-hidden />{t("Baixar relatório", "Baixar relatório")}</Button>
+        </SobreposicaoAcoes>
       </SobreposicaoConteudo>
     </Sobreposicao>
   );
@@ -325,8 +345,8 @@ function EdicaoNoPainel() {
       textosDaConfirmacao={{
         titulo: t("Sair sem salvar?", "Sair sem salvar?"),
         descricao: t("As alterações neste contato vão se perder.", "As alterações neste contato vão se perder."),
-        ficar: t("Continuar editando", "Continuar editando"),
-        sair: t("Sair sem salvar", "Sair sem salvar"),
+        ficar: t("Continuar", "Continuar"),
+        sair: t("Sair", "Sair"),
       }}
     >
       <Abrir icone={<PencilLine aria-hidden />}>{t("Editar um contato", "Editar um contato")}</Abrir>
@@ -388,7 +408,8 @@ function ConfiguracoesNaFolha() {
           </ul>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
-          <SobreposicaoFechar asChild><Button>{t("Pronto", "Pronto")}</Button></SobreposicaoFechar>
+          <SobreposicaoFechar asChild><Button variant="secondary">{t("Cancelar", "Cancelar")}</Button></SobreposicaoFechar>
+          <SobreposicaoFechar asChild><Button>{t("Salvar", "Salvar")}</Button></SobreposicaoFechar>
         </SobreposicaoAcoes>
       </SobreposicaoConteudo>
     </Sobreposicao>
@@ -453,7 +474,8 @@ function DemoDeEstados() {
           </SobreposicaoCorpo>
           {(estado === "erro" || estado === "validacao" || estado === "processando") && (
             <SobreposicaoAcoes>
-              {estado === "erro" && <Button><RefreshCw aria-hidden />{t("Tentar de novo", "Tentar de novo")}</Button>}
+              <SobreposicaoFechar asChild><Button variant="secondary" disabled={processando}>{t("Cancelar", "Cancelar")}</Button></SobreposicaoFechar>
+              {estado === "erro" && <Button><RefreshCw aria-hidden />{t("Tentar novamente", "Tentar novamente")}</Button>}
               {estado === "validacao" && <Button>{t("Importar", "Importar")}</Button>}
               {estado === "processando" && <Button carregando={processando} textoCarregando={t("Importando…", "Importando…")}>{t("Importar", "Importar")}</Button>}
             </SobreposicaoAcoes>
@@ -471,7 +493,6 @@ function EsbocoDaAnatomia() {
     <div className="flex justify-center bg-muted p-4 sm:p-8">
       <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-xl)]">
         <div data-parte="cabecalho" className="ds-painel-lateral__topo ds-painel-lateral__topo--sobre relative z-10 px-4 pt-4 pr-14">
-          <div data-parte="etiqueta" className="mb-2 w-fit"><EtiquetaComMarcador tamanho="p">{t("Parceiros", "Parceiros")}</EtiquetaComMarcador></div>
           <p data-parte="titulo" className="text-h4 font-extrabold leading-tight tracking-[-0.025em] text-foreground">{t("Quero ser parceiro", "Quero ser parceiro")}</p>
           <p data-parte="descricao" className="mt-1 text-label text-muted-foreground">{t("Texto de apoio opcional.", "Texto de apoio opcional.")}</p>
           <div data-parte="extra" className="mt-4 space-y-2">
@@ -483,7 +504,7 @@ function EsbocoDaAnatomia() {
         <div data-parte="corpo" className="ds-painel-lateral__corpo space-y-3 px-4">
           {[1, 2].map((n) => <div key={n} className="space-y-2"><Skeleton className="h-4 w-1/2" /><Skeleton className="h-10 w-full" /></div>)}
         </div>
-        <div data-parte="acoes" className="ds-painel-lateral__acoes flex justify-end gap-3 px-4">
+        <div data-parte="acoes" className="ds-painel-lateral__acoes flex justify-between gap-3 px-4 *:min-w-0 *:flex-1">
           <Button size="sm" variant="secondary" tabIndex={-1}>{t("Voltar", "Voltar")}</Button>
           <Button size="sm" tabIndex={-1}>{t("Continuar", "Continuar")}</Button>
         </div>
@@ -504,10 +525,10 @@ function Miniatura({ modelo }: { modelo: ModeloDeSobreposicao }) {
   };
   return (
     <div aria-hidden className="relative h-28 overflow-hidden rounded-md border border-border bg-muted">
-      <div className="absolute inset-x-4 top-4 space-y-2 opacity-60"><div className="h-2 w-1/3 rounded-full bg-border-strong" /><div className="h-2 w-2/3 rounded-full bg-border" /><div className="h-2 w-1/2 rounded-full bg-border" /></div>
+      <div className="absolute inset-x-4 top-4 space-y-2 opacity-60"><div className="h-2 w-1/3 rounded-full bg-[var(--border-strong)]" /><div className="h-2 w-2/3 rounded-full bg-border" /><div className="h-2 w-1/2 rounded-full bg-border" /></div>
       <div className="absolute inset-0 bg-sobreposicao" />
       <div className={`absolute bg-card shadow-[var(--shadow-lg)] ${caixa[modelo]}`}>
-        {modelo === "inferior" && <div className="mx-auto mt-1 h-1 w-6 rounded-full bg-border-strong" />}
+        {modelo === "inferior" && <div className="mx-auto mt-1 h-1 w-6 rounded-full bg-[var(--border-strong)]" />}
         <div className="m-2 h-2 w-1/2 rounded-full bg-[var(--primary-muted)]" />
       </div>
     </div>
@@ -517,8 +538,8 @@ function Miniatura({ modelo }: { modelo: ModeloDeSobreposicao }) {
 export function SobreposicoesShowcase() {
   const { t } = useI18n();
   const modelos: { id: ModeloDeSobreposicao; nome: string; icone: React.ReactNode; medidas: string; uso: string }[] = [
-    { id: "grande", nome: t("Janela grande", "Janela grande"), icone: <AppWindow aria-hidden />, medidas: t("840 px × até 90% da altura", "840 px × até 90% da altura"), uso: t("Formulários, fluxos em etapas, detalhes de um item.", "Formulários, fluxos em etapas, detalhes de um item.") },
-    { id: "extra-grande", nome: t("Janela extra grande", "Janela extra grande"), icone: <Maximize2 aria-hidden />, medidas: t("1200 px × até a tela menos 64 px", "1200 px × até a tela menos 64 px"), uso: t("Tabelas largas, comparações, análises.", "Tabelas largas, comparações, análises.") },
+    { id: "grande", nome: t("Janela grande", "Janela grande"), icone: <AppWindow aria-hidden />, medidas: t("840 px; altura do conteúdo, até 90% da tela", "840 px; altura do conteúdo, até 90% da tela"), uso: t("Formulários, fluxos em etapas, detalhes de um item.", "Formulários, fluxos em etapas, detalhes de um item.") },
+    { id: "extra-grande", nome: t("Janela extra grande", "Janela extra grande"), icone: <Maximize2 aria-hidden />, medidas: t("1200 px × até 90% da altura", "1200 px × até 90% da altura"), uso: t("Tabelas largas, comparações, análises.", "Tabelas largas, comparações, análises.") },
     { id: "tela-cheia", nome: t("Tela cheia", "Tela cheia"), icone: <Smartphone aria-hidden />, medidas: t("A tela inteira", "A tela inteira"), uso: t("Jornadas longas e imersivas; editores.", "Jornadas longas e imersivas; editores.") },
     { id: "lateral", nome: t("Painel lateral", "Painel lateral"), icone: <PanelRight aria-hidden />, medidas: t("540 px (640 px na versão larga); largura toda no celular", "540 px (640 px na versão larga); largura toda no celular"), uso: t("Tarefas complementares: contato, edição, filtros.", "Tarefas complementares: contato, edição, filtros.") },
     { id: "inferior", nome: t("Folha inferior", "Folha inferior"), icone: <PanelBottom aria-hidden />, medidas: t("Até 92% da altura; 640 px centralizada no computador", "Até 92% da altura; 640 px centralizada no computador"), uso: t("Escolhas e ajustes rápidos, sobretudo no celular.", "Escolhas e ajustes rápidos, sobretudo no celular.") },
@@ -532,7 +553,7 @@ export function SobreposicoesShowcase() {
         ? {
             ...m,
             nome: t("Janela grande e extra grande", "Janela grande e extra grande"),
-            medidas: t("840 px × até 90% da altura, ou 1200 px × até a tela menos 64 px", "840 px × até 90% da altura, ou 1200 px × até a tela menos 64 px"),
+            medidas: t("840 px ou 1200 px; altura do conteúdo, até 90% da tela", "840 px ou 1200 px; altura do conteúdo, até 90% da tela"),
             uso: t("Formulários, fluxos em etapas e detalhes de um item; a extra grande para tabelas largas, comparações e análises.", "Formulários, fluxos em etapas e detalhes de um item; a extra grande para tabelas largas, comparações e análises."),
             codigos: ["grande", "extra-grande"],
           }
@@ -582,14 +603,13 @@ export function SobreposicoesShowcase() {
               rotulo={t("Janela grande, na largura do celular", "Janela grande, na largura do celular")}
               exemplo={<EsbocoDaAnatomia />}
               partes={[
-                { nome: t("Cabeçalho", "Cabeçalho"), descricao: t("Fixo. Uma faixa clara que se dissolve sobre o corpo; o conteúdo rola por baixo do degradê.", "Fixo. Uma faixa clara que se dissolve sobre o corpo; o conteúdo rola por baixo do degradê."), seletor: '[data-parte="cabecalho"]' },
-                { nome: t("Etiqueta", "Etiqueta"), descricao: t("Opcional. Etiqueta com marcador, tamanho P no celular e M a partir de 640 px.", "Opcional. Etiqueta com marcador, tamanho P no celular e M a partir de 640 px."), seletor: '[data-parte="etiqueta"]' },
+                { nome: t("Cabeçalho", "Cabeçalho"), descricao: t("Fixo. Sem rolagem, fica no branco da caixa; quando o corpo rola, ganha uma faixa clara que se dissolve sobre o conteúdo e encolhe: a descrição some e fica só o título, menor.", "Fixo. Sem rolagem, fica no branco da caixa; quando o corpo rola, ganha uma faixa clara que se dissolve sobre o conteúdo e encolhe: a descrição some e fica só o título, menor."), seletor: '[data-parte="cabecalho"]' },
                 { nome: t("Título", "Título"), descricao: t("Obrigatório. 20 px no celular, 32 px a partir de 640 px. Dá o nome da janela para os leitores de tela.", "Obrigatório. 20 px no celular, 32 px a partir de 640 px. Dá o nome da janela para os leitores de tela."), seletor: '[data-parte="titulo"]' },
                 { nome: t("Descrição", "Descrição"), descricao: t("Opcional. Uma frase curta sobre para que serve a janela.", "Opcional. Uma frase curta sobre para que serve a janela."), seletor: '[data-parte="descricao"]' },
-                { nome: t("Conteúdo extra do cabeçalho", "Conteúdo extra do cabeçalho"), descricao: t("Opcional. Por exemplo, o progresso de um cadastro; continua visível quando o cabeçalho encolhe.", "Opcional. Por exemplo, o progresso de um cadastro; continua visível quando o cabeçalho encolhe."), seletor: '[data-parte="extra"]' },
+                { nome: t("Conteúdo extra do cabeçalho", "Conteúdo extra do cabeçalho"), descricao: t("Opcional. Por exemplo, o progresso de um cadastro ou uma barra de ferramentas; continua visível quando o cabeçalho encolhe.", "Opcional. Por exemplo, o progresso de um cadastro ou uma barra de ferramentas; continua visível quando o cabeçalho encolhe."), seletor: '[data-parte="extra"]' },
                 { nome: t("Botão fechar", "Botão fechar"), descricao: t("Sempre presente, no canto superior direito, com 36 px (44 px de área de toque).", "Sempre presente, no canto superior direito, com 36 px (44 px de área de toque)."), seletor: '[data-parte="fechar"]' },
                 { nome: t("Corpo", "Corpo"), descricao: t("A única área que rola.", "A única área que rola."), seletor: '[data-parte="corpo"]' },
-                { nome: t("Ações", "Ações"), descricao: t("Opcional, fixa na base. A ação principal à direita e a secundária antes dela; só um botão cheio.", "Opcional, fixa na base. A ação principal à direita e a secundária antes dela; só um botão cheio."), seletor: '[data-parte="acoes"]' },
+                { nome: t("Ações", "Ações"), descricao: t("Fixa na base. Sempre duas ações: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; só um botão cheio. No celular, lado a lado, dividindo a largura. A faixa clara aparece só enquanto há conteúdo embaixo.", "Fixa na base. Sempre duas ações: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; só um botão cheio. No celular, lado a lado, dividindo a largura. A faixa clara aparece só enquanto há conteúdo embaixo."), seletor: '[data-parte="acoes"]' },
                 { nome: t("Nota do rodapé", "Nota do rodapé"), descricao: t("Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\".", "Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\"."), seletor: '[data-parte="rodape"]' },
               ]}
             />
@@ -610,7 +630,7 @@ export function SobreposicoesShowcase() {
                 atributos={[
                   { prop: "modelo", nome: t("Modelo", "Modelo"), uso: "opcional", descricao: t("\"grande\", \"extra-grande\", \"tela-cheia\", \"lateral\" ou \"inferior\".", "\"grande\", \"extra-grande\", \"tela-cheia\", \"lateral\" ou \"inferior\"."), padrao: "\"grande\"" },
                   { prop: "modeloNoCelular", nome: t("Modelo no celular e no tablet", "Modelo no celular e no tablet"), uso: "opcional", descricao: t("Outro modelo abaixo de 1024 px: \"tela-cheia\", \"lateral\" ou \"inferior\".", "Outro modelo abaixo de 1024 px: \"tela-cheia\", \"lateral\" ou \"inferior\".") },
-                  { prop: "alturaFixa", nome: t("Altura fixa", "Altura fixa"), uso: "opcional", descricao: t("Janelas grande e extra grande sempre na altura máxima, para não pularem quando o conteúdo muda (etapas). Sem ela, acompanham o conteúdo.", "Janelas grande e extra grande sempre na altura máxima, para não pularem quando o conteúdo muda (etapas). Sem ela, acompanham o conteúdo."), padrao: "false" },
+                  { prop: "alturaFixa", nome: t("Altura fixa", "Altura fixa"), uso: "opcional", descricao: t("Só para cadastros em etapas (com Stepper ou barra de progresso): a janela fica sempre na altura máxima, para não pular a cada etapa. Sem ela, a janela acompanha a altura do conteúdo, até 90% da tela.", "Só para cadastros em etapas (com Stepper ou barra de progresso): a janela fica sempre na altura máxima, para não pular a cada etapa. Sem ela, a janela acompanha a altura do conteúdo, até 90% da tela."), padrao: "false" },
                   { prop: "lado", nome: t("Lado", "Lado"), uso: "opcional", descricao: t("Painel lateral: \"direita\" ou \"esquerda\".", "Painel lateral: \"direita\" ou \"esquerda\"."), padrao: "\"direita\"" },
                   { prop: "larguraDoLateral", nome: t("Largura do painel lateral", "Largura do painel lateral"), uso: "opcional", descricao: t("\"md\" (500/540 px) ou \"lg\" (560/640 px).", "\"md\" (500/540 px) ou \"lg\" (560/640 px)."), padrao: "\"md\"" },
                   { prop: "rotuloFechar", nome: t("Nome do fechar", "Nome do fechar"), uso: "opcional", descricao: t("O que os leitores de tela dizem no X (\"Fechar cadastro\").", "O que os leitores de tela dizem no X (\"Fechar cadastro\")."), padrao: "\"Fechar\"" },
@@ -620,10 +640,10 @@ export function SobreposicoesShowcase() {
                 legenda={t("SobreposicaoCabecalho (o cabeçalho)", "SobreposicaoCabecalho (o cabeçalho)")}
                 atributos={[
                   { prop: "titulo", nome: t("Título", "Título"), uso: "obrigatorio", descricao: t("Curto; diz o que é a janela.", "Curto; diz o que é a janela.") },
-                  { prop: "etiqueta", nome: t("Etiqueta", "Etiqueta"), uso: "opcional", descricao: t("Contexto acima do título (P no celular, M a partir de 640 px).", "Contexto acima do título (P no celular, M a partir de 640 px).") },
+                  { prop: "situacao", nome: t("Situação", "Situação"), uso: "opcional", descricao: t("Um ChipDeEstado acima do título, com a situação do item (\"Entregue\"). Some quando o cabeçalho encolhe. Nunca uma etiqueta: dentro de janelas e painéis não se usa etiqueta (pré-título).", "Um ChipDeEstado acima do título, com a situação do item (\"Entregue\"). Some quando o cabeçalho encolhe. Nunca uma etiqueta: dentro de janelas e painéis não se usa etiqueta (pré-título).") },
                   { prop: "descricao", nome: t("Descrição", "Descrição"), uso: "opcional", descricao: t("Uma frase de apoio.", "Uma frase de apoio.") },
                   { prop: "children", nome: t("Conteúdo extra", "Conteúdo extra"), uso: "opcional", descricao: t("Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.", "Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.") },
-                  { prop: "compactarAoRolar", nome: t("Encolher ao rolar", "Encolher ao rolar"), uso: "condicional", descricao: t("Com conteúdo extra: quando o corpo rola, fica só o conteúdo extra (por exemplo, o nome da etapa e a barra).", "Com conteúdo extra: quando o corpo rola, fica só o conteúdo extra (por exemplo, o nome da etapa e a barra)."), padrao: "false" },
+                  { prop: "compactarAoRolar", nome: t("Encolher ao rolar", "Encolher ao rolar"), uso: "opcional", descricao: t("Quando o corpo rola, a descrição e a situação somem e fica só o título, menor (e o conteúdo extra, como o nome da etapa e a barra). Desligue só quando o cabeçalho precisa ficar inteiro, por exemplo numa tela de conclusão.", "Quando o corpo rola, a descrição e a situação somem e fica só o título, menor (e o conteúdo extra, como o nome da etapa e a barra). Desligue só quando o cabeçalho precisa ficar inteiro, por exemplo numa tela de conclusão."), padrao: "true" },
                 ]}
               />
             </div>
@@ -653,10 +673,11 @@ export function SobreposicoesShowcase() {
               combinacoes={[
                 { nome: t("Cadastro em etapas", "Cadastro em etapas"), atributos: ['modelo="grande"', "alturaFixa", 'modeloNoCelular="lateral"', "compactarAoRolar", "confirmarAoFechar"], quando: t("Formulários longos: progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido.", "Formulários longos: progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido."), exemplo: <div className="p-4"><CadastroEmJanela /></div> },
                 { nome: t("Cadastro da loja em tela cheia", "Cadastro da loja em tela cheia"), atributos: ['modelo="tela-cheia"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Jornada longa, com colunas de apoio ao lado do formulário: a tela toda fica para o cadastro, com o Stepper no topo. Pergunta antes de fechar quando algo foi preenchido e não fecha enquanto salva.", "Jornada longa, com colunas de apoio ao lado do formulário: a tela toda fica para o cadastro, com o Stepper no topo. Pergunta antes de fechar quando algo foi preenchido e não fecha enquanto salva."), exemplo: <div className="p-4"><CadastroDaLojaEmTelaCheia /></div> },
-                { nome: t("Detalhes de um item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"'], quando: t("Leitura de informações com uma ou duas ações. No celular sobe da parte de baixo, ao alcance do polegar.", "Leitura de informações com uma ou duas ações. No celular sobe da parte de baixo, ao alcance do polegar."), exemplo: <div className="p-4"><DetalhesDoItem /></div> },
+                { nome: t("Detalhes de um item, ação de apoio no cabeçalho", "Detalhes de um item, ação de apoio no cabeçalho"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "situacao", "children"], quando: t("Leitura de informações. A situação fica acima do título; uma ação de apoio (o comprovante) fica no cabeçalho, como barra de ferramentas, sempre à vista. Na base, Fechar e a ação principal.", "Leitura de informações. A situação fica acima do título; uma ação de apoio (o comprovante) fica no cabeçalho, como barra de ferramentas, sempre à vista. Na base, Fechar e a ação principal."), exemplo: <div className="p-4"><DetalhesDoItem comprovante="cabecalho" /></div> },
+                { nome: t("Detalhes de um item, ação de apoio no fim", "Detalhes de um item, ação de apoio no fim"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "situacao"], quando: t("A mesma leitura, com a ação de apoio depois dos dados, para quem chega ao fim da leitura. Prefira quando o conteúdo é curto.", "A mesma leitura, com a ação de apoio depois dos dados, para quem chega ao fim da leitura. Prefira quando o conteúdo é curto."), exemplo: <div className="p-4"><DetalhesDoItem comprovante="fim" rotulo={t("Ver detalhes (comprovante no fim)", "Ver detalhes (comprovante no fim)")} /></div> },
                 { nome: t("Análise", "Análise"), atributos: ['modelo="extra-grande"', 'modeloNoCelular="tela-cheia"'], quando: t("Números, gráficos e tabelas largas, sem sair da lista que os originou.", "Números, gráficos e tabelas largas, sem sair da lista que os originou."), exemplo: <div className="p-4"><AnaliseEmJanela /></div> },
                 { nome: t("Edição de um registro", "Edição de um registro"), atributos: ['modelo="lateral"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva.", "Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva."), exemplo: <div className="p-4"><EdicaoNoPainel /></div> },
-                { nome: t("Configurações", "Configurações"), atributos: ['modelo="inferior"'], quando: t("Poucos interruptores ou escolhas. Fecha ao arrastar a alça para baixo, no X ou no Esc.", "Poucos interruptores ou escolhas. Fecha ao arrastar a alça para baixo, no X ou no Esc."), exemplo: <div className="p-4"><ConfiguracoesNaFolha /></div> },
+                { nome: t("Configurações", "Configurações"), atributos: ['modelo="inferior"'], quando: t("Poucos interruptores ou escolhas, com Cancelar e Salvar. Fecha também ao arrastar a alça para baixo, no X ou no Esc.", "Poucos interruptores ou escolhas, com Cancelar e Salvar. Fecha também ao arrastar a alça para baixo, no X ou no Esc."), exemplo: <div className="p-4"><ConfiguracoesNaFolha /></div> },
               ]}
             />
           ),
@@ -670,9 +691,9 @@ export function SobreposicoesShowcase() {
                 rows={[
                   [t("Abrir", "Abrir"), t("A página escurece (300 ms) enquanto a caixa entra: as janelas grandes crescem de 95% e sobem 16 px (250 ms); a tela cheia e a folha inferior sobem da parte de baixo (400 ms); o painel lateral desliza da lateral (300 ms). O foco vai para o primeiro campo ou para a caixa.", "A página escurece (300 ms) enquanto a caixa entra: as janelas grandes crescem de 95% e sobem 16 px (250 ms); a tela cheia e a folha inferior sobem da parte de baixo (400 ms); o painel lateral desliza da lateral (300 ms). O foco vai para o primeiro campo ou para a caixa.")],
                   [t("Aberta", "Aberta"), t("A página de trás não rola nem recebe clique; o foco fica dentro; o cabeçalho e as ações ficam fixos e só o corpo rola.", "A página de trás não rola nem recebe clique; o foco fica dentro; o cabeçalho e as ações ficam fixos e só o corpo rola.")],
-                  [t("Rolar", "Rolar"), t("Com compactarAoRolar, depois de 24 px o cabeçalho guarda só o conteúdo extra; volta perto do topo.", "Com compactarAoRolar, depois de 24 px o cabeçalho guarda só o conteúdo extra; volta perto do topo.")],
+                  [t("Rolar", "Rolar"), t("Depois de 24 px, o cabeçalho encolhe: some a descrição e a situação, e fica só o título, menor (e o conteúdo extra). A faixa clara do cabeçalho aparece assim que há conteúdo passando por baixo dele; a das ações, enquanto há conteúdo embaixo. Tudo volta perto do topo.", "Depois de 24 px, o cabeçalho encolhe: some a descrição e a situação, e fica só o título, menor (e o conteúdo extra). A faixa clara do cabeçalho aparece assim que há conteúdo passando por baixo dele; a das ações, enquanto há conteúdo embaixo. Tudo volta perto do topo.")],
                   [t("Fechar", "Fechar"), t("Esc, clique no fundo escuro, o X, um botão Cancelar ou Fechar e, na folha inferior, arrastar a alça para baixo. O foco volta para o que abriu a janela.", "Esc, clique no fundo escuro, o X, um botão Cancelar ou Fechar e, na folha inferior, arrastar a alça para baixo. O foco volta para o que abriu a janela.")],
-                  [t("Dados não salvos", "Dados não salvos"), t("Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\". \"Continuar preenchendo\" é o botão principal; sair é o secundário.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\". \"Continuar preenchendo\" é o botão principal; sair é o secundário.")],
+                  [t("Dados não salvos", "Dados não salvos"), t("Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado.")],
                   [t("Processo em andamento", "Processo em andamento"), t("Com bloquearFechamento, nada fecha até terminar; o botão mostra que está trabalhando.", "Com bloquearFechamento, nada fecha até terminar; o botão mostra que está trabalhando.")],
                   [t("Menos movimento", "Menos movimento"), t("A caixa aparece sem deslizar e o cabeçalho encolhe sem animação.", "A caixa aparece sem deslizar e o cabeçalho encolhe sem animação.")],
                 ]}
@@ -682,17 +703,20 @@ export function SobreposicoesShowcase() {
           responsividade: (
             <div className="space-y-6">
               <DataTable
-                head={[t("Modelo", "Modelo"), t("Celular", "Celular"), t("Tablet", "Tablet"), t("Computador", "Computador")]}
+                head={[t("Modelo", "Modelo"), t("Celular (390 px)", "Celular (390 px)"), t("Tablet (768 px)", "Tablet (768 px)"), t("Computador (1280 px)", "Computador (1280 px)")]}
                 rows={[
-                  [t("Janela grande", "Janela grande"), t("Largura da tela menos 32 px de cada lado; melhor com modeloNoCelular", "Largura da tela menos 32 px de cada lado; melhor com modeloNoCelular"), t("Até 840 px, centralizada", "Até 840 px, centralizada"), t("840 px, até 90% da altura", "840 px, até 90% da altura")],
-                  [t("Extra grande", "Extra grande"), t("Use modeloNoCelular=\"tela-cheia\"", "Use modeloNoCelular=\"tela-cheia\""), t("Tela menos 32 px de cada lado", "Tela menos 32 px de cada lado"), t("1200 px, até a tela menos 32 px em cima e embaixo", "1200 px, até a tela menos 32 px em cima e embaixo")],
+                  [t("Janela grande", "Janela grande"), t("Tela menos 16 px de cada lado; com modeloNoCelular, vira painel lateral, folha inferior ou tela cheia", "Tela menos 16 px de cada lado; com modeloNoCelular, vira painel lateral, folha inferior ou tela cheia"), t("Até 840 px, com 32 px de margem; com modeloNoCelular, o outro modelo", "Até 840 px, com 32 px de margem; com modeloNoCelular, o outro modelo"), t("840 px; altura do conteúdo, até 90% da tela", "840 px; altura do conteúdo, até 90% da tela")],
+                  [t("Janela extra grande", "Janela extra grande"), t("Use modeloNoCelular=\"tela-cheia\"", "Use modeloNoCelular=\"tela-cheia\""), t("Tela menos 32 px de cada lado; com modeloNoCelular, o outro modelo", "Tela menos 32 px de cada lado; com modeloNoCelular, o outro modelo"), t("1200 px; altura do conteúdo, até 90% da tela", "1200 px; altura do conteúdo, até 90% da tela")],
                   [t("Tela cheia", "Tela cheia"), t("Tela inteira", "Tela inteira"), t("Tela inteira", "Tela inteira"), t("Tela inteira", "Tela inteira")],
-                  [t("Painel lateral", "Painel lateral"), t("Tela inteira", "Tela inteira"), "500 / 560 px", "540 / 640 px"],
-                  [t("Folha inferior", "Folha inferior"), t("Largura toda, até 92% da altura", "Largura toda, até 92% da altura"), t("640 px, centralizada", "640 px, centralizada"), t("640 px, centralizada", "640 px, centralizada")],
+                  [t("Painel lateral", "Painel lateral"), t("Tela inteira", "Tela inteira"), t("500 px (560 px na versão larga), altura toda", "500 px (560 px na versão larga), altura toda"), t("540 px (640 px na versão larga), altura toda", "540 px (640 px na versão larga), altura toda")],
+                  [t("Folha inferior", "Folha inferior"), t("Largura toda; altura do conteúdo, até 92% da tela", "Largura toda; altura do conteúdo, até 92% da tela"), t("640 px, centralizada, presa embaixo", "640 px, centralizada, presa embaixo"), t("640 px, centralizada, presa embaixo", "640 px, centralizada, presa embaixo")],
+                  [t("Ações (todos)", "Ações (todos)"), t("Lado a lado, dividindo a largura: secundária à esquerda, principal à direita", "Lado a lado, dividindo a largura: secundária à esquerda, principal à direita"), t("Secundária na ponta esquerda, principal na ponta direita", "Secundária na ponta esquerda, principal na ponta direita"), t("Secundária na ponta esquerda, principal na ponta direita", "Secundária na ponta esquerda, principal na ponta direita")],
+                  [t("Cabeçalho (todos)", "Cabeçalho (todos)"), t("Título de 20 px; ao rolar, 18 px", "Título de 20 px; ao rolar, 18 px"), t("Título de 32 px; ao rolar, 20 px", "Título de 32 px; ao rolar, 20 px"), t("Título de 32 px; ao rolar, 20 px", "Título de 32 px; ao rolar, 20 px")],
                 ]}
               />
               <TextoDaParte>
-                <p>{t("Troca de modelo pela tela: modeloNoCelular muda o modelo abaixo de 1024 px. O conteúdo e a anatomia continuam os mesmos, então nada precisa ser feito duas vezes. Abra o cadastro da parte Combinações no celular para ver o painel lateral; no computador ele é a janela grande.", "Troca de modelo pela tela: modeloNoCelular muda o modelo abaixo de 1024 px. O conteúdo e a anatomia continuam os mesmos, então nada precisa ser feito duas vezes. Abra o cadastro da parte Combinações no celular para ver o painel lateral; no computador ele é a janela grande.")}</p>
+                <p>{t("Troca de modelo pela tela: modeloNoCelular muda o modelo abaixo de 1024 px (celular e tablet). O conteúdo e a anatomia continuam os mesmos, então nada precisa ser feito duas vezes. Abra o cadastro da parte Combinações no celular para ver o painel lateral; no computador ele é a janela grande.", "Troca de modelo pela tela: modeloNoCelular muda o modelo abaixo de 1024 px (celular e tablet). O conteúdo e a anatomia continuam os mesmos, então nada precisa ser feito duas vezes. Abra o cadastro da parte Combinações no celular para ver o painel lateral; no computador ele é a janela grande.")}</p>
+                <p>{t("Altura: a janela acompanha o conteúdo, até 90% da tela; quando o conteúdo passa disso, só o corpo rola. A exceção é o cadastro em etapas (com Stepper ou barra de progresso): ele tem altura fixa (alturaFixa), para a janela não pular a cada etapa.", "Altura: a janela acompanha o conteúdo, até 90% da tela; quando o conteúdo passa disso, só o corpo rola. A exceção é o cadastro em etapas (com Stepper ou barra de progresso): ele tem altura fixa (alturaFixa), para a janela não pular a cada etapa.")}</p>
               </TextoDaParte>
             </div>
           ),
@@ -714,12 +738,15 @@ export function SobreposicoesShowcase() {
             <BoasPraticas
               faca={[
                 t("Escolha o modelo pela tarefa, não pelo conteúdo: o mesmo formulário pode ser janela grande no computador e painel lateral no celular.", "Escolha o modelo pela tarefa, não pelo conteúdo: o mesmo formulário pode ser janela grande no computador e painel lateral no celular."),
-                t("Mantenha um só botão cheio por janela, à direita das ações.", "Mantenha um só botão cheio por janela, à direita das ações."),
+                t("Mantenha um só botão cheio por janela: a ação principal na ponta direita e a secundária (Fechar, Cancelar, Voltar) na ponta esquerda, com rótulos de até duas palavras.", "Mantenha um só botão cheio por janela: a ação principal na ponta direita e a secundária (Fechar, Cancelar, Voltar) na ponta esquerda, com rótulos de até duas palavras."),
+                t("Use a situação (ChipDeEstado) acima do título quando o item tem um estado, como \"Entregue\".", "Use a situação (ChipDeEstado) acima do título quando o item tem um estado, como \"Entregue\"."),
                 t("Pergunte antes de fechar sempre que algo preenchido for se perder.", "Pergunte antes de fechar sempre que algo preenchido for se perder."),
                 t("Use uma página própria quando o conteúdo precisa de endereço, é muito longo ou é a tarefa principal da área.", "Use uma página própria quando o conteúdo precisa de endereço, é muito longo ou é a tarefa principal da área."),
               ]}
               naoFaca={[
                 t("Abrir uma janela em cima de outra.", "Abrir uma janela em cima de outra."),
+                t("Usar etiqueta (pré-título) dentro de janelas e painéis: o título já diz onde a pessoa está.", "Usar etiqueta (pré-título) dentro de janelas e painéis: o título já diz onde a pessoa está."),
+                t("Empilhar os botões das ações no celular: ficam sempre lado a lado, dividindo a largura.", "Empilhar os botões das ações no celular: ficam sempre lado a lado, dividindo a largura."),
                 t("Esconder o X ou tirar as outras formas de fechar.", "Esconder o X ou tirar as outras formas de fechar."),
                 t("Colocar navegação para outras páginas dentro da janela.", "Colocar navegação para outras páginas dentro da janela."),
                 t("Usar tela cheia para uma tarefa curta: esconde o contexto à toa.", "Usar tela cheia para uma tarefa curta: esconde o contexto à toa."),
@@ -760,11 +787,13 @@ export function SobreposicoesShowcase() {
               rows={[
                 [t("Respiro lateral do cabeçalho, corpo e ações", "Respiro lateral do cabeçalho, corpo e ações"), t("16 px no celular, 32 px a partir de 640 px", "16 px no celular, 32 px a partir de 640 px")],
                 [t("Respiro de cima do cabeçalho", "Respiro de cima do cabeçalho"), t("16 px no celular, 20 px a partir de 640 px", "16 px no celular, 20 px a partir de 640 px")],
-                [t("Degradê do cabeçalho", "Degradê do cabeçalho"), t("24 px, por cima do corpo", "24 px, por cima do corpo")],
-                [t("Etiqueta → título", "Etiqueta → título"), "8 px"],
+                [t("Degradê do cabeçalho", "Degradê do cabeçalho"), t("24 px, por cima do corpo; só aparece com o corpo rolado", "24 px, por cima do corpo; só aparece com o corpo rolado")],
+                [t("Faixa das ações", "Faixa das ações"), t("só aparece enquanto há conteúdo embaixo", "só aparece enquanto há conteúdo embaixo")],
+                [t("Situação → título", "Situação → título"), "8 px"],
                 [t("Título → conteúdo extra", "Título → conteúdo extra"), t("16 px (0 quando encolhido)", "16 px (0 quando encolhido)")],
-                [t("Etiqueta", "Etiqueta"), t("P (24 px) no celular, M (28 px) a partir de 640 px", "P (24 px) no celular, M (28 px) a partir de 640 px")],
                 [t("Título", "Título"), t("20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px")],
+                [t("Título encolhido", "Título encolhido"), t("18 px (text-subtitle) no celular, 20 px (text-h4) a partir de 640 px", "18 px (text-subtitle) no celular, 20 px (text-h4) a partir de 640 px")],
+                [t("Ações", "Ações"), t("secundária na ponta esquerda, principal na ponta direita; no celular, metade da largura cada, 12 px entre elas", "secundária na ponta esquerda, principal na ponta direita; no celular, metade da largura cada, 12 px entre elas")],
                 [t("Nome da etapa (conteúdo extra)", "Nome da etapa (conteúdo extra)"), t("16 px (text-body) no celular, 18 px (text-subtitle) a partir de 640 px: sempre menor que o título", "16 px (text-body) no celular, 18 px (text-subtitle) a partir de 640 px: sempre menor que o título")],
                 [t("\"Etapa X de N\"", "\"Etapa X de N\""), t("12 px (text-label), em maiúsculas", "12 px (text-label), em maiúsculas")],
                 [t("Descrição", "Descrição"), t("12 px (text-label) no celular, 14 px (text-body-sm) a partir de 640 px", "12 px (text-label) no celular, 14 px (text-body-sm) a partir de 640 px")],
@@ -772,7 +801,7 @@ export function SobreposicoesShowcase() {
                 [t("Cantos", "Cantos"), t("16 px (rounded-2xl) nas janelas e na folha inferior; 24 px (rounded-3xl) no lado de dentro do painel lateral", "16 px (rounded-2xl) nas janelas e na folha inferior; 24 px (rounded-3xl) no lado de dentro do painel lateral")],
                 [t("Elevação", "Elevação"), "--shadow-xl"],
                 [t("Fundo", "Fundo"), "bg-sobreposicao"],
-                [t("Faixa do cabeçalho e das ações", "Faixa do cabeçalho e das ações"), "--painel-lateral-faixa"],
+                [t("Faixa do cabeçalho e das ações", "Faixa do cabeçalho e das ações"), t("--painel-lateral-faixa, do cinza claro ao branco", "--painel-lateral-faixa, do cinza claro ao branco")],
                 [t("Movimento", "Movimento"), "--duration-normal, --duration-slow, --ease-out"],
                 [t("Encolher ao rolar", "Encolher ao rolar"), t("depois de 24 px; volta abaixo de 4 px", "depois de 24 px; volta abaixo de 4 px")],
                 [t("Troca de modelo", "Troca de modelo"), t("abaixo de 1024 px", "abaixo de 1024 px")],

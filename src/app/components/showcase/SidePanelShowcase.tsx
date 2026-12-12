@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store, FoldVertical } from "lucide-react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
-  SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
+  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
 } from "@/app/components/ui/side-panel";
+import { Button } from "../ui/button";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
@@ -24,7 +26,7 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
 }
 
 const field =
-  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
+  `w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none ${estadosDoCampo}`;
 
 function maskPhone(v: string) {
   const d = v.replace(/\D/g, "").slice(0, 11);
@@ -75,7 +77,6 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
       <SidePanelContent closeLabel="Fechar cadastro da loja">
         {!sent && (
           <SidePanelHeader
-            eyebrow="Para quem vende"
             title="Cadastrar minha loja"
             description="Crie o perfil da sua loja para aparecer na busca de quem já procura o que você vende. Nada é publicado sem a sua confirmação."
           />
@@ -114,10 +115,8 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
         {!sent && (
           <>
             <SidePanelActions>
-              <button type="submit" form="fl-store-form" disabled={sending} className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-body-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-md)] transition-all hover:bg-[var(--primary-hover)] hover:shadow-[var(--shadow-lg)] disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                {sending ? "Enviando…" : "Criar perfil da loja"}
-                {!sending && <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
-              </button>
+              <SidePanelClose asChild><Button type="button" variant="secondary" disabled={sending}>Cancelar</Button></SidePanelClose>
+              <Button type="submit" form="fl-store-form" carregando={sending} textoCarregando="Enviando…">Criar perfil<ArrowRight aria-hidden /></Button>
             </SidePanelActions>
             <SidePanelFooter>
               <Lock aria-hidden /> Ambiente seguro.
@@ -276,9 +275,12 @@ export function SidePanelShowcase() {
 <SidePanel>
   <SidePanelTrigger asChild><button>Cadastrar minha loja</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar cadastro da loja">
-    <SidePanelHeader eyebrow="Para quem vende" title="Cadastrar minha loja" description="…" />
+    <SidePanelHeader title="Cadastrar minha loja" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
-    <SidePanelActions><button type="submit" form="loja">Criar perfil da loja</button></SidePanelActions>
+    <SidePanelActions>
+      <SidePanelClose asChild><Button variant="secondary">Cancelar</Button></SidePanelClose>
+      <Button type="submit" form="loja">Criar perfil</Button>
+    </SidePanelActions>
     <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>

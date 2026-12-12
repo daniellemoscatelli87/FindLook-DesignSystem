@@ -299,8 +299,8 @@ type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" 
  * Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, "Etapa X de N" (embaixo do nome no celular e à
  * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
  * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
- * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com compactarAoRolar): quando o
- * cabeçalho encolhe, "Etapa X de N" some e ficam o nome da etapa e a barra.
+ * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho): quando o cabeçalho encolhe,
+ * "Etapa X de N" some e ficam o título da janela (menor), o nome da etapa e a barra.
  */
 function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro da loja", className }: ProgressoDoCadastroProps) {
   const compacto = useSobreposicaoCompacta();
@@ -313,7 +313,7 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
     <div data-slot="progresso-do-cadastro" data-compacto={compacto ? "" : undefined} className={cn("@container/progresso min-w-0", className)}>
       {corrente && (
         <div className="flex flex-col @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
-          <p key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "pr-10 sm:pr-8")}>
+          <p key={atual} className="min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
             {semViuvas(corrente.titulo)}
           </p>
           <div
@@ -443,6 +443,8 @@ type BarraDaEtapaProps = {
 
 function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carregando = false, textoCarregando = "Salvando…", desativado = false, descricaoDoContinuar, children, className }: BarraDaEtapaProps) {
   // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal).
+  // Dentro de uma janela (MolduraDoCadastro dentroDeJanela), como nas ações de toda janela: Voltar na ponta esquerda
+  // e Continuar na ponta direita.
   // Em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha; quando não cabem (rótulo longo), cada um ocupa a largura toda e o principal fica em
   // cima (nunca passam da borda nem ficam com larguras diferentes).
   const botao = "flex-[1_1_0%] min-w-fit @min-[30rem]/etapa:min-w-40 @min-[30rem]/etapa:flex-none";
@@ -476,7 +478,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 in-data-[janela]:justify-between in-data-[janela]:[&>:last-child]:ms-auto rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
           className,
         )}
       >
