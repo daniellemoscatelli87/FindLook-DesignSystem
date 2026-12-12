@@ -71,7 +71,7 @@ export function SecaoEspacoEntreCampos() {
         arquivo="styles/theme.css · ui/campo.tsx"
         nomes={["--campos-espaco-vertical", "--campos-espaco-colunas", ".ds-campos", ".ds-grade-de-campos", "GradeDeCampos"]}
       />
-      <Panel className="space-y-6 p-6 sm:p-8">
+      <Panel className="flex flex-col gap-6 p-6 sm:p-8">
         <p className="m-0 text-body-sm text-muted-foreground" aria-live="polite">
           Nesta largura de tela: <span className="font-semibold text-foreground">{agora.vertical || "…"}</span> entre um campo e o de baixo e{" "}
           <span className="font-semibold text-foreground">{agora.colunas || "…"}</span> entre dois campos lado a lado. Mude a largura da janela para ver o espaço se ajustar.
