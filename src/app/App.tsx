@@ -670,6 +670,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "campos", label: "Campos e formulários", icon: TextCursorInput,
         items: [
           { id: "campo-padrao",          label: "Campo (o campo padrão)",      sectionId: "campos" },
+          { id: "espaco-entre-campos",   label: "Espaço entre campos",         sectionId: "campos" },
+          { id: "campos-com-formato",    label: "Telefone, e-mail, site e CEP", sectionId: "campos" },
           { id: "campo-de-busca",        label: "Campo de busca",              sectionId: "campos" },
           { id: "campo-texto-longo",     label: "Texto longo com contador",    sectionId: "campos" },
           { id: "grupo-de-opcoes",       label: "Grupo de opções e interruptor", sectionId: "campos" },

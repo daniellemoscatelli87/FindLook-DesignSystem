@@ -74,7 +74,7 @@ const PELA_SECAO: Record<string, IconeDaNovidade> = {
   "card-andamento": "kpi", "card-ia": "inteligencia", "card-mostrar-mais": "lista", "card-produto": "produto",
   "avatar-circles": "avatar", etiquetas: "etiqueta", selo: "selo", "selo-secao": "selo", "listas-painel": "lista",
   "alternador-compacto": "alternador", password: "senha", segmented: "botao", "botao-principal": "botao",
-  "campo-com-botao": "campoComBotao", "campos-campo": "campo", "campo-padrao": "campo", "campos-consentimento": "consentimento",
+  "campo-com-botao": "campoComBotao", "campos-campo": "campo", "campo-padrao": "campo", "espaco-entre-campos": "campo", "campos-com-formato": "campo", "campos-consentimento": "consentimento",
   "caixa-de-consentimento": "consentimento", "catalogo-lista": "catalogo", "cores-selecao": "cor", colors: "cor",
   "rosas-claros": "cor", typography: "tipografia", "chip-de-estado": "chip", "chip-de-estado-no-ar": "chip",
   "linhas-colunas": "tabela", "grafico-anel": "grafico", "grafico-participacao": "grafico", "kpi-painel": "kpi",

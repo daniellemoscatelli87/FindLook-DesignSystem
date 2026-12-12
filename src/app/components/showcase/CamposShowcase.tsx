@@ -21,6 +21,7 @@ import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
 import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 import { SecaoItemMarcavel } from "./shared/PecasDoProdutoDocs";
 import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
+import { SecaoCamposComFormato, SecaoEspacoEntreCampos } from "./shared/SecaoCamposDeFormulario";
 
 /* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão. */
 
@@ -147,6 +148,10 @@ function CamposShowcaseBase() {
           </GradeDeCampos>
         </Panel>
       </section>
+
+      <SecaoEspacoEntreCampos />
+
+      <SecaoCamposComFormato />
 
       <section id="campo-de-busca" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Campo de busca" description="Busca dentro de uma lista (lojas, peças, agenda): lupa, texto e o botão Limpar quando há texto. Esc também limpa. O rótulo existe sempre, escondido por padrão." />
