@@ -216,7 +216,7 @@
         {
           "nome": "baseDoIconeDoAlerta",
           "tipo": "utilitário",
-          "linha": 75,
+          "linha": 74,
           "descricao": "Base do ícone: a cor do estado misturada com o card em sRGB (como a tinta do fundo); em oklab, o rosa do FindLook puxava para o vermelho e parecia de outra paleta.",
           "props": [],
           "reexportaDe": null
@@ -224,7 +224,7 @@
         {
           "nome": "useDescricaoRecolhivel",
           "tipo": "utilitário",
-          "linha": 86,
+          "linha": 85,
           "descricao": "Acordeão da descrição (Alert e AlertaComAcao): só com `recolhivel` true. Fechado, aparece o título e o \"Saiba mais\"; aberto, a descrição e o \"Ver menos\".",
           "props": [],
           "reexportaDe": null
@@ -232,7 +232,7 @@
         {
           "nome": "LinkDoAcordeao",
           "tipo": "componente",
-          "linha": 100,
+          "linha": 99,
           "descricao": "Link do acordeão: \"Saiba mais\" com a seta para baixo (fechado) e \"Ver menos\" com a seta para cima (aberto), no mesmo desenho do LinkDoAlerta: sublinhado, na cor de texto do estado, 32 px de altura e área de toque de 44 px por fora, sem …",
           "props": [
             "estado",
@@ -243,7 +243,7 @@
         {
           "nome": "CorpoRecolhivel",
           "tipo": "componente",
-          "linha": 126,
+          "linha": 125,
           "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
           "props": [
             "estado",
@@ -255,7 +255,7 @@
         {
           "nome": "BotaoFecharDoAlerta",
           "tipo": "componente",
-          "linha": 147,
+          "linha": 146,
           "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
           "props": [
             "onClick",
@@ -267,7 +267,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 168,
+          "linha": 167,
           "descricao": "",
           "props": [
             "className",
@@ -287,7 +287,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 238,
+          "linha": 237,
           "descricao": "",
           "props": [
             "className",
@@ -298,7 +298,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 250,
+          "linha": 249,
           "descricao": "",
           "props": [
             "className",
@@ -540,7 +540,7 @@
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 52,
+          "linha": 51,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -548,7 +548,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 108,
+          "linha": 107,
           "descricao": "",
           "props": [
             "tom",
@@ -572,7 +572,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 315,
+          "linha": 314,
           "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "tom",
@@ -584,7 +584,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 346,
+          "linha": 345,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "asChild",
@@ -3066,7 +3066,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 54,
+          "linha": 53,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3074,7 +3074,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 57,
+          "linha": 56,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3082,7 +3082,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 76,
+          "linha": 75,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3090,7 +3090,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 98,
           "descricao": "",
           "props": [
             "variante",
@@ -3107,7 +3107,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 173,
+          "linha": 172,
           "descricao": "",
           "props": [
             "aberta",
@@ -3121,7 +3121,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 226,
+          "linha": 225,
           "descricao": "",
           "props": [
             "etapas",
@@ -3143,7 +3143,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 292,
+          "linha": 291,
           "descricao": "",
           "props": [
             "titulo",
@@ -3163,7 +3163,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 345,
+          "linha": 344,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3181,7 +3181,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 425,
+          "linha": 424,
           "descricao": "",
           "props": [
             "icone",
@@ -3198,7 +3198,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 450,
+          "linha": 449,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3210,7 +3210,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 473,
+          "linha": 472,
           "descricao": "",
           "props": [
             "valor",
@@ -3227,7 +3227,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 497,
+          "linha": 496,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3525,7 +3525,7 @@
         {
           "nome": "Campo",
           "tipo": "componente",
-          "linha": 63,
+          "linha": 62,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3551,7 +3551,7 @@
         {
           "nome": "MensagemDeErro",
           "tipo": "componente",
-          "linha": 125,
+          "linha": 124,
           "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …",
           "props": [
             "id",
@@ -3563,7 +3563,7 @@
         {
           "nome": "irAoPrimeiroErro",
           "tipo": "utilitário",
-          "linha": 138,
+          "linha": 137,
           "descricao": "Depois do toque no botão: leva a tela e o foco ao primeiro campo com erro (aria-invalid) dentro de `raiz` (o formulário). Sem rolagem suave com \"menos movimento\". Devolve o campo encontrado.",
           "props": [],
           "reexportaDe": null
@@ -3571,7 +3571,7 @@
         {
           "nome": "AnuncioDeErros",
           "tipo": "componente",
-          "linha": 156,
+          "linha": 155,
           "descricao": "Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir (\"Confira 2 campos marcados em vermelho.\"). Invisível na tela (as mensagens já estão embaixo de cada campo).",
           "props": [
             "quantidade",
@@ -3583,7 +3583,7 @@
         {
           "nome": "GradeDeCampos",
           "tipo": "componente",
-          "linha": 170,
+          "linha": 169,
           "descricao": "Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais).",
           "props": [
             "children",
@@ -3594,7 +3594,7 @@
         {
           "nome": "ResumoDeErros",
           "tipo": "componente",
-          "linha": 181,
+          "linha": 180,
           "descricao": "Resumo dos erros (use com 2 erros ou mais): Alerta de erro com um link para cada campo.",
           "props": [
             "erros",
@@ -3607,7 +3607,7 @@
         {
           "nome": "mascaraTelefone",
           "tipo": "utilitário",
-          "linha": 212,
+          "linha": 211,
           "descricao": "(41) 99999-9999 ou (41) 3333-3333, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3615,7 +3615,7 @@
         {
           "nome": "mascaraCnpj",
           "tipo": "utilitário",
-          "linha": 221,
+          "linha": 220,
           "descricao": "12.345.678/0001-90, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3623,7 +3623,7 @@
         {
           "nome": "cnpjValido",
           "tipo": "utilitário",
-          "linha": 231,
+          "linha": 230,
           "descricao": "Confere os dígitos verificadores do CNPJ (só o formato; não consulta a Receita).",
           "props": [],
           "reexportaDe": null
@@ -3631,7 +3631,7 @@
         {
           "nome": "CampoDeTelefone",
           "tipo": "componente",
-          "linha": 246,
+          "linha": 245,
           "descricao": "Telefone com DDD; teclado numérico no celular.",
           "props": [
             "valor",
@@ -3643,7 +3643,7 @@
         {
           "nome": "CampoDeCnpj",
           "tipo": "componente",
-          "linha": 251,
+          "linha": 250,
           "descricao": "CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.",
           "props": [
             "valor",
@@ -8151,7 +8151,7 @@
         {
           "nome": "EstadoVazio",
           "tipo": "componente",
-          "linha": 77,
+          "linha": 76,
           "descricao": "",
           "props": [
             "icone",
@@ -8171,7 +8171,7 @@
         {
           "nome": "EstadoFinal",
           "tipo": "componente",
-          "linha": 139,
+          "linha": 138,
           "descricao": "",
           "props": [
             "tom",
@@ -8190,7 +8190,7 @@
         {
           "nome": "PaginaDeErro",
           "tipo": "componente",
-          "linha": 186,
+          "linha": 185,
           "descricao": "",
           "props": [
             "codigo",
@@ -15513,7 +15513,7 @@
         {
           "nome": "MolduraDeConta",
           "tipo": "componente",
-          "linha": 40,
+          "linha": 39,
           "descricao": "",
           "props": [
             "titulo",
@@ -15974,7 +15974,7 @@
         {
           "nome": "CabecalhoDaPagina",
           "tipo": "componente",
-          "linha": 229,
+          "linha": 228,
           "descricao": "CabecalhoDaPagina: a abertura das telas do painel. Trilha na primeira linha, pré-título com as ações à direita, título, descrição e abas sublinhadas; no celular e no tablet, \"voltar\" e a barra de ações no pé da tela.",
           "props": [
             "titulo",
@@ -16004,7 +16004,7 @@
         {
           "nome": "AbasDaPagina",
           "tipo": "componente",
-          "linha": 588,
+          "linha": 587,
           "descricao": "AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo=\"sublinhado\" (as classes abasSublinhadas de tabs.tsx).",
           "props": [
             "abas",
@@ -16020,7 +16020,7 @@
         {
           "nome": "destacar",
           "tipo": "utilitário",
-          "linha": 732,
+          "linha": 731,
           "descricao": "Destaca em primária o trecho entre ** **, como no Heading do DS (mantido para quem já o importa).",
           "props": [],
           "reexportaDe": null
@@ -16028,7 +16028,7 @@
         {
           "nome": "periodosPadrao",
           "tipo": "utilitário",
-          "linha": 739,
+          "linha": 738,
           "descricao": "Seletor de período",
           "props": [],
           "reexportaDe": null
@@ -16036,7 +16036,7 @@
         {
           "nome": "SeletorDePeriodo",
           "tipo": "componente",
-          "linha": 746,
+          "linha": 745,
           "descricao": "",
           "props": [
             "valor",
@@ -16049,7 +16049,7 @@
         {
           "nome": "BotaoDividido",
           "tipo": "componente",
-          "linha": 775,
+          "linha": 774,
           "descricao": "",
           "props": [
             "rotulo",
@@ -16064,7 +16064,7 @@
         {
           "nome": "BannerPromocional",
           "tipo": "componente",
-          "linha": 813,
+          "linha": 812,
           "descricao": "",
           "props": [
             "titulo",
@@ -19559,18 +19559,18 @@
         {
           "nome": "semViuvas",
           "tipo": "utilitário",
-          "linha": 28,
+          "linha": null,
           "descricao": "",
           "props": [],
-          "reexportaDe": null
+          "reexportaDe": "./utils"
         },
         {
           "nome": "semViuvasNos",
           "tipo": "utilitário",
-          "linha": 33,
+          "linha": null,
           "descricao": "",
           "props": [],
-          "reexportaDe": null
+          "reexportaDe": "./utils"
         }
       ],
       "tipos": [],
@@ -22662,7 +22662,23 @@
         {
           "nome": "cn",
           "tipo": "utilitário",
-          "linha": 14,
+          "linha": 15,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "semViuvas",
+          "tipo": "utilitário",
+          "linha": 44,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "semViuvasNos",
+          "tipo": "utilitário",
+          "linha": 49,
           "descricao": "",
           "props": [],
           "reexportaDe": null

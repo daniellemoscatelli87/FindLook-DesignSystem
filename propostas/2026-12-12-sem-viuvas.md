@@ -4,7 +4,7 @@
 
 **Tela de origem:** alerta de erro de importação (Feedback › Alerta, acordeão).
 
-**API:** `ui/sem-viuvas.ts`
+**API:** `ui/utils.ts` (`semViuvas`, `semViuvasNos`); `ui/sem-viuvas.ts` reexporta. Ficam no `utils.ts` porque todo produto que usa qualquer componente do DS já recebe esse arquivo.
 - `semViuvas(texto: string): string`: troca o espaço depois de cada palavra curta pelo espaço que não quebra (U+00A0).
 - `semViuvasNos(conteudo: ReactNode): ReactNode`: o mesmo para texto, número ou lista de textos; elementos passam sem mudança.
 

@@ -4,8 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { AlertCircle, CheckCircle2, ChevronDown, Info, X, XCircle } from "lucide-react";
 
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 
 /**
  * Alerta (padrão de todos os alertas)

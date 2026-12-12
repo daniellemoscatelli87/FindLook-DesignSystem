@@ -1,6 +1,5 @@
 import * as React from "react";
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 import { Logo } from "./logo";
 import { EtiquetaComMarcador } from "./etiqueta";
 

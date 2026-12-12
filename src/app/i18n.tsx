@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { semViuvas } from "./components/ui/sem-viuvas";
+import { semViuvas } from "./components/ui/utils";
 
 export type Lang = "en" | "pt";
 export type Bi = { en: string; pt: string };

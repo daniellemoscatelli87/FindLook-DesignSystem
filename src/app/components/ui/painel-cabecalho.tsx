@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 import { Heading } from "./heading";
 import { abasSublinhadas } from "./tabs";
 import { Button } from "./button";

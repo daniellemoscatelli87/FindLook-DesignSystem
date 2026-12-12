@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { Eye, EyeOff, XCircle } from "lucide-react";
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";

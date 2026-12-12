@@ -20,5 +20,5 @@ A dona do produto: "o estado selecionado fica com a mesma cor do estado hover [o
 ## Sem viúvas (regra da dona do produto, 12/12/2026)
 
 - Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção ("e", "a", "o", "ou", "de", "no", "para", "com"…). Vale para tudo no DS: componentes, documentação, exemplos e templates.
-- Como: a palavra curta fica presa à seguinte por um espaço que não quebra. `semViuvas` / `semViuvasNos` (`ui/sem-viuvas.ts`). Os componentes de texto (Alert, AlertaComAcao, MolduraDeConta, CabecalhoDaPagina, EstadoVazio, Campo, EtapaDoCadastro) já aplicam; o `t()` e todo texto visível da documentação também (`src/app/semViuvasNaDocumentacao.ts`). Texto escrito à mão fora deles usa `semViuvas`.
+- Como: a palavra curta fica presa à seguinte por um espaço que não quebra. `semViuvas` / `semViuvasNos` (`ui/utils.ts`; `ui/sem-viuvas.ts` só reexporta). Os componentes de texto (Alert, AlertaComAcao, MolduraDeConta, CabecalhoDaPagina, EstadoVazio, Campo, EtapaDoCadastro) já aplicam; o `t()` e todo texto visível da documentação também (`src/app/semViuvasNaDocumentacao.ts`). Texto escrito à mão fora deles usa `semViuvas`.
 - Continua valendo a quebra normal (sem `text-wrap: pretty` nem `balance`).

@@ -5,8 +5,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { AlertCircle, Check, CheckCircle2, Clock, EllipsisVertical, Info, XCircle } from "lucide-react";
 
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 import { BotaoFecharDoAlerta, CorpoRecolhivel, LinkDoAcordeao, baseDoIconeDoAlerta, useDescricaoRecolhivel, type RotulosDoAcordeao } from "./alert";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
 import { Dica } from "./tooltip";

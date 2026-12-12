@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, Store, X, XCircle } from "lucide-react";
-import { cn } from "./utils";
-import { semViuvas } from "./sem-viuvas";
+import { cn, semViuvas } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";

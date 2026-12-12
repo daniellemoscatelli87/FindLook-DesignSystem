@@ -1,4 +1,4 @@
-import { semViuvas } from "./components/ui/sem-viuvas";
+import { semViuvas } from "./components/ui/utils";
 
 /**
  * Sem viúvas em todo texto visível da documentação, inclusive o escrito direto nas páginas (fora do t() e dos

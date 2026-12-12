@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Info, XCircle, AlertCircle } from "lucide-react";
-import { cn } from "./utils";
-import { semViuvasNos } from "./sem-viuvas";
+import { cn, semViuvasNos } from "./utils";
 import { Confete } from "./confete";
 import { IconeComBase, tomSemClique } from "./painel-dados";
 import { Card } from "./card";
