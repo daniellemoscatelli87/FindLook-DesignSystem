@@ -300,6 +300,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
           </Callout>
         </div>
         <pre className={codigo}><code>{`import { GavetaApresentarLoja, MolduraDoCadastro, EtapaDoCadastro, GradeDeCampos, CampoDoCadastro, BarraDaEtapa, LateralDaEtapa } from "@/app/components/ui/cadastro-lojista";
+import { CampoDeCep, buscaNoViaCep } from "@/app/components/ui/campos-de-formulario";
 
 <GavetaApresentarLoja tom="escuro" aberta={aberta} onAbertaChange={setAberta} onContinuar={({ loja, email }) => seguir(loja, email)} />
 
@@ -310,7 +311,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
     barra={<BarraDaEtapa onVoltar={() => ir(0)} carregando={salvando} />} onSubmit={continuar}>
     <GradeDeCampos>
       <CampoDoCadastro id="loja" rotulo="Nome da loja *" erro={erroLoja} />
-      <CampoDoCadastro id="cep" rotulo="CEP *" icone={<MapPin />} />
+      <CampoDeCep id="cep" rotulo="CEP *" valor={cep} onValorChange={setCep} buscar={buscaNoViaCep} onEndereco={preencher} inteiro />
       <CampoDoCadastro inteiro rotulo="Rua" />
     </GradeDeCampos>
   </EtapaDoCadastro>

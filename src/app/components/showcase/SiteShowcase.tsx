@@ -102,7 +102,7 @@ export function SiteShowcase() {
             lateral={<ListaDeVantagens itens={["Vitrine pesquisável por foto e descrição", "Contato direto pelo WhatsApp", "Veja quais peças despertam interesse"]} />}
             rodape={<p className="m-0">Sua loja ainda não está na plataforma? <LinkDeTexto href="#site-conta">Cadastre sua loja</LinkDeTexto></p>}
           >
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="ds-campos" onSubmit={(e) => e.preventDefault()}>
               <Campo rotulo="E-mail" type="email" autoComplete="email" placeholder="ana@atelieaurora.com.br" />
               <div className="grid justify-items-start gap-1">
                 <Campo rotulo="Senha" type="password" autoComplete="current-password" classeDoBloco="w-full" />

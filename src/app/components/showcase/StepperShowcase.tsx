@@ -8,6 +8,7 @@ import { Stepper, StepperAcordeao, type StepperEtapa, type StepperVariante } fro
 import { ExclamationMark } from "../ui/icones-complementares";
 import { MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, LateralDaEtapa, ListaDeRevisao, BlocoDeRevisao, LinhaDeDado } from "../ui/cadastro-lojista";
 import { AnuncioDeErros, Campo, GradeDeCampos, irAoPrimeiroErro } from "../ui/campo";
+import { CampoDeCep, CamposDeUfECidade } from "../ui/campos-de-formulario";
 import { GrupoDeCartoesDeEscolha, CartaoDeEscolha } from "../ui/cartao-de-escolha";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
@@ -88,6 +89,18 @@ function perguntas(t: T) {
 }
 
 /** CEP e número do exemplo, cada um com o erro embaixo do próprio campo (Campo com erro), na própria etapa. */
+/* CEP e UF + Cidade do DS (ui/campos-de-formulario), com valores de exemplo e sem consultar nenhum serviço. */
+function CepDoExemplo() {
+  const [cep, setCep] = useState("00000-000");
+  return <CampoDeCep rotulo="CEP" obrigatorio valor={cep} onValorChange={setCep} />;
+}
+const cidadesDoExemplo = (uf: string) => Promise.resolve(["Cidade Exemplo", "Vila Exemplo", `Outra Cidade (${uf})`]);
+function UfECidadeDoExemplo() {
+  const [uf, setUf] = useState("PR");
+  const [cidade, setCidade] = useState("Cidade Exemplo");
+  return <CamposDeUfECidade obrigatorio uf={uf} onUfChange={setUf} cidade={cidade} onCidadeChange={setCidade} buscarCidades={cidadesDoExemplo} />;
+}
+
 type EnderecoDoExemplo = { cep: string; numero: string; erroCep?: string; erroNumero?: string; onCep: (v: string) => void; onNumero: (v: string) => void };
 
 /** Campos de cada etapa: só componentes do DS (Campo, GradeDeCampos, cartões de escolha, lista de revisão). */
@@ -121,20 +134,12 @@ function CamposDaEtapa({ indice, longo = false, onIrPara, endereco }: { indice: 
       <GradeDeCampos>
         {endereco ? (
           <>
-            <Campo
-              rotulo={t("Postcode", "CEP")}
-              obrigatorio
-              value={endereco.cep}
-              onChange={(e) => endereco.onCep(e.target.value)}
-              erro={endereco.erroCep}
-              inputMode="numeric"
-              autoComplete="postal-code"
-            />
+            <CampoDeCep rotulo={t("CEP", "CEP")} obrigatorio valor={endereco.cep} onValorChange={endereco.onCep} erro={endereco.erroCep} />
             <Campo rotulo={t("Number", "Número")} obrigatorio value={endereco.numero} onChange={(e) => endereco.onNumero(e.target.value)} erro={endereco.erroNumero} inputMode="numeric" />
           </>
         ) : (
           <>
-            <Campo rotulo={t("Postcode", "CEP")} obrigatorio defaultValue="00000-000" inputMode="numeric" />
+            <CepDoExemplo />
             <Campo rotulo={t("Number", "Número")} obrigatorio defaultValue="100" inputMode="numeric" />
           </>
         )}
@@ -143,8 +148,7 @@ function CamposDaEtapa({ indice, longo = false, onIrPara, endereco }: { indice: 
         <Campo rotulo={t("Complement", "Complemento")} opcional placeholder={t("Room, floor", "Sala, andar")} />
         {longo && (
           <>
-            <Campo rotulo={t("City", "Cidade")} obrigatorio defaultValue={t("Sample city", "Cidade Exemplo")} />
-            <Campo rotulo={t("State", "Estado")} obrigatorio defaultValue="EX" />
+            <UfECidadeDoExemplo />
             <Campo rotulo={t("Landmark", "Ponto de referência")} opcional inteiro ajuda={t("Helps people find you.", "Ajuda a encontrar você.")} />
             <Campo rotulo={t("Opening hours", "Horário de atendimento")} opcional inteiro placeholder={t("Mon to Fri, 9am to 6pm", "Seg. a sex., 9h às 18h")} />
           </>

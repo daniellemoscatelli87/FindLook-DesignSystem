@@ -335,7 +335,7 @@ function FormShowcaseBase() {
 
         <SubSection title={t("Text Inputs", "Campos de texto")}>
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
               <Campo rotulo={t("Default Input", "Campo padrão")} placeholder={t("Enter text...", "Digite um texto...")} />
               <Campo rotulo={t("With Icon", "Com ícone")} placeholder={t("Search anything...", "Busque qualquer coisa...")} icone={<Search />} />
               <Campo rotulo={t("Password", "Senha")} type="password" placeholder={t("Enter password...", "Digite a senha...")} />
@@ -385,12 +385,12 @@ const [confirmacao, setConfirmacao] = useState("");
 
         <SubSection title="Textarea">
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-1">
+            <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="textarea-demo-1" className="text-body-sm font-medium text-foreground">{t("Message", "Mensagem")}</label>
                 <Textarea id="textarea-demo-1" placeholder={t("Write your message here...", "Escreva sua mensagem aqui...")} rows={4} />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="textarea-demo-2" className="text-body-sm font-medium text-foreground">{t("Notes", "Notas")}</label>
                 <Textarea id="textarea-demo-2" placeholder={t("Add notes...", "Adicione notas...")} rows={4} disabled />
               </div>

@@ -152,7 +152,7 @@ export function SecaoCamposComAfixo() {
         nomes={["Input", "Campo", "Label"]}
       />
       <Card>
-        <CardContent className="grid gap-6 p-6 sm:grid-cols-2">
+        <CardContent className="ds-grade-de-campos p-6 sm:grid-cols-2">
           <Campo rotulo="Site da empresa" prefixo="https://" placeholder="suaempresa.com.br" value={site} onChange={e => setSite(e.target.value)} ajuda={site ? `Valor salvo: “${site}” (sem o https://)` : "O https:// já está no campo."} icone={undefined} />
           <Campo rotulo="Instagram" prefixo={<AtSign aria-label="arroba" className="size-4" />} placeholder="seuperfil" />
           <Campo rotulo="Valor da proposta" prefixo="R$" inputMode="decimal" placeholder="0,00" />
@@ -161,7 +161,7 @@ export function SecaoCamposComAfixo() {
             <Label htmlFor="demo-rotulo-longo" obrigatorio>Conte em poucas palavras qual é o maior desafio da experiência dos seus clientes hoje</Label>
             <Textarea id="demo-rotulo-longo" required placeholder="Escreva aqui" />
           </div>
-          <div className="grid content-start gap-4">
+          <div className="ds-campos">
             <Campo rotulo="Campo desabilitado" placeholder="Indisponível" disabled />
             <Campo rotulo="Domínio" prefixo={<Globe aria-hidden className="size-4" />} sufixo=".com.br" placeholder="indisponível" disabled />
             <div className="flex items-center gap-2"><Checkbox id="demo-desab" disabled /><Label htmlFor="demo-desab">Caixa desabilitada</Label></div>

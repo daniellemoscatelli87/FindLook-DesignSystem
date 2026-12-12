@@ -200,7 +200,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
           {activeTab === "perfil" && (
             <form onSubmit={e => { e.preventDefault(); setSalvo(true); }} className="space-y-4">
               <CardComCabecalho nivel={3} icone={<Store />} titulo="Identidade da loja" descricao="Nome, logo e a frase que apresenta a loja na vitrine.">
-                <div className="space-y-4 max-w-lg">
+                <div className="ds-campos max-w-lg">
                   <div className="flex items-center gap-4">
                     <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center shrink-0">
                       <Store aria-hidden className={`h-7 w-7 ${textoMarca}`} />
@@ -231,7 +231,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
               </CardComCabecalho>
 
               <CardComCabecalho nivel={3} icone={<MapPin />} titulo="Endereço e contato" descricao="Onde a loja fica, quando abre e como falar com ela.">
-                <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3 max-w-2xl">
+                <div className="ds-grade-de-campos grid-cols-1 @lg:grid-cols-2 max-w-2xl">
                   <div>
                     {rotulo("endereco", "Endereço")}
                     <input id={`${pre}-endereco`} type="text" autoComplete="street-address" defaultValue="Rua dos Pinheiros, 820" onChange={() => setSalvo(false)} className={campo} />
@@ -402,7 +402,7 @@ function AuthTemplate() {
             acoes={<Button variant="outline" className="h-10 toque:h-11" onClick={() => setEnviado(false)}>Voltar</Button>}
           />
         ) : (
-          <form className="space-y-5" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
+          <form className="ds-campos" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
             {!entrar && (
               <>
                 <Campo id={`${pre}-nome`} rotulo="Seu nome" icone={<User />} required autoComplete="name" placeholder="Ana Oliveira" />
@@ -410,21 +410,25 @@ function AuthTemplate() {
               </>
             )}
             <Campo id={`${pre}-email`} rotulo="E-mail" type="email" icone={<Mail />} required autoComplete="email" placeholder="ana@atelieaurora.com.br" />
-            <Campo
-              id={`${pre}-senha`}
-              rotulo="Senha"
-              type="password"
-              icone={<Lock />}
-              required
-              minLength={entrar ? undefined : 8}
-              autoComplete={entrar ? "current-password" : "new-password"}
-              ajuda={entrar ? undefined : "Use pelo menos 8 caracteres."}
-            />
-            {entrar && (
-              <Button variant="link" type="button" size="sm" className="!mt-1 gap-2 px-0 has-[>svg]:px-0">
-                <LockKeyhole aria-hidden /> Esqueci minha senha
-              </Button>
-            )}
+            {/* "Esqueci minha senha" fica junto da Senha (4 px), não à distância de um campo novo. */}
+            <div className="grid justify-items-start gap-1">
+              <Campo
+                id={`${pre}-senha`}
+                rotulo="Senha"
+                type="password"
+                icone={<Lock />}
+                required
+                minLength={entrar ? undefined : 8}
+                autoComplete={entrar ? "current-password" : "new-password"}
+                ajuda={entrar ? undefined : "Use pelo menos 8 caracteres."}
+                classeDoBloco="w-full"
+              />
+              {entrar && (
+                <Button variant="link" type="button" size="sm" className="gap-2 px-0 has-[>svg]:px-0">
+                  <LockKeyhole aria-hidden /> Esqueci minha senha
+                </Button>
+              )}
+            </div>
             {!entrar && (
               <div className="flex items-start gap-3">
                 <Checkbox id={`${pre}-termos`} required className="mt-0.5" />
@@ -522,7 +526,7 @@ function TeamTemplate() {
 
         {convidando && (
           <CardComCabecalho nivel={3} icone={<UserPlus />} titulo="Convidar pessoa" descricao="A pessoa recebe um e-mail para criar a senha e entrar no painel.">
-          <form id={`${pre}-convite`} onSubmit={enviarConvite} className="space-y-4">
+          <form id={`${pre}-convite`} onSubmit={enviarConvite} className="ds-campos">
             <div className="grid grid-cols-1 @xl:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
               <div>
                 <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
@@ -1055,9 +1059,9 @@ function ContactTemplate() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSend} className="space-y-4 max-w-xl">
+            <form onSubmit={handleSend} className="ds-campos max-w-xl">
 
-              <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3">
+              <div className="ds-grade-de-campos grid-cols-1 @lg:grid-cols-2">
                 <div>
                   <label htmlFor={`${pre}-nome`} className="block text-label font-medium text-foreground mb-1">Seu nome</label>
                   <div className="relative">

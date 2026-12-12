@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { estadosDoCampo } from "../ui/input";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store, FoldVertical } from "lucide-react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
   SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
 } from "@/app/components/ui/side-panel";
 import { Button } from "../ui/button";
+import { Campo, CampoDeTelefone } from "../ui/campo";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
@@ -25,17 +25,6 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
   );
 }
 
-const field =
-  `w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none ${estadosDoCampo}`;
-
-function maskPhone(v: string) {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d ? `(${d}` : "";
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
-
 /* ── Variante: formulário "Cadastrar minha loja" (demonstração) ── */
 function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false }: { triggerLabel?: string; outline?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -45,7 +34,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
   const [values, setValues] = useState({ loja: "", whatsapp: "", bairro: "", tipo: "" });
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setValues(v => ({ ...v, [k]: k === "whatsapp" ? maskPhone(e.target.value) : e.target.value }));
+    setValues(v => ({ ...v, [k]: e.target.value }));
 
   const validate = () => {
     const bad: Record<string, boolean> = {};
@@ -92,11 +81,11 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
               <button type="button" onClick={() => setOpen(false)} className="mt-4 rounded-full bg-muted px-6 py-2 text-label font-semibold text-foreground transition-colors hover:bg-accent">Fechar</button>
             </div>
           ) : (
-            <form id="fl-store-form" noValidate onSubmit={submit} className="flex flex-col gap-2">
+            <form id="fl-store-form" noValidate onSubmit={submit} className="ds-campos">
               <p className="rounded-md bg-[var(--surface-tint)] px-3 py-2 text-label text-muted-foreground">Demonstração: campos de exemplo, nada é enviado.</p>
-              <input className={field} aria-invalid={!!invalid.loja} placeholder="Nome da loja ou brechó *" aria-label="Nome da loja ou brechó" autoComplete="organization" value={values.loja} onChange={set("loja")} />
-              <input className={field} aria-invalid={!!invalid.whatsapp} type="tel" placeholder="WhatsApp da loja *" aria-label="WhatsApp da loja" autoComplete="tel" value={values.whatsapp} onChange={set("whatsapp")} />
-              <input className={field} aria-invalid={!!invalid.bairro} placeholder="Bairro e cidade *" aria-label="Bairro e cidade" autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} />
+              <Campo rotulo="Nome da loja ou brechó" obrigatorio autoComplete="organization" value={values.loja} onChange={set("loja")} erro={invalid.loja ? "Informe o nome da loja." : null} />
+              <CampoDeTelefone rotulo="WhatsApp da loja" obrigatorio valor={values.whatsapp} onValorChange={(v) => setValues((a) => ({ ...a, whatsapp: v }))} erro={invalid.whatsapp ? "Informe o WhatsApp com DDD." : null} />
+              <Campo rotulo="Bairro e cidade" obrigatorio autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} erro={invalid.bairro ? "Informe o bairro e a cidade." : null} />
               <fieldset className={`rounded-md border bg-muted/40 p-3 ${invalid.tipo ? "border-error" : "border-border"}`}>
                 <legend className="px-1 text-label font-semibold text-foreground">Tipo *</legend>
                 <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">

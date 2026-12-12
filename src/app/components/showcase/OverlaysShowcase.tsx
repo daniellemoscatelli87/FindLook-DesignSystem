@@ -478,12 +478,12 @@ function OverlaysShowcaseBase() {
                 <DialogDescription className="text-body-sm text-muted-foreground mt-1">{t("Set up a new workspace project.", "Configure um novo projeto no workspace.")}</DialogDescription>
               </div>
             </div>
-            <div className="space-y-4">
-              <div className="flex flex-col gap-1">
+            <div className="ds-campos">
+              <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Project Name", "Nome do projeto")}</label>
                 <Input placeholder={t("Enter project name...", "Digite o nome do projeto...")} />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Description", "Descrição")}</label>
                 <Textarea rows={3} placeholder={t("Describe your project...", "Descreva seu projeto...")} />
               </div>

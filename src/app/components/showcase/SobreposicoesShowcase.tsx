@@ -15,7 +15,8 @@ import {
   SobreposicaoCorpo, SobreposicaoAcoes, SobreposicaoRodape, type ModeloDeSobreposicao,
 } from "../ui/sobreposicao";
 import { Button } from "../ui/button";
-import { Campo, GradeDeCampos } from "../ui/campo";
+import { Campo, CampoDeTelefone, GradeDeCampos } from "../ui/campo";
+import { CampoDeEmail, CampoDeSite, CamposDeUfECidade } from "../ui/campos-de-formulario";
 import { Switch } from "../ui/switch";
 import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -86,10 +87,10 @@ const ETAPAS_DO_CADASTRO: { titulo: [string, string]; campos: CampoDaEtapa[] }[]
   { titulo: ["Dados de contato", "Dados de contato"], campos: [
     { id: "nome", rotulo: ["Qual é o seu nome completo?", "Qual é o seu nome completo?"], obrigatorio: true },
     { id: "email", rotulo: ["Qual é o seu e-mail profissional?", "Qual é o seu e-mail profissional?"], obrigatorio: true, tipo: "email" },
-    { id: "telefone", rotulo: ["Qual é o seu telefone ou WhatsApp para contato?", "Qual é o seu telefone ou WhatsApp para contato?"], obrigatorio: true, tipo: "tel", ajuda: ["Informe o número com DDD.", "Informe o número com DDD."] },
+    { id: "telefone", rotulo: ["Qual é o seu telefone ou WhatsApp para contato?", "Qual é o seu telefone ou WhatsApp para contato?"], obrigatorio: true, tipo: "tel" },
   ] },
   { titulo: ["Onde você atua", "Onde você atua"], campos: [
-    { id: "cidade", rotulo: ["Em qual cidade e estado você mora?", "Em qual cidade e estado você mora?"], obrigatorio: true },
+    { id: "cidade", rotulo: ["Cidade e UF", "Cidade e UF"], obrigatorio: true, tipo: "uf-cidade" },
     { id: "empresa", rotulo: ["Qual é o nome da sua empresa?", "Qual é o nome da sua empresa?"] },
   ] },
   { titulo: ["Experiência", "Experiência"], campos: [{ id: "anos", rotulo: ["Quantos anos de experiência você tem?", "Quantos anos de experiência você tem?"], obrigatorio: true }] },
@@ -100,6 +101,9 @@ const ETAPAS_DO_CADASTRO: { titulo: [string, string]; campos: CampoDaEtapa[] }[]
   { titulo: ["Referências", "Referências"], campos: [{ id: "referencia", rotulo: ["Quem pode dar uma referência do seu trabalho?", "Quem pode dar uma referência do seu trabalho?"] }] },
   { titulo: ["Revisão", "Revisão"], campos: [] },
 ];
+
+/** Cidades de exemplo de cada UF (a demonstração não consulta nenhum serviço). */
+const cidadesDeExemplo = (uf: string) => new Promise<string[]>((ok) => setTimeout(() => ok(["Cidade Exemplo", "Vila Exemplo", `Outra Cidade (${uf})`]), 400));
 
 function CadastroEmJanela() {
   const { t } = useI18n();
@@ -119,7 +123,13 @@ function CadastroEmJanela() {
   const continuar = (e: React.FormEvent) => {
     e.preventDefault();
     const novos: Record<string, string> = {};
-    etapa.campos.forEach((c) => { if (c.obrigatorio && !valores[c.id]?.trim()) novos[c.id] = t("Preencha este campo para continuar.", "Preencha este campo para continuar."); });
+    etapa.campos.forEach((c) => {
+      if (!c.obrigatorio) return;
+      if (c.tipo === "uf-cidade") {
+        if (!valores.uf) novos.uf = t("Escolha a UF.", "Escolha a UF.");
+        if (!valores.cidade?.trim()) novos.cidade = t("Escolha a cidade.", "Escolha a cidade.");
+      } else if (!valores[c.id]?.trim()) novos[c.id] = t("Preencha este campo para continuar.", "Preencha este campo para continuar.");
+    });
     setErros(novos);
     if (Object.keys(novos).length) {
       document.getElementById(`cad-${Object.keys(novos)[0]}`)?.focus();
@@ -179,25 +189,36 @@ function CadastroEmJanela() {
               >
                 {etapa.campos.length ? (
                   <GradeDeCampos>
-                    {etapa.campos.map((c) => (
-                      <Campo
-                        key={c.id}
-                        id={`cad-${c.id}`}
-                        inteiro
-                        rotulo={t(...c.rotulo)}
-                        obrigatorio={c.obrigatorio}
-                        type={c.tipo ?? "text"}
-                        ajuda={c.ajuda ? t(...c.ajuda) : undefined}
-                        erro={erros[c.id]}
-                        value={valores[c.id] ?? ""}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setValores((v) => ({ ...v, [c.id]: e.target.value }))}
-                      />
-                    ))}
+                    {etapa.campos.map((c) => {
+                      const valor = valores[c.id] ?? "";
+                      const mudar = (novo: string) => setValores((v) => ({ ...v, [c.id]: novo }));
+                      const comuns = { id: `cad-${c.id}`, inteiro: true, rotulo: t(...c.rotulo), obrigatorio: c.obrigatorio, ajuda: c.ajuda ? t(...c.ajuda) : undefined, erro: erros[c.id] };
+                      // Cada tipo usa o campo próprio do DS: e-mail com sugestões, telefone com país e DDD, site com https://, UF + Cidade.
+                      if (c.tipo === "email") return <CampoDeEmail key={c.id} {...comuns} valor={valor} onValorChange={mudar} />;
+                      if (c.tipo === "tel") return <CampoDeTelefone key={c.id} {...comuns} valor={valor} onValorChange={mudar} />;
+                      if (c.tipo === "url") return <CampoDeSite key={c.id} {...comuns} valor={valor} onValorChange={mudar} />;
+                      if (c.tipo === "uf-cidade")
+                        return (
+                          <CamposDeUfECidade
+                            key={c.id}
+                            idBase="cad"
+                            obrigatorio={c.obrigatorio}
+                            uf={valores.uf ?? ""}
+                            onUfChange={(uf) => setValores((v) => ({ ...v, uf }))}
+                            cidade={valores.cidade ?? ""}
+                            onCidadeChange={(cidade) => setValores((v) => ({ ...v, cidade }))}
+                            buscarCidades={cidadesDeExemplo}
+                            erroUf={erros.uf}
+                            erroCidade={erros.cidade}
+                          />
+                        );
+                      return <Campo key={c.id} {...comuns} type="text" value={valor} onChange={(e: React.ChangeEvent<HTMLInputElement>) => mudar(e.target.value)} />;
+                    })}
                   </GradeDeCampos>
                 ) : (
                   <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {ETAPAS_DO_CADASTRO.flatMap((e) => e.campos).map((c) => (
-                      <LinhaDeDado key={c.id} rotulo={t(...c.rotulo)} valor={valores[c.id]?.trim() || undefined} vazio={t("Não informado", "Não informado")} />
+                      <LinhaDeDado key={c.id} rotulo={t(...c.rotulo)} valor={(c.tipo === "uf-cidade" ? [valores.cidade, valores.uf].filter(Boolean).join(" · ") : c.tipo === "url" && valores[c.id] ? `https://${valores[c.id]}` : valores[c.id]?.trim()) || undefined} vazio={t("Não informado", "Não informado")} />
                     ))}
                   </dl>
                 )}
