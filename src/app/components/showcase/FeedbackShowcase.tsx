@@ -11,6 +11,7 @@ import {
 import { Search, Heart, CalendarCheck, MessageCircle, Camera, Ruler, TrendingUp, ListChecks } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { Alert as UiAlert, AlertTitle, AlertDescription } from "../ui/alert";
+import { AlertaComAcao, LinkDoAlerta } from "../ui/alerta-com-acao";
 import { Callout, DataTable, DoDont, Mono } from "./shared/Guidance";
 import { AbasComContador } from "@/app/components/ui/painel-produtos";
 import { BannerPromocional } from "@/app/components/ui/painel-cabecalho";
@@ -23,6 +24,7 @@ import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
+import { MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, CampoDoCadastro } from "../ui/cadastro-lojista";
 import { ChipFiltravel, GrupoDeChips } from "../ui/chip-filtravel";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { SecaoAbas } from "./shared/AbasDocs";
@@ -378,27 +380,64 @@ function FeedbackShowcaseBase({ parte = "feedback" }: { parte?: "feedback" | "ro
           />
         </SubSection>
 
-        <SubSection title="Acordeão no celular">
+        <SubSection title="Acordeão: só para erros longos">
           <div id="alerta-acordeao" className="scroll-mt-32" />
           <ShowcaseCard>
             <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-              No celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida, e o título vira o botão que abre e fecha, com uma seta à direita. Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. A seta tem uma coluna só dela: a descrição nunca passa por baixo da seta. Alerta com seta não se fecha: enquanto é acordeão, o "x" não aparece. A propriedade recolhivel força o acordeão em qualquer tela (true) ou o desliga (false). O Alerta com ação nunca vira acordeão.
+              A maioria dos alertas fica aberta, sem acordeão, no computador e no celular. O acordeão é só para um erro que precisa de muita explicação, e é ligado com recolhivel. Fechado, ele mostra o título e, embaixo, o link "Saiba mais" com a seta para baixo, que convida a pessoa a abrir. Aberto, a descrição vem logo abaixo do título e o link vira "Ver menos", no fim. O link tem o desenho do link do alerta: sublinhado, na cor de texto do estado, com área de toque de 44 px. Enquanto é acordeão, o alerta não tem "x". Alerta com ações nunca vira acordeão.
             </p>
-            <div className="grid gap-3 md:grid-cols-2">
-              <UiAlert tom="aviso" recolhivel>
-                <AlertTitle>Documentos em análise</AlertTitle>
-                <AlertDescription>Estamos conferindo os documentos enviados. Isso pode levar até dois dias úteis. Enquanto isso, você pode continuar preenchendo as outras etapas do cadastro.</AlertDescription>
-              </UiAlert>
-              <AlertaComFechar tom="info">
-                <AlertTitle>Novos filtros na busca</AlertTitle>
-                <AlertDescription>Agora dá para filtrar as peças por tamanho, cor e faixa de preço. Os filtros ficam guardados até você limpar a busca ou sair da página.</AlertDescription>
-              </AlertaComFechar>
-            </div>
-            <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo. O primeiro usa recolhivel e é acordeão em qualquer tela. O segundo segue o padrão: no computador mostra a descrição e o "x"; no celular, se a descrição passar de duas linhas, vira acordeão e o "x" sai.</p>
+            <UiAlert tom="erro" recolhivel>
+              <AlertTitle>Não foi possível importar a planilha</AlertTitle>
+              <AlertDescription>
+                <p>3 linhas têm problemas:</p>
+                <ul>
+                  <li>Linha 4: o preço está vazio</li>
+                  <li>Linha 9: o tamanho tem letras demais</li>
+                  <li>Linha 15: falta a foto da peça</li>
+                </ul>
+                <p>Corrija essas linhas na planilha e importe de novo.</p>
+              </AlertDescription>
+            </UiAlert>
+            <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo. Sem a propriedade recolhivel, o alerta fica aberto em qualquer tela. A descrição abre e fecha com a altura e o esmaecer dos tokens de movimento; com "menos movimento", ela só aparece.</p>
           </ShowcaseCard>
           <DoDont
-            dos={["Deixe o componente decidir: sem a propriedade recolhivel, o acordeão só liga no celular, com descrição de mais de duas linhas.", "Escreva o título de forma que ele faça sentido sozinho, porque é o que aparece com o alerta recolhido."]}
-            donts={["Usar recolhivel num alerta que precisa do \"x\": com a seta, o alerta não se fecha.", "Recolher um alerta com ação: as ações precisam ficar à vista."]}
+            dos={["Deixe o alerta aberto: a maioria das mensagens cabe num título e numa descrição curta.", "Use o acordeão num erro que precisa de muito detalhe, com o título à mostra e o link \"Saiba mais\"."]}
+            donts={["Esconder uma mensagem curta num acordeão: a pessoa teria de abrir para ler duas linhas.", "Abrir o acordeão só pelo título, sem o link: a pessoa pode não perceber que há mais para ler."]}
+          />
+        </SubSection>
+
+        <SubSection title="Descrição longa: em tópicos">
+          <div id="alerta-topicos" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Quando a descrição explica vários problemas (um erro com detalhes, uma lista de pendências), ela segue sempre a mesma ordem, para a pessoa achar cada parte sem ler tudo: 1) uma frase de contexto, que diz quantos e onde ("3 linhas têm problemas:"); 2) os tópicos, um por problema, curtos e sem ponto final ("Linha 4: o preço está vazio"); 3) uma frase que diz o que fazer ("Corrija essas linhas na planilha e importe de novo."). Os tópicos usam a lista do próprio alerta (ul ou ol dentro da descrição), com o marcador na cor da descrição. Veja o exemplo do acordeão acima.
+            </p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Um tópico por problema, começando pelo lugar (linha, campo, peça) e depois o que está errado.", "Terminar com uma frase que diz o que fazer."]}
+            donts={["Juntar vários problemas numa frase corrida: a pessoa precisa ler tudo para achar o dela.", "Usar tópicos para uma mensagem de uma ou duas frases."]}
+          />
+        </SubSection>
+
+        <SubSection title="Link dentro do alerta">
+          <div id="alerta-link" className="scroll-mt-32" />
+          <ShowcaseCard>
+            <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+              Um link dentro de qualquer alerta segue as cores do alerta: sublinhado, na cor de texto do estado (alerta azul, link azul; alerta vermelho, link vermelho), nunca na cor da marca. É o LinkDoAlerta, do alerta com ação. Quando a única ação é secundária, o alerta tem só o link, embaixo do texto e alinhado com o título, sem botão cheio. O texto pode levar até ele, terminando em "ou:".
+            </p>
+            <div className="grid gap-3 md:grid-cols-2">
+              <AlertaComAcao tom="info" titulo="Seus dados foram recuperados" acoes={<LinkDoAlerta>Começar do zero</LinkDoAlerta>}>
+                Continue de onde parou ou:
+              </AlertaComAcao>
+              <AlertaComAcao tom="erro" titulo="Pagamento não aprovado" acoes={<LinkDoAlerta>Trocar cartão</LinkDoAlerta>}>
+                Tente de novo em alguns minutos ou:
+              </AlertaComAcao>
+            </div>
+            <p className="mt-3 max-w-3xl text-caption text-muted-foreground">Textos de exemplo.</p>
+          </ShowcaseCard>
+          <DoDont
+            dos={["Use o LinkDoAlerta, na cor de texto do estado."]}
+            donts={["Usar o link na cor da marca (Button variant=\"link\") dentro de um alerta: ele quebra a cor da mensagem."]}
           />
         </SubSection>
 
@@ -731,6 +770,15 @@ toast.success("Fotos enviadas.", { id }); // quando terminar`}</code></pre>
               ))}
             </div>
           </ShowcaseCard>
+        </SubSection>
+
+        <SubSection title={t("Formulário com mais de 5 etapas", "Formulário com mais de 5 etapas")}>
+          <div id="progress-etapas" className="scroll-mt-32 space-y-4">
+            <p className="text-body-sm text-muted-foreground">
+              {t("Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: o nome da etapa em cima, com “Etapa X de N” embaixo dele no celular e à direita no computador; o trilho fica cinza claro e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+            </p>
+            <DemoProgressoDoCadastro />
+          </div>
         </SubSection>
 
         <SubSection title={t("Indeterminate / Loading", "Indeterminado / Carregando")}>
@@ -1166,6 +1214,27 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
 ];
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+
+/* Formulário com mais de 5 etapas: a moldura do cadastro troca o Stepper pela Barra de progresso sozinha. */
+function DemoProgressoDoCadastro() {
+  const { t } = useI18n();
+  const etapas = [{ titulo: t("Seus dados", "Seus dados") }, { titulo: t("Endereço", "Endereço") }, { titulo: t("Experiência", "Experiência") }, { titulo: t("Áreas", "Áreas") }, { titulo: t("Disponibilidade", "Disponibilidade") }, { titulo: t("Portfólio", "Portfólio") }, { titulo: t("Revisão", "Revisão") }];
+  const [atual, setAtual] = useState(2);
+  const ultima = atual === etapas.length - 1;
+  return (
+    <MolduraDoCadastro etapas={etapas} atual={atual} rotulo={t("Etapas do cadastro", "Etapas do cadastro")}>
+      <EtapaDoCadastro
+        titulo={etapas[atual].titulo}
+        obrigatorios
+        onSubmit={(e) => { e.preventDefault(); setAtual((a) => (a + 1) % etapas.length); }}
+        barra={<BarraDaEtapa onVoltar={atual > 0 ? () => setAtual((a) => a - 1) : undefined} rotuloContinuar={ultima ? t("Recomeçar", "Recomeçar") : t("Continuar", "Continuar")} />}
+      >
+        <CampoDoCadastro rotulo={etapas[atual].titulo} obrigatorio placeholder={t("Digite aqui", "Digite aqui")} />
+      </EtapaDoCadastro>
+    </MolduraDoCadastro>
+  );
+}
+
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>

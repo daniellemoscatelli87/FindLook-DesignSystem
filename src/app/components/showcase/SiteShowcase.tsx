@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { AtSign, LogIn, MessageCircle, Search, ShieldCheck, ShoppingBag, Sparkles, Store } from "lucide-react";
+import { AtSign, LockKeyhole, LogIn, MessageCircle, Search, ShieldCheck, ShoppingBag, Sparkles, Store } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { Callout, DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
 import { PaginaAbaixoDoCabecalho } from "./shared/PaginaAbaixoDoCabecalho";
@@ -91,7 +91,7 @@ export function SiteShowcase() {
       </section>
 
       <section id="site-conta" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza e um card só de borda com o logo (link para o início), o selo opcional, o título, a frase de apoio, o formulário e o rodapé com divisor. Mesma API do DS Dani Moscatelli; aqui, com lateral, a coluna da marca aparece do 768 px em diante." />
+        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza, o logo oficial centralizado no topo (link para o início) e, embaixo, um card só de borda com a etiqueta opcional, o título e a frase de apoio centralizados, o formulário alinhado à esquerda e o rodapé com divisor. “Esqueci minha senha” fica logo abaixo do campo de senha, como link com ícone. Mesma API do DS Dani Moscatelli; aqui, com lateral, a coluna da marca aparece do 768 px em diante." />
         <Panel className="overflow-hidden p-0">
           <MolduraDeConta
             telaCheia={false}
@@ -104,7 +104,10 @@ export function SiteShowcase() {
           >
             <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
               <Campo rotulo="E-mail" type="email" autoComplete="email" placeholder="ana@atelieaurora.com.br" />
-              <Campo rotulo="Senha" type="password" autoComplete="current-password" ajuda={<LinkDeTexto href="#site-conta">Esqueci minha senha</LinkDeTexto>} />
+              <div className="grid justify-items-start gap-1">
+                <Campo rotulo="Senha" type="password" autoComplete="current-password" classeDoBloco="w-full" />
+                <Button type="button" variant="link" size="sm" className="gap-2 px-0 has-[>svg]:px-0"><LockKeyhole aria-hidden /> Esqueci minha senha</Button>
+              </div>
               <Button type="submit" className="h-10 w-full toque:h-11"><LogIn aria-hidden /> Entrar</Button>
             </form>
           </MolduraDeConta>

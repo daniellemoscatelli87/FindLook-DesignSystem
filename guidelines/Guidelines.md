@@ -16,3 +16,9 @@ A dona do produto: "o estado selecionado fica com a mesma cor do estado hover [o
 - **Hover** cinza claro, nunca rosa: `--accent` (graphite-100 #E9E9EC) nos itens de menu, chips e botões, com o texto passando a `--foreground` (17:1); o `--muted` (graphite-50 #F6F6F7) é claro demais sobre o branco (1,08:1) para um item pequeno. Em cards inteiros com texto cinza de apoio (ItemDeAcao, CardDePreco), o hover é o `--muted` com a borda mudando, porque o `--muted-foreground` sobre o `--accent` fica em 4,46:1 e sobre o `--muted` em 5,0:1. Linhas de lista de ponta a ponta continuam no `--row-hover` (graphite-50).
 - **Destaque** `--primary-muted` #FEDFE6: bases de ícones clicáveis (IconeComBase clicavel; o informativo usa a base cinza), chips de estado, faixas de apoio. Nunca marca seleção.
 - `--primary-sutil` (#FFF5F8) deixa de ser usado para seleção (o token continua no tema por compatibilidade).
+
+## Sem viúvas (regra da dona do produto, 12/12/2026)
+
+- Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção ("e", "a", "o", "ou", "de", "no", "para", "com"…). Vale para tudo no DS: componentes, documentação, exemplos e templates.
+- Como: a palavra curta fica presa à seguinte por um espaço que não quebra. `semViuvas` / `semViuvasNos` (`ui/utils.ts`; `ui/sem-viuvas.ts` só reexporta). Os componentes de texto (Alert, AlertaComAcao, MolduraDeConta, CabecalhoDaPagina, EstadoVazio, Campo, EtapaDoCadastro) já aplicam; o `t()` e todo texto visível da documentação também (`src/app/semViuvasNaDocumentacao.ts`). Texto escrito à mão fora deles usa `semViuvas`.
+- Continua valendo a quebra normal (sem `text-wrap: pretty` nem `balance`).

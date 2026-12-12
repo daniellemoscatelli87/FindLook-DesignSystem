@@ -326,7 +326,7 @@ export function CadastroEmEtapasDemo() {
                   titulo="Primeiro, seu acesso."
                   explicacao="Informe os dados de quem será responsável pela conta e pelo contato com a plataforma."
                   tituloRef={titulo}
-                  obrigatorios="* Campos obrigatórios"
+                  obrigatorios
                   resumoDeErros={resumo}
                   onSubmit={continuar}
                   lateral={
@@ -365,7 +365,7 @@ export function CadastroEmEtapasDemo() {
                   titulo="Agora, queremos conhecer sua loja."
                   explicacao="Comece pelas informações que identificam a loja e ajudam as pessoas a encontrá-la."
                   tituloRef={titulo}
-                  obrigatorios="* Campos obrigatórios"
+                  obrigatorios
                   resumoDeErros={resumo}
                   onSubmit={continuar}
                   lateral={
@@ -598,7 +598,7 @@ export function CadastroEmEtapasDemo() {
                   titulo="Pagamento"
                   explicacao="Conclua a assinatura e prepare a sua loja para ser descoberta."
                   tituloRef={titulo}
-                  obrigatorios={d.forma === "cartao" ? "* Campos obrigatórios" : undefined}
+                  obrigatorios={d.forma === "cartao" ? true : undefined}
                   resumoDeErros={resumo}
                   onSubmit={continuar}
                   lateral={

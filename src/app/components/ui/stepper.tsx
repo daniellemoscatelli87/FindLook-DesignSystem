@@ -19,7 +19,7 @@ import { ExclamationMark } from "./icones-complementares";
  *   sublinhado da etapa atual desliza de uma aba para a outra.
  * - "icones": trilha com um ícone por etapa, sobre a mesma linha de base das abas, com o trecho da etapa atual que
  *   desliza; o marcador da etapa atual acende e cresce depois que o trecho chega até ela.
- * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e a próxima. Para celular, gaveta,
+ * - "barra": barra de progresso compacta, com "Etapa 2 de 5" e o nome da etapa. Para celular, gaveta,
  *   janela e qualquer espaço estreito. Só as partes coloridas, sem ícones: verde claro (passou), a primária cheia com o
  *   pulso (atual), rosa claro (precisa de atenção), âmbar claro (aguardando), azul claro (próxima) e o cinza claro de
  *   desabilitado (desabilitada).
@@ -27,6 +27,9 @@ import { ExclamationMark } from "./icones-complementares";
  *   linha de base ao lado da lista e o
  *   trecho da etapa atual. Vai numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
  * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
+ * Até 5 etapas. Com mais de 5, use a Barra de progresso do DS (Progress), com "Etapa X de N" e o nome da etapa em
+ * cima: muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) já troca
+ * sozinho.
  *
  * Estados (iguais em todos os modelos, só com tokens do DS; o estado nunca depende só da cor):
  * - Próxima (pendente): azul claro (--info-muted), número ou ícone em --info-text; bloqueada (não abre antes da hora).
@@ -98,6 +101,7 @@ export type StepperTextos = {
   desabilitada?: string;
   voltarPara?: string;
   todasConcluidas?: string;
+  /** Não aparece mais: a barra mostra só a etapa atual. Mantido para não quebrar. */
   proxima?: string;
   editar?: string;
   voltar?: string;
@@ -366,21 +370,13 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   /* aria-disabled vai no item da lista da etapa desabilitada. */
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
   if (variante === "barra") {
-    const proxima = etapas[atual + 1];
     return (
       <nav aria-label={rotulo} data-slot="stepper" data-variante="barra" className={cn("@container/stepper w-full", className)}>
-        <div aria-hidden className="flex items-end justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-              {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
-            </p>
-            {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
-          </div>
-          {proxima && (
-            <p className="hidden shrink-0 text-body-sm text-muted-foreground @min-[24rem]/stepper:block">
-              {tx.proxima}: <span className="font-semibold text-foreground">{proxima.titulo}</span>
-            </p>
-          )}
+        <div aria-hidden className="min-w-0">
+          <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+            {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
+          </p>
+          {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
         </div>
         <ol className="mt-3 grid gap-1 py-2" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((_, i) => {

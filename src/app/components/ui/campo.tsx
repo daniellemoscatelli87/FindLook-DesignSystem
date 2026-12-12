@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Eye, EyeOff, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
@@ -15,7 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * - Sem children: desenha um Input do DS com o resto das props (type, value, onChange, placeholder…).
  * - Com children em função: entrega { id, "aria-invalid", "aria-describedby", required } para outro controle do DS
  *   (Select, Textarea, PasswordInput…):  <Campo rotulo="Mensagem" erro={erro}>{p => <Textarea {...p} />}</Campo>
- * - obrigatorio: acrescenta " *" ao rótulo (o aviso "* Campos obrigatórios" fica no topo do formulário) e required.
+ * - obrigatorio: acrescenta " *" ao rótulo (o aviso "Campo(s) marcado(s) com (*) são obrigatório(s)." fica no topo do formulário) e required.
  * - Ajuda embaixo; com erro, o erro ocupa o lugar da ajuda (ícone + texto na cor de erro, nunca só a cor). Com
  *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (o erro primeiro, colado ao campo,
  *   porque é o que a pessoa precisa resolver; a ajuda depois, porque continua valendo).
@@ -109,8 +109,8 @@ function Campo({
         </div>
       )}
       {depois}
-      {erro && <MensagemDeErro id={`${id}-erro`}>{erro}</MensagemDeErro>}
-      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{ajuda}</p>}
+      {erro && <MensagemDeErro id={`${id}-erro`}>{semViuvasNos(erro)}</MensagemDeErro>}
+      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{semViuvasNos(ajuda)}</p>}
     </div>
   );
 }

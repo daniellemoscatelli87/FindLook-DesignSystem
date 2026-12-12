@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { semViuvas } from "./components/ui/utils";
 
 export type Lang = "en" | "pt";
 export type Bi = { en: string; pt: string };
@@ -40,8 +41,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     () => ({
       lang,
       setLang,
-      t: (en, pt) => (lang === "pt" ? pt : en),
-      bi: (v) => (lang === "pt" ? v.pt : v.en),
+      // Sem viúvas: todo texto da documentação passa pela regra (a palavra curta nunca fica solta no fim da linha).
+      t: (en, pt) => semViuvas(lang === "pt" ? pt : en),
+      bi: (v) => semViuvas(lang === "pt" ? v.pt : v.en),
     }),
     [lang, setLang],
   );

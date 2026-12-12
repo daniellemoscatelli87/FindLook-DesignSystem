@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, Store, X, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvas } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
+import { Progress } from "./progress";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Nota } from "./nota";
@@ -21,7 +22,11 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, Dr
  *
  * Cadastro em 5 etapas (Responsável · Dados da loja · Plano · Revisão · Pagamento), peças reaproveitáveis:
  * - MolduraDoCadastro: card com o Stepper do design system no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
- * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
+ *   Com mais de 5 etapas, o Stepper dá lugar à Barra de progresso do DS (Progress), com o nome da etapa em cima e
+ *   "Etapa X de N" embaixo dele no celular (à direita, na mesma linha, no computador); o trilho da barra fica cinza
+ *   claro até começar a ser preenchido. Em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
+ * - EtapaDoCadastro: título só para leitores de tela (o nome da etapa aparece no Stepper; o título recebe o foco a
+ *   cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
  *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.
@@ -227,13 +232,42 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
   const conteudo = (
     <div data-slot="conteudo-do-cadastro" className="@container/conteudo min-w-0">
       {aviso && (
-        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-8 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-12">
+        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-6 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-8">
           {aviso}
         </div>
       )}
       {children}
     </div>
   );
+  /* Mais de 5 etapas: a Barra de progresso do DS (Progress) no lugar do Stepper, em qualquer variante. Em cima, "Etapa X
+     de N" e o nome da etapa atual; a barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em
+     análise), como na pesquisa em etapas. */
+  if (etapas.length > 5) {
+    const total = etapas.length;
+    const feitas = concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual);
+    const preenchidas = new Set([...feitas, ...(comAtencao ?? []), ...(aguardando ?? [])]).size;
+    const valor = Math.round((Math.min(preenchidas, total) / total) * 100);
+    const corrente = etapas[atual];
+    return (
+      <div data-slot="moldura-do-cadastro" data-variante="progresso" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+        <div data-slot="progresso-do-cadastro" className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8">
+          {/* Nome da etapa primeiro; "Etapa X de N" embaixo dele no celular e à direita, na mesma linha, no computador. */}
+          {corrente && (
+            <div className="flex flex-col gap-1 @min-[40rem]/moldura:flex-row @min-[40rem]/moldura:items-baseline @min-[40rem]/moldura:justify-between @min-[40rem]/moldura:gap-4">
+              <p key={atual} className="min-w-0 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                {semViuvas(corrente.titulo)}
+              </p>
+              <p className="shrink-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                Etapa {atual + 1} de {total}
+              </p>
+            </div>
+          )}
+          <Progress value={valor} aria-label={rotulo} getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)} className="mt-4 bg-disabled" />
+        </div>
+        {conteudo}
+      </div>
+    );
+  }
   if (variante === "vertical") {
     return (
       <div data-slot="moldura-do-cadastro" data-variante="vertical" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
@@ -269,8 +303,11 @@ type EtapaDoCadastroProps = {
   explicacao?: string;
   /** Recebe o foco a cada troca de etapa (leitores de tela anunciam a nova etapa). */
   tituloRef?: React.Ref<HTMLHeadingElement>;
-  /** Texto "* Campos obrigatórios" (omita quando a etapa não tem campos). */
-  obrigatorios?: string;
+  /**
+   * Aviso de campos obrigatórios (omita quando a etapa não tem campos). `true` mostra o texto padrão, "Campo(s)
+   * marcado(s) com (*) são obrigatório(s).". Num texto próprio, o asterisco também fica na cor do asterisco dos campos.
+   */
+  obrigatorios?: string | true;
   /** Erro geral da etapa (por exemplo, falha ao salvar), num Alerta de erro. */
   erro?: React.ReactNode;
   /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
@@ -287,23 +324,40 @@ type EtapaDoCadastroProps = {
   children?: React.ReactNode;
 };
 
+/** Texto padrão do aviso de campos obrigatórios. */
+const AVISO_DE_OBRIGATORIOS = "Campo(s) marcado(s) com (*) são obrigatório(s).";
+
+/** O asterisco do aviso na mesma cor do asterisco dos campos (Campo e Label); o resto do texto segue cinza. */
+function comAsteriscoMarcado(texto: string) {
+  const partes = semViuvas(texto).split("*");
+  return partes.map((parte, i) => (
+    <React.Fragment key={i}>
+      {parte}
+      {i < partes.length - 1 && <span className="text-primary-text">*</span>}
+    </React.Fragment>
+  ));
+}
+
 function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
         className={cn(
-          "grid gap-8 px-4 pt-8 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-12",
+          "grid gap-8 px-4 pt-6 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-8",
           lateral && "@min-[56rem]/etapa:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)] @min-[56rem]/etapa:gap-8",
         )}
       >
-        <div className="min-w-0">
-          <h2 ref={tituloRef} tabIndex={-1} className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none">
+        {/* O nome da etapa aparece só no Stepper; aqui o título fica só para leitores de tela (recebe o foco a cada
+            troca de etapa). O primeiro item visível (explicação, aviso de obrigatórios ou formulário) não tem margem
+            em cima: a distância até o Stepper é a do respiro da etapa (24 px no celular, 32 px do 640 px em diante). */}
+        <div className="min-w-0 [&>*:nth-child(2)]:mt-0">
+          <h2 ref={tituloRef} tabIndex={-1} className="sr-only">
             {titulo}
           </h2>
-          {explicacao && <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{explicacao}</p>}
-          {obrigatorios && <p className="mt-5 text-body-sm leading-5 text-muted-foreground">{obrigatorios}</p>}
+          {explicacao && <p className="mt-0 max-w-2xl leading-relaxed text-muted-foreground">{semViuvas(explicacao)}</p>}
+          {obrigatorios && <p className="mt-4 text-body-sm leading-5 text-muted-foreground">{comAsteriscoMarcado(obrigatorios === true ? AVISO_DE_OBRIGATORIOS : obrigatorios)}</p>}
           {erro && (
-            <Alert variant="error" className="mt-5">
+            <Alert variant="error" className="mt-4">
               <XCircle aria-hidden />
               {tituloDoErro && <AlertTitle>{tituloDoErro}</AlertTitle>}
               <AlertDescription>{erro}</AlertDescription>

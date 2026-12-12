@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 176,
+    "arquivosDeComponentes": 177,
     "componentesExportados": 557,
     "templatesEPadroesSoEmDemonstracao": 124,
     "secoesComMarcacaoAMao": 54,
     "tokens": 200,
     "paginas": 41,
     "ancoras": 343,
-    "propostas": 88
+    "propostas": 89
   },
   "componentes": [
     {
@@ -62,7 +62,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasOuAcordeao"
@@ -144,7 +144,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Accordion",
@@ -224,19 +224,18 @@
         {
           "nome": "useDescricaoRecolhivel",
           "tipo": "utilitário",
-          "linha": 83,
-          "descricao": "Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.",
+          "linha": 85,
+          "descricao": "Acordeão da descrição (Alert e AlertaComAcao): só com `recolhivel` true. Fechado, aparece o título e o \"Saiba mais\"; aberto, a descrição e o \"Ver menos\".",
           "props": [],
           "reexportaDe": null
         },
         {
-          "nome": "TituloRecolhivel",
+          "nome": "LinkDoAcordeao",
           "tipo": "componente",
-          "linha": 123,
-          "descricao": "Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da linha, colado no topo do ícone.",
+          "linha": 99,
+          "descricao": "Link do acordeão: \"Saiba mais\" com a seta para baixo (fechado) e \"Ver menos\" com a seta para cima (aberto), no mesmo desenho do LinkDoAlerta: sublinhado, na cor de texto do estado, 32 px de altura e área de toque de 44 px por fora, sem …",
           "props": [
             "estado",
-            "children",
             "className"
           ],
           "reexportaDe": null
@@ -244,7 +243,7 @@
         {
           "nome": "CorpoRecolhivel",
           "tipo": "componente",
-          "linha": 147,
+          "linha": 125,
           "descricao": "Descrição que recolhe: altura e opacidade com os tokens de movimento (sem movimento com \"menos movimento\").",
           "props": [
             "estado",
@@ -256,7 +255,7 @@
         {
           "nome": "BotaoFecharDoAlerta",
           "tipo": "componente",
-          "linha": 170,
+          "linha": 146,
           "descricao": "Botão Fechar dos alertas: 32 px (44 px no toque, com o centro no mesmo lugar), \"x\" na cor de texto do estado.",
           "props": [
             "onClick",
@@ -268,7 +267,7 @@
         {
           "nome": "Alert",
           "tipo": "componente",
-          "linha": 191,
+          "linha": 167,
           "descricao": "",
           "props": [
             "className",
@@ -280,6 +279,7 @@
             "rotuloFechar",
             "ocultarIconeNoCelular",
             "recolhivel",
+            "rotulosDoAcordeao",
             "children"
           ],
           "reexportaDe": null
@@ -287,7 +287,7 @@
         {
           "nome": "AlertTitle",
           "tipo": "componente",
-          "linha": 258,
+          "linha": 237,
           "descricao": "",
           "props": [
             "className",
@@ -298,7 +298,7 @@
         {
           "nome": "AlertDescription",
           "tipo": "componente",
-          "linha": 271,
+          "linha": 249,
           "descricao": "",
           "props": [
             "className",
@@ -308,6 +308,7 @@
         }
       ],
       "tipos": [
+        "RotulosDoAcordeao",
         "TomDoAlerta"
       ],
       "variantes": {
@@ -331,7 +332,7 @@
           "ancora": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 318,
+          "linha": 320,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -345,7 +346,7 @@
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 406,
+          "linha": 445,
           "uso": "direto",
           "exports": [
             "Alert",
@@ -387,7 +388,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -539,7 +540,7 @@
         {
           "nome": "variaveisDoAlerta",
           "tipo": "utilitário",
-          "linha": 50,
+          "linha": 51,
           "descricao": "Cada tom define as variáveis que o alerta e os botões usam: --alerta-cor (borda e fundo), --alerta-texto (texto do alerta e do botão), --alerta-icone (ícone), --alerta-fundo (tinta do fundo sobre o card) e --alerta-base (tinta da base do …",
           "props": [],
           "reexportaDe": null
@@ -547,7 +548,7 @@
         {
           "nome": "AlertaComAcao",
           "tipo": "componente",
-          "linha": 104,
+          "linha": 107,
           "descricao": "",
           "props": [
             "tom",
@@ -559,6 +560,7 @@
             "destaque",
             "ocultarIconeNoCelular",
             "recolhivel",
+            "rotulosDoAcordeao",
             "itens",
             "rotulosDosItens",
             "rotuloMaisAcoes",
@@ -570,7 +572,7 @@
         {
           "nome": "BotaoDoAlerta",
           "tipo": "componente",
-          "linha": 307,
+          "linha": 314,
           "descricao": "Ação principal do alerta: cheia no tom, com o mesmo fundo da base do ícone (a cor do estado a 18% sobre o card, 30% no aviso). 32 px de altura em todas as telas; no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "tom",
@@ -582,7 +584,7 @@
         {
           "nome": "LinkDoAlerta",
           "tipo": "componente",
-          "linha": 338,
+          "linha": 345,
           "descricao": "Ação secundária do alerta: botão com cara de link, sublinhado, na cor de texto do tom do alerta em volta. Mesma altura do botão principal (32 px); no toque, a área de toque tem 44 px, por fora e sem aparecer.",
           "props": [
             "asChild",
@@ -612,11 +614,24 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 518,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
             "BotaoDoAlerta",
+            "LinkDoAlerta"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 320,
+          "uso": "direto",
+          "exports": [
+            "AlertaComAcao",
             "LinkDoAlerta"
           ]
         },
@@ -662,7 +677,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -872,7 +887,7 @@
           "ancora": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 959,
+          "linha": 1007,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -977,7 +992,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -1139,7 +1154,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233,
+          "linha": 1239,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1192,7 +1207,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 160,
+          "linha": 163,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BeneficiosDosDoisLados"
@@ -1937,10 +1952,22 @@
         {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
+          "ancora": "alerts",
+          "titulo": "Alertas",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 320,
+          "uso": "direto",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
           "ancora": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599,
+          "linha": 638,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1964,7 +1991,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1003,
+          "linha": 1051,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2252,7 +2279,7 @@
           "ancora": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 549,
+          "linha": 570,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2372,7 +2399,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2513,22 +2540,10 @@
         {
           "pagina": "feedback",
           "paginaRotulo": "Feedback",
-          "ancora": "alerts",
-          "titulo": "Alertas",
-          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 318,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "feedback",
-          "paginaRotulo": "Feedback",
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 518,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2540,7 +2555,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2552,7 +2567,7 @@
           "ancora": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 905,
+          "linha": 953,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2732,7 +2747,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2962,7 +2977,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho do site e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 271,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "CabecalhoDoSite"
@@ -3034,7 +3049,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDoSite"
@@ -3051,7 +3066,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 52,
+          "linha": 57,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3059,7 +3074,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 55,
+          "linha": 60,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3067,7 +3082,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 74,
+          "linha": 79,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3075,7 +3090,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 97,
+          "linha": 102,
           "descricao": "",
           "props": [
             "variante",
@@ -3092,7 +3107,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 171,
+          "linha": 176,
           "descricao": "",
           "props": [
             "aberta",
@@ -3106,7 +3121,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 224,
+          "linha": 229,
           "descricao": "",
           "props": [
             "etapas",
@@ -3128,7 +3143,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 290,
+          "linha": 341,
           "descricao": "",
           "props": [
             "titulo",
@@ -3148,7 +3163,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 340,
+          "linha": 394,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3166,7 +3181,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 420,
+          "linha": 474,
           "descricao": "",
           "props": [
             "icone",
@@ -3183,7 +3198,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 445,
+          "linha": 499,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3195,7 +3210,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 468,
+          "linha": 522,
           "descricao": "",
           "props": [
             "valor",
@@ -3212,7 +3227,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 492,
+          "linha": 546,
           "descricao": "",
           "props": [
             "rotulo",
@@ -3282,6 +3297,21 @@
             "LinhaDeDado",
             "GradeDeCampos",
             "MensagemDeErro"
+          ]
+        },
+        {
+          "pagina": "feedback",
+          "paginaRotulo": "Feedback",
+          "ancora": "progress",
+          "titulo": "Progresso",
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 752,
+          "uso": "direto",
+          "exports": [
+            "CampoDoCadastro",
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa"
           ]
         },
         {
@@ -3363,6 +3393,21 @@
             "ListaDeRevisao",
             "BlocoDeRevisao",
             "LinhaDeDado"
+          ]
+        },
+        {
+          "pagina": "badges",
+          "paginaRotulo": "Rótulos",
+          "ancora": null,
+          "titulo": null,
+          "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
+          "linha": 1238,
+          "uso": "na página, dentro de outro exemplo",
+          "exports": [
+            "CampoDoCadastro",
+            "MolduraDoCadastro",
+            "EtapaDoCadastro",
+            "BarraDaEtapa"
           ]
         }
       ]
@@ -3748,6 +3793,19 @@
         {
           "pagina": "stepper",
           "paginaRotulo": "Etapas (Stepper)",
+          "ancora": "stepper-controles",
+          "titulo": "Voltar e Continuar",
+          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
+          "linha": 774,
+          "uso": "direto",
+          "exports": [
+            "Campo",
+            "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "stepper",
+          "paginaRotulo": "Etapas (Stepper)",
           "ancora": "stepper-conteudo",
           "titulo": "Área de conteúdo",
           "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
@@ -3778,7 +3836,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3790,7 +3848,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -3848,19 +3906,6 @@
             "Campo",
             "irAoPrimeiroErro",
             "AnuncioDeErros",
-            "GradeDeCampos"
-          ]
-        },
-        {
-          "pagina": "stepper",
-          "paginaRotulo": "Etapas (Stepper)",
-          "ancora": "stepper-controles",
-          "titulo": "Voltar e Continuar",
-          "arquivo": "src/app/components/showcase/StepperShowcase.tsx",
-          "linha": 774,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Campo",
             "GradeDeCampos"
           ]
         },
@@ -4413,7 +4458,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213,
+          "linha": 216,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -4920,7 +4965,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Card",
@@ -5115,7 +5160,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -5342,7 +5387,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213,
+          "linha": 216,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDeFrente",
@@ -5661,7 +5706,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -5955,7 +6000,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5967,7 +6012,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -5979,7 +6024,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -6141,7 +6186,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6201,7 +6246,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6298,7 +6343,7 @@
           "ancora": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882,
+          "linha": 930,
           "uso": "direto",
           "exports": [
             "ChipFiltravel",
@@ -6351,7 +6396,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel",
@@ -6523,7 +6568,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CommandDialog",
@@ -6630,7 +6675,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -7514,7 +7559,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -7965,7 +8010,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DropdownMenu",
@@ -8218,7 +8263,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PaginaDeErro"
@@ -8242,7 +8287,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1003,
+          "linha": 1051,
           "uso": "direto",
           "exports": [
             "EstadoVazio"
@@ -8314,7 +8359,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -8473,7 +8518,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8632,7 +8677,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -8748,7 +8793,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1027,
+          "linha": 1075,
           "uso": "direto",
           "exports": [
             "IconeModa"
@@ -8773,7 +8818,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -8785,7 +8830,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -8797,7 +8842,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483,
+          "linha": 522,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -9686,7 +9731,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 753,
+          "linha": 801,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9698,7 +9743,7 @@
           "ancora": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1003,
+          "linha": 1051,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9710,7 +9755,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1027,
+          "linha": 1075,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -9994,7 +10039,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10006,7 +10051,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10018,7 +10063,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233,
+          "linha": 1239,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10258,7 +10303,7 @@
           "ancora": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 318,
+          "linha": 320,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10270,7 +10315,7 @@
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 406,
+          "linha": 445,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10282,7 +10327,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479,
+          "linha": 518,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10294,7 +10339,7 @@
           "ancora": "nota",
           "titulo": "Nota",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 494,
+          "linha": 533,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10306,7 +10351,7 @@
           "ancora": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599,
+          "linha": 638,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10354,7 +10399,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards",
@@ -10576,7 +10621,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho do site e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 271,
+          "linha": 274,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10780,7 +10825,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10792,7 +10837,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10804,7 +10849,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 160,
+          "linha": 163,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10816,7 +10861,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213,
+          "linha": 216,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12974,7 +13019,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho do site e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 271,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -14210,7 +14255,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "direto",
           "exports": [
             "LinkSaibaMais"
@@ -14274,7 +14319,7 @@
           "ancora": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 225,
+          "linha": 228,
           "uso": "direto",
           "exports": [
             "LinkDeTexto",
@@ -14300,7 +14345,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinkDeTexto"
@@ -14537,7 +14582,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "direto",
           "exports": [
             "ListaDeVantagens"
@@ -14549,7 +14594,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeVantagens"
@@ -14591,7 +14636,7 @@
           "ancora": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 215,
+          "linha": 218,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -14603,7 +14648,7 @@
           "ancora": "site-cabecalho",
           "titulo": "Cabeçalho do site e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 271,
+          "linha": 274,
           "uso": "direto",
           "exports": [
             "Logo"
@@ -14714,7 +14759,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213,
+          "linha": 216,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LuzDoCursor",
@@ -15082,7 +15127,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuDaConta",
@@ -15492,13 +15537,13 @@
     {
       "arquivo": "src/app/components/ui/moldura-de-conta.tsx",
       "nome": "moldura-de-conta",
-      "quandoUsar": "MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli. A moldura de Entrar, Criar conta, Recuperar acesso, Redefinir senha, Minha conta e Área administrativa: página inteira no cinza da página (--muted), com um card só de borda (sem sombra sobre o cinza) centralizado: logo (link para o início), selo opcional (\"Área administrativa\"), título (h1, 24 px), uma frase de apoio, o …",
+      "quandoUsar": "MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli. A moldura de Entrar, Criar conta, Recuperar acesso, Redefinir senha, Minha conta e Área administrativa: página inteira no cinza da página (--muted), com o logo oficial centralizado no topo, fora do card (link para o início), e embaixo um card só de borda (sem sombra sobre o cinza) com a etiqueta opcional (\"Área …",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "MolduraDeConta",
           "tipo": "componente",
-          "linha": 36,
+          "linha": 39,
           "descricao": "",
           "props": [
             "titulo",
@@ -15540,7 +15585,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221,
+          "linha": 1227,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDeConta"
@@ -15768,7 +15813,7 @@
           "ancora": "nota",
           "titulo": "Nota",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 494,
+          "linha": 533,
           "uso": "direto",
           "exports": [
             "Nota"
@@ -15780,7 +15825,7 @@
           "ancora": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 406,
+          "linha": 445,
           "uso": "direto",
           "exports": [
             "Nota"
@@ -15792,7 +15837,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Nota"
@@ -16117,7 +16162,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483,
+          "linha": 522,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BannerPromocional"
@@ -16170,7 +16215,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -16212,7 +16257,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -16831,7 +16876,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 753,
+          "linha": 801,
           "uso": "direto",
           "exports": [
             "CardComCabecalho"
@@ -16843,7 +16888,7 @@
           "ancora": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1027,
+          "linha": 1075,
           "uso": "direto",
           "exports": [
             "ItemDeAtividade",
@@ -16881,7 +16926,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "formatarNumero",
@@ -17219,7 +17264,7 @@
           "ancora": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 301,
+          "linha": 303,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -17267,7 +17312,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeProdutos"
@@ -17303,7 +17348,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -17663,7 +17708,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuLateralProvider",
@@ -17685,7 +17730,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -17719,7 +17764,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -18034,7 +18079,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878,
+          "linha": 926,
           "uso": "dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -18047,7 +18092,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -18329,7 +18374,7 @@
           "ancora": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 753,
+          "linha": 801,
           "uso": "direto",
           "exports": [
             "ContagemDeRequisitos",
@@ -18354,7 +18399,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ContagemDeRequisitos",
@@ -18394,7 +18439,7 @@
           "ancora": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 241,
+          "linha": 244,
           "uso": "direto",
           "exports": [
             "Prosa"
@@ -18447,7 +18492,7 @@
           "ancora": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 138,
+          "linha": 141,
           "uso": "direto",
           "exports": [
             "ProvaSocial"
@@ -19042,7 +19087,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -19102,7 +19147,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114,
+          "linha": 117,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -19534,6 +19579,33 @@
           ]
         }
       ]
+    },
+    {
+      "arquivo": "src/app/components/ui/sem-viuvas.ts",
+      "nome": "sem-viuvas",
+      "quandoUsar": "Sem viúvas: uma linha nunca termina com uma palavra curta solta (artigo, preposição, conjunção ou pronome curto, como \"e\", \"a\", \"o\", \"ou\", \"de\", \"no\", \"para\", \"com\"). A palavra curta fica presa à palavra seguinte por um espaço que não quebra (U+00A0), e as duas mudam de linha juntas: \"Não foi possível importar a planilha\" nunca quebra em \"importar a / planilha\".",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "semViuvas",
+          "tipo": "utilitário",
+          "linha": null,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": "./utils"
+        },
+        {
+          "nome": "semViuvasNos",
+          "tipo": "utilitário",
+          "linha": null,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": "./utils"
+        }
+      ],
+      "tipos": [],
+      "variantes": {},
+      "ondeVer": []
     },
     {
       "arquivo": "src/app/components/ui/separator.tsx",
@@ -20183,7 +20255,7 @@
           "ancora": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 830,
+          "linha": 878,
           "uso": "direto",
           "exports": [
             "Skeleton"
@@ -20207,7 +20279,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -20342,7 +20414,7 @@
         {
           "nome": "Stepper",
           "tipo": "componente",
-          "linha": 333,
+          "linha": 337,
           "descricao": "",
           "props": [
             "etapas",
@@ -20362,7 +20434,7 @@
         {
           "nome": "StepperAcordeao",
           "tipo": "componente",
-          "linha": 578,
+          "linha": 574,
           "descricao": "StepperAcordeao: todas as etapas numa página só, uma embaixo da outra, como um checkout. Cada etapa é um card. - Fechada, a etapa mostra sempre o título e a descrição curta (nunca os dados preenchidos), sem chevron.",
           "props": [
             "etapas",
@@ -20585,7 +20657,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -20986,7 +21058,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1169,
+          "linha": 1238,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -21260,7 +21332,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Timeline"
@@ -21816,7 +21888,7 @@
           "ancora": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 593,
+          "linha": 614,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22152,7 +22224,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22164,7 +22236,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233,
+          "linha": 1239,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22176,7 +22248,7 @@
           "ancora": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1285,
+          "linha": 1291,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22236,7 +22308,7 @@
           "ancora": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1077,
+          "linha": 1125,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22248,7 +22320,7 @@
           "ancora": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1088,
+          "linha": 1136,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -22545,7 +22617,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215,
+          "linha": 1221,
           "uso": "dentro de outro exemplo",
           "exports": [
             "UploadDropzone",
@@ -22620,7 +22692,23 @@
         {
           "nome": "cn",
           "tipo": "utilitário",
-          "linha": 14,
+          "linha": 15,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "semViuvas",
+          "tipo": "utilitário",
+          "linha": 44,
+          "descricao": "",
+          "props": [],
+          "reexportaDe": null
+        },
+        {
+          "nome": "semViuvasNos",
+          "tipo": "utilitário",
+          "linha": 49,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -22940,7 +23028,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233,
+          "linha": 1239,
           "uso": "direto",
           "exports": [
             "VoltarAoTopo"
@@ -22952,7 +23040,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227,
+          "linha": 1233,
           "uso": "dentro de outro exemplo",
           "exports": [
             "VoltarAoTopo"
@@ -23194,7 +23282,7 @@
           "ancora": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114
+          "linha": 117
         }
       ],
       "usaComponentes": [
@@ -23770,7 +23858,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -23807,7 +23895,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -23851,7 +23939,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -23896,7 +23984,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -23980,7 +24068,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -24036,7 +24124,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "pagina": "header-global",
@@ -24064,7 +24152,7 @@
       "nome": "SettingsTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 130,
+      "linha": 131,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24075,7 +24163,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         }
       ],
       "usaComponentes": [
@@ -24092,7 +24180,7 @@
       "nome": "AuthTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 355,
+      "linha": 356,
       "descricao": "3. Entrar e criar conta (loja parceira)",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24103,7 +24191,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221
+          "linha": 1227
         }
       ],
       "usaComponentes": [
@@ -24121,7 +24209,7 @@
       "nome": "TeamTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 467,
+      "linha": 473,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24132,7 +24220,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         }
       ],
       "usaComponentes": [
@@ -24147,7 +24235,7 @@
       "nome": "InboxTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 732,
+      "linha": 738,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24158,7 +24246,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         }
       ],
       "usaComponentes": [
@@ -24172,7 +24260,7 @@
       "nome": "PricingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 910,
+      "linha": 916,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24183,7 +24271,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         }
       ],
       "usaComponentes": [
@@ -24198,7 +24286,7 @@
       "nome": "ContactTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1008,
+      "linha": 1014,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24209,7 +24297,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         }
       ],
       "usaComponentes": [
@@ -24223,7 +24311,7 @@
       "nome": "DemoBotoesFlutuantes",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1173,
+      "linha": 1179,
       "descricao": "Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24234,7 +24322,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233
+          "linha": 1239
         }
       ],
       "usaComponentes": [
@@ -24247,7 +24335,7 @@
       "nome": "LandingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1401,
+      "linha": 1407,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -24258,7 +24346,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227
+          "linha": 1233
         }
       ],
       "usaComponentes": [
@@ -25167,7 +25255,7 @@
           "ancora": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479
+          "linha": 518
         }
       ],
       "usaComponentes": [
@@ -25181,7 +25269,7 @@
       "nome": "DemoAbasComContador",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 172,
+      "linha": 174,
       "descricao": "",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25192,7 +25280,7 @@
           "ancora": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 301
+          "linha": 303
         }
       ],
       "usaComponentes": [
@@ -25204,7 +25292,7 @@
       "nome": "DemoBannerPromocional",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 189,
+      "linha": 191,
       "descricao": "Banner promocional",
       "pagina": "feedback",
       "paginaRotulo": "Feedback",
@@ -25215,7 +25303,7 @@
           "ancora": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483
+          "linha": 522
         }
       ],
       "usaComponentes": [
@@ -25239,7 +25327,7 @@
           "ancora": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878
+          "linha": 926
         },
         {
           "pagina": "badges",
@@ -26438,7 +26526,7 @@
           "ancora": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213
+          "linha": 216
         }
       ],
       "usaComponentes": [
@@ -26469,7 +26557,7 @@
           "ancora": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 160
+          "linha": 163
         }
       ],
       "usaComponentes": [
@@ -26705,7 +26793,7 @@
       "titulo": "Tipografia",
       "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
       "linha": 232,
-      "elementosFeitosAMao": 35,
+      "elementosFeitosAMao": 38,
       "usaComponentes": [
         "GradeDeCards",
         "Heading"
@@ -27131,9 +27219,11 @@
       "ancora": "progress",
       "titulo": "Progresso",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 713,
+      "linha": 752,
       "elementosFeitosAMao": 4,
-      "usaComponentes": []
+      "usaComponentes": [
+        "MolduraDoCadastro"
+      ]
     },
     {
       "pagina": "feedback",
@@ -27141,7 +27231,7 @@
       "ancora": "skeleton",
       "titulo": "Carregamento (skeleton)",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 830,
+      "linha": 878,
       "elementosFeitosAMao": 7,
       "usaComponentes": [
         "Skeleton"
@@ -27153,7 +27243,7 @@
       "ancora": "avatar",
       "titulo": "Avatar",
       "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-      "linha": 912,
+      "linha": 960,
       "elementosFeitosAMao": 4,
       "usaComponentes": []
     },
@@ -27262,6 +27352,7 @@
       "elementosFeitosAMao": 3,
       "usaComponentes": [
         "BarraDaEtapa",
+        "Campo",
         "EtapaDoCadastro",
         "MolduraDoCadastro"
       ]
@@ -28871,7 +28962,7 @@
         "titulo": "Alertas",
         "resumo": "Alertas: tipos e quando usar cada um",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 318
+        "linha": 320
       },
       {
         "ancora": "alerta-com-acao",
@@ -28880,7 +28971,7 @@
         "titulo": "Alerta com ação",
         "resumo": "Alerta com ação: ações sempre embaixo do texto",
         "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-        "linha": 479
+        "linha": 518
       },
       {
         "ancora": "grid-colunas",
@@ -29598,6 +29689,12 @@
       "titulo": "Nota",
       "status": "proposta",
       "componente": "Nota em src/app/components/ui/nota.tsx"
+    },
+    {
+      "arquivo": "propostas/2026-12-12-sem-viuvas.md",
+      "titulo": "Sem viúvas (12/12/2026)",
+      "status": "sem status",
+      "componente": null
     }
   ],
   "paginas": [
@@ -29875,25 +29972,25 @@
           "id": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 549
+          "linha": 570
         },
         {
           "id": "radius",
           "titulo": "Raio",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 554
+          "linha": 575
         },
         {
           "id": "shadows",
           "titulo": "Sombras",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 573
+          "linha": 594
         },
         {
           "id": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 593
+          "linha": 614
         }
       ]
     },
@@ -30336,31 +30433,31 @@
           "id": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1215
+          "linha": 1221
         },
         {
           "id": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1221
+          "linha": 1227
         },
         {
           "id": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1227
+          "linha": 1233
         },
         {
           "id": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1233
+          "linha": 1239
         },
         {
           "id": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1285
+          "linha": 1291
         }
       ]
     },
@@ -30966,67 +31063,67 @@
           "id": "abas-contador",
           "titulo": "Abas com contador",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 301
+          "linha": 303
         },
         {
           "id": "alerts",
           "titulo": "Alertas",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 318
+          "linha": 320
         },
         {
           "id": "titulo-e-descricao",
           "titulo": "Mensagem do alerta",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 406
+          "linha": 445
         },
         {
           "id": "alerta-com-acao",
           "titulo": "Alerta com ação",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 479
+          "linha": 518
         },
         {
           "id": "banner-promocional",
           "titulo": "Banner promocional",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 483
+          "linha": 522
         },
         {
           "id": "nota",
           "titulo": "Nota",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 494
+          "linha": 533
         },
         {
           "id": "toasts",
           "titulo": "Aviso temporário (toast)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 599
+          "linha": 638
         },
         {
           "id": "progress",
           "titulo": "Progresso",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 713
+          "linha": 752
         },
         {
           "id": "lista-de-requisitos",
           "titulo": "Lista de requisitos",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 753
+          "linha": 801
         },
         {
           "id": "skeleton",
           "titulo": "Carregamento (skeleton)",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 830
+          "linha": 878
         },
         {
           "id": "feedback-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1077
+          "linha": 1125
         },
         {
           "id": "tabs",
@@ -31057,49 +31154,49 @@
           "id": "badges",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 878
+          "linha": 926
         },
         {
           "id": "chips-filtraveis",
           "titulo": "Chips filtráveis",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 882
+          "linha": 930
         },
         {
           "id": "rotulos-timeline",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 905
+          "linha": 953
         },
         {
           "id": "avatar",
           "titulo": "Avatar",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 912
+          "linha": 960
         },
         {
           "id": "avatar-circles",
           "titulo": "Círculos de avatares",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 959
+          "linha": 1007
         },
         {
           "id": "empty-states",
           "titulo": "Estados vazios",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1003
+          "linha": 1051
         },
         {
           "id": "listas-painel",
           "titulo": "Listas de atividade e ações",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1027
+          "linha": 1075
         },
         {
           "id": "badges-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1088
+          "linha": 1136
         },
         {
           "id": "etiquetas",
@@ -31308,7 +31405,7 @@
           "id": "site-cabecalho",
           "titulo": "Cabeçalho do site e menu do celular",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 271
+          "linha": 274
         },
         {
           "id": "header-logo-celular",
@@ -31617,43 +31714,43 @@
           "id": "site-erro",
           "titulo": "Página de erro (404)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 114
+          "linha": 117
         },
         {
           "id": "site-hero",
           "titulo": "Vantagens e prova social",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 138
+          "linha": 141
         },
         {
           "id": "site-beneficios",
           "titulo": "Benefícios dos dois lados",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 160
+          "linha": 163
         },
         {
           "id": "site-card-com-luz",
           "titulo": "Card com luz",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 213
+          "linha": 216
         },
         {
           "id": "site-logo",
           "titulo": "Logo",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 215
+          "linha": 218
         },
         {
           "id": "site-links",
           "titulo": "Links de texto",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 225
+          "linha": 228
         },
         {
           "id": "site-prosa",
           "titulo": "Prosa (textos longos)",
           "arquivo": "src/app/components/showcase/SiteShowcase.tsx",
-          "linha": 241
+          "linha": 244
         },
         {
           "id": "site-carrossel-depoimentos",
