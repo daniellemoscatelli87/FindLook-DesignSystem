@@ -297,7 +297,7 @@ function FluxoDeExemplo({ modelo, rotulo, longo = true, inicio = 0 }: { modelo: 
           titulo={textos[atual]!.titulo}
           explicacao={textos[atual]!.explicacao}
           tituloRef={tituloRef}
-          obrigatorios={atual < 4 ? t("* Required fields", "* Campos obrigatórios") : undefined}
+          obrigatorios={atual < 4 ? t("Campo(s) marcado(s) com (*) são obrigatório(s).", "Campo(s) marcado(s) com (*) são obrigatório(s).") : undefined}
           barra={barra}
           onSubmit={avancar}
         >
@@ -467,7 +467,7 @@ function CombinacoesDeConteudo() {
               <EtapaDoCadastro
                 titulo={textos[c.etapa]!.titulo}
                 explicacao={textos[c.etapa]!.explicacao}
-                obrigatorios={c.etapa < 3 ? t("* Required fields", "* Campos obrigatórios") : undefined}
+                obrigatorios={c.etapa < 3 ? t("Campo(s) marcado(s) com (*) são obrigatório(s).", "Campo(s) marcado(s) com (*) são obrigatório(s).") : undefined}
                 lateral={c.id === "lateral" ? (
                   <LateralDaEtapa
                     icone={<ShieldCheck />}
@@ -588,13 +588,13 @@ export function StepperShowcase() {
         t("48 px icons with names.", "Ícones de 48 px com nomes."),
       ],
       melhor: [t("Flows for the general public, with 3 to 5 steps of clearly different subjects.", "Fluxos para o público em geral, com 3 a 5 etapas de assuntos bem diferentes.")],
-      evite: [t("Steps without a clear icon (do not force a symbol). More than 5 steps.", "Etapas sem um ícone claro (não force um símbolo). Mais de 5 etapas.")],
+      evite: [t("Steps without a clear icon (do not force a symbol). More than 5 steps: use the Progress bar.", "Etapas sem um ícone claro (não force um símbolo). Mais de 5 etapas: use a Barra de progresso.")],
       movimento: t("The stretch of the base line slides to the next step, the marker lights up afterwards with a small spring and pulses, and the check enters with a small bounce.", "O trecho da linha de base desliza até a próxima etapa, o marcador acende depois, com uma pequena mola, e pulsa, e o check entra com um pequeno salto."),
     },
     {
       id: "stepper-modelo-barra", modelo: "barra", selo: t("Model 2", "Modelo 2"),
       titulo: t("Progress bar", "Barra de progresso"),
-      ideia: t("“Step 2 of 5” and the name of the step on the left, the percentage done on the right (“40% done”), over a bar split into equal parts. Only the colored parts, without icons, each one solid and in the color of the state: light green (done), light pink (needs attention), light amber (waiting), the filled brand color, pulsing (current), light blue (next) and light gray (disabled). The notice in the content area explains the state.", "“Etapa 2 de 5” e o nome da etapa à esquerda, o percentual concluído à direita (“40% concluído”), sobre uma barra dividida em partes iguais. Só as partes coloridas, sem ícones, cada uma sólida e na cor do estado: verde claro (feita), rosa claro (precisa de atenção), âmbar claro (aguardando), a cor da marca cheia, pulsando (atual), azul claro (próxima) e cinza claro (desabilitada). Quem explica o estado é o aviso da área de conteúdo."),
+      ideia: t("“Step 2 of 5” and the name of the step, over a bar split into equal parts. Only the colored parts, without icons, each one solid and in the color of the state: light green (done), light pink (needs attention), light amber (waiting), the filled brand color, pulsing (current), light blue (next) and light gray (disabled). The notice in the content area explains the state.", "“Etapa 2 de 5” e o nome da etapa, sobre uma barra dividida em partes iguais. Só as partes coloridas, sem ícones, cada uma sólida e na cor do estado: verde claro (feita), rosa claro (precisa de atenção), âmbar claro (aguardando), a cor da marca cheia, pulsando (atual), azul claro (próxima) e cinza claro (desabilitada). Quem explica o estado é o aviso da área de conteúdo."),
       estados: [
         [t("To fill in", "A preencher"), t("Light blue part.", "Parte azul clara.")],
         [t("Being filled in", "Em preenchimento"), t("Part in the filled brand color, pulsing like the pillar dots, and the name above.", "Parte na cor da marca cheia, pulsando como as bolinhas da Lista de pilares, e o nome em cima.")],
@@ -604,12 +604,12 @@ export function StepperShowcase() {
         [t("Blocked", "Bloqueada"), t("Part in the same light gray as the disabled marker of the other models.", "Parte no mesmo cinza claro do marcador desabilitado dos outros modelos.")],
       ],
       larguras: [
-        t("The same; the percentage stays on every width; the signs in the middle of the bar are 24 px (32 px from 640 px).", "Igual; o percentual aparece em todas as larguras; os sinais no meio da barra têm 24 px (32 px a partir de 640 px)."),
+        t("The same; the signs in the middle of the bar are 24 px (32 px from 640 px).", "Igual; os sinais no meio da barra têm 24 px (32 px a partir de 640 px)."),
         t("The same.", "Igual."),
         t("The same.", "Igual."),
       ],
       melhor: [t("Phones, drawers, dialogs and side panels.", "Celular, gavetas, janelas e painéis laterais.")],
-      evite: [t("When the person needs to jump to a done step (the parts are not buttons). More than 7 steps.", "Quando a pessoa precisa pular para uma etapa feita (as partes não são botões). Mais de 7 etapas.")],
+      evite: [t("When the person needs to jump to a done step (the parts are not buttons). More than 5 steps: use the Progress bar.", "Quando a pessoa precisa pular para uma etapa feita (as partes não são botões). Mais de 5 etapas: use a Barra de progresso.")],
       movimento: t("The part of the step that ends turns light green, then the next one lights up in the brand color and starts to pulse; the name rises a little when it changes.", "A parte da etapa que termina fica verde clara e depois a próxima se acende na cor da marca e começa a pulsar; o nome sobe um pouco quando muda."),
     },
     {
@@ -788,7 +788,7 @@ export function StepperShowcase() {
                     <EtapaDoCadastro
                       titulo={perguntas(t)[2]!.titulo}
                       explicacao={perguntas(t)[2]!.explicacao}
-                      obrigatorios={t("* Required fields", "* Campos obrigatórios")}
+                      obrigatorios={t("Campo(s) marcado(s) com (*) são obrigatório(s).", "Campo(s) marcado(s) com (*) são obrigatório(s).")}
                       barra={<BarraDaEtapa onVoltar={() => undefined} className="rounded-none" />}
                     >
                       <CamposDaEtapa indice={2} longo />
@@ -901,13 +901,14 @@ export function StepperShowcase() {
 
       {/* 7. Uso */}
       <section id="stepper-usage" className="scroll-mt-32 space-y-6">
-        <SectionHeader title={t("Usage", "Uso")} description={t("For forms split into three to eight screens.", "Para formulários divididos em três a oito telas.")} />
+        <SectionHeader title={t("Usage", "Uso")} description={t("For forms split into three to five screens. With more than five, use the Progress bar (Feedback › Progress): the step-by-step form switches by itself.", "Para formulários divididos em três a cinco telas. Com mais de cinco, use a Barra de progresso (Feedback › Progresso): o cadastro em etapas troca sozinho.")} />
         <DoDont
           dos={[
             t("Short step names (one or two words); the question goes in the title of the screen.", "Nomes curtos (uma ou duas palavras); a pergunta vai no título da tela."),
             t("Let the person go back to done steps without losing what was typed.", "Deixe a pessoa voltar às etapas feitas sem perder o que digitou."),
             t("Back and Continue together in the bottom-right corner, Continue last.", "Voltar e Continuar juntos no canto inferior direito, Continuar por último."),
             t("Choose one model per product and keep it in every flow.", "Escolha um modelo por produto e mantenha em todos os fluxos."),
+            t("Up to 5 steps. With more, the Progress bar with “Step X of N” and the name of the step on top.", "Até 5 etapas. Com mais, a Barra de progresso, com “Etapa X de N” e o nome da etapa em cima."),
           ]}
           donts={[
             t("Do not let the person jump to future steps before finishing the current one.", "Não deixe a pessoa pular para etapas futuras antes de concluir a atual."),

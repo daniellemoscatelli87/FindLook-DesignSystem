@@ -24,6 +24,7 @@ import { AlertaComAcaoDoc } from "./AlertaComAcaoShowcase";
 import { VejaEm } from "./shared/VejaEm";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
+import { MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, CampoDoCadastro } from "../ui/cadastro-lojista";
 import { ChipFiltravel, GrupoDeChips } from "../ui/chip-filtravel";
 import { EstadoVazio } from "../ui/estado-vazio";
 import { SecaoAbas } from "./shared/AbasDocs";
@@ -771,6 +772,15 @@ toast.success("Fotos enviadas.", { id }); // quando terminar`}</code></pre>
           </ShowcaseCard>
         </SubSection>
 
+        <SubSection title={t("Formulário com mais de 5 etapas", "Formulário com mais de 5 etapas")}>
+          <div id="progress-etapas" className="scroll-mt-32 space-y-4">
+            <p className="text-body-sm text-muted-foreground">
+              {t("Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.", "Até 5 etapas, o formulário usa o Stepper. Com mais de 5, usa esta Barra de progresso: “Etapa X de N” e o nome da etapa em cima, e a barra enche conforme as etapas ficam prontas. Muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) troca sozinho.")}
+            </p>
+            <DemoProgressoDoCadastro />
+          </div>
+        </SubSection>
+
         <SubSection title={t("Indeterminate / Loading", "Indeterminado / Carregando")}>
           <ShowcaseCard>
             <div className="space-y-4">
@@ -1204,6 +1214,27 @@ const badgesTokenGroups = (t: TFn): TokenGroup[] => [
 ];
 
 /* Peças compartilhadas (shared/LacunasDocs): a mesma documentação nos dois design systems. */
+
+/* Formulário com mais de 5 etapas: a moldura do cadastro troca o Stepper pela Barra de progresso sozinha. */
+function DemoProgressoDoCadastro() {
+  const { t } = useI18n();
+  const etapas = [{ titulo: t("Seus dados", "Seus dados") }, { titulo: t("Endereço", "Endereço") }, { titulo: t("Experiência", "Experiência") }, { titulo: t("Áreas", "Áreas") }, { titulo: t("Disponibilidade", "Disponibilidade") }, { titulo: t("Portfólio", "Portfólio") }, { titulo: t("Revisão", "Revisão") }];
+  const [atual, setAtual] = useState(2);
+  const ultima = atual === etapas.length - 1;
+  return (
+    <MolduraDoCadastro etapas={etapas} atual={atual} rotulo={t("Etapas do cadastro", "Etapas do cadastro")}>
+      <EtapaDoCadastro
+        titulo={etapas[atual].titulo}
+        obrigatorios
+        onSubmit={(e) => { e.preventDefault(); setAtual((a) => (a + 1) % etapas.length); }}
+        barra={<BarraDaEtapa onVoltar={atual > 0 ? () => setAtual((a) => a - 1) : undefined} rotuloContinuar={ultima ? t("Recomeçar", "Recomeçar") : t("Continuar", "Continuar")} />}
+      >
+        <CampoDoCadastro rotulo={etapas[atual].titulo} obrigatorio placeholder={t("Digite aqui", "Digite aqui")} />
+      </EtapaDoCadastro>
+    </MolduraDoCadastro>
+  );
+}
+
 export function FeedbackShowcase({ parte = "feedback" }: { parte?: "feedback" | "rotulos" }) {
   return (
     <>
