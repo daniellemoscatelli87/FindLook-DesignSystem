@@ -9,8 +9,8 @@ import { cn } from "./utils";
  * a mesma API nos dois design systems (Dani Moscatelli e FindLook):
  *
  * - EtiquetaComMarcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a foto
- *   de um card ("Mais recente", uma por card, sempre no tamanho do celular). Fundo branco, borda graphite-200, sombra
- *   pequena, texto graphite-700 em negrito e caixa alta, e um marcador antes do texto: o ponto de 8 px na cor da marca
+ *   de um card ("Mais recente", uma por card, sempre no tamanho do celular). Fundo branco, borda graphite-200, sem
+ *   sombra, texto graphite-700 em negrito e caixa alta, e um marcador antes do texto: o ponto de 8 px na cor da marca
  *   (padrão, parado, nunca pisca) ou um ícone Lucide. variante="contorno": só borda clara e texto, para fundo escuro.
  *   Substitui o antigo selo de destaque e o Selo (tag do hero).
  * - EtiquetaDeSecao: acima do título de uma seção, uma por seção, sem ponto e sem clique. Fundo e borda no tom claro
@@ -45,7 +45,7 @@ export type EtiquetaComMarcadorProps = React.ComponentProps<"span"> & {
    * 14 px na cor da marca. Um marcador só, nunca os dois.
    */
   marcador?: "ponto" | React.ReactElement;
-  /** "clara" (padrão): fundo branco com borda e sombra. "contorno": só borda clara e texto, para fundo escuro. */
+  /** "clara" (padrão): fundo branco com borda, sem sombra. "contorno": só borda clara e texto, para fundo escuro. */
   variante?: "clara" | "contorno";
   /**
    * Três tamanhos fixos e dois que mudam com a tela:

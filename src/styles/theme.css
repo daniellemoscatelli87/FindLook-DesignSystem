@@ -1718,7 +1718,7 @@
      foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
      <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Novidade</span></span>
      Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
-     Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
+     Fundo branco a 95%, borda graphite-200, sem sombra, texto graphite-700 em negrito e caixa alta, ponto de 8 px
      na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
      32 px, texto de 12 px, 0,2em, 16 px de respiro. ds-etiqueta-marcador--contorno: só borda clara e texto, sem
      fundo nem sombra, para fundos escuros. */
@@ -1726,7 +1726,7 @@
     --ds-etq-fundo: color-mix(in srgb, var(--card) 95%, transparent);
     --ds-etq-borda: var(--graphite-200);
     --ds-etq-texto: var(--graphite-700);
-    --ds-etq-sombra: var(--shadow-sm);
+    --ds-etq-sombra: none;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -1768,8 +1768,10 @@
     background-color: var(--primary);
   }
   .ds-etiqueta-marcador__icone { flex: none; width: 14px; height: 14px; color: var(--primary); }
-  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
-  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
+  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO).
+     Centro na altura: em caixa alta não há letras que descem abaixo da linha, então o texto parece alto demais na
+     pílula; o deslocamento de 0,07em (cerca de 1 px) põe as maiúsculas no centro, sem mudar a altura da etiqueta. */
+  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; transform: translateY(0.07em); }
   @media (min-width: 640px) {
     .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) {
       min-height: 32px;
@@ -1812,7 +1814,7 @@
      RECONHECIMENTO").
      <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
      Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
-     negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
+     negrito e caixa alta, sem sombra. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
      25 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
   .ds-etiqueta-secao {
     box-sizing: border-box;
@@ -1825,7 +1827,7 @@
     border: 1px solid var(--etiqueta-secao-borda);
     border-radius: 9999px;
     background-color: var(--etiqueta-secao-fundo);
-    box-shadow: var(--shadow-xs);
+    box-shadow: none;
     color: var(--primary-text);
     font-family: var(--font-sans);
     font-size: var(--text-caption, 0.6875rem);
