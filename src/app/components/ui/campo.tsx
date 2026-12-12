@@ -6,6 +6,7 @@ import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
+import { Checkbox } from "./checkbox";
 
 /**
  * Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos
@@ -26,8 +27,8 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * Altura do campo: 44 px no toque (variante toque) e 40 px no computador.
  *
  * Também aqui: MensagemDeErro, GradeDeCampos (um campo por linha; dois só quando cada um fica com 240 px ou mais),
- * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj e
- * cnpjValido (os mesmos do DS Dani Moscatelli).
+ * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone (com o país e a opção WhatsApp), CampoDeCnpj,
+ * mascaraTelefone, mascaraCnpj e cnpjValido. E-mail, LinkedIn, site, CEP e UF + Cidade: ui/campos-de-formulario.tsx.
  */
 
 type PropsDoControle = { id: string; "aria-invalid"?: true; "aria-describedby"?: string; required?: boolean };
@@ -165,11 +166,15 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
   return <p data-slot="anuncio-de-erros" role="status" aria-live="assertive" className="sr-only">{texto}</p>;
 }
 
-/** Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). */
+/**
+ * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
+ * os campos é o padrão de todo formulário do DS (tokens --campos-espaco-*, classe .ds-grade-de-campos): entre um
+ * campo e o de baixo, 24 px (32 px do desktop em diante); entre colunas, 16 px no celular e 24 px do tablet em diante.
+ */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div data-slot="grade-de-campos" className={cn("@container/campos min-w-0", className)}>
-      <div className="grid gap-x-4 gap-y-6 @min-[31rem]/campos:grid-cols-2">{children}</div>
+      <div className="ds-grade-de-campos grid @min-[31rem]/campos:grid-cols-2">{children}</div>
     </div>
   );
 }
@@ -241,9 +246,39 @@ function cnpjValido(valor: string) {
 
 type CampoComMascaraProps = Omit<CampoProps, "value" | "onChange" | "children"> & { valor: string; onValorChange: (valor: string) => void };
 
-/** Telefone com DDD; teclado numérico no celular. */
-function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", ...props }: CampoComMascaraProps) {
-  return <Campo type="tel" inputMode="tel" autoComplete="tel" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+type CampoDeTelefoneProps = CampoComMascaraProps & {
+  /** Código do país, fixo antes do número (padrão "+55"). null tira o código. Não entra no valor. */
+  pais?: string | null;
+  /**
+   * A caixinha "Este número é WhatsApp", na coluna ao lado do campo (embaixo dele quando não cabe): evita pedir o mesmo
+   * número duas vezes. Use com `inteiro` dentro da GradeDeCampos: o número fica com a largura de uma coluna.
+   */
+  whatsapp?: { marcado: boolean; onMarcadoChange: (marcado: boolean) => void; rotulo?: string };
+};
+
+/**
+ * Telefone: o país fixo antes do número (+55) e o DDD com a máscara, com um exemplo dentro do campo; teclado de
+ * telefone no celular. O exemplo já mostra o DDD, então o campo não precisa da dica "Informe o número com DDD".
+ * Com `whatsapp`, a caixinha "Este número é WhatsApp" fica ao lado do campo.
+ */
+function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", pais = "+55", whatsapp, ...props }: CampoDeTelefoneProps) {
+  const autoId = React.useId();
+  const id = props.id ?? autoId;
+  const campo = <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais ?? undefined} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} id={id} classeDoBloco={whatsapp ? undefined : props.classeDoBloco} inteiro={whatsapp ? false : props.inteiro} />;
+  if (!whatsapp) return campo;
+  return (
+    <div data-slot="campo-de-telefone" className={cn("@container/telefone min-w-0", props.inteiro && "col-span-full", props.classeDoBloco)}>
+      {/* A partir de 31 rem (o ponto da GradeDeCampos), duas colunas iguais às da grade: o número com a largura de um
+          campo e a caixinha na coluna ao lado, alinhada ao campo (mt-7 = rótulo + 8 px). Antes disso, embaixo do campo. */}
+      <div className="grid gap-x-[var(--campos-espaco-colunas)] gap-y-2 @min-[31rem]/telefone:grid-cols-2">
+        {campo}
+        <label htmlFor={`${id}-whatsapp`} className="flex min-h-10 w-fit cursor-pointer items-center gap-2 text-body-sm text-foreground toque:min-h-11 @min-[31rem]/telefone:mt-7">
+          <Checkbox id={`${id}-whatsapp`} checked={whatsapp.marcado} onCheckedChange={(v) => whatsapp.onMarcadoChange(v === true)} />
+          {whatsapp.rotulo ?? "Este número é WhatsApp"}
+        </label>
+      </div>
+    </div>
+  );
 }
 
 /** CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário. */

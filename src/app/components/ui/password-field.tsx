@@ -78,7 +78,7 @@ export function PasswordInput({ label, value, onValueChange, textos, invalido, d
   const inputId = id ?? autoId;
   const [visivel, setVisivel] = React.useState(false);
   return (
-    <div className={cn("flex flex-col gap-1", className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={inputId} className={cn("text-body-sm font-semibold transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none", invalido ? "text-error-text" : "text-foreground")}>{label}</label>
       <div className="relative">
         <input
@@ -130,11 +130,16 @@ export type PasswordConfirmProps = {
   idSenha?: string;
   idConfirmacao?: string;
   disabled?: boolean;
+  /**
+   * Senha e Confirmar senha lado a lado quando há espaço (31 rem, o mesmo ponto da GradeDeCampos): cada uma com a
+   * largura de um campo da grade, a força e as dicas embaixo da Senha. Sem espaço, uma embaixo da outra.
+   */
+  lado?: boolean;
   className?: string;
 };
 
 /** Senha + confirmação, com força da senha, dicas com check e verificação de coincidência. */
-export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmacaoChange, regras = regrasPadrao, textos: tx, semConfirmacao = false, erroSenha, erroConfirmacao, idSenha, idConfirmacao, disabled, className }: PasswordConfirmProps) {
+export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmacaoChange, regras = regrasPadrao, textos: tx, semConfirmacao = false, erroSenha, erroConfirmacao, idSenha, idConfirmacao, disabled, lado = false, className }: PasswordConfirmProps) {
   const textos = { ...textosPadrao, ...tx };
   const base = React.useId();
   const forcaId = `${base}-forca`, dicasId = `${base}-dicas`, confId = `${base}-conf`, erroId = `${base}-erro`, erroConfId = `${base}-erro-conf`;
@@ -144,8 +149,9 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
   const coincidem = mostrarConf && confirmacao === senha;
 
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
-      <div className="flex flex-col gap-2">
+    <div className={cn(lado && "@container/senha", className)}>
+    <div className={cn("grid items-start gap-x-[var(--campos-espaco-colunas)] gap-y-[var(--campos-espaco-vertical)]", lado && !semConfirmacao && "@min-[31rem]/senha:grid-cols-2")}>
+      <div className="flex min-w-0 flex-col gap-2">
         <PasswordInput
           id={idSenha}
           label={textos.senha}
@@ -170,7 +176,8 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         </p>
 
         {/* Dicas de preenchimento */}
-        <div id={dicasId} className="rounded-md border border-primary/15 bg-primary/5 p-4">
+        {/* Caixa de dicas em cinza claro (--muted): é orientação, não destaque da marca. */}
+        <div id={dicasId} className="rounded-md bg-muted p-4">
           <p className="mb-2 text-body-sm font-semibold text-foreground">{textos.dicaTitulo}</p>
           <ul className="flex flex-col gap-1">
             {regras.map((r, i) => (
@@ -191,7 +198,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
       </div>
 
       {!semConfirmacao && (
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <PasswordInput
             id={idConfirmacao}
             label={textos.confirmar}
@@ -213,6 +220,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
           </p>
         </div>
       )}
+    </div>
     </div>
   );
 }

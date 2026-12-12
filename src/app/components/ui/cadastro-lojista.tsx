@@ -144,7 +144,7 @@ function FormularioApresentarLoja({ variante = "card", idTitulo, valoresIniciais
           {tx.titulo}
         </h2>
       )}
-      <div className="space-y-4">
+      <div className="ds-campos">
         <CampoDoCadastro rotulo={tx.loja} placeholder={tx.lojaPlaceholder} autoComplete="organization" maxLength={120} value={dados.loja} onChange={(e) => mudar("loja", e.target.value)} erro={erros.loja} />
         <CampoDoCadastro rotulo={tx.email} placeholder={tx.emailPlaceholder} type="email" inputMode="email" autoComplete="email" maxLength={254} value={dados.email} onChange={(e) => mudar("email", e.target.value)} erro={erros.email} />
       </div>
