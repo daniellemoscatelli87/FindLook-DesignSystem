@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import * as LucideIcons from "lucide-react";
 import { categoriasLucide, versaoLucide } from "../ui/lucide-catalogo";
 import * as IconesPreservados from "../ui/icones-preservados";
@@ -275,7 +276,7 @@ export function IconsShowcase() {
               onChange={e => setSearch(e.target.value)}
               placeholder={t("Search icon...", "Buscar ícone...")}
               aria-label={t("Search icon", "Buscar ícone")}
-              className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60 transition-all"
+              className={`w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none ${estadosDoCampo}`}
             />
           </div>
         </div>

@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "./utils";
+import { estadosDoCampo } from "./input";
+import { MensagemDeErro } from "./campo";
 
 /**
  * Campo de senha com confirmação (PasswordField / PasswordConfirm)
@@ -14,8 +16,8 @@ import { cn } from "./utils";
  *   (ponto → check) e o leitor de tela ouve "atendido" ou "não atendido", então a cor nunca é o único sinal. Nada ali
  *   parece um controle: o círculo vazado de antes lembrava um botão de rádio.
  * - Confirmação: avisa "As senhas não coincidem" (erro) ou "As senhas coincidem" (sucesso) depois que a pessoa digita.
- * - Erros do formulário (opcionais): erroSenha e erroConfirmacao marcam o campo (aria-invalid) e mostram o
- *   texto com ícone logo abaixo dele, ligado por aria-describedby; idSenha e idConfirmacao permitem levar o foco ao campo
+ * - Erros do formulário (opcionais): erroSenha e erroConfirmacao marcam o campo (aria-invalid: a borda e o rótulo
+ *   na cor de erro, como em todo campo) e mostram a MensagemDeErro do DS logo abaixo dele, ligada por aria-describedby; idSenha e idConfirmacao permitem levar o foco ao campo
  *   (por exemplo, pelo resumo de erros do cadastro). Sem essas props, nada muda.
  */
 
@@ -56,8 +58,10 @@ export const textosPadrao: PasswordTexts = {
   coincidem: "As senhas coincidem",
 };
 
-const inputCls =
-  "h-10 toque:h-11 w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-3 pr-11 text-body text-foreground outline-none transition-all duration-150 placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60 disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]";
+const inputCls = cn(
+  "h-10 toque:h-11 w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-3 pr-11 text-body text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
+  estadosDoCampo,
+);
 
 type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange"> & {
   label: string;
@@ -75,7 +79,7 @@ export function PasswordInput({ label, value, onValueChange, textos, invalido, d
   const [visivel, setVisivel] = React.useState(false);
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={inputId} className="text-body-sm font-semibold text-foreground">{label}</label>
+      <label htmlFor={inputId} className={cn("text-body-sm font-semibold transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none", invalido ? "text-error-text" : "text-foreground")}>{label}</label>
       <div className="relative">
         <input
           id={inputId}
@@ -86,8 +90,7 @@ export function PasswordInput({ label, value, onValueChange, textos, invalido, d
           aria-describedby={describedBy}
           spellCheck={false}
           autoCapitalize="none"
-          className={cn(inputCls, invalido ? "border-[var(--error)] focus-visible:ring-[var(--error)]/30" : "border-input-borda")}
-          style={{ boxShadow: "var(--shadow-xs)" }}
+          className={inputCls}
           {...props}
         />
         <button
@@ -154,11 +157,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
           describedBy={[erroSenha ? erroId : null, forcaId, dicasId].filter(Boolean).join(" ")}
           disabled={disabled}
         />
-        {erroSenha && (
-          <p id={erroId} className="flex items-start gap-1 text-body-sm leading-5 font-medium text-[var(--error-text)]">
-            <XCircle className="mt-1 h-4 w-4 shrink-0" aria-hidden /> <span className="min-w-0">{erroSenha}</span>
-          </p>
-        )}
+        {erroSenha && <MensagemDeErro id={erroId}>{erroSenha}</MensagemDeErro>}
 
         {/* Força da senha */}
         <div className="flex gap-1" aria-hidden>
@@ -204,11 +203,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
             describedBy={[erroConfirmacao && !mostrarConf ? erroConfId : null, confId].filter(Boolean).join(" ")}
             disabled={disabled}
           />
-          {erroConfirmacao && !mostrarConf && (
-            <p id={erroConfId} className="flex items-start gap-1 text-body-sm leading-5 font-medium text-[var(--error-text)]">
-              <XCircle className="mt-1 h-4 w-4 shrink-0" aria-hidden /> <span className="min-w-0">{erroConfirmacao}</span>
-            </p>
-          )}
+          {erroConfirmacao && !mostrarConf && <MensagemDeErro id={erroConfId}>{erroConfirmacao}</MensagemDeErro>}
           <p id={confId} aria-live="polite" className="min-h-[1.25rem] text-body-sm">
             {mostrarConf && (coincidem ? (
               <span className="inline-flex items-center gap-1 text-foreground"><CheckCircle2 className="h-4 w-4 text-[var(--success-text)]" aria-hidden />{textos.coincidem}</span>

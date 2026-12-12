@@ -1,4 +1,5 @@
 import React, { useId, useMemo, useRef, useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import {
   Eye, Keyboard, Brain, Cpu, Check, X, XCircle,
 } from "lucide-react";
@@ -146,7 +147,7 @@ function ContrastChecker() {
           maxLength={7}
           spellCheck={false}
           aria-invalid={luminance(v) === null}
-          className="h-9 w-28 rounded-sm border-(length:--input-borda-largura) border-input-borda bg-[var(--input-background)] px-3 text-body-sm font-[family-name:var(--font-mono)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={`h-9 w-28 rounded-sm border-(length:--input-borda-largura) border-input-borda bg-[var(--input-background)] px-3 text-body-sm font-[family-name:var(--font-mono)] text-foreground outline-none ${estadosDoCampo}`}
         />
       </div>
     </div>
@@ -204,7 +205,7 @@ function FocusDemo() {
         <input
           aria-label={t("Sample input", "Campo de exemplo")}
           placeholder={t("Input", "Campo")}
-          className="h-10 w-36 rounded-md border-(length:--input-borda-largura) border-input-borda bg-[var(--input-background)] px-3 text-body-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary"
+          className={`h-10 w-36 rounded-md border-(length:--input-borda-largura) border-input-borda bg-[var(--input-background)] px-3 text-body-sm text-foreground placeholder:text-muted-foreground outline-none ${estadosDoCampo}`}
         />
       </div>
     </Panel>
@@ -297,8 +298,8 @@ function FormDemo() {
             aria-required="true"
             aria-invalid={show}
             aria-describedby={`${id}-hint ${show ? `${id}-err` : ""}`.trim()}
-            className={`h-10 w-full rounded-md border-(length:--input-borda-largura) bg-[var(--input-background)] px-3 text-body-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              show ? "border-[var(--error)]" : "border-input-borda focus-visible:border-primary"
+            className={`h-10 w-full rounded-md border-(length:--input-borda-largura) bg-[var(--input-background)] px-3 text-body-sm text-foreground outline-none ${estadosDoCampo} ${
+              show ? "border-input-borda-erro" : "border-input-borda focus-visible:border-input-borda-foco"
             }`}
           />
           <p id={`${id}-hint`} className="mt-1 text-label text-muted-foreground">{t("We only use it to send the invite.", "Usamos apenas para enviar o convite.")}</p>

@@ -27,7 +27,7 @@ function Checkbox({
       <span
         aria-hidden
         data-slot="checkbox-caixa"
-        className="flex size-5 shrink-0 items-center justify-center rounded-xs border-(length:--input-borda-largura) border-input-borda bg-input-background group-disabled:group-data-[state=unchecked]:border-[var(--border-strong)] text-primary-foreground shadow-xs transition-shadow dark:bg-input-fundo/30 group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-data-[state=indeterminate]:border-primary group-data-[state=indeterminate]:bg-primary group-focus-visible:border-ring group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-aria-invalid:border-error group-aria-invalid:ring-error/20"
+        className="flex size-5 shrink-0 items-center justify-center rounded-xs border-(length:--input-borda-largura) border-input-borda bg-input-background group-disabled:group-data-[state=unchecked]:border-[var(--border-strong)] text-primary-foreground transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none dark:bg-input-fundo/30 group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary group-data-[state=indeterminate]:border-primary group-data-[state=indeterminate]:bg-primary group-data-[state=unchecked]:group-focus-visible:bg-input-fundo-foco group-focus-visible:border-input-borda-foco group-data-[state=checked]:group-focus-visible:border-foreground group-data-[state=indeterminate]:group-focus-visible:border-foreground group-aria-invalid:border-input-borda-erro"
       >
         <CheckboxPrimitive.Indicator
           data-slot="checkbox-indicator"

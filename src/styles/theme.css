@@ -190,6 +190,14 @@
      interruptor, que não são campos. */
   --input-borda:         var(--graphite-100);
   --input-borda-largura: 2px;
+  /* Estados do campo: é sempre a própria borda que muda de cor, sem anel por fora (nada de borda dupla).
+     Hover: nada muda. Selecionado (em foco): borda na cor principal (4,6:1 no branco, acima dos 3:1 de um indicador de
+     foco) e fundo cinza claro (--input-fundo-foco).
+     Erro: borda na cor de erro, o fundo continua branco; o rótulo também muda de cor e a mensagem fica embaixo. Com
+     erro e foco ao mesmo tempo, a borda de erro fica 1 px mais grossa, para o foco continuar visível. */
+  --input-borda-foco:    var(--primary);
+  --input-borda-erro:    var(--error);
+  --input-fundo-foco:    var(--muted);
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 3,49:1 no branco; bolinha branca 3,49:1 no trilho */
   --ring:             rgba(252, 2, 86, 0.40);
 
@@ -345,6 +353,7 @@
   --input-background: rgba(25, 25, 28, 0.6);
   --input-fundo:       rgba(25, 25, 28, 0.6);
   --input-borda:       var(--graphite-800);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card */
+  --input-fundo-foco: var(--muted);
   --switch-background: var(--graphite-500);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
   --ring:             rgba(252, 2, 86, 0.45);
 
@@ -459,6 +468,9 @@
   --color-input-background: var(--input-background);
   --color-input-fundo: var(--input-fundo);
   --color-input-borda: var(--input-borda);
+  --color-input-borda-foco: var(--input-borda-foco);
+  --color-input-borda-erro: var(--input-borda-erro);
+  --color-input-fundo-foco: var(--input-fundo-foco);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
   --color-sobreposicao: var(--sobreposicao);
@@ -2509,8 +2521,12 @@
   }
   .dark .ds-campo-com-botao__campo { background-color: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
   .ds-campo-com-botao__campo::placeholder { color: var(--muted-foreground); opacity: 1; }
-  .ds-campo-com-botao__campo:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 2px; }
-  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--error); }
+  /* Estados do campo (os mesmos de todo campo do DS): o hover não muda nada; selecionado (em foco), a própria borda muda
+     de cor, sem anel por fora, e o fundo fica cinza claro; com erro, a borda muda para a cor de erro e o fundo continua
+     branco; com erro e foco, a borda de erro fica 1 px mais grossa. */
+  .ds-campo-com-botao__campo:focus-visible { border-color: var(--input-borda-foco); background-color: var(--input-fundo-foco); outline: none; }
+  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--input-borda-erro); }
+  .ds-campo-com-botao__campo[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--input-borda-erro); }
   .ds-campo-com-botao__botao {
     box-sizing: border-box;
     display: inline-flex;
@@ -2567,8 +2583,10 @@
   .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
   @media (min-width: 640px) {
     .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
-    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
-    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
+    /* Na cápsula, o foco e o erro ficam na borda dela, numa linha só (o contorno cobre a própria borda). */
+    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--input-borda-foco); outline-offset: -1px; background-color: var(--input-fundo-foco); }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--input-borda-erro); }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]:focus-visible) { outline-color: var(--input-borda-erro); }
     .ds-campo-com-botao__campo {
       flex: 1 1 auto;
       width: auto;
@@ -2579,7 +2597,7 @@
       background-color: transparent;
     }
     .dark .ds-campo-com-botao__campo { background-color: transparent; }
-    .ds-campo-com-botao__campo:focus-visible { outline: none; }
+    .ds-campo-com-botao__campo:focus-visible { outline: none; background-color: transparent; }
     .ds-campo-com-botao__botao { width: auto; }
     .ds-campo-com-botao__mensagens { padding-inline: var(--space-6); }
   }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useId, useRef } from "react";
+import { estadosDoCampo } from "../ui/input";
 import { VoltarAoTopo } from "../ui/voltar-ao-topo";
 import { BarraFixaDoCelular } from "../ui/barra-fixa-celular";
 import { MolduraCelular, ConteudoFalso } from "./shared/MolduraCelular";
@@ -99,7 +100,7 @@ function TemplateFrame({ children, className = "", url = "Painel de gestão · F
    Helpers dos templates
 ───────────────────────────────────────────── */
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const campo = "w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
+const campo = `w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none ${estadosDoCampo}`;
 const textoMarca = "text-[var(--primary-text,var(--primary))]";
 
 /* Símbolo + wordmark FindLook, com legenda opcional (ex.: nome da loja) */

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { useI18n } from "../../i18n";
 import {
@@ -661,7 +662,7 @@ const [confirmacao, setConfirmacao] = useState("");
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   placeholder={t("Search anything...", "Busque qualquer coisa...")}
-                  className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
+                  className={`w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none ${estadosDoCampo}`}
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <kbd className="hidden sm:inline-flex items-center px-1 py-1 rounded-sm bg-muted text-muted-foreground text-caption font-medium border border-border">⌘K</kbd>
@@ -709,7 +710,10 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
       { name: "--input-borda-largura", description: t("Largura da borda dos campos", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(25,25,28,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(25,25,28,0.60)", isColor: true },
-      { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)", isColor: true },
+      { name: "--input-borda-foco", description: t("Field border in focus (the field's own border changes colour; no ring around it)", "Borda do campo em foco (a própria borda muda de cor; sem anel por fora)"), light: "var(--primary)", dark: "var(--primary)", isColor: true },
+      { name: "--input-borda-erro", description: t("Field border with an error (the background stays white)", "Borda do campo com erro (o fundo continua branco)"), light: "var(--error)", dark: "var(--error)", isColor: true },
+      { name: "--input-fundo-foco", description: t("Background of the selected field (in focus)", "Fundo do campo selecionado (em foco)"), light: "var(--muted)", dark: "var(--muted)", isColor: true },
+      { name: "--ring",             description: t("Focus ring of buttons and links (fields use --input-borda-foco)", "Anel de foco de botões e links (os campos usam o --input-borda-foco)"),                  light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(25,25,28,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(25,25,28,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
       { name: "--foreground",       description: t("Input text", "Texto do input"),                  light: "#19191C",             dark: "#F6F6F7", isColor: true },

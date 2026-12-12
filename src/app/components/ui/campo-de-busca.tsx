@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Search, X } from "lucide-react";
 import { cn } from "./utils";
+import { estadosDoCampo } from "./input";
 
 /**
  * CampoDeBusca (buscar numa lista): mesma API nos dois DS (FindLook e Dani Moscatelli).
@@ -59,8 +60,8 @@ function CampoDeBusca({ valor, onValorChange, onBusca, atraso = 0, rotulo = "Bus
             if (e.key === "Enter") e.preventDefault();
           }}
           className={cn(
-            "flex h-10 w-full min-w-0 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground transition-[color,box-shadow] outline-none placeholder:text-muted-foreground toque:h-11",
-            "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "flex h-10 w-full min-w-0 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card pl-10 pr-11 text-body text-foreground outline-none placeholder:text-muted-foreground toque:h-11",
+            estadosDoCampo,
             "[&::-webkit-search-cancel-button]:appearance-none",
           )}
           {...props}
