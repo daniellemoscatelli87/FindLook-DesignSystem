@@ -304,7 +304,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
 <GavetaApresentarLoja tom="escuro" aberta={aberta} onAbertaChange={setAberta} onContinuar={({ loja, email }) => seguir(loja, email)} />
 
 <MolduraDoCadastro etapas={etapas} atual={etapa} concluidas={feitas} onIrPara={ir}>
-  <EtapaDoCadastro titulo="Agora, queremos conhecer sua loja." tituloRef={titulo} obrigatorios="* Campos obrigatórios"
+  <EtapaDoCadastro titulo="Agora, queremos conhecer sua loja." tituloRef={titulo} obrigatorios
     resumoDeErros={erros}   // [{ id, rotulo, mensagem }]; só para o leitor de tela ouvir quantos campos conferir
     lateral={<LateralDaEtapa icone={<Store />} titulo="Seu cadastro, sua vitrine." nota="…" />}   // destaque="…" para um aviso (Alerta)
     barra={<BarraDaEtapa onVoltar={() => ir(0)} carregando={salvando} />} onSubmit={continuar}>

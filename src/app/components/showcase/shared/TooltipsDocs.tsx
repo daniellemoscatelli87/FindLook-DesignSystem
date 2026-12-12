@@ -288,7 +288,7 @@ function DemoValidacao() {
           setEnviado(true);
         }}
       >
-        <p className="m-0 text-body-sm text-muted-foreground">{t("* Required fields", "* Campos obrigatórios")}</p>
+        <p className="m-0 text-body-sm text-muted-foreground">{t("Campo(s) marcado(s) com (*) são obrigatório(s).", "Campo(s) marcado(s) com (*) são obrigatório(s).").split("*").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} className="text-primary-text">*</span>, parte]))}</p>
         <Campo id="demo-val-nome" rotulo={t("Your name", "Seu nome")} obrigatorio autoComplete="name" placeholder={t("What should we call you?", "Como podemos chamar você?")} value={nome} onChange={e => { setNome(e.target.value); setEnviado(false); }} erro={erroNome} />
         <Campo id="demo-val-email" rotulo="E-mail" type="email" obrigatorio autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); setEnviado(false); }} erro={erroEmail} />
         <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
