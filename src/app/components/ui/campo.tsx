@@ -197,7 +197,9 @@ function ResumoDeErros({ erros, titulo, onIrPara, className }: { erros: ErroDoRe
         <ul className="grid gap-1">
           {erros.map((e) => (
             <li key={e.id}>
-              <button type="button" onClick={() => ir(e.id)} className="rounded-sm text-left font-semibold text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {/* Botão dentro da linha de texto: sem a altura mínima de 44 px do toque (data-alvo-compacto), para as linhas
+                  do item ficarem com a altura do texto. */}
+              <button type="button" data-alvo-compacto onClick={() => ir(e.id)} className="inline rounded-sm text-left font-semibold text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {e.rotulo}
               </button>
               <span>: {e.mensagem}</span>

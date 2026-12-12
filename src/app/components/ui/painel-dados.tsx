@@ -21,7 +21,7 @@ import { AcoesDoCard } from "./acoes-do-card";
  */
 
 const display = "font-[family-name:var(--font-display)]";
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 /* ── Ícone com base (três estados) ──
    Bloco igual nos dois DS (Dani Moscatelli e FindLook); só os tamanhos da base mudam de um para o outro. */

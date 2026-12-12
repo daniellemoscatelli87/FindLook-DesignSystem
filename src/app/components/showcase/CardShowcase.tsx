@@ -868,7 +868,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
           </ItemDaGrade>
           <ItemDaGrade>
             <Rotulo>{t("With photo, no button (whole card clickable)", "Com foto, sem botão (card inteiro clicável)")}</Rotulo>
-            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
               <Card className="flex-1 gap-0 overflow-hidden rounded-lg border-border transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <img src={FOTO.src} alt="" className="h-32 w-full object-cover" />
                 <CardHeader className="pb-6 pt-5">
@@ -1116,7 +1116,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             <Rotulo>{t("Lift on hover", "Elevação no hover")}</Rotulo>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {["Loja", "Peça", "Brechó"].map(x => (
-                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                   <Card className="gap-2 border-border p-5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                     <p className="flex items-center justify-between text-body-sm font-semibold text-foreground">{x} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></p>
                     <p className="text-body-sm text-muted-foreground">{t("Hover: rises 2 px, stronger border, medium shadow.", "Hover: sobe 2 px, borda mais forte, sombra média.")}</p>

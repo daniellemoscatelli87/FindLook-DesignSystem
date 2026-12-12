@@ -227,7 +227,7 @@ function RecorteDeFoto({
             onPointerUp={() => { arrasto.current = null; }}
             onPointerCancel={() => { arrasto.current = null; }}
             onWheel={e => { if (!e.ctrlKey) return; e.preventDefault(); mudarZoom(enq.zoom - e.deltaY * 0.002); }}
-            className="relative aspect-square w-full max-w-80 cursor-grab touch-none select-none overflow-hidden rounded-md bg-muted outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="relative aspect-square w-full max-w-80 cursor-grab touch-none select-none overflow-hidden rounded-md bg-muted outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
           >
             <img
               src={foto.url}

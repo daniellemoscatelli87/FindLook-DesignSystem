@@ -132,7 +132,7 @@ export function UploadDropzone({
           disabled ? "cursor-not-allowed border-border bg-muted/40 opacity-60" :
           dragging ? "border-primary bg-[var(--primary-muted)] scale-[1.01] shadow-[var(--shadow-md)]" :
           error ? "border-error/60 bg-error/5" :
-          "border-border bg-card hover:border-[var(--border-strong)] hover:bg-accent/60 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2",
+          "border-border bg-card hover:border-[var(--border-strong)] hover:bg-accent/60 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-0",
           size === "compact" && "flex-row justify-start gap-4 text-left rounded-lg",
         )}
       >
@@ -271,7 +271,7 @@ export function ImageUpload({
         onDrop={e => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files); }}
         style={dims}
         className={cn(
-          "group relative flex items-center justify-center overflow-hidden border-2 bg-muted/40 text-muted-foreground transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "group relative flex items-center justify-center overflow-hidden border-2 bg-muted/40 text-muted-foreground transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
           shape === "circle" ? "rounded-full" : "rounded-lg",
           ocupado ? "cursor-progress" : "cursor-pointer",
           value || letras ? "border-solid border-border" : cn("border-dashed border-border", !ocupado && "hover:border-[var(--border-strong)] hover:bg-accent/60"),

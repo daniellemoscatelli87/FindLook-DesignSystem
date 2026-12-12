@@ -132,14 +132,15 @@ function Sobreposicao({ open, defaultOpen, onOpenChange, confirmarAoFechar = fal
         {children}
       </DialogPrimitive.Root>
       <AlertDialog open={confirmando} onOpenChange={setConfirmando}>
-        <AlertDialogContent>
+        {/* Ao abrir, o foco vai para "Continuar" (a ação segura), nunca para "Sair", que perde o que foi preenchido. */}
+        <AlertDialogContent onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement | null)?.querySelector<HTMLElement>('[data-acao="continuar"]')?.focus(); }}>
           <AlertDialogHeader>
             <AlertDialogTitle>{tx.titulo}</AlertDialogTitle>
             <AlertDialogDescription>{tx.descricao}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => { setConfirmando(false); mudar(false); }}>{tx.sair}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => setConfirmando(false)}>{tx.ficar}</AlertDialogAction>
+            <AlertDialogAction data-acao="continuar" onClick={() => setConfirmando(false)}>{tx.ficar}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -106,7 +106,7 @@ function LinkDoAcordeao({ estado, className }: { estado: EstadoDoAcordeao; class
       aria-controls={estado.idDescricao}
       onClick={estado.alternar}
       className={cn(
-        "relative mt-1 inline-flex min-h-8 w-fit max-w-full items-center gap-1 self-start rounded-full bg-transparent text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto,var(--alerta-texto-principal,var(--foreground)))] underline decoration-[color:color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-4 outline-none hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "relative mt-1 inline-flex min-h-8 w-fit max-w-full items-center gap-1 self-start rounded-full bg-transparent text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto,var(--alerta-texto-principal,var(--foreground)))] underline decoration-[color:color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-4 outline-none hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
         "transition-[color,text-decoration-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
         "toque:after:absolute toque:after:top-1/2 toque:after:left-1/2 toque:after:h-11 toque:after:w-full toque:after:min-w-11 toque:after:-translate-x-1/2 toque:after:-translate-y-1/2 toque:after:content-['']",
         className,
@@ -151,7 +151,7 @@ function BotaoFecharDoAlerta({ onClick, rotulo, className }: { onClick: () => vo
       onClick={onClick}
       data-slot="alerta-fechar"
       className={cn(
-        "absolute right-2 flex size-8 items-center toque:right-0.5 justify-center rounded-sm text-[color:var(--alerta-texto-principal,var(--alerta-texto,var(--muted-foreground)))] transition-colors duration-[var(--duration-fast)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor,var(--foreground))_12%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none [&>svg]:size-4",
+        "absolute right-2 flex size-8 items-center toque:right-0.5 justify-center rounded-sm text-[color:var(--alerta-texto-principal,var(--alerta-texto,var(--muted-foreground)))] transition-colors duration-[var(--duration-fast)] hover:bg-[color:color-mix(in_oklab,var(--alerta-cor,var(--foreground))_12%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 motion-reduce:transition-none [&>svg]:size-4",
         className,
       )}
     >

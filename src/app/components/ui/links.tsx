@@ -14,7 +14,7 @@ import { cn } from "./utils";
  * Todos aceitam `comoLink` para usar o link do produto (por exemplo, o Link do Next.js) no lugar do <a>.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 type BaseDoLink = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;

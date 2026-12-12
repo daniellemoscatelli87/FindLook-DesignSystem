@@ -59,7 +59,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
       <SidePanelTrigger asChild>
         <button className={outline
           ? "inline-flex h-10 items-center gap-2 rounded-md border border-border bg-card px-4 text-button font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-body-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"}>
+          : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-body-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"}>
           <Store className="h-4 w-4" aria-hidden /> {triggerLabel}
         </button>
       </SidePanelTrigger>

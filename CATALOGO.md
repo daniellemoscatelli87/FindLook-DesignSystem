@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 179 arquivos de componentes em `src/app/components/ui/` com 573 componentes exportados · 128 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 205 tokens · 42 páginas e 345 âncoras no site (https://designsystem.findlook.com.br) · 91 propostas de componente.
+**Resumo:** 179 arquivos de componentes em `src/app/components/ui/` com 573 componentes exportados · 128 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 206 tokens · 42 páginas e 345 âncoras no site (https://designsystem.findlook.com.br) · 91 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1982,9 +1982,9 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoMenuDaConta`<br>6. Tooltip do menu da conta | Sobreposições › 6. Tooltip do menu da conta (`overlays#tooltip-menu-da-conta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:212](src/app/components/showcase/shared/TooltipsDocs.tsx#L212) | `ItemDaConta`, `MenuDaConta` | 1 |
 | `DemoValidacao`<br>Mensagem abaixo (validação) | Sobreposições › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:264](src/app/components/showcase/shared/TooltipsDocs.tsx#L264) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
 | `DetalhesDoItem` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:263](src/app/components/showcase/SobreposicoesShowcase.tsx#L263) | `Button`, `ChipDeEstado`, `LinhaDeDado`, `Sobreposicao`, `SobreposicaoAcoes`, `SobreposicaoCabecalho`, `SobreposicaoConteudo`, `SobreposicaoCorpo` +2 | 1 |
-| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:442](src/app/components/showcase/SobreposicoesShowcase.tsx#L442) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
-| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:511](src/app/components/showcase/SobreposicoesShowcase.tsx#L511) | `Button`, `Progress`, `Skeleton` | 4 |
-| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:539](src/app/components/showcase/SobreposicoesShowcase.tsx#L539) |  | 8 |
+| `DemoDeEstados` | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:444](src/app/components/showcase/SobreposicoesShowcase.tsx#L444) | `Alert`, `AlertDescription`, `AlertTitle`, `Button`, `Campo`, `ChipFiltravel`, `EstadoFinal`, `EstadoVazio` +9 | 1 |
+| `EsbocoDaAnatomia`<br>Anatomia: a caixa desenhada com as mesmas classes, parada na página | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:513](src/app/components/showcase/SobreposicoesShowcase.tsx#L513) | `Button`, `Progress`, `Skeleton` | 4 |
+| `Miniatura`<br>Miniatura de cada modelo, para o comparativo | Janelas e folhas | [src/app/components/showcase/SobreposicoesShowcase.tsx:541](src/app/components/showcase/SobreposicoesShowcase.tsx#L541) |  | 8 |
 | `StorePanelDemo`<br>Variante: formulário "Cadastrar minha loja" (demonstração) | Painel lateral › Comportamento (`sidepanel#sidepanel-behavior`) (+1) | [src/app/components/showcase/SidePanelShowcase.tsx:29](src/app/components/showcase/SidePanelShowcase.tsx#L29) | `Button`, `Campo`, `CampoDeTelefone`, `SidePanel`, `SidePanelActions`, `SidePanelBody`, `SidePanelClose`, `SidePanelContent` +3 | 5 |
 | `PainelDeExemplo`<br>Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. | Painel lateral › Faixas do cabeçalho e da ação (`sidepanel#sidepanel-faixas`) | [src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx:31](src/app/components/showcase/shared/SecaoFaixasDoPainel.tsx#L31) | `Button`, `Campo`, `GradeDeCampos` | 1 |
 | `FluxoDeExemplo`<br>Fluxo de exemplo (um por modelo) | Etapas (Stepper) › Visão geral (`stepper#stepper-demo`) (+1) | [src/app/components/showcase/StepperShowcase.tsx:182](src/app/components/showcase/StepperShowcase.tsx#L182) | `AlertaComAcao`, `AnuncioDeErros`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `Campo`, `CampoDeCep`, `CamposDeUfECidade` +9 | 1 |
@@ -2136,7 +2136,7 @@ Todos em [src/styles/theme.css](src/styles/theme.css). No código, use sempre o 
 - `--primary-text`: `--pink-600 (#BC0A41)` → `--pink-300 (#F78BA7)` — texto colorido pequeno: links, item ativo, chips, rótulos
 - `--primary-muted`: `--pink-100 (#FEDFE6)` → `rgba(252, 2, 86, 0.16)` — #FEDFE6 (antes #FFE6EE, 10% de pink-500 sobre branco)
 - `--primary-muted-foreground`: `--pink-600 (#BC0A41)` → `--pink-300 (#F78BA7)` — pink para texto corrido: 6,4:1 sobre branco, 5,2:1 sobre --primary-muted
-- `--ring`: `rgba(252, 2, 86, 0.40)` → `rgba(252, 2, 86, 0.45)`
+- `--ring`: `--foco-contorno (#19191C)`
 
 ### 3.1 Escalas de cor (primitivas)
 
@@ -2213,11 +2213,12 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--input-fundo` | `#FFFFFF` | `rgba(25, 25, 28, 0.6)` |  |
 | `--input-borda` | `--graphite-100 (#E9E9EC)` | `--graphite-800 (#2C2C33)` | borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card |
 | `--input-borda-largura` | `2px` | igual |  |
-| `--input-borda-foco` | `--primary (#E8004E)` | igual |  |
+| `--input-borda-foco` | `--graphite-500 (#696977)` | `--graphite-300 (#B3B3BC)` | selecionado no escuro: 8,4:1 sobre o grafite 900 |
 | `--input-borda-erro` | `--error (#FC0256)` | igual |  |
 | `--input-fundo-foco` | `--muted (#F6F6F7)` | igual |  |
 | `--switch-background` | `--graphite-400 (#888896)` | `--graphite-500 (#696977)` | interruptor desligado: trilho 3,49:1 no branco; bolinha branca 3,49:1 no trilho |
-| `--ring` | `rgba(252, 2, 86, 0.40)` | `rgba(252, 2, 86, 0.45)` |  |
+| `--foco-contorno` | `--graphite-900 (#19191C)` | `--graphite-50 (#F6F6F7)` | foco no escuro: o grafite mais claro |
+| `--ring` | `--foco-contorno (#19191C)` | igual |  |
 | `--termometro-1` | `--pink-500 (#FC0256)` | igual |  |
 | `--termometro-2` | `#F5871F` | igual |  |
 | `--termometro-3` | `#F6CC3C` | igual |  |
@@ -2390,7 +2391,7 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:305](src/app/components/showcase/GridShowcase.tsx#L305)
 - **Estado nunca só por cor: ícone e texto juntos** — Estados de informação › Nunca só cor (`states#states-regras`) · [src/app/components/showcase/StatesShowcase.tsx:161](src/app/components/showcase/StatesShowcase.tsx#L161)
 - **Contraste mínimo (WCAG 2.2 AA)** — Acessibilidade › Contraste (`accessibility#a11y-contrast`) · [src/app/components/showcase/AccessibilityShowcase.tsx:448](src/app/components/showcase/AccessibilityShowcase.tsx#L448)
-- **Respeitar a preferência por menos movimento** — Acessibilidade › Movimento (`accessibility#a11y-motion`) · [src/app/components/showcase/AccessibilityShowcase.tsx:550](src/app/components/showcase/AccessibilityShowcase.tsx#L550)
+- **Respeitar a preferência por menos movimento** — Acessibilidade › Movimento (`accessibility#a11y-motion`) · [src/app/components/showcase/AccessibilityShowcase.tsx:552](src/app/components/showcase/AccessibilityShowcase.tsx#L552)
 - **Durações e curvas oficiais de movimento** — Movimento › Tokens de movimento (`motion#motion-tokens`) · [src/app/components/showcase/MotionShowcase.tsx:1103](src/app/components/showcase/MotionShowcase.tsx#L1103)
 - **Ações destrutivas: confirmação e desfazer** — Usabilidade › Ações destrutivas (`usability#ux-destructive`) · [src/app/components/showcase/UsabilityShowcase.tsx:370](src/app/components/showcase/UsabilityShowcase.tsx#L370)
 - **Microcopy: textos de botões, erros e estados** — Tom de voz › Microcopy (`voice#voice-microcopy`) · [src/app/components/showcase/VoiceShowcase.tsx:154](src/app/components/showcase/VoiceShowcase.tsx#L154)

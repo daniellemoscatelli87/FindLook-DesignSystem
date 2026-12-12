@@ -94,7 +94,7 @@ function versaoDoLogo(s: Superficie) {
 }
 
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 const textoMarca = "text-[var(--primary-text,var(--primary))]";
 
 /* ── Controles da demonstração ── */

@@ -61,7 +61,7 @@ function MolduraDeConta({
       <Link
         href={inicioHref}
         aria-label={rotuloInicio}
-        className="mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
       >
         {logo ?? <Logo variante="horizontal" superficie="auto" className="h-10" />}
       </Link>

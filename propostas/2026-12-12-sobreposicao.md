@@ -38,7 +38,7 @@ Cadastro em etapas aberto numa janela: no computador, janela grande no centro; n
 ```
 
 ## Revisão de 12/12/2026 (lote de correções)
-- **Campos:** a própria borda muda de cor no foco (cor principal) e no erro (cor de erro), sem anel por fora e sem fundo rosa no erro; o campo selecionado (em foco) ganha fundo cinza claro (`--input-fundo-foco`); o hover não muda nada; o rótulo muda de cor no erro e a mensagem fica embaixo. Vale para campo de texto, área de texto, seleção, senha, busca, valor, código, caixa de marcar, opção e escala de notas.
+- **Campos:** a própria borda muda de cor no foco (grafite, `--input-borda-foco`) e no erro (cor de erro), sem anel por fora e sem fundo rosa no erro; o rosa na borda do campo significa só erro, e o erro em foco mantém a borda de erro; o campo selecionado (em foco) ganha fundo cinza claro (`--input-fundo-foco`); o hover não muda nada; o rótulo muda de cor no erro e a mensagem fica embaixo. Vale para campo de texto, área de texto, seleção, senha, busca, valor, código, caixa de marcar, opção e escala de notas.
 - **Faixas só com rolagem:** a caixa leva `data-rolagem`; o corpo marca `data-rolado-acima` e `data-mais-abaixo`. Sem rolagem, cabeçalho e ações ficam no branco; a faixa do cabeçalho aparece quando há conteúdo passando por baixo dele e a das ações enquanto há conteúdo embaixo. Degradê sutil do cinza claro ao branco, com `--duration-normal` e sem transição com "menos movimento".
 - **Cabeçalho encolhe ao rolar:** a descrição e a situação somem e fica só o título, menor (18 px no celular, 20 px a partir de 640 px).
 - **Sem etiqueta** dentro de janelas e painéis (exemplos e documentação).
@@ -65,3 +65,10 @@ Radix Dialog: `role="dialog"`, `aria-modal`, título e descrição ligados; foco
 
 ## Capturas
 Entregues no card de sobreposições do quadro.
+
+## Revisão das capturas
+
+- **Foco grafite:** o campo selecionado usa borda grafite (`--input-borda-foco`, 5,4:1 no branco) e o fundo cinza claro; o rosa fica só para o erro.
+- **Contorno de foco:** um só, grafite (`--foco-contorno`, via `--ring`), encostado no elemento, sem vão nem halo rosa; vale para todos os botões.
+- **Sair sem salvar?:** o foco inicial vai para Continuar, a ação segura.
+- **Testes:** `teste-sobreposicoes.cjs` confere a cor da borda em foco, a borda de erro em foco, o foco inicial em Continuar e o contorno único, em 390, 768 e 1280 px.

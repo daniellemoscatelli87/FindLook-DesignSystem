@@ -193,10 +193,10 @@ function FocusDemo() {
         {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the ring.", "para percorrer estes controles e observar o anel de foco.")}
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <button className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <button className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background">
           {t("Primary", "Primário")}
         </button>
-        <button className="h-10 px-4 rounded-full border border-border bg-card text-foreground text-body-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <button className="h-10 px-4 rounded-full border border-border bg-card text-foreground text-body-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background">
           {t("Secondary", "Secundário")}
         </button>
         <a href="#a11y-focus" onClick={e => e.preventDefault()} className="inline-flex min-h-10 toque:min-h-11 items-center text-body-sm font-medium text-primary-text underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -307,7 +307,7 @@ function FormDemo() {
             {show && (<><XCircle className="h-3.5 w-3.5 text-[var(--error-text)] shrink-0" aria-hidden />{error}</>)}
           </p>
         </div>
-        <button type="submit" className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <button type="submit" className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background">
           {t("Send invite", "Enviar convite")}
         </button>
         <p role="status" className="text-body-sm text-foreground min-h-[1.25rem]">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</p>
@@ -472,7 +472,7 @@ export function AccessibilityShowcase() {
         id="a11y-focus"
         label={t("Keyboard", "Teclado")}
         title={t("Focus", "Foco")}
-        intro={<p>{t("Every interactive element shows a 2px ring using", "Todo elemento interativo mostra um anel de 2px usando")} <Mono>--ring</Mono> {t("on", "em")} <Mono>:focus-visible</Mono>{t(", so mouse users are not distracted while keyboard users never lose their place.", ", assim usuários de mouse não se distraem e usuários de teclado nunca perdem a posição.")}</p>}
+        intro={<p>{t("Every interactive element shows a single 2px graphite outline, flush with the element (no pink halo and no white gap, which look like a double border), using", "Todo elemento interativo mostra um contorno só, de 2 px, grafite e encostado no elemento (sem halo rosa e sem vão branco, que parecem borda dupla), usando")} <Mono>--ring</Mono> {t("on", "em")} <Mono>:focus-visible</Mono>{t(", so mouse users are not distracted while keyboard users never lose their place.", ", assim usuários de mouse não se distraem e usuários de teclado nunca perdem a posição.")}</p>}
       >
         <div className="space-y-5">
           <FocusDemo />
@@ -480,7 +480,9 @@ export function AccessibilityShowcase() {
             head={[t("Rule", "Regra"), t("Class", "Classe")]}
             rows={[
               [t("Ring", "Anel"), <Mono>focus-visible:ring-2 focus-visible:ring-ring</Mono>],
-              [t("Offset on filled controls", "Offset em controles preenchidos"), <Mono>focus-visible:ring-offset-2 focus-visible:ring-offset-background</Mono>],
+              [t("Flush with the element, no gap", "Encostado no elemento, sem vão"), <Mono>focus-visible:ring-offset-0</Mono>],
+              [t("Fields: their own border turns graphite, with a light grey background", "Campos: a própria borda fica grafite, com fundo cinza claro"), <Mono>--input-borda-foco · --input-fundo-foco</Mono>],
+              [t("Confirmation that loses data: the initial focus goes to the safe action", "Confirmação que perde dados: o foco inicial vai para a ação segura"), <Mono>onOpenAutoFocus</Mono>],
               [t("Remove native outline only when a ring replaces it", "Remova o outline nativo apenas quando um anel o substituir"), <Mono>focus-visible:outline-none</Mono>],
               [t("Anchor targets clear the sticky header", "Alvos de âncora ficam livres do cabeçalho fixo"), <Mono>scroll-mt-32</Mono>],
             ]}

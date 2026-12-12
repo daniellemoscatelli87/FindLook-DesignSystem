@@ -275,7 +275,9 @@ function DetalhesDoItem({ comprovante = "cabecalho", rotulo }: { comprovante?: L
           descricao={t("Feito em 3 de março, às 14h20.", "Feito em 3 de março, às 14h20.")}
         >
           {comprovante === "cabecalho" && (
-            <div role="toolbar" aria-label={t("Ações do pedido", "Ações do pedido")} className="flex flex-wrap items-center gap-x-6">
+            /* O botão link tem a área de toque maior que o texto (44 px no toque): a margem negativa embaixo devolve o
+               ritmo normal, com 24 px entre "Comprovante" e o primeiro dado. */
+            <div role="toolbar" aria-label={t("Ações do pedido", "Ações do pedido")} className="-mb-3 flex flex-wrap items-center gap-x-6 toque:-mb-4">
               {botaoComprovante}
             </div>
           )}
