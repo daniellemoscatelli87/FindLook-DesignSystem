@@ -87,7 +87,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** Ações no pé: juntas e alinhadas à direita, a principal na ponta (escreva a secundária primeiro); no celular, uma
- *  ação ocupa a largura toda e duas dividem a largura, lado a lado (a regra da AcoesDoFormulario). */
+ *  ação ocupa a largura toda e duas dividem a largura, lado a lado (a regra do alinhamento das ações). */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

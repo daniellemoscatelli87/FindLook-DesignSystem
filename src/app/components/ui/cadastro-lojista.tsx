@@ -442,9 +442,8 @@ type BarraDaEtapaProps = {
 };
 
 function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carregando = false, textoCarregando = "Salvando…", desativado = false, descricaoDoContinuar, children, className }: BarraDaEtapaProps) {
-  // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal).
-  // Dentro de uma janela (MolduraDoCadastro dentroDeJanela), como nas ações de toda janela: Voltar na ponta esquerda
-  // e Continuar na ponta direita.
+  // Os dois botões ficam juntos no canto inferior direito: Voltar (secundário) e, por último, Continuar (principal),
+  // também dentro de uma janela (MolduraDoCadastro dentroDeJanela), como nas ações de toda janela e de todo formulário.
   // Em espaço estreito (abaixo de 30rem, 480 px: o celular), dividem a linha; quando não cabem (rótulo longo), cada um ocupa a largura toda e o principal fica em
   // cima (nunca passam da borda nem ficam com larguras diferentes).
   const botao = "flex-[1_1_0%] min-w-fit @min-[30rem]/etapa:min-w-40 @min-[30rem]/etapa:flex-none";
@@ -478,7 +477,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 in-data-[janela]:justify-between in-data-[janela]:[&>:last-child]:ms-auto rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
           className,
         )}
       >

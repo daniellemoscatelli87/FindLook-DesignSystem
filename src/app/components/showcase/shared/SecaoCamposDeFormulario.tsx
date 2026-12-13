@@ -196,7 +196,7 @@ export function SecaoCamposComFormato() {
         rows={[
           ["E-mail: digitando", "A lista de sugestões embaixo do campo; setas escolhem, Enter ou Tab completam, Esc fecha. Dá para ignorar e escrever outro endereço."],
           ["CEP: buscando", "Um giro dentro do campo e, para leitores de tela, \"Buscando o endereço…\"."],
-          ["CEP: encontrado", "Os campos preenchidos e um aviso temporário de sucesso, \"Endereço preenchido. Confira os campos abaixo.\": no topo da tela no computador e no tablet, embaixo no celular. Ele some sozinho e não empurra os campos."],
+          ["CEP: encontrado", "Os campos preenchidos e um aviso temporário de sucesso, \"Endereço preenchido. Confira número e complemento.\": no topo da tela no computador e no tablet, embaixo no celular. Ele some sozinho e não empurra os campos."],
           ["CEP: não encontrado ou sem serviço", "A mensagem embaixo do CEP, como a de erro; a pessoa preenche o endereço à mão."],
           ["Cidade: sem UF", "Bloqueada, com \"Escolha a UF\" dentro do campo."],
           ["Cidade: carregando", "Bloqueada, com \"Carregando…\" dentro do campo."],

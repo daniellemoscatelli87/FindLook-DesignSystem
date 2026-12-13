@@ -28,7 +28,7 @@ import { MenuDaConta, ItemDaConta, SeparadorDaConta } from "../ui/menu-da-conta"
 import { TooltipsDocs } from "./shared/TooltipsDocs";
 import { Callout } from "./shared/Guidance";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
-import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "../ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogFooter } from "../ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
@@ -328,10 +328,10 @@ function DataNaJanela() {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex justify-end gap-2">
+          <DialogFooter>
             <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
             <Button onClick={() => setAberta(false)} disabled={!data}>{t("Schedule", "Agendar")}</Button>
-          </div>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
@@ -487,10 +487,10 @@ function OverlaysShowcaseBase() {
                 <Textarea placeholder={t("Describe your project...", "Descreva seu projeto...")} />
               </div>
             </div>
-            <div className="flex justify-end gap-2 mt-6">
+            <DialogFooter className="mt-6">
               <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
               <Button>{t("Create Project", "Criar projeto")}</Button>
-            </div>
+            </DialogFooter>
           </DialogContent>
       </Dialog>
 

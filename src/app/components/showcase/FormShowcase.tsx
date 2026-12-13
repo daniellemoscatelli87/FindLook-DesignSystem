@@ -28,7 +28,7 @@ import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigat
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
 import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
-import { SecaoAcoesDoFormulario } from "./shared/AcoesDoFormularioDocs";
+import { SecaoAlinhamentoDasAcoes } from "./shared/AlinhamentoDasAcoesDocs";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
 
@@ -366,7 +366,7 @@ focarConformeAEntrada(botaoContinuar);`}</code></pre>
         </div>
       </section>
 
-      <SecaoAcoesDoFormulario id="acoes-do-formulario" />
+      <SecaoAlinhamentoDasAcoes id="botoes-alinhamento" />
 
       {/* ── INPUTS ── */}
       <section id="inputs">

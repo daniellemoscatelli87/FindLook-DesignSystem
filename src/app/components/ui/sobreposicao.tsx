@@ -555,7 +555,7 @@ type SobreposicaoAcoesProps = React.ComponentProps<"div"> & {
 };
 
 /**
- * Ações fixas na base, a mesma regra dos botões de formulário (AcoesDoFormulario): juntas e alinhadas à direita, com
+ * Ações fixas na base, a mesma regra do alinhamento das ações de formulários e janelas: juntas e alinhadas à direita, com
  * a principal na ponta (escreva a secundária primeiro). No celular, uma ação ocupa a largura toda; duas ficam lado a
  * lado, dividindo a largura, nunca uma embaixo da outra; rótulos de até duas palavras. A faixa só aparece enquanto há conteúdo rolando por baixo. Com `ambienteSeguro`,
  * a nota de segurança aparece centralizada embaixo dos botões, na mesma faixa.

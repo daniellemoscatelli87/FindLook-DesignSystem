@@ -1,7 +1,7 @@
 import React, { useId, useMemo, useRef, useState } from "react";
 import { estadosDoCampo } from "../ui/input";
 import { Button } from "../ui/button";
-import { AcoesDoFormulario } from "../ui/acoes-do-formulario";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import {
   Eye, Keyboard, Brain, Cpu, Check, X, XCircle,
 } from "lucide-react";
@@ -305,9 +305,9 @@ function FormDemo() {
             {show && (<><XCircle className="h-3.5 w-3.5 text-[var(--error-text)] shrink-0" aria-hidden />{error}</>)}
           </p>
         </div>
-        <AcoesDoFormulario info={<span role="status" className="text-foreground">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</span>}>
+        <AcoesDoCard divisor={false} info={<span role="status" className="text-body-sm font-normal text-foreground">{sent ? t("Invite sent to ", "Convite enviado para ") + email : ""}</span>}>
           <Button type="submit">{t("Send invite", "Enviar convite")}</Button>
-        </AcoesDoFormulario>
+        </AcoesDoCard>
       </form>
     </Panel>
   );

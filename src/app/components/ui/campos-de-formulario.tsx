@@ -225,7 +225,7 @@ export type CampoDeCepProps = Omit<CampoProps, "children" | "value" | "onChange"
 const TEXTOS_DO_CEP = {
   procurando: "Buscando o endereço…",
   encontrado: "Endereço preenchido",
-  encontradoDetalhe: "Confira os campos abaixo.",
+  encontradoDetalhe: "Confira número e complemento.",
   naoEncontrado: "Não encontramos esse CEP. Confira os números ou preencha o endereço.",
   erro: "Não foi possível buscar o endereço agora. Preencha os campos abaixo.",
   naoSei: "Não sei meu CEP",

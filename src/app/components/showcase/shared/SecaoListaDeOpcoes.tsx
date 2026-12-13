@@ -6,7 +6,7 @@ import { RadioGroup, OpcaoDeRadio } from "../../ui/radio-group";
 import { Label } from "../../ui/label";
 import { MensagemDeErro } from "../../ui/campo";
 import { Button } from "../../ui/button";
-import { AcoesDoFormulario } from "../../ui/acoes-do-formulario";
+import { AcoesDoCard } from "../../ui/acoes-do-card";
 
 /*
  * Documentação da lista de opções simples (OpcaoDeRadio dentro do RadioGroup): rádio à esquerda, título e descrição,
@@ -55,9 +55,9 @@ function ListaDeOpcoesDemo() {
         </RadioGroup>
         {erro && <MensagemDeErro id="demo-lista-erro">{erro}</MensagemDeErro>}
       </div>
-      <AcoesDoFormulario>
+      <AcoesDoCard divisor={false}>
         <Button type="submit">{t("Continuar", "Continuar")}</Button>
-      </AcoesDoFormulario>
+      </AcoesDoCard>
     </form>
   );
 }

@@ -49,7 +49,7 @@ import { ListaDeVantagens } from "../ui/lista-de-vantagens";
 import { LinkDeTexto } from "../ui/links";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
-import { AcoesDoFormulario } from "../ui/acoes-do-formulario";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Dica } from "../ui/tooltip";
 import { plans, pricingFeatures } from "./shared/planos";
 
@@ -252,15 +252,16 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 </div>
               </CardComCabecalho>
 
-              <AcoesDoFormulario
+              <AcoesDoCard
+                divisor={false}
                 info={
-                  <p role="status" className="m-0 flex items-center gap-1">
+                  <span role="status" className="flex items-center gap-1 text-body-sm font-normal">
                     {salvo && <><CheckCircle aria-hidden className="size-4 shrink-0 text-success" /> Alterações salvas. A vitrine já mostra as novas informações.</>}
-                  </p>
+                  </span>
                 }
               >
                 <Button type="submit">Salvar alterações</Button>
-              </AcoesDoFormulario>
+              </AcoesDoCard>
             </form>
           )}
 
@@ -547,10 +548,10 @@ function TeamTemplate() {
                 ))}
               </div>
             </fieldset>
-            <AcoesDoFormulario>
+            <AcoesDoCard divisor={false}>
               <Button type="button" variant="secondary" onClick={() => setConvidando(false)}>Cancelar</Button>
               <Button type="submit"><Send aria-hidden /> Enviar convite</Button>
-            </AcoesDoFormulario>
+            </AcoesDoCard>
           </form>
           </CardComCabecalho>
         )}
@@ -1126,9 +1127,9 @@ function ContactTemplate() {
                 </label>
               </div>
 
-              <AcoesDoFormulario>
+              <AcoesDoCard divisor={false}>
                 <Button type="submit"><Send aria-hidden /> Enviar mensagem</Button>
-              </AcoesDoFormulario>
+              </AcoesDoCard>
             </form>
           )}
             </CardComCabecalho>
