@@ -12,6 +12,7 @@ import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { IconeModa, iconesModa, nomesIconesModa } from "../ui/fashion-icons";
 import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
+import { SecaoIconeIlustrado } from "./shared/IconeIlustradoDocs";
 
 const {
   Zap, Bell, Settings, Search, Check, Plus, Download, Filter,
@@ -256,6 +257,9 @@ export function IconsShowcase() {
         medidas="Base e ícone: sm 32 px com ícone de 16 px (lista compacta) · md (padrão) 36 px com ícone de 18 px (cards) · lg 44 px com ícone de 20 px (itens de ação e destaques de abertura de página). Cantos md; a base redonda fica para as linhas de lista e de atividade."
         contraste="Contraste medido: ícone (#BC0A41) na base cinza (--base-do-icone, #EFEFF1 sobre o card branco), 5,6:1 (escuro 6,7:1); na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
       />
+
+      {/* ── ÍCONE ILUSTRADO ── */}
+      <SecaoIconeIlustrado id="icone-ilustrado" />
 
       {/* ── LIBRARY ── */}
       <section id="icon-library">

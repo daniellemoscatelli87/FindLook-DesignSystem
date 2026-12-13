@@ -4,6 +4,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { LoaderCircle } from "lucide-react";
 
 import { cn } from "./utils";
+import { ligarEntradaDoFoco } from "./entrada-do-foco";
+
+// Foco: o contorno grafite (--ring) aparece só para quem navega pelo teclado. Quem toca ou clica não vê contorno em
+// nenhum botão, nem quando uma janela abre e o foco vai sozinho para um botão (ui/entrada-do-foco.ts e a regra "Foco
+// só no teclado" do theme.css). Ligado uma vez por página, assim que algum botão do DS é carregado.
+ligarEntradaDoFoco();
 
 // Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula.
 // Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo),

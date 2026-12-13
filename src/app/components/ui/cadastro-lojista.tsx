@@ -595,7 +595,24 @@ function BlocoDeRevisao({ valor, titulo, nomeEtapa, resumo = [], onEditar, rotul
   );
 }
 
-function LinhaDeDado({ rotulo, valor, vazio = "Não informado", className }: { rotulo: string; valor?: React.ReactNode; vazio?: string; className?: string }) {
+/**
+ * Um dado de uma lista de leitura (dentro de um <dl>): rótulo pequeno em cinza em cima e o valor embaixo. Sem valor,
+ * mostra `vazio`. Com `icone`, o ícone fica à esquerda numa base cinza (IconeComBase tom="informativo", 44 px): o dado
+ * só informa, não se toca. Numa lista com ícones, separe as linhas com divisórias (divide-y no <dl>).
+ */
+function LinhaDeDado({ rotulo, valor, vazio = "Não informado", icone, className }: { rotulo: string; valor?: React.ReactNode; vazio?: string; icone?: React.ReactNode; className?: string }) {
+  if (icone) {
+    // O ícone vai dentro do <dt> (o <dl> só aceita dt e dd), posicionado à esquerda e centralizado na altura da linha.
+    return (
+      <div data-slot="linha-de-dado" data-com-icone="" className={cn("relative flex min-h-11 min-w-0 flex-col justify-center ps-15", className)}>
+        <dt className="text-label leading-4 text-muted-foreground">
+          <IconeComBase tom="informativo" tamanho="lg" className="absolute start-0 top-1/2 -translate-y-1/2">{icone}</IconeComBase>
+          {rotulo}
+        </dt>
+        <dd className="mt-1 break-words text-body font-medium text-foreground">{valor || vazio}</dd>
+      </div>
+    );
+  }
   return (
     <div data-slot="linha-de-dado" className={cn("min-w-0", className)}>
       <dt className="text-label leading-4 text-muted-foreground">{rotulo}</dt>

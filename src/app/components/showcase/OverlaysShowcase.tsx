@@ -28,7 +28,6 @@ import { MenuDaConta, ItemDaConta, SeparadorDaConta } from "../ui/menu-da-conta"
 import { TooltipsDocs } from "./shared/TooltipsDocs";
 import { Callout } from "./shared/Guidance";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "../ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog";
 import { Input } from "../ui/input";
