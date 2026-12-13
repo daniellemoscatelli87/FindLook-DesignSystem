@@ -19,13 +19,13 @@ const HTML = `<!-- data-rolagem: as faixas só aparecem com rolagem. Um script m
   <div class="ds-painel-lateral__acoes flex justify-between gap-3 px-6">
     <button type="button">Voltar</button>  <button type="submit">Continuar</button>
   </div>
-  <!-- nota opcional: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
+  <!-- nota opcional, só com dados pessoais ou pagamento: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
   <div class="ds-painel-lateral__rodape px-6"><svg aria-hidden="true">…cadeado…</svg> Ambiente seguro.</div>
 </aside>
 
 <!-- Em React, o SidePanel já aplica as três classes: -->
-<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>  <SidePanelActions>…</SidePanelActions>
-<SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>`;
+<SidePanelHeader … />  <SidePanelBody>…</SidePanelBody>
+<SidePanelActions ambienteSeguro>…</SidePanelActions>  {/* ambienteSeguro: só com dados pessoais ou pagamento */}`;
 
 /** Painel parado, dentro da página, só para mostrar as faixas: role o corpo e veja os campos sumirem no degradê. */
 function PainelDeExemplo({ rotulo }: { rotulo: string }) {
@@ -76,7 +76,7 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       faca={[
         t("Use o SidePanel completo: as faixas vêm prontas.", "Use o SidePanel completo: as faixas vêm prontas."),
         t("Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
-        t("Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela.", "Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\") vai centralizada embaixo dela."),
+        t("Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento.", "Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento."),
       ]}
       naoFaca={[
         t("Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),
@@ -92,12 +92,12 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
         head={[t("Parte", "Parte"), t("Como é", "Como é")]}
         rows={[
           [t("Cor da faixa", "Cor da faixa"), t("--painel-lateral-faixa: --graphite-50 no claro, --graphite-800 no escuro. Na barra de ação e na nota, a faixa fica a 85% (--painel-lateral-faixa-vidro), para o desfoque aparecer.", "--painel-lateral-faixa: --graphite-50 no claro, --graphite-800 no escuro. Na barra de ação e na nota, a faixa fica a 85% (--painel-lateral-faixa-vidro), para o desfoque aparecer.")],
-          [t("Cabeçalho", "Cabeçalho"), t("Só com o corpo rolado: do cinza claro, na borda de cima, ao branco do painel; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.", "Só com o corpo rolado: do cinza claro, na borda de cima, ao branco do painel; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente.")],
+          [t("Cabeçalho", "Cabeçalho"), t("Só com o corpo rolado: do cinza claro, na borda de cima, ao branco do painel; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente. No cabeçalho da Sobreposição e do SidePanel, que fica por cima do corpo, o degradê e o desfoque têm 48 px (--painel-lateral-degrade-topo): o texto começa a sumir bem antes do título.", "Só com o corpo rolado: do cinza claro, na borda de cima, ao branco do painel; os últimos 32 px (--space-8), abaixo do texto, são o degradê até o transparente. No cabeçalho da Sobreposição e do SidePanel, que fica por cima do corpo, o degradê e o desfoque têm 48 px (--painel-lateral-degrade-topo): o texto começa a sumir bem antes do título.")],
           [t("Barra de ação", "Barra de ação"), t("Só enquanto há conteúdo embaixo. O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta dos botões sobre a faixa cheia.", "Só enquanto há conteúdo embaixo. O espelho: 32 px de degradê a partir do transparente, por cima do fim do corpo, e depois 12 px em volta dos botões sobre a faixa cheia.")],
-          [t("Desfoque", "Desfoque"), t("12 px (--painel-lateral-desfoque) atrás da barra de ação: entra junto com o degradê e fica cheio na altura do botão. Com “menos transparência”, a faixa volta a ser cheia e sem desfoque.", "12 px (--painel-lateral-desfoque) atrás da barra de ação: entra junto com o degradê e fica cheio na altura do botão. Com “menos transparência”, a faixa volta a ser cheia e sem desfoque.")],
+          [t("Desfoque", "Desfoque"), t("12 px (--painel-lateral-desfoque) atrás da barra de ação e no degradê do cabeçalho da Sobreposição e do SidePanel: entra junto com o degradê. Com “menos transparência”, as faixas ficam cheias e sem desfoque.", "12 px (--painel-lateral-desfoque) atrás da barra de ação e no degradê do cabeçalho da Sobreposição e do SidePanel: entra junto com o degradê. Com “menos transparência”, as faixas ficam cheias e sem desfoque.")],
           [t("Corpo", "Corpo"), t("Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.", "Rola sozinho; 16 px embaixo, mais 32 px quando há barra de ação depois dele, para o último campo sair inteiro de baixo do degradê.")],
           [t("Clique e rolagem", "Clique e rolagem"), t("Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.", "Só o botão recebe o clique: a rolagem e o toque sobre o degradê chegam ao conteúdo de trás.")],
-          [t("Nota de segurança (opcional)", "Nota de segurança (opcional)"), t("Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.", "Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
+          [t("Nota de segurança (opcional)", "Nota de segurança (opcional)"), t("Desligada por padrão; só com dados pessoais ou pagamento (ambienteSeguro). Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.", "Desligada por padrão; só com dados pessoais ou pagamento (ambienteSeguro). Embaixo do botão, na mesma faixa e sem linha: cadeado (12 px) + \"Ambiente seguro.\" em 11 px (--text-caption), --muted-foreground, centralizado, a 12 px da borda de baixo. Sem nome de marca ao lado.")],
         ]}
       />
     </SectionBlock>
@@ -120,7 +120,7 @@ export function SecaoQualPainelUsar({ id }: { id: string }) {
           [
             t("Painel lateral (SidePanel)", "Painel lateral (SidePanel)"),
             t("Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações.", "Uma tarefa longa que não deve tirar a pessoa da página: formulário com vários campos, detalhes de um item, notificações."),
-            t("Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional, centralizada; faixas do cabeçalho e da ação em degradê."),
+            t("Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional (só com dados pessoais ou pagamento), centralizada; faixas do cabeçalho e da ação em degradê.", "Pela direita (ou esquerda); tela inteira no celular, 540 px no computador (640 px no tamanho grande); cantos arredondados; cabeçalho com etiqueta, título e texto; corpo que rola; barra de ação e nota de segurança opcional (só com dados pessoais ou pagamento), centralizada; faixas do cabeçalho e da ação em degradê."),
           ],
           [
             t("Sheet", "Sheet"),

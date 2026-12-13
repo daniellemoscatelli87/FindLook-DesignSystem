@@ -167,6 +167,41 @@ function FormShowcaseBase() {
           </ShowcaseCard>
         </SubSection>
 
+        <div id="botao-foco" className="scroll-mt-32" />
+        <SubSection title={t("Foco: contorno só para o teclado", "Foco: contorno só para o teclado")}>
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (principal, secundário, suave, link, só de ícone), nem quando uma janela abre e o foco vai sozinho para um botão dela. O contorno grafite, um só e encostado no botão (--ring), aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc), para a pessoa nunca perder onde está. Vem pronto em todo botão do DS; ao pôr o foco num botão por script, use focarConformeAEntrada.",
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (principal, secundário, suave, link, só de ícone), nem quando uma janela abre e o foco vai sozinho para um botão dela. O contorno grafite, um só e encostado no botão (--ring), aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc), para a pessoa nunca perder onde está. Vem pronto em todo botão do DS; ao pôr o foco num botão por script, use focarConformeAEntrada.",
+              )}
+            </p>
+            <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Experimente: clique e depois use o Tab", "Experimente: clique e depois use o Tab")}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="secondary">{t("Voltar", "Voltar")}</Button>
+              <Button>{t("Continuar", "Continuar")}</Button>
+              <Button variant="suave">{t("Ver dicas", "Ver dicas")}</Button>
+              <Button size="icon" variant="secondary" aria-label={t("Editar", "Editar")}><Edit3 aria-hidden /></Button>
+            </div>
+            <div className="mt-6">
+              <DoDont
+                dos={[
+                  t("Deixe o foco por conta do botão do DS: o contorno aparece sozinho para quem usa o teclado.", "Deixe o foco por conta do botão do DS: o contorno aparece sozinho para quem usa o teclado."),
+                  t("Ao abrir uma janela, ponha o foco na ação segura com focarConformeAEntrada: sem contorno para quem tocou ou clicou.", "Ao abrir uma janela, ponha o foco na ação segura com focarConformeAEntrada: sem contorno para quem tocou ou clicou."),
+                ]}
+                donts={[
+                  t("Não tire o contorno do teclado (outline: none sem substituto): quem navega pelo teclado se perde.", "Não tire o contorno do teclado (outline: none sem substituto): quem navega pelo teclado se perde."),
+                  t("Não use anel rosa nem contorno duplo para o foco: o rosa na borda significa erro.", "Não use anel rosa nem contorno duplo para o foco: o rosa na borda significa erro."),
+                ]}
+              />
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { focarConformeAEntrada } from "@/app/components/ui/entrada-do-foco";
+
+// Foco por script (ao abrir uma janela): contorno só se a pessoa usou o teclado
+focarConformeAEntrada(botaoContinuar);`}</code></pre>
+          </ShowcaseCard>
+        </SubSection>
+
         <SubSection title="Suave (rosa clarinho)">
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>

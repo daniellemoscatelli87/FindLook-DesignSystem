@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 import {
-  AppWindow, BarChart3, Bell, Clock, ClipboardList, Download, Eye, FileText, Inbox, Lock, Maximize2, MessageCircle, PanelBottom, PanelRight,
-  PencilLine, RefreshCw, Settings2, SlidersHorizontal, Smartphone, Store, UsersRound, X,
+  AppWindow, Banknote, BarChart3, Bell, Check, ChevronRight, CircleCheck, Clock, ClipboardList, CreditCard, Download, Eye, FileText, Inbox, Lock,
+  MapPin, Maximize2, MessageCircle, MessageSquare, Package, PanelBottom, PanelRight, PencilLine, RefreshCw, Settings2, SlidersHorizontal,
+  Smartphone, Store, UserRound, UsersRound, X,
 } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -12,7 +13,7 @@ import {
 } from "./shared/DocDeComponente";
 import {
   Sobreposicao, SobreposicaoGatilho, SobreposicaoFechar, SobreposicaoConteudo, SobreposicaoCabecalho, SobreposicaoRecolhivel,
-  SobreposicaoCorpo, SobreposicaoAcoes, SobreposicaoRodape, type ModeloDeSobreposicao,
+  SobreposicaoCorpo, SobreposicaoAcoes, type ModeloDeSobreposicao,
 } from "../ui/sobreposicao";
 import { Button } from "../ui/button";
 import { Campo, GradeDeCampos } from "../ui/campo";
@@ -21,6 +22,7 @@ import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { EstadoVazio, EstadoFinal } from "../ui/estado-vazio";
 import { ChipDeEstado } from "../ui/chip-de-estado";
+import { IconeIlustrado } from "../ui/icone-ilustrado";
 import { ChipFiltravel } from "../ui/chip-filtravel";
 import { Progress } from "../ui/progress";
 import { GradeDeCards } from "../ui/grade-de-cards";
@@ -236,41 +238,35 @@ function CadastroDaLojaEmTelaCheia() {
 }
 
 /* ── 3. Detalhes de um item: janela grande (altura do conteúdo), folha inferior no celular ── */
-/* A ação de apoio (o comprovante) é um botão link com ícone, em dois lugares possíveis: no cabeçalho, como barra de
-   ferramentas, ou no fim do conteúdo. As ações da base ficam para fechar e para a ação principal. */
-type LugarDoComprovante = "cabecalho" | "fim";
-function DetalhesDoItem({ comprovante = "cabecalho", rotulo }: { comprovante?: LugarDoComprovante; rotulo?: string }) {
+/* A situação fica acima do título e a ilustração à direita dele. O comprovante é uma faixa clicável no começo do
+   conteúdo (botão suave da largura toda, com a seta para quem vai abrir outra coisa); os dados vêm em lista, com
+   ícone informativo e divisórias. Na base, Fechar e a ação principal. */
+function DetalhesDoItem({ rotulo }: { rotulo?: string }) {
   const { t } = useI18n();
-  const botaoComprovante = (
-    <Button variant="link" className="h-auto px-0 py-1 has-[>svg]:px-0"><FileText aria-hidden />{t("Comprovante", "Comprovante")}</Button>
-  );
   return (
     <Sobreposicao>
       <Abrir icone={<Eye aria-hidden />}>{rotulo ?? t("Ver detalhes do pedido", "Ver detalhes do pedido")}</Abrir>
       <SobreposicaoConteudo modelo="grande" modeloNoCelular="inferior" rotuloFechar={t("Fechar detalhes", "Fechar detalhes")}>
         <SobreposicaoCabecalho
-          situacao={<ChipDeEstado tom="sucesso">{t("Entregue", "Entregue")}</ChipDeEstado>}
+          situacao={<ChipDeEstado tom="sucesso" icone={<CircleCheck />}>{t("Entregue", "Entregue")}</ChipDeEstado>}
           titulo={t("Pedido 1042", "Pedido 1042")}
           descricao={t("Feito em 3 de março, às 14h20.", "Feito em 3 de março, às 14h20.")}
-        >
-          {comprovante === "cabecalho" && (
-            /* O botão link tem a área de toque maior que o texto (44 px no toque): a margem negativa embaixo devolve o
-               ritmo normal, com 24 px entre "Comprovante" e o primeiro dado. */
-            <div role="toolbar" aria-label={t("Ações do pedido", "Ações do pedido")} className="-mb-3 flex flex-wrap items-center gap-x-6 toque:-mb-4">
-              {botaoComprovante}
-            </div>
-          )}
-        </SobreposicaoCabecalho>
+          ilustracao={<IconeIlustrado icone={<Package />} selo={<Check />} />}
+        />
         <SobreposicaoCorpo>
-          <div className="flex flex-col gap-6 pb-4">
-            <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <LinhaDeDado rotulo={t("Cliente", "Cliente")} valor="Ana Lima" />
-              <LinhaDeDado rotulo={t("Pagamento", "Pagamento")} valor={t("Cartão, 2 parcelas", "Cartão, 2 parcelas")} />
-              <LinhaDeDado rotulo={t("Total", "Total")} valor="R$ 389,90" />
-              <LinhaDeDado rotulo={t("Entrega", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
-              <LinhaDeDado rotulo={t("Observações", "Observações")} vazio={t("Nenhuma", "Nenhuma")} />
+          <div className="flex flex-col gap-4 pb-4">
+            <Button variant="suave" size="lg" forma="quadrado" className="group w-full justify-start active:scale-[0.995]">
+              <FileText aria-hidden className="size-5" />
+              {t("Comprovante", "Comprovante")}
+              <ChevronRight aria-hidden className="ms-auto size-5 transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none" />
+            </Button>
+            <dl className="m-0 divide-y divide-border">
+              <LinhaDeDado className="py-3" icone={<UserRound />} rotulo={t("Cliente", "Cliente")} valor="Ana Lima" />
+              <LinhaDeDado className="py-3" icone={<CreditCard />} rotulo={t("Pagamento", "Pagamento")} valor={t("Cartão, 2 parcelas", "Cartão, 2 parcelas")} />
+              <LinhaDeDado className="py-3" icone={<Banknote />} rotulo={t("Total", "Total")} valor="R$ 389,90" />
+              <LinhaDeDado className="py-3" icone={<MapPin />} rotulo={t("Entrega", "Entrega")} valor={t("Rua das Flores, 120", "Rua das Flores, 120")} />
+              <LinhaDeDado className="py-3" icone={<MessageSquare />} rotulo={t("Observações", "Observações")} vazio={t("Nenhuma", "Nenhuma")} />
             </dl>
-            {comprovante === "fim" && <div className="border-t border-border pt-4">{botaoComprovante}</div>}
           </div>
         </SobreposicaoCorpo>
         <SobreposicaoAcoes>
@@ -371,7 +367,6 @@ function EdicaoNoPainel() {
           <SobreposicaoFechar asChild><Button variant="secondary" disabled={salvando}>{t("Cancelar", "Cancelar")}</Button></SobreposicaoFechar>
           <Button onClick={salvar} carregando={salvando} textoCarregando={t("Salvando…", "Salvando…")} disabled={!alterado}>{t("Salvar", "Salvar")}</Button>
         </SobreposicaoAcoes>
-        <SobreposicaoRodape><Lock aria-hidden />{t("Ambiente seguro.", "Ambiente seguro.")}</SobreposicaoRodape>
       </SobreposicaoConteudo>
     </Sobreposicao>
   );
@@ -612,7 +607,7 @@ export function SobreposicoesShowcase() {
                 { nome: t("Botão fechar", "Botão fechar"), descricao: t("Sempre presente, no canto superior direito, com 36 px (44 px de área de toque).", "Sempre presente, no canto superior direito, com 36 px (44 px de área de toque)."), seletor: '[data-parte="fechar"]' },
                 { nome: t("Corpo", "Corpo"), descricao: t("A única área que rola.", "A única área que rola."), seletor: '[data-parte="corpo"]' },
                 { nome: t("Ações", "Ações"), descricao: t("Fixa na base. Sempre duas ações: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; só um botão cheio. No celular, lado a lado, dividindo a largura. A faixa clara aparece só enquanto há conteúdo embaixo.", "Fixa na base. Sempre duas ações: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; só um botão cheio. No celular, lado a lado, dividindo a largura. A faixa clara aparece só enquanto há conteúdo embaixo."), seletor: '[data-parte="acoes"]' },
-                { nome: t("Nota do rodapé", "Nota do rodapé"), descricao: t("Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\".", "Opcional. Uma nota discreta embaixo das ações, como \"Ambiente seguro.\"."), seletor: '[data-parte="rodape"]' },
+                { nome: t("Ambiente seguro", "Ambiente seguro"), descricao: t("Opcional, desligado por padrão (ambienteSeguro nas ações). Cadeado e \"Ambiente seguro.\" embaixo das ações, só em janelas que pedem dados pessoais (documento, endereço, telefone, senha) ou pagamento. Numa edição simples, numa leitura ou numa configuração, fica de fora.", "Opcional, desligado por padrão (ambienteSeguro nas ações). Cadeado e \"Ambiente seguro.\" embaixo das ações, só em janelas que pedem dados pessoais (documento, endereço, telefone, senha) ou pagamento. Numa edição simples, numa leitura ou numa configuração, fica de fora."), seletor: '[data-parte="rodape"]' },
               ]}
             />
           ),
@@ -643,9 +638,18 @@ export function SobreposicoesShowcase() {
                 atributos={[
                   { prop: "titulo", nome: t("Título", "Título"), uso: "obrigatorio", descricao: t("Curto; diz o que é a janela.", "Curto; diz o que é a janela.") },
                   { prop: "situacao", nome: t("Situação", "Situação"), uso: "opcional", descricao: t("Um ChipDeEstado acima do título, com a situação do item (\"Entregue\"). Some quando o cabeçalho encolhe. Nunca uma etiqueta: dentro de janelas e painéis não se usa etiqueta (pré-título).", "Um ChipDeEstado acima do título, com a situação do item (\"Entregue\"). Some quando o cabeçalho encolhe. Nunca uma etiqueta: dentro de janelas e painéis não se usa etiqueta (pré-título).") },
+                  { prop: "ilustracao", nome: t("Ilustração", "Ilustração"), uso: "opcional", descricao: t("Um IconeIlustrado à direita do título (a caixa com check de um pedido entregue). Decorativa; some quando o cabeçalho encolhe. Use junto com a situação, que deixa o canto do X livre.", "Um IconeIlustrado à direita do título (a caixa com check de um pedido entregue). Decorativa; some quando o cabeçalho encolhe. Use junto com a situação, que deixa o canto do X livre.") },
                   { prop: "descricao", nome: t("Descrição", "Descrição"), uso: "opcional", descricao: t("Uma frase de apoio.", "Uma frase de apoio.") },
                   { prop: "children", nome: t("Conteúdo extra", "Conteúdo extra"), uso: "opcional", descricao: t("Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.", "Embaixo do título: progresso, abas da janela. O que estiver em SobreposicaoRecolhivel some quando o cabeçalho encolhe.") },
                   { prop: "compactarAoRolar", nome: t("Encolher ao rolar", "Encolher ao rolar"), uso: "opcional", descricao: t("Quando o corpo rola, a descrição e a situação somem e fica só o título, menor (e o conteúdo extra, como o nome da etapa e a barra). Desligue só quando o cabeçalho precisa ficar inteiro, por exemplo numa tela de conclusão.", "Quando o corpo rola, a descrição e a situação somem e fica só o título, menor (e o conteúdo extra, como o nome da etapa e a barra). Desligue só quando o cabeçalho precisa ficar inteiro, por exemplo numa tela de conclusão."), padrao: "true" },
+                ]}
+              />
+              <TabelaDeAtributos
+                legenda={t("SobreposicaoAcoes (as ações)", "SobreposicaoAcoes (as ações)")}
+                atributos={[
+                  { prop: "children", nome: t("Botões", "Botões"), uso: "obrigatorio", descricao: t("A secundária primeiro e a principal depois, com rótulos de até duas palavras.", "A secundária primeiro e a principal depois, com rótulos de até duas palavras.") },
+                  { prop: "ambienteSeguro", nome: t("Ambiente seguro", "Ambiente seguro"), uso: "condicional", descricao: t("Cadeado e \"Ambiente seguro.\" embaixo dos botões. Só em janelas que pedem dados pessoais (documento, endereço, telefone, senha) ou pagamento.", "Cadeado e \"Ambiente seguro.\" embaixo dos botões. Só em janelas que pedem dados pessoais (documento, endereço, telefone, senha) ou pagamento."), padrao: "false" },
+                  { prop: "rotuloDoAmbienteSeguro", nome: t("Texto da nota", "Texto da nota"), uso: "opcional", descricao: t("Troca o texto da nota de segurança.", "Troca o texto da nota de segurança."), padrao: "\"Ambiente seguro.\"" },
                 ]}
               />
             </div>
@@ -675,8 +679,7 @@ export function SobreposicoesShowcase() {
               combinacoes={[
                 { nome: t("Cadastro em etapas", "Cadastro em etapas"), atributos: ['modelo="grande"', "alturaFixa", 'modeloNoCelular="lateral"', "compactarAoRolar", "confirmarAoFechar"], quando: t("Formulários longos: progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido.", "Formulários longos: progresso no cabeçalho, que encolhe ao rolar; pergunta antes de fechar quando algo foi preenchido."), exemplo: <div className="p-4"><CadastroEmJanela /></div> },
                 { nome: t("Cadastro da loja em tela cheia", "Cadastro da loja em tela cheia"), atributos: ['modelo="tela-cheia"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Jornada longa, com colunas de apoio ao lado do formulário: a tela toda fica para o cadastro, com o Stepper no topo. Pergunta antes de fechar quando algo foi preenchido e não fecha enquanto salva.", "Jornada longa, com colunas de apoio ao lado do formulário: a tela toda fica para o cadastro, com o Stepper no topo. Pergunta antes de fechar quando algo foi preenchido e não fecha enquanto salva."), exemplo: <div className="p-4"><CadastroDaLojaEmTelaCheia /></div> },
-                { nome: t("Detalhes de um item, ação de apoio no cabeçalho", "Detalhes de um item, ação de apoio no cabeçalho"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "situacao", "children"], quando: t("Leitura de informações. A situação fica acima do título; uma ação de apoio (o comprovante) fica no cabeçalho, como barra de ferramentas, sempre à vista. Na base, Fechar e a ação principal.", "Leitura de informações. A situação fica acima do título; uma ação de apoio (o comprovante) fica no cabeçalho, como barra de ferramentas, sempre à vista. Na base, Fechar e a ação principal."), exemplo: <div className="p-4"><DetalhesDoItem comprovante="cabecalho" /></div> },
-                { nome: t("Detalhes de um item, ação de apoio no fim", "Detalhes de um item, ação de apoio no fim"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "situacao"], quando: t("A mesma leitura, com a ação de apoio depois dos dados, para quem chega ao fim da leitura. Prefira quando o conteúdo é curto.", "A mesma leitura, com a ação de apoio depois dos dados, para quem chega ao fim da leitura. Prefira quando o conteúdo é curto."), exemplo: <div className="p-4"><DetalhesDoItem comprovante="fim" rotulo={t("Ver detalhes (comprovante no fim)", "Ver detalhes (comprovante no fim)")} /></div> },
+                { nome: t("Detalhes de um item", "Detalhes de um item"), atributos: ['modelo="grande"', 'modeloNoCelular="inferior"', "situacao", "ilustracao"], quando: t("Leitura de informações. A situação fica acima do título e a ilustração à direita dele; o comprovante é uma faixa clicável no começo do conteúdo (botão suave da largura toda, com a seta); os dados vêm em lista, cada um com o ícone informativo e divisórias entre as linhas. Na base, Fechar e a ação principal. No celular sobe da parte de baixo, ao alcance do polegar.", "Leitura de informações. A situação fica acima do título e a ilustração à direita dele; o comprovante é uma faixa clicável no começo do conteúdo (botão suave da largura toda, com a seta); os dados vêm em lista, cada um com o ícone informativo e divisórias entre as linhas. Na base, Fechar e a ação principal. No celular sobe da parte de baixo, ao alcance do polegar."), exemplo: <div className="p-4"><DetalhesDoItem /></div> },
                 { nome: t("Análise", "Análise"), atributos: ['modelo="extra-grande"', 'modeloNoCelular="tela-cheia"'], quando: t("Números, gráficos e tabelas largas, sem sair da lista que os originou.", "Números, gráficos e tabelas largas, sem sair da lista que os originou."), exemplo: <div className="p-4"><AnaliseEmJanela /></div> },
                 { nome: t("Edição de um registro", "Edição de um registro"), atributos: ['modelo="lateral"', "confirmarAoFechar", "bloquearFechamento"], quando: t("Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva.", "Mudar uma linha da lista vendo a lista. Pergunta antes de descartar alterações; não fecha enquanto salva."), exemplo: <div className="p-4"><EdicaoNoPainel /></div> },
                 { nome: t("Configurações", "Configurações"), atributos: ['modelo="inferior"'], quando: t("Poucos interruptores ou escolhas, com Cancelar e Salvar. Fecha também ao arrastar a alça para baixo, no X ou no Esc.", "Poucos interruptores ou escolhas, com Cancelar e Salvar. Fecha também ao arrastar a alça para baixo, no X ou no Esc."), exemplo: <div className="p-4"><ConfiguracoesNaFolha /></div> },
@@ -695,7 +698,7 @@ export function SobreposicoesShowcase() {
                   [t("Aberta", "Aberta"), t("A página de trás não rola nem recebe clique; o foco fica dentro; o cabeçalho e as ações ficam fixos e só o corpo rola.", "A página de trás não rola nem recebe clique; o foco fica dentro; o cabeçalho e as ações ficam fixos e só o corpo rola.")],
                   [t("Rolar", "Rolar"), t("Depois de 24 px, o cabeçalho encolhe: some a descrição e a situação, e fica só o título, menor (e o conteúdo extra). A faixa clara do cabeçalho aparece assim que há conteúdo passando por baixo dele; a das ações, enquanto há conteúdo embaixo. Tudo volta perto do topo.", "Depois de 24 px, o cabeçalho encolhe: some a descrição e a situação, e fica só o título, menor (e o conteúdo extra). A faixa clara do cabeçalho aparece assim que há conteúdo passando por baixo dele; a das ações, enquanto há conteúdo embaixo. Tudo volta perto do topo.")],
                   [t("Fechar", "Fechar"), t("Esc, clique no fundo escuro, o X, um botão Cancelar ou Fechar e, na folha inferior, arrastar a alça para baixo. O foco volta para o que abriu a janela.", "Esc, clique no fundo escuro, o X, um botão Cancelar ou Fechar e, na folha inferior, arrastar a alça para baixo. O foco volta para o que abriu a janela.")],
-                  [t("Dados não salvos", "Dados não salvos"), t("Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado.")],
+                  [t("Dados não salvos", "Dados não salvos"), t("Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado. O foco já vai para \"Continuar\": quem abriu com toque ou clique não vê contorno em nenhum botão; quem usa o teclado vê o contorno grafite.", "Com confirmarAoFechar, qualquer forma de fechar pergunta \"Sair sem salvar?\", com título e texto alinhados à esquerda. \"Continuar\" é o botão principal, à direita; \"Sair\" é o secundário, à esquerda; no celular, lado a lado. O foco já vai para \"Continuar\": quem abriu com toque ou clique não vê contorno em nenhum botão; quem usa o teclado vê o contorno grafite.")],
                   [t("Processo em andamento", "Processo em andamento"), t("Com bloquearFechamento, nada fecha até terminar; o botão mostra que está trabalhando.", "Com bloquearFechamento, nada fecha até terminar; o botão mostra que está trabalhando.")],
                   [t("Menos movimento", "Menos movimento"), t("A caixa aparece sem deslizar e o cabeçalho encolhe sem animação.", "A caixa aparece sem deslizar e o cabeçalho encolhe sem animação.")],
                 ]}
@@ -789,8 +792,8 @@ export function SobreposicoesShowcase() {
               rows={[
                 [t("Respiro lateral do cabeçalho, corpo e ações", "Respiro lateral do cabeçalho, corpo e ações"), t("16 px no celular, 32 px a partir de 640 px", "16 px no celular, 32 px a partir de 640 px")],
                 [t("Respiro de cima do cabeçalho", "Respiro de cima do cabeçalho"), t("16 px no celular, 20 px a partir de 640 px", "16 px no celular, 20 px a partir de 640 px")],
-                [t("Degradê do cabeçalho", "Degradê do cabeçalho"), t("24 px, por cima do corpo; só aparece com o corpo rolado", "24 px, por cima do corpo; só aparece com o corpo rolado")],
-                [t("Faixa das ações", "Faixa das ações"), t("só aparece enquanto há conteúdo embaixo", "só aparece enquanto há conteúdo embaixo")],
+                [t("Degradê do cabeçalho", "Degradê do cabeçalho"), t("48 px de degradê e desfoque, por cima do corpo: o texto que rola começa a sumir bem antes do título; só aparece com o corpo rolado", "48 px de degradê e desfoque, por cima do corpo: o texto que rola começa a sumir bem antes do título; só aparece com o corpo rolado")],
+                [t("Faixa das ações", "Faixa das ações"), t("32 px de degradê, com o desfoque atrás dos botões; só aparece enquanto há conteúdo embaixo", "32 px de degradê, com o desfoque atrás dos botões; só aparece enquanto há conteúdo embaixo")],
                 [t("Situação → título", "Situação → título"), "8 px"],
                 [t("Título → conteúdo extra", "Título → conteúdo extra"), t("16 px (0 quando encolhido)", "16 px (0 quando encolhido)")],
                 [t("Título", "Título"), t("20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px", "20 px (text-h4) no celular, 32 px (text-h2) a partir de 640 px")],

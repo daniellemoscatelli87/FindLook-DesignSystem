@@ -3,7 +3,7 @@ import { estadosDoCampo } from "../ui/input";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store, FoldVertical } from "lucide-react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
-  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
+  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions,
 } from "@/app/components/ui/side-panel";
 import { Button } from "../ui/button";
 import { SectionHeader } from "./shared/SectionHeader";
@@ -114,13 +114,11 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
         </SidePanelBody>
         {!sent && (
           <>
-            <SidePanelActions>
+            {/* Cadastro com WhatsApp e endereço da loja (dados pessoais): aqui a nota "Ambiente seguro." faz sentido. */}
+            <SidePanelActions ambienteSeguro>
               <SidePanelClose asChild><Button type="button" variant="secondary" disabled={sending}>Cancelar</Button></SidePanelClose>
               <Button type="submit" form="fl-store-form" carregando={sending} textoCarregando="Enviando…">Criar perfil<ArrowRight aria-hidden /></Button>
             </SidePanelActions>
-            <SidePanelFooter>
-              <Lock aria-hidden /> Ambiente seguro.
-            </SidePanelFooter>
           </>
         )}
       </SidePanelContent>
@@ -167,7 +165,7 @@ export function SidePanelShowcase() {
                 ["1", "Cabeçalho", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo.", "faixa-topo"],
                 ["2", "Corpo", "Rola sozinho. Guarda o formulário ou o conteúdo.", "bg-muted/30 min-h-[120px]"],
                 ["3", "Barra de ação", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo.", "faixa-base"],
-                ["4", "Nota de segurança", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca.", "faixa-cheia"],
+                ["4", "Nota de segurança", "Opcional e desligada por padrão (ambienteSeguro na barra de ação): cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca. Só em painéis que pedem dados pessoais ou pagamento.", "faixa-cheia"],
               ].map(([n, title, desc, bg]) => (
                 // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
                 <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
@@ -270,18 +268,18 @@ export function SidePanelShowcase() {
       <section id="sidepanel-usage">
         <SectionHeader title="Uso" description="Composição do componente em código." />
         <ShowcaseCard>
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-label leading-relaxed text-muted-foreground"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter } from "@/app/components/ui/side-panel";
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-label leading-relaxed text-muted-foreground"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions } from "@/app/components/ui/side-panel";
 
 <SidePanel>
   <SidePanelTrigger asChild><button>Cadastrar minha loja</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar cadastro da loja">
     <SidePanelHeader title="Cadastrar minha loja" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
-    <SidePanelActions>
+    {/* ambienteSeguro: só em painéis que pedem dados pessoais ou pagamento (desligado por padrão) */}
+    <SidePanelActions ambienteSeguro>
       <SidePanelClose asChild><Button variant="secondary">Cancelar</Button></SidePanelClose>
       <Button type="submit" form="loja">Criar perfil</Button>
     </SidePanelActions>
-    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>

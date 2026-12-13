@@ -549,6 +549,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "icon-sizes",   label: "Sizes & Colors", sectionId: "icons" },
           { id: "icon-base",    label: "Base do ícone",  sectionId: "icons" },
+          { id: "icone-ilustrado", label: "Ícone ilustrado", sectionId: "icons" },
           { id: "icon-library", label: "Library",       sectionId: "icons" },
           { id: "icons-tokens", label: "Tokens",           sectionId: "icons" },
         ],

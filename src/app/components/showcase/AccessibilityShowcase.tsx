@@ -1,5 +1,6 @@
 import React, { useId, useMemo, useRef, useState } from "react";
 import { estadosDoCampo } from "../ui/input";
+import { Button } from "../ui/button";
 import {
   Eye, Keyboard, Brain, Cpu, Check, X, XCircle,
 } from "lucide-react";
@@ -190,15 +191,11 @@ function FocusDemo() {
   return (
     <Panel className="p-5">
       <p className="text-body-sm text-muted-foreground mb-4">
-        {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the ring.", "para percorrer estes controles e observar o anel de foco.")}
+        {t("Press", "Pressione")} <kbd className="px-1 py-1 rounded-sm border border-border bg-muted text-caption font-medium text-foreground">Tab</kbd> {t("to move through these controls and watch the ring. Click or tap a button: no outline appears.", "para percorrer estes controles e observar o contorno de foco. Clique ou toque num botão: nenhum contorno aparece.")}
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <button className="h-10 px-4 rounded-full bg-primary text-primary-foreground text-body-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background">
-          {t("Primary", "Primário")}
-        </button>
-        <button className="h-10 px-4 rounded-full border border-border bg-card text-foreground text-body-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background">
-          {t("Secondary", "Secundário")}
-        </button>
+        <Button>{t("Primary", "Primário")}</Button>
+        <Button variant="secondary">{t("Secondary", "Secundário")}</Button>
         <a href="#a11y-focus" onClick={e => e.preventDefault()} className="inline-flex min-h-10 toque:min-h-11 items-center text-body-sm font-medium text-primary-text underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {t("Text link", "Link de texto")}
         </a>
@@ -472,7 +469,7 @@ export function AccessibilityShowcase() {
         id="a11y-focus"
         label={t("Keyboard", "Teclado")}
         title={t("Focus", "Foco")}
-        intro={<p>{t("Every interactive element shows a single 2px graphite outline, flush with the element (no pink halo and no white gap, which look like a double border), using", "Todo elemento interativo mostra um contorno só, de 2 px, grafite e encostado no elemento (sem halo rosa e sem vão branco, que parecem borda dupla), usando")} <Mono>--ring</Mono> {t("on", "em")} <Mono>:focus-visible</Mono>{t(", so mouse users are not distracted while keyboard users never lose their place.", ", assim usuários de mouse não se distraem e usuários de teclado nunca perdem a posição.")}</p>}
+        intro={<p>{t("Every interactive element shows a single 2px graphite outline, flush with the element (no pink halo and no white gap, which look like a double border), using", "Todo elemento interativo mostra um contorno só, de 2 px, grafite e encostado no elemento (sem halo rosa e sem vão branco, que parecem borda dupla), usando")} <Mono>--ring</Mono> {t("on", "em")} <Mono>:focus-visible</Mono>{t(", so mouse users are not distracted while keyboard users never lose their place. On buttons the outline is only for the keyboard: whoever touches or clicks never sees a border on a button, not even when a dialog opens and the focus goes to one of its buttons.", ", assim usuários de mouse não se distraem e usuários de teclado nunca perdem a posição. Nos botões, o contorno é só do teclado: quem toca ou clica nunca vê borda num botão, nem quando uma janela abre e o foco vai para um botão dela.")}</p>}
       >
         <div className="space-y-5">
           <FocusDemo />
@@ -482,6 +479,8 @@ export function AccessibilityShowcase() {
               [t("Ring", "Anel"), <Mono>focus-visible:ring-2 focus-visible:ring-ring</Mono>],
               [t("Flush with the element, no gap", "Encostado no elemento, sem vão"), <Mono>focus-visible:ring-offset-0</Mono>],
               [t("Fields: their own border turns graphite, with a light grey background", "Campos: a própria borda fica grafite, com fundo cinza claro"), <Mono>--input-borda-foco · --input-fundo-foco</Mono>],
+              [t("Buttons: no outline for touch or click, even when a dialog opens and moves the focus to a button; the graphite outline is only for keyboard navigation", "Botões: sem contorno para quem toca ou clica, nem quando uma janela abre e o foco vai sozinho para um botão; o contorno grafite é só para quem navega pelo teclado"), <Mono>html[data-entrada] · ui/entrada-do-foco.ts</Mono>],
+              [t("Focus moved by a script (opening a dialog): no outline after a touch or click", "Foco posto por script (ao abrir uma janela): sem contorno depois de um toque ou clique"), <Mono>focarConformeAEntrada(el)</Mono>],
               [t("Confirmation that loses data: the initial focus goes to the safe action", "Confirmação que perde dados: o foco inicial vai para a ação segura"), <Mono>onOpenAutoFocus</Mono>],
               [t("Remove native outline only when a ring replaces it", "Remova o outline nativo apenas quando um anel o substituir"), <Mono>focus-visible:outline-none</Mono>],
               [t("Anchor targets clear the sticky header", "Alvos de âncora ficam livres do cabeçalho fixo"), <Mono>scroll-mt-32</Mono>],

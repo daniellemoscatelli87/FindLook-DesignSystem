@@ -17,7 +17,7 @@ import {
   Moon, Sun, ChevronDown, Package,
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
-  ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb, Star, ArrowRight,
+  ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb,
   Store, Heart, MessageCircle, FileSpreadsheet, CalendarCheck,
   Smartphone, Shirt, LogOut, CheckCheck, MailOpen, LifeBuoy, BookOpen,
   LockKeyhole,
