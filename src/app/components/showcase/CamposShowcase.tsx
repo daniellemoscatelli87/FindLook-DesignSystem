@@ -209,13 +209,13 @@ function CamposShowcaseBase() {
       </section>
 
       <section id="caixa-de-codigo" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (por exemplo, para vincular um número de WhatsApp): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, na largura toda, a principal em cima)." />
+        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (por exemplo, para vincular um número de WhatsApp): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, dividindo a largura toda, lado a lado)." />
         <div className="max-w-lg">
           <CaixaDeCodigo
             instrucao="Do WhatsApp da loja, mande esta mensagem:"
             codigo="FINDLOOK 4821"
             validade="O código vale por 30 minutos."
-            acoes={<Button className="h-10 toque:h-11"><ExternalLink aria-hidden /> Abrir no WhatsApp</Button>}
+            acoes={<Button className="h-10 toque:h-11"><ExternalLink aria-hidden /> Abrir WhatsApp</Button>}
           />
         </div>
         <p className="text-body-sm text-muted-foreground">Código de exemplo. O botão Copiar vira "Copiado" com o check por 2 segundos.</p>

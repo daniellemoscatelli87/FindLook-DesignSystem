@@ -111,8 +111,8 @@ export function PartnerCard({
         </h3>
         {description && <p className={cn("mt-2 max-w-prose leading-relaxed", descSize[size], dark ? "text-white/70" : surface === "tint" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{description}</p>}
         {/* Ações (regra da ação nos cards): divisor e a linha da ação (AcoesDoCard), com a
-            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
-            toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
+            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois dividem a largura
+            toda, lado a lado; do tablet em diante, lado a lado, à direita. */}
         {numeros && numeros.length > 0 && (
           <dl data-slot="numeros-do-convite" className={cn("m-0 grid divide-x", numeros.length >= 3 ? "grid-cols-3" : "grid-cols-2", size === "p" ? "mt-4" : "mt-6", dark ? "divide-white/15" : "divide-border")}>
             {numeros.map((n, i) => (
