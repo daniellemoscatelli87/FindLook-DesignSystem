@@ -94,8 +94,8 @@ const SidePanelBody = React.forwardRef<HTMLDivElement, React.ComponentProps<"div
 });
 
 /**
- * Barra de ação fixa na base, a mesma das ações da Sobreposição: a secundária à esquerda e a principal à direita; no
- * celular, lado a lado, dividindo a largura. A faixa (do transparente à cor cheia, com o conteúdo rolando por baixo do
+ * Barra de ação fixa na base, a mesma das ações da Sobreposição: juntas e alinhadas à direita, a principal na ponta;
+ * no celular, lado a lado, dividindo a largura. A faixa (do transparente à cor cheia, com o conteúdo rolando por baixo do
  * degradê) só aparece enquanto ainda há conteúdo abaixo. Só os botões recebem o clique. `ambienteSeguro` (desligada por
  * padrão) põe a nota "Ambiente seguro." embaixo: só em painéis que pedem dados pessoais ou pagamento.
  */

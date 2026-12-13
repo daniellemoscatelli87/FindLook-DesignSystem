@@ -253,7 +253,7 @@ function AlertDescription({ className, children, ...props }: React.ComponentProp
       <CorpoRecolhivel data-slot="alert-description" estado={estado} {...props}>
         <div
           className={cn(
-            "grid gap-1 text-muted-foreground [&_p]:leading-5 [&_strong]:font-bold [&_strong]:text-current [&_ol]:m-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current",
+            "grid gap-1 text-muted-foreground [&_p]:leading-5 [&_li]:leading-5 [&_strong]:font-bold [&_strong]:text-current [&_ol]:m-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current",
             className,
           )}
         >

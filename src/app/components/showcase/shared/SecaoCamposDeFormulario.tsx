@@ -165,7 +165,7 @@ export function SecaoCamposComFormato() {
 
       <SubTitle>Endereço pelo CEP</SubTitle>
       <p className="m-0 text-body-sm text-muted-foreground">
-        Com os 8 números do CEP, o formulário preenche a rua, o bairro, a cidade e a UF; a pessoa só completa o número. Ao lado do CEP, "Não sei meu CEP" abre a busca dos Correios em uma nova aba. UF e Cidade ficam lado a lado, com as siglas na UF; a Cidade fica bloqueada até a UF ser escolhida e então traz as cidades dela. No exemplo, 00000-000 simula um CEP que não existe e 99999-999, a busca fora do ar.
+        Com os 8 números do CEP, o formulário preenche a rua, o bairro, a cidade e a UF; a pessoa só completa o número. Ao lado do CEP, no meio da altura do campo, "Não sei meu CEP" abre a busca dos Correios em uma nova aba; quando o endereço é preenchido, um aviso temporário confirma e some sozinho. UF e Cidade ficam lado a lado, com as siglas na UF; a Cidade fica bloqueada até a UF ser escolhida e então traz as cidades dela. No exemplo, 00000-000 simula um CEP que não existe e 99999-999, a busca fora do ar.
       </p>
       <Panel className="p-6 sm:p-8">
         <GradeDeCampos>
@@ -181,14 +181,14 @@ export function SecaoCamposComFormato() {
         head={["Componente e prop", "O que faz"]}
         rows={[
           [<Mono>CampoDeTelefone pais</Mono>, "O código do país antes do número (padrão \"+55\"); null tira. Não entra no valor."],
-          [<Mono>CampoDeTelefone whatsapp</Mono>, "{ marcado, onMarcadoChange, rotulo? }: a caixinha \"Este número é WhatsApp\", ao lado do campo quando cabe e embaixo quando não cabe."],
+          [<Mono>CampoDeTelefone whatsapp</Mono>, "{ marcado, onMarcadoChange, rotulo? }: a caixinha \"Este número é WhatsApp\": ao lado do campo quando cabe, no meio da altura da caixa do campo (mesmo com o rótulo em duas linhas); embaixo do campo quando não cabe."],
           [<Mono>CampoDeEmail provedores</Mono>, "Troca a lista sugerida (padrão: gmail.com, hotmail.com, outlook.com, yahoo.com.br, icloud.com)."],
           [<Mono>CampoDeLinkedin · CampoDeSite</Mono>, "valor e onValorChange com o que a pessoa digita; linkedinCompleto() e urlCompleta() devolvem o endereço inteiro."],
           [<Mono>CampoDeCep buscar · onEndereco</Mono>, "buscar(cep, sinal) devolve { cep, logradouro, bairro, cidade, uf } ou null; onEndereco recebe o endereço para preencher os campos. Pronto para usar: buscaNoViaCep."],
           [<Mono>CampoDeCep linkDosCorreios</Mono>, "Mostra \"Não sei meu CEP\" (padrão: sim)."],
           [<Mono>CamposDeUfECidade buscarCidades</Mono>, "buscarCidades(uf, sinal) devolve os nomes das cidades. Pronto para usar: buscaCidadesNoIbge. Trocar a UF limpa a cidade."],
           [<Mono>erroUf · erroCidade · obrigatorio</Mono>, "Cada um com o próprio erro, embaixo dos dois campos."],
-          [<Mono>textos</Mono>, "Troca as mensagens (buscando, encontrado, não encontrado, sem serviço, \"Escolha a UF\")."],
+          [<Mono>textos</Mono>, "Troca as mensagens (buscando; encontrado e encontradoDetalhe, o título e a frase do aviso temporário; não encontrado; sem serviço; \"Escolha a UF\")."],
         ]}
       />
       <DataTable
@@ -196,7 +196,7 @@ export function SecaoCamposComFormato() {
         rows={[
           ["E-mail: digitando", "A lista de sugestões embaixo do campo; setas escolhem, Enter ou Tab completam, Esc fecha. Dá para ignorar e escrever outro endereço."],
           ["CEP: buscando", "Um giro dentro do campo e, para leitores de tela, \"Buscando o endereço…\"."],
-          ["CEP: encontrado", "Os campos preenchidos e um check com \"Endereço preenchido. Confira os campos abaixo.\" no lugar da ajuda."],
+          ["CEP: encontrado", "Os campos preenchidos e um aviso temporário de sucesso, \"Endereço preenchido. Confira os campos abaixo.\": no topo da tela no computador e no tablet, embaixo no celular. Ele some sozinho e não empurra os campos."],
           ["CEP: não encontrado ou sem serviço", "A mensagem embaixo do CEP, como a de erro; a pessoa preenche o endereço à mão."],
           ["Cidade: sem UF", "Bloqueada, com \"Escolha a UF\" dentro do campo."],
           ["Cidade: carregando", "Bloqueada, com \"Carregando…\" dentro do campo."],
@@ -206,7 +206,7 @@ export function SecaoCamposComFormato() {
       />
       <p className="m-0 text-body-sm text-muted-foreground">
         <span className="font-semibold text-foreground">Acessibilidade. </span>
-        Todos têm rótulo visível. O e-mail segue o padrão de caixa de sugestões (combobox) e avisa quantas sugestões há. O país e os começos fixos ("+55", "https://") são lidos como descrição do campo. A busca do CEP e o carregamento das cidades são avisados aos leitores de tela; "Não sei meu CEP" avisa que abre em uma nova aba. A caixinha do WhatsApp é uma caixa de marcar de verdade, com rótulo clicável e alvo de 44 px no toque.
+        Todos têm rótulo visível. O e-mail segue o padrão de caixa de sugestões (combobox) e avisa quantas sugestões há. O país e os começos fixos ("+55", "https://") são lidos como descrição do campo. A busca do CEP, o endereço preenchido (pelo próprio aviso temporário) e o carregamento das cidades são avisados aos leitores de tela; "Não sei meu CEP" avisa que abre em uma nova aba. A caixinha do WhatsApp é uma caixa de marcar de verdade, com rótulo clicável e alvo de 44 px no toque.
       </p>
       <ComoUsar>{`import { CampoDeTelefone } from "@/app/components/ui/campo";
 import { CampoDeEmail, CampoDeSite, CampoDeCep, CamposDeUfECidade, buscaNoViaCep, buscaCidadesNoIbge } from "@/app/components/ui/campos-de-formulario";

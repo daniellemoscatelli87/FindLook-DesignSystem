@@ -1,6 +1,7 @@
 import React from "react";
 import { Check, Laptop, Search, Store } from "lucide-react";
 import { Button } from "../../ui/button";
+import { AcoesDoFormulario } from "../../ui/acoes-do-formulario";
 import { MensagemDeErro } from "../../ui/campo";
 import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "../../ui/cartao-de-escolha";
 
@@ -36,10 +37,9 @@ export function EscolhaObrigatoriaDemo({ pergunta, opcoes }: { pergunta: string;
         </GrupoDeCartoesDeEscolha>
         {erro && <MensagemDeErro id={`${id}-erro`} className="mt-3">Escolha uma das opções para continuar.</MensagemDeErro>}
       </fieldset>
-      <div className="flex flex-wrap items-center gap-3">
+      <AcoesDoFormulario info={<span role="status" className="inline-flex items-center gap-1 font-medium text-foreground">{enviado && <><Check aria-hidden className="size-4 text-primary-text" /> Escolha enviada</>}</span>}>
         <Button type="submit">Continuar</Button>
-        {enviado && <span role="status" className="inline-flex items-center gap-1 text-body-sm font-medium text-foreground"><Check aria-hidden className="size-4 text-primary-text" /> Escolha enviada</span>}
-      </div>
+      </AcoesDoFormulario>
     </form>
   );
 }

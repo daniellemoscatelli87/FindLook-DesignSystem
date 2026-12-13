@@ -41,9 +41,9 @@ import {
  *                          cabeçalho encolhe: some a descrição (e o que estiver em SobreposicaoRecolhivel) e o título
  *                          fica menor; o conteúdo extra continua. Volta ao tamanho cheio quando a pessoa volta ao topo.
  *   SobreposicaoCorpo      a única área que rola.
- *   SobreposicaoAcoes      fixa na base (opcional): sempre a ação secundária à esquerda e a principal à direita; no
- *                          celular, as duas lado a lado, dividindo a largura (nunca uma embaixo da outra). Rótulos de
- *                          até duas palavras.
+ *   SobreposicaoAcoes      fixa na base (opcional): as ações juntas, alinhadas à direita, a principal na ponta; no
+ *                          celular, uma ação ocupa a largura toda e duas ficam lado a lado, dividindo a largura (nunca
+ *                          uma embaixo da outra). Rótulos de até duas palavras.
  *   SobreposicaoRodape     nota discreta embaixo das ações (opcional). A nota "Ambiente seguro." é a propriedade
  *                          `ambienteSeguro` das ações, desligada por padrão: só em janelas com dados pessoais ou
  *                          pagamento.
@@ -555,9 +555,9 @@ type SobreposicaoAcoesProps = React.ComponentProps<"div"> & {
 };
 
 /**
- * Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária primeiro). No celular, as
- * duas lado a lado, dividindo a largura, nunca uma embaixo da outra; rótulos de até duas palavras. Uma ação só fica à
- * direita (largura toda no celular). A faixa só aparece enquanto há conteúdo rolando por baixo. Com `ambienteSeguro`,
+ * Ações fixas na base, a mesma regra dos botões de formulário (AcoesDoFormulario): juntas e alinhadas à direita, com
+ * a principal na ponta (escreva a secundária primeiro). No celular, uma ação ocupa a largura toda; duas ficam lado a
+ * lado, dividindo a largura, nunca uma embaixo da outra; rótulos de até duas palavras. A faixa só aparece enquanto há conteúdo rolando por baixo. Com `ambienteSeguro`,
  * a nota de segurança aparece centralizada embaixo dos botões, na mesma faixa.
  */
 function SobreposicaoAcoes({ className, ambienteSeguro = false, rotuloDoAmbienteSeguro = "Ambiente seguro.", ...props }: SobreposicaoAcoesProps) {
@@ -565,7 +565,7 @@ function SobreposicaoAcoes({ className, ambienteSeguro = false, rotuloDoAmbiente
     <div
       data-slot="sobreposicao-acoes"
       className={cn(
-        "ds-painel-lateral__acoes flex shrink-0 items-center justify-between gap-3 px-4 sm:px-8 sm:[&>:last-child]:ms-auto max-sm:grid max-sm:auto-cols-fr max-sm:grid-flow-col max-sm:*:min-w-0",
+        "ds-painel-lateral__acoes flex shrink-0 items-center justify-end gap-3 px-4 sm:px-8 max-sm:grid max-sm:auto-cols-fr max-sm:grid-flow-col max-sm:*:min-w-0",
         className,
       )}
       {...props}

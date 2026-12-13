@@ -5,14 +5,14 @@
   "geradoPor": "scripts/gerar-catalogo.mjs",
   "regra": "antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.",
   "resumo": {
-    "arquivosDeComponentes": 181,
-    "componentesExportados": 574,
-    "templatesEPadroesSoEmDemonstracao": 127,
+    "arquivosDeComponentes": 182,
+    "componentesExportados": 575,
+    "templatesEPadroesSoEmDemonstracao": 125,
     "secoesComMarcacaoAMao": 54,
-    "tokens": 207,
+    "tokens": 208,
     "paginas": 42,
-    "ancoras": 346,
-    "propostas": 92
+    "ancoras": 347,
+    "propostas": 93
   },
   "componentes": [
     {
@@ -62,7 +62,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasOuAcordeao"
@@ -144,7 +144,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Accordion",
@@ -203,6 +203,105 @@
           "uso": "direto",
           "exports": [
             "AcoesDoCard"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/acoes-do-formulario.tsx",
+      "nome": "acoes-do-formulario",
+      "quandoUsar": "AcoesDoFormulario (os botões de ação de um formulário): A linha dos botões no fim de um formulário, de um card de formulário ou de uma janela que não usa a barra fixa da Sobreposição. A mesma regra em todo o DS: - Computador e tablet (640 px ou mais): os botões ficam juntos, alinhados à DIREITA, com 16 px entre eles. Escreva a secundária ANTES da principal: a principal fica na ponta direita.",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "AcoesDoFormulario",
+          "tipo": "componente",
+          "linha": 30,
+          "descricao": "",
+          "props": [
+            "info",
+            "divisor",
+            "className",
+            "children"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "AcoesDoFormularioProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "acoes-do-formulario",
+          "titulo": "Botões de formulário",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 369,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
+          ]
+        },
+        {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-forms",
+          "titulo": "Formulários e rótulos",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 508,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
+          ]
+        },
+        {
+          "pagina": "templates",
+          "paginaRotulo": "Templates",
+          "ancora": "template-dashboard",
+          "titulo": "Painel de gestão (protótipo)",
+          "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
+          "linha": 1220,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "cartoes-de-escolha",
+          "titulo": "Cartões de escolha",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 511,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
+          ]
+        },
+        {
+          "pagina": "overlays",
+          "paginaRotulo": "Sobreposições",
+          "ancora": "mensagem-abaixo",
+          "titulo": "Mensagem abaixo (validação)",
+          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
+          "linha": 587,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
+          ]
+        },
+        {
+          "pagina": "campos",
+          "paginaRotulo": "Campos e formulários",
+          "ancora": "lista-de-opcoes",
+          "titulo": "Lista de opções",
+          "arquivo": "src/app/components/showcase/CamposShowcase.tsx",
+          "linha": 195,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "AcoesDoFormulario"
           ]
         }
       ]
@@ -388,7 +487,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Alert",
@@ -691,7 +790,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AlertaComAcao",
@@ -735,7 +834,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -937,7 +1036,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 470,
+          "linha": 473,
           "uso": "direto",
           "exports": [
             "AvatarCircles"
@@ -1168,7 +1267,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244,
+          "linha": 1238,
           "uso": "direto",
           "exports": [
             "BarraFixaDoCelular"
@@ -1741,7 +1840,7 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 106,
+          "linha": 108,
           "uso": "direto",
           "exports": [
             "Button"
@@ -1813,7 +1912,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 206,
+          "linha": 208,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2053,7 +2152,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 530,
+          "linha": 533,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2065,7 +2164,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548,
+          "linha": 551,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2336,6 +2435,18 @@
           ]
         },
         {
+          "pagina": "accessibility",
+          "paginaRotulo": "Acessibilidade",
+          "ancora": "a11y-forms",
+          "titulo": "Formulários e rótulos",
+          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
+          "linha": 508,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
           "ancora": "gradient-anim-bg",
@@ -2422,10 +2533,22 @@
         {
           "pagina": "templates",
           "paginaRotulo": "Templates",
+          "ancora": "template-dashboard",
+          "titulo": "Painel de gestão (protótipo)",
+          "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
+          "linha": 1220,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "templates",
+          "paginaRotulo": "Templates",
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2458,10 +2581,22 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
+          "ancora": "acoes-do-formulario",
+          "titulo": "Botões de formulário",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 369,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Button"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 495,
+          "linha": 511,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2629,7 +2764,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341,
+          "linha": 344,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2641,7 +2776,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403,
+          "linha": 406,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2653,7 +2788,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584,
+          "linha": 587,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3506,7 +3641,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CampoDoCadastro",
@@ -3710,7 +3845,7 @@
           "nome": "MensagemDeErro",
           "tipo": "componente",
           "linha": 125,
-          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--error-muted), cantos de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio …",
+          "descricao": "Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--mensagem-de-erro-fundo, o rosa do erro a 6%), cantos de 12 px, texto de 14 px seminegrito em …",
           "props": [
             "id",
             "children",
@@ -3765,7 +3900,7 @@
         {
           "nome": "mascaraTelefone",
           "tipo": "utilitário",
-          "linha": 218,
+          "linha": 219,
           "descricao": "(41) 99999-9999 ou (41) 3333-3333, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3773,7 +3908,7 @@
         {
           "nome": "mascaraCnpj",
           "tipo": "utilitário",
-          "linha": 227,
+          "linha": 228,
           "descricao": "12.345.678/0001-90, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -3781,7 +3916,7 @@
         {
           "nome": "cnpjValido",
           "tipo": "utilitário",
-          "linha": 237,
+          "linha": 238,
           "descricao": "Confere os dígitos verificadores do CNPJ (só o formato; não consulta a Receita).",
           "props": [],
           "reexportaDe": null
@@ -3789,7 +3924,7 @@
         {
           "nome": "CampoDeTelefone",
           "tipo": "componente",
-          "linha": 266,
+          "linha": 267,
           "descricao": "Telefone: o país fixo antes do número (+55) e o DDD com a máscara, com um exemplo dentro do campo; teclado de telefone no celular. O exemplo já mostra o DDD, então o campo não precisa da dica \"Informe o número com DDD\".",
           "props": [
             "valor",
@@ -3803,7 +3938,7 @@
         {
           "nome": "CampoDeCnpj",
           "tipo": "componente",
-          "linha": 287,
+          "linha": 292,
           "descricao": "CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.",
           "props": [
             "valor",
@@ -3916,7 +4051,7 @@
           "ancora": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 206,
+          "linha": 208,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3928,7 +4063,19 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 368,
+          "linha": 372,
+          "uso": "direto",
+          "exports": [
+            "Campo"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "password",
+          "titulo": "Senha",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "Campo"
@@ -3940,7 +4087,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584,
+          "linha": 587,
           "uso": "direto",
           "exports": [
             "Campo",
@@ -3994,7 +4141,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4006,7 +4153,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -4027,10 +4174,23 @@
         {
           "pagina": "buttons",
           "paginaRotulo": "Botões",
+          "ancora": "acoes-do-formulario",
+          "titulo": "Botões de formulário",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 369,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "Campo",
+            "GradeDeCampos"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 495,
+          "linha": 511,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MensagemDeErro"
@@ -4396,7 +4556,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CampoDeValor"
@@ -4413,7 +4573,7 @@
         {
           "nome": "PROVEDORES_DE_EMAIL",
           "tipo": "utilitário",
-          "linha": 34,
+          "linha": 35,
           "descricao": "Provedores sugeridos ao digitar o e-mail, na ordem em que aparecem.",
           "props": [],
           "reexportaDe": null
@@ -4421,7 +4581,7 @@
         {
           "nome": "sugestoesDeEmail",
           "tipo": "utilitário",
-          "linha": 37,
+          "linha": 38,
           "descricao": "As sugestões para o texto digitado: \"ana\" → ana@gmail.com…; \"ana@ho\" → ana@hotmail.com. Vazio quando já está completo.",
           "props": [],
           "reexportaDe": null
@@ -4429,7 +4589,7 @@
         {
           "nome": "emailValido",
           "tipo": "utilitário",
-          "linha": 47,
+          "linha": 48,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -4437,7 +4597,7 @@
         {
           "nome": "CampoDeEmail",
           "tipo": "componente",
-          "linha": 61,
+          "linha": 62,
           "descricao": "CampoDeEmail: teclado de e-mail no celular e, enquanto a pessoa digita, a sugestão para completar com os provedores mais usados (@gmail.com, @hotmail.com, @outlook.com, @yahoo.com.br, @icloud.com).",
           "props": [
             "valor",
@@ -4454,7 +4614,7 @@
         {
           "nome": "perfilDoLinkedin",
           "tipo": "utilitário",
-          "linha": 140,
+          "linha": 141,
           "descricao": "Tira o endereço do LinkedIn, se a pessoa colar o link inteiro: fica só o nome do perfil.",
           "props": [],
           "reexportaDe": null
@@ -4462,7 +4622,7 @@
         {
           "nome": "linkedinCompleto",
           "tipo": "utilitário",
-          "linha": 142,
+          "linha": 143,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -4470,7 +4630,7 @@
         {
           "nome": "CampoDeLinkedin",
           "tipo": "componente",
-          "linha": 145,
+          "linha": 146,
           "descricao": "CampoDeLinkedin: prefixo fixo \"linkedin.com/in/\"; a pessoa digita só o nome do perfil (ou cola o link inteiro).",
           "props": [
             "valor",
@@ -4482,7 +4642,7 @@
         {
           "nome": "semProtocolo",
           "tipo": "utilitário",
-          "linha": 163,
+          "linha": 164,
           "descricao": "Tira o \"https://\" (ou \"http://\") do que a pessoa digita ou cola: o prefixo já está no campo.",
           "props": [],
           "reexportaDe": null
@@ -4490,7 +4650,7 @@
         {
           "nome": "urlCompleta",
           "tipo": "utilitário",
-          "linha": 164,
+          "linha": 165,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -4498,7 +4658,7 @@
         {
           "nome": "CampoDeSite",
           "tipo": "componente",
-          "linha": 167,
+          "linha": 168,
           "descricao": "CampoDeSite: prefixo fixo \"https://\"; teclado de endereço no celular.",
           "props": [
             "valor",
@@ -4510,7 +4670,7 @@
         {
           "nome": "mascaraCep",
           "tipo": "utilitário",
-          "linha": 189,
+          "linha": 190,
           "descricao": "80020-310, enquanto a pessoa digita.",
           "props": [],
           "reexportaDe": null
@@ -4518,7 +4678,7 @@
         {
           "nome": "buscaNoViaCep",
           "tipo": "utilitário",
-          "linha": 195,
+          "linha": 196,
           "descricao": "Busca pronta no ViaCEP (serviço público e gratuito). Devolve null quando o CEP não existe.",
           "props": [],
           "reexportaDe": null
@@ -4526,7 +4686,7 @@
         {
           "nome": "BUSCA_DE_CEP_DOS_CORREIOS",
           "tipo": "utilitário",
-          "linha": 206,
+          "linha": 207,
           "descricao": "Endereço do site dos Correios para quem não sabe o CEP.",
           "props": [],
           "reexportaDe": null
@@ -4534,8 +4694,8 @@
         {
           "nome": "CampoDeCep",
           "tipo": "componente",
-          "linha": 235,
-          "descricao": "CampoDeCep: máscara 00000-000 e, com os 8 números, busca o endereço e entrega em `onEndereco` (o formulário preenche endereço, bairro, cidade e UF). Ao lado, o botão link \"Não sei meu CEP\" abre a busca dos Correios em uma nova aba.",
+          "linha": 244,
+          "descricao": "CampoDeCep: máscara 00000-000 e, com os 8 números, busca o endereço e entrega em `onEndereco` (o formulário preenche endereço, bairro, cidade e UF).",
           "props": [
             "valor",
             "onValorChange",
@@ -4553,7 +4713,7 @@
         {
           "nome": "UFS",
           "tipo": "utilitário",
-          "linha": 299,
+          "linha": 317,
           "descricao": "As 27 unidades da federação, em ordem alfabética da sigla.",
           "props": [],
           "reexportaDe": null
@@ -4561,7 +4721,7 @@
         {
           "nome": "buscaCidadesNoIbge",
           "tipo": "utilitário",
-          "linha": 302,
+          "linha": 320,
           "descricao": "Busca pronta das cidades de uma UF no IBGE (serviço público e gratuito), em ordem alfabética.",
           "props": [],
           "reexportaDe": null
@@ -4569,7 +4729,7 @@
         {
           "nome": "CamposDeUfECidade",
           "tipo": "componente",
-          "linha": 341,
+          "linha": 359,
           "descricao": "CamposDeUfECidade: UF (as siglas) e Cidade lado a lado, a UF estreita e a Cidade com o resto da linha. A Cidade fica bloqueada até a UF ser escolhida e então traz as cidades daquela UF; se a lista não carregar, vira um campo de digitar.",
           "props": [
             "uf",
@@ -5678,7 +5838,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardDePreco"
@@ -6210,7 +6370,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 495,
+          "linha": 511,
           "uso": "direto",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -6236,7 +6396,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GrupoDeCartoesDeEscolha",
@@ -6519,7 +6679,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "Checkbox"
@@ -6555,7 +6715,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -6567,7 +6727,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -6579,7 +6739,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Checkbox"
@@ -6813,7 +6973,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipDeEstado"
@@ -6975,7 +7135,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ChipFiltravel",
@@ -7159,7 +7319,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CommandDialog",
@@ -7266,7 +7426,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "dispararConfete"
@@ -8137,7 +8297,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 438,
+          "linha": 441,
           "uso": "direto",
           "exports": [
             "ConteudoDaDicaDeGrafico",
@@ -8150,7 +8310,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ConteudoDaDicaDeGrafico"
@@ -8373,8 +8533,8 @@
         {
           "nome": "DrawerFooter",
           "tipo": "componente",
-          "linha": 89,
-          "descricao": "",
+          "linha": 91,
+          "descricao": "Ações no pé: juntas e alinhadas à direita, a principal na ponta (escreva a secundária primeiro); no celular, uma ação ocupa a largura toda e duas dividem a largura, lado a lado (a regra da AcoesDoFormulario).",
           "props": [
             "className"
           ],
@@ -8383,7 +8543,7 @@
         {
           "nome": "DrawerTitle",
           "tipo": "componente",
-          "linha": 99,
+          "linha": 101,
           "descricao": "",
           "props": [
             "className"
@@ -8393,7 +8553,7 @@
         {
           "nome": "DrawerDescription",
           "tipo": "componente",
-          "linha": 112,
+          "linha": 114,
           "descricao": "",
           "props": [
             "className"
@@ -8601,7 +8761,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "DropdownMenu",
@@ -8987,7 +9147,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "EstadoFinal"
@@ -9307,7 +9467,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "EtiquetaComMarcador",
@@ -9448,7 +9608,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -9460,7 +9620,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "IconeModa"
@@ -10669,7 +10829,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10681,7 +10841,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10693,7 +10853,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244,
+          "linha": 1238,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10717,7 +10877,19 @@
           "ancora": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 106,
+          "linha": 108,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradeDeCards"
+          ]
+        },
+        {
+          "pagina": "buttons",
+          "paginaRotulo": "Botões",
+          "ancora": "acoes-do-formulario",
+          "titulo": "Botões de formulário",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 369,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -10729,7 +10901,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11142,7 +11314,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341,
+          "linha": 344,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11154,7 +11326,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373,
+          "linha": 376,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11166,7 +11338,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403,
+          "linha": 406,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11178,7 +11350,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 438,
+          "linha": 441,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11190,7 +11362,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 470,
+          "linha": 473,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11202,7 +11374,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500,
+          "linha": 503,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11214,7 +11386,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11226,7 +11398,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584,
+          "linha": 587,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -11973,7 +12145,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeSemanal"
@@ -13509,7 +13681,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 438,
+          "linha": 441,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GraficoDeLinhas"
@@ -14458,7 +14630,7 @@
           "ancora": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 368,
+          "linha": 372,
           "uso": "direto",
           "exports": [
             "Input"
@@ -14482,7 +14654,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "direto",
           "exports": [
             "estadosDoCampo"
@@ -14721,7 +14893,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -14861,7 +15033,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaComInterruptor"
@@ -15155,7 +15327,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinkDeTexto"
@@ -15204,7 +15376,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeEtapas"
@@ -15404,7 +15576,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeVantagens"
@@ -15885,7 +16057,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500,
+          "linha": 503,
           "uso": "direto",
           "exports": [
             "MenuDaConta",
@@ -15911,7 +16083,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 312,
+          "linha": 315,
           "uso": "direto",
           "exports": [
             "MenuDaConta"
@@ -15937,7 +16109,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuDaConta",
@@ -16395,7 +16567,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232,
+          "linha": 1226,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDeConta"
@@ -16647,7 +16819,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Nota"
@@ -16948,7 +17120,7 @@
           "ancora": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 630,
+          "linha": 646,
           "uso": "direto",
           "exports": [
             "BotaoDividido"
@@ -16960,7 +17132,7 @@
           "ancora": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 649,
+          "linha": 665,
           "uso": "direto",
           "exports": [
             "SeletorDePeriodo"
@@ -17025,7 +17197,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -17067,7 +17239,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "CabecalhoDaPagina",
@@ -17712,7 +17884,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373,
+          "linha": 376,
           "uso": "direto",
           "exports": [
             "Explicacao"
@@ -17736,7 +17908,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "formatarNumero",
@@ -17790,7 +17962,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -18137,7 +18309,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "TabelaDeProdutos"
@@ -18173,7 +18345,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "AbasComContador"
@@ -18533,7 +18705,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MenuLateralProvider",
@@ -18589,7 +18761,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "BotaoDeNotificacoes"
@@ -18809,7 +18981,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "PasswordConfirm"
@@ -18930,7 +19102,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "PilulaDeDestaque",
@@ -19250,7 +19422,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "ContagemDeRequisitos",
@@ -19458,7 +19630,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "RadioGroup",
@@ -19794,7 +19966,7 @@
           "ancora": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 495,
+          "linha": 511,
           "uso": "direto",
           "exports": [
             "SegmentedControl"
@@ -19950,7 +20122,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -20065,7 +20237,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SelecaoEmGrupos"
@@ -20188,7 +20360,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "Select",
@@ -20564,8 +20736,8 @@
         {
           "nome": "SheetFooter",
           "tipo": "componente",
-          "linha": 94,
-          "descricao": "",
+          "linha": 96,
+          "descricao": "Ações no pé: juntas e alinhadas à direita, a principal na ponta (escreva a secundária primeiro); no celular, uma ação ocupa a largura toda e duas dividem a largura, lado a lado (a regra da AcoesDoFormulario).",
           "props": [
             "className"
           ],
@@ -20574,7 +20746,7 @@
         {
           "nome": "SheetTitle",
           "tipo": "componente",
-          "linha": 104,
+          "linha": 106,
           "descricao": "",
           "props": [
             "className"
@@ -20584,7 +20756,7 @@
         {
           "nome": "SheetDescription",
           "tipo": "componente",
-          "linha": 117,
+          "linha": 119,
           "descricao": "",
           "props": [
             "className"
@@ -20766,7 +20938,7 @@
           "nome": "SidePanelActions",
           "tipo": "componente",
           "linha": 102,
-          "descricao": "Barra de ação fixa na base, a mesma das ações da Sobreposição: a secundária à esquerda e a principal à direita; no celular, lado a lado, dividindo a largura.",
+          "descricao": "Barra de ação fixa na base, a mesma das ações da Sobreposição: juntas e alinhadas à direita, a principal na ponta; no celular, lado a lado, dividindo a largura.",
           "props": [],
           "reexportaDe": null
         },
@@ -21152,7 +21324,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Skeleton"
@@ -21319,7 +21491,7 @@
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
           "linha": 563,
-          "descricao": "Ações fixas na base: a secundária à esquerda e a principal à direita (escreva a secundária primeiro). No celular, as duas lado a lado, dividindo a largura, nunca uma embaixo da outra; rótulos de até duas palavras.",
+          "descricao": "Ações fixas na base, a mesma regra dos botões de formulário (AcoesDoFormulario): juntas e alinhadas à direita, com a principal na ponta (escreva a secundária primeiro). No celular, uma ação ocupa a largura toda;",
           "props": [
             "className",
             "ambienteSeguro",
@@ -21689,7 +21861,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 681,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -21701,7 +21873,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -21725,7 +21897,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548,
+          "linha": 551,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -22126,7 +22298,7 @@
           "ancora": null,
           "titulo": null,
           "arquivo": "src/app/components/showcase/FeedbackShowcase.tsx",
-          "linha": 1238,
+          "linha": 1239,
           "uso": "na página, dentro de outro exemplo",
           "exports": [
             "Tabs",
@@ -22247,19 +22419,21 @@
     {
       "arquivo": "src/app/components/ui/textarea.tsx",
       "nome": "textarea",
-      "quandoUsar": "Textarea. `contador` (com maxLength) mostra \"120 de 500\" embaixo, alinhado à borda esquerda do campo: cinza enquanto há folga, no tom de aviso quando faltam 10% ou menos e no tom de erro no limite. Para leitores de tela, o aviso só fala quando faltam 20 caracteres ou menos (\"Restam 12 caracteres\"), para não anunciar cada letra.",
+      "quandoUsar": "Textarea (área de texto): Altura: começa com 2 linhas (64 px) e cresce linha a linha enquanto a pessoa escreve, até 5 linhas (136 px); dali em diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com \"menos movimento\", a altura muda sem animação. `rows` maior que 2 começa mais alto; um max-h no className muda o limite;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
           "nome": "Textarea",
           "tipo": "componente",
-          "linha": 16,
+          "linha": 50,
           "descricao": "forwardRef: a ref chega ao <textarea> (Radix asChild, react-hook-form), como no Button e no Input.",
           "props": [
             "className",
             "contador",
+            "crescer",
             "maxLength",
-            "onChange"
+            "onChange",
+            "rows"
           ],
           "reexportaDe": null
         }
@@ -22273,7 +22447,7 @@
           "ancora": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385,
+          "linha": 389,
           "uso": "direto",
           "exports": [
             "Textarea"
@@ -22400,7 +22574,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Timeline"
@@ -22680,7 +22854,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 312,
+          "linha": 315,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -22692,7 +22866,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341,
+          "linha": 344,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -22704,7 +22878,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373,
+          "linha": 376,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -22716,7 +22890,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403,
+          "linha": 406,
           "uso": "direto",
           "exports": [
             "Dica"
@@ -22728,7 +22902,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548,
+          "linha": 551,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -22752,7 +22926,7 @@
           "ancora": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 530,
+          "linha": 533,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -22764,7 +22938,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584,
+          "linha": 587,
           "uso": "direto",
           "exports": [
             "BotaoComMotivo"
@@ -23292,7 +23466,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23304,7 +23478,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244,
+          "linha": 1238,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23316,7 +23490,7 @@
           "ancora": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1296,
+          "linha": 1290,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23328,7 +23502,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 712,
+          "linha": 728,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -23492,7 +23666,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403,
+          "linha": 406,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -23516,7 +23690,7 @@
           "ancora": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 312,
+          "linha": 315,
           "uso": "direto",
           "exports": [
             "TooltipInformacional"
@@ -23685,7 +23859,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226,
+          "linha": 1220,
           "uso": "dentro de outro exemplo",
           "exports": [
             "UploadDropzone",
@@ -24120,7 +24294,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244,
+          "linha": 1238,
           "uso": "direto",
           "exports": [
             "VoltarAoTopo"
@@ -24132,7 +24306,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238,
+          "linha": 1232,
           "uso": "dentro de outro exemplo",
           "exports": [
             "VoltarAoTopo"
@@ -24478,7 +24652,7 @@
       "nome": "ContrastTable",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 72,
+      "linha": 73,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -24499,7 +24673,7 @@
       "nome": "ContrastChecker",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 126,
+      "linha": 127,
       "descricao": "",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -24520,7 +24694,7 @@
       "nome": "FocusDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 189,
+      "linha": 190,
       "descricao": "Focus",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -24543,7 +24717,7 @@
       "nome": "TabsDemo",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 213,
+      "linha": 214,
       "descricao": "Keyboard: roving tablist",
       "pagina": "accessibility",
       "paginaRotulo": "Acessibilidade",
@@ -24559,27 +24733,6 @@
       ],
       "usaComponentes": [],
       "elementosFeitosAMao": 2
-    },
-    {
-      "nome": "FormDemo",
-      "tipo": "demonstração de conceito",
-      "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-      "linha": 269,
-      "descricao": "Forms",
-      "pagina": "accessibility",
-      "paginaRotulo": "Acessibilidade",
-      "onde": [
-        {
-          "pagina": "accessibility",
-          "paginaRotulo": "Acessibilidade",
-          "ancora": "a11y-forms",
-          "titulo": "Formulários e rótulos",
-          "arquivo": "src/app/components/showcase/AccessibilityShowcase.tsx",
-          "linha": 508
-        }
-      ],
-      "usaComponentes": [],
-      "elementosFeitosAMao": 1
     },
     {
       "nome": "MotionDemo",
@@ -24952,7 +25105,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -24989,7 +25142,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -25033,7 +25186,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -25078,7 +25231,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -25162,7 +25315,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -25218,7 +25371,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "pagina": "header-global",
@@ -25246,7 +25399,7 @@
       "nome": "SettingsTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 132,
+      "linha": 133,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25257,24 +25410,26 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         }
       ],
       "usaComponentes": [
         "AbasDaPagina",
+        "AcoesDoFormulario",
+        "Button",
         "CabecalhoDaPagina",
         "CardComCabecalho",
         "CartaoDeEscolha",
         "GrupoDeCartoesDeEscolha",
         "Switch"
       ],
-      "elementosFeitosAMao": 11
+      "elementosFeitosAMao": 10
     },
     {
       "nome": "AuthTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 357,
+      "linha": 359,
       "descricao": "3. Entrar e criar conta (loja parceira)",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25285,7 +25440,7 @@
           "ancora": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232
+          "linha": 1226
         }
       ],
       "usaComponentes": [
@@ -25303,7 +25458,7 @@
       "nome": "TeamTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 478,
+      "linha": 480,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25314,22 +25469,24 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         }
       ],
       "usaComponentes": [
+        "AcoesDoFormulario",
+        "Button",
         "CabecalhoDaPagina",
         "CardComCabecalho",
         "Dica",
         "SegmentedControl"
       ],
-      "elementosFeitosAMao": 15
+      "elementosFeitosAMao": 13
     },
     {
       "nome": "InboxTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 743,
+      "linha": 741,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25340,7 +25497,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         }
       ],
       "usaComponentes": [
@@ -25354,7 +25511,7 @@
       "nome": "PricingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 921,
+      "linha": 919,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25365,7 +25522,7 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         }
       ],
       "usaComponentes": [
@@ -25380,7 +25537,7 @@
       "nome": "ContactTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1019,
+      "linha": 1017,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25391,21 +25548,23 @@
           "ancora": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         }
       ],
       "usaComponentes": [
+        "AcoesDoFormulario",
+        "Button",
         "CabecalhoDaPagina",
         "CardComCabecalho",
         "Checkbox"
       ],
-      "elementosFeitosAMao": 6
+      "elementosFeitosAMao": 5
     },
     {
       "nome": "DemoBotoesFlutuantes",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1184,
+      "linha": 1178,
       "descricao": "Botões flutuantes no celular: página rolada até o fim, com a barra de ação e o Voltar ao topo.",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25416,7 +25575,7 @@
           "ancora": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244
+          "linha": 1238
         }
       ],
       "usaComponentes": [
@@ -25429,7 +25588,7 @@
       "nome": "LandingTemplate",
       "tipo": "template",
       "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-      "linha": 1412,
+      "linha": 1406,
       "descricao": "",
       "pagina": "templates",
       "paginaRotulo": "Templates",
@@ -25440,7 +25599,7 @@
           "ancora": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238
+          "linha": 1232
         }
       ],
       "usaComponentes": [
@@ -26558,7 +26717,7 @@
       "nome": "Ficha",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 28,
+      "linha": 29,
       "descricao": "Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição.",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições",
@@ -26569,7 +26728,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341
+          "linha": 344
         },
         {
           "pagina": "overlays",
@@ -26577,7 +26736,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373
+          "linha": 376
         },
         {
           "pagina": "overlays",
@@ -26585,7 +26744,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403
+          "linha": 406
         },
         {
           "pagina": "overlays",
@@ -26593,7 +26752,7 @@
           "ancora": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 438
+          "linha": 441
         },
         {
           "pagina": "overlays",
@@ -26601,7 +26760,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 470
+          "linha": 473
         },
         {
           "pagina": "overlays",
@@ -26609,7 +26768,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500
+          "linha": 503
         },
         {
           "pagina": "overlays",
@@ -26617,7 +26776,7 @@
           "ancora": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548
+          "linha": 551
         },
         {
           "pagina": "overlays",
@@ -26625,7 +26784,7 @@
           "ancora": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584
+          "linha": 587
         }
       ],
       "usaComponentes": [],
@@ -26635,7 +26794,7 @@
       "nome": "Palco",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 41,
+      "linha": 42,
       "descricao": "",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições",
@@ -26646,7 +26805,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341
+          "linha": 344
         },
         {
           "pagina": "overlays",
@@ -26654,7 +26813,7 @@
           "ancora": "tooltip-longa",
           "titulo": "2. Dica longa",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373
+          "linha": 376
         },
         {
           "pagina": "overlays",
@@ -26662,7 +26821,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403
+          "linha": 406
         },
         {
           "pagina": "overlays",
@@ -26670,7 +26829,7 @@
           "ancora": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 470
+          "linha": 473
         },
         {
           "pagina": "overlays",
@@ -26678,7 +26837,7 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500
+          "linha": 503
         }
       ],
       "usaComponentes": [],
@@ -26688,7 +26847,7 @@
       "nome": "DemoCurta",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 48,
+      "linha": 49,
       "descricao": "1. Dica curta",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições",
@@ -26699,7 +26858,7 @@
           "ancora": "tooltip-curta",
           "titulo": "1. Dica curta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341
+          "linha": 344
         }
       ],
       "usaComponentes": [
@@ -26712,7 +26871,7 @@
       "nome": "DemoInformacional",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 106,
+      "linha": 107,
       "descricao": "3. Tooltip informacional",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições",
@@ -26723,7 +26882,7 @@
           "ancora": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403
+          "linha": 406
         }
       ],
       "usaComponentes": [
@@ -26736,7 +26895,7 @@
       "nome": "DemoMenuDaConta",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 212,
+      "linha": 213,
       "descricao": "6. Tooltip do menu da conta",
       "pagina": "overlays",
       "paginaRotulo": "Sobreposições",
@@ -26747,37 +26906,12 @@
           "ancora": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500
+          "linha": 503
         }
       ],
       "usaComponentes": [
         "ItemDaConta",
         "MenuDaConta"
-      ],
-      "elementosFeitosAMao": 1
-    },
-    {
-      "nome": "DemoValidacao",
-      "tipo": "padrão de componente",
-      "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-      "linha": 264,
-      "descricao": "Mensagem abaixo (validação)",
-      "pagina": "overlays",
-      "paginaRotulo": "Sobreposições",
-      "onde": [
-        {
-          "pagina": "overlays",
-          "paginaRotulo": "Sobreposições",
-          "ancora": "mensagem-abaixo",
-          "titulo": "Mensagem abaixo (validação)",
-          "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584
-        }
-      ],
-      "usaComponentes": [
-        "AnuncioDeErros",
-        "Button",
-        "Campo"
       ],
       "elementosFeitosAMao": 1
     },
@@ -28202,7 +28336,7 @@
       "ancora": "botao-suave",
       "titulo": "Botão suave",
       "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-      "linha": 206,
+      "linha": 208,
       "elementosFeitosAMao": 5,
       "usaComponentes": [
         "Button",
@@ -29660,6 +29794,13 @@
         "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
       },
       {
+        "nome": "--mensagem-de-erro-fundo",
+        "claro": "rgba(252, 2, 86, 0.06)",
+        "escuro": "rgba(252, 2, 86, 0.09)",
+        "papel": "texto pink-300 sobre ele: 7,3:1",
+        "grupoCss": "LIGHT MODE SEMANTIC TOKENS"
+      },
+      {
         "nome": "--info",
         "claro": "#347BA9",
         "escuro": "#59A8DC",
@@ -30919,6 +31060,12 @@
       "componente": "Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx"
     },
     {
+      "arquivo": "propostas/2026-12-13-acoes-do-formulario.md",
+      "titulo": "Botões de ação de formulários (13/12/2026)",
+      "status": "sem status",
+      "componente": null
+    },
+    {
       "arquivo": "propostas/2026-12-13-icone-ilustrado.md",
       "titulo": "Ícone ilustrado e linha de dado com ícone (13/12/2026)",
       "status": "sem status",
@@ -31661,31 +31808,31 @@
           "id": "template-dashboard",
           "titulo": "Painel de gestão (protótipo)",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1226
+          "linha": 1220
         },
         {
           "id": "template-auth",
           "titulo": "Entrar e criar conta",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1232
+          "linha": 1226
         },
         {
           "id": "template-landing",
           "titulo": "Landing page para parceiros",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1238
+          "linha": 1232
         },
         {
           "id": "template-flutuantes",
           "titulo": "Botões flutuantes",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1244
+          "linha": 1238
         },
         {
           "id": "templates-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/TemplatesShowcase.tsx",
-          "linha": 1296
+          "linha": 1290
         }
       ]
     },
@@ -31784,55 +31931,61 @@
           "id": "buttons",
           "titulo": "Variantes de botão",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 106
+          "linha": 108
         },
         {
           "id": "botao-suave",
           "titulo": "Botão suave",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 206
+          "linha": 208
+        },
+        {
+          "id": "acoes-do-formulario",
+          "titulo": "Botões de formulário",
+          "arquivo": "src/app/components/showcase/FormShowcase.tsx",
+          "linha": 369
         },
         {
           "id": "inputs",
           "titulo": "Controles de formulário",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 368
+          "linha": 372
         },
         {
           "id": "password",
           "titulo": "Senha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 385
+          "linha": 389
         },
         {
           "id": "cartoes-de-escolha",
           "titulo": "Cartões de escolha",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 495
+          "linha": 511
         },
         {
           "id": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 630
+          "linha": 646
         },
         {
           "id": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 649
+          "linha": 665
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665
+          "linha": 681
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 712
+          "linha": 728
         },
         {
           "id": "botao-quebra",
@@ -32552,69 +32705,69 @@
           "id": "tooltips",
           "titulo": "Dica de contexto (tooltip)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 312
+          "linha": 315
         },
         {
           "id": "tooltip-curta",
           "titulo": "1. Dica curta",
           "tituloEn": "1. Short hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 341
+          "linha": 344
         },
         {
           "id": "tooltip-longa",
           "titulo": "2. Dica longa",
           "tituloEn": "2. Long hint",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 373
+          "linha": 376
         },
         {
           "id": "tooltip-informacional",
           "titulo": "3. Tooltip informacional",
           "tituloEn": "3. Information tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 403
+          "linha": 406
         },
         {
           "id": "tooltip-grafico",
           "titulo": "4. Tooltip de gráfico",
           "tituloEn": "4. Chart tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 438
+          "linha": 441
         },
         {
           "id": "tooltip-avatar",
           "titulo": "5. Tooltip do avatar",
           "tituloEn": "5. Avatar tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 470
+          "linha": 473
         },
         {
           "id": "tooltip-menu-da-conta",
           "titulo": "6. Tooltip do menu da conta",
           "tituloEn": "6. Account menu tooltip",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 500
+          "linha": 503
         },
         {
           "id": "bloqueio-e-validacao",
           "titulo": "Botão cinza e mensagem abaixo",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 530
+          "linha": 533
         },
         {
           "id": "botao-com-motivo",
           "titulo": "Motivo do botão desabilitado",
           "tituloEn": "Reason for the disabled button",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 548
+          "linha": 551
         },
         {
           "id": "mensagem-abaixo",
           "titulo": "Mensagem abaixo (validação)",
           "tituloEn": "Message below (validation)",
           "arquivo": "src/app/components/showcase/shared/TooltipsDocs.tsx",
-          "linha": 584
+          "linha": 587
         },
         {
           "id": "breadcrumb",

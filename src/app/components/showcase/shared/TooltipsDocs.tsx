@@ -3,6 +3,7 @@ import { Bell, CircleCheck, HelpCircle, LogOut, Send, Settings, Store, ChevronRi
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "../../../i18n";
 import { Button } from "../../ui/button";
+import { AcoesDoFormulario } from "../../ui/acoes-do-formulario";
 import { Switch } from "../../ui/switch";
 import { Label } from "../../ui/label";
 import { Campo, AnuncioDeErros, irAoPrimeiroErro } from "../../ui/campo";
@@ -291,14 +292,16 @@ function DemoValidacao() {
         <p className="m-0 text-body-sm text-muted-foreground">{t("Campo(s) marcado(s) com (*) são obrigatório(s).", "Campo(s) marcado(s) com (*) são obrigatório(s).").split("*").flatMap((parte, i) => (i === 0 ? [parte] : [<span key={i} className="text-primary-text">*</span>, parte]))}</p>
         <Campo id="demo-val-nome" rotulo={t("Your name", "Seu nome")} obrigatorio autoComplete="name" placeholder={t("What should we call you?", "Como podemos chamar você?")} value={nome} onChange={e => { setNome(e.target.value); setEnviado(false); }} erro={erroNome} />
         <Campo id="demo-val-email" rotulo="E-mail" type="email" obrigatorio autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); setEnviado(false); }} erro={erroEmail} />
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-          <Button type="submit"><Send aria-hidden /> {t("Send", "Enviar")}</Button>
-          {enviado && (
-            <span role="status" className="inline-flex items-center gap-1 text-body-sm font-medium text-foreground motion-safe:animate-in motion-safe:fade-in">
-              <CircleCheck aria-hidden className="size-4 text-success-text" /> {t("Sent (example)", "Enviado (exemplo)")}
+        <AcoesDoFormulario
+          divisor
+          info={
+            <span role="status" className="inline-flex items-center gap-1 font-medium text-foreground">
+              {enviado && <span className="inline-flex items-center gap-1 motion-safe:animate-in motion-safe:fade-in"><CircleCheck aria-hidden className="size-4 text-success-text" /> {t("Sent (example)", "Enviado (exemplo)")}</span>}
             </span>
-          )}
-        </div>
+          }
+        >
+          <Button type="submit"><Send aria-hidden /> {t("Send", "Enviar")}</Button>
+        </AcoesDoFormulario>
         <AnuncioDeErros quantidade={quantos} vez={vez} textos={{ um: t("Check the field marked in red.", "Confira o campo marcado em vermelho."), varios: n => t(`Check ${n} fields marked in red.`, `Confira ${n} campos marcados em vermelho.`) }} />
       </form>
     </ShowcaseCard>

@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Check, ExternalLink, Loader2, Mail } from "lucide-react";
+import { ExternalLink, Loader2, Mail } from "lucide-react";
+import { toast } from "sonner";
 import { cn } from "./utils";
 import { Campo, MensagemDeErro, type CampoProps } from "./campo";
 import { Input } from "./input";
@@ -214,12 +215,17 @@ export type CampoDeCepProps = Omit<CampoProps, "children" | "value" | "onChange"
   onEndereco?: (endereco: EnderecoDoCep) => void;
   /** Mostra o link "Não sei meu CEP" ao lado do campo (padrão: sim). */
   linkDosCorreios?: boolean;
-  textos?: { procurando?: string; encontrado?: string; naoEncontrado?: string; erro?: string; naoSei?: string; novaAba?: string };
+  /**
+   * encontrado e encontradoDetalhe: o título e a frase do aviso temporário quando o endereço é preenchido (até 30
+   * caracteres cada, para caber numa linha no celular).
+   */
+  textos?: { procurando?: string; encontrado?: string; encontradoDetalhe?: string; naoEncontrado?: string; erro?: string; naoSei?: string; novaAba?: string };
 };
 
 const TEXTOS_DO_CEP = {
   procurando: "Buscando o endereço…",
-  encontrado: "Endereço preenchido. Confira os campos abaixo.",
+  encontrado: "Endereço preenchido",
+  encontradoDetalhe: "Confira os campos abaixo.",
   naoEncontrado: "Não encontramos esse CEP. Confira os números ou preencha o endereço.",
   erro: "Não foi possível buscar o endereço agora. Preencha os campos abaixo.",
   naoSei: "Não sei meu CEP",
@@ -228,9 +234,12 @@ const TEXTOS_DO_CEP = {
 
 /**
  * CampoDeCep: máscara 00000-000 e, com os 8 números, busca o endereço e entrega em `onEndereco` (o formulário preenche
- * endereço, bairro, cidade e UF). Ao lado, o botão link "Não sei meu CEP" abre a busca dos Correios em uma nova aba.
- * Enquanto busca, um giro dentro do campo; quando acha, um check com "Endereço preenchido" no lugar da ajuda; sem
- * resultado, a mensagem embaixo, e a pessoa preenche à mão.
+ * endereço, bairro, cidade e UF). Ao lado do campo, centralizado na altura da caixa, o botão link "Não sei meu CEP"
+ * abre a busca dos Correios em uma nova aba, a 8 px do campo; o campo encolhe até caber os dois na mesma linha (cabe
+ * em 390 px).
+ * Enquanto busca, um giro dentro do campo; quando acha, um aviso temporário de sucesso (toast, do <Toaster /> montado
+ * na raiz do app): no topo da tela no computador e no tablet, embaixo no celular. Ele some sozinho, não empurra os
+ * campos e é lido pelos leitores de tela. Sem resultado, a mensagem embaixo do campo, e a pessoa preenche à mão.
  */
 function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios = true, textos, erro, placeholder = "00000-000", id: idProp, className, ...resto }: CampoDeCepProps) {
   const { campo, controle } = separarDoCampo(resto);
@@ -251,7 +260,12 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
     try {
       const e = await buscar(v, ctrl.signal);
       if (ctrl.signal.aborted) return;
-      if (e) { setEstado("achou"); onEndereco?.(e); } else setEstado("naoEncontrado");
+      if (e) {
+        setEstado("achou");
+        onEndereco?.(e);
+        // Um aviso só por campo: digitar outro CEP troca o aviso em vez de empilhar.
+        toast.success(tx.encontrado, { id: `cep-${id}`, description: tx.encontradoDetalhe });
+      } else setEstado("naoEncontrado");
     } catch (err) {
       if (ctrl.signal.aborted || (err as Error)?.name === "AbortError") return;
       setEstado("erro");
@@ -259,10 +273,13 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
   };
   const aviso = estado === "naoEncontrado" ? tx.naoEncontrado : estado === "erro" ? tx.erro : null;
   return (
-    <Campo id={id} {...campo} ajuda={estado === "achou" && !erro ? <span className="inline-flex items-start gap-1 text-foreground"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success-text motion-safe:animate-in motion-safe:zoom-in-50" />{tx.encontrado}</span> : campo.ajuda} erro={erro ?? aviso}>
+    <Campo id={id} {...campo} erro={erro ?? aviso}>
       {(p) => (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="relative w-40 shrink-0">
+        // O link fica ao lado do campo, a 8 px (o que pertence ao campo fica junto dele), e no meio da altura da caixa
+        // (items-center): o campo encolhe de 160 até 144 px, que ainda cabe o CEP inteiro com o giro, para os dois
+        // caberem na mesma linha (em 390 px sobra espaço). Só num espaço menor que 288 px o link desce para baixo.
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+          <div className="relative min-w-36 max-w-40 flex-1">
             <Input
               {...controle}
               {...p}
@@ -273,12 +290,12 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
               value={valor}
               onChange={(e) => void mudar(e.target.value)}
               aria-busy={estado === "procurando" || undefined}
-              className={cn("h-10 bg-card toque:h-11", estado === "procurando" && "pr-10", className)}
+              className={cn("h-10 bg-card toque:h-11", estado === "procurando" && "pr-8", className)}
             />
-            {estado === "procurando" && <Loader2 aria-hidden className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground motion-safe:animate-spin" />}
+            {estado === "procurando" && <Loader2 aria-hidden className="absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground motion-safe:animate-spin" />}
           </div>
           {linkDosCorreios && (
-            <Button asChild variant="link" className="h-auto px-0 has-[>svg]:px-0">
+            <Button asChild variant="link" className="h-auto shrink-0 whitespace-nowrap px-0 has-[>svg]:px-0">
               <a href={BUSCA_DE_CEP_DOS_CORREIOS} target="_blank" rel="noopener noreferrer">
                 {tx.naoSei}
                 <ExternalLink aria-hidden />
@@ -286,7 +303,8 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
               </a>
             </Button>
           )}
-          <span className="sr-only" aria-live="polite">{estado === "procurando" ? tx.procurando : estado === "achou" ? tx.encontrado : ""}</span>
+          {/* "Buscando…" é lido aqui; o "Endereço preenchido" é lido pelo próprio aviso temporário. */}
+          <span className="sr-only" aria-live="polite">{estado === "procurando" ? tx.procurando : ""}</span>
         </div>
       )}
     </Campo>

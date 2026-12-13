@@ -28,6 +28,7 @@ import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigat
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
 import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
+import { SecaoAcoesDoFormulario } from "./shared/AcoesDoFormularioDocs";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
 
@@ -98,6 +99,7 @@ function FormShowcaseBase() {
   const [ultimaAcao, setUltimaAcao] = useState("Nenhuma ainda");
   const [periodo, setPeriodo] = useState("30");
   const [periodoCurto, setPeriodoCurto] = useState("semana");
+  const [mensagem, setMensagem] = useState("");
 
   return (
     <div className="space-y-16">
@@ -364,6 +366,8 @@ focarConformeAEntrada(botaoContinuar);`}</code></pre>
         </div>
       </section>
 
+      <SecaoAcoesDoFormulario id="acoes-do-formulario" />
+
       {/* ── INPUTS ── */}
       <section id="inputs">
         <SectionHeader title={t("Form Controls", "Controles de formulário")} description={t("Clean, accessible form inputs with consistent styling across all states.", "Campos de formulário limpos e acessíveis, com estilo consistente em todos os estados.")} />
@@ -411,7 +415,8 @@ const [confirmacao, setConfirmacao] = useState("");
 <PasswordConfirm semConfirmacao … />`}</code></pre>
             <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
               <li>• {t("Requirements: 8+ characters, upper and lower case, a number, a special symbol. Override with the regras prop (id, label, test).", "Requisitos: 8 ou mais caracteres, maiúsculas e minúsculas, um número, um símbolo especial. Troque com a prop regras (id, label, test).")}</li>
-              <li>• {t("Strength = requirements met (0–4): Weak, Fair, Good, Strong. Bars in the primary colour, label in text.", "Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras na cor primária, rótulo em texto.")}</li>
+              <li>• {t("Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras atendidas na cor primária e vazias no cinza claro (grafite 100), rótulo em texto.", "Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras atendidas na cor primária e vazias no cinza claro (grafite 100), rótulo em texto.")}</li>
+              <li>• {t("Caixa \"Para criar sua senha, use:\": no cinza bem claro da faixa das janelas (--painel-lateral-faixa, grafite 50), com o texto acima de 4,5:1.", "Caixa \"Para criar sua senha, use:\": no cinza bem claro da faixa das janelas (--painel-lateral-faixa, grafite 50), com o texto acima de 4,5:1.")}</li>
               <li>• {t("Show/hide: 36 px button inside the field, aria-pressed and \"Show/Hide password\" label; each field toggles on its own.", "Exibir/ocultar: botão de 36 px dentro do campo, aria-pressed e rótulo \"Mostrar/Ocultar senha\"; cada campo alterna sozinho.")}</li>
               <li>• {t("Accessibility: the field points to the strength and hints (aria-describedby); strength and match messages are announced (aria-live); autocomplete=\"new-password\".", "Acessibilidade: o campo aponta para a força e as dicas (aria-describedby); força e coincidência são anunciadas (aria-live); autocomplete=\"new-password\".")}</li>
             </ul>
@@ -419,17 +424,28 @@ const [confirmacao, setConfirmacao] = useState("");
         </SubSection>
 
         <SubSection title="Textarea">
+          <div id="textarea" className="scroll-mt-32" />
           <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "A área de texto começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+                "A área de texto começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+              )}
+            </p>
             <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="textarea-demo-1" className="text-body-sm font-medium text-foreground">{t("Message", "Mensagem")}</label>
-                <Textarea id="textarea-demo-1" placeholder={t("Write your message here...", "Escreva sua mensagem aqui...")} rows={4} />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="textarea-demo-2" className="text-body-sm font-medium text-foreground">{t("Notes", "Notas")}</label>
-                <Textarea id="textarea-demo-2" placeholder={t("Add notes...", "Adicione notas...")} rows={4} disabled />
-              </div>
+              <Campo rotulo={t("Mensagem", "Mensagem")} opcional>
+                {(p) => <Textarea {...p} contador maxLength={500} value={mensagem} onChange={(e) => setMensagem(e.target.value)} placeholder={t("Escreva sua mensagem aqui...", "Escreva sua mensagem aqui...")} />}
+              </Campo>
+              <Campo rotulo={t("Notas", "Notas")} ajuda={t("Desativado: o campo não pode ser usado.", "Desativado: o campo não pode ser usado.")}>
+                {(p) => <Textarea {...p} placeholder={t("Adicione notas...", "Adicione notas...")} disabled />}
+              </Campo>
             </div>
+            <ul className="mt-6 space-y-1 text-body-sm text-muted-foreground">
+              <li>• {t("Altura: mínimo de 2 linhas (min-h-16, 64 px) e máximo de 5 linhas (max-h-34, 136 px): 24 px por linha mais 16 px de respiro e borda.", "Altura: mínimo de 2 linhas (min-h-16, 64 px) e máximo de 5 linhas (max-h-34, 136 px): 24 px por linha mais 16 px de respiro e borda.")}</li>
+              <li>• {t("Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.", "Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.")}</li>
+              <li>• {t("Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.", "Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.")}</li>
+              <li>• {t("Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.", "Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.")}</li>
+            </ul>
           </ShowcaseCard>
         </SubSection>
 

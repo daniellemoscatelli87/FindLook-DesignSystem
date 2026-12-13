@@ -16,7 +16,7 @@ const HTML = `<!-- data-rolagem: as faixas só aparecem com rolagem. Um script m
 <aside role="dialog" aria-modal="true" aria-labelledby="titulo" data-rolagem class="… flex flex-col overflow-hidden">
   <div class="ds-painel-lateral__topo px-6 pt-5">…título e texto (sem etiqueta)…</div>
   <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4">…formulário…</div>
-  <div class="ds-painel-lateral__acoes flex justify-between gap-3 px-6">
+  <div class="ds-painel-lateral__acoes flex justify-end gap-3 px-6">
     <button type="button">Voltar</button>  <button type="submit">Continuar</button>
   </div>
   <!-- nota opcional, só com dados pessoais ou pagamento: cadeado + texto, centralizada, na mesma faixa, sem linha e sem nome de marca -->
@@ -54,7 +54,7 @@ function PainelDeExemplo({ rotulo }: { rotulo: string }) {
           <Campo rotulo={t("Cidade", "Cidade")} inteiro autoComplete="off" />
         </GradeDeCampos>
       </div>
-      <div className="ds-painel-lateral__acoes flex justify-between gap-3 px-6 max-sm:*:min-w-0 max-sm:*:flex-1">
+      <div className="ds-painel-lateral__acoes flex justify-end gap-3 px-6 max-sm:*:min-w-0 max-sm:*:flex-1">
         <Button variant="secondary" type="button"><ArrowLeft aria-hidden />{t("Voltar", "Voltar")}</Button>
         <Button type="button">{t("Continuar", "Continuar")}<ArrowRight aria-hidden /></Button>
       </div>
@@ -76,7 +76,7 @@ export function SecaoFaixasDoPainel({ id }: { id: string }) {
       faca={[
         t("Use o SidePanel completo: as faixas vêm prontas.", "Use o SidePanel completo: as faixas vêm prontas."),
         t("Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão.", "Em HTML puro, aplique as três classes juntas: topo no cabeçalho, corpo na área que rola e ações na barra do botão."),
-        t("Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento.", "Ponha sempre duas ações na barra: a secundária na ponta esquerda e a principal na ponta direita, com rótulos de até duas palavras; no celular, lado a lado. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento."),
+        t("Ponha no máximo duas ações na barra, juntas e alinhadas à direita, com a principal na ponta e rótulos de até duas palavras; no celular, uma ação ocupa a largura toda e duas ficam lado a lado, dividindo a largura. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento.", "Ponha no máximo duas ações na barra, juntas e alinhadas à direita, com a principal na ponta e rótulos de até duas palavras; no celular, uma ação ocupa a largura toda e duas ficam lado a lado, dividindo a largura. A nota de segurança (cadeado + \"Ambiente seguro.\", ambienteSeguro) vai centralizada embaixo dela, só quando o painel pede dados pessoais ou pagamento."),
       ]}
       naoFaca={[
         t("Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa.", "Não ponha linha (borda) entre o corpo e a barra de ação: o degradê já separa."),

@@ -91,11 +91,13 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/** Ações no pé: juntas e alinhadas à direita, a principal na ponta (escreva a secundária primeiro); no celular, uma
+ *  ação ocupa a largura toda e duas dividem a largura, lado a lado (a regra da AcoesDoFormulario). */
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
+      className={cn("mt-auto flex justify-end gap-2 p-4 max-sm:*:min-w-0 max-sm:*:flex-1", className)}
       {...props}
     />
   );

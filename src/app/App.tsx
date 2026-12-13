@@ -424,6 +424,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "buttons",        label: "Button Variants", sectionId: "buttons" },
           { id: "botao-principal", label: "Um botão principal", sectionId: "buttons" },
           { id: "botao-suave",    label: "Botão suave",     sectionId: "buttons" },
+          { id: "acoes-do-formulario", label: "Botões de formulário", sectionId: "buttons" },
           { id: "inputs",         label: "Form Controls",   sectionId: "buttons" },
           { id: "password",       label: "Senha",           sectionId: "buttons" },
           { id: "cartoes-de-escolha", label: "Cartões de escolha", sectionId: "buttons" },

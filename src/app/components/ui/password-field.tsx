@@ -168,7 +168,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         {/* Força da senha */}
         <div className="flex gap-1" aria-hidden>
           {[1, 2, 3, 4].map((n) => (
-            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[var(--graphite-200)] dark:bg-[var(--graphite-700)]")} />
+            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[var(--graphite-100)] dark:bg-[var(--graphite-700)]")} />
           ))}
         </div>
         <p id={forcaId} className="text-body-sm text-muted-foreground" aria-live="polite">
@@ -176,8 +176,9 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         </p>
 
         {/* Dicas de preenchimento */}
-        {/* Caixa de dicas em cinza claro (--muted): é orientação, não destaque da marca. */}
-        <div id={dicasId} className="rounded-md bg-muted p-4">
+        {/* Caixa de dicas no cinza bem claro da faixa das janelas (--painel-lateral-faixa, grafite 50): é orientação,
+            não destaque da marca. As barras vazias da força usam o cinza seguinte da escala (grafite 100). */}
+        <div id={dicasId} className="rounded-md bg-[var(--painel-lateral-faixa)] p-4">
           <p className="mb-2 text-body-sm font-semibold text-foreground">{textos.dicaTitulo}</p>
           <ul className="flex flex-col gap-1">
             {regras.map((r, i) => (

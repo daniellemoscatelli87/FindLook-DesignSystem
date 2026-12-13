@@ -134,7 +134,7 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
         <div className="ds-painel-lateral__acoes px-6">
           <SheetFooter className="mt-0 p-0">
-            <Button className="w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
+            <Button onClick={onClose}>{t("Done", "Concluído")}</Button>
           </SheetFooter>
         </div>
       </SheetContent>
@@ -484,7 +484,7 @@ function OverlaysShowcaseBase() {
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Description", "Descrição")}</label>
-                <Textarea rows={3} placeholder={t("Describe your project...", "Descreva seu projeto...")} />
+                <Textarea placeholder={t("Describe your project...", "Descreva seu projeto...")} />
               </div>
             </div>
             <div className="flex justify-end gap-2 mt-6">

@@ -118,13 +118,13 @@ function Campo({
 
 /**
  * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa
- * (nos dois DS): caixa clara no tom do erro (--error-muted), cantos
+ * (nos dois DS): caixa clara no tom do erro (--mensagem-de-erro-fundo, o rosa do erro a 6%), cantos
  * de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio na cor do erro com "!" (nunca só a cor).
  * Fica logo abaixo do campo, aparece depois que a pessoa toca no botão (que continua ativo) e some quando ela corrige.
  */
 function MensagemDeErro({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 rounded-md bg-error-muted px-3 py-2 text-body-sm leading-5 font-semibold text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
+    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 rounded-md bg-mensagem-de-erro-fundo px-3 py-2 text-body-sm leading-5 font-semibold text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
       <span aria-hidden className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-error text-caption font-extrabold leading-none text-error-foreground">!</span>
       <span className="min-w-0">{children}</span>
     </p>
@@ -196,10 +196,11 @@ function ResumoDeErros({ erros, titulo, onIrPara, className }: { erros: ErroDoRe
       <AlertDescription>
         <ul className="grid gap-1">
           {erros.map((e) => (
-            <li key={e.id}>
-              {/* Botão dentro da linha de texto: sem a altura mínima de 44 px do toque (data-alvo-compacto), para as linhas
-                  do item ficarem com a altura do texto. */}
-              <button type="button" data-alvo-compacto onClick={() => ir(e.id)} className="inline rounded-sm text-left font-semibold text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <li key={e.id} className="leading-5">
+              {/* Link dentro da linha de texto: sem a altura mínima de 44 px dos botões (data-alvo-compacto) e com a
+                  altura de linha do texto (20 px, a do corpo pequeno), para a quebra não abrir um vão entre as linhas
+                  do mesmo item. */}
+              <button type="button" data-alvo-compacto onClick={() => ir(e.id)} className="inline rounded-sm p-0 text-left align-baseline font-semibold leading-[inherit] text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {e.rotulo}
               </button>
               <span>: {e.mensagem}</span>
@@ -266,15 +267,19 @@ type CampoDeTelefoneProps = CampoComMascaraProps & {
 function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", pais = "+55", whatsapp, ...props }: CampoDeTelefoneProps) {
   const autoId = React.useId();
   const id = props.id ?? autoId;
-  const campo = <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais ?? undefined} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} id={id} classeDoBloco={whatsapp ? undefined : props.classeDoBloco} inteiro={whatsapp ? false : props.inteiro} />;
+  // Com a caixinha ao lado (31 rem ou mais), o bloco do Campo vira "contents": rótulo, caixa do campo e mensagens entram
+  // direto na grade do telefone, na primeira coluna, e a caixinha fica na segunda coluna, na linha da caixa do campo.
+  const campo = <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais ?? undefined} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} id={id} classeDoBloco={whatsapp ? "@min-[31rem]/telefone:contents" : props.classeDoBloco} inteiro={whatsapp ? false : props.inteiro} />;
   if (!whatsapp) return campo;
   return (
     <div data-slot="campo-de-telefone" className={cn("@container/telefone min-w-0", props.inteiro && "col-span-full", props.classeDoBloco)}>
       {/* A partir de 31 rem (o ponto da GradeDeCampos), duas colunas iguais às da grade: o número com a largura de um
-          campo e a caixinha na coluna ao lado, alinhada ao campo (mt-7 = rótulo + 8 px). Antes disso, embaixo do campo. */}
-      <div className="grid gap-x-[var(--campos-espaco-colunas)] gap-y-2 @min-[31rem]/telefone:grid-cols-2">
+          campo e a caixinha na coluna ao lado, na segunda linha (a da caixa do campo), com a mesma altura dela e o
+          texto no meio: fica no centro da caixa do campo, mesmo quando o rótulo quebra em duas linhas. Antes disso,
+          embaixo do campo, depois da ajuda. */}
+      <div className="grid gap-x-[var(--campos-espaco-colunas)] gap-y-2 @min-[31rem]/telefone:grid-cols-2 @min-[31rem]/telefone:gap-y-0 @min-[31rem]/telefone:[&>[data-slot=campo]>*]:col-start-1">
         {campo}
-        <label htmlFor={`${id}-whatsapp`} className="flex min-h-10 w-fit cursor-pointer items-center gap-2 text-body-sm text-foreground toque:min-h-11 @min-[31rem]/telefone:mt-7">
+        <label htmlFor={`${id}-whatsapp`} className="flex min-h-10 w-fit cursor-pointer items-center gap-2 self-start text-body-sm text-foreground toque:min-h-11 @min-[31rem]/telefone:col-start-2 @min-[31rem]/telefone:row-start-2">
           <Checkbox id={`${id}-whatsapp`} checked={whatsapp.marcado} onCheckedChange={(v) => whatsapp.onMarcadoChange(v === true)} />
           {whatsapp.rotulo ?? "Este número é WhatsApp"}
         </label>

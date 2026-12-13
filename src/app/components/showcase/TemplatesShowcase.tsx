@@ -49,6 +49,7 @@ import { ListaDeVantagens } from "../ui/lista-de-vantagens";
 import { LinkDeTexto } from "../ui/links";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
+import { AcoesDoFormulario } from "../ui/acoes-do-formulario";
 import { Dica } from "../ui/tooltip";
 import { plans, pricingFeatures } from "./shared/planos";
 
@@ -251,14 +252,15 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 </div>
               </CardComCabecalho>
 
-              <div className="flex flex-wrap items-center justify-end gap-3">
-                <p role="status" className="text-label text-muted-foreground flex items-center gap-1">
-                  {salvo && <><CheckCircle aria-hidden className="h-3.5 w-3.5 text-success" /> Alterações salvas. A vitrine já mostra as novas informações.</>}
-                </p>
-                <button type="submit" className={`h-10 px-4 rounded-md bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors ${foco}`}>
-                  Salvar alterações
-                </button>
-              </div>
+              <AcoesDoFormulario
+                info={
+                  <p role="status" className="m-0 flex items-center gap-1">
+                    {salvo && <><CheckCircle aria-hidden className="size-4 shrink-0 text-success" /> Alterações salvas. A vitrine já mostra as novas informações.</>}
+                  </p>
+                }
+              >
+                <Button type="submit">Salvar alterações</Button>
+              </AcoesDoFormulario>
             </form>
           )}
 
@@ -527,17 +529,9 @@ function TeamTemplate() {
         {convidando && (
           <CardComCabecalho nivel={3} icone={<UserPlus />} titulo="Convidar pessoa" descricao="A pessoa recebe um e-mail para criar a senha e entrar no painel.">
           <form id={`${pre}-convite`} onSubmit={enviarConvite} className="ds-campos">
-            <div className="grid grid-cols-1 @xl:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
-              <div>
-                <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
-                <input ref={campoDoConvite} id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
-              </div>
-              <div className="flex gap-2">
-                <button type="button" onClick={() => setConvidando(false)} className={`h-9 px-3 rounded-sm border border-border bg-card text-label font-medium text-foreground hover:bg-accent ${foco}`}>Cancelar</button>
-                <button type="submit" className={`h-9 px-3 rounded-sm bg-primary text-primary-foreground text-label font-semibold hover:opacity-90 flex items-center gap-1 ${foco}`}>
-                  <Send aria-hidden className="h-3.5 w-3.5" /> Enviar convite
-                </button>
-              </div>
+            <div>
+              <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
+              <input ref={campoDoConvite} id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
             </div>
             <fieldset>
               <legend className="text-label font-medium text-foreground mb-1">O que essa pessoa pode fazer</legend>
@@ -553,6 +547,10 @@ function TeamTemplate() {
                 ))}
               </div>
             </fieldset>
+            <AcoesDoFormulario>
+              <Button type="button" variant="secondary" onClick={() => setConvidando(false)}>Cancelar</Button>
+              <Button type="submit"><Send aria-hidden /> Enviar convite</Button>
+            </AcoesDoFormulario>
           </form>
           </CardComCabecalho>
         )}
@@ -1128,13 +1126,9 @@ function ContactTemplate() {
                 </label>
               </div>
 
-              <button
-                type="submit"
-                className={`w-full h-10 rounded-md bg-primary text-primary-foreground text-body-sm font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 ${foco}`}
-              >
-                <Send aria-hidden className="h-4 w-4" />
-                Enviar mensagem
-              </button>
+              <AcoesDoFormulario>
+                <Button type="submit"><Send aria-hidden /> Enviar mensagem</Button>
+              </AcoesDoFormulario>
             </form>
           )}
             </CardComCabecalho>
@@ -1284,7 +1278,7 @@ export function TemplatesShowcase() {
           group: t("Floating buttons", "Botões flutuantes"),
           tokens: [
             { name: "VoltarAoTopo", description: t("Size / corner (phone · 640 px+)", "Tamanho / canto (celular · 640 px+)"), light: "48 px · 16 px · 24 px" },
-            { name: "VoltarAoTopo", description: t("Surface / border / icon / shadow", "Superfície / borda / ícone / sombra"), light: "--card · --border-strong · --primary-text · --shadow-lg" },
+            { name: "VoltarAoTopo · cores", description: t("Surface / border / icon / shadow", "Superfície / borda / ícone / sombra"), light: "--card · --border-strong · --primary-text · --shadow-lg" },
             { name: t("Above the bar", "Acima da barra"), description: t("Distance from the bottom when the page has the bar (automatic)", "Distância da base quando a página tem a barra (automática)"), light: "84 px + área segura além de 16 px" },
             { name: t("End of page (automatic)", "Fim da página (automático)"), description: t("Space reserved by the bar: with Back to top / only the bar", "Espaço reservado pela barra: com Voltar ao topo / só a barra"), light: "160 px / 96 px (+ área segura)" },
             { name: "z-index", description: t("Fixed bar and Back to top", "Barra fixa e Voltar ao topo"), light: "z-40" },
