@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Fixed", title: pt("Card de preço: o botão do plano nunca passa da borda"),
+    desc: pt("Quando o preço e o botão não cabem lado a lado, o botão desce e ocupa a largura do card."),
+    detalhes: pt("Pedido da dona do produto (17/12/2026), na etapa Plano do cadastro em etapas: no celular (390 px), o botão Selecionar Plano / Plano selecionado passava da borda do card e a página rolava para os lados, porque o rodapé do CardDePreco punha o preço e o botão lado a lado a partir de 19 rem de largura, sem conferir se os dois cabiam. Agora o rodapé quebra de linha sozinho: lado a lado quando cabem, com o botão do tamanho do texto; quando não cabem, o botão vai para a linha de baixo e ocupa a largura do card. Conferido em 360, 390, 768 e 1280 px, no cadastro em etapas e na página Planos e assinatura do painel, sem rolagem para os lados."),
+    page: "templates", anchor: "template-dashboard", icone: "preco",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Controle segmentado: largura da área no celular quando é campo de formulário"),
     desc: pt("Num formulário, o controle segmentado ocupa a largura toda no celular, com as opções divididas por igual."),
     detalhes: pt("Pedido da dona do produto (17/12/2026), a partir do Tipo de loja no cadastro em etapas: o controle segmentado usado como campo de formulário ocupa sempre a largura da área no celular. SegmentedControl: fullWidth aceita \"celular\" (largura total e opções divididas por igual abaixo de 640 px; do 640 px em diante, do tamanho das opções). Regra na documentação do Controle segmentado, com o primeiro exemplo usando fullWidth=\"celular\". No cadastro em etapas, Tipo de loja e Cobrança passam a usar fullWidth=\"celular\"."),
