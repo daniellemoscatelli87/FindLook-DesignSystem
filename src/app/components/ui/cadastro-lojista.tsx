@@ -26,8 +26,8 @@ import { useSobreposicaoCompacta } from "./sobreposicao";
  *   Com mais de 5 etapas, o Stepper dá lugar à Barra de progresso do DS (Progress), com o nome da etapa em cima e
  *   "Etapa X de N" embaixo dele no celular (à direita, na mesma linha, no computador); o trilho da barra fica cinza
  *   claro até começar a ser preenchido. Em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
- * - EtapaDoCadastro: título só para leitores de tela (o nome da etapa aparece no Stepper; o título recebe o foco a
- *   cada etapa), explicação, aviso de campos obrigatórios, erro geral,
+ * - EtapaDoCadastro: título da etapa visível acima da explicação (20 px no celular, 24 px do 640 px em diante; recebe
+ *   o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
  *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.
@@ -397,11 +397,12 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
           lateral && "@min-[56rem]/etapa:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)] @min-[56rem]/etapa:gap-8",
         )}
       >
-        {/* O nome da etapa aparece só no Stepper; aqui o título fica só para leitores de tela (recebe o foco a cada
-            troca de etapa). O primeiro item visível (explicação, aviso de obrigatórios ou formulário) não tem margem
-            em cima: a distância até o Stepper é a do respiro da etapa (24 px no celular, 32 px do 640 px em diante). */}
-        <div className="min-w-0 [&>*:nth-child(2)]:mt-0">
-          <h2 ref={tituloRef} tabIndex={-1} className="sr-only">
+        {/* O título da etapa fica visível no topo do conteúdo (recebe o foco a cada troca de etapa): 20 px no celular,
+            24 px do 640 px em diante, para não empurrar os campos para baixo no celular. A explicação, o aviso de
+            obrigatórios ou o formulário vêm 8 px abaixo dele. A distância até o Stepper é a do respiro da etapa
+            (24 px no celular, 32 px do 640 px em diante). */}
+        <div className="min-w-0 [&>*:nth-child(2)]:mt-2">
+          <h2 ref={tituloRef} tabIndex={-1} className="text-h4 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none @min-[40rem]/etapa:text-h3">
             {titulo}
           </h2>
           {explicacao && <p className="mt-0 max-w-2xl leading-relaxed text-muted-foreground">{semViuvas(explicacao)}</p>}

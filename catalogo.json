@@ -3373,7 +3373,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 444,
+          "linha": 445,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3391,7 +3391,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 525,
+          "linha": 526,
           "descricao": "",
           "props": [
             "icone",
@@ -3408,7 +3408,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 550,
+          "linha": 551,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3420,7 +3420,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 573,
+          "linha": 574,
           "descricao": "",
           "props": [
             "valor",
@@ -3437,7 +3437,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 602,
+          "linha": 603,
           "descricao": "Um dado de uma lista de leitura (dentro de um <dl>): rótulo pequeno em cinza em cima e o valor embaixo. Sem valor, mostra `vazio`.",
           "props": [
             "rotulo",
