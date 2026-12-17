@@ -2365,7 +2365,7 @@
           "ancora": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 570,
+          "linha": 571,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -3248,7 +3248,7 @@
         {
           "nome": "CampoDoCadastro",
           "tipo": "utilitário",
-          "linha": 58,
+          "linha": 59,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3256,7 +3256,7 @@
         {
           "nome": "textosPadraoApresentar",
           "tipo": "utilitário",
-          "linha": 61,
+          "linha": 62,
           "descricao": "1º passo: Vamos apresentar sua loja?",
           "props": [],
           "reexportaDe": null
@@ -3264,7 +3264,7 @@
         {
           "nome": "validarApresentar",
           "tipo": "utilitário",
-          "linha": 80,
+          "linha": 81,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -3272,7 +3272,7 @@
         {
           "nome": "FormularioApresentarLoja",
           "tipo": "componente",
-          "linha": 103,
+          "linha": 104,
           "descricao": "",
           "props": [
             "variante",
@@ -3289,7 +3289,7 @@
         {
           "nome": "GavetaApresentarLoja",
           "tipo": "componente",
-          "linha": 177,
+          "linha": 178,
           "descricao": "",
           "props": [
             "aberta",
@@ -3303,7 +3303,7 @@
         {
           "nome": "MolduraDoCadastro",
           "tipo": "componente",
-          "linha": 236,
+          "linha": 237,
           "descricao": "",
           "props": [
             "etapas",
@@ -3326,7 +3326,7 @@
         {
           "nome": "ProgressoDoCadastro",
           "tipo": "componente",
-          "linha": 306,
+          "linha": 308,
           "descricao": "Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, \"Etapa X de N\" (embaixo do nome no celular e à direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser …",
           "props": [
             "etapas",
@@ -3342,7 +3342,7 @@
         {
           "nome": "AvisoDeObrigatorios",
           "tipo": "componente",
-          "linha": 388,
+          "linha": 410,
           "descricao": "O aviso de campos obrigatórios sozinho, para usar fora da etapa (por exemplo, no cabeçalho de uma janela, dentro de SobreposicaoRecolhivel). Sem texto, mostra o padrão.",
           "props": [
             "children",
@@ -3353,7 +3353,7 @@
         {
           "nome": "EtapaDoCadastro",
           "tipo": "componente",
-          "linha": 392,
+          "linha": 414,
           "descricao": "",
           "props": [
             "titulo",
@@ -3373,7 +3373,7 @@
         {
           "nome": "BarraDaEtapa",
           "tipo": "componente",
-          "linha": 446,
+          "linha": 468,
           "descricao": "",
           "props": [
             "onVoltar",
@@ -3391,7 +3391,7 @@
         {
           "nome": "LateralDaEtapa",
           "tipo": "componente",
-          "linha": 527,
+          "linha": 549,
           "descricao": "",
           "props": [
             "icone",
@@ -3408,7 +3408,7 @@
         {
           "nome": "ListaDeRevisao",
           "tipo": "componente",
-          "linha": 552,
+          "linha": 574,
           "descricao": "Revisão",
           "props": [
             "children",
@@ -3420,7 +3420,7 @@
         {
           "nome": "BlocoDeRevisao",
           "tipo": "componente",
-          "linha": 575,
+          "linha": 597,
           "descricao": "",
           "props": [
             "valor",
@@ -3437,7 +3437,7 @@
         {
           "nome": "LinhaDeDado",
           "tipo": "componente",
-          "linha": 604,
+          "linha": 626,
           "descricao": "Um dado de uma lista de leitura (dentro de um <dl>): rótulo pequeno em cinza em cima e o valor embaixo. Sem valor, mostra `vazio`.",
           "props": [
             "rotulo",
@@ -10064,7 +10064,7 @@
           "ancora": "typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 232,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -13847,7 +13847,7 @@
           "ancora": "typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 232,
+          "linha": 233,
           "uso": "direto",
           "exports": [
             "Heading"
@@ -21381,7 +21381,7 @@
         {
           "nome": "useSobreposicaoCompacta",
           "tipo": "utilitário",
-          "linha": 90,
+          "linha": 91,
           "descricao": "Diz se o cabeçalho da sobreposição está encolhido (para peças próprias que queiram reagir a isso).",
           "props": [],
           "reexportaDe": null
@@ -21389,7 +21389,7 @@
         {
           "nome": "Sobreposicao",
           "tipo": "componente",
-          "linha": 103,
+          "linha": 104,
           "descricao": "Raiz: controla abrir e fechar (controlada com open/onOpenChange ou sozinha com defaultOpen).",
           "props": [
             "open",
@@ -21405,7 +21405,7 @@
         {
           "nome": "SobreposicaoGatilho",
           "tipo": "componente",
-          "linha": 161,
+          "linha": 162,
           "descricao": "",
           "props": [],
           "reexportaDe": null
@@ -21413,7 +21413,7 @@
         {
           "nome": "SobreposicaoFechar",
           "tipo": "componente",
-          "linha": 166,
+          "linha": 167,
           "descricao": "Botão ou link que fecha (respeita a confirmação e o bloqueio).",
           "props": [
             "onClick",
@@ -21424,7 +21424,7 @@
         {
           "nome": "SobreposicaoConteudo",
           "tipo": "componente",
-          "linha": 240,
+          "linha": 241,
           "descricao": "A caixa: fundo escurecido + a caixa do modelo, com as zonas (cabeçalho, corpo, ações, rodapé) em `children`.",
           "props": [
             "modelo",
@@ -21442,7 +21442,7 @@
         {
           "nome": "SobreposicaoCabecalho",
           "tipo": "componente",
-          "linha": 424,
+          "linha": 426,
           "descricao": "Cabeçalho fixo. Sem rolagem, fica limpo, no branco da janela; quando o conteúdo passa por baixo, ganha uma faixa cinza clara que se dissolve em branco sobre o corpo. Título 20 px no celular e 24 px a partir de 640 px;",
           "props": [
             "etiqueta",
@@ -21460,7 +21460,7 @@
         {
           "nome": "SobreposicaoRecolhivel",
           "tipo": "componente",
-          "linha": 534,
+          "linha": 543,
           "descricao": "Parte do conteúdo extra do cabeçalho que some quando ele encolhe (por exemplo, \"Etapa 2 de 9\" ou um aviso).",
           "props": [
             "children",
@@ -21471,7 +21471,7 @@
         {
           "nome": "SobreposicaoCorpo",
           "tipo": "componente",
-          "linha": 545,
+          "linha": 554,
           "descricao": "Corpo: a única área que rola. Informa a rolagem ao cabeçalho (encolhe depois de 24 px rolados e volta perto do topo, com folga entre os dois para não ficar piscando;",
           "props": [
             "className",
@@ -21482,7 +21482,7 @@
         {
           "nome": "SobreposicaoAcoes",
           "tipo": "componente",
-          "linha": 631,
+          "linha": 640,
           "descricao": "Ações fixas na base, a mesma regra do alinhamento das ações de formulários e janelas: juntas e alinhadas à direita, com a principal na ponta (escreva a secundária primeiro). No celular, uma ação ocupa a largura toda;",
           "props": [
             "className",
@@ -21494,7 +21494,7 @@
         {
           "nome": "SobreposicaoRodape",
           "tipo": "componente",
-          "linha": 655,
+          "linha": 664,
           "descricao": "Nota discreta embaixo das ações, centralizada; na faixa das ações quando ela aparece. Para a nota de segurança, use `ambienteSeguro` nas ações; o rodapé fica para outra nota curta que a janela precise.",
           "props": [
             "className"
@@ -23122,7 +23122,7 @@
           "ancora": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 614,
+          "linha": 615,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -28115,7 +28115,7 @@
       "ancora": "colors",
       "titulo": "Paleta de cores",
       "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-      "linha": 127,
+      "linha": 128,
       "elementosFeitosAMao": 8,
       "usaComponentes": []
     },
@@ -28125,7 +28125,7 @@
       "ancora": "typography",
       "titulo": "Tipografia",
       "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-      "linha": 232,
+      "linha": 233,
       "elementosFeitosAMao": 38,
       "usaComponentes": [
         "GradeDeCards",
@@ -31367,37 +31367,37 @@
           "id": "colors",
           "titulo": "Paleta de cores",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 127
+          "linha": 128
         },
         {
           "id": "typography",
           "titulo": "Tipografia",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 232
+          "linha": 233
         },
         {
           "id": "spacing",
           "titulo": null,
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 570
+          "linha": 571
         },
         {
           "id": "radius",
           "titulo": "Raio",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 575
+          "linha": 576
         },
         {
           "id": "shadows",
           "titulo": "Sombras",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 594
+          "linha": 595
         },
         {
           "id": "colors-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FoundationShowcase.tsx",
-          "linha": 614
+          "linha": 615
         }
       ]
     },

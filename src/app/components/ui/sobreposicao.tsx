@@ -40,9 +40,10 @@ import {
  *                          (pré-título) dentro de janelas: ela pesa e aumenta o cabeçalho. Ao rolar o corpo, o
  *                          cabeçalho encolhe: some a descrição (e o que estiver em SobreposicaoRecolhivel) e o título
  *                          fica menor; o conteúdo extra continua. Volta ao tamanho cheio quando a pessoa volta ao topo.
- *                          Cadastro em etapas: encolhe só no celular e no tablet (`compactarAoRolar="celular"`) e lá o
- *                          título também some (`esconderTituloAoRolar`), ficando o nome da etapa e a barra; no
- *                          computador, o cabeçalho fica inteiro.
+ *                          Cadastro em etapas (`esconderTituloAoRolar`): ao rolar, tudo fica numa linha só. No
+ *                          computador: o título, o nome da etapa, a barra, "Etapa X de N" e o X. No celular e no
+ *                          tablet: o título (14 px) com o nome da etapa embaixo, em letras maiúsculas (10 px), a barra,
+ *                          "X/N" e o X.
  *   SobreposicaoCorpo      a única área que rola.
  *   SobreposicaoAcoes      fixa na base (opcional): as ações juntas, alinhadas à direita, a principal na ponta; no
  *                          celular, uma ação ocupa a largura toda e duas ficam lado a lado, dividindo a largura (nunca
@@ -403,8 +404,9 @@ type SobreposicaoCabecalhoProps = {
    */
   compactarAoRolar?: boolean | "celular";
   /**
-   * Quando o cabeçalho encolhe, o título some em vez de ficar menor. Para quando o conteúdo extra já diz onde a pessoa
-   * está (no cadastro em etapas, o nome da etapa e a barra).
+   * Quando o cabeçalho encolhe, tudo fica numa linha só, ao lado do X: no computador, o título e o conteúdo extra
+   * (no cadastro em etapas, o nome da etapa, a barra e "Etapa X de N"); no celular e no tablet, o título (14 px) com o
+   * nome da etapa embaixo, em letras maiúsculas (10 px), a barra e "X/N". Para o cadastro em etapas.
    */
   esconderTituloAoRolar?: boolean;
   /**
@@ -427,7 +429,11 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
   const computador = useComputador();
   const compactavel = compactarAoRolar === true || (compactarAoRolar === "celular" && !computador);
   const compacto = compactavel && !!ctx?.rolado;
-  const semTitulo = compacto && esconderTituloAoRolar;
+  // Com esconderTituloAoRolar, ao encolher, tudo fica numa linha só: o título, o conteúdo extra e o X.
+  const semTitulo = false;
+  const linhaCompleta = compacto && esconderTituloAoRolar;
+  // No celular e no tablet, o nome da etapa vira um rótulo pequeno embaixo do título, para caber tudo na mesma faixa.
+  const empilhada = linhaCompleta && !computador;
   // Ao passar para o computador com o cabeçalho encolhido (girar o tablet, por exemplo), ele volta inteiro.
   React.useEffect(() => {
     if (!compactavel && ctx?.rolado) ctx.setRolado(false);
@@ -438,9 +444,12 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
       data-compacto={compacto ? "" : undefined}
       data-compactavel={compactavel ? "" : undefined}
       data-titulo-oculto={semTitulo ? "" : undefined}
+      data-linha-completa={linhaCompleta ? "" : undefined}
+      data-linha-empilhada={empilhada ? "" : undefined}
       className={cn(
         "ds-painel-lateral__topo ds-painel-lateral__topo--sobre group/sobreposicao relative z-10 shrink-0 px-4 pt-4 pr-14 sm:px-8 sm:pt-5 sm:pr-16",
         modelo === "inferior" && "pt-6 sm:pt-7",
+        empilhada ? "grid grid-cols-[minmax(0,auto)_minmax(3rem,1fr)_auto] items-center gap-x-3 pt-4 sm:pt-5" : linhaCompleta && "flex items-center gap-4 pt-6",
         className,
       )}
     >
@@ -454,14 +463,14 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
           {situacao && <div data-slot="sobreposicao-situacao" className="mb-2 flex flex-wrap items-center gap-2">{situacao}</div>}
         </Recolhivel>
       )}
-      <TituloRecolhivel ativo={esconderTituloAoRolar} compacto={compacto}>
+      <TituloRecolhivel ativo={esconderTituloAoRolar} compacto={semTitulo} className={cn(empilhada ? "col-start-1 row-start-1 min-w-0" : linhaCompleta && "shrink-0")}>
       <div data-slot="sobreposicao-titulo-e-ilustracao" className={cn(ilustracao && "flex items-center gap-4")}>
         <div className={cn(ilustracao && "min-w-0 flex-1")}>
           <DialogPrimitive.Title
             data-slot="sobreposicao-titulo"
             className={cn(
               "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-              compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
+              empilhada ? "truncate text-body-sm sm:text-body-sm" : linhaCompleta ? "text-subtitle" : compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
             )}
           >
             {semViuvasNos(titulo)}
@@ -498,7 +507,7 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
           data-slot="sobreposicao-cabecalho-extra"
           className={cn(
             "-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8",
-            semTitulo ? "mt-2" : compacto ? "mt-3" : "mt-4",
+            empilhada ? "contents" : linhaCompleta ? "mt-0 min-w-0 flex-1 border-l border-border pl-4" : semTitulo ? "mt-2 sm:mt-0.5" : compacto ? "mt-3" : "mt-4",
           )}
         >
           {children}
@@ -508,9 +517,9 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
   );
 }
 
-/** Com `esconderTituloAoRolar`, o título some junto quando o cabeçalho encolhe; sem ele, fica onde está. */
-function TituloRecolhivel({ ativo, compacto, children }: { ativo: boolean; compacto: boolean; children: React.ReactNode }) {
-  return ativo ? <Recolhivel compacto={compacto}>{children}</Recolhivel> : <>{children}</>;
+/** Com `esconderTituloAoRolar`, o título fica num bloco que se encaixa na linha única do cabeçalho encolhido. */
+function TituloRecolhivel({ ativo, compacto, className, children }: { ativo: boolean; compacto: boolean; className?: string; children: React.ReactNode }) {
+  return ativo ? <Recolhivel compacto={compacto} className={className}>{children}</Recolhivel> : <>{children}</>;
 }
 
 /** Some (encolhendo) quando o cabeçalho encolhe. Interno; para peças do conteúdo extra, use SobreposicaoRecolhivel. */

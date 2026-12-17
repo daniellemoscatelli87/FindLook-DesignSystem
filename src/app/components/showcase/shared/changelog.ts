@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Legenda pequena: texto de 10 px só para rótulos curtos em maiúsculas"),
+    desc: pt("Um tamanho de 10 px para rótulos curtos em letras maiúsculas, com mais espaço entre as letras; nunca em texto com minúsculas nem em frases."),
+    detalhes: pt("Decisão da dona do produto (17/12/2026): \"10px pode ser usado e incluído no DS, mas sob regras específicas, como nesse caso, porque estamos usando caixa alta\". Token novo --text-caption-sm (0,625rem) no theme.css, incluído nos tamanhos de texto do cn() (utils.ts) e na página Tipografia (Legenda pequena, semibold, espaçamento 0,08em). A regra da escala passa a dizer que 9 px vira 10 px. Primeiro uso: o nome da etapa no cabeçalho compacto do cadastro, no celular e no tablet."),
+    page: "colors", anchor: "typography", icone: "tipografia",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Janelas: cabeçalho do cadastro em etapas numa linha só ao rolar"),
+    desc: pt("Ao rolar, o título, a etapa, a barra e o X ficam numa linha só, no computador e no celular."),
+    detalhes: pt("Aprovações da dona do produto (17/12/2026), no lugar do comportamento da entrada anterior: o cabeçalho do cadastro em etapas (esconderTituloAoRolar) passa a encolher também no computador (o exemplo usa compactarAoRolar no lugar de \"celular\"). Computador: título, nome da etapa, barra, \"Etapa X de N\" e X numa linha só. Celular e tablet, no modelo de referência dela: o título (14 px, negrito) com o nome da etapa embaixo, em letras maiúsculas (Legenda pequena, 10 px, cinza), a barra, \"X/N\" e o X, numa faixa só. O título não some mais. O nome da etapa e a barra se movem com suavidade (motion), sem movimento para quem pede menos movimento. Mesma mudança do design system Dani Moscatelli."),
+    page: "sobreposicoes", anchor: "sobreposicoes-visao-geral", icone: "janela",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Janelas: cabeçalho do cadastro em etapas e título menor no computador"),
     desc: pt("No celular, o título da janela e \"Etapa X de N\" somem ao rolar; no computador nada some. Título das janelas com 24 px."),
     detalhes: pt("Decisões da dona do produto (17/12/2026), depois dos vídeos de comparação. SobreposicaoCabecalho: compactarAoRolar aceita \"celular\" (encolhe só abaixo de 1024 px; no computador o cabeçalho fica inteiro e nada nele some) e ganha esconderTituloAoRolar (quando encolhe, o título some em vez de ficar menor). O corpo só avisa a rolagem quando há um cabeçalho que encolhe, então ProgressoDoCadastro e SobreposicaoRecolhivel ficam inteiros no computador. ProgressoDoCadastro afasta o nome da etapa do X quando o título some. Título das janelas: 24 px (text-h3) a partir de 640 px no lugar de 32 px (text-h2); 20 px no celular, sem mudança. O exemplo do cadastro de parceiro usa compactarAoRolar=\"celular\" e esconderTituloAoRolar. Mantidos como estavam, por escolha dela: o check vermelho da ilustração do pedido e os ícones vermelhos sobre base cinza nas linhas de dados."),

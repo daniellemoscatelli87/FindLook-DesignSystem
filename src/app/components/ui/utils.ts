@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["display-xl", "display-lg", "display-md", "h1", "h2", "h3", "h4", "subtitle-lg", "subtitle", "body-lg", "body", "body-sm", "button", "label", "caption"],
+      text: ["display-xl", "display-lg", "display-md", "h1", "h2", "h3", "h4", "subtitle-lg", "subtitle", "body-lg", "body", "body-sm", "button", "label", "caption", "caption-sm"],
     },
   },
 });
