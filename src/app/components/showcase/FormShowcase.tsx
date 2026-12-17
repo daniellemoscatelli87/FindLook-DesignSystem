@@ -584,8 +584,8 @@ const [confirmacao, setConfirmacao] = useState("");
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-body-sm font-medium text-foreground">{"Condição da peça"}</label>
-                <SegmentedControl aria-label={"Condição da peça"} value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: "Nova" }, { value: "usada", label: "Usada" }, { value: "tanto-faz", label: "Tanto faz" }]} />
+                <label className="text-body-sm font-medium text-foreground">{"Condição da peça"} <span className="text-muted-foreground font-normal">· fullWidth="celular"</span></label>
+                <SegmentedControl aria-label={"Condição da peça"} fullWidth="celular" value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: "Nova" }, { value: "usada", label: "Usada" }, { value: "tanto-faz", label: "Tanto faz" }]} />
                 <p className="text-label text-muted-foreground">{t("Selected: ", "Opção escolhida: ")}<span className="font-medium text-foreground">{condicao}</span></p>
               </div>
               <div className="flex flex-col gap-2">
@@ -634,10 +634,11 @@ const [confirmacao, setConfirmacao] = useState("");
   ]}
 />`}</code></pre>
             <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
-              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.")}</li>
+              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.")}</li>
               <li>• {t("Keyboard: arrows move the selection, Tab enters and leaves the group. Minimum height 32 px (sm), 40 px (md) and 44 px (lg).", "Teclado: setas movem a seleção, Tab entra e sai do grupo. Altura mínima de 32 px (sm), 40 px (md) e 44 px (lg).")}</li>
               <li>• {t("The selection is never removed by tapping again: there is always one active option.", "A seleção nunca é removida ao tocar de novo: sempre há uma opção ativa.")}</li>
               <li>• {t("Always give the group a visible label or an aria-label.", "Dê sempre ao grupo um rótulo visível ou um aria-label.")}</li>
+              <li>• {t("Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área, com as opções dividindo o espaço por igual: fullWidth=\"celular\". Do 640 px em diante, fica do tamanho das opções.", "Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área, com as opções dividindo o espaço por igual: fullWidth=\"celular\". Do 640 px em diante, fica do tamanho das opções.")}</li>
             </ul>
           </ShowcaseCard>
         </SubSection>

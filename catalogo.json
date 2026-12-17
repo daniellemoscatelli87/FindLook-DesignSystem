@@ -807,7 +807,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "AlternadorCompacto"
@@ -4528,7 +4528,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CampoDeValor"
@@ -10891,7 +10891,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -12135,7 +12135,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeSemanal"
@@ -14644,7 +14644,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "direto",
           "exports": [
             "estadosDoCampo"
@@ -15023,7 +15023,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "LinhaComInterruptor"
@@ -15366,7 +15366,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "ListaDeEtapas"
@@ -17110,7 +17110,7 @@
           "ancora": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 646,
+          "linha": 647,
           "uso": "direto",
           "exports": [
             "BotaoDividido"
@@ -17122,7 +17122,7 @@
           "ancora": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665,
+          "linha": 666,
           "uso": "direto",
           "exports": [
             "SeletorDePeriodo"
@@ -17952,7 +17952,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CardComCabecalho"
@@ -19920,7 +19920,7 @@
         {
           "nome": "useEscolhaSegmentada",
           "tipo": "utilitário",
-          "linha": 57,
+          "linha": 60,
           "descricao": "Lógica de seleção em comum entre o SegmentedControl e o AlternadorCompacto: valor controlado ou não, sempre uma opção selecionada, e as setas selecionando a próxima opção habilitada (como em um grupo de rádio), com volta ao início e o foco …",
           "props": [],
           "reexportaDe": null
@@ -19928,7 +19928,7 @@
         {
           "nome": "SegmentedControl",
           "tipo": "componente",
-          "linha": 92,
+          "linha": 95,
           "descricao": "",
           "props": [
             "options",
@@ -20227,7 +20227,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SelecaoEmGrupos"
@@ -21851,7 +21851,7 @@
           "ancora": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681,
+          "linha": 682,
           "uso": "direto",
           "exports": [
             "Switch"
@@ -23492,7 +23492,7 @@
           "ancora": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 728,
+          "linha": 729,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -25709,7 +25709,7 @@
       "nome": "CombinacoesDoCadastro",
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/CadastroEmEtapasDemo.tsx",
-      "linha": 795,
+      "linha": 796,
       "descricao": "",
       "pagina": "produto",
       "paginaRotulo": "Padrões do produto",
@@ -31997,25 +31997,25 @@
           "id": "botao-dividido",
           "titulo": "Botão dividido",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 646
+          "linha": 647
         },
         {
           "id": "seletor-periodo",
           "titulo": "Seletor de período",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 665
+          "linha": 666
         },
         {
           "id": "alternador-compacto",
           "titulo": "Alternador compacto",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 681
+          "linha": 682
         },
         {
           "id": "buttons-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/FormShowcase.tsx",
-          "linha": 728
+          "linha": 729
         },
         {
           "id": "botao-quebra",

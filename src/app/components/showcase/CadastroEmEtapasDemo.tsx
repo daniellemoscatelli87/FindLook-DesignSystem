@@ -445,7 +445,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                       </GradeDeCampos>
                       <div className="mt-6 min-w-0 space-y-2">
                         <p id={`${base}-tipo`} className="text-body-sm leading-5 font-semibold text-foreground">Tipo de loja *</p>
-                        <SegmentedControl<Tipo> aria-labelledby={`${base}-tipo`} options={TIPOS} value={d.tipo} onValueChange={(v) => mudar("tipo", v)} />
+                        <SegmentedControl<Tipo> aria-labelledby={`${base}-tipo`} fullWidth="celular" options={TIPOS} value={d.tipo} onValueChange={(v) => mudar("tipo", v)} />
                       </div>
                     </Grupo>
                     <DivisorSuave />
@@ -530,6 +530,7 @@ export function CadastroEmEtapasDemo({ dentroDeJanela = false, onPendenteChange,
                       <SegmentedControl<Periodo>
                         aria-labelledby={`${base}-periodo`}
                         size="sm"
+                        fullWidth="celular"
                         options={[{ value: "mensal", label: "Mensal" }, { value: "anual", label: "Anual" }]}
                         value={d.periodo}
                         onValueChange={(v) => mudar("periodo", v)}

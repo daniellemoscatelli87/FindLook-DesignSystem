@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Controle segmentado: largura da área no celular quando é campo de formulário"),
+    desc: pt("Num formulário, o controle segmentado ocupa a largura toda no celular, com as opções divididas por igual."),
+    detalhes: pt("Pedido da dona do produto (17/12/2026), a partir do Tipo de loja no cadastro em etapas: o controle segmentado usado como campo de formulário ocupa sempre a largura da área no celular. SegmentedControl: fullWidth aceita \"celular\" (largura total e opções divididas por igual abaixo de 640 px; do 640 px em diante, do tamanho das opções). Regra na documentação do Controle segmentado, com o primeiro exemplo usando fullWidth=\"celular\". No cadastro em etapas, Tipo de loja e Cobrança passam a usar fullWidth=\"celular\"."),
+    page: "buttons", anchor: "segmented", icone: "botao",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cadastro em etapas: título de bloco menor que o da etapa no celular"),
     desc: pt("Título de bloco dentro da etapa: 18 px no celular e 20 px no computador."),
     detalhes: pt("Decisão da dona do produto (17/12/2026): no celular, o título de bloco dentro da etapa (como \"Identificação\") tinha o mesmo tamanho do título da etapa (20 px). Agora fica com 18 px (text-subtitle) no celular e 20 px (text-h4) do 640 px em diante, sempre menor que o título da etapa (20/24 px). Regra registrada no comentário da EtapaDoCadastro."),
