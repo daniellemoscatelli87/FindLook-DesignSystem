@@ -27,7 +27,7 @@ import { useSobreposicaoCompacta } from "./sobreposicao";
  *   "Etapa X de N" embaixo dele no celular (à direita, na mesma linha, no computador); o trilho da barra fica cinza
  *   claro até começar a ser preenchido. Em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
  * - EtapaDoCadastro: título da etapa visível acima da explicação (20 px no celular, 24 px do 640 px em diante; recebe
- *   o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
+ *   o foco a cada etapa; títulos de bloco dentro da etapa ficam menores: 18 px no celular, 20 px do 640 px em diante), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
  *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - GradeDeCampos: um campo por linha; dois por linha só quando cada campo fica com 240 px ou mais.

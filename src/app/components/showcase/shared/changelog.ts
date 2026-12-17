@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Cadastro em etapas: título de bloco menor que o da etapa no celular"),
+    desc: pt("Título de bloco dentro da etapa: 18 px no celular e 20 px no computador."),
+    detalhes: pt("Decisão da dona do produto (17/12/2026): no celular, o título de bloco dentro da etapa (como \"Identificação\") tinha o mesmo tamanho do título da etapa (20 px). Agora fica com 18 px (text-subtitle) no celular e 20 px (text-h4) do 640 px em diante, sempre menor que o título da etapa (20/24 px). Regra registrada no comentário da EtapaDoCadastro."),
+    page: "stepper", anchor: "stepper", icone: "barra",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Cadastro em etapas: título da etapa visível, menor no celular"),
     desc: pt("Cada etapa volta a ter o título acima da explicação: 20 px no celular e 24 px no computador."),
     detalhes: pt("Decisão da dona do produto (17/12/2026), depois de comparar a etapa sem título e com título: o cadastro em etapas volta a mostrar o título de cada etapa. EtapaDoCadastro: o h2 deixa de ser só para leitores de tela e fica visível no topo do conteúdo, em negrito, 20 px (text-h4) no celular e 24 px (text-h3) do 640 px em diante, para não empurrar os campos para baixo no celular; a explicação, o aviso de obrigatórios ou o formulário vêm 8 px abaixo do título. O título continua recebendo o foco a cada troca de etapa. Os textos dos títulos dos exemplos não mudaram."),

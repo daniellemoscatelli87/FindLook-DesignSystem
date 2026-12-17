@@ -174,12 +174,13 @@ const cidadesDeExemplo = (uf: string, sinal: AbortSignal) =>
 /* ── Peças de composição (só padrões que já existem no design system) ── */
 
 /** Bloco de assunto dentro de uma etapa longa: título (Heading, tamanho card) e descrição; os blocos são separados
-    pelo DivisorSuave do painel. */
+    pelo DivisorSuave do painel. O título do bloco fica sempre menor que o título da etapa: 18 px no celular e 20 px
+    do 640 px em diante. */
 function Grupo({ titulo, descricao, children }: { titulo: string; descricao?: string; children: React.ReactNode }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className="min-w-0">
-      <Heading id={id} level={3} size="card">{titulo}</Heading>
+      <Heading id={id} level={3} size="card" className="text-subtitle @min-[40rem]/etapa:text-h4">{titulo}</Heading>
       {descricao && <p className="mt-1 text-body-sm leading-5 text-muted-foreground">{descricao}</p>}
       <div className="mt-4">{children}</div>
     </section>
