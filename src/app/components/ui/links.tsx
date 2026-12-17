@@ -1,6 +1,10 @@
 import * as React from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { cn } from "./utils";
+import { ligarEntradaDoFoco } from "./entrada-do-foco";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Foco só no teclado" do theme.css).
+ligarEntradaDoFoco();
 
 /**
  * Links de texto do site e do painel (um sinal = um sentido: o mesmo desenho para o mesmo tipo de link).

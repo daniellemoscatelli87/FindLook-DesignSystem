@@ -697,14 +697,15 @@
   }
 }
 
-/* ── Foco só no teclado (botões) ──
-   Quem toca ou clica não vê contorno em nenhum botão (principal, secundário, link, só de ícone, o X das janelas),
-   nem quando uma janela abre e o foco vai sozinho para um botão dela. O contorno grafite único (--ring) aparece só
-   para quem navega pelo teclado. A tag <html> guarda o último jeito de usar a tela em data-entrada (ui/entrada-do-foco.ts,
-   ligado pelo Button): com "ponteiro", esta regra apaga o contorno e o anel dos botões em foco. Fica fora das camadas
-   (e com !important) para valer sobre as classes de foco de cada botão. Campos de texto, caixas de marcar, opções,
-   interruptores, abas e listas de seleção não entram: a borda de selecionado deles mostra onde a pessoa está. */
-html[data-entrada="ponteiro"] :is(button:not([role]), [role="button"], a[data-slot="button"]):focus-visible {
+/* ── Foco só no teclado (todos os elementos) ──
+   Quem toca ou clica não vê contorno em nenhum elemento (botões de todos os tipos, o X das janelas, links, cards e
+   linhas clicáveis, abas, interruptores, caixas de marcar, opções e itens de menu), nem quando uma janela abre e o foco
+   vai sozinho para um deles. O contorno grafite único (--ring) aparece só para quem navega pelo teclado. A tag <html>
+   guarda o último jeito de usar a tela em data-entrada (ui/entrada-do-foco.ts, ligado pelo Button, pelos links e pela
+   linha de lista): com "ponteiro", esta regra apaga o contorno e o anel do elemento em foco. Fica fora das camadas (e
+   com !important) para valer sobre as classes de foco de cada componente. Campos de digitar e de escolher não entram:
+   a borda de selecionado deles mostra onde a pessoa está escrevendo. */
+html[data-entrada="ponteiro"] :is(a[href], button, summary, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [data-slot="button"], [tabindex]):not(input, textarea, select, [contenteditable="true"], [role="textbox"], [role="combobox"], [role="searchbox"], [role="spinbutton"]):focus-visible {
   outline: none !important;
   --tw-ring-shadow: 0 0 #0000 !important;
   --tw-ring-offset-shadow: 0 0 #0000 !important;

@@ -25,7 +25,19 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dec 2026", kind: "Fixed", title: pt("Card de preço: o botão do plano nunca passa da borda"),
+    date: "Dec 2026", kind: "Updated", title: pt("Janelas: cabeçalho do cadastro em etapas e título menor no computador"),
+    desc: pt("No celular, o título da janela e \"Etapa X de N\" somem ao rolar; no computador nada some. Título das janelas com 24 px."),
+    detalhes: pt("Decisões da dona do produto (17/12/2026), depois dos vídeos de comparação. SobreposicaoCabecalho: compactarAoRolar aceita \"celular\" (encolhe só abaixo de 1024 px; no computador o cabeçalho fica inteiro e nada nele some) e ganha esconderTituloAoRolar (quando encolhe, o título some em vez de ficar menor). O corpo só avisa a rolagem quando há um cabeçalho que encolhe, então ProgressoDoCadastro e SobreposicaoRecolhivel ficam inteiros no computador. ProgressoDoCadastro afasta o nome da etapa do X quando o título some. Título das janelas: 24 px (text-h3) a partir de 640 px no lugar de 32 px (text-h2); 20 px no celular, sem mudança. O exemplo do cadastro de parceiro usa compactarAoRolar=\"celular\" e esconderTituloAoRolar. Mantidos como estavam, por escolha dela: o check vermelho da ilustração do pedido e os ícones vermelhos sobre base cinza nas linhas de dados."),
+    page: "sobreposicoes", anchor: "sobreposicoes-visao-geral", icone: "janela",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Contorno de foco só pelo teclado, em todos os elementos"),
+    desc: pt("Tocar ou clicar nunca mostra o contorno em nenhum elemento; janela aberta pelo toque não começa com um campo selecionado."),
+    detalhes: pt("Decisão da dona do produto (17/12/2026): o contorno grafite só para quem usa o teclado vale para todos os elementos, e não só para os botões. A regra \"Foco só no teclado\" do theme.css passa a cobrir links, cards e linhas clicáveis, summary, abas, interruptores, caixas de marcar, opções, itens de menu e qualquer elemento com tabindex, além dos botões; os campos de digitar e de escolher ficam de fora (a borda de selecionado continua). Os links e a LinhaDeLista ligam sozinhos o acompanhamento da entrada (ligarEntradaDoFoco), como o Button. SobreposicaoConteudo: aberta pelo toque ou clique, quando o primeiro elemento é um campo, o foco fica na caixa da janela e o campo só fica selecionado quando a pessoa toca nele; pelo teclado, o foco vai para o primeiro elemento, como antes. Documentação em Acessibilidade › Foco e na lista de acessibilidade das janelas."),
+    page: "accessibility", anchor: "a11y-focus", icone: "campo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de preço: o botão do plano nunca passa da borda"),
     desc: pt("Quando o preço e o botão não cabem lado a lado, o botão desce e ocupa a largura do card."),
     detalhes: pt("Pedido da dona do produto (17/12/2026), na etapa Plano do cadastro em etapas: no celular (390 px), o botão Selecionar Plano / Plano selecionado passava da borda do card e a página rolava para os lados, porque o rodapé do CardDePreco punha o preço e o botão lado a lado a partir de 19 rem de largura, sem conferir se os dois cabiam. Agora, no card estreito (menos de 19 rem), o botão continua sempre embaixo do preço, na largura do card, igual em todos os planos; no card mais largo, o rodapé quebra de linha sozinho: lado a lado quando cabem, com o botão do tamanho do texto; quando não cabem, o botão vai para a linha de baixo e ocupa a largura do card. Conferido em 360, 390, 768 e 1280 px, no cadastro em etapas e na página Planos e assinatura do painel, sem rolagem para os lados."),
     page: "templates", anchor: "template-dashboard", icone: "preco",

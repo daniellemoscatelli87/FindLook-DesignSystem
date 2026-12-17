@@ -1,16 +1,16 @@
 /**
  * Contorno de foco só para quem usa o teclado.
  *
- * Quem toca ou clica num botão não vê contorno nenhum nele, nem quando uma janela abre e o foco vai sozinho para um
- * botão dela. O contorno grafite (--ring) aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc).
+ * Quem toca ou clica num elemento (botão, link, card, linha de lista, aba, interruptor, caixa de marcar) não vê contorno
+ * nenhum nele, nem quando uma janela abre e o foco vai sozinho para um deles. O contorno grafite (--ring) aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc).
  *
  * Como funciona: a página guarda o último jeito de usar a tela no atributo data-entrada da tag <html>
  * ("ponteiro" depois de um toque ou clique; "teclado" depois de uma tecla de navegação ou de digitar). Com
- * "ponteiro", o theme.css apaga o contorno de foco dos botões (regra "Foco só no teclado"), inclusive no foco que um
+ * "ponteiro", o theme.css apaga o contorno de foco de todos os elementos (regra "Foco só no teclado"), inclusive no foco que um
  * script põe ao abrir uma janela, que alguns navegadores de celular mostram mesmo depois de um toque. Os campos de
- * texto continuam com a borda grafite de selecionado: ali o foco mostra onde a pessoa está escrevendo.
+ * digitar e de escolher continuam com a borda grafite de selecionado: ali o foco mostra onde a pessoa está escrevendo.
  *
- * O Button liga isto sozinho (uma vez por página). Quem põe o foco num elemento por script usa focarConformeAEntrada,
+ * O Button, os links e a LinhaDeLista ligam isto sozinhos (uma vez por página). Quem põe o foco num elemento por script usa focarConformeAEntrada,
  * que também pede ao navegador para não desenhar o contorno quando a pessoa tocou ou clicou.
  */
 

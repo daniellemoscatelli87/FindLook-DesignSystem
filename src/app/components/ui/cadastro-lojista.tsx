@@ -299,8 +299,9 @@ type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" 
  * Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, "Etapa X de N" (embaixo do nome no celular e à
  * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
  * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
- * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho): quando o cabeçalho encolhe,
- * "Etapa X de N" some e ficam o título da janela (menor), o nome da etapa e a barra.
+ * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com compactarAoRolar="celular" e
+ * esconderTituloAoRolar): no celular e no tablet, quando a pessoa rola, somem o título da janela e "Etapa X de N" e
+ * ficam o nome da etapa e a barra; no computador, nada some.
  */
 function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro da loja", className }: ProgressoDoCadastroProps) {
   const compacto = useSobreposicaoCompacta();
@@ -312,7 +313,7 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
   return (
     <div data-slot="progresso-do-cadastro" data-compacto={compacto ? "" : undefined} className={cn("@container/progresso min-w-0", className)}>
       {corrente && (
-        <div className="flex flex-col @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
+        <div className="flex flex-col transition-[padding] duration-[var(--duration-normal)] motion-reduce:transition-none group-data-[titulo-oculto]/sobreposicao:pr-10 sm:group-data-[titulo-oculto]/sobreposicao:pr-8 @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
           <p key={atual} className="min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
             {semViuvas(corrente.titulo)}
           </p>

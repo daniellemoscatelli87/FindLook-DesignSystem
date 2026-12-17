@@ -1,6 +1,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { ligarEntradaDoFoco } from "./entrada-do-foco";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Foco só no teclado" do theme.css).
+ligarEntradaDoFoco();
 
 /*
  * Linha de lista: início (caixa de seleção, avatar, ícone), conteúdo (título e descrição) e fim (tags, status, ações).

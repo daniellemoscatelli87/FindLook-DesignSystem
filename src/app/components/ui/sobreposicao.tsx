@@ -6,7 +6,7 @@ import { Lock, XIcon } from "lucide-react";
 
 import { cn, semViuvasNos } from "./utils";
 import { EtiquetaComMarcador } from "./etiqueta";
-import { focarConformeAEntrada } from "./entrada-do-foco";
+import { entradaDoFoco, focarConformeAEntrada } from "./entrada-do-foco";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,6 +40,9 @@ import {
  *                          (pré-título) dentro de janelas: ela pesa e aumenta o cabeçalho. Ao rolar o corpo, o
  *                          cabeçalho encolhe: some a descrição (e o que estiver em SobreposicaoRecolhivel) e o título
  *                          fica menor; o conteúdo extra continua. Volta ao tamanho cheio quando a pessoa volta ao topo.
+ *                          Cadastro em etapas: encolhe só no celular e no tablet (`compactarAoRolar="celular"`) e lá o
+ *                          título também some (`esconderTituloAoRolar`), ficando o nome da etapa e a barra; no
+ *                          computador, o cabeçalho fica inteiro.
  *   SobreposicaoCorpo      a única área que rola.
  *   SobreposicaoAcoes      fixa na base (opcional): as ações juntas, alinhadas à direita, a principal na ponta; no
  *                          celular, uma ação ocupa a largura toda e duas ficam lado a lado, dividindo a largura (nunca
@@ -54,6 +57,9 @@ import {
  *
  * Altura: as janelas acompanham o conteúdo até 90% da tela. Cadastro em etapas (Stepper ou barra de progresso) usa
  * `alturaFixa`, para a janela não mudar de tamanho de uma etapa para outra.
+ *
+ * Foco ao abrir: pelo teclado, vai para o primeiro elemento da caixa. Pelo toque ou clique, se o primeiro elemento é um
+ * campo, o foco fica na própria caixa: o campo só aparece selecionado quando a pessoa tocar nele.
  *
  * Comportamento (Radix Dialog): fundo escurecido com desfoque, foco preso dentro da caixa, rolagem da página travada,
  * fecha por Esc, clique fora ou no X e devolve o foco a quem abriu. Com `confirmarAoFechar` (dados preenchidos,
@@ -240,6 +246,7 @@ function SobreposicaoConteudo({
   rotuloFechar = "Fechar",
   className,
   children,
+  onOpenAutoFocus,
   ...props
 }: SobreposicaoConteudoProps) {
   const ctx = React.useContext(Contexto);
@@ -260,6 +267,18 @@ function SobreposicaoConteudo({
         data-slot="sobreposicao-conteudo"
         data-modelo={efetivo}
         data-rolagem=""
+        tabIndex={-1}
+        onOpenAutoFocus={(e) => {
+          onOpenAutoFocus?.(e);
+          if (e.defaultPrevented || entradaDoFoco() !== "ponteiro") return;
+          // Aberta pelo toque ou clique: se o primeiro elemento é um campo, o foco fica na caixa (o campo não aparece
+          // selecionado antes de a pessoa tocar nele).
+          const primeiro = primeiroFocavel(caixaRef.current);
+          if (primeiro && ehCampo(primeiro)) {
+            e.preventDefault();
+            caixaRef.current?.focus({ preventScroll: true });
+          }
+        }}
         className={cn(
           "fixed z-50 flex max-w-full flex-col overflow-hidden bg-card text-card-foreground shadow-[var(--shadow-xl)] outline-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out ease-[var(--ease-out)] motion-reduce:animate-none",
@@ -292,6 +311,28 @@ function SobreposicaoConteudo({
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );
+}
+
+const FOCAVEIS =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+/** Primeiro elemento que recebe o foco pelo Tab dentro da caixa (visível e habilitado). */
+function primeiroFocavel(caixa: HTMLElement | null): HTMLElement | null {
+  if (!caixa) return null;
+  for (const el of caixa.querySelectorAll<HTMLElement>(FOCAVEIS)) {
+    if (el.tabIndex < 0 || el.closest("[inert], [aria-hidden='true']")) continue;
+    if (el.getClientRects().length === 0) continue;
+    return el;
+  }
+  return null;
+}
+
+/** Campo de digitar ou escolher: mostra a borda de selecionado quando recebe o foco. */
+function ehCampo(el: HTMLElement) {
+  if (el.isContentEditable || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return true;
+  if (el instanceof HTMLInputElement) return !["button", "submit", "reset", "checkbox", "radio", "range", "color", "file", "image"].includes(el.type);
+  const papel = el.getAttribute("role");
+  return papel === "combobox" || papel === "textbox" || papel === "searchbox" || papel === "spinbutton";
 }
 
 /**
@@ -355,8 +396,17 @@ type SobreposicaoCabecalhoProps = {
    * Opcional e decorativa; some quando o cabeçalho encolhe. Use junto com `situacao`, que deixa o canto do X livre.
    */
   ilustracao?: React.ReactNode;
-  /** Encolhe ao rolar o corpo (padrão): some a descrição e o título fica menor. `false` mantém o cabeçalho cheio. */
-  compactarAoRolar?: boolean;
+  /**
+   * Encolhe ao rolar o corpo (padrão): some a descrição e o título fica menor. `false` mantém o cabeçalho cheio.
+   * `"celular"` encolhe só abaixo de 1024 px (celular e tablet); no computador o cabeçalho fica inteiro (cadastro em
+   * etapas).
+   */
+  compactarAoRolar?: boolean | "celular";
+  /**
+   * Quando o cabeçalho encolhe, o título some em vez de ficar menor. Para quando o conteúdo extra já diz onde a pessoa
+   * está (no cadastro em etapas, o nome da etapa e a barra).
+   */
+  esconderTituloAoRolar?: boolean;
   /**
    * Conteúdo extra embaixo do título, que continua visível quando o cabeçalho encolhe (o progresso de um cadastro, uma
    * barra de ferramentas). Ocupa a largura toda, até a mesma margem do corpo.
@@ -368,18 +418,26 @@ type SobreposicaoCabecalhoProps = {
 
 /**
  * Cabeçalho fixo. Sem rolagem, fica limpo, no branco da janela; quando o conteúdo passa por baixo, ganha uma faixa cinza
- * clara que se dissolve em branco sobre o corpo. Título 20 px no celular e 32 px a partir de 640 px; encolhido, 18 px e
+ * clara que se dissolve em branco sobre o corpo. Título 20 px no celular e 24 px a partir de 640 px; encolhido, 18 px e
  * 20 px, sem a descrição.
  */
-function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustracao, compactarAoRolar = true, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
+function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustracao, compactarAoRolar = true, esconderTituloAoRolar = false, children, className, "data-slot": slot }: SobreposicaoCabecalhoProps) {
   const ctx = React.useContext(Contexto);
   const modelo = React.useContext(ContextoDoModelo);
-  const compacto = compactarAoRolar && !!ctx?.rolado;
+  const computador = useComputador();
+  const compactavel = compactarAoRolar === true || (compactarAoRolar === "celular" && !computador);
+  const compacto = compactavel && !!ctx?.rolado;
+  const semTitulo = compacto && esconderTituloAoRolar;
+  // Ao passar para o computador com o cabeçalho encolhido (girar o tablet, por exemplo), ele volta inteiro.
+  React.useEffect(() => {
+    if (!compactavel && ctx?.rolado) ctx.setRolado(false);
+  }, [compactavel, ctx]);
   return (
     <div
       data-slot={slot ?? "sobreposicao-cabecalho"}
       data-compacto={compacto ? "" : undefined}
-      data-compactavel={compactarAoRolar ? "" : undefined}
+      data-compactavel={compactavel ? "" : undefined}
+      data-titulo-oculto={semTitulo ? "" : undefined}
       className={cn(
         "ds-painel-lateral__topo ds-painel-lateral__topo--sobre group/sobreposicao relative z-10 shrink-0 px-4 pt-4 pr-14 sm:px-8 sm:pt-5 sm:pr-16",
         modelo === "inferior" && "pt-6 sm:pt-7",
@@ -396,13 +454,14 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
           {situacao && <div data-slot="sobreposicao-situacao" className="mb-2 flex flex-wrap items-center gap-2">{situacao}</div>}
         </Recolhivel>
       )}
+      <TituloRecolhivel ativo={esconderTituloAoRolar} compacto={compacto}>
       <div data-slot="sobreposicao-titulo-e-ilustracao" className={cn(ilustracao && "flex items-center gap-4")}>
         <div className={cn(ilustracao && "min-w-0 flex-1")}>
           <DialogPrimitive.Title
             data-slot="sobreposicao-titulo"
             className={cn(
               "font-extrabold leading-tight tracking-[-0.025em] text-foreground transition-[font-size] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
-              compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h2",
+              compacto ? "text-subtitle sm:text-h4" : "text-h4 sm:text-h3",
             )}
           >
             {semViuvasNos(titulo)}
@@ -433,16 +492,25 @@ function SobreposicaoCabecalho({ etiqueta, titulo, descricao, situacao, ilustrac
           </div>
         )}
       </div>
+      </TituloRecolhivel>
       {children && (
         <div
           data-slot="sobreposicao-cabecalho-extra"
-          className={cn("-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8", compacto ? "mt-3" : "mt-4")}
+          className={cn(
+            "-mr-10 transition-[margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none sm:-mr-8",
+            semTitulo ? "mt-2" : compacto ? "mt-3" : "mt-4",
+          )}
         >
           {children}
         </div>
       )}
     </div>
   );
+}
+
+/** Com `esconderTituloAoRolar`, o título some junto quando o cabeçalho encolhe; sem ele, fica onde está. */
+function TituloRecolhivel({ ativo, compacto, children }: { ativo: boolean; compacto: boolean; children: React.ReactNode }) {
+  return ativo ? <Recolhivel compacto={compacto}>{children}</Recolhivel> : <>{children}</>;
 }
 
 /** Some (encolhendo) quando o cabeçalho encolhe. Interno; para peças do conteúdo extra, use SobreposicaoRecolhivel. */
@@ -525,18 +593,18 @@ const SobreposicaoCorpo = React.forwardRef<HTMLDivElement, React.ComponentProps<
         if (!ctx) return;
         const el = e.currentTarget;
         const y = el.scrollTop;
-        if (!ctx.rolado && y > 24) {
+        // Sem cabeçalho que encolhe (compactarAoRolar false, ou "celular" no computador), nada some ao rolar.
+        const cabecalho = el.parentElement?.querySelector<HTMLElement>("[data-compactavel]");
+        if (!ctx.rolado && y > 24 && cabecalho) {
           // Só encolhe se, depois de encolher, ainda sobrar conteúdo para rolar; senão o corpo cresceria, a rolagem
           // voltaria ao topo e o cabeçalho abriria de novo (piscando). O ganho: o que some e o título que diminui.
-          const cabecalho = el.parentElement?.querySelector<HTMLElement>("[data-compactavel]");
-          if (!cabecalho) return;
           const titulo = cabecalho.querySelector<HTMLElement>("[data-slot=sobreposicao-titulo]");
           const ganho =
-            [...cabecalho.querySelectorAll<HTMLElement>("[data-recolhivel]")].reduce((t, r) => t + r.offsetHeight, 0) +
+            [...cabecalho.querySelectorAll<HTMLElement>("[data-recolhivel]")].filter((r) => !r.parentElement?.closest("[data-recolhivel]")).reduce((t, r) => t + r.offsetHeight, 0) +
             (titulo ? titulo.offsetHeight * 0.4 : 0) +
             24;
           if (el.scrollHeight - el.clientHeight - ganho > 24) ctx.setRolado(true);
-        } else if (ctx.rolado && y < 4) ctx.setRolado(false);
+        } else if (ctx.rolado && (y < 4 || !cabecalho)) ctx.setRolado(false);
       }}
       {...props}
     />
