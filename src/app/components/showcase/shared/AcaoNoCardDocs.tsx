@@ -151,8 +151,8 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("The action in the card", "A ação no card")}
         description={t(
-          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones and in small cards, the buttons take the whole width and two buttons always share the line, never one below the other; on tablets and computers, side by side on the right. Button labels have at most two words.",
-          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular e em cards pequenos, os botões ocupam a largura toda e dois botões dividem sempre a linha, nunca um embaixo do outro; no tablet e no computador, lado a lado, à direita. O texto do botão tem no máximo duas palavras.",
+          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones and in small cards, the buttons take the whole width and two buttons always share the line, never one below the other; on tablets and computers, side by side on the right. Button labels have at most two words, except when dropping prepositions and articles would change the meaning of the action (for example, \"Marcar como vendida\").",
+          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular e em cards pequenos, os botões ocupam a largura toda e dois botões dividem sempre a linha, nunca um embaixo do outro; no tablet e no computador, lado a lado, à direita. O texto do botão tem no máximo duas palavras, a não ser quando tirar preposições e artigos comprometeria o sentido da ação (por exemplo, \"Marcar como vendida\").",
         )}
       />
       <div className="space-y-8">

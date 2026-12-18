@@ -1159,7 +1159,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
                   <span className="text-label text-muted-foreground">/{t("month", "mês")}</span>
                 </div>
               </CardContent>
-              <CardFooter><Button className="w-full">{t("Register my store", "Cadastrar minha loja")}</Button></CardFooter>
+              <CardFooter><Button className="w-full">{t("Cadastrar loja", "Cadastrar loja")}</Button></CardFooter>
             </Card>
             <div className="space-y-4">
               <Callout title={t("Opt-in, not a Card default", "Opcional, não padrão do Card")}>

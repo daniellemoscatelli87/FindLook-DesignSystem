@@ -669,7 +669,7 @@ const faqItems = [
   {
     value: "migration",
     label: { en: "How do I register my store?", pt: "Como cadastro minha loja?" },
-    content: { en: "Use the Register my store button. Registration has 5 steps.", pt: "Pelo botão Cadastrar minha loja. O cadastro tem 5 etapas." },
+    content: { en: "Use the Cadastrar loja button. Registration has 5 steps.", pt: "Pelo botão Cadastrar loja. O cadastro tem 5 etapas." },
   },
   {
     value: "limits",

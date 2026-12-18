@@ -428,8 +428,8 @@ const [confirmacao, setConfirmacao] = useState("");
           <ShowcaseCard>
             <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
               {t(
-                "A área de texto começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
-                "A área de texto começa com 2 linhas (64 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (136 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+                "A área de texto começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+                "A área de texto começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
               )}
             </p>
             <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
@@ -441,7 +441,7 @@ const [confirmacao, setConfirmacao] = useState("");
               </Campo>
             </div>
             <ul className="mt-6 space-y-1 text-body-sm text-muted-foreground">
-              <li>• {t("Altura: mínimo de 2 linhas (min-h-16, 64 px) e máximo de 5 linhas (max-h-34, 136 px): 24 px por linha mais 16 px de respiro e borda.", "Altura: mínimo de 2 linhas (min-h-16, 64 px) e máximo de 5 linhas (max-h-34, 136 px): 24 px por linha mais 16 px de respiro e borda.")}</li>
+              <li>• {t("Altura: mínimo de 2 linhas (min-h-17, 68 px) e máximo de 5 linhas (max-h-35, 140 px): 24 px por linha mais 20 px de respiro (8 px em cima e embaixo) e borda.", "Altura: mínimo de 2 linhas (min-h-17, 68 px) e máximo de 5 linhas (max-h-35, 140 px): 24 px por linha mais 20 px de respiro (8 px em cima e embaixo) e borda.")}</li>
               <li>• {t("Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.", "Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.")}</li>
               <li>• {t("Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.", "Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.")}</li>
               <li>• {t("Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.", "Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.")}</li>

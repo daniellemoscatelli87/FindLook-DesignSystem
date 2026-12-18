@@ -442,7 +442,7 @@ function AuthTemplate() {
             )}
             <Button type="submit" className="h-10 w-full toque:h-11">
               {entrar ? <LogIn aria-hidden /> : <Store aria-hidden />}
-              {entrar ? "Entrar" : "Cadastrar minha loja"}
+              {entrar ? "Entrar" : "Cadastrar loja"}
             </Button>
           </form>
         )}
@@ -1241,8 +1241,8 @@ export function TemplatesShowcase() {
           <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Floating buttons", "Botões flutuantes")}</h2>
           <p className="text-body-sm text-muted-foreground mt-1 max-w-2xl">
             {t(
-              "The landing pages have up to two buttons fixed on the screen: the phone action bar (for example, Find pieces or Register my store) and Back to top. Rules so that one never covers the other or the footer.",
-              "As landing pages têm até dois botões fixos na tela: a barra de ação do celular (por exemplo, Encontrar peças ou Cadastrar minha loja) e o Voltar ao topo. Regras para um nunca cobrir o outro nem o rodapé.",
+              "The landing pages have up to two buttons fixed on the screen: the phone action bar (for example, Find pieces or Cadastrar loja) and Back to top. Rules so that one never covers the other or the footer.",
+              "As landing pages têm até dois botões fixos na tela: a barra de ação do celular (por exemplo, Encontrar peças ou Cadastrar loja) e o Voltar ao topo. Regras para um nunca cobrir o outro nem o rodapé.",
             )}
           </p>
         </div>
@@ -1435,7 +1435,7 @@ function LandingTemplate() {
           <div className="flex items-center gap-1 sm:gap-2">
             <button type="button" className={`h-8 px-2 sm:px-3 text-label font-medium text-muted-foreground hover:text-foreground transition-colors rounded-sm ${foco}`}>Entrar</button>
             <button type="button" className={`h-8 px-2 sm:px-3 rounded-sm bg-primary text-primary-foreground text-label font-semibold hover:bg-[var(--primary-hover)] transition-colors whitespace-nowrap ${foco}`}>
-              Cadastrar minha loja
+              Cadastrar loja
             </button>
           </div>
         </nav>
@@ -1471,7 +1471,7 @@ function LandingTemplate() {
                       className={`${campo} bg-card rounded-sm pl-9 py-2`} />
                   </div>
                   <button type="submit" className={`h-10 px-4 rounded-sm bg-primary text-primary-foreground text-body-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap flex items-center justify-center gap-1 ${foco}`}>
-                    <Store aria-hidden className="h-3.5 w-3.5" /> Cadastrar minha loja
+                    <Store aria-hidden className="h-3.5 w-3.5" /> Cadastrar loja
                   </button>
                 </form>
               )}

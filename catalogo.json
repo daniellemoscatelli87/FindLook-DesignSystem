@@ -1197,7 +1197,7 @@
     {
       "arquivo": "src/app/components/ui/barra-fixa-celular.tsx",
       "nome": "barra-fixa-celular",
-      "quandoUsar": "Barra de ação fixa do celular: Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta (por exemplo, \"Encontrar peças\" numa página inicial e \"Cadastrar minha loja\" numa página para parceiros). - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).",
+      "quandoUsar": "Barra de ação fixa do celular: Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta (por exemplo, \"Encontrar peças\" numa página inicial e \"Cadastrar loja\" numa página para parceiros). - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -22411,7 +22411,7 @@
     {
       "arquivo": "src/app/components/ui/textarea.tsx",
       "nome": "textarea",
-      "quandoUsar": "Textarea (área de texto): Altura: começa com 2 linhas (64 px) e cresce linha a linha enquanto a pessoa escreve, até 5 linhas (136 px); dali em diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com \"menos movimento\", a altura muda sem animação. `rows` maior que 2 começa mais alto; um max-h no className muda o limite;",
+      "quandoUsar": "Textarea (área de texto): Altura: começa com 2 linhas (68 px) e cresce linha a linha enquanto a pessoa escreve, até 5 linhas (140 px); dali em diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com \"menos movimento\", a altura muda sem animação. `rows` maior que 2 começa mais alto; um max-h no className muda o limite;",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -27716,7 +27716,7 @@
       "tipo": "padrão de componente",
       "arquivo": "src/app/components/showcase/SidePanelShowcase.tsx",
       "linha": 29,
-      "descricao": "Variante: formulário \"Cadastrar minha loja\" (demonstração)",
+      "descricao": "Variante: formulário \"Cadastrar loja\" (demonstração)",
       "pagina": "sidepanel",
       "paginaRotulo": "Painel lateral",
       "onde": [

@@ -186,7 +186,7 @@ export function SecaoBotaoQuebra() {
     <section id="botao-quebra" className="scroll-mt-32 space-y-6">
       <Cabecalho
         titulo="Texto do botão: uma linha só, até duas palavras"
-        quando="O texto de um botão nunca quebra em duas linhas, em nenhuma tela, e tem no máximo duas palavras: um verbo e, se preciso, o objeto (Publicar, Editar, Cadastrar peça). O que precisar de explicação vai no texto em volta do botão. No celular, nunca um botão embaixo do outro: dois botões dividem a linha; se não couberem, a secundária vai para o botão de ações (três pontinhos) ou vira um botão ícone. A única exceção é a pílula principal com um botão link embaixo."
+        quando="O texto de um botão nunca quebra em duas linhas, em nenhuma tela, e tem no máximo duas palavras: um verbo e, se preciso, o objeto (Publicar, Editar, Cadastrar peça). Exceção: quando tirar preposições e artigos comprometeria o sentido da ação, o texto pode ter mais palavras (por exemplo, Marcar como vendida). O que precisar de explicação vai no texto em volta do botão. No celular, nunca um botão embaixo do outro: dois botões dividem a linha; se não couberem, a secundária vai para o botão de ações (três pontinhos) ou vira um botão ícone. A única exceção é a pílula principal com um botão link embaixo."
         arquivo="ui/button.tsx"
         nomes={["Button"]}
       />
@@ -208,7 +208,7 @@ export function SecaoBotaoQuebra() {
       <ComoUsar>{`<p>Receba a proposta completa no seu e-mail.</p>
 <Button className="w-full">Receber proposta</Button>   // uma linha só; o contexto fica no texto acima`}</ComoUsar>
       <DoDont
-        dos={["Escreva o texto do botão com no máximo duas palavras: um verbo e, se preciso, o objeto (\"Publicar agora mesmo\" vira \"Publicar\"; \"Editar esta peça\" vira \"Editar\"; \"Ver todos os detalhes\" vira \"Ver detalhes\").", "Ponha a explicação no texto em volta do botão.", "No celular, dê largura total ao botão quando ele for a ação da área; com dois botões, divida a linha entre eles.", "Quando dois botões não couberem lado a lado, leve a secundária para o botão de ações (três pontinhos) ou use um botão ícone."]}
+        dos={["Escreva o texto do botão com no máximo duas palavras: um verbo e, se preciso, o objeto (\"Publicar agora mesmo\" vira \"Publicar\"; \"Editar esta peça\" vira \"Editar\"; \"Ver todos os detalhes\" vira \"Ver detalhes\").", "Use mais de duas palavras só quando, sem a preposição ou o artigo, a ação perde o sentido (\"Marcar como vendida\": \"Marcar vendida\" fica confuso).", "Ponha a explicação no texto em volta do botão.", "No celular, dê largura total ao botão quando ele for a ação da área; com dois botões, divida a linha entre eles.", "Quando dois botões não couberem lado a lado, leve a secundária para o botão de ações (três pontinhos) ou use um botão ícone."]}
         donts={["Não diminua a fonte para caber.", "Não escreva frases no botão (\"Quero receber a proposta completa por e-mail\").", "Não conte com o texto quebrando em duas linhas: ele não quebra.", "Não ponha um botão embaixo do outro no celular (só a pílula principal com um botão link embaixo)."]}
       />
     </section>

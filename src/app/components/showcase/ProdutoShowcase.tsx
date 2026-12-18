@@ -243,7 +243,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
               {(moldura) => (
                 <>
                   <ConteudoFalso titulo="Título da página de exemplo." texto={t("Conteúdo da página para parceiros (exemplo).", "Conteúdo da página para parceiros (exemplo).")} />
-                  <BarraFixaDoCelular icone={<Store />} somenteCelular={false} oculta={gaveta} onClick={() => setGaveta(true)}>Cadastrar minha loja</BarraFixaDoCelular>
+                  <BarraFixaDoCelular icone={<Store />} somenteCelular={false} oculta={gaveta} onClick={() => setGaveta(true)}>Cadastrar loja</BarraFixaDoCelular>
                   <GavetaApresentarLoja
                     tom="escuro"
                     aberta={gaveta}
@@ -258,12 +258,12 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
           <div className="min-w-0 space-y-4 md:pt-9">
             <p className="text-body leading-relaxed text-foreground">O 1º passo acontece na gaveta “Vamos apresentar sua loja?”: só o nome da loja e o e-mail. Ao continuar, o produto abre o cadastro em 5 etapas, logo abaixo.</p>
             <ul className="space-y-2 text-body-sm leading-5 text-muted-foreground">
-              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom escuro.</li>
-              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> No celular, a barra fixa “Cadastrar minha loja” abre a mesma gaveta.</li>
+              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Abre por todos os botões “Cadastrar loja”; em página no tema escuro, tom escuro.</li>
+              <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> No celular, a barra fixa “Cadastrar loja” abre a mesma gaveta.</li>
               <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-success" aria-hidden /> Continuar vazio mostra os erros e leva o foco ao primeiro campo.</li>
             </ul>
             <p role="status" className="text-body-sm text-muted-foreground">
-              {cadastroEnviado ? `onContinuar recebeu “${cadastroEnviado}”. O produto abre então o cadastro em 5 etapas.` : "Experimente: toque em Cadastrar minha loja na moldura."}
+              {cadastroEnviado ? `onContinuar recebeu “${cadastroEnviado}”. O produto abre então o cadastro em 5 etapas.` : "Experimente: toque em Cadastrar loja na moldura."}
             </p>
           </div>
         </div>
@@ -283,7 +283,7 @@ import { FaixaDeParceiros } from "@/app/components/ui/faixa-parceiros";
         <div className="grid gap-4 lg:grid-cols-2">
           <Callout title={t("When to use", "Quando usar")}>
             <ul className="list-disc space-y-1 pl-5">
-              <li>{t("GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.", "GavetaApresentarLoja abre por todos os botões “Cadastrar minha loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar minha loja”.")}</li>
+              <li>{t("GavetaApresentarLoja abre por todos os botões “Cadastrar loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar loja”.", "GavetaApresentarLoja abre por todos os botões “Cadastrar loja”; em página no tema escuro, tom=\"escuro\". No celular, acrescente a BarraFixaDoCelular com “Cadastrar loja”.")}</li>
               <li>{t("Each step of the registration is an EtapaDoCadastro inside MolduraDoCadastro; the side column is optional.", "Cada etapa do cadastro é uma EtapaDoCadastro dentro da MolduraDoCadastro; a coluna lateral é opcional.")}</li>
               <li>Tudo se adapta à largura do próprio cadastro (container queries): a coluna lateral só fica ao lado com 896 px ou mais; os campos, dentro da GradeDeCampos, ficam dois por linha só quando cada um tem 240 px ou mais.</li>
               <li>Coluna lateral (LateralDaEtapa): ícone com base, título e explicação. Uma explicação curta que não é aviso (por exemplo, “Seus dados pessoais não aparecem no perfil público.”) vai na propriedade nota e aparece numa Nota do tipo observação. Um destaque que é aviso vai em destaque e aparece num Alerta (info; com tom="aviso", no Alerta de aviso).</li>

@@ -61,7 +61,7 @@ export function SecaoAlinhamentoDasAcoes({ id }: { id: string }) {
     <SectionBlock
       id={id}
       titulo={pt("Alinhamento das ações em formulários e janelas")}
-      quando={pt("Onde ficam os botões que encerram um formulário, um card de formulário ou uma janela. No computador e no tablet, sempre juntos e alinhados à direita, com a ação principal na ponta. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois ficam lado a lado e dividem a largura, nunca um embaixo do outro. Não há um componente só para isso: as peças que já existem fazem o alinhamento.")}
+      quando={pt("Onde ficam os botões que encerram um formulário, um card de formulário ou uma janela. No computador e no tablet, sempre juntos e alinhados à direita, com a ação principal na ponta. No celular, um botão sozinho ocupa a largura toda; com uma ação secundária, os dois ficam lado a lado e dividem a largura, nunca um embaixo do outro. Exceção, as telas de conta (entrar, criar conta, recuperar senha): o formulário tem uma coluna só e uma ação, então o botão ocupa a largura toda, no computador e no celular. Um botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais e uma ação só. Não há um componente só para isso: as peças que já existem fazem o alinhamento.")}
       arquivo="ui/acoes-do-card.tsx · ui/dialog.tsx · ui/alert-dialog.tsx · ui/sobreposicao.tsx · ui/cadastro-lojista.tsx"
       nomes={["AcoesDoCard", "CardFooter", "DialogFooter", "AlertDialogFooter", "SobreposicaoAcoes", "SidePanelActions", "SheetFooter", "DrawerFooter", "BarraDaEtapa"]}
       api={API}

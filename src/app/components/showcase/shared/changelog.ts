@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Formulários: 8 px dentro da área de texto, telas de conta, Cadastrar loja e texto dos botões"),
+    desc: pt("A área de texto ganha 8 px acima e abaixo do texto; nas telas de conta o botão ocupa a largura toda; \"Cadastrar minha loja\" vira \"Cadastrar loja\"; e o texto do botão pode passar de duas palavras quando o sentido pede."),
+    detalhes: pt("Decisões da dona do produto (17 e 18/12/2026, perguntas 7, 8, 10 e 12 do card de campos): Textarea de 6 para 8 px de respiro (2 linhas = 68 px, 5 linhas = 140 px). A regra do alinhamento das ações passa a dizer que as telas de conta (uma coluna, uma ação) mantêm o botão com a largura toda no computador e no celular, e que o botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais. O botão do convite ao lojista passa a \"Cadastrar loja\" em todas as páginas (template de login, barra fixa do celular, gaveta, painel lateral, voz e tom), seguindo o padrão de só a primeira letra maiúscula. Texto do botão: no máximo duas palavras, a não ser quando tirar preposições e artigos comprometeria o sentido (\"Marcar como vendida\")."),
+    page: "buttons", anchor: "botoes-alinhamento", icone: "campo",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Legenda pequena: texto de 10 px só para rótulos curtos em maiúsculas"),
     desc: pt("Um tamanho de 10 px para rótulos curtos em letras maiúsculas, com mais espaço entre as letras; nunca em texto com minúsculas nem em frases."),
     detalhes: pt("Decisão da dona do produto (17/12/2026): \"10px pode ser usado e incluído no DS, mas sob regras específicas, como nesse caso, porque estamos usando caixa alta\". Token novo --text-caption-sm (0,625rem) no theme.css, incluído nos tamanhos de texto do cn() (utils.ts) e na página Tipografia (Legenda pequena, semibold, espaçamento 0,08em). A regra da escala passa a dizer que 9 px vira 10 px. Primeiro uso: o nome da etapa no cabeçalho compacto do cadastro, no celular e no tablet."),

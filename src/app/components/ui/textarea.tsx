@@ -8,7 +8,7 @@ import { estadosDoCampo } from "./input";
 /**
  * Textarea (área de texto).
  *
- * Altura: começa com 2 linhas (64 px) e cresce linha a linha enquanto a pessoa escreve, até 5 linhas (136 px); dali em
+ * Altura: começa com 2 linhas (68 px) e cresce linha a linha enquanto a pessoa escreve, até 5 linhas (140 px); dali em
  * diante para de crescer e o texto rola por dentro. O crescimento é suave (--duration-fast); com "menos movimento", a
  * altura muda sem animação. `rows` maior que 2 começa mais alto; um max-h no className muda o limite; `crescer={false}`
  * (ou um className com resize-y, quando a pessoa ajusta a altura) desliga o crescimento.
@@ -96,10 +96,10 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function T
       }}
       aria-describedby={contador && maxLength ? [descritos, idContador].filter(Boolean).join(" ") : descritos}
       className={cn(
-        "resize-none border-input-borda placeholder:text-muted-foreground dark:bg-input-fundo/30 flex min-h-16 w-full rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-1.5 text-body leading-6 outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
-        // Linhas de 24 px + 16 px (6 px de respiro e 2 px de borda, em cima e embaixo): 2 linhas = 64 px, 5 linhas =
-        // 136 px. Sem crescer, a altura segue as linhas (rows) e o texto rola.
-        crescer ? "max-h-34 overflow-y-hidden" : "field-sizing-fixed",
+        "resize-none border-input-borda placeholder:text-muted-foreground dark:bg-input-fundo/30 flex min-h-17 w-full rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-2 text-body leading-6 outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
+        // Linhas de 24 px + 20 px (8 px de respiro e 2 px de borda, em cima e embaixo): 2 linhas = 68 px, 5 linhas =
+        // 140 px. Sem crescer, a altura segue as linhas (rows) e o texto rola.
+        crescer ? "max-h-35 overflow-y-hidden" : "field-sizing-fixed",
         estadosDoCampo,
         // A altura também entra na transição dos estados (mesma duração; nenhuma com "menos movimento").
         "transition-[color,background-color,border-color,box-shadow,height]",

@@ -25,8 +25,8 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
   );
 }
 
-/* ── Variante: formulário "Cadastrar minha loja" (demonstração) ── */
-function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false }: { triggerLabel?: string; outline?: boolean }) {
+/* ── Variante: formulário "Cadastrar loja" (demonstração) ── */
+function StorePanelDemo({ triggerLabel = "Cadastrar loja", outline = false }: { triggerLabel?: string; outline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -66,7 +66,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
       <SidePanelContent closeLabel="Fechar cadastro da loja">
         {!sent && (
           <SidePanelHeader
-            title="Cadastrar minha loja"
+            title="Cadastrar loja"
             description="Crie o perfil da sua loja para aparecer na busca de quem já procura o que você vende. Nada é publicado sem a sua confirmação."
           />
         )}
@@ -208,7 +208,7 @@ export function SidePanelShowcase() {
       <section id="sidepanel-store">
         <SectionHeader
           title="Variante: formulário em painel"
-          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar minha loja”, com poucos campos. O padrão é o de um formulário de contato: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
+          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar loja”, com poucos campos. O padrão é o de um formulário de contato: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
         />
         <ShowcaseCard>
           <div className="flex flex-wrap items-center gap-4">
@@ -260,9 +260,9 @@ export function SidePanelShowcase() {
           <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-label leading-relaxed text-muted-foreground"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions } from "@/app/components/ui/side-panel";
 
 <SidePanel>
-  <SidePanelTrigger asChild><button>Cadastrar minha loja</button></SidePanelTrigger>
+  <SidePanelTrigger asChild><button>Cadastrar loja</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar cadastro da loja">
-    <SidePanelHeader title="Cadastrar minha loja" description="…" />
+    <SidePanelHeader title="Cadastrar loja" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
     {/* ambienteSeguro: só em painéis que pedem dados pessoais ou pagamento (desligado por padrão) */}
     <SidePanelActions ambienteSeguro>
