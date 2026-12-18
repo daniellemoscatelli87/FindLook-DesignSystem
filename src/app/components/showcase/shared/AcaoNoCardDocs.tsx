@@ -392,25 +392,25 @@ function usePublicacoes(marca: Marca, foto: string, alt: string) {
   const { t } = useI18n();
   if (marca === "fl") {
     return {
-      destaque: { selo: "Mais recente", categoria: "Novidades da plataforma", data: "28/11/2026", titulo: "Título de exemplo: uma novidade da plataforma", resumo: "Resumo de exemplo: uma ou duas frases que contam o que mudou e por que vale a pena ler a publicação inteira.", info: "3 min de leitura", imagem: foto, alt },
+      destaque: { selo: "Mais recente", categoria: "Novidades da plataforma", data: "28/11/26", titulo: "Título de exemplo: uma novidade da plataforma", resumo: "Resumo de exemplo: uma ou duas frases que contam o que mudou e por que vale a pena ler a publicação inteira.", info: "3 min de leitura", imagem: foto, alt },
       horizontal: [
-        { categoria: "Moda", data: "20/11/2026", titulo: "Título de exemplo: tendências da estação", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "5 min de leitura", imagem: foto, alt },
-        { categoria: "Guia de estilo", data: "18/11/2026", titulo: "Título de exemplo: como montar um look com peças de brechó", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "4 min de leitura", imagem: foto, alt },
+        { categoria: "Moda", data: "20/11/26", titulo: "Título de exemplo: tendências da estação", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "5 min de leitura", imagem: foto, alt },
+        { categoria: "Guia de estilo", data: "18/11/26", titulo: "Título de exemplo: como montar um look com peças de brechó", resumo: "Resumo curto de exemplo, com no máximo duas linhas no card horizontal.", info: "4 min de leitura", imagem: foto, alt },
       ],
       semFoto: [
-        { categoria: "Novidades da plataforma", data: "10/11/2026", titulo: "Título de exemplo sem foto", resumo: "Sem foto, o card mostra só o texto: categoria, data, título, resumo e a linha da ação.", info: "2 min de leitura" },
-        { categoria: "Avisos", data: "08/11/2026", titulo: "Título de exemplo de aviso curto", resumo: "Bom para avisos rápidos, quando não há uma foto que ajude a contar a história.", info: "1 min de leitura" },
+        { categoria: "Novidades da plataforma", data: "10/11/26", titulo: "Título de exemplo sem foto", resumo: "Sem foto, o card mostra só o texto: categoria, data, título, resumo e a linha da ação.", info: "2 min de leitura" },
+        { categoria: "Avisos", data: "08/11/26", titulo: "Título de exemplo de aviso curto", resumo: "Bom para avisos rápidos, quando não há uma foto que ajude a contar a história.", info: "1 min de leitura" },
       ],
       vertical: [
-        { categoria: "Novidades da plataforma", data: "10/11/2026", titulo: "Título de exemplo: o que mudou no painel", resumo: "O formato vertical, com a foto em cima, para grades de 2 ou 3 colunas.", info: "2 min de leitura", imagem: foto, alt },
-        { categoria: "Moda", data: "05/11/2026", titulo: "Título de exemplo com foto em cima", resumo: "O formato vertical, com a foto em cima, para grades de 3 colunas.", info: "4 min de leitura", imagem: foto, alt },
-        { categoria: "Guia de estilo", data: "01/11/2026", titulo: "Título de exemplo de guia", resumo: "Resumo curto de exemplo.", info: "3 min de leitura", imagem: foto, alt },
+        { categoria: "Novidades da plataforma", data: "10/11/26", titulo: "Título de exemplo: o que mudou no painel", resumo: "O formato vertical, com a foto em cima, para grades de 2 ou 3 colunas.", info: "2 min de leitura", imagem: foto, alt },
+        { categoria: "Moda", data: "05/11/26", titulo: "Título de exemplo com foto em cima", resumo: "O formato vertical, com a foto em cima, para grades de 3 colunas.", info: "4 min de leitura", imagem: foto, alt },
+        { categoria: "Guia de estilo", data: "01/11/26", titulo: "Título de exemplo de guia", resumo: "Resumo curto de exemplo.", info: "3 min de leitura", imagem: foto, alt },
       ],
       ler: "Visualizar",
     };
   }
   return {
-    destaque: { selo: t("Most recent", "Mais recente"), categoria: "Business design", data: "01/09/2026", titulo: t("The problem is not the sales pitch. It is the architecture of the service.", "O problema não é o discurso comercial. É a arquitetura do serviço."), resumo: t("When the client buys transformation, there is no ready product to prove its value before the contract. The challenge, then, is not to sell better, but to design an experience that makes value and trust visible along the journey.", "Quando o cliente compra transformação, não existe um produto pronto para provar seu valor antes da contratação. O desafio, então, não é vender melhor, é desenhar uma experiência que torne o valor e a confiança visíveis ao longo da jornada."), info: t("10–12 min read", "10–12 min de leitura"), imagem: foto, alt },
+    destaque: { selo: t("Most recent", "Mais recente"), categoria: "Business design", data: "01/09/26", titulo: t("The problem is not the sales pitch. It is the architecture of the service.", "O problema não é o discurso comercial. É a arquitetura do serviço."), resumo: t("When the client buys transformation, there is no ready product to prove its value before the contract. The challenge, then, is not to sell better, but to design an experience that makes value and trust visible along the journey.", "Quando o cliente compra transformação, não existe um produto pronto para provar seu valor antes da contratação. O desafio, então, não é vender melhor, é desenhar uma experiência que torne o valor e a confiança visíveis ao longo da jornada."), info: t("10–12 min read", "10–12 min de leitura"), imagem: foto, alt },
     horizontal: [
       { categoria: t("Service design", "Design de serviços"), data: "03/07/26", titulo: t("Example article 1", "Artigo de exemplo 1"), resumo: t("Short example summary, at most two lines in the horizontal card.", "Resumo curto de exemplo, com no máximo duas linhas no card horizontal."), info: t("8 min read", "8 min de leitura"), imagem: foto, alt },
       { categoria: t("Innovation", "Inovação"), data: "18/09/26", titulo: t("Example article 2", "Artigo de exemplo 2"), resumo: t("Short example summary.", "Resumo curto de exemplo."), info: t("6–7 min read", "6–7 min de leitura"), imagem: foto, alt },
@@ -438,8 +438,8 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
       <SectionHeader
         title={t("Ready-made component: publication card", "Componente pronto: card de publicação")}
         description={marca === "fl"
-          ? "Para publicações de uma plataforma: novidades, moda, guias e avisos (promoção de produtos tem card próprio: o card de promoção). Foto com selo opcional, categoria na cor da marca com a data abaixo, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação."
-          : t("For articles, insights and news (an \"Insights & articles\" section). Photo with an optional badge, category in the brand colour with the date below it, title, summary with a line limit, divider and the action line: reading time on the left and \"View →\" on the right. The whole card opens the publication. Promoting products has its own card: the promotion card.", "Para artigos, insights e notícias. Foto com selo opcional, categoria na cor da marca com a data abaixo, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação. Promoção de produtos tem card próprio: o card de promoção.")}
+          ? "Para publicações de uma plataforma: novidades, moda, guias e avisos (promoção de produtos tem card próprio: o card de promoção). Foto com selo opcional, categoria na cor da marca com a data na mesma linha, título, resumo com limite de linhas, divisor e a linha da ação: a informação à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação."
+          : t("For articles, insights and news (an \"Insights & articles\" section). Photo with an optional badge, category in the brand colour with the date on the same line, title, summary with a line limit, divider and the action line: reading time on the left and \"View →\" on the right. The whole card opens the publication. Promoting products has its own card: the promotion card.", "Para artigos, insights e notícias. Foto com selo opcional, categoria na cor da marca com a data na mesma linha, título, resumo com limite de linhas, divisor e a linha da ação: o tempo de leitura à esquerda e \"Visualizar →\" à direita. O card inteiro abre a publicação. Promoção de produtos tem card próprio: o card de promoção.")}
       />
       <div className="space-y-6">
         <div>
@@ -484,7 +484,7 @@ export function SecaoCardDePublicacao({ marca, foto, alt }: { marca: Marca; foto
   formato="destaque"                 // "destaque" | "horizontal" | "vertical" (padrão)
   titulo="…" href="…" resumo="…"
   imagem="…" alt="…" selo="Mais recente"
-  categoria="${marca === "fl" ? "Novidades da plataforma" : "Business design"}" data="${marca === "fl" ? "28/11/2026" : "01/09/2026"}"
+  categoria="${marca === "fl" ? "Novidades da plataforma" : "Business design"}" data="${marca === "fl" ? "28/11/26" : "01/09/26"}"
   tempoDeLeitura="${marca === "fl" ? "3 min de leitura" : "10–12 min de leitura"}"   // ou info={…}
   textos={{ ler: "${p.ler}" }}       // padrão: "Visualizar"
   novaAba nivel={3}

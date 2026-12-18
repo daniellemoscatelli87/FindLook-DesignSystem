@@ -6,9 +6,9 @@ import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
  * CardDePublicacao (artigo, novidade, notícia) — o card de publicação do DS. Promoção de produtos tem card próprio: CardDePromocao (ui/card-de-promocao.tsx).
  *
  * O card de uma seção "Insights & artigos" de sites e landing pages, padrão dos dois design systems: foto com
- * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e, na linha de baixo, a data; título (o link), resumo com limite de linhas,
- * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Visualizar →" à DIREITA (regra da ação nos
- * cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
+ * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e, na mesma linha, a data abreviada (dd/mm/aa); título (o link), resumo com limite de linhas,
+ * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Visualizar →" à DIREITA, sempre na mesma linha, também no celular
+ * (regra da ação nos cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
  *
  * formato:
  *   destaque   — foto e texto lado a lado (metade cada) a partir de 48rem do próprio card; título maior. Um por seção.
@@ -33,6 +33,7 @@ export type CardDePublicacaoProps = {
   alt?: string;
   /** Categoria, na cor da marca, em maiúsculas ("Business design", "Novidades da plataforma"). */
   categoria?: string;
+  /** Data abreviada, dd/mm/aa ("12/09/26"), na linha da categoria. */
   data?: string;
   /** Informação à esquerda da linha da ação. Padrão: tempoDeLeitura. */
   info?: React.ReactNode;
@@ -73,6 +74,7 @@ function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, d
           {(categoria || data) && (
             <p className="ds-card-publicacao__meta">
               {categoria && <span className="ds-card-publicacao__categoria">{categoria}</span>}
+              {categoria && data && <span aria-hidden>•</span>}
               {data && <span>{data}</span>}
             </p>
           )}
@@ -108,7 +110,7 @@ function htmlDoCardDePublicacao({ titulo, href, resumo, imagem, alt = "", catego
     ? `<div class="ds-card-publicacao__midia"><img class="ds-card-publicacao__foto" src="${esc(imagem)}" alt="${esc(alt)}" loading="lazy">${selo ? htmlDaEtiquetaComMarcador({ texto: selo, tamanho: "pequena" }).replace('class="ds-etiqueta-marcador', 'class="ds-card-publicacao__selo ds-etiqueta-marcador') : ""}</div>`
     : "";
   const meta = categoria || data
-    ? `<p class="ds-card-publicacao__meta">${categoria ? `<span class="ds-card-publicacao__categoria">${esc(categoria)}</span>` : ""}${data ? `<span>${esc(data)}</span>` : ""}</p>`
+    ? `<p class="ds-card-publicacao__meta">${categoria ? `<span class="ds-card-publicacao__categoria">${esc(categoria)}</span>` : ""}${categoria && data ? '<span aria-hidden="true">•</span>' : ""}${data ? `<span>${esc(data)}</span>` : ""}</p>`
     : "";
   return [
     `<div class="ds-card-publicacao ds-card-publicacao--${formato}" data-formato="${formato}"><article class="ds-card-publicacao__cartao">`,

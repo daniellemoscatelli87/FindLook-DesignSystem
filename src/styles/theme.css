@@ -1270,7 +1270,7 @@
            <span class="ds-card-publicacao__selo ds-etiqueta-marcador ds-etiqueta-marcador--pequena"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Mais recente</span></span>
          </div>
          <div class="ds-card-publicacao__corpo">
-           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span>01/09/2026</span></p>
+           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span aria-hidden="true">•</span><span>01/09/26</span></p>
            <h3 class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="…">Título da publicação</a></h3>
            <p class="ds-card-publicacao__resumo">Resumo em até 3 linhas.</p>
            <div class="ds-acoes-do-card ds-card-publicacao__rodape">
@@ -1336,12 +1336,12 @@
     flex-direction: column;
     padding: var(--space-6);
   }
-  /* Tema (pré-título) em cima e a data na linha de baixo, antes do título. */
+  /* Tema (pré-título) e a data abreviada (dd/mm/aa) na mesma linha, separados por um ponto, antes do título. */
   .ds-card-publicacao__meta {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
     margin: 0 0 var(--space-3);
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
@@ -1381,6 +1381,10 @@
   }
   .ds-card-publicacao--horizontal .ds-card-publicacao__resumo { -webkit-line-clamp: 2; line-clamp: 2; }
   .ds-card-publicacao__rodape { margin-top: auto; }
+  /* No card de publicação, o tempo de leitura e o "Visualizar" ficam sempre na mesma linha, também no celular e no card
+     pequeno (o convite é um link curto, não um botão que ocupa a largura). */
+  .ds-acoes-do-card.ds-card-publicacao__rodape { flex-wrap: nowrap; }
+  .ds-acoes-do-card.ds-card-publicacao__rodape > .ds-acoes-do-card__info { flex: 1 1 auto; order: 0; }
   /* respiro mínimo entre o texto e o rodapé, mesmo quando o card estica na grade */
   .ds-card-publicacao__corpo > :has(+ .ds-card-publicacao__rodape) { margin-bottom: var(--space-6); }
   .ds-card-publicacao__acao {

@@ -5123,7 +5123,7 @@
         {
           "nome": "CardDePublicacao",
           "tipo": "componente",
-          "linha": 57,
+          "linha": 58,
           "descricao": "",
           "props": [
             "titulo",
@@ -5147,7 +5147,7 @@
         {
           "nome": "htmlDoCardDePublicacao",
           "tipo": "utilitário",
-          "linha": 104,
+          "linha": 106,
           "descricao": "O mesmo card em HTML puro, para as páginas que não usam React (as páginas originais do site). Precisa do bloco \"@ds-css-puro:cards-acao\" do theme.css na página. Os textos são escapados.",
           "props": [],
           "reexportaDe": null
