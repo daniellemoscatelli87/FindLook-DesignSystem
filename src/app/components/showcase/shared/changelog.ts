@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Moldura de conta: logo dentro da coluna da marca no computador"),
+    desc: pt("Com a coluna da marca, o logo sai do topo da página e fica dentro dela, no alto e à esquerda, alinhado com o texto da coluna. No celular continua centralizado no topo."),
+    detalhes: pt("Decisão da dona do produto (21/12/2026): no computador, o logo não deve ficar fora, acima de tudo; vai para o bloco da esquerda, alinhado à esquerda com o conteúdo. No celular continua no topo, porque a interface é mais reduzida. MolduraDeConta: com lateral, o logo do topo some do 768 px em diante e a coluna da marca mostra o logo no alto, com o conteúdo da coluna centralizado embaixo."),
+    page: "site", anchor: "site-conta", icone: "novidades",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Formulários: 8 px dentro da área de texto, telas de conta, Cadastrar loja e texto dos botões"),
     desc: pt("A área de texto ganha 8 px acima e abaixo do texto; nas telas de conta o botão ocupa a largura toda; \"Cadastrar minha loja\" vira \"Cadastrar loja\"; e o texto do botão pode passar de duas palavras quando o sentido pede."),
     detalhes: pt("Decisões da dona do produto (17 e 18/12/2026, perguntas 7, 8, 10 e 12 do card de campos): Textarea de 6 para 8 px de respiro (2 linhas = 68 px, 5 linhas = 140 px). A regra do alinhamento das ações passa a dizer que as telas de conta (uma coluna, uma ação) mantêm o botão com a largura toda no computador e no celular, e que o botão sozinho à direita fica para formulários mais largos, por exemplo com duas colunas ou mais. O botão do convite ao lojista passa a \"Cadastrar loja\" em todas as páginas (template de login, barra fixa do celular, gaveta, painel lateral, voz e tom), seguindo o padrão de só a primeira letra maiúscula. Texto do botão: no máximo duas palavras, a não ser quando tirar preposições e artigos comprometeria o sentido (\"Marcar como vendida\")."),

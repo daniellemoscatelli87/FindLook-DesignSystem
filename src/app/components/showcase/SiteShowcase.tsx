@@ -91,7 +91,7 @@ export function SiteShowcase() {
       </section>
 
       <section id="site-conta" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza, o logo oficial centralizado no topo (link para o início) e, embaixo, um card só de borda com a etiqueta opcional, o título e a frase de apoio centralizados, o formulário alinhado à esquerda e o rodapé com divisor. “Esqueci minha senha” fica logo abaixo do campo de senha, como link com ícone. Mesma API do DS Dani Moscatelli; aqui, com lateral, a coluna da marca aparece do 768 px em diante." />
+        <SectionHeader title="Moldura das telas de conta" description="Entrar, criar conta, recuperar acesso, redefinir senha e a área administrativa: fundo cinza, o logo oficial centralizado no topo (link para o início) e, embaixo, um card só de borda com a etiqueta opcional, o título e a frase de apoio centralizados, o formulário alinhado à esquerda e o rodapé com divisor. “Esqueci minha senha” fica logo abaixo do campo de senha, como link com ícone. Mesma API do DS Dani Moscatelli; aqui, com lateral, a coluna da marca aparece do 768 px em diante e o logo vai para dentro dela, no alto, alinhado à esquerda com o texto; no celular, sem a coluna, o logo continua centralizado no topo." />
         <Panel className="overflow-hidden p-0">
           <MolduraDeConta
             telaCheia={false}

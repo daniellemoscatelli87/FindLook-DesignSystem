@@ -15,7 +15,8 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * senha (Button variant="link" com ícone) e o botão principal no fim, na largura toda, com ícone; o alerta de erro
  * vem abaixo do botão. No celular o card ocupa a largura toda com 16 px de margem.
  * A mais neste DS: `lateral` (a coluna da marca à esquerda do formulário, do 768 px em diante; no celular ela
- * some) e `comoLink` (o Link do Next.js no logo). O template Entrar e criar conta usa esta moldura.
+ * some; com ela, o logo sai do topo e vai para dentro da coluna, no alto, alinhado à esquerda com o texto, e no
+ * celular continua no topo) e `comoLink` (o Link do Next.js no logo). O template Entrar e criar conta usa esta moldura.
  */
 export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & {
   titulo: React.ReactNode;
@@ -61,7 +62,7 @@ function MolduraDeConta({
       <Link
         href={inicioHref}
         aria-label={rotuloInicio}
-        className="mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
+        className={cn("mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0", lateral && "md:hidden")}
       >
         {logo ?? <Logo variante="horizontal" superficie="auto" className="h-10" />}
       </Link>
@@ -69,7 +70,14 @@ function MolduraDeConta({
         "w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
         lateral ? "max-w-4xl md:grid md:grid-cols-[0.9fr_1.1fr]" : "max-w-md",
       )}>
-        {lateral && <div className="hidden border-r border-border bg-[var(--brand-rose)] p-8 md:flex md:flex-col md:justify-center">{lateral}</div>}
+        {lateral && (
+          <div data-slot="moldura-de-conta-lateral" className="hidden border-r border-border bg-[var(--brand-rose)] p-8 md:flex md:flex-col">
+            <Link href={inicioHref} aria-label={rotuloInicio} className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 self-start">
+              {logo ?? <Logo variante="horizontal" superficie="auto" className="h-10" />}
+            </Link>
+            <div className="flex flex-1 flex-col justify-center py-8">{lateral}</div>
+          </div>
+        )}
         <div className="p-6 sm:p-8">
           <div data-slot="moldura-de-conta-topo" className="text-center">
             {selo && <div className="mb-6 flex justify-center">{typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}</div>}
