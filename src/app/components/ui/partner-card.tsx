@@ -36,6 +36,7 @@ export type PartnerCardProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Título; destaque entre **asteriscos**. */
   title: string;
   description?: React.ReactNode;
+  /** Ação principal. */
   /**
    * Ação principal. `variante`: "principal" (pílula cheia, padrão); "contorno-marca" (contorno rosa: a ação continua com a
    * cor da marca quando já há outro botão cheio na mesma área, como no mapa); "secundaria" (contorno cinza do DS, para

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { SecaoAcaoNoCard, SecaoCardDePublicacao } from "./shared/AcaoNoCardDocs";
+import { SecaoMapaDosCards, SecaoDivisorDoCard, SecaoTituloDoCard, SecaoIconesNoCard, SecaoCardDePromocao, SecaoCardsComGrafico, SecaoCarregandoNoCard, SecaoResponsividadeDosCards, ContornoRosaNoConvite } from "./shared/RevisaoDosCardsDocs";
+import { SecaoCardDePerfilDaLoja } from "./shared/CardDePerfilDaLojaDocs";
 import { Check, ChevronRight, Image, LayoutPanelTop, MousePointer2, ShieldCheck, Sparkles, AlertCircle } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { ResumoDaRegraDasLinhas } from "./shared/RegraDasLinhas";
@@ -41,7 +43,7 @@ import { IconeModa } from "../ui/fashion-icons";
 import { Callout, DataTable, DoDont, Mono, Panel, PrincipleGrid, SubTitle, display } from "./shared/Guidance";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { cn } from "../ui/utils";
-import { Skeleton } from "../ui/skeleton";
+import { EsqueletoDoCard } from "../ui/esqueleto-do-card";
 import { X } from "lucide-react";
 import { AndamentoDeTarefa, CardsDeKpi, IndicadoresDoPainel, UsoComLimite } from "./DataShowcase";
 import { WobbleCardConteudo, ShineBorderConteudo, evitarWobble } from "./MotionShowcase";
@@ -583,7 +585,10 @@ export function CardShowcase() {
 
   return (
     <div className="space-y-16">
-      {/* ═══ COMO ESCOLHER ═══ */}
+      <SecaoMapaDosCards marca="fl" />
+
+      <Parte id="card-parte-fundamentos" numero={t("Part 1", "Parte 1")} titulo={t("Foundations", "Fundamentos")} texto={t("What every card has, whatever its type or model: anatomy, divider, title, icons, actions and the order of the information.", "O que todo card tem, seja qual for o tipo ou o modelo: anatomia, divisor, título, ícones, ações e a ordem da informação.")} />
+
       <section id="card-escolher" className="scroll-mt-32">
         <SectionHeader
           title={t("How to choose a card", "Como escolher o card")}
@@ -603,9 +608,6 @@ export function CardShowcase() {
         />
         <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("In the dark theme the card tokens change on their own; the same rules apply. Media, highlight and partner cards use 16 px.", "No tema escuro os tokens do card mudam sozinhos; as mesmas regras valem. Cards com mídia, de destaque e de convite usam 16 px.")}</p>
       </section>
-
-      {/* ═══ PARTE 1: CARD SÓLIDO ═══ */}
-      <Parte id="card-solido" numero={t("Part 1", "Parte 1")} titulo={t("Solid card", "Card sólido")} texto={t("The default card: an opaque surface for grouping one subject or task. Everything here is recommended.", "O card padrão: superfície opaca para agrupar um assunto ou tarefa. Tudo aqui é recomendado.")} />
 
       <section id="card-anatomy" className="scroll-mt-32">
         <SectionHeader
@@ -652,257 +654,11 @@ export function CardShowcase() {
         </GradeDeCards>
       </section>
 
-      <section id="card-fundos" className="scroll-mt-32">
-        <SectionHeader
-          title={t("By background", "Por fundo")}
-          description={t(
-            "The same light-mode card on the three backgrounds where solid cards are used. A card sitting directly on the page background is always border only, on white or on grey. On a dark background (not the dark theme), the white card drops the border and gains a strong shadow.",
-            "O mesmo card do modo claro nos três fundos em que o card sólido é usado. Card direto sobre o fundo da página é sempre Só borda, no branco ou no cinza. Sobre fundo escuro (não é o tema escuro), o card branco fica sem borda e ganha sombra forte.",
-          )}
-        />
-        <GradeDeCards className="gap-4 md:grid-cols-3">
-          <ItemDaGrade><Rotulo>{t("White background", "Fundo branco")}</Rotulo><CardPorFundo fundo="branco" /></ItemDaGrade>
-          <ItemDaGrade><Rotulo>{t("Light grey background", "Fundo cinza claro")}</Rotulo><CardPorFundo fundo="cinza" /></ItemDaGrade>
-          <ItemDaGrade><Rotulo>{t("Dark background (light mode)", "Fundo escuro (modo claro)")}</Rotulo><CardPorFundo fundo="escuro" /></ItemDaGrade>
-        </GradeDeCards>
-      </section>
+      <SecaoDivisorDoCard />
 
-      <section id="card-layout" className="scroll-mt-32">
-        <SectionHeader
-          title={t("Border, shadow and radius", "Borda, sombra e raio")}
-          description={t("When each card gets a border or a shadow, and which radius to use. Card dimensions respond to the parent grid; prefer consistent internal spacing over fixed heights.", "Quando o card tem borda ou sombra e qual raio usar. As dimensões respondem ao grid pai; prefira espaçamento interno consistente a alturas fixas.")}
-        />
-        <div className="space-y-6">
-          <GradeDeCards className="gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { nome: t("Border only", "Só borda"), quando: t("Resting card directly on the page background, white or light grey (always).", "Card parado direto sobre o fundo da página, branco ou cinza claro (sempre)."), cls: "border border-border", sombra: undefined },
-              { nome: t("Fading divider", "Divisor suave"), quando: t("Separates the card header from the content; fades out at the sides (DivisorSuave).", "Separa o cabeçalho do card do conteúdo; some nas laterais (DivisorSuave)."), cls: "border border-border", sombra: undefined, divisor: true },
-              { nome: t("Medium shadow", "Sombra média"), quando: t("Hover on a clickable card.", "Hover de card clicável."), cls: "border border-[var(--border-strong)]", sombra: "var(--shadow-md)" },
-              { nome: t("Strong shadow, no border", "Sombra forte, sem borda"), quando: t("Light card on a dark background.", "Card claro sobre fundo escuro."), cls: "", sombra: "var(--shadow-lg)" },
-            ].map(x => (
-              <div key={x.nome} className={cn("rounded-xl bg-card p-5", x.cls)} style={{ boxShadow: x.sombra }}>
-                <p className="text-body-sm font-semibold text-foreground">{x.nome}</p>
-                {"divisor" in x && x.divisor && <DivisorSuave className="my-3" />}
-                <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{x.quando}</p>
-              </div>
-            ))}
-          </GradeDeCards>
-          <GradeDeCards className="gap-4 sm:grid-cols-3">
-            {[
-              { raio: "rounded-xl", valor: "24 px · rounded-xl", uso: t("Default card, lists, forms and data.", "Card padrão, listas, formulários e dados.") },
-              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Media, highlight and partner cards.", "Cards com mídia, de destaque e de convite.") },
-              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Glass cards (--radius-lg token).", "Cards de vidro (token --radius-lg).") },
-            ].map(x => (
-              <div key={x.uso} className={cn("border border-border bg-card p-5", x.raio)}>
-                <p className="font-mono text-body-sm text-foreground">{x.valor}</p>
-                <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{x.uso}</p>
-              </div>
-            ))}
-          </GradeDeCards>
-          <GradeDeCards className="gap-5 lg:grid-cols-2">
-            <Panel className="p-5">
-              <SubTitle>{t("Default specification", "Especificação padrão")}</SubTitle>
-              <div className="space-y-3 text-body-sm">
-                {[
-                  [t("Padding", "Padding"), "24px", t("16px for compact cards", "16px para cards compactos")],
-                  [t("Section gap", "Espaço entre seções"), "24px", t("Use 12–16px in dense layouts", "Use 12–16px em layouts densos")],
-                  [t("Radius", "Raio"), "24px · rounded-xl", t("Keep consistent within the same grid", "Mantenha consistente no mesmo grid")],
-                  [t("Border", "Borda"), "1px", t("Use border-border", "Use border-border")],
-                  [t("Elevation", "Elevação"), t("None at rest", "Nenhuma em repouso"), t("On the page background (white or grey) the card is border only; shadow only on hover of a clickable card", "Sobre o fundo da página (branco ou cinza), o card é Só borda; sombra só no hover de card clicável")],
-                ].map(([label, value, note]) => (
-                  <div key={label} className="grid grid-cols-[1fr_auto] gap-3 border-b border-border pb-3 last:border-0 last:pb-0">
-                    <div><p className="font-medium text-foreground">{label}</p><p className="text-muted-foreground">{note}</p></div>
-                    <Mono>{value}</Mono>
-                  </div>
-                ))}
-              </div>
-            </Panel>
-            <Callout title={t("Responsive behavior", "Comportamento responsivo")}>
-              <p>{t(
-                "Let cards fill their grid column. Collapse multi-column content before reducing internal padding.",
-                "Deixe os cards preencherem sua coluna no grid. Reduza conteúdos em múltiplas colunas antes de diminuir o padding interno.",
-              )}</p>
-              <p className="mt-2 font-semibold text-foreground">{t("Rule: a card never scrolls horizontally.", "Regra: um card nunca tem rolagem horizontal.")}</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5">
-                <li>{t("Tables: hide the less important columns when space runs out, shorten long text with an ellipsis or turn rows into a list of cards.", "Tabelas: escondem as colunas menos importantes quando falta espaço, encurtam textos longos com reticências ou viram uma lista de cartões.")}</li>
-                <li>{t("Tabs: wrap to the next line when they do not fit.", "Abas: quebram para a linha de baixo quando não cabem.")}</li>
-                <li>{t("Boards (kanban): columns side by side when they fit; on phones, one below the other.", "Quadros (kanban): colunas lado a lado quando cabem; no celular, uma embaixo da outra.")}</li>
-                <li>{t("Galleries and chips: a grid that wraps, never a row that scrolls.", "Galerias e chips: grade que quebra de linha, nunca uma fila que rola.")}</li>
-              </ul>
-              <ResumoDaRegraDasLinhas />
-            </Callout>
-          </GradeDeCards>
-        </div>
-      </section>
+      <SecaoTituloDoCard marca="fl" />
 
-      <section id="card-orientacao" className="scroll-mt-32">
-        <SectionHeader
-          title={t("Vertical and horizontal", "Vertical e horizontal")}
-          description={t("Vertical for grids of 2 to 4 columns; horizontal for lists and full-width bands. On phones, the horizontal card becomes vertical.", "Vertical para grids de 2 a 4 colunas; horizontal para listas e faixas de largura inteira. No celular, o card horizontal vira vertical.")}
-        />
-        <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <ItemDaGrade>
-            <Rotulo>{t("Vertical", "Vertical")}</Rotulo>
-            <Card orientacao="vertical" className="overflow-hidden rounded-lg border-border">
-              <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
-              <CardHeader>
-                <CardTitle className={`${display} text-body font-semibold`}>{"Garimpo da Lu"}</CardTitle>
-                <CardDescription>{"Vintage, jeans e acessórios. Aberto até as 19h."}</CardDescription>
-              </CardHeader>
-              <CardFooter><Button variant="outline" size="sm">{"Ver loja"}</Button></CardFooter>
-            </Card>
-          </ItemDaGrade>
-          <ItemDaGrade>
-            <Rotulo>{t("Horizontal", "Horizontal")}</Rotulo>
-            <Card orientacao="horizontal" className="overflow-hidden rounded-lg border-border">
-              <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
-              <CardHeader>
-                <CardTitle className={`${display} text-body font-semibold`}>{"Garimpo da Lu"}</CardTitle>
-                <CardDescription>{"Vintage, jeans e acessórios. Aberto até as 19h."}</CardDescription>
-              </CardHeader>
-              <CardFooter><Button variant="outline" size="sm">{"Ver loja"}</Button></CardFooter>
-            </Card>
-          </ItemDaGrade>
-        </GradeDeCards>
-        <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("Same Card, same parts: orientacao=\"horizontal\" puts the CardMidia on the left and the header and content in the rest of the width; the footer goes below, across the whole card. Inside a GradeDeCards that became a list, the Card turns horizontal on its own.", "O mesmo Card, as mesmas partes: orientacao=\"horizontal\" põe a CardMidia à esquerda e o cabeçalho e o conteúdo no resto da largura; o rodapé vai para baixo, na largura inteira do card. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho.")}</p>
-        <div className="mt-4">
-          <Callout title={t("Card with an action: divider and the action on the right", "Card com ação: divisor e a ação à direita")}>
-            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons share the line, side by side. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões dividem a linha, lado a lado. Veja A ação no card, mais abaixo.")}</p>
-          </Callout>
-        </div>
-      </section>
-
-      <section id="card-mesma-altura" className="scroll-mt-32">
-        <SectionHeader
-          title={t("Same height, or one per row", "Mesma altura, ou um por linha")}
-          description={t(
-            "Cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
-            "Cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
-          )}
-        />
-        <div className="space-y-6">
-          <DemoMesmaAltura />
-          {/* exemplos (não são cards): cada um com o selo Certo ou Errado */}
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-2">
-            <ExemploDeAltura certo titulo={t("Similar content: side by side, same height, actions aligned at the bottom.", "Conteúdo parecido: lado a lado, mesma altura, ações alinhadas na base.")}>
-              <GradeDeCards colunas={{ base: 1, sm: 2 }}>
-                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
-                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece.", "Fotos, tamanhos, preços e estoque de cada peça.")} acao={t("Open", "Abrir")} />
-              </GradeDeCards>
-            </ExemploDeAltura>
-            <ExemploDeAltura certo titulo={t("Very different content: horizontal cards, one per row, with the divider and the action in the bottom-right corner.", "Conteúdo muito diferente: cards horizontais, um por linha, com divisor e ação no canto inferior direito.")}>
-              <GradeDeCards colunas={{ base: 1, sm: 2 }}>
-                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
-                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece. Pieces without a photo or price do not appear in the search, so check the list every week: new pieces, sold pieces and pieces that came back to the store. When in doubt, update the stock.", "Fotos, tamanhos, preços e estoque de cada peça. Peças sem foto ou sem preço não aparecem na busca, então confira a lista toda semana: peças novas, vendidas e que voltaram para a loja. Na dúvida, atualize o estoque.")} acao={t("Open", "Abrir")} />
-              </GradeDeCards>
-            </ExemploDeAltura>
-            <ExemploDeAltura certo={false} titulo={t("Different heights side by side.", "Alturas diferentes lado a lado.")}>
-              <GradeDeCards data-cards-ignorar layout="grade" colunas={{ base: 1, sm: 2 }} className="items-start">
-                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
-                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece, with the date of the last update.", "Fotos, tamanhos, preços e estoque de cada peça, com a data da última atualização.")} acao={t("Open", "Abrir")} />
-              </GradeDeCards>
-            </ExemploDeAltura>
-            <ExemploDeAltura certo={false} titulo={t("Same height, but with a large empty area.", "Mesma altura, mas com uma área vazia grande.")}>
-              <GradeDeCards data-cards-ignorar layout="grade" colunas={{ base: 1, sm: 2 }}>
-                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
-                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece. Pieces without a photo or price do not appear in the search, so check the list every week: new pieces, sold pieces and pieces that came back to the store. When in doubt, update the stock.", "Fotos, tamanhos, preços e estoque de cada peça. Peças sem foto ou sem preço não aparecem na busca, então confira a lista toda semana: peças novas, vendidas e que voltaram para a loja. Na dúvida, atualize o estoque.")} acao={t("Open", "Abrir")} />
-              </GradeDeCards>
-            </ExemploDeAltura>
-          </div>
-          <GradeDeCards colunas={{ base: 1, lg: 2 }} className="gap-5">
-            <DataTable
-              head={[t("Situation", "Situação"), t("Layout", "Layout")]}
-              rows={[
-                [t("Difference up to the limit", "Diferença até o limite"), t("Side by side; the grid stretches the cards to the same height and the footer goes to the bottom.", "Lado a lado; a grade estica os cards até a mesma altura e o rodapé desce para a base.")],
-                [t(`Difference above ${LIMITE_DE_DIFERENCA.px} px`, `Diferença acima de ${LIMITE_DE_DIFERENCA.px} px`), t("One per row, horizontal cards.", "Um por linha, cards horizontais.")],
-                [t("Difference above 1/3 of the tallest card (and at least 64 px)", "Diferença acima de 1/3 do card mais alto (e de pelo menos 64 px)"), t("One per row, horizontal cards.", "Um por linha, cards horizontais.")],
-                [t("Card with an action (one per row)", "Card com ação (um por linha)"), t("Divider and the action on the right (see The action in the card).", "Divisor e a ação à direita (veja A ação no card).")],
-                [t("Back to side by side", "Volta para lado a lado"), t("Only when the difference falls below 75% of the limit (90 px, or 1/4 and 48 px), so it does not flicker.", "Só quando a diferença cai abaixo de 75% do limite (90 px, ou 1/4 e 48 px), para não piscar.")],
-                [t("One column (phone)", "Uma coluna (celular)"), t("Nothing changes: the cards are already one per row, vertical.", "Nada muda: os cards já ficam um por linha, na vertical.")],
-              ]}
-            />
-            <Callout title={t("Why this limit", "Por que este limite")}>
-              <p>{t(
-                "120 px is about 5 lines of text: an empty area that shows in any card. One third catches small cards: in a 180 px indicator, 60 px empty already looks half empty. The 64 px floor avoids switching for differences the size of the card's own padding.",
-                "120 px são cerca de 5 linhas de texto: uma área vazia que aparece em qualquer card. Um terço pega os cards pequenos: num indicador de 180 px, 60 px vazios já parecem pela metade. O piso de 64 px evita a troca por diferenças do tamanho do próprio respiro do card.",
-              )}</p>
-              <p className="mt-2">{t(
-                "The grid measures again when the width or the content changes (ResizeObserver), before painting, and the switch fades in briefly; with reduced motion, without animation.",
-                "A grade mede de novo quando a largura ou o conteúdo mudam (ResizeObserver), antes da pintura, e a troca entra com um esmaecimento curto; com \"menos movimento\", sem animação.",
-              )}</p>
-            </Callout>
-          </GradeDeCards>
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GradeDeCards, ItemDaGrade } from "@/app/components/ui/grade-de-cards";
-import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/components/ui/card";
-
-<GradeDeCards colunas={{ base: 1, md: 2, lg: 3 }}>      {/* ou larguraMinima={280} */}
-  <Card>
-    <CardMidia tipo="icone"><Search /></CardMidia>      {/* ou tipo="imagem" com <img> */}
-    <CardHeader><CardTitle>…</CardTitle></CardHeader>
-    <CardFooter><Button>…</Button></CardFooter>          {/* na base; no horizontal: divisor e botão no canto inferior direito */}
-  </Card>
-  <ItemDaGrade><Rotulo>…</Rotulo><Card>…</Card></ItemDaGrade>  {/* rótulo + card */}
-</GradeDeCards>
-// data-layout="grade" | "lista"; limiteDeDiferenca={{ px, proporcao, minimo }}; onLayoutChange; layout="grade" | "lista" fixa.
-// Card, PartnerCard e ProductCard ficam horizontais sozinhos na lista (useOrientacaoDoCard); orientacao fixa a orientação.`}</code></pre>
-        </div>
-      </section>
-
-      <section id="card-variants" className="scroll-mt-32">
-        <SectionHeader
-          title={t("With and without photo, with and without button", "Com e sem foto, com e sem botão")}
-          description={t("Choose by content and behaviour, not decoration. A photo only when it adds context; a button only when there is an action.", "Escolha pelo conteúdo e pelo comportamento, não pela decoração. Foto só quando adiciona contexto; botão só quando há uma ação.")}
-        />
-        <GradeDeCards className="gap-4 md:grid-cols-2">
-          <ItemDaGrade>
-            <Rotulo>{t("No photo, no button", "Sem foto, sem botão")}</Rotulo>
-            <SpecCard title={t("Information", "Informação")} description={t("For grouped information to read, with no action.", "Para informações agrupadas para leitura, sem ação.")}>
-              <p className="text-body-sm leading-relaxed text-muted-foreground">{t("Keep the content focused and let the surrounding layout define its width.", "Mantenha o conteúdo focado e deixe o layout ao redor definir sua largura.")}</p>
-            </SpecCard>
-          </ItemDaGrade>
-          <ItemDaGrade>
-            <Rotulo>{t("No photo, with button", "Sem foto, com botão")}</Rotulo>
-            <SpecCard title={t("Task", "Tarefa")} description={t("For one clear action related to the content.", "Para uma ação clara relacionada ao conteúdo.")} footer={<Button size="sm">{t("Continue", "Continuar")}<ChevronRight /></Button>}>
-              <p className="text-body-sm leading-relaxed text-muted-foreground">{t("The button goes in the footer, aligned with the content.", "O botão fica no rodapé, alinhado ao conteúdo.")}</p>
-            </SpecCard>
-          </ItemDaGrade>
-          <ItemDaGrade>
-            <Rotulo>{t("With photo, no button (whole card clickable)", "Com foto, sem botão (card inteiro clicável)")}</Rotulo>
-            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
-              <Card className="flex-1 gap-0 overflow-hidden rounded-lg border-border transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                <img src={FOTO.src} alt="" className="h-32 w-full object-cover" />
-                <CardHeader className="pb-6 pt-5">
-                  <CardTitle className={`${display} flex items-center justify-between gap-2 text-body font-semibold`}>{"Garimpo da Lu"} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></CardTitle>
-                  <CardDescription>{t("The whole surface is the link; there is no other control inside.", "A superfície inteira é o link; não há outro controle dentro.")}</CardDescription>
-                </CardHeader>
-              </Card>
-            </a>
-          </ItemDaGrade>
-          <ItemDaGrade>
-            <Rotulo>{t("With photo and button", "Com foto e botão")}</Rotulo>
-            <Card className="gap-0 overflow-hidden rounded-lg border-border">
-              <img src={FOTO.src} alt={bi(FOTO.alt)} className="h-32 w-full object-cover" />
-              <CardHeader className="pt-5">
-                <CardTitle className={`${display} text-body font-semibold`}>{t("Media card", "Card com mídia")}</CardTitle>
-                <CardDescription>{t("Use meaningful imagery that adds context.", "Use imagens relevantes que adicionem contexto.")}</CardDescription>
-              </CardHeader>
-              <CardFooter className="pt-5"><Button variant="outline" size="sm">{t("Learn more", "Saiba mais")}</Button></CardFooter>
-            </Card>
-          </ItemDaGrade>
-          <div className="md:col-span-2">
-            <Rotulo>{t("Compact", "Compacto")}</Rotulo>
-            <Card className="gap-3 border-border px-4 py-3">
-              <div className="flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <CardTitle className={`${display} text-body-sm font-semibold`}>{t("Compact card", "Card compacto")}</CardTitle>
-                  <CardDescription className="truncate text-label">{t("Dense lists and secondary information.", "Listas densas e informações secundárias.")}</CardDescription>
-                </div>
-                <Button variant="ghost" size="sm">{t("Open", "Abrir")}</Button>
-              </div>
-            </Card>
-          </div>
-        </GradeDeCards>
-      </section>
+      <SecaoIconesNoCard marca="fl" />
 
       <section id="card-actions" className="scroll-mt-32">
         <SectionHeader
@@ -994,7 +750,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             <UsoComLimite />
           </div>
           <div id="card-andamento">
-            <Rotulo>{t("Progress of a long task: state (chip → what is happening and what comes next) → progress → numbers with an informative icon (coloured on a grey base) → actions", "Andamento de uma tarefa longa: estado (chip → o que acontece e o que vem depois) → progresso → números com ícone informativo (colorido na base cinza) → ações")}</Rotulo>
+            <Rotulo>{t("Progress of a long task (example: monthly update of the store base): state (side-bar card: bar colour and large icon → what is happening and what comes next) → progress → numbers with an informative icon → actions (one link + one outline pill)", "Andamento de uma tarefa longa (exemplo: atualização mensal da base de lojas): estado (card com barra lateral: cor da barra e ícone grande → o que acontece e o que vem depois) → progresso → números com ícone informativo → ações (um link + uma pílula de contorno)")}</Rotulo>
             <AndamentoDeTarefa />
           </div>
           <GradeDeCards className="gap-5 lg:grid-cols-2">
@@ -1024,160 +780,6 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             <Rotulo>{t("Choice (plan): name → who it is for → select", "Escolha (plano): nome → para quem → selecionar")}</Rotulo>
             <p className="mb-3 text-body-sm text-muted-foreground">{t("Veja os planos selecionáveis em Estados, logo abaixo. Os cards prontos deste DS (peça, plano, dica e faixa de benefícios) ficam no fim da Parte 1.", "Veja os planos selecionáveis em Estados, logo abaixo. Os cards prontos deste DS (peça, plano, dica e faixa de benefícios) ficam no fim da Parte 1.")}</p>
           </div>
-        </div>
-      </section>
-
-      <section id="card-states" className="scroll-mt-32">
-        <SectionHeader
-          title={t("States", "Estados")}
-          description={t("Only cards with a clear action look interactive. Selection stays visible without relying on colour alone; while content loads, the card keeps its shape.", "Só cards com uma ação clara parecem interativos. A seleção continua visível sem depender só de cor; enquanto o conteúdo carrega, o card mantém o formato.")}
-        />
-        <div className="space-y-6">
-          <div>
-            <Rotulo>{t("Selected", "Selecionado")}</Rotulo>
-            <GradeDeCards className="sm:grid-cols-3 gap-3">
-              {[0, 1, 2].map(index => {
-                const isSelected = selected === index;
-                const labels = [
-                  [t("New", "Nova"), t("From stores and brands", "De lojas e marcas")],
-                  [t("Second hand", "Segunda mão"), t("From thrift shops", "De brechós")],
-                  [t("Either", "Tanto faz"), t("Show both", "Mostrar as duas")],
-                ];
-                return (
-                  <Card key={index} className={`relative gap-4 transition-all ${molduraDoSelecionavel(isSelected)}`}>
-                    {isSelected && <BrilhoDeSelecionado />}
-                    <CardHeader>
-                      <CardTitle className={`${display} text-body font-semibold flex items-center gap-2`}>
-                        {labels[index][0]}
-                        {isSelected && <Check className="h-4 w-4 text-primary" aria-label={t("Selected", "Selecionado")} />}
-                      </CardTitle>
-                      <CardDescription>{labels[index][1]}</CardDescription>
-                    </CardHeader>
-                    <CardFooter>
-                      {/* Selecionado é contorno de 2 px (a espessura da borda do card) com check, fundo no rosa do selecionado (--primary-suave); só a ação principal da área é preenchida. */}
-                      <Button
-                        className={`w-full ${isSelected ? "border-2 border-primary bg-[var(--primary-suave)] text-primary-text hover:bg-[var(--primary-suave)] hover:text-primary-text" : ""}`}
-                        variant="outline"
-                        onClick={() => setSelected(index)}
-                        aria-pressed={isSelected}
-                      >
-                        {isSelected && <Check aria-hidden />}
-                        {isSelected ? t("Selected", "Selecionado") : t("Select", "Selecionar")}
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                );
-              })}
-            </GradeDeCards>
-          </div>
-          <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-            <ItemDaGrade>
-              <Rotulo>{t("Loading", "Carregando")}</Rotulo>
-              <Card className="gap-4 border-border p-6" aria-busy="true" aria-label={t("Loading card", "Carregando card")}>
-                <Skeleton className="h-4 w-2/5" />
-                <Skeleton className="h-3 w-4/5" />
-                <Skeleton className="h-3 w-3/5" />
-                <Skeleton className="mt-2 h-9 w-28 rounded-md" />
-              </Card>
-            </ItemDaGrade>
-            <ItemDaGrade>
-              <Rotulo>{t("Treatment by state", "Tratamento por estado")}</Rotulo>
-              <DataTable
-                head={[t("State", "Estado"), t("Treatment", "Tratamento")]}
-                rows={[
-                  [t("Resting", "Parado"), t("Rule of the background (see How to choose).", "Regra do fundo (veja Como escolher).")],
-                  [t("Hover (clickable card)", "Hover (card clicável)"), t("Stronger border and medium shadow; may rise 2 px.", "Borda mais forte e sombra média; pode subir 2 px.")],
-                  [t("Focus", "Foco"), t("Visible focus ring around the whole card.", "Anel de foco visível em volta do card inteiro.")],
-                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida. aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Botões › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
-                  [t("Loading", "Carregando"), t("Skeleton in the shape of the content and aria-busy.", "Skeleton no formato do conteúdo e aria-busy.")],
-                ]}
-              />
-            </ItemDaGrade>
-          </GradeDeCards>
-        </div>
-      </section>
-
-      <section id="card-animacao" className="scroll-mt-32">
-        <SectionHeader
-          title={t("Animation and where to apply it", "Animação e onde aplicar")}
-          description={t("Cards are static by default. Animation goes on the card that needs attention, never on every card in a grid.", "Cards são estáticos por padrão. A animação vai no card que precisa de atenção, nunca em todos os cards de um grid.")}
-        />
-        <div className="space-y-8">
-          <DataTable
-            head={[t("Animation", "Animação"), t("Where to apply", "Onde aplicar"), t("How many", "Quantos")]}
-            rows={[
-              [t("Lift on hover", "Elevação no hover"), t("Whole clickable cards (lists of stores and pieces).", "Cards inteiros clicáveis (listas de lojas e de peças).")],
-              [t("Wobble (3D tilt)", "Wobble (inclinação 3D)"), t("Recommended plan, premium feature or testimonial, on desktop.", "Plano recomendado, recurso premium ou depoimento, no desktop.")],
-              [t("Shine Border", "Shine Border"), t("Recommended or premium card in a decision group.", "Card recomendado ou premium num grupo de decisão.")],
-              [t("Canvas Reveal", "Canvas Reveal"), t("Feature or differentiator cards in exploration sections.", "Cards de funcionalidade ou diferencial em seções de exploração.")],
-            ].map(([a, b], i) => [a, b, i === 0 ? t("All clickable cards", "Todos os cards clicáveis") : t("One per group", "Um por grupo")])}
-          />
-          <div>
-            <Rotulo>{t("Lift on hover", "Elevação no hover")}</Rotulo>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {["Loja", "Peça", "Brechó"].map(x => (
-                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
-                  <Card className="gap-2 border-border p-5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                    <p className="flex items-center justify-between text-body-sm font-semibold text-foreground">{x} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></p>
-                    <p className="text-body-sm text-muted-foreground">{t("Hover: rises 2 px, stronger border, medium shadow.", "Hover: sobe 2 px, borda mais forte, sombra média.")}</p>
-                  </Card>
-                </a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <Rotulo>{t("Wobble (3D tilt with spotlight)", "Wobble (inclinação 3D com spotlight)")}</Rotulo>
-            <WobbleCardConteudo />
-          </div>
-          <div>
-            <Rotulo>{t("Canvas Reveal", "Canvas Reveal")}</Rotulo>
-            <CanvasRevealCard />
-          </div>
-        </div>
-      </section>
-
-      <section id="card-shine" className="scroll-mt-32">
-        <SectionHeader
-          title="Shine Border"
-          description={t(
-            "An opt-in animated border for a single high-priority card. The effect decorates the card without changing its anatomy, layout or interaction.",
-            "Uma borda animada opcional para um único card de alta prioridade. O efeito decora o card sem alterar sua anatomia, layout ou interação.",
-          )}
-        />
-        <div className="space-y-8">
-          <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-            <Card className="relative gap-5 overflow-hidden border-border">
-              <ShineBorder borderWidth={1} duration={7} shineColor={["var(--primary)", "var(--chart-2)", "var(--primary)"]} />
-              <CardHeader>
-                <span className="mb-2 inline-flex w-fit items-center rounded-full border border-primary/20 bg-[var(--primary-suave)] px-2 py-1 text-caption font-semibold text-primary-text">{t("Recommended", "Recomendado")}</span>
-                <CardTitle className={`${display} text-subtitle font-semibold`}>{t("Plano Essencial", "Plano Essencial")}</CardTitle>
-                <CardDescription>{t("Use Shine Border to call attention to one exceptional option.", "Use Shine Border para chamar atenção para uma única opção excepcional.")}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-baseline gap-1">
-                  <span className={`${display} text-h2 font-semibold text-foreground`}>R$ 19,90</span>
-                  <span className="text-label text-muted-foreground">/{t("month", "mês")}</span>
-                </div>
-              </CardContent>
-              <CardFooter><Button className="w-full">{t("Cadastrar loja", "Cadastrar loja")}</Button></CardFooter>
-            </Card>
-            <div className="space-y-4">
-              <Callout title={t("Opt-in, not a Card default", "Opcional, não padrão do Card")}>
-                <p>{t("Shine Border is composed inside a relative, overflow-hidden card. It is not built into the base Card because most surfaces should remain quiet and static.", "Shine Border é composto dentro de um card relativo com overflow-hidden. Ele não faz parte do Card base porque a maioria das superfícies deve permanecer discreta e estática.")}</p>
-              </Callout>
-              <DataTable
-                head={[t("Rule", "Regra"), t("Guidance", "Orientação")]}
-                rows={[
-                  [t("Quantity", "Quantidade"), t("Use on at most one card in the same decision group.", "Use em no máximo um card no mesmo grupo de decisão.")],
-                  [t("Hierarchy", "Hierarquia"), t("Reserve for recommended, premium or newly highlighted content.", "Reserve para conteúdo recomendado, premium ou recém-destacado.")],
-                  [t("Interaction", "Interação"), t("The border is decorative and never captures pointer events.", "A borda é decorativa e nunca captura eventos de ponteiro.")],
-                  [t("Reduced motion", "Movimento reduzido"), t("The border remains visible but stops animating.", "A borda continua visível, mas deixa de animar.")],
-                  ["Card selecionado", "Estado selecionado padrão: BrilhoDeSelecionado (preset primaria, 2 px) em cima da borda primária de 2 px do card, que continua branco. Com menos movimento, só a borda parada. Usado no CardDePreco e nos cartões de Cards › Estados."],
-                ]}
-              />
-            </div>
-          </GradeDeCards>
-          <ShineBorderConteudo />
         </div>
       </section>
 
@@ -1215,6 +817,316 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
         </GradeDeCards>
       </section>
 
+      <Parte id="card-solido" numero={t("Part 2 · Visual models", "Parte 2 · Modelos visuais")} titulo={t("Solid card", "Card sólido")} texto={t("The default card: an opaque surface for grouping one subject or task. Everything here is recommended.", "O card padrão: superfície opaca para agrupar um assunto ou tarefa. Tudo aqui é recomendado.")} />
+
+      <section id="card-fundos" className="scroll-mt-32">
+        <SectionHeader
+          title={t("By background", "Por fundo")}
+          description={t(
+            "The same light-mode card on the three backgrounds where solid cards are used. A card sitting directly on the page background is always border only, on white or on grey. On a dark background (not the dark theme), the white card drops the border and gains a strong shadow.",
+            "O mesmo card do modo claro nos três fundos em que o card sólido é usado. Card direto sobre o fundo da página é sempre Só borda, no branco ou no cinza. Sobre fundo escuro (não é o tema escuro), o card branco fica sem borda e ganha sombra forte.",
+          )}
+        />
+        <GradeDeCards className="gap-4 md:grid-cols-3">
+          <ItemDaGrade><Rotulo>{t("White background", "Fundo branco")}</Rotulo><CardPorFundo fundo="branco" /></ItemDaGrade>
+          <ItemDaGrade><Rotulo>{t("Light grey background", "Fundo cinza claro")}</Rotulo><CardPorFundo fundo="cinza" /></ItemDaGrade>
+          <ItemDaGrade><Rotulo>{t("Dark background (light mode)", "Fundo escuro (modo claro)")}</Rotulo><CardPorFundo fundo="escuro" /></ItemDaGrade>
+        </GradeDeCards>
+      </section>
+
+      <section id="card-layout" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Border, shadow and radius", "Borda, sombra e raio")}
+          description={t("When each card gets a border or a shadow, and which radius to use. Card dimensions respond to the parent grid; prefer consistent internal spacing over fixed heights.", "Quando o card tem borda ou sombra e qual raio usar. As dimensões respondem ao grid pai; prefira espaçamento interno consistente a alturas fixas.")}
+        />
+        <div className="space-y-6">
+          <GradeDeCards className="gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { nome: t("Border only", "Só borda"), quando: t("Resting card directly on the page background, white or light grey (always).", "Card parado direto sobre o fundo da página, branco ou cinza claro (sempre)."), cls: "border border-border", sombra: undefined },
+              { nome: t("Fading divider", "Divisor suave"), quando: t("Separates the card header from the content; fades out at the sides (DivisorSuave).", "Separa o cabeçalho do card do conteúdo; some nas laterais (DivisorSuave)."), cls: "border border-border", sombra: undefined, divisor: true },
+              { nome: t("Medium shadow", "Sombra média"), quando: t("Hover on a clickable card.", "Hover de card clicável."), cls: "border border-[var(--border-strong)]", sombra: "var(--shadow-md)" },
+              { nome: t("Strong shadow, no border", "Sombra forte, sem borda"), quando: t("Light card on a dark background.", "Card claro sobre fundo escuro."), cls: "", sombra: "var(--shadow-lg)" },
+            ].map(x => (
+              <div key={x.nome} className={cn("rounded-xl bg-card p-5", x.cls)} style={{ boxShadow: x.sombra }}>
+                <p className="text-body-sm font-semibold text-foreground">{x.nome}</p>
+                {"divisor" in x && x.divisor && <DivisorSuave className="my-3" />}
+                <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{x.quando}</p>
+              </div>
+            ))}
+          </GradeDeCards>
+          <GradeDeCards className="gap-4 sm:grid-cols-3">
+            {[
+              { raio: "rounded-xl", valor: "24 px · rounded-xl", uso: t("Default card, lists, forms and data.", "Card padrão, listas, formulários e dados.") },
+              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Media, highlight and partner cards.", "Cards com mídia, de destaque e de convite.") },
+              { raio: "rounded-lg", valor: "16 px · rounded-lg", uso: t("Glass cards (--radius-lg token).", "Cards de vidro (token --radius-lg).") },
+            ].map(x => (
+              <div key={x.uso} className={cn("border border-border bg-card p-5", x.raio)}>
+                <p className="font-mono text-body-sm text-foreground">{x.valor}</p>
+                <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">{x.uso}</p>
+              </div>
+            ))}
+          </GradeDeCards>
+          <GradeDeCards className="gap-5 lg:grid-cols-2">
+            <Panel className="p-5">
+              <SubTitle>{t("Default specification", "Especificação padrão")}</SubTitle>
+              <div className="space-y-3 text-body-sm">
+                {[
+                  [t("Padding", "Padding"), "24px", t("16px for compact cards", "16px para cards compactos")],
+                  [t("Section gap", "Espaço entre seções"), "24px", t("Use 12–16px in dense layouts", "Use 12–16px em layouts densos")],
+                  [t("Radius", "Raio"), "24px · rounded-xl", t("Keep consistent within the same grid", "Mantenha consistente no mesmo grid")],
+                  [t("Border", "Borda"), "1px", t("Use border-border", "Use border-border")],
+                  [t("Elevation", "Elevação"), t("None at rest", "Nenhuma em repouso"), t("On the page background (white or grey) the card is border only; shadow only on hover of a clickable card", "Sobre o fundo da página (branco ou cinza), o card é Só borda; sombra só no hover de card clicável")],
+                ].map(([label, value, note]) => (
+                  <div key={label} className="grid grid-cols-[1fr_auto] gap-3 border-b border-border pb-3 last:border-0 last:pb-0">
+                    <div><p className="font-medium text-foreground">{label}</p><p className="text-muted-foreground">{note}</p></div>
+                    <Mono>{value}</Mono>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+            <Callout title={t("Responsive behavior", "Comportamento responsivo")}>
+              <p>{t(
+                "Let cards fill their grid column. Collapse multi-column content before reducing internal padding.",
+                "Deixe os cards preencherem sua coluna no grid. Reduza conteúdos em múltiplas colunas antes de diminuir o padding interno.",
+              )}</p>
+              <p className="mt-2 font-semibold text-foreground">{t("Rule: a card never scrolls horizontally.", "Regra: um card nunca tem rolagem horizontal.")}</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                <li>{t("Tables: hide the less important columns when space runs out, shorten long text with an ellipsis or turn rows into a list of cards.", "Tabelas: escondem as colunas menos importantes quando falta espaço, encurtam textos longos com reticências ou viram uma lista de cartões.")}</li>
+                <li>{t("Tabs: wrap to the next line when they do not fit.", "Abas: quebram para a linha de baixo quando não cabem.")}</li>
+                <li>{t("Boards (kanban): columns side by side when they fit; on phones, one below the other.", "Quadros (kanban): colunas lado a lado quando cabem; no celular, uma embaixo da outra.")}</li>
+                <li>{t("Galleries and chips: a grid that wraps, never a row that scrolls.", "Galerias e chips: grade que quebra de linha, nunca uma fila que rola.")}</li>
+              </ul>
+              <ResumoDaRegraDasLinhas />
+            </Callout>
+          </GradeDeCards>
+        </div>
+      </section>
+
+      <Parte id="card-vidro" numero={t("Part 2 · Visual models", "Parte 2 · Modelos visuais")} titulo={t("Glass card", "Card de vidro")} texto={t("Translucent surface that blurs what is behind it, for photos, colour or gradients. Only combinations that pass the contrast check (WCAG AA) appear here; to test others, use Test the glass.", "Superfície translúcida que desfoca o que está atrás, para foto, cor ou gradiente. Aqui só aparecem combinações que passam na conferência de contraste (WCAG AA); para testar outras, use Testar o vidro.")} />
+
+      <section id="card-glass" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Finishes: transparency and blur", "Acabamentos: transparência e desfoque")}
+          description={t("Each finish with the tone and opacity that pass the contrast check on the system texture, in the current theme. The props are shown in each card.", "Cada acabamento com o tom e a opacidade que passam na conferência de contraste sobre a textura do sistema, no tema atual. As props aparecem em cada card.")}
+        />
+        <div className="space-y-5">
+          <CenaDeTesteCtx.Provider value={cenaPadrao}>
+            <CenaDoVidro className="p-4 sm:p-5">
+              <GradeDeCards className="gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {aprovados.filter(a => a.cfg).map(a => (
+                  <ItemDaGrade key={a.value} data-acabamento-aprovado={a.value} data-props={propsDoVidro(a.cfg!)}>
+                    <GlassTestCard {...a.cfg!} title={a.label} subtitle={a.desc} />
+                  </ItemDaGrade>
+                ))}
+              </GradeDeCards>
+            </CenaDoVidro>
+          </CenaDeTesteCtx.Provider>
+          {semAprovacao.length > 0 && (
+            <p className="text-body-sm text-muted-foreground">{t("No approved combination on this background in the current theme: ", "Sem combinação aprovada sobre este fundo no tema atual: ")}{semAprovacao.join(", ")}. {t("Test them in Test the glass.", "Teste em Testar o vidro.")}</p>
+          )}
+          <DataTable
+            head={[t("Rule", "Regra"), t("Guidance", "Orientação")]}
+            rows={[
+              [t("Background", "Fundo"), t("Only over colour, image or texture. Check the contrast against the busiest area of the real background.", "Só sobre cor, imagem ou textura. Confira o contraste contra a área mais movimentada do fundo real.")],
+              [t("Quantity", "Quantidade"), t("One to three per view. Glass loses meaning when everything is glass.", "De um a três por tela. O vidro perde sentido quando tudo é vidro.")],
+              [t("Contrast", "Contraste"), t("Light glass at 55% or more for body text; dark glass at 50% or more.", "Vidro claro com 55% ou mais para texto corrido; vidro escuro com 50% ou mais.")],
+              [t("Content", "Conteúdo"), t("Short content: a number, a title, one sentence, one action. Long reading goes on a solid card.", "Conteúdo curto: um número, um título, uma frase, uma ação. Leitura longa vai em card sólido.")],
+              [t("Shape", "Forma"), t("Radius 20 px, light glass edge and the glass shadow; same anatomy and spacing as the solid card.", "Raio de 20 px, borda clara do vidro e a sombra do vidro; mesma anatomia e espaçamentos do card sólido.")],
+              [t("Reduced transparency", "Transparência reduzida"), t("With prefers-reduced-transparency the card becomes solid (card or graphite).", "Com prefers-reduced-transparency o card vira sólido (card ou grafite).")],
+            ]}
+          />
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GlassCard } from "@/app/components/ui/glass-card";
+
+<GlassCard finish="padrao" intensity="forte">…</GlassCard>   {/* Vidro */}
+<GlassCard finish="fosco" tone="clara" interactive>…</GlassCard>`}</code></pre>
+        </div>
+      </section>
+
+      <section id="card-glass-fundos" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Glass by background", "Vidro por fundo")}
+          description={t("Light background, dark background and photo, each with an approved glass. Over a photo the check considers any area of the image, from black to white.", "Fundo claro, fundo escuro e foto, cada um com um vidro aprovado. Sobre foto, a conferência considera qualquer área da imagem, do preto ao branco.")}
+        />
+        <GradeDeCards className="gap-4 lg:grid-cols-3">
+          {([
+            [t("Light background", "Fundo claro"), cenaPadrao, vidroPorFundo.padrao],
+            [t("Dark background", "Fundo escuro"), cenaEscura, vidroPorFundo.escura],
+            [t("Photo", "Foto"), cenaFoto, vidroPorFundo.foto],
+          ] as [string, CenaDeTeste, ConfigVidro | null][]).map(([nome, cena, cfg]) => (
+            <ItemDaGrade key={nome}>
+              <Rotulo>{nome}</Rotulo>
+              <CenaDeTesteCtx.Provider value={cena}>
+                <CenaDoVidro className="h-full p-4 sm:p-5">
+                  {cfg
+                    ? <GlassTestCard compact {...cfg} className="h-full" title={nome} subtitle={propsDoVidro(cfg)} />
+                    : <p className="rounded-md bg-card p-4 text-body-sm text-foreground">{t("No approved glass on this background in the current theme: use a solid card.", "Sem vidro aprovado neste fundo no tema atual: use card sólido.")}</p>}
+                </CenaDoVidro>
+              </CenaDeTesteCtx.Provider>
+            </ItemDaGrade>
+          ))}
+        </GradeDeCards>
+      </section>
+
+      <section id="card-glass-conteudo" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Glass with content", "Vidro com conteúdo")}
+          description={t("Number in focus, whole clickable card with lift on hover, and call to action with a button, all with an approved glass. Same anatomy, border and radius rules as the solid card.", "Número em destaque, card inteiro clicável com elevação no hover e chamada com botão, todos com um vidro aprovado. Mesmas regras de anatomia, borda e raio do card sólido.")}
+        />
+        {vidroConteudo ? (
+          <>
+          <Rotulo><span className="font-mono normal-case tracking-normal">{propsDoVidro(vidroConteudo)}</span></Rotulo>
+          <CenaDeTesteCtx.Provider value={cenaPadrao}>
+            <CenaDoVidro>
+              <GradeDeCards className="gap-5 md:grid-cols-3">
+                <GlassCard {...vidroConteudo}>
+                  <p className={`text-caption font-semibold uppercase tracking-[0.08em] ${corSub(vidroConteudo)}`}>{"Peças salvas esta semana"}</p>
+                  <p className={`${display} mt-2 text-display-md font-bold leading-none tracking-[-0.03em]`}>128</p>
+                  <p className={`mt-2 text-body-sm ${corSub(vidroConteudo)}`}>{"+24% em relação à semana passada"}</p>
+                </GlassCard>
+                <GlassCard {...vidroConteudo} interactive tabIndex={0} role="link">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className={`inline-flex items-center gap-1 text-caption font-semibold uppercase tracking-[0.08em] ${corSub(vidroConteudo)}`}><MapPin className="h-3 w-3" aria-hidden /> {"Brechó · 1,2 km"}</p>
+                      <p className={`${display} mt-2 text-subtitle font-semibold tracking-[-0.01em]`}>Garimpo da Lu</p>
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+                  </div>
+                  <p className={`mt-2 text-body-sm leading-relaxed ${corSub(vidroConteudo)}`}>{"Vintage, jeans e acessórios. Aberto até as 19h."}</p>
+                  <div className="mt-4"><AvatarCircles size="sm" numPeople={12} avatarUrls={[1, 2, 3].map(i => ({ imageUrl: `${import.meta.env.BASE_URL}avatares/avatar-${i}.svg`, profileUrl: "#card-glass-conteudo", name: `Pessoa ${i}` }))} /></div>
+                </GlassCard>
+                <GlassCard {...vidroConteudo}>
+                  <p className="text-caption font-semibold uppercase tracking-[0.08em] text-[var(--primary-text,var(--primary))]">{"Para quem procura"}</p>
+                  <p className={`${display} mt-2 text-subtitle font-semibold tracking-[-0.01em]`}>{"Encontre por foto"}</p>
+                  <p className={`mt-2 text-body-sm leading-relaxed ${corSub(vidroConteudo)}`}>{"Tire uma foto da peça e veja quem vende perto de você."}</p>
+                  <Button className="mt-4 w-full rounded-full">{"Buscar por foto"}</Button>
+                </GlassCard>
+              </GradeDeCards>
+            </CenaDoVidro>
+          </CenaDeTesteCtx.Provider>
+          </>
+        ) : (
+          <p className="text-body-sm text-muted-foreground">{t("No approved glass for content in the current theme.", "Sem vidro aprovado para conteúdo no tema atual.")}</p>
+        )}
+      </section>
+
+      <section id="card-glass-escuro" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Glass in the dark theme (panel)", "Vidro no tema escuro (painel)")}
+          description={t(
+            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro as the concept panel of the hero, over diffuse brand lights. Boxes inside the glass are outlined: no gray fill, only a light border.",
+            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro do painel conceitual do hero, sobre luzes difusas nas cores da marca. As caixas dentro do vidro são vazadas: sem preenchimento cinza, só borda clara.",
+          )}
+        />
+        <div className="space-y-6">
+          <div className="dark relative isolate overflow-x-clip rounded-xl bg-[var(--graphite-950)] p-6 text-foreground sm:p-10">
+            <LuzesDifusas variante="esquerda" />
+            <GradeDeCards className="gap-5 lg:grid-cols-[1.2fr_1fr]">
+              <GlassCard finish="painel" tone="escura" className="rounded-xl">
+                <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-primary-text">{"Procura"}</p>
+                <p className={`${display} m-0 mt-2 text-h3 font-bold leading-tight tracking-[-0.02em] text-white`}>{"Seu próximo cliente já sabe o que procura."}</p>
+                <p className="m-0 mt-3 text-body leading-relaxed text-white/70">{"Caixas internas vazadas: só a borda clara, sem fundo cinza."}</p>
+                <div className="mt-5 flex h-12 items-center gap-2 rounded-md border border-white/15 px-3 text-body-sm text-white">
+                  <Search className="h-4 w-4 text-primary-text" aria-hidden /> {"Vestido midi floral rosa"}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-white/12 p-3 text-body-sm">
+                  <span className="text-white">{"Vestido Ana Rosa"}<span className="block text-label text-white/70">{"For Ladies · R$ 329,90"}</span></span>
+                  <ChevronRight className="h-4 w-4 text-white/70" aria-hidden />
+                </div>
+                <p className="m-0 mt-4 text-caption font-mono text-white/60">{'finish="painel" tone="escura"'}</p>
+              </GlassCard>
+              <GlassCard finish="painel" tone="escura" className="flex items-center gap-5 rounded-xl">
+                <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[var(--primary-muted)] text-primary-text"><Store className="h-6 w-6" /></span>
+                <div>
+                  <p className={`${display} m-0 text-h4 font-bold leading-snug tracking-[-0.015em] text-white`}>{"Uma identidade que representa sua loja."}</p>
+                  <p className="m-0 mt-2 text-body-sm leading-relaxed text-white/70">{"Card de benefício no mesmo vidro, com ícone em base rosa clara."}</p>
+                </div>
+              </GlassCard>
+            </GradeDeCards>
+          </div>
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GlassCard } from "@/app/components/ui/glass-card";
+import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
+
+<section className="relative isolate overflow-x-clip">
+  <LuzesDifusas variante="esquerda" />          {/* "hero" com dissolver no hero; alterne "direita" */}
+  <GlassCard finish="painel" tone="escura">
+    <div className="rounded-md border border-white/15">…</div>   {/* caixa vazada */}
+  </GlassCard>
+</section>`}</code></pre>
+          <TokenTable groups={[{
+            group: t("Dark theme glass", "Vidro do tema escuro"),
+            tokens: [
+              { name: "finish painel", description: t("Card of dark pages", "Card das páginas escuras"), light: "graphite-950 55% · blur 8 px · border white 12% · shadow-xl" },
+              { name: "luzes-difusas", description: t("Lights behind the section", "Luzes atrás da seção"), light: "primary 25% · violet 18% · pink-700 30% · blur-3xl" },
+              { name: "caixa vazada", description: t("Boxes inside the glass", "Caixas dentro do vidro"), light: "transparent · border white 12–15%" },
+            ],
+          }]} />
+        </div>
+      </section>
+
+      <Parte id="card-testar" numero={t("Part 2 · Visual models", "Parte 2 · Modelos visuais")} titulo={t("Test the glass", "Testar o vidro")} texto={t("A workbench, not a recommendation: combine finish, tone, opacity, blur and background, and read the contrast check of each card. Combinations that fail show an alert.", "Uma bancada de teste, não uma recomendação: combine acabamento, tom, opacidade, desfoque e fundo, e leia a conferência de contraste de cada card. Combinações que falham mostram um alerta.")} />
+
+      <section id="card-glass-teste" className="scroll-mt-32">
+        <GlassFinishPicker />
+      </section>
+
+      <Parte id="card-parte-tipos" numero={t("Part 3", "Parte 3")} titulo={t("Card types", "Tipos de card")} texto={t("The application scenarios: each type has its own anatomy and a ready-made component when it exists.", "Os cenários de aplicação: cada tipo tem a sua anatomia e um componente pronto quando existe.")} />
+
+      <section id="card-variants" className="scroll-mt-32">
+        <SectionHeader
+          title={t("With and without photo, with and without button", "Com e sem foto, com e sem botão")}
+          description={t("Choose by content and behaviour, not decoration. A photo only when it adds context; a button only when there is an action.", "Escolha pelo conteúdo e pelo comportamento, não pela decoração. Foto só quando adiciona contexto; botão só quando há uma ação.")}
+        />
+        <GradeDeCards className="gap-4 md:grid-cols-2">
+          <ItemDaGrade>
+            <Rotulo>{t("No photo, no button", "Sem foto, sem botão")}</Rotulo>
+            <SpecCard title={t("Information", "Informação")} description={t("For grouped information to read, with no action.", "Para informações agrupadas para leitura, sem ação.")}>
+              <p className="text-body-sm leading-relaxed text-muted-foreground">{t("Keep the content focused and let the surrounding layout define its width.", "Mantenha o conteúdo focado e deixe o layout ao redor definir sua largura.")}</p>
+            </SpecCard>
+          </ItemDaGrade>
+          <ItemDaGrade>
+            <Rotulo>{t("No photo, with button", "Sem foto, com botão")}</Rotulo>
+            <SpecCard title={t("Task", "Tarefa")} description={t("For one clear action related to the content.", "Para uma ação clara relacionada ao conteúdo.")} footer={<Button size="sm">{t("Continue", "Continuar")}<ChevronRight /></Button>}>
+              <p className="text-body-sm leading-relaxed text-muted-foreground">{t("The button goes in the footer, aligned with the content.", "O botão fica no rodapé, alinhado ao conteúdo.")}</p>
+            </SpecCard>
+          </ItemDaGrade>
+          <ItemDaGrade>
+            <Rotulo>{t("With photo, no button (whole card clickable)", "Com foto, sem botão (card inteiro clicável)")}</Rotulo>
+            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
+              <Card className="flex-1 gap-0 overflow-hidden rounded-lg border-border transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                <img src={FOTO.src} alt="" className="h-32 w-full object-cover" />
+                <CardHeader className="pb-6 pt-5">
+                  <CardTitle className={`${display} flex items-center justify-between gap-2 text-body font-semibold`}>{"Garimpo da Lu"} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></CardTitle>
+                  <CardDescription>{t("The whole surface is the link; there is no other control inside.", "A superfície inteira é o link; não há outro controle dentro.")}</CardDescription>
+                </CardHeader>
+              </Card>
+            </a>
+          </ItemDaGrade>
+          <ItemDaGrade>
+            <Rotulo>{t("With photo and button", "Com foto e botão")}</Rotulo>
+            <Card className="gap-0 overflow-hidden rounded-lg border-border">
+              <img src={FOTO.src} alt={bi(FOTO.alt)} className="h-32 w-full object-cover" />
+              <CardHeader className="pt-5">
+                <CardTitle className={`${display} text-body font-semibold`}>{t("Media card", "Card com mídia")}</CardTitle>
+                <CardDescription>{t("Use meaningful imagery that adds context.", "Use imagens relevantes que adicionem contexto.")}</CardDescription>
+              </CardHeader>
+              <CardFooter className="pt-5"><Button variant="outline" size="sm">{t("Learn more", "Saiba mais")}</Button></CardFooter>
+            </Card>
+          </ItemDaGrade>
+          <div className="md:col-span-2">
+            <Rotulo>{t("Compact", "Compacto")}</Rotulo>
+            <Card className="gap-3 border-border px-4 py-3">
+              <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <CardTitle className={`${display} text-body-sm font-semibold`}>{t("Compact card", "Card compacto")}</CardTitle>
+                  <CardDescription className="truncate text-label">{t("Dense lists and secondary information.", "Listas densas e informações secundárias.")}</CardDescription>
+                </div>
+                <Button variant="ghost" size="sm">{t("Open", "Abrir")}</Button>
+              </div>
+            </Card>
+          </div>
+        </GradeDeCards>
+      </section>
+
       <section id="card-partner" className="scroll-mt-32">
         <SectionHeader title={t("Ready-made component: partner invitation card", "Componente pronto: card de convite ao parceiro")} description={t('Convite ao lojista para criar o perfil da loja: selo, título com destaque, benefício em uma frase, ação principal e link secundário. Vertical para colunas e fim de página; horizontal para faixas entre seções.', 'Convite ao lojista para criar o perfil da loja: selo, título com destaque, benefício em uma frase, ação principal e link secundário. Vertical para colunas e fim de página; horizontal para faixas entre seções.')} />
         <div className="space-y-8">
@@ -1228,34 +1140,34 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
               <PartnerCard size="g" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
             </div>
           </div>
-          <div>
-            <SubTitle>{t("With numbers and the pink outline action", "Com números e a ação de contorno rosa")}</SubTitle>
-            <GradeDeCards className="gap-5 md:grid-cols-3">
-              <ItemDaGrade>
-                <Rotulo>{t("Pink outline (default of this model)", "Contorno rosa (o padrão deste modelo)")}</Rotulo>
-                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Conferir lojas da região", href: "#", variante: "contorno-marca" }} divisorDaAcao={false} />
-              </ItemDaGrade>
-              <ItemDaGrade>
-                <Rotulo>{t("Grey outline (neutral action)", "Contorno cinza (ação neutra)")}</Rotulo>
-                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Ver detalhes", href: "#", variante: "secundaria" }} divisorDaAcao={false} />
-              </ItemDaGrade>
-              <ItemDaGrade>
-                <Rotulo>{t("Disabled", "Desabilitado")}</Rotulo>
-                <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+0", rotulo: "novas lojas" }]} cta={{ label: "Conferir lojas da região", variante: "contorno-marca", desabilitado: true }} divisorDaAcao={false} />
-              </ItemDaGrade>
-            </GradeDeCards>
-            <div className="mt-5 max-w-[390px]">
-              <Rotulo>{t("Compact format (narrow screens): the whole card is the action", "Formato enxuto (telas estreitas): o card inteiro é a ação")}</Rotulo>
-              <PartnerCard formato="enxuto" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas" cta={{ label: "Ver a região no mapa", onClick: () => {} }} />
-            </div>
-            <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 text-body-sm text-muted-foreground">
-              <li>{t("formato=\"enxuto\": horizontal and short, for narrow screens: icon on the brand base, the title in up to two lines (the highlight in the brand colour) and the chevron; the whole card is the link (cta.href) or the button (cta.onClick), with hover (border and shadow xs), keyboard focus ring and a light press. No eyebrow, description, numbers or button. The name read is the title plus cta.label.", "formato=\"enxuto\": horizontal e curto, para telas estreitas: ícone na base da marca, o título em até duas linhas (o destaque na cor da marca) e a seta; o card inteiro é o link (cta.href) ou o botão (cta.onClick), com hover (borda e sombra xs), anel de foco do teclado e um leve afundar no toque. Sem selo, descrição, números nem botão. O nome lido é o título mais o cta.label.")}</li>
-              <li>{t("numeros: two or three big numbers side by side, with a divider and the label below; destaque paints the number in the brand tone (large text only).", "numeros: dois ou três números grandes lado a lado, com divisória e o rótulo embaixo; destaque pinta o número no tom do lenço (só texto grande).")}</li>
-              <li>{t("cta.variante \"contorno-marca\": the action of this card when it highlights a number or a place and another filled action is already in the same area (for example, the selected-region card of a map). Border and text in --primary-text (6.4:1 on white; pink-300 in the dark theme), transparent background; hover with the primary at 6% in the background, touch at 12%; keyboard focus with the DS ring; disabled is the DS disabled button.", "cta.variante \"contorno-marca\": a ação deste card quando ele destaca um número ou um lugar e outra ação cheia já está na mesma área (por exemplo, o cartão da região escolhida de um mapa). Borda e texto em --primary-text (6,4:1 sobre o branco; pink-300 no tema escuro), fundo transparente; hover com a primária a 6% no fundo, toque a 12%; foco do teclado com o anel do DS; desabilitado é o botão desabilitado do DS.")}</li>
-              <li>{t("Pink or grey: pink when the action continues the highlight (\"check the stores of this region\"); grey (\"secundaria\") for a neutral action that should not compete with the brand. Filled (\"principal\") only when the card is the only call to action of the area.", "Rosa ou cinza: rosa quando a ação continua o destaque (\"conferir as lojas desta região\"); cinza (\"secundaria\") para uma ação neutra, que não deve competir com a marca. Cheia (\"principal\") só quando o card é a única chamada da área.")}</li>
-              <li>{t("divisorDaAcao={false}: no line above the action (short card; the spacing already separates it).", "divisorDaAcao={false}: sem a linha acima da ação (card curto; o respiro já separa a ação).")}</li>
-            </ul>
+        <div>
+          <SubTitle>{t("With numbers and the pink outline action", "Com números e a ação de contorno rosa")}</SubTitle>
+          <GradeDeCards className="gap-5 md:grid-cols-3">
+            <ItemDaGrade>
+              <Rotulo>{t("Pink outline (default of this model)", "Contorno rosa (o padrão deste modelo)")}</Rotulo>
+              <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Conferir lojas da região", href: "#", variante: "contorno-marca" }} divisorDaAcao={false} />
+            </ItemDaGrade>
+            <ItemDaGrade>
+              <Rotulo>{t("Grey outline (neutral action)", "Contorno cinza (ação neutra)")}</Rotulo>
+              <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas lojas", destaque: true }]} cta={{ label: "Ver detalhes", href: "#", variante: "secundaria" }} divisorDaAcao={false} />
+            </ItemDaGrade>
+            <ItemDaGrade>
+              <Rotulo>{t("Disabled", "Desabilitado")}</Rotulo>
+              <PartnerCard size="p" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas." numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+0", rotulo: "novas lojas" }]} cta={{ label: "Conferir lojas da região", variante: "contorno-marca", desabilitado: true }} divisorDaAcao={false} />
+            </ItemDaGrade>
+          </GradeDeCards>
+          <div className="mt-5 max-w-[390px]">
+            <Rotulo>{t("Compact format (narrow screens): the whole card is the action", "Formato enxuto (telas estreitas): o card inteiro é a ação")}</Rotulo>
+            <PartnerCard formato="enxuto" visual={<Store aria-hidden />} title="A **Região 5** é a que tem mais lojas" cta={{ label: "Ver a região no mapa", onClick: () => {} }} />
           </div>
+          <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 text-body-sm text-muted-foreground">
+            <li>{t("formato=\"enxuto\": horizontal and short, for narrow screens: icon on the brand base, the title in up to two lines (the highlight in the brand colour) and the chevron; the whole card is the link (cta.href) or the button (cta.onClick), with hover (border and shadow xs), keyboard focus ring and a light press. No eyebrow, description, numbers or button. The name read is the title plus cta.label.", "formato=\"enxuto\": horizontal e curto, para telas estreitas: ícone na base da marca, o título em até duas linhas (o destaque na cor da marca) e a seta; o card inteiro é o link (cta.href) ou o botão (cta.onClick), com hover (borda e sombra xs), anel de foco do teclado e um leve afundar no toque. Sem selo, descrição, números nem botão. O nome lido é o título mais o cta.label.")}</li>
+            <li>{t("numeros: two or three big numbers side by side, with a divider and the label below; destaque paints the number in the brand tone (large text only).", "numeros: dois ou três números grandes lado a lado, com divisória e o rótulo embaixo; destaque pinta o número no tom do lenço (só texto grande).")}</li>
+            <li>{t("cta.variante \"contorno-marca\": the action of this card when it highlights a number or a place and another filled action is already in the same area (for example, the selected-region card of a map). Border and text in --primary-text (6.4:1 on white; pink-300 in the dark theme), transparent background; hover with the primary at 6% in the background, touch at 12%; keyboard focus with the DS ring; disabled is the DS disabled button.", "cta.variante \"contorno-marca\": a ação deste card quando ele destaca um número ou um lugar e outra ação cheia já está na mesma área (por exemplo, o cartão da região escolhida de um mapa). Borda e texto em --primary-text (6,4:1 sobre o branco; pink-300 no tema escuro), fundo transparente; hover com a primária a 6% no fundo, toque a 12%; foco do teclado com o anel do DS; desabilitado é o botão desabilitado do DS.")}</li>
+            <li>{t("Pink or grey: pink when the action continues the highlight (\"check the stores of this region\"); grey (\"secundaria\") for a neutral action that should not compete with the brand. Filled (\"principal\") only when the card is the only call to action of the area.", "Rosa ou cinza: rosa quando a ação continua o destaque (\"conferir as lojas desta região\"); cinza (\"secundaria\") para uma ação neutra, que não deve competir com a marca. Cheia (\"principal\") só quando o card é a única chamada da área.")}</li>
+            <li>{t("divisorDaAcao={false}: no line above the action (short card; the spacing already separates it).", "divisorDaAcao={false}: sem a linha acima da ação (card curto; o respiro já separa a ação).")}</li>
+          </ul>
+        </div>
           <div>
             <SubTitle>{t("Horizontal — sizes S, M and L", "Horizontal — tamanhos P, M e G")}</SubTitle>
             <div className="space-y-5">
@@ -1277,8 +1189,15 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
 <PartnerCard orientation="horizontal" size="m" eyebrow="…" title="… **destaque** …" description="…" cta={{ label: "…", href: "/…" }} />
 <PartnerCard size="p" visual={<Store />} title="… **destaque** …" numeros={[{ valor: "240", rotulo: "lojas" }, { valor: "+12", rotulo: "novas", destaque: true }]}
   cta={{ label: "…", href: "/…", variante: "contorno-marca" }} divisorDaAcao={false} />`}</code></pre>
+          <ContornoRosaNoConvite marca="fl" />
         </div>
       </section>
+
+      <SecaoCardDePublicacao marca="fl" foto={FOTO.src} alt={bi(FOTO.alt)} />
+
+      <SecaoCardDePromocao marca="fl" foto={FOTO.src} alt={bi(FOTO.alt)} />
+
+      <SecaoCardDePerfilDaLoja foto={FOTO.src} alt={bi(FOTO.alt)} />
 
       <section id="card-produto" className="scroll-mt-32">
         <SectionHeader
@@ -1312,7 +1231,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
               <ProductCard orientation="horizontal" compacto nome="Calça jeans wide leg" loja="Movimento Livre" estilo="Casual" preco={189.9} precoAntigo={249.9} novo icone="calca" estoque={{ quantidade: 8, atualizadoHa: "há 1 dia" }} cta={{ href: "#card-produto" }} />
               <ProductCard orientation="horizontal" compacto nome="Vestido midi floral com mangas bufantes e cinto de amarrar" loja="Casa Flor" estilo="Romântico" preco={259} icone="vestido" estoque={{ quantidade: 1, atualizadoHa: "há 3 h" }} cta={{ href: "#card-produto" }} />
             </GradeDeCards>
-            <p className="mt-2 text-label text-muted-foreground">{t("Image on the left (144 to 192 px; 112 to 144 px compact), content on the right. For result lists, favorites in list view and the store's piece list. Second row: compact density.", "Imagem à esquerda (144 a 192 px; 112 a 144 px no compacto), conteúdo à direita. Para listas de resultados, favoritos em lista e a lista de peças da loja. Segunda linha: densidade compacta.")}</p>
+            <p className="mt-2 text-label text-muted-foreground">{t("Image on the left, 2/5 of the width (1/3 compact), between 112 and 192 px, on the whole height; content on the right with no gaps between price and stock; actions at the bottom. For result lists, favorites in list view and the store's piece list. Second row: compact density.", "Imagem à esquerda, com 2/5 da largura (1/3 no compacto), entre 112 e 192 px, na altura inteira; conteúdo à direita sem sobras entre o preço e o estoque; ações embaixo. Para listas de resultados, favoritos em lista e a lista de peças da loja. Segunda linha: densidade compacta.")}</p>
           </div>
           <GradeDeCards className="gap-5 lg:grid-cols-2 [&>*]:min-w-0">
             <DataTable
@@ -1429,178 +1348,282 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
         </div>
       </section>
 
-      {/* ═══ PARTE 2: CARD DE VIDRO ═══ */}
-      <SecaoCardDePublicacao marca="fl" foto={FOTO.src} alt={bi(FOTO.alt)} />
+      <SecaoCardsComGrafico marca="fl" />
 
-      <Parte id="card-vidro" numero={t("Part 2", "Parte 2")} titulo={t("Glass card", "Card de vidro")} texto={t("Translucent surface that blurs what is behind it, for photos, colour or gradients. Only combinations that pass the contrast check (WCAG AA) appear here; to test others, use Test the glass.", "Superfície translúcida que desfoca o que está atrás, para foto, cor ou gradiente. Aqui só aparecem combinações que passam na conferência de contraste (WCAG AA); para testar outras, use Testar o vidro.")} />
+      <Parte id="card-parte-estados" numero={t("Part 4", "Parte 4")} titulo={t("States", "Estados")} texto={t("What can happen to a card: resting, hover, focus, selected, loading and disabled.", "O que pode acontecer com um card: parado, hover, foco, selecionado, carregando e desabilitado.")} />
 
-      <section id="card-glass" className="scroll-mt-32">
+      <section id="card-states" className="scroll-mt-32">
         <SectionHeader
-          title={t("Finishes: transparency and blur", "Acabamentos: transparência e desfoque")}
-          description={t("Each finish with the tone and opacity that pass the contrast check on the system texture, in the current theme. The props are shown in each card.", "Cada acabamento com o tom e a opacidade que passam na conferência de contraste sobre a textura do sistema, no tema atual. As props aparecem em cada card.")}
+          title={t("States", "Estados")}
+          description={t("Only cards with a clear action look interactive. Selection stays visible without relying on colour alone; while content loads, the card keeps its shape.", "Só cards com uma ação clara parecem interativos. A seleção continua visível sem depender só de cor; enquanto o conteúdo carrega, o card mantém o formato.")}
         />
-        <div className="space-y-5">
-          <CenaDeTesteCtx.Provider value={cenaPadrao}>
-            <CenaDoVidro className="p-4 sm:p-5">
-              <GradeDeCards className="gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {aprovados.filter(a => a.cfg).map(a => (
-                  <ItemDaGrade key={a.value} data-acabamento-aprovado={a.value} data-props={propsDoVidro(a.cfg!)}>
-                    <GlassTestCard {...a.cfg!} title={a.label} subtitle={a.desc} />
-                  </ItemDaGrade>
-                ))}
-              </GradeDeCards>
-            </CenaDoVidro>
-          </CenaDeTesteCtx.Provider>
-          {semAprovacao.length > 0 && (
-            <p className="text-body-sm text-muted-foreground">{t("No approved combination on this background in the current theme: ", "Sem combinação aprovada sobre este fundo no tema atual: ")}{semAprovacao.join(", ")}. {t("Test them in Test the glass.", "Teste em Testar o vidro.")}</p>
-          )}
-          <DataTable
-            head={[t("Rule", "Regra"), t("Guidance", "Orientação")]}
-            rows={[
-              [t("Background", "Fundo"), t("Only over colour, image or texture. Check the contrast against the busiest area of the real background.", "Só sobre cor, imagem ou textura. Confira o contraste contra a área mais movimentada do fundo real.")],
-              [t("Quantity", "Quantidade"), t("One to three per view. Glass loses meaning when everything is glass.", "De um a três por tela. O vidro perde sentido quando tudo é vidro.")],
-              [t("Contrast", "Contraste"), t("Light glass at 55% or more for body text; dark glass at 50% or more.", "Vidro claro com 55% ou mais para texto corrido; vidro escuro com 50% ou mais.")],
-              [t("Content", "Conteúdo"), t("Short content: a number, a title, one sentence, one action. Long reading goes on a solid card.", "Conteúdo curto: um número, um título, uma frase, uma ação. Leitura longa vai em card sólido.")],
-              [t("Shape", "Forma"), t("Radius 20 px, light glass edge and the glass shadow; same anatomy and spacing as the solid card.", "Raio de 20 px, borda clara do vidro e a sombra do vidro; mesma anatomia e espaçamentos do card sólido.")],
-              [t("Reduced transparency", "Transparência reduzida"), t("With prefers-reduced-transparency the card becomes solid (card or graphite).", "Com prefers-reduced-transparency o card vira sólido (card ou grafite).")],
-            ]}
-          />
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GlassCard } from "@/app/components/ui/glass-card";
-
-<GlassCard finish="padrao" intensity="forte">…</GlassCard>   {/* Vidro */}
-<GlassCard finish="fosco" tone="clara" interactive>…</GlassCard>`}</code></pre>
+        <div className="space-y-6">
+          <div>
+            <Rotulo>{t("Selected", "Selecionado")}</Rotulo>
+            <GradeDeCards className="sm:grid-cols-3 gap-3">
+              {[0, 1, 2].map(index => {
+                const isSelected = selected === index;
+                const labels = [
+                  [t("New", "Nova"), t("From stores and brands", "De lojas e marcas")],
+                  [t("Second hand", "Segunda mão"), t("From thrift shops", "De brechós")],
+                  [t("Either", "Tanto faz"), t("Show both", "Mostrar as duas")],
+                ];
+                return (
+                  <Card key={index} className={`relative gap-4 transition-all ${molduraDoSelecionavel(isSelected)}`}>
+                    {isSelected && <BrilhoDeSelecionado />}
+                    <CardHeader>
+                      <CardTitle className={`${display} text-body font-semibold flex items-center gap-2`}>
+                        {labels[index][0]}
+                        {isSelected && <Check className="h-4 w-4 text-primary" aria-label={t("Selected", "Selecionado")} />}
+                      </CardTitle>
+                      <CardDescription>{labels[index][1]}</CardDescription>
+                    </CardHeader>
+                    <CardFooter>
+                      {/* Selecionado é contorno de 2 px (a espessura da borda do card) com check, fundo no rosa do selecionado (--primary-suave); só a ação principal da área é preenchida. */}
+                      <Button
+                        className={`w-full ${isSelected ? "border-2 border-primary bg-[var(--primary-suave)] text-primary-text hover:bg-[var(--primary-suave)] hover:text-primary-text" : ""}`}
+                        variant="outline"
+                        onClick={() => setSelected(index)}
+                        aria-pressed={isSelected}
+                      >
+                        {isSelected && <Check aria-hidden />}
+                        {isSelected ? t("Selected", "Selecionado") : t("Select", "Selecionar")}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                );
+              })}
+            </GradeDeCards>
+          </div>
+          <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <ItemDaGrade>
+              <Rotulo>{t("Loading", "Carregando")}</Rotulo>
+              <EsqueletoDoCard modelo="padrao" rotulo={t("Loading card", "Carregando card")} />
+            </ItemDaGrade>
+            <ItemDaGrade>
+              <Rotulo>{t("Treatment by state", "Tratamento por estado")}</Rotulo>
+              <DataTable
+                head={[t("State", "Estado"), t("Treatment", "Tratamento")]}
+                rows={[
+                  [t("Resting", "Parado"), t("Rule of the background (see How to choose).", "Regra do fundo (veja Como escolher).")],
+                  [t("Hover (clickable card)", "Hover (card clicável)"), t("Stronger border and medium shadow; may rise 2 px.", "Borda mais forte e sombra média; pode subir 2 px.")],
+                  [t("Focus", "Foco"), t("Visible focus ring around the whole card.", "Anel de foco visível em volta do card inteiro.")],
+                  [t("Selected", "Selecionado"), "Card branco com borda primária de 2 px e o brilho animado por cima (BrilhoDeSelecionado, de ui/shine-border, preset primaria; com menos movimento, só a borda parada); check no título; o botão vira contorno de 2 px na primária, a mesma espessura da borda, com “✓ Selecionado”, texto --primary-text e fundo no rosa do selecionado (--primary-suave; hover dos outros no cinza claro, --accent). Só a ação principal da área é preenchida. aria-pressed, ou role=\"radio\" quando a escolha é de um grupo. A borda é a moldura comum dos cards que se escolhem (molduraDoSelecionavel), a mesma do Cartão de escolha (Botões › Cartões de escolha), que é o componente pronto para escolha única num formulário."],
+                  [t("Loading", "Carregando"), t("EsqueletoDoCard with the anatomy of the card that will appear, soft sheen (still with reduced motion) and aria-busy. See Loading, below.", "EsqueletoDoCard com a anatomia do card que vai aparecer, brilho suave (parado com menos movimento) e aria-busy. Veja Carregando, logo abaixo.")],
+                ]}
+              />
+            </ItemDaGrade>
+          </GradeDeCards>
         </div>
       </section>
 
-      <section id="card-glass-fundos" className="scroll-mt-32">
+      <SecaoCarregandoNoCard />
+
+      <Parte id="card-parte-comportamentos" numero={t("Part 5", "Parte 5")} titulo={t("Behaviours", "Comportamentos")} texto={t("How cards adapt to the space: orientation, same height in the row and responsiveness.", "Como os cards se adaptam ao espaço: orientação, mesma altura na linha e responsividade.")} />
+
+      <section id="card-orientacao" className="scroll-mt-32">
         <SectionHeader
-          title={t("Glass by background", "Vidro por fundo")}
-          description={t("Light background, dark background and photo, each with an approved glass. Over a photo the check considers any area of the image, from black to white.", "Fundo claro, fundo escuro e foto, cada um com um vidro aprovado. Sobre foto, a conferência considera qualquer área da imagem, do preto ao branco.")}
+          title={t("Vertical and horizontal", "Vertical e horizontal")}
+          description={t("Vertical for grids of 2 to 4 columns; horizontal for lists and full-width bands. On phones, the horizontal card becomes vertical.", "Vertical para grids de 2 a 4 colunas; horizontal para listas e faixas de largura inteira. No celular, o card horizontal vira vertical.")}
         />
-        <GradeDeCards className="gap-4 lg:grid-cols-3">
-          {([
-            [t("Light background", "Fundo claro"), cenaPadrao, vidroPorFundo.padrao],
-            [t("Dark background", "Fundo escuro"), cenaEscura, vidroPorFundo.escura],
-            [t("Photo", "Foto"), cenaFoto, vidroPorFundo.foto],
-          ] as [string, CenaDeTeste, ConfigVidro | null][]).map(([nome, cena, cfg]) => (
-            <ItemDaGrade key={nome}>
-              <Rotulo>{nome}</Rotulo>
-              <CenaDeTesteCtx.Provider value={cena}>
-                <CenaDoVidro className="h-full p-4 sm:p-5">
-                  {cfg
-                    ? <GlassTestCard compact {...cfg} className="h-full" title={nome} subtitle={propsDoVidro(cfg)} />
-                    : <p className="rounded-md bg-card p-4 text-body-sm text-foreground">{t("No approved glass on this background in the current theme: use a solid card.", "Sem vidro aprovado neste fundo no tema atual: use card sólido.")}</p>}
-                </CenaDoVidro>
-              </CenaDeTesteCtx.Provider>
-            </ItemDaGrade>
-          ))}
+        <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <ItemDaGrade>
+            <Rotulo>{t("Vertical", "Vertical")}</Rotulo>
+            <Card orientacao="vertical" className="overflow-hidden rounded-lg border-border">
+              <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
+              <CardHeader>
+                <CardTitle className={`${display} text-body font-semibold`}>{"Garimpo da Lu"}</CardTitle>
+                <CardDescription>{"Vintage, jeans e acessórios. Aberto até as 19h."}</CardDescription>
+              </CardHeader>
+              <CardFooter><Button variant="outline" size="sm">{"Ver loja"}</Button></CardFooter>
+            </Card>
+          </ItemDaGrade>
+          <ItemDaGrade>
+            <Rotulo>{t("Horizontal", "Horizontal")}</Rotulo>
+            <Card orientacao="horizontal" className="overflow-hidden rounded-lg border-border">
+              <CardMidia><img src={FOTO.src} alt={bi(FOTO.alt)} /></CardMidia>
+              <CardHeader>
+                <CardTitle className={`${display} text-body font-semibold`}>{"Garimpo da Lu"}</CardTitle>
+                <CardDescription>{"Vintage, jeans e acessórios. Aberto até as 19h."}</CardDescription>
+              </CardHeader>
+              <CardFooter><Button variant="outline" size="sm">{"Ver loja"}</Button></CardFooter>
+            </Card>
+          </ItemDaGrade>
         </GradeDeCards>
+        <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("Same Card, same parts: orientacao=\"horizontal\" puts the CardMidia on the left and the header and content in the rest of the width; the footer goes below. With a photo, the photo takes the whole height of the card and the footer stays in the text column, so the divider never crosses the photo; with an icon, the footer takes the whole width. Inside a GradeDeCards that became a list, the Card turns horizontal on its own.", "O mesmo Card, as mesmas partes: orientacao=\"horizontal\" põe a CardMidia à esquerda e o cabeçalho e o conteúdo no resto da largura; o rodapé vai para baixo. Com foto, a foto ocupa a altura inteira do card e o rodapé fica na coluna do texto, então o divisor nunca atravessa a foto; com ícone, o rodapé ocupa a largura inteira. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho.")}</p>
+        <div className="mt-4">
+          <Callout title={t("Card with an action: divider and the action on the right", "Card com ação: divisor e a ação à direita")}>
+            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a row below the text, with the soft card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons share the line, side by side. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha embaixo do texto, com o divisor suave do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões dividem a linha, lado a lado. Veja A ação no card, mais abaixo.")}</p>
+          </Callout>
+        </div>
       </section>
 
-      <section id="card-glass-conteudo" className="scroll-mt-32">
+      <section id="card-mesma-altura" className="scroll-mt-32">
         <SectionHeader
-          title={t("Glass with content", "Vidro com conteúdo")}
-          description={t("Number in focus, whole clickable card with lift on hover, and call to action with a button, all with an approved glass. Same anatomy, border and radius rules as the solid card.", "Número em destaque, card inteiro clicável com elevação no hover e chamada com botão, todos com um vidro aprovado. Mesmas regras de anatomia, borda e raio do card sólido.")}
-        />
-        {vidroConteudo ? (
-          <>
-          <Rotulo><span className="font-mono normal-case tracking-normal">{propsDoVidro(vidroConteudo)}</span></Rotulo>
-          <CenaDeTesteCtx.Provider value={cenaPadrao}>
-            <CenaDoVidro>
-              <GradeDeCards className="gap-5 md:grid-cols-3">
-                <GlassCard {...vidroConteudo}>
-                  <p className={`text-caption font-semibold uppercase tracking-[0.08em] ${corSub(vidroConteudo)}`}>{"Peças salvas esta semana"}</p>
-                  <p className={`${display} mt-2 text-display-md font-bold leading-none tracking-[-0.03em]`}>128</p>
-                  <p className={`mt-2 text-body-sm ${corSub(vidroConteudo)}`}>{"+24% em relação à semana passada"}</p>
-                </GlassCard>
-                <GlassCard {...vidroConteudo} interactive tabIndex={0} role="link">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className={`inline-flex items-center gap-1 text-caption font-semibold uppercase tracking-[0.08em] ${corSub(vidroConteudo)}`}><MapPin className="h-3 w-3" aria-hidden /> {"Brechó · 1,2 km"}</p>
-                      <p className={`${display} mt-2 text-subtitle font-semibold tracking-[-0.01em]`}>Garimpo da Lu</p>
-                    </div>
-                    <ArrowUpRight className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  </div>
-                  <p className={`mt-2 text-body-sm leading-relaxed ${corSub(vidroConteudo)}`}>{"Vintage, jeans e acessórios. Aberto até as 19h."}</p>
-                  <div className="mt-4"><AvatarCircles size="sm" numPeople={12} avatarUrls={[1, 2, 3].map(i => ({ imageUrl: `${import.meta.env.BASE_URL}avatares/avatar-${i}.svg`, profileUrl: "#card-glass-conteudo", name: `Pessoa ${i}` }))} /></div>
-                </GlassCard>
-                <GlassCard {...vidroConteudo}>
-                  <p className="text-caption font-semibold uppercase tracking-[0.08em] text-[var(--primary-text,var(--primary))]">{"Para quem procura"}</p>
-                  <p className={`${display} mt-2 text-subtitle font-semibold tracking-[-0.01em]`}>{"Encontre por foto"}</p>
-                  <p className={`mt-2 text-body-sm leading-relaxed ${corSub(vidroConteudo)}`}>{"Tire uma foto da peça e veja quem vende perto de você."}</p>
-                  <Button className="mt-4 w-full rounded-full">{"Buscar por foto"}</Button>
-                </GlassCard>
-              </GradeDeCards>
-            </CenaDoVidro>
-          </CenaDeTesteCtx.Provider>
-          </>
-        ) : (
-          <p className="text-body-sm text-muted-foreground">{t("No approved glass for content in the current theme.", "Sem vidro aprovado para conteúdo no tema atual.")}</p>
-        )}
-      </section>
-
-      <section id="card-glass-escuro" className="scroll-mt-32">
-        <SectionHeader
-          title={t("Glass in the dark theme (panel)", "Vidro no tema escuro (painel)")}
+          title={t("Same height, or one per row", "Mesma altura, ou um por linha")}
           description={t(
-            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro do painel conceitual do hero, sobre luzes difusas nas cores da marca. As caixas dentro do vidro são vazadas: sem preenchimento cinza, só borda clara.",
-            "O padrão de card das páginas escuras (como uma página para parceiros): o mesmo vidro do painel conceitual do hero, sobre luzes difusas nas cores da marca. As caixas dentro do vidro são vazadas: sem preenchimento cinza, só borda clara.",
+            "Cards side by side never have different heights. If the content is so different that one card would be left with a large empty vertical area, the cards become horizontal, one per row, and the card that was beside goes below. GradeDeCards does this on its own.",
+            "Cards lado a lado nunca têm tamanhos diferentes. Se o conteúdo for tão diferente que um card ficaria com uma área vazia vertical grande, os cards passam a ser horizontais, um por linha, e o card que estava do lado vai para baixo. A GradeDeCards faz isso sozinha.",
           )}
         />
         <div className="space-y-6">
-          <div className="dark relative isolate overflow-x-clip rounded-xl bg-[var(--graphite-950)] p-6 text-foreground sm:p-10">
-            <LuzesDifusas variante="esquerda" />
-            <GradeDeCards className="gap-5 lg:grid-cols-[1.2fr_1fr]">
-              <GlassCard finish="painel" tone="escura" className="rounded-xl">
-                <p className="m-0 text-label font-semibold uppercase tracking-[0.08em] text-primary-text">{"Procura"}</p>
-                <p className={`${display} m-0 mt-2 text-h3 font-bold leading-tight tracking-[-0.02em] text-white`}>{"Seu próximo cliente já sabe o que procura."}</p>
-                <p className="m-0 mt-3 text-body leading-relaxed text-white/70">{"Caixas internas vazadas: só a borda clara, sem fundo cinza."}</p>
-                <div className="mt-5 flex h-12 items-center gap-2 rounded-md border border-white/15 px-3 text-body-sm text-white">
-                  <Search className="h-4 w-4 text-primary-text" aria-hidden /> {"Vestido midi floral rosa"}
-                </div>
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-white/12 p-3 text-body-sm">
-                  <span className="text-white">{"Vestido Ana Rosa"}<span className="block text-label text-white/70">{"For Ladies · R$ 329,90"}</span></span>
-                  <ChevronRight className="h-4 w-4 text-white/70" aria-hidden />
-                </div>
-                <p className="m-0 mt-4 text-caption font-mono text-white/60">{'finish="painel" tone="escura"'}</p>
-              </GlassCard>
-              <GlassCard finish="painel" tone="escura" className="flex items-center gap-5 rounded-xl">
-                <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[var(--primary-muted)] text-primary-text"><Store className="h-6 w-6" /></span>
-                <div>
-                  <p className={`${display} m-0 text-h4 font-bold leading-snug tracking-[-0.015em] text-white`}>{"Uma identidade que representa sua loja."}</p>
-                  <p className="m-0 mt-2 text-body-sm leading-relaxed text-white/70">{"Card de benefício no mesmo vidro, com ícone em base rosa clara."}</p>
-                </div>
-              </GlassCard>
-            </GradeDeCards>
+          <DemoMesmaAltura />
+          {/* exemplos (não são cards): cada um com o selo Certo ou Errado */}
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-2">
+            <ExemploDeAltura certo titulo={t("Similar content: side by side, same height, actions aligned at the bottom.", "Conteúdo parecido: lado a lado, mesma altura, ações alinhadas na base.")}>
+              <GradeDeCards colunas={{ base: 1, sm: 2 }}>
+                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
+                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece.", "Fotos, tamanhos, preços e estoque de cada peça.")} acao={t("Open", "Abrir")} />
+              </GradeDeCards>
+            </ExemploDeAltura>
+            <ExemploDeAltura certo titulo={t("Very different content: horizontal cards, one per row, with the divider and the action in the bottom-right corner.", "Conteúdo muito diferente: cards horizontais, um por linha, com divisor e ação no canto inferior direito.")}>
+              <GradeDeCards colunas={{ base: 1, sm: 2 }}>
+                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
+                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece. Pieces without a photo or price do not appear in the search, so check the list every week: new pieces, sold pieces and pieces that came back to the store. When in doubt, update the stock.", "Fotos, tamanhos, preços e estoque de cada peça. Peças sem foto ou sem preço não aparecem na busca, então confira a lista toda semana: peças novas, vendidas e que voltaram para a loja. Na dúvida, atualize o estoque.")} acao={t("Open", "Abrir")} />
+              </GradeDeCards>
+            </ExemploDeAltura>
+            <ExemploDeAltura certo={false} titulo={t("Different heights side by side.", "Alturas diferentes lado a lado.")}>
+              <GradeDeCards data-cards-ignorar layout="grade" colunas={{ base: 1, sm: 2 }} className="items-start">
+                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
+                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece, with the date of the last update.", "Fotos, tamanhos, preços e estoque de cada peça, com a data da última atualização.")} acao={t("Open", "Abrir")} />
+              </GradeDeCards>
+            </ExemploDeAltura>
+            <ExemploDeAltura certo={false} titulo={t("Same height, but with a large empty area.", "Mesma altura, mas com uma área vazia grande.")}>
+              <GradeDeCards data-cards-ignorar layout="grade" colunas={{ base: 1, sm: 2 }}>
+                <CardDeExemplo titulo={t("Store profile", "Perfil da loja")} texto={t("Name, address and opening hours.", "Nome, endereço e horário.")} acao={t("Edit", "Editar")} />
+                <CardDeExemplo titulo={t("Pieces", "Peças")} texto={t("Photos, sizes, prices and stock of each piece. Pieces without a photo or price do not appear in the search, so check the list every week: new pieces, sold pieces and pieces that came back to the store. When in doubt, update the stock.", "Fotos, tamanhos, preços e estoque de cada peça. Peças sem foto ou sem preço não aparecem na busca, então confira a lista toda semana: peças novas, vendidas e que voltaram para a loja. Na dúvida, atualize o estoque.")} acao={t("Open", "Abrir")} />
+              </GradeDeCards>
+            </ExemploDeAltura>
           </div>
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GlassCard } from "@/app/components/ui/glass-card";
-import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
+          <GradeDeCards colunas={{ base: 1, lg: 2 }} className="gap-5">
+            <DataTable
+              head={[t("Situation", "Situação"), t("Layout", "Layout")]}
+              rows={[
+                [t("Difference up to the limit", "Diferença até o limite"), t("Side by side; the grid stretches the cards to the same height and the footer goes to the bottom.", "Lado a lado; a grade estica os cards até a mesma altura e o rodapé desce para a base.")],
+                [t(`Difference above ${LIMITE_DE_DIFERENCA.px} px`, `Diferença acima de ${LIMITE_DE_DIFERENCA.px} px`), t("One per row, horizontal cards.", "Um por linha, cards horizontais.")],
+                [t("Difference above 1/3 of the tallest card (and at least 64 px)", "Diferença acima de 1/3 do card mais alto (e de pelo menos 64 px)"), t("One per row, horizontal cards.", "Um por linha, cards horizontais.")],
+                [t("Card with an action (one per row)", "Card com ação (um por linha)"), t("Divider and the action on the right (see The action in the card).", "Divisor e a ação à direita (veja A ação no card).")],
+                [t("Back to side by side", "Volta para lado a lado"), t("Only when the difference falls below 75% of the limit (90 px, or 1/4 and 48 px), so it does not flicker.", "Só quando a diferença cai abaixo de 75% do limite (90 px, ou 1/4 e 48 px), para não piscar.")],
+                [t("One column (phone)", "Uma coluna (celular)"), t("Nothing changes: the cards are already one per row, vertical.", "Nada muda: os cards já ficam um por linha, na vertical.")],
+              ]}
+            />
+            <Callout title={t("Why this limit", "Por que este limite")}>
+              <p>{t(
+                "120 px is about 5 lines of text: an empty area that shows in any card. One third catches small cards: in a 180 px indicator, 60 px empty already looks half empty. The 64 px floor avoids switching for differences the size of the card's own padding.",
+                "120 px são cerca de 5 linhas de texto: uma área vazia que aparece em qualquer card. Um terço pega os cards pequenos: num indicador de 180 px, 60 px vazios já parecem pela metade. O piso de 64 px evita a troca por diferenças do tamanho do próprio respiro do card.",
+              )}</p>
+              <p className="mt-2">{t(
+                "The grid measures again when the width or the content changes (ResizeObserver), before painting, and the switch fades in briefly; with reduced motion, without animation.",
+                "A grade mede de novo quando a largura ou o conteúdo mudam (ResizeObserver), antes da pintura, e a troca entra com um esmaecimento curto; com \"menos movimento\", sem animação.",
+              )}</p>
+            </Callout>
+          </GradeDeCards>
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { GradeDeCards, ItemDaGrade } from "@/app/components/ui/grade-de-cards";
+import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/components/ui/card";
 
-<section className="relative isolate overflow-x-clip">
-  <LuzesDifusas variante="esquerda" />          {/* "hero" com dissolver no hero; alterne "direita" */}
-  <GlassCard finish="painel" tone="escura">
-    <div className="rounded-md border border-white/15">…</div>   {/* caixa vazada */}
-  </GlassCard>
-</section>`}</code></pre>
-          <TokenTable groups={[{
-            group: t("Dark theme glass", "Vidro do tema escuro"),
-            tokens: [
-              { name: "finish painel", description: t("Card of dark pages", "Card das páginas escuras"), light: "graphite-950 55% · blur 8 px · border white 12% · shadow-xl" },
-              { name: "luzes-difusas", description: t("Lights behind the section", "Luzes atrás da seção"), light: "primary 25% · violet 18% · pink-700 30% · blur-3xl" },
-              { name: "caixa vazada", description: t("Boxes inside the glass", "Caixas dentro do vidro"), light: "transparent · border white 12–15%" },
-            ],
-          }]} />
+<GradeDeCards colunas={{ base: 1, md: 2, lg: 3 }}>      {/* ou larguraMinima={280} */}
+  <Card>
+    <CardMidia tipo="icone"><Search /></CardMidia>      {/* ou tipo="imagem" com <img> */}
+    <CardHeader><CardTitle>…</CardTitle></CardHeader>
+    <CardFooter><Button>…</Button></CardFooter>          {/* na base; no horizontal: divisor e botão no canto inferior direito */}
+  </Card>
+  <ItemDaGrade><Rotulo>…</Rotulo><Card>…</Card></ItemDaGrade>  {/* rótulo + card */}
+</GradeDeCards>
+// data-layout="grade" | "lista"; limiteDeDiferenca={{ px, proporcao, minimo }}; onLayoutChange; layout="grade" | "lista" fixa.
+// Card, PartnerCard e ProductCard ficam horizontais sozinhos na lista (useOrientacaoDoCard); orientacao fixa a orientação.`}</code></pre>
         </div>
       </section>
 
-      {/* ═══ PARTE 3: TESTAR O VIDRO ═══ */}
-      <Parte id="card-testar" numero={t("Part 3", "Parte 3")} titulo={t("Test the glass", "Testar o vidro")} texto={t("A workbench, not a recommendation: combine finish, tone, opacity, blur and background, and read the contrast check of each card. Combinations that fail show an alert.", "Uma bancada de teste, não uma recomendação: combine acabamento, tom, opacidade, desfoque e fundo, e leia a conferência de contraste de cada card. Combinações que falham mostram um alerta.")} />
-      <section id="card-glass-teste" className="scroll-mt-32">
-        <GlassFinishPicker />
+      <SecaoResponsividadeDosCards marca="fl" />
+
+      <Parte id="card-parte-animacoes" numero={t("Part 6", "Parte 6")} titulo={t("Animations", "Animações")} texto={t("Movement that helps to understand: entry, hover and highlight, always with the motion tokens and still with reduced motion.", "Movimento que ajuda a entender: entrada, hover e destaque, sempre com os tokens de movimento e parado com menos movimento.")} />
+
+      <section id="card-animacao" className="scroll-mt-32">
+        <SectionHeader
+          title={t("Animation and where to apply it", "Animação e onde aplicar")}
+          description={t("Cards are static by default. Animation goes on the card that needs attention, never on every card in a grid.", "Cards são estáticos por padrão. A animação vai no card que precisa de atenção, nunca em todos os cards de um grid.")}
+        />
+        <div className="space-y-8">
+          <DataTable
+            head={[t("Animation", "Animação"), t("Where to apply", "Onde aplicar"), t("How many", "Quantos")]}
+            rows={[
+              [t("Lift on hover", "Elevação no hover"), t("Whole clickable cards (lists of stores and pieces).", "Cards inteiros clicáveis (listas de lojas e de peças).")],
+              [t("Wobble (3D tilt)", "Wobble (inclinação 3D)"), t("Recommended plan, premium feature or testimonial, on desktop.", "Plano recomendado, recurso premium ou depoimento, no desktop.")],
+              [t("Shine Border", "Shine Border"), t("Recommended or premium card in a decision group.", "Card recomendado ou premium num grupo de decisão.")],
+              [t("Canvas Reveal", "Canvas Reveal"), t("Feature or differentiator cards in exploration sections.", "Cards de funcionalidade ou diferencial em seções de exploração.")],
+            ].map(([a, b], i) => [a, b, i === 0 ? t("All clickable cards", "Todos os cards clicáveis") : t("One per group", "Um por grupo")])}
+          />
+          <div>
+            <Rotulo>{t("Lift on hover", "Elevação no hover")}</Rotulo>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {["Loja", "Peça", "Brechó"].map(x => (
+                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
+                  <Card className="gap-2 border-border p-5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                    <p className="flex items-center justify-between text-body-sm font-semibold text-foreground">{x} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></p>
+                    <p className="text-body-sm text-muted-foreground">{t("Hover: rises 2 px, stronger border, medium shadow.", "Hover: sobe 2 px, borda mais forte, sombra média.")}</p>
+                  </Card>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <Rotulo>{t("Wobble (3D tilt with spotlight)", "Wobble (inclinação 3D com spotlight)")}</Rotulo>
+            <WobbleCardConteudo />
+          </div>
+          <div>
+            <Rotulo>{t("Canvas Reveal", "Canvas Reveal")}</Rotulo>
+            <CanvasRevealCard />
+          </div>
+        </div>
       </section>
 
-      {/* ═══ PARTE 4: O QUE EVITAR ═══ */}
-      <Parte id="card-evitar" numero={t("Part 4", "Parte 4")} titulo={t("What to avoid", "O que evitar")} texto={t("Practices that are not recommended, gathered in one place.", "Práticas que não são recomendadas, reunidas num só lugar.")} />
+      <section id="card-shine" className="scroll-mt-32">
+        <SectionHeader
+          title="Shine Border"
+          description={t(
+            "An opt-in animated border for a single high-priority card. The effect decorates the card without changing its anatomy, layout or interaction.",
+            "Uma borda animada opcional para um único card de alta prioridade. O efeito decora o card sem alterar sua anatomia, layout ou interação.",
+          )}
+        />
+        <div className="space-y-8">
+          <GradeDeCards className="gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <Card className="relative gap-5 overflow-hidden border-border">
+              <ShineBorder borderWidth={1} duration={7} shineColor={["var(--primary)", "var(--chart-2)", "var(--primary)"]} />
+              <CardHeader>
+                <span className="mb-2 inline-flex w-fit items-center rounded-full border border-primary/20 bg-[var(--primary-suave)] px-2 py-1 text-caption font-semibold text-primary-text">{t("Recommended", "Recomendado")}</span>
+                <CardTitle className={`${display} text-subtitle font-semibold`}>{t("Plano Essencial", "Plano Essencial")}</CardTitle>
+                <CardDescription>{t("Use Shine Border to call attention to one exceptional option.", "Use Shine Border para chamar atenção para uma única opção excepcional.")}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-baseline gap-1">
+                  <span className={`${display} text-h2 font-semibold text-foreground`}>R$ 19,90</span>
+                  <span className="text-label text-muted-foreground">/{t("month", "mês")}</span>
+                </div>
+              </CardContent>
+              <CardFooter><Button className="w-full">{t("Cadastrar loja", "Cadastrar loja")}</Button></CardFooter>
+            </Card>
+            <div className="space-y-4">
+              <Callout title={t("Opt-in, not a Card default", "Opcional, não padrão do Card")}>
+                <p>{t("Shine Border is composed inside a relative, overflow-hidden card. It is not built into the base Card because most surfaces should remain quiet and static.", "Shine Border é composto dentro de um card relativo com overflow-hidden. Ele não faz parte do Card base porque a maioria das superfícies deve permanecer discreta e estática.")}</p>
+              </Callout>
+              <DataTable
+                head={[t("Rule", "Regra"), t("Guidance", "Orientação")]}
+                rows={[
+                  [t("Quantity", "Quantidade"), t("Use on at most one card in the same decision group.", "Use em no máximo um card no mesmo grupo de decisão.")],
+                  [t("Hierarchy", "Hierarquia"), t("Reserve for recommended, premium or newly highlighted content.", "Reserve para conteúdo recomendado, premium ou recém-destacado.")],
+                  [t("Interaction", "Interação"), t("The border is decorative and never captures pointer events.", "A borda é decorativa e nunca captura eventos de ponteiro.")],
+                  [t("Reduced motion", "Movimento reduzido"), t("The border remains visible but stops animating.", "A borda continua visível, mas deixa de animar.")],
+                  ["Card selecionado", "Estado selecionado padrão: BrilhoDeSelecionado (preset primaria, 2 px) em cima da borda primária de 2 px do card, que continua branco. Com menos movimento, só a borda parada. Usado no CardDePreco e nos cartões de Cards › Estados."],
+                ]}
+              />
+            </div>
+          </GradeDeCards>
+          <ShineBorderConteudo />
+        </div>
+      </section>
+
+      <Parte id="card-evitar" numero={t("Part 7", "Parte 7")} titulo={t("What to avoid", "O que evitar")} texto={t("Practices that are not recommended, gathered in one place.", "Práticas que não são recomendadas, reunidas num só lugar.")} />
+
       <section id="card-guidelines" className="scroll-mt-32 space-y-6">
         <div>
           <SubTitle>{t("Solid card", "Card sólido")}</SubTitle>
@@ -1691,7 +1714,6 @@ import { LuzesDifusas } from "@/app/components/ui/luzes-difusas";
         </div>
       </section>
 
-      {/* ═══ ACESSIBILIDADE E TOKENS ═══ */}
       <section id="card-accessibility" className="scroll-mt-32">
         <SectionHeader
           title={t("Accessibility", "Acessibilidade")}

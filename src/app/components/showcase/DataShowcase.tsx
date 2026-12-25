@@ -7,16 +7,20 @@ import {
   Store, Shirt, ChevronUp, ChevronDown,
   ChevronsUpDown, ExternalLink, MoreHorizontal, Filter, Download,
   Eye, Heart, MessageCircle, Search, Send, Ban, Trash2, ScanSearch, MapPinned, FileText, PhoneCall, Sparkle,
-  PauseCircle, RefreshCw, MapPin, CircleDashed, ListTree,
+  PauseCircle, RefreshCw, MapPin, CircleDashed, ListTree, Database, Building2, PlusCircle, MinusCircle, CheckCircle2,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { ChipDeEstado } from "../ui/chip-de-estado";
+import { CardComBarraLateral } from "../ui/card-com-barra-lateral";
+import { AcoesDoCard } from "../ui/acoes-do-card";
+import { MiniGrafico } from "../ui/mini-grafico";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip as RechartTooltip,
   ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 import { ConteudoDaDicaDeGrafico, propsDaDicaDeGrafico } from "../ui/dica-de-grafico";
-import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, FaixaDeEstado, LinkVerTudo, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
+import { CardIndicador, GraficoDeDesempenho, AnelDePontuacao, ItemDeChecklist, PainelDeUso, CardDeUso, CardDoPainel, FaixaDeEstado, ProgressoRotulado, ResumoEmLinha } from "../ui/painel-dados";
 import { Rosca, BarrasHorizontais, MapaCoropletico } from "../ui/graficos";
 import { TabelaDeProdutos, CelulaDeProduto, MedidorDeDesempenho, BarraDeAcoesEmLote } from "../ui/painel-produtos";
 import { produtosExemplo, dadosDesempenho, contagensExemplo } from "./PainelTemplates";
@@ -567,14 +571,17 @@ function getDataTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
 ];
 }
 
-/** Cards de KPI: métrica, ícone, minigráfico e tendência (usados na página Cards). */
+/** Os três tipos do MiniGrafico, um por card, para mostrar as tipologias (linha, área, barras). */
+const TIPOS_DO_MINIGRAFICO = ["linha", "area", "barras", "linha"] as const;
+
+/** Cards de KPI: métrica, ícone, minigráfico (MiniGrafico do DS) e tendência (usados na página Cards). */
 export function CardsDeKpi() {
   const { t } = useI18n();
   // CardIndicador do DS com o minigráfico (antes, montado à mão)
   const numero = (v: string) => Number(v.replace(/\./g, "").replace(",", "."));
   return (
     <GradeDeCards className="sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {kpis.map((kpi) => {
+      {kpis.map((kpi, i) => {
         const Icon = kpi.icon;
         return (
           <CardIndicador
@@ -584,13 +591,7 @@ export function CardsDeKpi() {
             rotulo={t(kpi.label, kpi.pt)}
             variacao={numero(kpi.delta.replace("%", "").replace("+", ""))}
             comparacao={t("vs last month", "vs. mês passado")}
-            grafico={
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={kpi.sparkData.map((v, i) => ({ v, i }))}>
-                  <Line type="monotone" dataKey="v" stroke={kpi.trend === "up" ? "var(--chart-1)" : "var(--chart-6)"} strokeWidth={1.5} dot={false} isAnimationActive={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            }
+            grafico={<MiniGrafico valores={kpi.sparkData} tipo={TIPOS_DO_MINIGRAFICO[i % TIPOS_DO_MINIGRAFICO.length]} tom={kpi.trend === "up" ? "destaque" : "contexto"} />}
           />
         );
       })}
@@ -644,39 +645,68 @@ export function UsoComLimite() {
   );
 }
 
-/** Andamento de uma tarefa longa (FaixaDeEstado + ProgressoRotulado + ResumoEmLinha), usado na página Cards. Números de exemplo. */
+/**
+ * Andamento de uma tarefa longa, no exemplo "Atualização mensal da base de lojas" (dados fictícios), usado na página
+ * Cards. Só peças do DS: CardDoPainel (cabeçalho com ícone), CardComBarraLateral com ícone grande (o estado: a cor da
+ * barra e o ícone na base do tom; o que acontece e o que vem depois), ProgressoRotulado, ResumoEmLinha (números com ícone
+ * informativo) e AcoesDoCard (um link + uma pílula de contorno). Dois momentos da mesma tarefa: em andamento e concluída.
+ */
 export function AndamentoDeTarefa() {
   return (
-    <div className="@container max-w-3xl">
+    <div className="@container grid max-w-3xl gap-5">
       <CardDoPainel
-        icone={<Search />}
-        titulo="Busca de lojas"
-        descricao="Coleta de lojas no Google por todos os bairros."
-        acao={<Button size="sm" disabled><RefreshCw aria-hidden /> Buscar lojas agora</Button>}
+        icone={<Database />}
+        titulo="Atualização mensal da base de lojas"
+        descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
       >
         <div className="space-y-5">
-          <FaixaDeEstado
-            estado={
-              <span className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-muted px-2 text-label font-semibold text-foreground">
-                <PauseCircle aria-hidden className="h-3.5 w-3.5 text-muted-foreground" /> Pausada
-              </span>
-            }
-            titulo="Pausa por limite do Google"
-            texto="A busca continua sozinha em 01/12/2026, de onde parou."
+          {/* O estado no card com barra lateral: o ícone grande e a cor da barra dizem o estado (aviso: em andamento, com o
+              ícone girando devagar, parado com "menos movimento"); o título diz o mesmo em palavras. */}
+          <CardComBarraLateral
+            tom="aviso"
+            icone={<RefreshCw className="motion-safe:animate-spin motion-safe:[animation-duration:calc(var(--duration-xslow)*4)]" />}
+            tomDoIcone="aviso"
+            titulo="Atualização de dezembro em andamento"
+            descricao="Começou hoje às 3h e termina sozinha. Você pode continuar usando o painel enquanto isso."
           />
-          <ProgressoRotulado rotulo="Progresso da busca" pct={41.7} />
+          <ProgressoRotulado rotulo="Empresas conferidas" pct={64} />
           <ResumoEmLinha
             itens={[
-              { icone: <MapPin />, valor: "48 de 75", rotulo: "bairros pesquisados" },
-              { icone: <Store />, valor: "3.329", rotulo: "lojas encontradas" },
-              { icone: <CircleDashed />, valor: "27", rotulo: "bairros restantes" },
+              { icone: <Building2 />, valor: "7.990 de 12.480", rotulo: "empresas conferidas" },
+              { icone: <PlusCircle />, valor: "42", rotulo: "empresas novas até agora" },
+              { icone: <MinusCircle />, valor: "6", rotulo: "saíram da base" },
             ]}
           />
-          {/* Linha da ação à direita (regra da ação nos cards) */}
-          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border pt-4">
-            <LinkVerTudo icone={<ListTree />} onClick={() => {}}>Ver resultados por bairro</LinkVerTudo>
-            <LinkVerTudo tom="neutro" href="#card-andamento">Ver todas as buscas</LinkVerTudo>
-          </div>
+          <AcoesDoCard>
+            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver atualizações anteriores</a></Button>
+            <Button variant="outline" size="sm" disabled>Conferir empresas novas</Button>
+          </AcoesDoCard>
+        </div>
+      </CardDoPainel>
+      <CardDoPainel
+        icone={<Database />}
+        titulo="Atualização mensal da base de lojas"
+        descricao="Dados abertos de empresas, conferidos uma vez por mês (exemplo)."
+      >
+        <div className="space-y-5">
+          <CardComBarraLateral
+            tom="sucesso"
+            icone={<CheckCircle2 />}
+            tomDoIcone="sucesso"
+            titulo="Base de novembro atualizada"
+            descricao="A próxima atualização começa sozinha no mês que vem."
+          />
+          <ResumoEmLinha
+            itens={[
+              { icone: <Building2 />, valor: "12.480", rotulo: "empresas na base" },
+              { icone: <PlusCircle />, valor: "86", rotulo: "empresas novas para conferir" },
+              { icone: <MinusCircle />, valor: "14", rotulo: "saíram da base" },
+            ]}
+          />
+          <AcoesDoCard>
+            <Button variant="link" size="sm" asChild><a href="#card-andamento">Ver atualizações anteriores</a></Button>
+            <Button variant="outline" size="sm" onClick={() => {}}><ListTree aria-hidden /> Conferir empresas novas</Button>
+          </AcoesDoCard>
         </div>
       </CardDoPainel>
     </div>

@@ -3,12 +3,12 @@ import { cn, semViuvas } from "./utils";
 import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
 
 /**
- * CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS
+ * CardDePublicacao (artigo, novidade, notícia) — o card de publicação do DS. Promoção de produtos tem card próprio: CardDePromocao (ui/card-de-promocao.tsx).
  *
  * O card de uma seção "Insights & artigos" de sites e landing pages, padrão dos dois design systems: foto com
- * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e data, título (o link), resumo com limite de linhas,
- * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Ler artigo →" à DIREITA (regra da ação nos
- * cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
+ * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e, na mesma linha, a data abreviada (dd/mm/aa); título (o link), resumo com limite de linhas,
+ * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Visualizar →" à DIREITA, sempre na mesma linha, também no celular
+ * (regra da ação nos cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
  *
  * formato:
  *   destaque   — foto e texto lado a lado (metade cada) a partir de 48rem do próprio card; título maior. Um por seção.
@@ -33,6 +33,7 @@ export type CardDePublicacaoProps = {
   alt?: string;
   /** Categoria, na cor da marca, em maiúsculas ("Business design", "Novidades da plataforma"). */
   categoria?: string;
+  /** Data abreviada, dd/mm/aa ("12/09/26"), na linha da categoria. */
   data?: string;
   /** Informação à esquerda da linha da ação. Padrão: tempoDeLeitura. */
   info?: React.ReactNode;
@@ -42,7 +43,7 @@ export type CardDePublicacaoProps = {
   formato?: FormatoDoCardDePublicacao;
   novaAba?: boolean;
   nivel?: 2 | 3 | 4;
-  /** ler: o convite à direita da linha da ação (padrão "Ler publicação"; no CardDeArtigo, "Ler artigo"). */
+  /** ler: o convite à direita da linha da ação (padrão "Visualizar", também no CardDeArtigo). */
   textos?: { ler?: string; novaAba?: string };
   className?: string;
 };
@@ -55,7 +56,7 @@ const SETA = (
 );
 
 function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, data, info, tempoDeLeitura, selo, formato = "vertical", novaAba = false, nivel = 3, textos, className }: CardDePublicacaoProps) {
-  const tx = { ler: "Ler publicação", novaAba: " (abre em nova aba)", ...textos };
+  const tx = { ler: "Visualizar", novaAba: " (abre em nova aba)", ...textos };
   const H = (`h${nivel}` as unknown) as React.ElementType;
   const alvo = novaAba ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const aEsquerda = info ?? tempoDeLeitura;
@@ -103,7 +104,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * "@ds-css-puro:cards-acao" do theme.css na página. Os textos são escapados.
  */
 function htmlDoCardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, data, tempoDeLeitura, selo, formato = "vertical", novaAba = false, nivel = 3, textos }: Omit<CardDePublicacaoProps, "info" | "selo" | "className"> & { selo?: string }) {
-  const tx = { ler: "Ler publicação", novaAba: " (abre em nova aba)", ...textos };
+  const tx = { ler: "Visualizar", novaAba: " (abre em nova aba)", ...textos };
   const alvo = novaAba ? ' target="_blank" rel="noopener noreferrer"' : "";
   const midia = imagem
     ? `<div class="ds-card-publicacao__midia"><img class="ds-card-publicacao__foto" src="${esc(imagem)}" alt="${esc(alt)}" loading="lazy">${selo ? htmlDaEtiquetaComMarcador({ texto: selo, tamanho: "pequena" }).replace('class="ds-etiqueta-marcador', 'class="ds-card-publicacao__selo ds-etiqueta-marcador') : ""}</div>`
