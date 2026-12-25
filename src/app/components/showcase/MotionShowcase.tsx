@@ -1589,7 +1589,7 @@ function AvatarRing({
             tabIndex={0}
             role="img"
             aria-label={person.name}
-            className="absolute block cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="absolute block cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
             style={{
               width: person.size,
               height: person.size,

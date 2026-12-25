@@ -576,7 +576,7 @@ export function CardShowcase() {
     eyebrow: t("For stores and brands", "Para lojas e marcas"),
     title: t("Sua loja pode ser **encontrada**.", "Sua loja pode ser **encontrada**."),
     description: t("A plataforma conecta suas peças a pessoas que procuram moda na sua região.", "A plataforma conecta suas peças a pessoas que procuram moda na sua região."),
-    cta: { label: t("Register my store", "Cadastrar minha loja"), href: "#" },
+    cta: { label: t("Cadastrar loja", "Cadastrar loja"), href: "#" },
     secondary: { label: t("How it works", "Como funciona"), href: "#" },
     visual: <Handshake />,
   };
@@ -767,7 +767,7 @@ export function CardShowcase() {
         <p className="mt-3 text-body-sm leading-relaxed text-muted-foreground">{t("Same Card, same parts: orientacao=\"horizontal\" puts the CardMidia on the left and the header and content in the rest of the width; the footer goes below, across the whole card. Inside a GradeDeCards that became a list, the Card turns horizontal on its own.", "O mesmo Card, as mesmas partes: orientacao=\"horizontal\" põe a CardMidia à esquerda e o cabeçalho e o conteúdo no resto da largura; o rodapé vai para baixo, na largura inteira do card. Dentro de uma GradeDeCards que virou lista, o Card fica horizontal sozinho.")}</p>
         <div className="mt-4">
           <Callout title={t("Card with an action: divider and the action on the right", "Card com ação: divisor e a ação à direita")}>
-            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons go one below the other. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões ficam um embaixo do outro. Veja A ação no card, mais abaixo.")}</p>
+            <p>{t("In the horizontal card, the actions never form a column on the right, centred beside the content: the CardFooter becomes a full-width row below, with the card divider on top and the buttons on the right. In any card, the action sits on the right or takes the whole width; on phones, two buttons share the line, side by side. See The action in the card, below.", "No card horizontal, as ações nunca formam uma coluna à direita, centrada ao lado do conteúdo: o CardFooter vira uma linha de largura inteira embaixo, com o divisor do card em cima e os botões à direita. Em qualquer card, a ação fica à direita ou ocupa a largura toda; no celular, dois botões dividem a linha, lado a lado. Veja A ação no card, mais abaixo.")}</p>
           </Callout>
         </div>
       </section>
@@ -868,7 +868,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
           </ItemDaGrade>
           <ItemDaGrade>
             <Rotulo>{t("With photo, no button (whole card clickable)", "Com foto, sem botão (card inteiro clicável)")}</Rotulo>
-            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            <a href="#card-variants" onClick={e => e.preventDefault()} className="group flex flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
               <Card className="flex-1 gap-0 overflow-hidden rounded-lg border-border transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <img src={FOTO.src} alt="" className="h-32 w-full object-cover" />
                 <CardHeader className="pb-6 pt-5">
@@ -1017,7 +1017,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             </ItemDaGrade>
             <ItemDaGrade>
               <Rotulo>{t("Invitation: tag → headline → benefit → action", "Convite: selo → título → benefício → ação")}</Rotulo>
-              <PartnerCard size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
             </ItemDaGrade>
           </GradeDeCards>
           <div>
@@ -1116,7 +1116,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
             <Rotulo>{t("Lift on hover", "Elevação no hover")}</Rotulo>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {["Loja", "Peça", "Brechó"].map(x => (
-                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <a key={x} href="#card-animacao" onClick={e => e.preventDefault()} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                   <Card className="gap-2 border-border p-5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                     <p className="flex items-center justify-between text-body-sm font-semibold text-foreground">{x} <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden /></p>
                     <p className="text-body-sm text-muted-foreground">{t("Hover: rises 2 px, stronger border, medium shadow.", "Hover: sobe 2 px, borda mais forte, sombra média.")}</p>
@@ -1159,7 +1159,7 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
                   <span className="text-label text-muted-foreground">/{t("month", "mês")}</span>
                 </div>
               </CardContent>
-              <CardFooter><Button className="w-full">{t("Register my store", "Cadastrar minha loja")}</Button></CardFooter>
+              <CardFooter><Button className="w-full">{t("Cadastrar loja", "Cadastrar loja")}</Button></CardFooter>
             </Card>
             <div className="space-y-4">
               <Callout title={t("Opt-in, not a Card default", "Opcional, não padrão do Card")}>
@@ -1221,11 +1221,11 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
           <div>
             <SubTitle>{t("Vertical — sizes S, M and L", "Vertical — tamanhos P, M e G")}</SubTitle>
             <GradeDeCards className="gap-5 md:grid-cols-[2fr_3fr]">
-              <PartnerCard size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
-              <PartnerCard size="m" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard size="m" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
             </GradeDeCards>
             <div className="mt-5 max-w-[600px]">
-              <PartnerCard size="g" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard size="g" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
             </div>
           </div>
           <div>
@@ -1259,9 +1259,9 @@ import { Card, CardMidia, CardHeader, CardTitle, CardFooter } from "@/app/compon
           <div>
             <SubTitle>{t("Horizontal — sizes S, M and L", "Horizontal — tamanhos P, M e G")}</SubTitle>
             <div className="space-y-5">
-              <PartnerCard orientation="horizontal" size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
-              <PartnerCard orientation="horizontal" size="m" surface="tint" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
-              <PartnerCard orientation="horizontal" size="g" surface="dark" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar minha loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard orientation="horizontal" size="p" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard orientation="horizontal" size="m" surface="tint" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
+              <PartnerCard orientation="horizontal" size="g" surface="dark" eyebrow="Para quem vende" title="Seja encontrado por quem já **procura o que você vende**." description="Crie o perfil da sua loja ou brechó, cadastre suas peças e apareça na busca de quem já tem intenção de compra. Nada é publicado sem a sua confirmação." cta={{ label: "Cadastrar loja", href: "#" }} secondary={{ label: "Como funciona", href: "#" }} visual={<Store />} />
             </div>
           </div>
           <GradeDeCards className="gap-4 md:grid-cols-3">

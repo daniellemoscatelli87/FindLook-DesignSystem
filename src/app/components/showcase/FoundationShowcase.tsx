@@ -77,6 +77,7 @@ const typeScaleItems = [
   { label: "Body Small",  size: "text-body-sm", token: "--text-body-sm", px: "14 px", weight: "font-normal",   tracking: "",                    sample: "Small body — secondary info, cards and component copy.", ptLabel: "Corpo pequeno", ptSample: "Corpo pequeno — informações secundárias, cards e textos de componentes." },
   { label: "Label",       size: "text-label", token: "--text-label", px: "12 px",  weight: "font-semibold", tracking: "tracking-[0.08em]",   sample: "DISCOVERY · STRATEGY · EXPERIENCE", ptLabel: "Rótulo", ptSample: "DESCOBERTA · ESTRATÉGIA · EXPERIÊNCIA" },
   { label: "Caption",     size: "text-caption", token: "--text-caption", px: "11 px",weight: "font-medium",   tracking: "tracking-[0.10em]",   sample: "CATEGORIES · DATES · METADATA · OVERLINE", ptLabel: "Legenda", ptSample: "CATEGORIAS · DATAS · METADADOS · OVERLINE" },
+  { label: "Caption S",   size: "text-caption-sm", token: "--text-caption-sm", px: "10 px", weight: "font-semibold", tracking: "tracking-[0.08em]", sample: "STEP NAME · STATUS", ptLabel: "Legenda pequena", ptSample: "NOME DA ETAPA · SITUAÇÃO" },
   { label: "Button",      size: "text-button", token: "--text-button", px: "14 px", weight: "font-semibold", tracking: "tracking-[-0.01em]",  sample: "Button Label", ptLabel: "Botão", ptSample: "Rótulo do Botão" },
 ];
 
@@ -332,6 +333,27 @@ export function FoundationShowcase() {
           ))}
         </GradeDeCards>
 
+        {/* ── Sem viúvas ── */}
+        <div id="sem-viuvas" className="scroll-mt-32 space-y-3">
+          <div className="flex items-center gap-3">
+            <h3 className="text-label font-bold text-foreground uppercase tracking-[0.07em]">Sem viúvas</h3>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t("Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção (e, a, o, ou, de, do, da, no, na, em, para, com…). A palavra curta fica presa à seguinte, e as duas mudam de linha juntas. Vale para todo texto: títulos, descrições, alertas, rótulos, textos de ajuda, botões, documentação e exemplos. Os componentes de texto do DS (alertas, moldura de conta, cabeçalho da página, estados vazios, campos e as etapas do cadastro) já aplicam a regra; em texto escrito à mão fora deles, use semViuvas (ui/utils.ts), que prende a palavra curta à seguinte com um espaço que não quebra.", "Uma linha nunca termina com uma palavra curta solta: artigo, preposição ou conjunção (e, a, o, ou, de, do, da, no, na, em, para, com…). A palavra curta fica presa à seguinte, e as duas mudam de linha juntas. Vale para todo texto: títulos, descrições, alertas, rótulos, textos de ajuda, botões, documentação e exemplos. Os componentes de texto do DS (alertas, moldura de conta, cabeçalho da página, estados vazios, campos e as etapas do cadastro) já aplicam a regra; em texto escrito à mão fora deles, use semViuvas (ui/utils.ts), que prende a palavra curta à seguinte com um espaço que não quebra.")}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-error-text">Não faça</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">Não foi possível importar a<br />planilha</p>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="mb-2 text-label font-semibold uppercase tracking-[0.08em] text-success-text">Faça</p>
+              <p className="text-subtitle font-bold leading-snug text-foreground">Não foi possível importar<br />a planilha</p>
+            </div>
+          </div>
+        </div>
+
         {/* ── Plus Jakarta Sans — escala ── */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
@@ -339,7 +361,7 @@ export function FoundationShowcase() {
             <div className="h-px flex-1 bg-border" />
           </div>
           <p className="max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
-            {t("Every size of this scale is a token: --text-h1, --text-body-sm, --text-caption and the others, used as classes (text-h1, text-body-sm, text-caption). Only the size: the line height comes from the element. Sizes outside the scale are not used; they go to the nearest step (13 px → 14 px, 15 px → 16 px, or 14 px in buttons, 10 px → 11 px). The button text uses --text-button (14 px).", "Cada tamanho desta escala é um token: --text-h1, --text-body-sm, --text-caption e os outros, usados como classes (text-h1, text-body-sm, text-caption). Só o tamanho: a altura da linha vem do elemento. Tamanhos fora da escala não são usados; vão para o passo mais perto (13 px → 14 px, 15 px → 16 px, ou 14 px nos botões, 10 px → 11 px). O texto do botão usa --text-button (14 px).")}
+            {t("Every size of this scale is a token: --text-h1, --text-body-sm, --text-caption and the others, used as classes (text-h1, text-body-sm, text-caption). Only the size: the line height comes from the element. Sizes outside the scale are not used; they go to the nearest step (13 px → 14 px, 15 px → 16 px, or 14 px in buttons, 9 px → 10 px). The button text uses --text-button (14 px). The 10 px size (--text-caption-sm) is only used in short labels in capital letters with wider letter spacing (for example, the step name in a compact band); never in lowercase text or in sentences.", "Cada tamanho desta escala é um token: --text-h1, --text-body-sm, --text-caption e os outros, usados como classes (text-h1, text-body-sm, text-caption). Só o tamanho: a altura da linha vem do elemento. Tamanhos fora da escala não são usados; vão para o passo mais perto (13 px → 14 px, 15 px → 16 px, ou 14 px nos botões, 9 px → 10 px). O texto do botão usa --text-button (14 px). O tamanho de 10 px (--text-caption-sm) só é usado em rótulos curtos em letras maiúsculas, com espaçamento maior entre as letras (por exemplo, o nome da etapa numa faixa compacta); nunca em texto com letras minúsculas nem em frases.")}
           </p>
           <div className="bg-card rounded-lg border border-border overflow-hidden" style={{ boxShadow: "var(--shadow-xs)" }}>
             {typeScaleItems.map((item, i) => (
@@ -646,7 +668,7 @@ function getFoundationTokenGroups(t: (en: string, pt: string) => string): TokenG
     tokens: [
       { name: "--border",       description: t("Default border", "Borda padrão"),          light: "rgba(25,25,28,0.09)",  dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",description: t("Emphasized border", "Borda enfatizada"),       light: "rgba(25,25,28,0.16)",  dark: "rgba(255,255,255,0.12)", isColor: true },
-      { name: "--ring",         description: t("Focus ring / outline", "Anel de foco / contorno"),    light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)",   isColor: true },
+      { name: "--ring",         description: t("Focus ring / outline", "Anel de foco / contorno"),    light: "var(--graphite-900)", dark: "var(--graphite-50)",   isColor: true },
     ],
   },
   {

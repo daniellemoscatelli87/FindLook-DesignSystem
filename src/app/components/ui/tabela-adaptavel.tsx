@@ -79,7 +79,7 @@ export type TabelaAdaptavelProps<T> = {
   className?: string;
 };
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 const LARGURA_DA_SELECAO = 52;
 
 /** Caixa de seleção com área de toque de 44 px no celular (36 px no computador); o desenho é o do Checkbox do DS. */

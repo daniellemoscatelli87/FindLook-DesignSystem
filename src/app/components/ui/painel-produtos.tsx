@@ -23,7 +23,7 @@ const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.
  * vira lista de cards em telas estreitas).
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 /* ── Abas com contador ───────────────────────────────────────── */
 type Aba = { valor: string; rotulo: string; quantidade?: number; /** Ícone opcional antes do rótulo (decorativo). */ icone?: React.ReactNode };

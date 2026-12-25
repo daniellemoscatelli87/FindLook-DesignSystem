@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./utils";
+import { cn, semViuvas } from "./utils";
 import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
 
 /**
@@ -79,7 +79,7 @@ function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, d
           )}
           <H className="ds-card-publicacao__titulo">
             <a className="ds-card-publicacao__link" href={href} {...alvo}>
-              {titulo}
+              {semViuvas(titulo)}
               {novaAba && <span className="ds-card-publicacao__so-leitor">{tx.novaAba}</span>}
             </a>
           </H>
@@ -115,7 +115,7 @@ function htmlDoCardDePublicacao({ titulo, href, resumo, imagem, alt = "", catego
     `<div class="ds-card-publicacao ds-card-publicacao--${formato}" data-formato="${formato}"><article class="ds-card-publicacao__cartao">`,
     midia,
     `<div class="ds-card-publicacao__corpo">${meta}`,
-    `<h${nivel} class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="${esc(href)}"${alvo}>${esc(titulo)}${novaAba ? `<span class="ds-card-publicacao__so-leitor">${esc(tx.novaAba)}</span>` : ""}</a></h${nivel}>`,
+    `<h${nivel} class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="${esc(href)}"${alvo}>${esc(semViuvas(titulo))}${novaAba ? `<span class="ds-card-publicacao__so-leitor">${esc(tx.novaAba)}</span>` : ""}</a></h${nivel}>`,
     resumo ? `<p class="ds-card-publicacao__resumo">${esc(resumo)}</p>` : "",
     `<div class="ds-acoes-do-card ds-card-publicacao__rodape">${tempoDeLeitura ? `<span class="ds-acoes-do-card__info">${esc(tempoDeLeitura)}</span>` : ""}`,
     `<span aria-hidden="true" class="ds-card-publicacao__acao">${esc(tx.ler)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>`,

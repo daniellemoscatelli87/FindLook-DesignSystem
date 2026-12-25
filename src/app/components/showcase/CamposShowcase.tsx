@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import { ExternalLink, Mail, Save, Search, Store } from "lucide-react";
 import { SectionHeader } from "./shared/SectionHeader";
 import { DataTable, DoDont, Mono, Panel, SubTitle } from "./shared/Guidance";
-import { Campo, CampoDeCnpj, cnpjValido } from "../ui/campo";
+import { Campo, CampoDeCnpj, MensagemDeErro, cnpjValido } from "../ui/campo";
 import { CampoDeBusca } from "../ui/campo-de-busca";
 import { Textarea } from "../ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import { Checkbox } from "../ui/checkbox";
 import { GrupoDeOpcoes, LinhaDeInterruptor } from "../ui/grupo-de-opcoes";
 import { ChipFiltravel } from "../ui/chip-filtravel";
 import { SeletorDeQuantidade } from "../ui/seletor-de-quantidade";
@@ -19,6 +21,7 @@ import { SecaoCaixaDeConsentimento } from "./shared/SecaoCaixaDeConsentimento";
 import { SecaoCampoComBotao } from "./shared/SecaoCampoComBotao";
 import { SecaoItemMarcavel } from "./shared/PecasDoProdutoDocs";
 import { SecaoListaDeOpcoes } from "./shared/SecaoListaDeOpcoes";
+import { SecaoCamposComFormato, SecaoEspacoEntreCampos } from "./shared/SecaoCamposDeFormulario";
 
 /* Campos e formulários: o campo padrão e as peças de formulário que o produto montava à mão. */
 
@@ -90,7 +93,7 @@ function CamposShowcaseBase() {
           head={["Prop", "O que faz"]}
           rows={[
             [<Mono>rotulo · ajuda · erro</Mono>, "Rótulo visível; ajuda embaixo; o erro substitui a ajuda e liga aria-invalid."],
-            [<Mono>obrigatorio</Mono>, "Põe \" *\" no rótulo e required (o aviso \"* Campos obrigatórios\" fica no topo do formulário). Aqui, opcional escreve \"(opcional)\"."],
+            [<Mono>obrigatorio</Mono>, "Põe \" *\" no rótulo e required (o aviso \"Campo(s) marcado(s) com (*) são obrigatório(s).\" fica no topo do formulário). Aqui, opcional escreve \"(opcional)\"."],
             [<Mono>children</Mono>, "Função que recebe { id, aria-invalid, aria-describedby, required } para outro controle do DS (Textarea, Select, PasswordInput)."],
             [<Mono>icone</Mono>, "Ícone de 16 px dentro do campo, à esquerda."],
             [<Mono>type="password"</Mono>, "Botão Mostrar senha / Ocultar senha (44 px no toque)."],
@@ -102,20 +105,53 @@ function CamposShowcaseBase() {
           donts={["Usar o texto de exemplo (placeholder) como rótulo.", "Montar rótulo, campo e erro à mão no produto."]}
         />
         <SubTitle>Borda do campo</SubTitle>
-        <p className="text-body-sm text-muted-foreground">Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez.</p>
+        <p className="text-body-sm text-muted-foreground">Todo campo tem a mesma borda suave: cinza claro, com 2 px, sobre o campo branco. Ela é um token, e uma mudança chega a todos os campos de uma vez. Nos estados, é sempre a própria borda que muda de cor: nunca um anel por fora (borda dupla) e nunca o fundo rosa.</p>
         <DataTable
           head={["Token ou estado", "Valor", "Onde"]}
           rows={[
             [<Mono>--input-borda</Mono>, "grafite 100, #E9E9EC (claro) · grafite 800 (escuro)", "Só campos de formulário: campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, senha, valor, código, caixa de marcar, opção (radio), o campo do campo com botão e as caixas da escala de notas, o seletor de quantidade e o botão de busca do painel. Classe border-input-borda."],
             [<Mono>--input-borda-largura</Mono>, "2 px", "Largura dos mesmos campos. Classe border-(length:--input-borda-largura); em CSS puro, var(--input-borda-largura)."],
-            ["Foco", "Borda em --ring e anel de 2 px por fora", "Foco pelo teclado, sem mudança."],
-            ["Erro", "Borda de 2 px em --error, fundo de erro e mensagem", "aria-invalid; a mensagem diz como corrigir."],
+            ["Hover", "Nada muda", "Mouse em cima do campo: o cursor já mostra que dá para clicar."],
+            ["Selecionado (foco)", <>A própria borda em <Mono>--input-borda-foco</Mono> (grafite, 5,4:1 no branco), sem anel por fora, e o fundo em <Mono>--input-fundo-foco</Mono> (cinza claro). Grafite, e não rosa: no campo, o rosa significa só erro</>, "Campo em uso (teclado, clique ou toque): destaca-se dos outros. Numa caixa de marcar ou opção marcada, o fundo continua cheio."],
+            ["Erro", <>A própria borda em <Mono>--input-borda-erro</Mono>, fundo branco, rótulo na cor de erro e a mensagem embaixo</>, "aria-invalid; a mensagem diz como corrigir. Com erro e foco, a borda continua a de erro (1 px mais grossa) e o fundo fica cinza claro."],
             ["Desativado", "Borda --border-strong e opacidade de 50%", "O campo não pode ser usado."],
             [<Mono>--input</Mono>, "grafite 400", "Botão de contorno, chip, alternador e interruptor desligado (não são campos). Cards, menus, botões, a escolha ordenada, as caixas de opções de formulário e a cápsula do campo com botão continuam com o próprio contorno."],
           ]}
         />
-        <p className="text-body-sm text-muted-foreground"><span className="font-semibold text-foreground">Acessibilidade. </span>O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, o anel de foco e o estado de erro são fortes e o erro nunca depende só da cor (tem mensagem).</p>
+        <p className="text-body-sm text-muted-foreground"><span className="font-semibold text-foreground">Acessibilidade. </span>O contraste da borda é de 1,21:1 no branco, abaixo dos 3:1 do WCAG 1.4.11 (contraste de elementos que não são texto), por escolha de desenho. Por isso o campo sempre tem rótulo visível em cima, a borda de foco tem 4,6:1 (acima dos 3:1 de um indicador de foco) e o erro nunca depende só da cor: o rótulo muda de cor e a mensagem, com ícone, diz como corrigir.</p>
+        <SubTitle>Os mesmos estados em todos os tipos de campo</SubTitle>
+        <p className="text-body-sm text-muted-foreground">Campo de texto, área de texto, seleção, caixa de marcar e opção seguem a mesma regra. Clique num campo ou use o Tab para ver o estado selecionado; os exemplos abaixo estão com erro, como ficam quando um obrigatório não foi preenchido.</p>
+        <Panel className="p-6 sm:p-8">
+          <GradeDeCampos>
+            <Campo rotulo="Nome da loja" obrigatorio placeholder="Ateliê Aurora" erro="Informe o nome da loja." />
+            <Campo rotulo="Categoria" obrigatorio erro="Escolha uma categoria.">
+              {(p) => (
+                <Select>
+                  <SelectTrigger {...p} className="h-10 bg-card toque:h-11"><SelectValue placeholder="Selecione" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="feminino">Feminino</SelectItem>
+                    <SelectItem value="masculino">Masculino</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            </Campo>
+            <Campo rotulo="Descrição" obrigatorio inteiro erro="Conte em poucas palavras como é a peça.">
+              {(p) => <Textarea {...p} className="bg-card" placeholder="Vestido midi de linho" />}
+            </Campo>
+            <div className="col-span-full grid gap-2">
+              <label className="flex w-fit cursor-pointer items-center gap-2 text-body-sm text-error-text">
+                <Checkbox aria-invalid aria-describedby="estados-termos-erro" />
+                Li e aceito os termos de uso
+              </label>
+              <MensagemDeErro id="estados-termos-erro">Aceite os termos para continuar.</MensagemDeErro>
+            </div>
+          </GradeDeCampos>
+        </Panel>
       </section>
+
+      <SecaoEspacoEntreCampos />
+
+      <SecaoCamposComFormato />
 
       <section id="campo-de-busca" className="scroll-mt-32 space-y-6">
         <SectionHeader title="Campo de busca" description="Busca dentro de uma lista (lojas, peças, agenda): lupa, texto e o botão Limpar quando há texto. Esc também limpa. O rótulo existe sempre, escondido por padrão." />
@@ -173,13 +209,13 @@ function CamposShowcaseBase() {
       </section>
 
       <section id="caixa-de-codigo" className="scroll-mt-32 space-y-6">
-        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (por exemplo, para vincular um número de WhatsApp): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, na largura toda, a principal em cima)." />
+        <SectionHeader title="Caixa de código" description="Um código para copiar ou enviar (por exemplo, para vincular um número de WhatsApp): instrução, o código grande, a validade e, depois do divisor, as ações à direita (no celular, dividindo a largura toda, lado a lado)." />
         <div className="max-w-lg">
           <CaixaDeCodigo
             instrucao="Do WhatsApp da loja, mande esta mensagem:"
             codigo="FINDLOOK 4821"
             validade="O código vale por 30 minutos."
-            acoes={<Button className="h-10 toque:h-11"><ExternalLink aria-hidden /> Abrir no WhatsApp</Button>}
+            acoes={<Button className="h-10 toque:h-11"><ExternalLink aria-hidden /> Abrir WhatsApp</Button>}
           />
         </div>
         <p className="text-body-sm text-muted-foreground">Código de exemplo. O botão Copiar vira "Copiado" com o check por 2 segundos.</p>

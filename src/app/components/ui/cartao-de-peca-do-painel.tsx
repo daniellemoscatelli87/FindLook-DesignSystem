@@ -109,7 +109,7 @@ export function CartaoDePecaDoPainel({
   const caixa = cn(
     "flex h-full w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-[border-color,box-shadow,transform] duration-[var(--duration-fast)]",
     destaque ? "border-success ring-2 ring-success/40" : "border-border",
-    interativo && "cursor-pointer hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-sm)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    interativo && "cursor-pointer hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-sm)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
     className,
   );
   if (href) {

@@ -1,6 +1,10 @@
 import * as React from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { cn } from "./utils";
+import { ligarEntradaDoFoco } from "./entrada-do-foco";
+
+// O contorno de foco só aparece para quem usa o teclado (regra "Foco só no teclado" do theme.css).
+ligarEntradaDoFoco();
 
 /**
  * Links de texto do site e do painel (um sinal = um sentido: o mesmo desenho para o mesmo tipo de link).
@@ -14,7 +18,7 @@ import { cn } from "./utils";
  * Todos aceitam `comoLink` para usar o link do produto (por exemplo, o Link do Next.js) no lugar do <a>.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 type BaseDoLink = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;

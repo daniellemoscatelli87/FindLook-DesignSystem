@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useId, useRef } from "react";
+import { estadosDoCampo } from "../ui/input";
 import { VoltarAoTopo } from "../ui/voltar-ao-topo";
 import { BarraFixaDoCelular } from "../ui/barra-fixa-celular";
 import { MolduraCelular, ConteudoFalso } from "./shared/MolduraCelular";
@@ -16,9 +17,10 @@ import {
   Moon, Sun, ChevronDown, Package,
   Phone, MapPin, MessageSquare, Send, AtSign,
   Globe, Sparkles, Layers, ArrowRight, PlayCircle,
-  ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb, Star, ArrowRight,
+  ShieldCheck, Rocket, BarChart, Layout, Minus, Lightbulb,
   Store, Heart, MessageCircle, FileSpreadsheet, CalendarCheck,
   Smartphone, Shirt, LogOut, CheckCheck, MailOpen, LifeBuoy, BookOpen,
+  LockKeyhole,
 } from "lucide-react";
 import {
   AreaChart, Area, BarChart as ReBarChart, Bar,
@@ -47,6 +49,7 @@ import { ListaDeVantagens } from "../ui/lista-de-vantagens";
 import { LinkDeTexto } from "../ui/links";
 import { EstadoFinal } from "../ui/estado-vazio";
 import { Button } from "../ui/button";
+import { AcoesDoCard } from "../ui/acoes-do-card";
 import { Dica } from "../ui/tooltip";
 import { plans, pricingFeatures } from "./shared/planos";
 
@@ -97,8 +100,8 @@ function TemplateFrame({ children, className = "", url = "Painel de gestão · F
 /* ─────────────────────────────────────────────
    Helpers dos templates
 ───────────────────────────────────────────── */
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const campo = "w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
+const campo = `w-full bg-background border-(length:--input-borda-largura) border-input-borda rounded-sm px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground outline-none ${estadosDoCampo}`;
 const textoMarca = "text-[var(--primary-text,var(--primary))]";
 
 /* Símbolo + wordmark FindLook, com legenda opcional (ex.: nome da loja) */
@@ -198,7 +201,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
           {activeTab === "perfil" && (
             <form onSubmit={e => { e.preventDefault(); setSalvo(true); }} className="space-y-4">
               <CardComCabecalho nivel={3} icone={<Store />} titulo="Identidade da loja" descricao="Nome, logo e a frase que apresenta a loja na vitrine.">
-                <div className="space-y-4 max-w-lg">
+                <div className="ds-campos max-w-lg">
                   <div className="flex items-center gap-4">
                     <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center shrink-0">
                       <Store aria-hidden className={`h-7 w-7 ${textoMarca}`} />
@@ -229,7 +232,7 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
               </CardComCabecalho>
 
               <CardComCabecalho nivel={3} icone={<MapPin />} titulo="Endereço e contato" descricao="Onde a loja fica, quando abre e como falar com ela.">
-                <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3 max-w-2xl">
+                <div className="ds-grade-de-campos grid-cols-1 @lg:grid-cols-2 max-w-2xl">
                   <div>
                     {rotulo("endereco", "Endereço")}
                     <input id={`${pre}-endereco`} type="text" autoComplete="street-address" defaultValue="Rua dos Pinheiros, 820" onChange={() => setSalvo(false)} className={campo} />
@@ -249,14 +252,16 @@ function SettingsTemplate({ abaInicial = "perfil" }: { abaInicial?: string }) {
                 </div>
               </CardComCabecalho>
 
-              <div className="flex flex-wrap items-center justify-end gap-3">
-                <p role="status" className="text-label text-muted-foreground flex items-center gap-1">
-                  {salvo && <><CheckCircle aria-hidden className="h-3.5 w-3.5 text-success" /> Alterações salvas. A vitrine já mostra as novas informações.</>}
-                </p>
-                <button type="submit" className={`h-10 px-4 rounded-md bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors ${foco}`}>
-                  Salvar alterações
-                </button>
-              </div>
+              <AcoesDoCard
+                divisor={false}
+                info={
+                  <span role="status" className="flex items-center gap-1 text-body-sm font-normal">
+                    {salvo && <><CheckCircle aria-hidden className="size-4 shrink-0 text-success" /> Alterações salvas. A vitrine já mostra as novas informações.</>}
+                  </span>
+                }
+              >
+                <Button type="submit">Salvar alterações</Button>
+              </AcoesDoCard>
             </form>
           )}
 
@@ -400,7 +405,7 @@ function AuthTemplate() {
             acoes={<Button variant="outline" className="h-10 toque:h-11" onClick={() => setEnviado(false)}>Voltar</Button>}
           />
         ) : (
-          <form className="space-y-5" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
+          <form className="ds-campos" onSubmit={e => { e.preventDefault(); setEnviado(true); }}>
             {!entrar && (
               <>
                 <Campo id={`${pre}-nome`} rotulo="Seu nome" icone={<User />} required autoComplete="name" placeholder="Ana Oliveira" />
@@ -408,16 +413,25 @@ function AuthTemplate() {
               </>
             )}
             <Campo id={`${pre}-email`} rotulo="E-mail" type="email" icone={<Mail />} required autoComplete="email" placeholder="ana@atelieaurora.com.br" />
-            <Campo
-              id={`${pre}-senha`}
-              rotulo="Senha"
-              type="password"
-              icone={<Lock />}
-              required
-              minLength={entrar ? undefined : 8}
-              autoComplete={entrar ? "current-password" : "new-password"}
-              ajuda={entrar ? <LinkDeTexto href="#template-auth">Esqueci minha senha</LinkDeTexto> : "Use pelo menos 8 caracteres."}
-            />
+            {/* "Esqueci minha senha" fica junto da Senha (4 px), não à distância de um campo novo. */}
+            <div className="grid justify-items-start gap-1">
+              <Campo
+                id={`${pre}-senha`}
+                rotulo="Senha"
+                type="password"
+                icone={<Lock />}
+                required
+                minLength={entrar ? undefined : 8}
+                autoComplete={entrar ? "current-password" : "new-password"}
+                ajuda={entrar ? undefined : "Use pelo menos 8 caracteres."}
+                classeDoBloco="w-full"
+              />
+              {entrar && (
+                <Button variant="link" type="button" size="sm" className="gap-2 px-0 has-[>svg]:px-0">
+                  <LockKeyhole aria-hidden /> Esqueci minha senha
+                </Button>
+              )}
+            </div>
             {!entrar && (
               <div className="flex items-start gap-3">
                 <Checkbox id={`${pre}-termos`} required className="mt-0.5" />
@@ -428,7 +442,7 @@ function AuthTemplate() {
             )}
             <Button type="submit" className="h-10 w-full toque:h-11">
               {entrar ? <LogIn aria-hidden /> : <Store aria-hidden />}
-              {entrar ? "Entrar" : "Cadastrar minha loja"}
+              {entrar ? "Entrar" : "Cadastrar loja"}
             </Button>
           </form>
         )}
@@ -515,18 +529,10 @@ function TeamTemplate() {
 
         {convidando && (
           <CardComCabecalho nivel={3} icone={<UserPlus />} titulo="Convidar pessoa" descricao="A pessoa recebe um e-mail para criar a senha e entrar no painel.">
-          <form id={`${pre}-convite`} onSubmit={enviarConvite} className="space-y-4">
-            <div className="grid grid-cols-1 @xl:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end">
-              <div>
-                <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
-                <input ref={campoDoConvite} id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
-              </div>
-              <div className="flex gap-2">
-                <button type="button" onClick={() => setConvidando(false)} className={`h-9 px-3 rounded-sm border border-border bg-card text-label font-medium text-foreground hover:bg-accent ${foco}`}>Cancelar</button>
-                <button type="submit" className={`h-9 px-3 rounded-sm bg-primary text-primary-foreground text-label font-semibold hover:opacity-90 flex items-center gap-1 ${foco}`}>
-                  <Send aria-hidden className="h-3.5 w-3.5" /> Enviar convite
-                </button>
-              </div>
+          <form id={`${pre}-convite`} onSubmit={enviarConvite} className="ds-campos">
+            <div>
+              <label htmlFor={`${pre}-email`} className="block text-label font-medium text-foreground mb-1">E-mail da pessoa</label>
+              <input ref={campoDoConvite} id={`${pre}-email`} type="email" required autoComplete="off" value={emailConvite} onChange={e => setEmailConvite(e.target.value)} placeholder="nome@email.com" className={campo} />
             </div>
             <fieldset>
               <legend className="text-label font-medium text-foreground mb-1">O que essa pessoa pode fazer</legend>
@@ -542,6 +548,10 @@ function TeamTemplate() {
                 ))}
               </div>
             </fieldset>
+            <AcoesDoCard divisor={false}>
+              <Button type="button" variant="secondary" onClick={() => setConvidando(false)}>Cancelar</Button>
+              <Button type="submit"><Send aria-hidden /> Enviar convite</Button>
+            </AcoesDoCard>
           </form>
           </CardComCabecalho>
         )}
@@ -1048,9 +1058,9 @@ function ContactTemplate() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSend} className="space-y-4 max-w-xl">
+            <form onSubmit={handleSend} className="ds-campos max-w-xl">
 
-              <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3">
+              <div className="ds-grade-de-campos grid-cols-1 @lg:grid-cols-2">
                 <div>
                   <label htmlFor={`${pre}-nome`} className="block text-label font-medium text-foreground mb-1">Seu nome</label>
                   <div className="relative">
@@ -1117,13 +1127,9 @@ function ContactTemplate() {
                 </label>
               </div>
 
-              <button
-                type="submit"
-                className={`w-full h-10 rounded-md bg-primary text-primary-foreground text-body-sm font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 ${foco}`}
-              >
-                <Send aria-hidden className="h-4 w-4" />
-                Enviar mensagem
-              </button>
+              <AcoesDoCard divisor={false}>
+                <Button type="submit"><Send aria-hidden /> Enviar mensagem</Button>
+              </AcoesDoCard>
             </form>
           )}
             </CardComCabecalho>
@@ -1235,8 +1241,8 @@ export function TemplatesShowcase() {
           <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Floating buttons", "Botões flutuantes")}</h2>
           <p className="text-body-sm text-muted-foreground mt-1 max-w-2xl">
             {t(
-              "The landing pages have up to two buttons fixed on the screen: the phone action bar (for example, Find pieces or Register my store) and Back to top. Rules so that one never covers the other or the footer.",
-              "As landing pages têm até dois botões fixos na tela: a barra de ação do celular (por exemplo, Encontrar peças ou Cadastrar minha loja) e o Voltar ao topo. Regras para um nunca cobrir o outro nem o rodapé.",
+              "The landing pages have up to two buttons fixed on the screen: the phone action bar (for example, Find pieces or Cadastrar loja) and Back to top. Rules so that one never covers the other or the footer.",
+              "As landing pages têm até dois botões fixos na tela: a barra de ação do celular (por exemplo, Encontrar peças ou Cadastrar loja) e o Voltar ao topo. Regras para um nunca cobrir o outro nem o rodapé.",
             )}
           </p>
         </div>
@@ -1273,7 +1279,7 @@ export function TemplatesShowcase() {
           group: t("Floating buttons", "Botões flutuantes"),
           tokens: [
             { name: "VoltarAoTopo", description: t("Size / corner (phone · 640 px+)", "Tamanho / canto (celular · 640 px+)"), light: "48 px · 16 px · 24 px" },
-            { name: "VoltarAoTopo", description: t("Surface / border / icon / shadow", "Superfície / borda / ícone / sombra"), light: "--card · --border-strong · --primary-text · --shadow-lg" },
+            { name: "VoltarAoTopo · cores", description: t("Surface / border / icon / shadow", "Superfície / borda / ícone / sombra"), light: "--card · --border-strong · --primary-text · --shadow-lg" },
             { name: t("Above the bar", "Acima da barra"), description: t("Distance from the bottom when the page has the bar (automatic)", "Distância da base quando a página tem a barra (automática)"), light: "84 px + área segura além de 16 px" },
             { name: t("End of page (automatic)", "Fim da página (automático)"), description: t("Space reserved by the bar: with Back to top / only the bar", "Espaço reservado pela barra: com Voltar ao topo / só a barra"), light: "160 px / 96 px (+ área segura)" },
             { name: "z-index", description: t("Fixed bar and Back to top", "Barra fixa e Voltar ao topo"), light: "z-40" },
@@ -1429,7 +1435,7 @@ function LandingTemplate() {
           <div className="flex items-center gap-1 sm:gap-2">
             <button type="button" className={`h-8 px-2 sm:px-3 text-label font-medium text-muted-foreground hover:text-foreground transition-colors rounded-sm ${foco}`}>Entrar</button>
             <button type="button" className={`h-8 px-2 sm:px-3 rounded-sm bg-primary text-primary-foreground text-label font-semibold hover:bg-[var(--primary-hover)] transition-colors whitespace-nowrap ${foco}`}>
-              Cadastrar minha loja
+              Cadastrar loja
             </button>
           </div>
         </nav>
@@ -1465,7 +1471,7 @@ function LandingTemplate() {
                       className={`${campo} bg-card rounded-sm pl-9 py-2`} />
                   </div>
                   <button type="submit" className={`h-10 px-4 rounded-sm bg-primary text-primary-foreground text-body-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap flex items-center justify-center gap-1 ${foco}`}>
-                    <Store aria-hidden className="h-3.5 w-3.5" /> Cadastrar minha loja
+                    <Store aria-hidden className="h-3.5 w-3.5" /> Cadastrar loja
                   </button>
                 </form>
               )}

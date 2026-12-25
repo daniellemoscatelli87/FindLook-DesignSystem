@@ -1,5 +1,5 @@
 import React from "react";
-import { Mouse } from "lucide-react";
+import { Mouse, SquareStack } from "lucide-react";
 import { ChevronRight, Sparkles, Fingerprint, Layers, Coins, Compass, Accessibility, Image, Wind, LayoutTemplate, Component, Plug, Rocket, Lightbulb, Code2, MessageCircle, BadgeCheck, Search, Store, AppWindow, PanelTop, LayoutPanelTop } from "lucide-react";
 import logoSimbolo from "../../../imports/findlook/findlook-simbolo.png";
 import { SectionLabel, CardGrid, useGo, type Navigate, type CardItem } from "./GetStartedShowcase";
@@ -46,6 +46,7 @@ const explore: { label: string; items: CardItem[] }[] = [
       { icon: AppWindow, title: "Componentes do produto", desc: "Moldura do site (com card de depoimento, links de redes sociais e pílulas de destaque), campos, chips e estados, quadro, conversa, tabela adaptável e demonstrações animadas.", target: { page: "site" } },
       { icon: PanelTop, title: "Navegação", desc: "Header global (landing page e área administrativa) e menu lateral.", target: { page: "header-global" } },
       { icon: LayoutPanelTop, title: "Estrutura de página", desc: "Cabeçalho interno das telas depois do login (com a variação Temática) e hero das páginas públicas.", target: { page: "cabecalho-interno" } },
+      { icon: SquareStack, title: "Janelas e folhas", desc: "Janela grande, tela cheia, painel lateral e folha inferior: uma anatomia só, cabeçalho que encolhe ao rolar e a troca de modelo pela tela.", target: { page: "sobreposicoes" } },
       { icon: Mouse, title: "Navegação de landing page", desc: "Curvas, parallax, menu de âncoras, barra de leitura e seção fixa.", target: { page: "navegacao-landing" } },
       { icon: LayoutTemplate, title: "Templates", desc: "Dashboard, autenticação, configurações, lista e landing page.", target: { page: "templates" } },
     ],
@@ -79,7 +80,7 @@ export function HomeShowcase({ onNavigate }: { onNavigate: Navigate }) {
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <button
                 onClick={() => onNavigate("get-started")}
-                className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-body-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-card"
               >
                 Começar
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

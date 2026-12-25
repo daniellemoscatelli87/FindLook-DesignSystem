@@ -12,6 +12,8 @@ import { cn } from "./utils";
  * Use para escolhas curtas e exclusivas (2 a 5 opções, rótulos de uma ou duas palavras):
  * filtro, condição, período, modo de exibição. Sempre há uma opção selecionada.
  * Teclado: setas movem a seleção; Tab entra e sai do grupo.
+ * Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área:
+ * fullWidth="celular".
  * O rótulo de cada opção nunca quebra de linha: com fullWidth, as opções dividem a largura igualmente e
  * o respiro lateral diminui no celular; no toque, cada opção tem 44 px de altura.
  * soIcone: só os ícones à vista, opções quadradas (o nome continua para leitores de tela), para telas estreitas ao
@@ -35,8 +37,9 @@ export type SegmentedControlProps<T extends string = string> = Omit<
   /** suave: opção ativa com fundo claro da primária (padrão). solida: fundo na primária. */
   variant?: "suave" | "solida";
   size?: "sm" | "md" | "lg";
-  /** Ocupa toda a largura, dividindo o espaço igualmente. */
-  fullWidth?: boolean;
+  /** Ocupa toda a largura, dividindo o espaço igualmente. "celular": só abaixo de 640 px; do 640 px em diante, do
+   *  tamanho das opções. Use "celular" quando o controle é um campo de formulário (com rótulo, dentro do formulário). */
+  fullWidth?: boolean | "celular";
   /** Só os ícones à vista (o nome de cada opção continua para leitores de tela). Para telas estreitas, ao lado de um
    *  campo que precisa do espaço; toda opção precisa de ícone. */
   soIcone?: boolean;
@@ -119,7 +122,8 @@ export function SegmentedControl<T extends string = string>({
       data-so-icone={soIcone || undefined}
       className={cn(
         "inline-grid max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] items-stretch overflow-hidden border border-border bg-card p-0 shadow-[var(--shadow-xs)]",
-        fullWidth && "grid w-full",
+        fullWidth === true && "grid w-full",
+        fullWidth === "celular" && "max-sm:grid max-sm:w-full sm:self-start sm:justify-self-start",
         s.root,
         className,
       )}

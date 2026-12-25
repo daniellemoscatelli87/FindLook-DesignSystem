@@ -31,6 +31,7 @@
   --text-button: 0.875rem;     /* 14 px — Botão */
   --text-label: 0.75rem;       /* 12 px — Rótulo */
   --text-caption: 0.6875rem;   /* 11 px — Legenda */
+  --text-caption-sm: 0.625rem; /* 10 px — Legenda pequena: só em rótulos curtos em letras maiúsculas, com espaçamento maior entre as letras; nunca em texto com minúsculas */
 }
 
 /* =========================================================
@@ -158,6 +159,10 @@
   --error-foreground:   #FFFFFF;   /* só para ícone ou texto grande sobre --error (3,98:1); botão cheio de erro usa --destructive */
   --error-muted:        rgba(252, 2, 86, 0.1);
   --error-text:         var(--primary-text);   /* erro como texto e ícone sobre fundo claro (pink-600): 5,8:1 no fundo do Alerta com ação */
+  /* Fundo da mensagem de erro embaixo de um campo (MensagemDeErro, ui/campo.tsx): o mesmo rosa do erro, mais suave (6%),
+     porque aparece junto de cada campo e não deve pesar no formulário. Texto --error-text sobre ele: 5,8:1. Etiqueta,
+     chip de estado, estado vazio e Stepper continuam no --error-muted. */
+  --mensagem-de-erro-fundo: rgba(252, 2, 86, 0.06);
   --info:               #347BA9;   /* texto branco 4,6:1 */
   --info-foreground:    #FFFFFF;
   --info-muted:         rgba(52, 123, 169, 0.1);
@@ -190,8 +195,20 @@
      interruptor, que não são campos. */
   --input-borda:         var(--graphite-100);
   --input-borda-largura: 2px;
+  /* Estados do campo: é sempre a própria borda que muda de cor, sem anel por fora (nada de borda dupla).
+     Hover: nada muda. Selecionado (em foco): borda grafite (--input-borda-foco, grafite 500: 5,4:1 no branco e 5:1 no
+     fundo de foco, acima dos 3:1 de um indicador de foco) e fundo cinza claro (--input-fundo-foco). Grafite, e não a
+     cor da marca: o rosa na borda de um campo significa só erro.
+     Erro: borda na cor de erro, o fundo continua branco; o rótulo também muda de cor e a mensagem fica embaixo. Com
+     erro e foco ao mesmo tempo, a borda continua a de erro, 1 px mais grossa, e o fundo fica cinza claro. */
+  --input-borda-foco:    var(--graphite-500);
+  --input-borda-erro:    var(--error);
+  --input-fundo-foco:    var(--muted);
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 3,49:1 no branco; bolinha branca 3,49:1 no trilho */
-  --ring:             rgba(252, 2, 86, 0.40);
+  /* Indicador de foco de botões, links, abas, cards e controles: um contorno só, grafite, encostado no elemento
+     (sem halo rosa e sem vão branco, que parecem borda dupla). Grafite 900: 17,5:1 no branco e 3,8:1 na cor principal (botão cheio). */
+  --foco-contorno:    var(--graphite-900);
+  --ring:             var(--foco-contorno);
 
   --radius: 0.75rem;
 
@@ -324,6 +341,7 @@
   --error-foreground:   #000000;
   --error-muted:        rgba(252, 2, 86, 0.15);
   --error-text:         var(--primary-text);
+  --mensagem-de-erro-fundo: rgba(252, 2, 86, 0.09);   /* texto pink-300 sobre ele: 7,3:1 */
   --info:               #59A8DC;
   --info-foreground:    #000000;
   --info-muted:         rgba(89, 168, 220, 0.14);
@@ -345,8 +363,11 @@
   --input-background: rgba(25, 25, 28, 0.6);
   --input-fundo:       rgba(25, 25, 28, 0.6);
   --input-borda:       var(--graphite-800);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,33:1 no card */
+  --input-fundo-foco: var(--muted);
+  --input-borda-foco: var(--graphite-300);   /* selecionado no escuro: 8,4:1 sobre o grafite 900 */
   --switch-background: var(--graphite-500);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
-  --ring:             rgba(252, 2, 86, 0.45);
+  --foco-contorno:    var(--graphite-50);    /* foco no escuro: o grafite mais claro */
+  --ring:             var(--foco-contorno);
 
   --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -442,6 +463,7 @@
   --color-success-muted: var(--success-muted);
   --color-warning-muted: var(--warning-muted);
   --color-error-muted: var(--error-muted);
+  --color-mensagem-de-erro-fundo: var(--mensagem-de-erro-fundo);
   --color-info-muted: var(--info-muted);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -459,6 +481,9 @@
   --color-input-background: var(--input-background);
   --color-input-fundo: var(--input-fundo);
   --color-input-borda: var(--input-borda);
+  --color-input-borda-foco: var(--input-borda-foco);
+  --color-input-borda-erro: var(--input-borda-erro);
+  --color-input-fundo-foco: var(--input-fundo-foco);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
   --color-sobreposicao: var(--sobreposicao);
@@ -673,6 +698,20 @@
   }
 }
 
+/* ── Foco só no teclado (todos os elementos) ──
+   Quem toca ou clica não vê contorno em nenhum elemento (botões de todos os tipos, o X das janelas, links, cards e
+   linhas clicáveis, abas, interruptores, caixas de marcar, opções e itens de menu), nem quando uma janela abre e o foco
+   vai sozinho para um deles. O contorno grafite único (--ring) aparece só para quem navega pelo teclado. A tag <html>
+   guarda o último jeito de usar a tela em data-entrada (ui/entrada-do-foco.ts, ligado pelo Button, pelos links e pela
+   linha de lista): com "ponteiro", esta regra apaga o contorno e o anel do elemento em foco. Fica fora das camadas (e
+   com !important) para valer sobre as classes de foco de cada componente. Campos de digitar e de escolher não entram:
+   a borda de selecionado deles mostra onde a pessoa está escrevendo. */
+html[data-entrada="ponteiro"] :is(a[href], button, summary, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [data-slot="button"], [tabindex]):not(input, textarea, select, [contenteditable="true"], [role="textbox"], [role="combobox"], [role="searchbox"], [role="spinbutton"]):focus-visible {
+  outline: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
 /* @ds-css-puro:navegacao-landing — início (bloco próprio da página Navegação de landing page; não misturar com outros) */
 /* ── Navegação de landing page ──
    Classes de CSS puro das peças da página "Navegação de landing page": HeroComAba e AbaSaibaMais, CurvaSecao,
@@ -781,7 +820,7 @@
   }
   /* área de toque de 44 px (a aba do celular desenha 28 px): 8 px invisíveis acima e abaixo */
   .ds-aba-saiba-mais::before { content: ""; position: absolute; inset: -8px 0; }
-  .ds-aba-saiba-mais:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .ds-aba-saiba-mais:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
   .ds-aba-saiba-mais-seta {
     flex: none;
     box-sizing: border-box;
@@ -1010,7 +1049,7 @@
   .ds-menu-de-ancoras-item:hover { background: var(--accent); color: var(--foreground); }
   .ds-menu-de-ancoras-item[aria-current="true"],
   .ds-menu-de-ancoras-item[aria-current="true"]:hover { background: var(--primary-suave); border-color: var(--primary); color: var(--primary-text); }
-  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-menu-de-ancoras-seletor { display: none; }
   .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-seletor { display: block; }
   .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-lista { display: none; }
@@ -1159,6 +1198,23 @@
 /* Conteúdo que começa logo abaixo do cabeçalho do site (32 px no celular, 64 px do desktop em diante) */
 .ds-abaixo-do-cabecalho { padding-top: var(--espaco-abaixo-do-cabecalho); }
 
+/* ── Espaço entre campos de formulário ──
+   Um padrão só para todo formulário, em múltiplos de 8:
+   - entre um campo e o de baixo (--campos-espaco-vertical): 24 px em todas as telas;
+   - entre dois campos lado a lado (--campos-espaco-colunas): 16 px no celular; 24 px do tablet (640 px) em diante.
+   Dentro de cada campo, o rótulo fica a 8 px do campo e a dica ou o erro a 8 px abaixo dele: bem mais perto do
+   que o próximo campo, para que rótulo, campo e mensagem sejam lidos como um grupo.
+   Uso: .ds-campos (campos um embaixo do outro), .ds-grade-de-campos (grade; GradeDeCampos já usa) ou as variáveis. */
+:root {
+  --campos-espaco-vertical: var(--space-6);
+  --campos-espaco-colunas: var(--space-4);
+}
+@media (min-width: 640px) {
+  :root { --campos-espaco-colunas: var(--space-6); }
+}
+.ds-campos { display: flex; flex-direction: column; gap: var(--campos-espaco-vertical); }
+.ds-grade-de-campos { display: grid; column-gap: var(--campos-espaco-colunas); row-gap: var(--campos-espaco-vertical); }
+
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:cards-acao:inicio
    Ação nos cards e Card de publicação em CSS puro. Estas classes são a única
@@ -1177,9 +1233,10 @@
      </div>
      1. Divisor em cima (--border) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
         ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
-     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card; com 2 botões, um embaixo do outro, o
-        principal em cima. A informação fica numa linha só dela, em cima, à esquerda. Um link de texto ("Ler artigo")
-        continua à direita.
+     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card e dois botões dividem sempre a mesma
+        linha. Nunca um botão embaixo do outro: o rótulo tem no máximo duas palavras ("Publicar", "Editar") e, se mesmo
+        assim os dois não couberem, a secundária vira o BotaoDeAcoes (três pontinhos) ou um botão ícone. A informação
+        fica numa linha só dela, em cima. Um link de texto ("Ler artigo") continua à direita.
      3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
         direita.
      4. Com o BotaoDeAcoes (mais de 2 ações): a principal e o botão de ações ficam na mesma linha também no celular; a
@@ -1209,47 +1266,35 @@
     font-weight: var(--font-weight-medium);
     line-height: 1rem;
   }
+  /* Celular e card pequeno: a linha da ação ocupa a largura toda do card.
+     - Dois botões dividem sempre a linha, metade cada, com o respiro do gap entre eles; nunca um embaixo do outro. A
+       base de cada um é metade da linha (menos meio respiro), e não zero: assim o botão link, que tem mais respiro
+       interno, não rouba largura da pílula, e os dois ficam com a mesma largura.
+       Rótulo de até duas palavras; se não couber, a secundária vira o botão de ações (três pontinhos) ou um botão ícone.
+     - Botão ícone (secundária) e botão de ações ficam do tamanho deles, ao lado da principal, que ocupa o resto.
+     - A informação (tempo, data, preço) fica numa linha só dela, em cima.
+     Celular: tela abaixo de 640 px. */
   @media (max-width: 639.98px) {
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
-      flex-direction: column-reverse;
-      flex-wrap: nowrap;
-      align-items: stretch;
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
+      flex: 1 1 calc(50% - var(--space-3) / 2);
+      min-width: 0;
+      max-width: 100%;
+      justify-content: center;
+      text-align: center;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
-      width: 100%;
-    }
-    /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
-      order: 1;
-      align-self: flex-start;
-    }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
-      align-self: flex-end;
-    }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { flex: 1 1 100%; order: 99; }
   }
   /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
-    flex-direction: column-reverse;
-    flex-wrap: nowrap;
-    align-items: stretch;
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
+    flex: 1 1 calc(50% - var(--space-3) / 2);
+    min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
   }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
-    width: 100%;
-  }
-  /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
-    order: 1;
-    align-self: flex-start;
-  }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
-    align-self: flex-end;
-  }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { flex: 1 1 100%; order: 99; }
 
   /* Links no celular (AcoesDoCard linksNoCelular): rodapé de card que ocupa a tela toda no celular.
      <div class="ds-acoes-do-card-links">
@@ -1300,7 +1345,7 @@
      Formatos: destaque (foto e texto lado a lado, metade cada, a partir de 48rem do próprio card; título maior), horizontal
      (foto à esquerda, 2/5, a partir de 26rem) e vertical (foto em cima). Resumo: até 3 linhas (2 no horizontal).
      Hover: borda mais forte, título na cor de texto da primária, a foto aproxima um pouco e a seta se afasta; parado com
-     "menos movimento". Foco: anel --ring em volta do card. */
+     "menos movimento". Foco: contorno --ring encostado no card. */
   .ds-card-publicacao {
     container: card-publicacao / inline-size;
     box-sizing: border-box;
@@ -1322,7 +1367,7 @@
     transition: border-color var(--duration-normal) var(--ease-out);
   }
   .ds-card-publicacao__cartao:hover { border-color: var(--border-strong); }
-  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-card-publicacao__midia {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -1615,7 +1660,7 @@
   .ds-link-rede-social--md .ds-link-rede-social__icone { width: 16px; height: 16px; }
   .ds-link-rede-social:hover { background-color: var(--accent); translate: 0 -2px; }
   .ds-link-rede-social:hover .ds-link-rede-social__icone { scale: 1.1; }
-  .ds-link-rede-social:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-link-rede-social:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-link-rede-social:active { translate: 0 0; }
   /* Área de toque de 44 px no celular e em tela de dedo; o desenho continua com 32 px (ou 40 px no md). */
   @media (max-width: 639.98px), (pointer: coarse) {
@@ -1706,7 +1751,7 @@
      foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
      <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Novidade</span></span>
      Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
-     Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
+     Fundo branco a 95%, borda graphite-200, sem sombra, texto graphite-700 em negrito e caixa alta, ponto de 8 px
      na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
      32 px, texto de 12 px, 0,2em, 16 px de respiro. ds-etiqueta-marcador--contorno: só borda clara e texto, sem
      fundo nem sombra, para fundos escuros. */
@@ -1714,7 +1759,7 @@
     --ds-etq-fundo: color-mix(in srgb, var(--card) 95%, transparent);
     --ds-etq-borda: var(--graphite-200);
     --ds-etq-texto: var(--graphite-700);
-    --ds-etq-sombra: var(--shadow-sm);
+    --ds-etq-sombra: none;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -1756,23 +1801,53 @@
     background-color: var(--primary);
   }
   .ds-etiqueta-marcador__icone { flex: none; width: 14px; height: 14px; color: var(--primary); }
-  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
-  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
+  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO).
+     Centro na altura: em caixa alta não há letras que descem abaixo da linha, então o texto parece alto demais na
+     pílula; o deslocamento de 0,07em (cerca de 1 px) põe as maiúsculas no centro, sem mudar a altura da etiqueta. */
+  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; transform: translateY(0.07em); }
   @media (min-width: 640px) {
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) {
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) {
       min-height: 32px;
       padding: 0 var(--space-4);
       font-size: var(--text-label, 0.75rem);
       letter-spacing: 0.2em;
     }
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+  /* Tamanhos fixos. P: 24 px, texto de 11 px, 0,14em, 8 px de respiro e ponto de 6 px, para cabeçalhos compactos
+     (o de uma janela, no celular). M (--m; --pequena é o nome antigo do mesmo tamanho): 28 px em qualquer tela, para o
+     destaque sobre a foto de um card. G (--g): 32 px em qualquer tela. --auto-p: P no celular e M a partir de 640 px. */
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g {
+    min-height: 32px;
+    padding: 0 var(--space-4);
+    font-size: var(--text-label, 0.75rem);
+    letter-spacing: 0.2em;
+  }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--p {
+    min-height: 24px;
+    padding: 0 var(--space-2);
+    letter-spacing: 0.14em;
+  }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
+  @media (max-width: 639.98px) {
+    .ds-etiqueta-marcador.ds-etiqueta-marcador--auto-p {
+      min-height: 24px;
+      padding: 0 var(--space-2);
+      letter-spacing: 0.14em;
+    }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
   }
 
   /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (exemplo: "PROVA SOCIAL &
      RECONHECIMENTO").
      <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
      Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
-     negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
+     negrito e caixa alta, sem sombra. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
      25 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
   .ds-etiqueta-secao {
     box-sizing: border-box;
@@ -1785,7 +1860,7 @@
     border: 1px solid var(--etiqueta-secao-borda);
     border-radius: 9999px;
     background-color: var(--etiqueta-secao-fundo);
-    box-shadow: var(--shadow-xs);
+    box-shadow: none;
     color: var(--primary-text);
     font-family: var(--font-sans);
     font-size: var(--text-caption, 0.6875rem);
@@ -2068,7 +2143,7 @@
   }
   .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
   .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
-  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .ds-carrossel-depoimentos__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
   .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
   .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
@@ -2183,7 +2258,7 @@
   .ds-botao-whatsapp--na-caixa { position: absolute; right: var(--space-5); bottom: var(--space-5); }
   .ds-botao-whatsapp__icone { display: block; width: 28px; height: 28px; }
   .ds-botao-whatsapp:hover { scale: 1.05; }
-  .ds-botao-whatsapp:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-botao-whatsapp:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   @media (min-width: 640px) {
     .ds-botao-whatsapp { right: calc(var(--space-6) + env(safe-area-inset-right, 0px)); bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); }
     .ds-botao-whatsapp--na-caixa { right: var(--space-6); bottom: var(--space-6); }
@@ -2264,7 +2339,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-aviso-whatsapp__icone {
     display: flex;
     flex: none;
@@ -2302,7 +2377,7 @@
   .ds-aviso-whatsapp__fechar::before { content: ""; position: absolute; inset: -6px; }
   .ds-aviso-whatsapp__fechar svg { display: block; width: 16px; height: 16px; }
   .ds-aviso-whatsapp__fechar:hover { background: var(--muted); color: var(--foreground); }
-  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-aviso-whatsapp--na-caixa {
     position: absolute;
     right: calc(var(--space-5) + 56px + var(--space-3));
@@ -2481,8 +2556,12 @@
   }
   .dark .ds-campo-com-botao__campo { background-color: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
   .ds-campo-com-botao__campo::placeholder { color: var(--muted-foreground); opacity: 1; }
-  .ds-campo-com-botao__campo:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 2px; }
-  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--error); }
+  /* Estados do campo (os mesmos de todo campo do DS): o hover não muda nada; selecionado (em foco), a própria borda muda
+     de cor, sem anel por fora, e o fundo fica cinza claro; com erro, a borda muda para a cor de erro e o fundo continua
+     branco; com erro e foco, a borda de erro fica 1 px mais grossa. */
+  .ds-campo-com-botao__campo:focus-visible { border-color: var(--input-borda-foco); background-color: var(--input-fundo-foco); outline: none; }
+  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--input-borda-erro); }
+  .ds-campo-com-botao__campo[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--input-borda-erro); }
   .ds-campo-com-botao__botao {
     box-sizing: border-box;
     display: inline-flex;
@@ -2505,7 +2584,7 @@
     -webkit-tap-highlight-color: transparent;
     transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
   }
-  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
   .ds-campo-com-botao__botao svg { display: block; flex: none; width: 16px; height: 16px; }
   .ds-campo-com-botao__botao [data-icone] { display: none; }
   .ds-campo-com-botao__botao[data-estado="ocioso"] [data-icone="ocioso"],
@@ -2539,8 +2618,10 @@
   .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
   @media (min-width: 640px) {
     .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
-    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
-    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
+    /* Na cápsula, o foco e o erro ficam na borda dela, numa linha só (o contorno cobre a própria borda). */
+    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--input-borda-foco); outline-offset: -1px; background-color: var(--input-fundo-foco); }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--input-borda-erro); }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]:focus-visible) { outline-color: var(--input-borda-erro); }
     .ds-campo-com-botao__campo {
       flex: 1 1 auto;
       width: auto;
@@ -2551,7 +2632,7 @@
       background-color: transparent;
     }
     .dark .ds-campo-com-botao__campo { background-color: transparent; }
-    .ds-campo-com-botao__campo:focus-visible { outline: none; }
+    .ds-campo-com-botao__campo:focus-visible { outline: none; background-color: transparent; }
     .ds-campo-com-botao__botao { width: auto; }
     .ds-campo-com-botao__mensagens { padding-inline: var(--space-6); }
   }
@@ -2860,7 +2941,9 @@
    apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
    mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
    montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
-   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê. Com
+     .ds-painel-lateral__topo--sobre (o cabeçalho da Sobreposição e do SidePanel), o degradê e o desfoque têm 48 px
+     e ficam por cima do corpo.
    - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
      para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
@@ -2870,6 +2953,12 @@
      Sheet montado com estas classes e a barra das etapas de um cadastro).
    - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
      mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
+   Faixas só com rolagem: com data-rolagem na caixa (a Sobreposição e o SidePanel põem sozinhos; numa página em HTML
+   puro, um script pequeno faz o mesmo), a faixa do cabeçalho só aparece com data-rolado-acima (há conteúdo passando
+   por baixo dele) e a das ações só com data-mais-abaixo (ainda há conteúdo embaixo). Sem rolagem, cabeçalho e ações
+   ficam limpos, no branco da caixa. A barra das etapas de um cadastro usa o próprio data-presa. Sem data-rolagem, as
+   faixas ficam sempre visíveis, como antes. As faixas aparecem e somem com --duration-normal (sem transição com
+   "menos movimento").
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
@@ -2877,17 +2966,54 @@
   /* Barra de ação: a mesma cor a 85% (como o cabeçalho do site ao rolar) e o desfoque de quem fica por baixo. */
   --painel-lateral-faixa-vidro: color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent);
   --painel-lateral-desfoque: 12px;
+  /* Altura do degradê e do desfoque do cabeçalho de uma Sobreposição ou de um SidePanel (embaixo, a barra de ação
+     continua com 32 px). */
+  --painel-lateral-degrade-topo: var(--space-12);
 }
 .dark {
   --painel-lateral-faixa: var(--graphite-800);
 }
 
 @layer components {
+  /* Cabeçalho: a faixa fica num ::before, para aparecer e sumir com uma transição suave. Degradê sutil: o cinza claro em
+     cima, clareando até o branco da caixa, e transparente nos últimos px, onde o conteúdo passa por baixo. */
   .ds-painel-lateral__topo {
+    position: relative;
+    isolation: isolate;
     padding-bottom: var(--space-8);
-    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
   }
+  .ds-painel-lateral__topo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, color-mix(in srgb, var(--painel-lateral-faixa) 40%, var(--card)) calc(100% - var(--space-8)), transparent 100%);
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê fica por cima do corpo, como
+     o da barra de ação, e o conteúdo rola por baixo dele; assim o cabeçalho ocupa menos altura. O degradê e o desfoque
+     têm 48 px (--painel-lateral-degrade-topo): o texto que rola começa a sumir e a desfocar bem antes do título, que
+     fica sempre sobre a faixa cheia. O corpo começa 32 px abaixo do conteúdo do cabeçalho, como antes; a faixa só
+     aparece com o corpo rolado. Só o que está dentro do cabeçalho recebe o clique. */
+  .ds-painel-lateral__topo.ds-painel-lateral__topo--sobre {
+    padding-bottom: var(--painel-lateral-degrade-topo);
+    margin-bottom: calc(-1 * var(--painel-lateral-degrade-topo));
+    pointer-events: none;
+  }
+  .ds-painel-lateral__topo--sobre::before {
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, color-mix(in srgb, var(--painel-lateral-faixa) 40%, var(--card)) calc(100% - var(--painel-lateral-degrade-topo)));
+    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
+    backdrop-filter: blur(var(--painel-lateral-desfoque));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--painel-lateral-degrade-topo)), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--painel-lateral-degrade-topo)), transparent 100%);
+  }
+  .ds-painel-lateral__topo--sobre > * { pointer-events: auto; }
+  .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: var(--space-8); }
   .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  /* Cadastro em etapas dentro da janela (MolduraDoCadastro dentroDeJanela): a etapa ocupa o corpo todo e a barra de
+     botões fica no pé da janela, mesmo quando o formulário é curto. */
+  .ds-painel-lateral__corpo:has(> [data-slot="moldura-do-cadastro"][data-janela]) { display: flex; flex-direction: column; padding-bottom: 0; }
   .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
   .ds-painel-lateral__acoes {
     position: relative;
@@ -2895,21 +3021,23 @@
     margin-top: calc(-1 * var(--space-8));
     padding-top: calc(var(--space-8) + var(--space-3));
     padding-bottom: var(--space-3);
-    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) calc(100% - var(--space-8)), transparent 100%);
     pointer-events: none;
   }
-  /* Desfoque atrás dos botões: cobre a barra inteira, por baixo dos botões, e some no alto com o mesmo degradê. */
+  /* A faixa da barra (cor a 85% e desfoque de quem passa por baixo) num ::before: cobre a barra inteira, por baixo dos
+     botões, e some no alto com o degradê. */
   .ds-painel-lateral__acoes::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    background: var(--painel-lateral-faixa-vidro);
     -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
     backdrop-filter: blur(var(--painel-lateral-desfoque));
     -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
     mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
     pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
   }
   .ds-painel-lateral__acoes > * { pointer-events: auto; }
   .ds-painel-lateral__rodape {
@@ -2918,18 +3046,27 @@
     justify-content: center;
     gap: var(--space-1);
     padding-block: 0 var(--space-3);
-    background: var(--painel-lateral-faixa-vidro);
+    background-color: var(--painel-lateral-faixa-vidro);
     color: var(--muted-foreground);
     font-size: var(--text-caption, 0.6875rem);
     line-height: 1.5;
     text-align: center;
+    transition: background-color var(--duration-normal) var(--ease-out);
   }
   .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+  /* Faixas só com rolagem (ver o comentário do bloco). */
+  [data-rolagem]:not([data-rolado-acima]) .ds-painel-lateral__topo::before { opacity: 0; }
+  [data-rolagem]:not([data-mais-abaixo]) .ds-painel-lateral__acoes::before { opacity: 0; }
+  [data-rolagem]:not([data-mais-abaixo]) .ds-painel-lateral__rodape { background-color: transparent; }
+  .ds-painel-lateral__acoes[data-slot="barra-da-etapa"]:not([data-presa])::before { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-painel-lateral__topo::before, .ds-painel-lateral__acoes::before, .ds-painel-lateral__rodape { transition: none; }
+  }
   /* Com "menos transparência": faixa sólida e sem desfoque. */
   @media (prefers-reduced-transparency: reduce) {
-    .ds-painel-lateral__acoes { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
-    .ds-painel-lateral__acoes::before { display: none; }
-    .ds-painel-lateral__rodape { background: var(--painel-lateral-faixa); }
+    .ds-painel-lateral__acoes::before { background: var(--painel-lateral-faixa); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .ds-painel-lateral__topo--sobre::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .ds-painel-lateral__rodape { background-color: var(--painel-lateral-faixa); }
   }
 }
 /* @ds-css-puro:painel-lateral:fim */
@@ -3062,7 +3199,7 @@
     color: var(--foreground);
   }
   .ds-beneficios-lados__opcao:has(> input:checked) > svg { color: var(--primary-text, var(--primary)); }
-  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 0; }
 
   /* Contêiner bem estreito (menos de 22rem, telas de 360 px ou menos): menos respiro, para o nome inteiro de cada lado
      caber na opção, com o ícone, sem reticências. */

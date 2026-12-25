@@ -18,7 +18,7 @@ import { ItemDeLoja } from "./card-loja";
  * ConviteAoMapa: chamada discreta para lojistas que ainda não estão no mapa.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0";
 
 type LojaNoMapa = { id: string; nome: string; estilo?: string; bairro?: string };
 

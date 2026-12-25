@@ -12,7 +12,7 @@ import { Button } from "../ui/button";
 
 type Bi = { en: string; pt: string };
 
-const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 /* ── Touch targets ── */
 function TargetDemo() {
@@ -230,9 +230,9 @@ function HierarchyDemo() {
           </p>
           <div className="rounded-md border border-border bg-background/40 p-4">
             <p className="text-body-sm font-medium text-foreground mb-3">{t("Discard unsaved draft?", "Descartar rascunho não salvo?")}</p>
-            {/* Celular: uma ação por linha, todas com a mesma largura. Com espaço, lado a lado. */}
+            {/* Celular: uma ação por linha, todas com a mesma largura. Com espaço, lado a lado, à direita. */}
             <div className="@container">
-            <div className="grid grid-cols-1 gap-2 @md:flex @md:flex-wrap @md:items-center">
+            <div className="grid grid-cols-1 gap-2 @md:flex @md:flex-wrap @md:items-center @md:justify-end">
               {c.good ? (
                 <>
                   <Button type="button">{t("Save draft", "Salvar rascunho")}</Button>

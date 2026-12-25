@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import * as LucideIcons from "lucide-react";
 import { categoriasLucide, versaoLucide } from "../ui/lucide-catalogo";
 import * as IconesPreservados from "../ui/icones-preservados";
@@ -11,6 +12,7 @@ import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { IconeModa, iconesModa, nomesIconesModa } from "../ui/fashion-icons";
 import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
+import { SecaoIconeIlustrado } from "./shared/IconeIlustradoDocs";
 
 const {
   Zap, Bell, Settings, Search, Check, Plus, Download, Filter,
@@ -256,6 +258,9 @@ export function IconsShowcase() {
         contraste="Contraste medido: ícone (#BC0A41) na base cinza (--base-do-icone, #EFEFF1 sobre o card branco), 5,6:1 (escuro 6,7:1); na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
       />
 
+      {/* ── ÍCONE ILUSTRADO ── */}
+      <SecaoIconeIlustrado id="icone-ilustrado" />
+
       {/* ── LIBRARY ── */}
       <section id="icon-library">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -275,7 +280,7 @@ export function IconsShowcase() {
               onChange={e => setSearch(e.target.value)}
               placeholder={t("Search icon...", "Buscar ícone...")}
               aria-label={t("Search icon", "Buscar ícone")}
-              className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60 transition-all"
+              className={`w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none ${estadosDoCampo}`}
             />
           </div>
         </div>

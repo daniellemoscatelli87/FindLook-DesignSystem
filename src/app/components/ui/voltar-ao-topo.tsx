@@ -74,7 +74,7 @@ export function VoltarAoTopo({ rolagem, limiar = 160, rotulo = "Voltar ao topo",
       tabIndex={visivel ? undefined : -1}
       onClick={subir}
       className={cn(
-        "fixed right-4 bottom-4 z-40 inline-flex size-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-card text-primary-text shadow-[var(--shadow-lg)] transition-[opacity,translate,background-color,bottom] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none sm:right-6 sm:bottom-6",
+        "fixed right-4 bottom-4 z-40 inline-flex size-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-card text-primary-text shadow-[var(--shadow-lg)] transition-[opacity,translate,background-color,bottom] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 motion-reduce:transition-none sm:right-6 sm:bottom-6",
         // Acima da barra de ação do celular (BarraFixaDoCelular): faixa de 12 + 56 px + base (16 px ou a área segura).
         "max-md:[body:has([data-slot=barra-fixa-celular])_&]:bottom-[calc(4.25rem+max(1rem,env(safe-area-inset-bottom)))] [body:has([data-slot=barra-fixa-celular][data-somente-celular=nao])_&]:bottom-[calc(4.25rem+max(1rem,env(safe-area-inset-bottom)))]",
         comBarraFixa && "max-md:bottom-[calc(4.25rem+max(1rem,env(safe-area-inset-bottom)))]",

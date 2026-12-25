@@ -196,7 +196,8 @@ export function AlertaComAcaoDoc() {
             ["Toque", "No celular ou em tela de toque, botão, link e três pontinhos ganham área de toque de 44 px por fora, sem aparecer; o desenho continua com 32 px."],
             ["Celular", "O ícone pode sair (ocultarIconeNoCelular); aí o texto e as ações começam na borda do respiro."],
             ["Fechar (\"x\")", "Opcional (onFechar), na cor de texto do tom, como no Alerta."],
-            ["Acordeão", "Nunca: com ações, o alerta não recolhe a descrição. Sem ações, segue a regra do Alerta."],
+            ["Só um link", "Quando a única ação é secundária (por exemplo, \"Começar do zero\"), o alerta tem só o link, embaixo do texto e alinhado com o título, sem botão cheio."],
+            ["Acordeão", "Nunca: com ações, o alerta não recolhe a descrição. Sem ações, segue a regra do Alerta: aberto por padrão, e acordeão com \"Saiba mais\" só num erro longo (recolhivel)."],
           ]}
         />
       </div>
@@ -208,6 +209,7 @@ export function AlertaComAcaoDoc() {
             "Coloque as ações embaixo do texto, nunca ao lado.",
             "Use uma só ação principal (BotaoDoAlerta), em cápsula, cheia no tom.",
             "Se precisar de uma segunda ação, use o link (LinkDoAlerta), à esquerda do botão.",
+            "Quando a única ação é secundária, use só o link (LinkDoAlerta), na cor de texto do tom.",
             "Escreva rótulos de até 2 palavras.",
             "Deixe o título em negrito e a descrição em peso regular; destaque com <strong> só o que a pessoa precisa ver.",
           ]}
@@ -243,7 +245,7 @@ export function AlertaComAcaoDoc() {
             [<Mono>onFechar · rotuloFechar</Mono>, "Mostra o \"x\" no canto, com o nome rotuloFechar (padrão \"Fechar\")."],
             [<Mono>ocultarIconeNoCelular</Mono>, "Tira o ícone abaixo de 640 px."],
             [<Mono>rotuloMaisAcoes</Mono>, "Nome do botão de três pontinhos (padrão \"Mais ações\")."],
-            [<Mono>recolhivel</Mono>, "Só vale sem ações: força (true) ou desliga (false) o acordeão."],
+            [<Mono>recolhivel · rotulosDoAcordeao</Mono>, "Só vale sem ações: true liga o acordeão, com o link \"Saiba mais\" e \"Ver menos\" (textos trocáveis em rotulosDoAcordeao). Só para um erro que precisa de muita explicação; sem a prop, o alerta fica aberto."],
             [<Mono>itens · rotulosDosItens</Mono>, "Condições embaixo do texto, marcadas como cumpridas ou não. Prefira mostrar requisitos fora do alerta, na Lista de requisitos."],
             [<Mono>destaque</Mono>, "Mantido por compatibilidade: o alerta tem um tamanho só."],
           ]}

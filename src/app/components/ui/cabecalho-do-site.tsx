@@ -40,7 +40,7 @@ export type ContatoDoCabecalho = { rotulo: string; href: string; icone?: React.R
 const ROLADO_APOS = 8;
 const SENSIBILIDADE = 6;
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 /** Rolagem do cabeçalho: se a página já rolou e se ele deve estar escondido (desceu) ou à mostra (subiu). */
 export function useRolagemDoCabecalho(raiz?: React.RefObject<HTMLElement | null>, altura = 64) {

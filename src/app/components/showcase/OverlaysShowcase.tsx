@@ -28,8 +28,7 @@ import { MenuDaConta, ItemDaConta, SeparadorDaConta } from "../ui/menu-da-conta"
 import { TooltipsDocs } from "./shared/TooltipsDocs";
 import { Callout } from "./shared/Guidance";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "../ui/dropdown-menu";
-import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "../ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogFooter } from "../ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
@@ -126,7 +125,7 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
           <p className="text-body-sm text-muted-foreground">{t("This is a slide-in drawer panel. It overlays the content and provides contextual actions or additional details.", "Este é um painel lateral deslizante. Ele se sobrepõe ao conteúdo e oferece ações contextuais ou detalhes adicionais.")}</p>
           <div className="space-y-3">
             {[["Profile Settings", "Configurações do perfil"], ["Notifications", "Notificações"], ["Store data", "Dados da loja"], ["Opening hours", "Horário de funcionamento"]].map(([en, pt]) => (
-              <button key={en} className="flex w-full items-center justify-between rounded-md px-3 py-2 text-body-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              <button key={en} className="flex w-full items-center justify-between rounded-md px-3 py-2 text-body-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                 {t(en, pt)}
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </button>
@@ -135,7 +134,7 @@ function DrawerDemo({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
         <div className="ds-painel-lateral__acoes px-6">
           <SheetFooter className="mt-0 p-0">
-            <Button className="w-full" onClick={onClose}>{t("Done", "Concluído")}</Button>
+            <Button onClick={onClose}>{t("Done", "Concluído")}</Button>
           </SheetFooter>
         </div>
       </SheetContent>
@@ -329,10 +328,10 @@ function DataNaJanela() {
               </PopoverContent>
             </Popover>
           </div>
-          <div className="flex justify-end gap-2">
+          <DialogFooter>
             <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
             <Button onClick={() => setAberta(false)} disabled={!data}>{t("Schedule", "Agendar")}</Button>
-          </div>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
@@ -478,20 +477,20 @@ function OverlaysShowcaseBase() {
                 <DialogDescription className="text-body-sm text-muted-foreground mt-1">{t("Set up a new workspace project.", "Configure um novo projeto no workspace.")}</DialogDescription>
               </div>
             </div>
-            <div className="space-y-4">
-              <div className="flex flex-col gap-1">
+            <div className="ds-campos">
+              <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Project Name", "Nome do projeto")}</label>
                 <Input placeholder={t("Enter project name...", "Digite o nome do projeto...")} />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Description", "Descrição")}</label>
-                <Textarea rows={3} placeholder={t("Describe your project...", "Descreva seu projeto...")} />
+                <Textarea placeholder={t("Describe your project...", "Descreva seu projeto...")} />
               </div>
             </div>
-            <div className="flex justify-end gap-2 mt-6">
+            <DialogFooter className="mt-6">
               <DialogClose asChild><Button variant="outline">{t("Cancel", "Cancelar")}</Button></DialogClose>
               <Button>{t("Create Project", "Criar projeto")}</Button>
-            </div>
+            </DialogFooter>
           </DialogContent>
       </Dialog>
 
@@ -670,7 +669,7 @@ const faqItems = [
   {
     value: "migration",
     label: { en: "How do I register my store?", pt: "Como cadastro minha loja?" },
-    content: { en: "Use the Register my store button. Registration has 5 steps.", pt: "Pelo botão Cadastrar minha loja. O cadastro tem 5 etapas." },
+    content: { en: "Use the Cadastrar loja button. Registration has 5 steps.", pt: "Pelo botão Cadastrar loja. O cadastro tem 5 etapas." },
   },
   {
     value: "limits",
@@ -700,7 +699,7 @@ const overlaysTokenGroups = (t: TFn): TokenGroup[] => [
     tokens: [
       { name: "--border",       description: t("Default border", "Borda padrão"),              light: "rgba(25,25,28,0.09)",  dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",description: t("Active / hover border", "Borda ativa / hover"),       light: "rgba(25,25,28,0.16)",  dark: "rgba(255,255,255,0.12)", isColor: true },
-      { name: "--ring",         description: t("Keyboard focus ring", "Anel de foco do teclado"),         light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)",   isColor: true },
+      { name: "--ring",         description: t("Keyboard focus ring", "Anel de foco do teclado"),         light: "var(--graphite-900)", dark: "var(--graphite-50)",   isColor: true },
     ],
   },
   {

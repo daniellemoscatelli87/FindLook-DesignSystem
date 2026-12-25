@@ -88,7 +88,7 @@ function Logo({ variante = "horizontal", superficie = "clara", rotulo, corDoSimb
       href={href}
       aria-label={rotulo ?? "FindLook, página inicial"}
       data-slot="link-do-logo"
-      className="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background"
     >
       {desenho}
     </Comp>

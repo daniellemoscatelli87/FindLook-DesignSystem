@@ -111,8 +111,8 @@ export function PartnerCard({
         </h3>
         {description && <p className={cn("mt-2 max-w-prose leading-relaxed", descSize[size], dark ? "text-white/70" : surface === "tint" ? "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]" : "text-muted-foreground")}>{description}</p>}
         {/* Ações (regra da ação nos cards): divisor e a linha da ação (AcoesDoCard), com a
-            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois ocupam a largura
-            toda, um embaixo do outro, o principal em cima; do tablet em diante, lado a lado, à direita. */}
+            ação principal (pílula) na ponta direita e o secundário como botão link. No celular, os dois dividem a largura
+            toda, lado a lado; do tablet em diante, lado a lado, à direita. */}
         {numeros && numeros.length > 0 && (
           <dl data-slot="numeros-do-convite" className={cn("m-0 grid divide-x", numeros.length >= 3 ? "grid-cols-3" : "grid-cols-2", size === "p" ? "mt-4" : "mt-6", dark ? "divide-white/15" : "divide-border")}>
             {numeros.map((n, i) => (
@@ -149,7 +149,7 @@ function PartnerCardEnxuto({ title, cta, visual, className }: Pick<PartnerCardPr
   const classe = cn(
     "group relative isolate flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-border bg-card p-3 text-left text-foreground",
     "transition-[border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-xs)] active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
     className,
   );
   const corpo = (

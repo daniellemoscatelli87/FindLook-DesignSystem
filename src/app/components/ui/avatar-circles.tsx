@@ -66,7 +66,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls, moreHref, size
           />
         );
         if (decorativo) return <span key={index} className="shrink-0 rounded-full">{img}</span>;
-        const foco = "shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+        const foco = "shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
         const avatar = url.profileUrl ? (
           <a key={index} href={url.profileUrl} target="_blank" rel="noopener noreferrer" className={foco}>
             {img}
@@ -83,7 +83,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls, moreHref, size
           {...(comLinkNoMais ? { href: moreHref } : {})}
           className={cn(
             "flex items-center justify-center rounded-full border-2 border-background bg-foreground text-center font-medium text-background",
-            comLinkNoMais && "transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            comLinkNoMais && "transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
             s.box,
           )}
         >

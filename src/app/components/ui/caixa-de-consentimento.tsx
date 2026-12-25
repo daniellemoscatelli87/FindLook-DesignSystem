@@ -15,7 +15,7 @@ import { MensagemDeErro } from "./campo";
  * Estados:
  * - desmarcado: card branco com borda neutra; com o mouse em cima, fundo cinza claro (hover nunca é rosa);
  * - marcado: fundo --primary-suave e borda --primary (a regra do selecionado), caixa cheia na primária com o check branco;
- * - foco pelo teclado: anel em volta do card;
+ * - foco pelo teclado: a borda do card passa para a cor de foco e fica 1 px mais grossa (sem anel por fora);
  * - erro (prop erro): borda --error e a MensagemDeErro do DS embaixo (aria-invalid e aria-describedby no campo);
  * - desativado: mais claro e sem clique.
  *
@@ -62,8 +62,8 @@ const CaixaDeConsentimento = React.forwardRef<HTMLInputElement, CaixaDeConsentim
           "transition-[background-color,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
           "hover:bg-[var(--row-hover)]",
           "has-[input:checked]:border-primary has-[input:checked]:bg-[var(--primary-suave)] has-[input:checked]:hover:bg-[var(--primary-suave)]",
-          "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background",
-          "data-[erro=sim]:border-error data-[erro=sim]:has-[input:checked]:border-error",
+          "has-[input:focus-visible]:border-input-borda-foco has-[input:focus-visible]:shadow-[inset_0_0_0_1px_var(--input-borda-foco)]",
+          "data-[erro=sim]:border-input-borda-erro data-[erro=sim]:has-[input:checked]:border-input-borda-erro data-[erro=sim]:has-[input:focus-visible]:shadow-[inset_0_0_0_1px_var(--input-borda-erro)]",
           disabled && "cursor-not-allowed opacity-50 hover:bg-card",
         )}
       >
@@ -90,7 +90,7 @@ const CaixaDeConsentimento = React.forwardRef<HTMLInputElement, CaixaDeConsentim
               "pointer-events-none flex size-5.5 items-center justify-center rounded-xs border-(length:--input-borda-largura) border-input-borda bg-input-background text-primary-foreground",
               "transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none",
               "peer-checked:border-primary peer-checked:bg-primary",
-              "group-data-[erro=sim]/consentimento:border-error group-data-[erro=sim]/consentimento:peer-checked:border-primary",
+              "group-data-[erro=sim]/consentimento:border-input-borda-erro group-data-[erro=sim]/consentimento:peer-checked:border-primary",
             )}
           >
             <CheckIcon

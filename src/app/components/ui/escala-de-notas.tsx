@@ -53,7 +53,7 @@ function EscalaDeNotas({
       <div>
         <p id={`${id}-rotulo`} className="m-0 text-body font-semibold leading-snug text-foreground">
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
         </p>
         {descricao && <p id={`${id}-descricao`} className="m-0 mt-1 text-body-sm leading-5 text-muted-foreground">{descricao}</p>}
       </div>
@@ -86,9 +86,9 @@ function EscalaDeNotas({
                 className={cn(
                   "flex h-10 w-full items-center justify-center rounded-md border-(length:--input-borda-largura) bg-card text-body font-semibold tabular-nums text-foreground toque:h-11",
                   "transition-[background-color,border-color,color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
-                  erro ? "border-error" : "border-input-borda",
-                  "hover:bg-muted peer-checked:border-2 peer-checked:border-primary peer-checked:bg-primary-suave peer-checked:font-bold peer-checked:text-primary-text",
-                  "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
+                  erro ? "border-input-borda-erro" : "border-input-borda",
+                  "peer-[:focus-visible:not(:checked)]:bg-input-fundo-foco peer-checked:border-2 peer-checked:border-primary peer-checked:bg-primary-suave peer-checked:font-bold peer-checked:text-primary-text",
+                  "peer-focus-visible:border-input-borda-foco peer-checked:peer-focus-visible:border-foreground",
                   "peer-disabled:border-[var(--border-strong)] peer-disabled:bg-disabled peer-disabled:text-disabled-foreground peer-disabled:hover:bg-disabled",
                 )}
               >
