@@ -87,7 +87,7 @@ export function SecaoEspacoEntreCampos() {
       <DataTable
         head={["Medida", "Valor", "Onde"]}
         rows={[
-          [<Mono>--campos-espaco-vertical</Mono>, "24 px no celular e no tablet; 32 px do desktop (1024 px) em diante", "Entre um campo e o de baixo, em todo formulário."],
+          [<Mono>--campos-espaco-vertical</Mono>, "24 px em todas as telas", "Entre um campo e o de baixo, em todo formulário."],
           [<Mono>--campos-espaco-colunas</Mono>, "16 px no celular; 24 px do tablet (640 px) em diante", "Entre dois campos lado a lado (grade, UF e Cidade, telefone e WhatsApp)."],
           ["Dentro do campo", "8 px", "Entre o rótulo e o campo e entre o campo e a dica ou o erro."],
           ["Junto do campo", "4 a 8 px", "O que pertence ao campo: \"Esqueci minha senha\", \"Ainda não tenho CNPJ\", \"Este número é WhatsApp\"."],

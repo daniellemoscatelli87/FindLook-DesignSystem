@@ -168,7 +168,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
         {/* Força da senha */}
         <div className="flex gap-1" aria-hidden>
           {[1, 2, 3, 4].map((n) => (
-            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[var(--graphite-100)] dark:bg-[var(--graphite-700)]")} />
+            <span key={n} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-300", n <= forca ? "bg-primary" : "bg-[color-mix(in_srgb,var(--graphite-100)_65%,var(--graphite-200))] dark:bg-[var(--graphite-700)]")} />
           ))}
         </div>
         <p id={forcaId} className="text-body-sm text-muted-foreground" aria-live="polite">

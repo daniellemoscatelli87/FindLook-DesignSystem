@@ -277,8 +277,9 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
       {(p) => (
         // O link fica ao lado do campo, a 8 px (o que pertence ao campo fica junto dele), e no meio da altura da caixa
         // (items-center): o campo encolhe de 160 até 144 px, que ainda cabe o CEP inteiro com o giro, para os dois
-        // caberem na mesma linha (em 390 px sobra espaço). Só num espaço menor que 288 px o link desce para baixo.
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+        // caberem na mesma linha (em 390 px sobra espaço). Só num espaço menor que 288 px o link desce para baixo, colado
+        // ao campo (4 px), para ler como parte dele; a área de toque do link continua para baixo, sem cobrir o campo.
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <div className="relative min-w-36 max-w-40 flex-1">
             <Input
               {...controle}
@@ -295,7 +296,7 @@ function CampoDeCep({ valor, onValorChange, buscar, onEndereco, linkDosCorreios 
             {estado === "procurando" && <Loader2 aria-hidden className="absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground motion-safe:animate-spin" />}
           </div>
           {linkDosCorreios && (
-            <Button asChild variant="link" className="h-auto shrink-0 whitespace-nowrap px-0 has-[>svg]:px-0">
+            <Button asChild variant="link" className="relative h-auto shrink-0 whitespace-nowrap px-0 toque:h-auto max-sm:h-auto pointer-coarse:h-auto has-[>svg]:px-0 after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:content-['']">
               <a href={BUSCA_DE_CEP_DOS_CORREIOS} target="_blank" rel="noopener noreferrer">
                 {tx.naoSei}
                 <ExternalLink aria-hidden />

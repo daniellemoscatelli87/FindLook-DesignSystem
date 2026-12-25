@@ -25,6 +25,24 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de publicação: título sem palavra curta solta no fim da linha"),
+    desc: pt("O título segue a regra de quebra de linha: quebra normal, e a palavra curta fica junto da seguinte."),
+    detalhes: pt("Observação da dona do produto (25/12/2026): a data ao lado do tema está aprovada; o título não seguia a regra de quebra de linha. CardDePublicacao e htmlDoCardDePublicacao passam a aplicar semViuvas no título, e o título deixa de usar text-wrap: balance."),
+    page: "cards", anchor: "card-publicacao", icone: "documentacao",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Força da senha: barrinha vazia um pouco mais escura"),
+    desc: pt("As barrinhas que ainda não foram preenchidas ficaram um pouco mais escuras, para aparecerem melhor."),
+    detalhes: pt("Decisão da dona do produto (25/12/2026, pergunta 6 do card de campos): a barrinha vazia passa de --graphite-100 para color-mix(in srgb, var(--graphite-100) 65%, var(--graphite-200)), só um pouco mais escura. Tema escuro sem mudança."),
+    page: "buttons", anchor: "password", icone: "campo",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Campos: 24 px entre campos em todas as telas e link do CEP mais perto"),
+    desc: pt("O espaço entre um campo e o próximo passa a ser 24 px também no computador. Quando \"Não sei meu CEP\" desce para baixo do campo, fica perto dele."),
+    detalhes: pt("Decisões da dona do produto (25/12/2026, perguntas 3 e 5 do card de campos): --campos-espaco-vertical fica em 24 px em todas as telas (eram 32 px a partir de 1024 px). CampoDeCep: 4 px entre as linhas e o link na altura do texto, para ficar perto do campo quando desce; a área de toque continua para baixo, sem cobrir o campo."),
+    page: "campos", anchor: "espaco-entre-campos", icone: "campo",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Moldura de conta: logo dentro da coluna da marca no computador"),
     desc: pt("Com a coluna da marca, o logo sai do topo da página e fica dentro dela, no alto e à esquerda, alinhado com o texto da coluna. No celular continua centralizado no topo."),
     detalhes: pt("Decisão da dona do produto (21/12/2026): no computador, o logo não deve ficar fora, acima de tudo; vai para o bloco da esquerda, alinhado à esquerda com o conteúdo. No celular continua no topo, porque a interface é mais reduzida. MolduraDeConta: com lateral, o logo do topo some do 768 px em diante e a coluna da marca mostra o logo no alto, com o conteúdo da coluna centralizado embaixo."),

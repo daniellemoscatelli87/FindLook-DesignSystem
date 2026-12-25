@@ -169,7 +169,7 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
 /**
  * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
  * os campos é o padrão de todo formulário do DS (tokens --campos-espaco-*, classe .ds-grade-de-campos): entre um
- * campo e o de baixo, 24 px (32 px do desktop em diante); entre colunas, 16 px no celular e 24 px do tablet em diante.
+ * campo e o de baixo, 24 px em todas as telas; entre colunas, 16 px no celular e 24 px do tablet em diante.
  */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
   return (

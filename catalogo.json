@@ -4685,7 +4685,7 @@
         {
           "nome": "UFS",
           "tipo": "utilitário",
-          "linha": 317,
+          "linha": 318,
           "descricao": "As 27 unidades da federação, em ordem alfabética da sigla.",
           "props": [],
           "reexportaDe": null
@@ -4693,7 +4693,7 @@
         {
           "nome": "buscaCidadesNoIbge",
           "tipo": "utilitário",
-          "linha": 320,
+          "linha": 321,
           "descricao": "Busca pronta das cidades de uma UF no IBGE (serviço público e gratuito), em ordem alfabética.",
           "props": [],
           "reexportaDe": null
@@ -4701,7 +4701,7 @@
         {
           "nome": "CamposDeUfECidade",
           "tipo": "componente",
-          "linha": 359,
+          "linha": 360,
           "descricao": "CamposDeUfECidade: UF (as siglas) e Cidade lado a lado, a UF estreita e a Cidade com o resto da linha. A Cidade fica bloqueada até a UF ser escolhida e então traz as cidades daquela UF; se a lista não carregar, vira um campo de digitar.",
           "props": [
             "uf",
