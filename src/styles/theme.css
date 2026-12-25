@@ -1360,7 +1360,6 @@
     font-size: var(--text-body, 1rem);
     font-weight: var(--font-weight-bold);
     line-height: 1.375;
-    text-wrap: balance;
     transition: color var(--duration-fast) var(--ease-out);
   }
   .ds-card-publicacao__cartao:hover .ds-card-publicacao__titulo { color: var(--primary-text); }
