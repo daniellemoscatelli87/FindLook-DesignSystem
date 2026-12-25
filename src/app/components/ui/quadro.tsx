@@ -78,7 +78,7 @@ export type QuadroProps<K extends string = string, T = unknown> = {
 };
 
 const PONTO = { marca: "bg-primary", neutro: "bg-muted-foreground", sucesso: "bg-success", info: "bg-info", aviso: "bg-warning" } as const;
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 const COLUNAS: Record<number, string> = {
   1: "",
   2: "@min-[28rem]/quadro:grid-cols-2",

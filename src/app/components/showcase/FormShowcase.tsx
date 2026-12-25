@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { useI18n } from "../../i18n";
 import {
@@ -7,6 +8,7 @@ import {
 } from "lucide-react";
 import { AlternadorCompactoDocs } from "./shared/AlternadorCompactoDocs";
 import { SegmentedControl } from "@/app/components/ui/segmented-control";
+import { CampoDeBusca } from "@/app/components/ui/campo-de-busca";
 import { Button } from "@/app/components/ui/button";
 import { Campo } from "@/app/components/ui/campo";
 import { Input } from "@/app/components/ui/input";
@@ -26,6 +28,7 @@ import { EscolhaObrigatoriaDemo, opcoesDeExemplo } from "./shared/EscolhaObrigat
 import { SecaoBotaoQuebra } from "./shared/LacunasDocs";
 import { SecaoMaisAcoes } from "./shared/MaisAcoesDocs";
 import { ControlesDeConfiguracao } from "./ControlesDeConfiguracao";
+import { SecaoAlinhamentoDasAcoes } from "./shared/AlinhamentoDasAcoesDocs";
 
 const periodosProprios = [{ valor: "hoje", rotulo: "Hoje" }, { valor: "semana", rotulo: "Esta semana" }, { valor: "mes", rotulo: "Este mês" }, { valor: "ano", rotulo: "Este ano" }];
 
@@ -96,6 +99,7 @@ function FormShowcaseBase() {
   const [ultimaAcao, setUltimaAcao] = useState("Nenhuma ainda");
   const [periodo, setPeriodo] = useState("30");
   const [periodoCurto, setPeriodoCurto] = useState("semana");
+  const [mensagem, setMensagem] = useState("");
 
   return (
     <div className="space-y-16">
@@ -165,6 +169,41 @@ function FormShowcaseBase() {
           </ShowcaseCard>
         </SubSection>
 
+        <div id="botao-foco" className="scroll-mt-32" />
+        <SubSection title={t("Foco: contorno só para o teclado", "Foco: contorno só para o teclado")}>
+          <ShowcaseCard>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (principal, secundário, suave, link, só de ícone), nem quando uma janela abre e o foco vai sozinho para um botão dela. O contorno grafite, um só e encostado no botão (--ring), aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc), para a pessoa nunca perder onde está. Vem pronto em todo botão do DS; ao pôr o foco num botão por script, use focarConformeAEntrada.",
+                "Quem toca ou clica num botão não vê borda nem contorno nele, em nenhuma variante (principal, secundário, suave, link, só de ícone), nem quando uma janela abre e o foco vai sozinho para um botão dela. O contorno grafite, um só e encostado no botão (--ring), aparece só para quem navega pelo teclado (Tab, setas, Enter, Esc), para a pessoa nunca perder onde está. Vem pronto em todo botão do DS; ao pôr o foco num botão por script, use focarConformeAEntrada.",
+              )}
+            </p>
+            <p className="mb-3 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Experimente: clique e depois use o Tab", "Experimente: clique e depois use o Tab")}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="secondary">{t("Voltar", "Voltar")}</Button>
+              <Button>{t("Continuar", "Continuar")}</Button>
+              <Button variant="suave">{t("Ver dicas", "Ver dicas")}</Button>
+              <Button size="icon" variant="secondary" aria-label={t("Editar", "Editar")}><Edit3 aria-hidden /></Button>
+            </div>
+            <div className="mt-6">
+              <DoDont
+                dos={[
+                  t("Deixe o foco por conta do botão do DS: o contorno aparece sozinho para quem usa o teclado.", "Deixe o foco por conta do botão do DS: o contorno aparece sozinho para quem usa o teclado."),
+                  t("Ao abrir uma janela, ponha o foco na ação segura com focarConformeAEntrada: sem contorno para quem tocou ou clicou.", "Ao abrir uma janela, ponha o foco na ação segura com focarConformeAEntrada: sem contorno para quem tocou ou clicou."),
+                ]}
+                donts={[
+                  t("Não tire o contorno do teclado (outline: none sem substituto): quem navega pelo teclado se perde.", "Não tire o contorno do teclado (outline: none sem substituto): quem navega pelo teclado se perde."),
+                  t("Não use anel rosa nem contorno duplo para o foco: o rosa na borda significa erro.", "Não use anel rosa nem contorno duplo para o foco: o rosa na borda significa erro."),
+                ]}
+              />
+            </div>
+            <pre className="mt-6 whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-label text-muted-foreground"><code>{`import { focarConformeAEntrada } from "@/app/components/ui/entrada-do-foco";
+
+// Foco por script (ao abrir uma janela): contorno só se a pessoa usou o teclado
+focarConformeAEntrada(botaoContinuar);`}</code></pre>
+          </ShowcaseCard>
+        </SubSection>
+
         <SubSection title="Suave (rosa clarinho)">
           <div id="botao-suave" className="scroll-mt-32">
           <ShowcaseCard>
@@ -217,7 +256,7 @@ function FormShowcaseBase() {
             <ShowcaseCard>
               <p className="text-body-sm font-semibold text-foreground mb-1">{t("Link button", "Botão link")}</p>
               <p className="text-body-sm leading-relaxed text-muted-foreground mb-5">
-                {t("Use for low-emphasis navigation. Keep mutation, submission and destructive actions in standard button variants.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão.")}
+                {t("Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão. O ícone é opcional: use quando ele ajuda a reconhecer a ação (como o cadeado em \"Esqueci minha senha\"); nos outros casos, só o texto.", "Use para navegação de baixa ênfase. Mantenha ações de alteração, envio e exclusão nas variantes padrão de botão. O ícone é opcional: use quando ele ajuda a reconhecer a ação (como o cadeado em \"Esqueci minha senha\"); nos outros casos, só o texto.")}
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <Btn variant="link">{t("View documentation", "Ver documentação")}</Btn>
@@ -327,13 +366,15 @@ function FormShowcaseBase() {
         </div>
       </section>
 
+      <SecaoAlinhamentoDasAcoes id="botoes-alinhamento" />
+
       {/* ── INPUTS ── */}
       <section id="inputs">
         <SectionHeader title={t("Form Controls", "Controles de formulário")} description={t("Clean, accessible form inputs with consistent styling across all states.", "Campos de formulário limpos e acessíveis, com estilo consistente em todos os estados.")} />
 
         <SubSection title={t("Text Inputs", "Campos de texto")}>
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
               <Campo rotulo={t("Default Input", "Campo padrão")} placeholder={t("Enter text...", "Digite um texto...")} />
               <Campo rotulo={t("With Icon", "Com ícone")} placeholder={t("Search anything...", "Busque qualquer coisa...")} icone={<Search />} />
               <Campo rotulo={t("Password", "Senha")} type="password" placeholder={t("Enter password...", "Digite a senha...")} />
@@ -374,7 +415,8 @@ const [confirmacao, setConfirmacao] = useState("");
 <PasswordConfirm semConfirmacao … />`}</code></pre>
             <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
               <li>• {t("Requirements: 8+ characters, upper and lower case, a number, a special symbol. Override with the regras prop (id, label, test).", "Requisitos: 8 ou mais caracteres, maiúsculas e minúsculas, um número, um símbolo especial. Troque com a prop regras (id, label, test).")}</li>
-              <li>• {t("Strength = requirements met (0–4): Weak, Fair, Good, Strong. Bars in the primary colour, label in text.", "Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras na cor primária, rótulo em texto.")}</li>
+              <li>• {t("Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras atendidas na cor primária e vazias no cinza claro (grafite 100), rótulo em texto.", "Força = requisitos atendidos (0–4): Fraca, Razoável, Boa, Forte. Barras atendidas na cor primária e vazias no cinza claro (grafite 100), rótulo em texto.")}</li>
+              <li>• {t("Caixa \"Para criar sua senha, use:\": no cinza bem claro da faixa das janelas (--painel-lateral-faixa, grafite 50), com o texto acima de 4,5:1.", "Caixa \"Para criar sua senha, use:\": no cinza bem claro da faixa das janelas (--painel-lateral-faixa, grafite 50), com o texto acima de 4,5:1.")}</li>
               <li>• {t("Show/hide: 36 px button inside the field, aria-pressed and \"Show/Hide password\" label; each field toggles on its own.", "Exibir/ocultar: botão de 36 px dentro do campo, aria-pressed e rótulo \"Mostrar/Ocultar senha\"; cada campo alterna sozinho.")}</li>
               <li>• {t("Accessibility: the field points to the strength and hints (aria-describedby); strength and match messages are announced (aria-live); autocomplete=\"new-password\".", "Acessibilidade: o campo aponta para a força e as dicas (aria-describedby); força e coincidência são anunciadas (aria-live); autocomplete=\"new-password\".")}</li>
             </ul>
@@ -382,17 +424,28 @@ const [confirmacao, setConfirmacao] = useState("");
         </SubSection>
 
         <SubSection title="Textarea">
+          <div id="textarea" className="scroll-mt-32" />
           <ShowcaseCard>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-1" className="text-body-sm font-medium text-foreground">{t("Message", "Mensagem")}</label>
-                <Textarea id="textarea-demo-1" placeholder={t("Write your message here...", "Escreva sua mensagem aqui...")} rows={4} />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="textarea-demo-2" className="text-body-sm font-medium text-foreground">{t("Notes", "Notas")}</label>
-                <Textarea id="textarea-demo-2" placeholder={t("Add notes...", "Adicione notas...")} rows={4} disabled />
-              </div>
+            <p className="mb-5 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">
+              {t(
+                "A área de texto começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+                "A área de texto começa com 2 linhas (68 px) e cresce uma linha por vez enquanto a pessoa escreve, até 5 linhas (140 px). Dali em diante, ela para de crescer e o texto rola por dentro, para o formulário não empurrar o resto da tela. O crescimento é suave; com \"menos movimento\", a altura muda sem animação. Escreva no campo abaixo para ver.",
+              )}
+            </p>
+            <div className="ds-grade-de-campos grid-cols-1 md:grid-cols-2">
+              <Campo rotulo={t("Mensagem", "Mensagem")} opcional>
+                {(p) => <Textarea {...p} contador maxLength={500} value={mensagem} onChange={(e) => setMensagem(e.target.value)} placeholder={t("Escreva sua mensagem aqui...", "Escreva sua mensagem aqui...")} />}
+              </Campo>
+              <Campo rotulo={t("Notas", "Notas")} ajuda={t("Desativado: o campo não pode ser usado.", "Desativado: o campo não pode ser usado.")}>
+                {(p) => <Textarea {...p} placeholder={t("Adicione notas...", "Adicione notas...")} disabled />}
+              </Campo>
             </div>
+            <ul className="mt-6 space-y-1 text-body-sm text-muted-foreground">
+              <li>• {t("Altura: mínimo de 2 linhas (min-h-17, 68 px) e máximo de 5 linhas (max-h-35, 140 px): 24 px por linha mais 20 px de respiro (8 px em cima e embaixo) e borda.", "Altura: mínimo de 2 linhas (min-h-17, 68 px) e máximo de 5 linhas (max-h-35, 140 px): 24 px por linha mais 20 px de respiro (8 px em cima e embaixo) e borda.")}</li>
+              <li>• {t("Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.", "Movimento: a altura acompanha a transição dos estados do campo (--duration-fast); com \"menos movimento\", sem transição.")}</li>
+              <li>• {t("Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.", "Contador (contador + maxLength): \"N de 500\" embaixo, à esquerda, que não muda de lugar quando o campo cresce; cinza com folga, aviso nos últimos 10% e erro no limite.")}</li>
+              <li>• {t("Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.", "Opções: rows maior que 2 começa mais alto; crescer={false} mantém a altura fixa (o texto rola); com resize-y no className, a pessoa ajusta a altura arrastando e o campo não cresce sozinho.")}</li>
+            </ul>
           </ShowcaseCard>
         </SubSection>
 
@@ -531,8 +584,8 @@ const [confirmacao, setConfirmacao] = useState("");
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-body-sm font-medium text-foreground">{"Condição da peça"}</label>
-                <SegmentedControl aria-label={"Condição da peça"} value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: "Nova" }, { value: "usada", label: "Usada" }, { value: "tanto-faz", label: "Tanto faz" }]} />
+                <label className="text-body-sm font-medium text-foreground">{"Condição da peça"} <span className="text-muted-foreground font-normal">· fullWidth="celular"</span></label>
+                <SegmentedControl aria-label={"Condição da peça"} fullWidth="celular" value={condicao} onValueChange={setCondicao} options={[{ value: "nova", label: "Nova" }, { value: "usada", label: "Usada" }, { value: "tanto-faz", label: "Tanto faz" }]} />
                 <p className="text-label text-muted-foreground">{t("Selected: ", "Opção escolhida: ")}<span className="font-medium text-foreground">{condicao}</span></p>
               </div>
               <div className="flex flex-col gap-2">
@@ -542,6 +595,14 @@ const [confirmacao, setConfirmacao] = useState("");
               <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("With icons", "Com ícones")}</label>
                 <SegmentedControl aria-label={t("View mode", "Modo de exibição")} options={[{ value: "lista", label: "Lista", icon: <List /> }, { value: "grade", label: "Grade", icon: <LayoutGrid /> }, { value: "mapa", label: "Mapa", icon: <MapIcon /> }]} />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-body-sm font-medium text-foreground">{t("Icons only, next to a search field (narrow screens)", "Só ícones, ao lado de um campo de busca (telas estreitas)")} <span className="text-muted-foreground font-normal">· soIcone</span></label>
+                <div className="flex max-w-sm items-center gap-3">
+                  <CampoDeBusca valor="" onValorChange={() => {}} rotulo={t("Search", "Buscar")} className="flex-1" />
+                  <SegmentedControl soIcone aria-label={t("View as", "Ver como")} options={[{ value: "mapa", label: "Mapa", icon: <MapIcon /> }, { value: "lista", label: "Lista", icon: <List /> }]} />
+                </div>
+                <p className="text-label text-muted-foreground">{t("The name of each option stays for screen readers; each option is square, 44 px on touch. Use it only when the icons are obvious (map and list) and the field next to it needs the space; with room, keep icon and name.", "O nome de cada opção continua para leitores de tela; cada opção é quadrada, com 44 px no toque. Use só quando os ícones são óbvios (mapa e lista) e o campo ao lado precisa do espaço; com espaço, mantenha ícone e nome.")}</p>
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-body-sm font-medium text-foreground">{t("Full width", "Largura total")} <span className="text-muted-foreground font-normal">· fullWidth</span></label>
@@ -573,10 +634,11 @@ const [confirmacao, setConfirmacao] = useState("");
   ]}
 />`}</code></pre>
             <ul className="mt-4 grid gap-1 text-body-sm text-muted-foreground sm:grid-cols-2">
-              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth, aria-label.")}</li>
+              <li>• {t("Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.", "Props: options (value, label, icon, disabled), value, defaultValue, onValueChange, variant suave | solida, size sm | md | lg, fullWidth (true | \"celular\"), aria-label.")}</li>
               <li>• {t("Keyboard: arrows move the selection, Tab enters and leaves the group. Minimum height 32 px (sm), 40 px (md) and 44 px (lg).", "Teclado: setas movem a seleção, Tab entra e sai do grupo. Altura mínima de 32 px (sm), 40 px (md) e 44 px (lg).")}</li>
               <li>• {t("The selection is never removed by tapping again: there is always one active option.", "A seleção nunca é removida ao tocar de novo: sempre há uma opção ativa.")}</li>
               <li>• {t("Always give the group a visible label or an aria-label.", "Dê sempre ao grupo um rótulo visível ou um aria-label.")}</li>
+              <li>• {t("Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área, com as opções dividindo o espaço por igual: fullWidth=\"celular\". Do 640 px em diante, fica do tamanho das opções.", "Como campo de formulário (com rótulo, dentro de um formulário), no celular ocupa sempre a largura da área, com as opções dividindo o espaço por igual: fullWidth=\"celular\". Do 640 px em diante, fica do tamanho das opções.")}</li>
             </ul>
           </ShowcaseCard>
         </SubSection>
@@ -652,7 +714,7 @@ const [confirmacao, setConfirmacao] = useState("");
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   placeholder={t("Search anything...", "Busque qualquer coisa...")}
-                  className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60"
+                  className={`w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-10 pr-4 py-3 text-body outline-none ${estadosDoCampo}`}
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <kbd className="hidden sm:inline-flex items-center px-1 py-1 rounded-sm bg-muted text-muted-foreground text-caption font-medium border border-border">⌘K</kbd>
@@ -700,7 +762,10 @@ function getFormTokenGroups(t: (en: string, pt: string) => string): TokenGroup[]
       { name: "--input-borda-largura", description: t("Largura da borda dos campos", "Largura da borda dos campos"), light: "2px" },
       { name: "--input-background", description: t("Input field background", "Fundo do campo de input"),      light: "#FFFFFF",             dark: "rgba(25,25,28,0.60)", isColor: true },
       { name: "--input-fundo",      description: t("Field fill in the dark theme (the outline is --input)", "Preenchimento dos campos no tema escuro (o contorno é o --input)"), light: "#FFFFFF", dark: "rgba(25,25,28,0.60)", isColor: true },
-      { name: "--ring",             description: t("Focus ring", "Anel de foco"),                  light: "rgba(252,2,86,0.40)", dark: "rgba(252,2,86,0.45)", isColor: true },
+      { name: "--input-borda-foco", description: t("Field border in focus (the field's own border changes colour; no ring around it)", "Borda do campo selecionado (em foco): grafite, porque o rosa na borda do campo significa só erro; a própria borda muda de cor, sem anel por fora"), light: "var(--graphite-500)", dark: "var(--graphite-300)", isColor: true },
+      { name: "--input-borda-erro", description: t("Field border with an error (the background stays white)", "Borda do campo com erro (o fundo continua branco)"), light: "var(--error)", dark: "var(--error)", isColor: true },
+      { name: "--input-fundo-foco", description: t("Background of the selected field (in focus)", "Fundo do campo selecionado (em foco)"), light: "var(--muted)", dark: "var(--muted)", isColor: true },
+      { name: "--ring",             description: t("Focus ring of buttons and links (fields use --input-borda-foco)", "Contorno de foco de botões, links e controles: um só, grafite, encostado no elemento (os campos usam o --input-borda-foco)"), light: "var(--graphite-900)", dark: "var(--graphite-50)", isColor: true },
       { name: "--border",           description: t("Default border", "Borda padrão"),              light: "rgba(25,25,28,0.09)", dark: "rgba(255,255,255,0.07)", isColor: true },
       { name: "--border-strong",    description: t("Card border on hover (decorative, not for fields)", "Borda de card no hover (decorativa, não vale para campos)"),       light: "rgba(25,25,28,0.16)", dark: "rgba(255,255,255,0.12)", isColor: true },
       { name: "--foreground",       description: t("Input text", "Texto do input"),                  light: "#19191C",             dark: "#F6F6F7", isColor: true },

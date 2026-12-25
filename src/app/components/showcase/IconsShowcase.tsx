@@ -1,14 +1,18 @@
 import React, { useState } from "react";
+import { estadosDoCampo } from "../ui/input";
 import * as LucideIcons from "lucide-react";
 import { categoriasLucide, versaoLucide } from "../ui/lucide-catalogo";
 import * as IconesPreservados from "../ui/icones-preservados";
 import { nomesIconesPreservados } from "../ui/icones-preservados";
+import * as IconesComplementares from "../ui/icones-complementares";
+import { nomesIconesComplementares } from "../ui/icones-complementares";
 import { useI18n } from "../../i18n";
 import { Dica } from "../ui/tooltip";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import { IconeModa, iconesModa, nomesIconesModa } from "../ui/fashion-icons";
 import { SectionHeader } from "./shared/SectionHeader";
 import { RegraDoIconeComBase } from "./shared/RegraDoIconeComBase";
+import { SecaoIconeIlustrado } from "./shared/IconeIlustradoDocs";
 
 const {
   Zap, Bell, Settings, Search, Check, Plus, Download, Filter,
@@ -29,6 +33,11 @@ const iconCategories: IconCategory[] = [
     name: "Brands (kept in the DS)",
     pt: "Marcas (mantidas no DS)",
     icons: nomesIconesPreservados.map(n => ({ icon: IconesPreservados[n] as React.ElementType, label: n })),
+  },
+  {
+    name: "Signs (drawn in the DS)",
+    pt: "Sinais (desenhados no DS)",
+    icons: nomesIconesComplementares.map(n => ({ icon: IconesComplementares[n] as React.ElementType, label: n })),
   },
 ];
 
@@ -246,8 +255,11 @@ export function IconsShowcase() {
       <RegraDoIconeComBase
         id="icon-base"
         medidas="Base e ícone: sm 32 px com ícone de 16 px (lista compacta) · md (padrão) 36 px com ícone de 18 px (cards) · lg 44 px com ícone de 20 px (itens de ação e destaques de abertura de página). Cantos md; a base redonda fica para as linhas de lista e de atividade."
-        contraste="Contraste medido: ícone (#BC0A41) na base cinza (#F6F6F7), 6,0:1; na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
+        contraste="Contraste medido: ícone (#BC0A41) na base cinza (--base-do-icone, #EFEFF1 sobre o card branco), 5,6:1 (escuro 6,7:1); na base colorida, 5,2:1, acima dos 3:1 de elemento gráfico."
       />
+
+      {/* ── ÍCONE ILUSTRADO ── */}
+      <SecaoIconeIlustrado id="icone-ilustrado" />
 
       {/* ── LIBRARY ── */}
       <section id="icon-library">
@@ -258,7 +270,7 @@ export function IconsShowcase() {
             </h2>
             <p className="text-body text-muted-foreground">
               {search ? t(`${filteredTotal} of ${totalIcons}`, `${filteredTotal} de ${totalIcons}`) : totalIcons} {t("icons in", "ícones em")}{" "}
-              {safeCategories.length} {t(`categories · Lucide ${versaoLucide} complete, plus brand icons kept in the DS · Click to copy the name`, `categorias · Lucide ${versaoLucide} completa, mais os ícones de marca mantidos no DS · Clique para copiar o nome`)}
+              {safeCategories.length} {t(`categories · Lucide ${versaoLucide} complete, plus brand icons kept in the DS and signs drawn in the DS · Click to copy the name`, `categorias · Lucide ${versaoLucide} completa, mais os ícones de marca mantidos no DS e os sinais desenhados no DS · Clique para copiar o nome`)}
             </p>
           </div>
           <div className="relative w-full sm:w-64 shrink-0">
@@ -268,7 +280,7 @@ export function IconsShowcase() {
               onChange={e => setSearch(e.target.value)}
               placeholder={t("Search icon...", "Buscar ícone...")}
               aria-label={t("Search icon", "Buscar ícone")}
-              className="w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus:border-primary/60 transition-all"
+              className={`w-full bg-card border-(length:--input-borda-largura) border-input-borda text-foreground placeholder:text-muted-foreground rounded-md pl-9 pr-3 py-2 text-body-sm outline-none ${estadosDoCampo}`}
             />
           </div>
         </div>
@@ -354,7 +366,7 @@ const iconsTokenGroups: TokenGroup[] = [
   {
     group: "Icon Containers",
     tokens: [
-      { name: "--muted",            description: "Icon container background",  light: "#E9E9EC",              dark: "rgba(44,44,51,0.60)", isColor: true },
+      { name: "--base-do-icone",    description: "Base do ícone informativo: meio a meio entre --muted e --secondary", light: "#EFEFF1", dark: "#25252B", isColor: true },
       { name: "--primary-muted",    description: "Primary icon container bg",  light: "rgba(252,2,86,0.10)", dark: "rgba(252,2,86,0.15)", isColor: true },
       { name: "--success-muted",    description: "Success icon container bg",  light: "rgba(79,181,123,0.10)",dark: "rgba(34,197,94,0.12)", isColor: true },
       { name: "--warning-muted",    description: "Warning icon container bg",  light: "rgba(229,169,78,0.10)",dark: "rgba(245,179,32,0.12)", isColor: true },

@@ -125,7 +125,7 @@ export function ChipsEstadosShowcase() {
         <SectionHeader title="Alerta com tom" description="O Alert aceita tom (info, sucesso, aviso, erro), com os mesmos nomes do Alerta com ação, e põe sozinho o ícone de cada estado. Toda mensagem tem um título curto em negrito (o que aconteceu) e uma descrição em peso regular (o que fazer)." />
         <GradeDeCards className="gap-4 md:grid-cols-2">
           <Alert tom="erro"><AlertTitle>E-mail ou senha incorretos</AlertTitle><AlertDescription>Confira os dados e tente novamente.</AlertDescription></Alert>
-          <Alert tom="sucesso"><AlertTitle>Alterações salvas</AlertTitle><AlertDescription>A ficha da loja foi atualizada.</AlertDescription></Alert>
+          <Alert tom="sucesso"><AlertTitle>Peças conferidas hoje</AlertTitle><AlertDescription>Elas continuam aparecendo para quem procura.</AlertDescription></Alert>
           <Alert tom="aviso"><AlertTitle>Sem internet</AlertTitle><AlertDescription>As mudanças serão enviadas quando a conexão voltar.</AlertDescription></Alert>
           <Alert tom="info"><AlertTitle>Busca em andamento</AlertTitle><AlertDescription>Novas lojas aparecem na lista assim que forem encontradas.</AlertDescription></Alert>
         </GradeDeCards>

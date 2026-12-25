@@ -41,7 +41,7 @@ const microcopy: { contexto: string; escrever: string; evitar: string }[] = [
   { contexto: "Botão principal da busca", escrever: "Buscar peças", evitar: "Enviar" },
   { contexto: "Campo de busca vazio", escrever: "Busque por peça, estilo ou descrição", evitar: "Digite aqui" },
   { contexto: "Resultado sem correspondência", escrever: "Não encontramos essa peça nas lojas da sua região. Tente outra foto ou descrição.", evitar: "Nenhum resultado." },
-  { contexto: "Convite ao lojista", escrever: "Cadastrar minha loja", evitar: "Solicitar onboarding" },
+  { contexto: "Convite ao lojista", escrever: "Cadastrar loja", evitar: "Solicitar onboarding" },
   { contexto: "Dado que depende da loja", escrever: "A confirmar com a loja", evitar: "Indisponível" },
   { contexto: "Erro ao enviar foto", escrever: "A foto não subiu. Confira a conexão e tente de novo.", evitar: "Erro 500" },
 ];

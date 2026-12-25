@@ -100,7 +100,7 @@ function CartaoDeEscolha({ valor, titulo, descricao, icone, desabilitado = false
         className={cn(
           "relative h-full flex-row items-center gap-3 p-4",
           "transition-[border-color,box-shadow,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-safe:active:scale-[0.995] motion-reduce:transition-none",
-          "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+          "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-0 has-[:focus-visible]:ring-offset-background",
           desabilitado ? "border-2 border-border bg-disabled motion-safe:active:scale-100" : molduraDoSelecionavel(selecionado),
         )}
       >
@@ -111,11 +111,11 @@ function CartaoDeEscolha({ valor, titulo, descricao, icone, desabilitado = false
           </IconeComBase>
         )}
         <span className="min-w-0 flex-1">
-          <span id={idDoTitulo} className={cn("block text-body font-semibold leading-snug text-pretty", desabilitado ? "text-disabled-foreground" : "text-foreground")}>
+          <span id={idDoTitulo} className={cn("block text-body font-semibold leading-snug", desabilitado ? "text-disabled-foreground" : "text-foreground")}>
             {titulo}
           </span>
           {descricao && (
-            <span id={idDaDescricao} className={cn("mt-1 block text-body-sm leading-5 text-pretty", desabilitado ? "text-disabled-foreground" : "text-muted-foreground")}>
+            <span id={idDaDescricao} className={cn("mt-1 block text-body-sm leading-5", desabilitado ? "text-disabled-foreground" : "text-muted-foreground")}>
               {descricao}
             </span>
           )}

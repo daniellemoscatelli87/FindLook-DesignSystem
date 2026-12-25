@@ -30,6 +30,7 @@ const P = {
   linha: { secao: "timeline", rotulo: ["Timeline", "Linha do tempo"] as [string, string] },
   etapas: { secao: "stepper", rotulo: ["Etapas (Stepper)", "Etapas (Stepper)"] as [string, string] },
   upload: { secao: "upload", rotulo: ["Upload", "Upload"] as [string, string] },
+  janelas: { secao: "sobreposicoes", rotulo: ["Janelas e folhas", "Janelas e folhas"] as [string, string] },
   painel: { secao: "sidepanel", rotulo: ["Side panel", "Painel lateral"] as [string, string] },
   site: { secao: "site", rotulo: ["Site frame", "Moldura do site"] as [string, string] },
   produto: { secao: "produto", rotulo: ["Product patterns", "Padrões do produto"] as [string, string] },
@@ -39,7 +40,7 @@ const produto = (ancora: string) => ({ ...P.produto, ancora });
 const itens: Item[] = [
   { nome: "accordion", en: "Expandable sections with a title; one or several open at a time.", pt: "Seções que abrem e fecham pelo título; uma ou várias abertas ao mesmo tempo.", pagina: P.overlays },
   { nome: "alert-dialog", en: "Confirmation dialog for important or destructive actions; requires an answer.", pt: "Diálogo de confirmação para ações importantes ou destrutivas; exige uma resposta.", pagina: P.overlays },
-  { nome: "alert", en: "Inline message with icon, title and text, in success, info, warning and error variants.", pt: "Mensagem no meio da página com ícone, título e texto, nas variantes sucesso, informação, aviso e erro.", pagina: P.feedback },
+  { nome: "alert", en: "Inline message with icon, title and text, in success, info, warning and error variants; accordion with “Learn more” only for long errors; links in the colour of the alert.", pt: "Mensagem no meio da página com ícone, título e texto, nas variantes sucesso, informação, aviso e erro; acordeão com “Saiba mais” só para erros longos; links na cor do alerta.", pagina: P.feedback },
   { nome: "aspect-ratio", en: "Keeps an image or video in a fixed proportion (for example 4:5).", pt: "Mantém imagem ou vídeo numa proporção fixa (por exemplo 4:5)." },
   { nome: "avatar-circles", en: "Row of overlapping avatars with a counter.", pt: "Fileira de avatares sobrepostos com contador.", pagina: P.rotulos },
   { nome: "avatar", en: "Photo or initials of a person or store.", pt: "Foto ou iniciais de uma pessoa ou loja.", pagina: P.rotulos },
@@ -77,6 +78,7 @@ const itens: Item[] = [
   { nome: "glass-card", en: "Glass card in the approved finishes.", pt: "Card de vidro nos acabamentos aprovados.", pagina: P.cards },
   { nome: "heading", en: "Title with the highlighted word in the brand color.", pt: "Título com a palavra de destaque na cor da marca.", pagina: P.fundamentos },
   { nome: "hover-card", en: "Preview card that opens when hovering a link.", pt: "Card de prévia que abre ao passar o mouse num link." },
+  { nome: "icones-complementares", en: "Simple signs drawn in the DS in the Lucide stroke, such as the exclamation mark alone (ExclamationMark).", pt: "Sinais simples desenhados no DS no traço da Lucide, como o ponto de exclamação sozinho (ExclamationMark).", pagina: P.icones },
   { nome: "icones-preservados", en: "Brand icons kept as files (for example social networks).", pt: "Ícones de marcas guardados como arquivo (por exemplo redes sociais).", pagina: P.icones },
   { nome: "input-otp", en: "Field for verification codes, one box per digit.", pt: "Campo de código de verificação, uma caixa por dígito." },
   { nome: "input", en: "Text field: 40 px, visible border and focus ring.", pt: "Campo de texto: 40 px, borda visível e anel de foco.", pagina: P.form },
@@ -109,6 +111,7 @@ const itens: Item[] = [
   { nome: "separator", en: "Horizontal or vertical divider line.", pt: "Linha divisória horizontal ou vertical." },
   { nome: "sheet", en: "Side panel over the content; traps focus and closes with Esc.", pt: "Painel lateral sobre o conteúdo; prende o foco e fecha com Esc.", pagina: P.overlays },
   { nome: "shine-border", en: "Light that travels around the border of a highlighted card.", pt: "Luz que dá a volta na borda de um card em destaque.", pagina: P.cards },
+  { nome: "sobreposicao", en: "Quatro modelos de janela sobre a página: janela grande, tela cheia, painel lateral e folha inferior.", pt: "Quatro modelos de janela sobre a página: janela grande, tela cheia, painel lateral e folha inferior.", pagina: P.janelas },
   { nome: "side-panel", en: "Side form panel (contact, registration).", pt: "Painel lateral de formulário (contato, cadastro).", pagina: P.painel },
   { nome: "sidebar", en: "Collapsible side navigation for apps.", pt: "Navegação lateral recolhível para aplicativos." },
   { nome: "skeleton", en: "Loading placeholder in the shape of the content.", pt: "Espaço de carregamento no formato do conteúdo.", pagina: P.feedback },
@@ -140,7 +143,7 @@ export function CatalogoShowcase() {
     const termo = busca.trim().toLowerCase();
     return itens
       .filter(i => arquivos.includes(i.nome))
-      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).toLowerCase().includes(termo));
+      .filter(i => !termo || i.nome.includes(termo) || t(i.en, i.pt).replace(/\u00A0/g, " ").toLowerCase().includes(termo));
   }, [busca, t]);
   const semPagina = itens.filter(i => arquivos.includes(i.nome) && !i.pagina).length;
   const total = itens.filter(i => arquivos.includes(i.nome)).length;
@@ -172,7 +175,7 @@ export function CatalogoShowcase() {
               <p className="text-body-sm leading-relaxed text-muted-foreground">{t(i.en, i.pt)}</p>
               <div className="flex items-start">
                 {i.pagina ? (
-                  <button type="button" onClick={() => navegarPara(i.pagina!.secao, i.pagina!.ancora)} className="inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <button type="button" onClick={() => navegarPara(i.pagina!.secao, i.pagina!.ancora)} className="inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                     {t(i.pagina.rotulo[0], i.pagina.rotulo[1])} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                   </button>
                 ) : (

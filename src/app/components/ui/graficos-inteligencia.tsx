@@ -341,7 +341,7 @@ export function DescobertaVisual({ tema, conclusao, contexto, children, porQueIm
             aria-expanded={aberto}
             aria-controls={id}
             onClick={() => setAberto(v => !v)}
-            className="ml-auto flex w-fit items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] toque:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="ml-auto flex w-fit items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] toque:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
           >
             {aberto ? r.ocultarDados : r.verDados}
             <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", aberto && "rotate-180")} />
@@ -486,7 +486,7 @@ export function CardDeInsight({ tema, destaque, titulo, contexto, base, periodo,
               {...(href ? { href } : { type: "button" as const })}
               onClick={onClick}
               className={cn(
-                "flex w-full items-start justify-between gap-3 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "flex w-full items-start justify-between gap-3 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
                 clicavel && "after:absolute after:inset-0 after:rounded-lg after:content-['']",
                 !clicavel && "pointer-events-none",
               )}
@@ -859,7 +859,7 @@ export function MapaDeCalorPorRegiao({ regioes, colunas, linhas, destaque, rotul
               <span
                 className={cn(
                   "block min-h-8 flex-1 rounded-sm transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0",
-                  marcado && "ring-2 ring-foreground ring-offset-2 ring-offset-card",
+                  marcado && "ring-2 ring-foreground ring-offset-0 ring-offset-card",
                 )}
                 style={{ background: e.cor }}
               />
@@ -1214,7 +1214,7 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
                 transition={{ duration: 0.4, delay: menos ? 0 : 0.04 * i }}
               >
                 <span
-                  className={cn("block h-full w-full rounded-sm transition-opacity duration-200 motion-reduce:transition-none", ativo === i && "ring-2 ring-foreground ring-offset-1 ring-offset-card")}
+                  className={cn("block h-full w-full rounded-sm transition-opacity duration-200 motion-reduce:transition-none", ativo === i && "ring-2 ring-foreground ring-offset-0 ring-offset-card")}
                   style={{ background: cores[i], opacity: ativo == null || ativo === i ? 1 : 0.35 }}
                 />
               </motion.div>

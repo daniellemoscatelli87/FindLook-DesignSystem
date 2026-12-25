@@ -16,7 +16,7 @@ export type ValorDaGrade = Record<string, string[]>;
 
 const chip = (ligado: boolean) => cn(
   "relative flex min-h-11 w-full min-w-0 flex-col items-center justify-center rounded-md border px-2 py-1.5 text-center outline-none transition-colors",
-  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50",
   ligado
     ? "border-primary/40 bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]"
     : "border-border bg-card text-foreground hover:border-primary/30 hover:bg-[var(--primary-muted)]/50",

@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { ArrowRight, Check, ChevronDown, Lightbulb, Minus, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Minus, Star } from "lucide-react";
 import { cn } from "./utils";
+import { Nota } from "./nota";
 import { BrilhoDeSelecionado, molduraDoSelecionavel } from "./shine-border";
 import { IconeComBase } from "./painel-dados";
 
@@ -14,7 +15,7 @@ import { IconeComBase } from "./painel-dados";
  * Estrutura: ícone do plano informativo (colorido na base cinza: o card não se toca, só a ação) e, no plano em destaque, o selo "Recomendado" · nome · descrição ·
  * "Para quem" opcional (caixa neutra, até 4 linhas, mesma altura em todos os cards) · Ver/Ocultar recursos do plano
  * (abre e fecha a lista com incluído e não incluído) · divisor · preço com período à esquerda e a ação à direita
- * (empilham quando o card fica estreito).
+ * (no card estreito, a ação fica embaixo do preço; no mais largo, desce quando os dois não cabem lado a lado; nunca passa da borda).
  *
  * Estado selecionado (só a ação principal da área é preenchida):
  * o card continua branco, com a borda de 2 px na primária e o brilho animado do design system por cima dela
@@ -116,7 +117,7 @@ export type CardDePrecoProps = {
 
 const classeDaAcao = (ativo: boolean) =>
   cn(
-    "h-10 w-full @[19rem]:w-auto px-4 rounded-md border-primary text-body-sm font-semibold whitespace-nowrap text-[var(--primary-text,var(--primary))] transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    "h-10 w-full @[19rem]:w-auto @[19rem]:grow px-4 rounded-md border-primary text-body-sm font-semibold whitespace-nowrap text-[var(--primary-text,var(--primary))] transition-colors inline-flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
     ativo ? "border-2 bg-[var(--primary-suave)]" : "border bg-card hover:bg-muted",
   );
 
@@ -169,15 +170,10 @@ export function CardDePreco({
       <h3 className="mb-2 text-h3 font-black leading-tight tracking-[-0.03em] text-foreground">{nome}</h3>
       <p className="mb-4 text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>
 
-      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Caixa neutra em cinza,
-          nos dois temas: é uma dica, não um aviso */}
+      {/* "Para quem": no máximo 4 linhas, sem reticências; altura de 4 linhas em todos os cards. Nota (é uma dica,
+          não um aviso), com borda, porque fica sobre o card branco */}
       {paraQuem && (
-        <div className="mb-5 flex gap-2 sm:gap-2 rounded-md border border-border bg-muted px-2 sm:px-3 py-2">
-          <Lightbulb aria-hidden className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
-          <p className="min-h-[5.5em] text-body-sm leading-snug text-foreground">
-            <strong className="font-bold">{tx.paraQuem}</strong> {paraQuem}
-          </p>
-        </div>
+        <Nota borda tipo="dica" rotulo={tx.paraQuem} className="mb-5 min-h-24">{paraQuem}</Nota>
       )}
 
       {/* Ocultar / expandir os recursos do plano */}
@@ -203,9 +199,13 @@ export function CardDePreco({
 
       <div className="mb-4 border-t border-border" />
 
-      {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita; empilha quando o card é estreito */}
-      <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:items-center @[19rem]:justify-between">
-        <div className="flex items-baseline gap-1 whitespace-nowrap">
+      {/* Rodapé no estilo do card com wobble: preço à esquerda e ação à direita. Card estreito (menos de 19 rem): a ação
+          fica sempre embaixo do preço, na largura do card, igual em todos os planos. Card mais largo: lado a lado
+          quando cabem; quando não cabem (preço ou período mais longos), a ação desce para a linha de baixo e ocupa a
+          largura do card. O preço cresce muito mais que a ação (grow-[999] x grow): lado a lado, a ação fica do
+          tamanho do texto; sozinha na linha, ocupa a largura toda. */}
+      <div className="flex flex-col gap-3 @[19rem]:flex-row @[19rem]:flex-wrap @[19rem]:items-center">
+        <div className="flex items-baseline gap-1 whitespace-nowrap @[19rem]:grow-[999]">
           <span className="text-h3 font-black leading-none tracking-[-0.03em] text-foreground">{preco}</span>
           <span className="text-label text-muted-foreground">{periodo}</span>
         </div>

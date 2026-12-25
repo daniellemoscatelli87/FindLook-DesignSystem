@@ -16,7 +16,7 @@ function Subtitulo({ children }: { children: React.ReactNode }) {
 }
 
 function Apoio({ children }: { children: React.ReactNode }) {
-  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{children}</p>;
+  return <p className="m-0 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 export function SecaoBeneficiosDosDoisLados({ id, lados, ficticio = false, api, html }: { id: string; lados: LadoDosBeneficios[]; ficticio?: boolean; api: string; html: string }) {
@@ -53,8 +53,8 @@ export function SecaoBeneficiosDosDoisLados({ id, lados, ficticio = false, api, 
       <div className="space-y-2">
         <Subtitulo>{t("Variations", "Variações")}</Subtitulo>
         <Apoio>{t(
-          "The layout follows the width of the container, not the screen: from 40rem (56rem with three sides) the switch gives way to the columns. Two sides is the normal use; three also work. Columns: the icon is informative (coloured on the light grey base), because the block only informs; the label is uppercase in --primary-text; the list uses CircleCheckBig at 20 px in --primary-text. Alignment: each column takes the three rows of the grid (subgrid), so label, title and list line up even when one title wraps to two lines.",
-          "O desenho segue a largura do contêiner, não da tela: a partir de 40rem (56rem com três lados), o alternador dá lugar às colunas. Dois lados é o uso normal; três também funcionam. Colunas: o ícone é informativo (colorido na base cinza clara), porque o bloco só informa; a etiqueta fica em maiúsculas em --primary-text; a lista usa o CircleCheckBig de 20 px em --primary-text. Alinhamento: cada coluna ocupa as três linhas da grade (subgrid), então etiqueta, título e lista se alinham mesmo quando um título quebra em duas linhas.",
+          "The layout follows the width of the container, not the screen: from 40rem (56rem with three sides) the switch gives way to the columns. Two sides is the normal use; three also work. Columns: the icon is informative (coloured on the grey base), because the block only informs; the label is uppercase in --primary-text; the list uses CircleCheckBig at 20 px in --primary-text. Alignment: each column takes the three rows of the grid (subgrid), so label, title and list line up even when one title wraps to two lines.",
+          "O desenho segue a largura do contêiner, não da tela: a partir de 40rem (56rem com três lados), o alternador dá lugar às colunas. Dois lados é o uso normal; três também funcionam. Colunas: o ícone é informativo (colorido na base cinza), porque o bloco só informa; a etiqueta fica em maiúsculas em --primary-text; a lista usa o CircleCheckBig de 20 px em --primary-text. Alinhamento: cada coluna ocupa as três linhas da grade (subgrid), então etiqueta, título e lista se alinham mesmo quando um título quebra em duas linhas.",
         )}</Apoio>
       </div>
       <ShowcaseCard className="max-w-[390px]" rotulo={t("Phone (390 px): compact switch", "Celular (390 px): alternador compacto") + sufixo}>

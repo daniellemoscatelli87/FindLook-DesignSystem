@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive, Heart } from "lucide-react";
+import { Check, Copy, Download, History, Mail, Pencil, Trash2, X, Eye, Archive, Heart, ChevronLeft } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui/card";
 import { Button } from "../../ui/button";
@@ -52,6 +52,21 @@ function CardExemplo({ titulo, texto, children }: { titulo: string; texto: strin
         <CardDescription className="text-body-sm leading-relaxed">{texto}</CardDescription>
       </CardHeader>
       <CardContent className="mt-auto">{children}</CardContent>
+    </Card>
+  );
+}
+
+/** Card de etapa de cadastro (exemplo das ações em link): título, texto e o rodapé com Voltar e Salvar. */
+function CardDeEtapaExemplo() {
+  const { t } = useI18n();
+  const nada = () => {};
+  return (
+    <Card className="gap-0 border-border pb-0">
+      <CardHeader className="gap-1 pb-6">
+        <CardTitle className={`${display} text-body font-semibold`}>{t("Contact details (example)", "Dados de contato (exemplo)")}</CardTitle>
+        <CardDescription className="text-body-sm leading-relaxed">{t("Step 2 of 4 of a sign-up form.", "Etapa 2 de 4 de um cadastro.")}</CardDescription>
+      </CardHeader>
+      <AcoesDoCard linksNoCelular={{ secundaria: { rotulo: t("Back", "Voltar"), icone: <ChevronLeft aria-hidden />, onClick: nada }, principal: { rotulo: t("Save", "Salvar"), onClick: nada } }} />
     </Card>
   );
 }
@@ -136,15 +151,15 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
       <SectionHeader
         title={t("The action in the card", "A ação no card")}
         description={t(
-          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones and in small cards, the buttons take the whole width and two buttons always share the line, never one below the other; on tablets and computers, side by side on the right. Button labels have at most two words.",
-          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular e em cards pequenos, os botões ocupam a largura toda e dois botões dividem sempre a linha, nunca um embaixo do outro; no tablet e no computador, lado a lado, à direita. O texto do botão tem no máximo duas palavras.",
+          "For every kind of card: the action sits on the right, or takes the whole width of the card. On phones and in small cards, the buttons take the whole width and two buttons always share the line, never one below the other; on tablets and computers, side by side on the right. Button labels have at most two words, except when dropping prepositions and articles would change the meaning of the action (for example, \"Marcar como vendida\").",
+          "Em todo tipo de card, a ação fica no lado direito, ou ocupa a largura toda do card. No celular e em cards pequenos, os botões ocupam a largura toda e dois botões dividem sempre a linha, nunca um embaixo do outro; no tablet e no computador, lado a lado, à direita. O texto do botão tem no máximo duas palavras, a não ser quando tirar preposições e artigos comprometeria o sentido da ação (por exemplo, \"Marcar como vendida\").",
         )}
       />
       <div className="space-y-8">
         <Callout title={t("The rule, step by step", "A regra, passo a passo")}>
           <ol className="mt-1 list-decimal space-y-1 pl-5">
             <li>{t("The action goes at the bottom of the card, after a divider, on the RIGHT side of the line. Supporting information (reading time, date, price) goes on the left of the same line.", "A ação fica embaixo, depois de um divisor, no lado DIREITO da linha. A informação de apoio (tempo de leitura, data, preço) fica à esquerda, na mesma linha.")}</li>
-            <li>{t("On phones (screens under 640 px), buttons take the whole width of the card. Two buttons always share the same line, half each, with a gap between them; never one below the other. If the two labels do not fit even with at most two words, the secondary goes into the Actions button (three dots) or becomes an icon button (for example, save to favourites).", "No celular (tela com menos de 640 px), os botões ocupam a largura toda do card. Dois botões dividem sempre a mesma linha, metade cada, com um respiro entre eles; nunca um embaixo do outro. Se os dois rótulos não couberem nem com duas palavras, a secundária vai para o botão Ações (três pontinhos) ou vira um botão ícone (por exemplo, favoritar).")}</li>
+            <li>{t("On phones (screens under 640 px), buttons take the whole width of the card. Two buttons always share the same line, half each, with a gap between them; never one below the other. If the two labels do not fit even with at most two words, the secondary goes into the Actions button (three dots) or becomes an icon button (for example, save to favourites).", "No celular (tela com menos de 640 px), os botões ocupam a largura toda do card. Dois botões dividem sempre a mesma linha, metade cada, com o respiro entre eles; nunca um embaixo do outro. Se os dois rótulos não couberem mesmo com até duas palavras, a secundária vai para o botão Ações (três pontinhos) ou vira um botão ícone (por exemplo, favoritar).")}</li>
             <li>{t("On tablets and computers, when there is room, the two buttons sit side by side, on the right, with the main one at the far end.", "No tablet e no computador, se houver espaço, os dois botões ficam lado a lado, à direita, com o principal na ponta.")}</li>
             <li>{t(`Which button: the main action is the filled pill (${corPrincipal}); the secondary is the link button. When both actions really matter, the secondary becomes the outline button.`, `Qual botão: a ação principal é a pílula preenchida (${corPrincipal}); a secundária é o botão link. Quando as duas ações importam de verdade, a secundária vira o botão de contorno.`)}</li>
             <li>{t("More than two actions: the main one stays in sight and the others go in the Actions button. If no action is the main one, only the Actions button.", "Mais de duas ações: a principal fica à vista e as outras vão para o botão Ações. Se nenhuma for a principal, só o botão Ações.")}</li>
@@ -265,6 +280,31 @@ export function SecaoAcaoNoCard({ marca }: { marca: Marca }) {
               </CardExemplo>
             </NoCelular>
           </div>
+        </div>
+
+        <div id="acoes-em-link" className="scroll-mt-32">
+          <h3 className={`${display} mb-1 text-body font-semibold text-foreground`}>{t("Card that fills the phone screen: actions as links", "Card que ocupa a tela do celular: ações em link")}</h3>
+          <p className="mb-4 max-w-3xl text-body-sm leading-relaxed text-muted-foreground">
+            {t(
+              "For a card that takes the whole screen on a phone, such as a step of a sign-up form (linksNoCelular). On a wide card, the secondary action is a link and the main one is the filled pill, together in the bottom right corner, with no line above. On a narrow card, a divider that does not touch the edges and the two actions as links, evenly spaced: the main one in the brand colour, the secondary in the text colour. What counts is the width of the card, not of the screen.",
+              "Para o card que ocupa a tela toda no celular, como uma etapa de cadastro (linksNoCelular). No card largo, a ação secundária fica em link e a principal na pílula preenchida, juntas no canto inferior direito, sem linha em cima. No card estreito, uma linha divisória que não encosta nas bordas e as duas ações em link, com o mesmo espaço em volta: a principal na cor da marca e a secundária na cor do texto. O que conta é a largura do card, não a da tela.",
+            )}
+          </p>
+          <div className="flex flex-wrap items-start gap-5">
+            <div className="min-w-0 flex-[1_1_40rem]">
+              <Rotulo>{t("Wide card", "Card largo")}</Rotulo>
+              <CardDeEtapaExemplo />
+            </div>
+            <NoCelular rotulo={t("Narrow card", "Card estreito")}>
+              <CardDeEtapaExemplo />
+            </NoCelular>
+          </div>
+          <div className="mt-4"><CodeBlockSimples>{`<AcoesDoCard
+  linksNoCelular={{
+    secundaria: { rotulo: "Voltar", icone: <ChevronLeft />, onClick: voltar },
+    principal: { rotulo: "Salvar", type: "submit", form: "dados-de-contato" },
+  }}
+/>`}</CodeBlockSimples></div>
         </div>
 
         <div>
@@ -522,7 +562,7 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
         <div className="rounded-xl border border-border bg-card p-6">
           <Rotulo>{t("Phone (or soIcone)", "Celular (ou soIcone)")}</Rotulo>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <BotaoDeAcoes soIcone opcoes={x.mais.opcoes} />
+            <BotaoDeAcoes soIcone contexto={x.mais.titulo} opcoes={x.mais.opcoes} />
             <Button size="sm">{x.mais.principal}</Button>
           </div>
         </div>
@@ -534,7 +574,8 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           [t("Menu", "Menu"), t("The DS Dropdown, aligned to the right edge of the button. Each option with a Lucide icon and a short verb.", "O Dropdown do DS, alinhado à borda direita do botão. Cada opção com um ícone Lucide e um verbo curto.")],
           [t("Delete", "Excluir"), t("Destructive options go last, in the error colour, after a separator. Irreversible actions open a confirmation.", "Opções destrutivas ficam por último, na cor de erro, depois de um separador. Ações irreversíveis abrem uma confirmação.")],
           [t("Keyboard", "Teclado"), t("Enter, Space or down arrow open; arrows move through the options; Esc closes and returns focus to the button.", "Enter, Espaço ou seta para baixo abrem; as setas percorrem as opções; Esc fecha e devolve o foco ao botão.")],
-          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (or the rotulo), also when only the dots show.", "O botão se chama sempre \"Ações\" (ou o rotulo), também quando só os pontinhos aparecem.")],
+          [t("Hint (icon only)", "Dica (só ícone)"), t("With soIcone, the button is called \"More actions\" and that name shows in the DS short hint (mouse and keyboard focus). On touch, the tap opens the menu, with no hint.", "Com soIcone, o botão se chama \"Mais ações\" e esse nome aparece na Dica curta do DS (mouse e foco do teclado). No toque, o toque abre o menu, sem dica.")],
+          [t("Screen readers", "Leitores de tela"), t("The button is always called \"Actions\" (\"More actions\" with soIcone, or the rotulo), also when only the dots show. In a list, contexto adds what the row shows, only for screen readers: \"More actions: Aurora Store\"; the hint stays \"More actions\".", "O botão se chama sempre \"Ações\" (\"Mais ações\" com soIcone, ou o rotulo), também quando só os pontinhos aparecem. Numa lista, contexto acrescenta o que a linha mostra, só para o leitor de tela: \"Mais ações: Loja Aurora\"; a dica continua \"Mais ações\".")],
         ]}
       />
       <DoDont
@@ -547,14 +588,16 @@ export function SecaoBotaoDeAcoes({ marca }: { marca: Marca }) {
           t("A menu with a single option: show the button directly.", "Um menu com uma opção só: mostre o botão direto."),
           t("Hide the main action inside the menu.", "Esconder a ação principal dentro do menu."),
           t("A different icon for \"more actions\" in each screen.", "Um ícone diferente para \"mais ações\" em cada tela."),
+          t("Put the row's name in the hint (\"Actions of Aurora Store\"): the hint says \"More actions\"; the name goes in contexto.", "Pôr o nome da linha na dica (\"Ações de Loja Aurora\"): a dica diz \"Mais ações\"; o nome vai em contexto."),
           t("Use it for the actions of the whole page: that is the More actions button (BotaoMaisAcoes).", "Usar para as ações da página toda: isso é o botão Mais ações (BotaoMaisAcoes)."),
         ]}
       />
       <CodeBlockSimples>{`import { BotaoDeAcoes } from "@/app/components/ui/botao-de-acoes";
 
 <BotaoDeAcoes
-  rotulo="Ações"                      // padrão; no celular, só para leitores de tela
-  soIcone={false}                      // true: os 3 pontinhos em qualquer largura
+  rotulo="Ações"                      // padrão ("Mais ações" com soIcone); no celular, só para leitores de tela
+  soIcone={false}                      // true: os 3 pontinhos em qualquer largura, com a dica "Mais ações"
+  contexto={loja.nome}                 // opcional: só para o leitor de tela ("Mais ações: Loja Aurora")
   opcoes={[
     { rotulo: "Editar", icone: <Pencil />, onSelect: editar },
     { rotulo: "Ver na página", icone: <Eye />, href: "/…", novaAba: true },

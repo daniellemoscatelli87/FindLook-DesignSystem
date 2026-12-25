@@ -116,7 +116,7 @@ export function SeletorDeEtapa({ etapas, atual, onEscolher, salvando = null, fei
                 onClick={() => { if (!agora && !salvando) onEscolher(e.id); }}
                 className={cn(
                   caixa,
-                  "toque:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "toque:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
                   agora ? "cursor-default" : travado ? "cursor-not-allowed opacity-70" : "hover:border-[var(--border-strong)] hover:bg-muted",
                 )}
               >

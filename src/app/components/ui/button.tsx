@@ -4,6 +4,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { LoaderCircle } from "lucide-react";
 
 import { cn } from "./utils";
+import { ligarEntradaDoFoco } from "./entrada-do-foco";
+
+// Foco: o contorno grafite (--ring) aparece só para quem navega pelo teclado. Quem toca ou clica não vê contorno em
+// nenhum botão, nem quando uma janela abre e o foco vai sozinho para um botão (ui/entrada-do-foco.ts e a regra "Foco
+// só no teclado" do theme.css). Ligado uma vez por página, assim que algum botão do DS é carregado.
+ligarEntradaDoFoco();
 
 // Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula.
 // Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo),
@@ -14,13 +20,13 @@ const varianteSecundaria =
   "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input-fundo/30 dark:border-input dark:hover:bg-input-fundo/50";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-button font-semibold transition-all disabled:cursor-not-allowed disabled:shadow-none disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground disabled:hover:bg-disabled disabled:hover:text-disabled-foreground dark:disabled:bg-disabled dark:disabled:hover:bg-disabled dark:disabled:border-transparent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error",
+  "inline-flex items-center justify-center gap-2 rounded-md text-button font-semibold transition-all disabled:cursor-not-allowed disabled:shadow-none disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground disabled:hover:bg-disabled disabled:hover:text-disabled-foreground dark:disabled:bg-disabled dark:disabled:hover:bg-disabled dark:disabled:border-transparent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 aria-invalid:border-error",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive/60",
         // Secundário (contorno): o botão secundário do DS é um só (o de contorno).
         // Use variant="secondary". variant="outline" é apelido do mesmo botão, mantido para nada quebrar nos produtos.
         secondary: varianteSecundaria,

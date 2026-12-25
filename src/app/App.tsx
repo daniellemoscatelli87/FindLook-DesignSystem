@@ -8,7 +8,7 @@ import {
   TableProperties, Box,
   Search, X, Code2, Shapes, LayoutTemplate, Wind, Image, Fingerprint, Coins, Plug, Rocket, Accessibility, Compass, Lightbulb, Home, MessageCircle, BadgeCheck,
   PanelRight, PanelTop, LayoutPanelTop, UploadCloud, Milestone, Brush, ListOrdered, LibraryBig, Blocks, ChartNoAxesCombined,
-  AppWindow, TextCursorInput, Tags, SquareKanban, Sparkles,
+  AppWindow, SquareStack, TextCursorInput, Tags, SquareKanban, Sparkles,
 } from "lucide-react";
 import { I18nProvider, useI18n } from "./i18n";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./components/ui/breadcrumb";
@@ -35,6 +35,7 @@ import { UsabilityShowcase } from "./components/showcase/UsabilityShowcase";
 import { AccessibilityShowcase } from "./components/showcase/AccessibilityShowcase";
 import { CardShowcase } from "./components/showcase/CardShowcase";
 import { SidePanelShowcase } from "./components/showcase/SidePanelShowcase";
+import { SobreposicoesShowcase } from "./components/showcase/SobreposicoesShowcase";
 import { HeaderGlobalShowcase } from "./components/showcase/HeaderGlobalShowcase";
 import { MenuLateralShowcase } from "./components/showcase/MenuLateralShowcase";
 import { CabecalhoInternoShowcase } from "./components/showcase/CabecalhoInternoShowcase";
@@ -166,7 +167,7 @@ const ptLabels: Record<string, string> = {
   "Feedback": "Feedback",
   "Tabs": "Abas",
   "Alerts": "Alertas",
-  "Toasts": "Notificações (toast)",
+  "Toasts": "Aviso temporário (toast)",
   "Progress": "Progresso",
   "Skeleton": "Carregamento (skeleton)",
   "Labels": "Rótulos",
@@ -202,6 +203,7 @@ const ptLabels: Record<string, string> = {
   "Dialogs": "Diálogos",
   "Accordion": "Sanfona (accordion)",
   "Labels & Patterns": "Rótulos e padrões",
+  "Dialogs and sheets": "Janelas e folhas",
   "Avatar Circles": "Círculos de avatares",
   "Movimento: Step Indicator": "Movimento: indicador de etapas",
 };
@@ -422,6 +424,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "buttons",        label: "Button Variants", sectionId: "buttons" },
           { id: "botao-principal", label: "Um botão principal", sectionId: "buttons" },
           { id: "botao-suave",    label: "Botão suave",     sectionId: "buttons" },
+          { id: "botoes-alinhamento", label: "Alinhamento das ações", sectionId: "buttons" },
           { id: "inputs",         label: "Form Controls",   sectionId: "buttons" },
           { id: "password",       label: "Senha",           sectionId: "buttons" },
           { id: "cartoes-de-escolha", label: "Cartões de escolha", sectionId: "buttons" },
@@ -513,6 +516,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "data-tokens", label: "Tokens",    sectionId: "data" },
           { id: "grade-de-miniaturas", label: "Grade de miniaturas", sectionId: "data" },
           { id: "mapa-com-faixas", label: "Mapa com faixas e números", sectionId: "data" },
+          { id: "cartao-sobre-o-mapa", label: "Cartão sobre o mapa", sectionId: "data" },
           { id: "barras-horizontais-com-link", label: "Barras horizontais com link", sectionId: "data" },
         ],
       },
@@ -524,8 +528,10 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "titulo-e-descricao", label: "Mensagem do alerta", sectionId: "feedback" },
           { id: "alerta-com-acao",   label: "Alerta com ação", sectionId: "feedback" },
           { id: "banner-promocional", label: "Banner promocional", sectionId: "feedback" },
+          { id: "nota",              label: "Nota",     sectionId: "feedback" },
           { id: "toasts",            label: "Toasts",   sectionId: "feedback" },
           { id: "progress",          label: "Progress", sectionId: "feedback" },
+          { id: "lista-de-requisitos", label: "Lista de requisitos", sectionId: "feedback" },
           { id: "skeleton",          label: "Skeleton", sectionId: "feedback" },
           { id: "confete", label: "Confete na conquista", sectionId: "feedback" },
           { id: "avatar-decorativo", label: "Avatares de enfeite", sectionId: "feedback" },
@@ -553,6 +559,7 @@ const navGroups: { group: string; items: NavItem[] }[] = [
         items: [
           { id: "icon-sizes",   label: "Sizes & Colors", sectionId: "icons" },
           { id: "icon-base",    label: "Base do ícone",  sectionId: "icons" },
+          { id: "icone-ilustrado", label: "Ícone ilustrado", sectionId: "icons" },
           { id: "icon-library", label: "Library",       sectionId: "icons" },
           { id: "icons-tokens", label: "Tokens",           sectionId: "icons" },
         ],
@@ -583,6 +590,11 @@ const navGroups: { group: string; items: NavItem[] }[] = [
           { id: "hero",              label: "Hero",              sectionId: "hero" },
         ],
       },
+      { id: "sobreposicoes", label: "Janelas e folhas", icon: SquareStack,
+        items: [
+          { id: "sobreposicoes", label: "Janelas e folhas", sectionId: "sobreposicoes" },
+        ],
+      },
       { id: "sidepanel", label: "Painel lateral", icon: PanelRight,
         items: [
           { id: "sidepanel-anatomy",  label: "Anatomia",                   sectionId: "sidepanel" },
@@ -607,10 +619,18 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       },
       { id: "stepper", label: "Etapas (Stepper)", icon: ListOrdered,
         items: [
-          { id: "stepper-demo",    label: "Demonstração",        sectionId: "stepper" },
-          { id: "stepper-anatomy", label: "Anatomia e estados",  sectionId: "stepper" },
-          { id: "stepper-a11y",    label: "Acessibilidade",      sectionId: "stepper" },
-          { id: "stepper-usage",   label: "Uso",                 sectionId: "stepper" },
+          { id: "stepper-demo",       label: "Visão geral",           sectionId: "stepper" },
+          { id: "stepper-estados",    label: "Estados das etapas",    sectionId: "stepper" },
+          { id: "stepper-modelos",    label: "Modelos",               sectionId: "stepper" },
+          { id: "stepper-modelo-abas",     label: "Padrão: abas numeradas",       sectionId: "stepper" },
+          { id: "stepper-modelo-icones",   label: "Modelo 1: trilha com ícones",  sectionId: "stepper" },
+          { id: "stepper-modelo-barra",    label: "Modelo 2: barra de progresso", sectionId: "stepper" },
+          { id: "stepper-modelo-lateral",  label: "Modelo 3: lista lateral",      sectionId: "stepper" },
+          { id: "stepper-modelo-acordeao", label: "Modelo 4: acordeão",           sectionId: "stepper" },
+          { id: "stepper-controles",  label: "Voltar e Continuar",    sectionId: "stepper" },
+          { id: "stepper-conteudo",   label: "Área de conteúdo",      sectionId: "stepper" },
+          { id: "stepper-a11y",       label: "Acessibilidade",        sectionId: "stepper" },
+          { id: "stepper-usage",      label: "Uso",                   sectionId: "stepper" },
         ],
       },
       { id: "upload", label: "Upload", icon: UploadCloud,
@@ -661,6 +681,8 @@ const navGroups: { group: string; items: NavItem[] }[] = [
       { id: "campos", label: "Campos e formulários", icon: TextCursorInput,
         items: [
           { id: "campo-padrao",          label: "Campo (o campo padrão)",      sectionId: "campos" },
+          { id: "espaco-entre-campos",   label: "Espaço entre campos",         sectionId: "campos" },
+          { id: "campos-com-formato",    label: "Telefone, e-mail, site e CEP", sectionId: "campos" },
           { id: "campo-de-busca",        label: "Campo de busca",              sectionId: "campos" },
           { id: "campo-texto-longo",     label: "Texto longo com contador",    sectionId: "campos" },
           { id: "grupo-de-opcoes",       label: "Grupo de opções e interruptor", sectionId: "campos" },
@@ -738,6 +760,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   icons:     <IconsShowcase />,
   overlays:  <OverlaysShowcase />,
   grid:      <GridShowcase />,
+  sobreposicoes: <SobreposicoesShowcase />,
   sidepanel: <SidePanelShowcase />,
   timeline:  <TimelineShowcase />,
   stepper:   <StepperShowcase />,
@@ -785,6 +808,7 @@ const sectionLabels: Record<string, string> = {
   "cabecalho-interno": "Cabeçalho interno",
   hero: "Hero",
   grid:      "Grid e espaçamento",
+  sobreposicoes: "Janelas e folhas",
   sidepanel: "Painel lateral",
   timeline:  "Linha do tempo",
   stepper:   "Etapas (Stepper)",
@@ -841,6 +865,7 @@ function AppShell() {
     icons:     false,
     overlays:  false,
     grid:      false,
+    sobreposicoes: false,
     sidepanel: false,
     upload:    false,
     produto:   false,
@@ -1052,7 +1077,7 @@ function AppShell() {
           href={import.meta.env.BASE_URL}
           onClick={irParaInicio}
           aria-label={t("FindLook Design System, página inicial", "FindLook Design System, página inicial")}
-          className="flex min-h-11 items-center gap-2 min-w-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex min-h-11 items-center gap-2 min-w-0 text-left rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
         >
           <img src={logoSimbolo} alt="" className="h-[34px] w-auto object-contain shrink-0" />
           {/* Celular: abaixo de 640 px, só o símbolo, como no DS Dani Moscatelli;
@@ -1265,7 +1290,7 @@ function AppShell() {
               <BreadcrumbList className="flex-nowrap">
                 <BreadcrumbItem className="shrink-0">
                   <BreadcrumbLink asChild>
-                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <a href={import.meta.env.BASE_URL} onClick={irParaInicio} className="inline-flex items-center gap-1 hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                       <img src={logoSimbolo} alt="" className="h-4 w-auto object-contain" />
                       FindLook
                     </a>
@@ -1274,7 +1299,7 @@ function AppShell() {
                 <BreadcrumbSeparator />
                 <BreadcrumbItem className="min-w-0">
                   <BreadcrumbLink asChild>
-                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Voltar ao topo desta página", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <button type="button" aria-current="page" onClick={irAoTopo} title={t("Voltar ao topo desta página", "Voltar ao topo desta página")} className="min-w-0 max-w-full font-medium text-foreground hover:underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
                       <span className="block truncate">{currentLabel}</span>
                     </button>
                   </BreadcrumbLink>

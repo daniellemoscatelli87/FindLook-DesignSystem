@@ -5,7 +5,7 @@ import { cn } from "./utils";
  * Barra de ação fixa do celular
  *
  * Botão em pílula, 56 px, preso na base da tela, sobre um degradê do fundo, que abre uma gaveta
- * (por exemplo, "Encontrar peças" numa página inicial e "Cadastrar minha loja" numa página para parceiros).
+ * (por exemplo, "Encontrar peças" numa página inicial e "Cadastrar loja" numa página para parceiros).
  * - Só aparece abaixo de 768 px (somenteCelular); some enquanto a gaveta está aberta (oculta).
  * - Respeita a área segura do aparelho (env(safe-area-inset-bottom)) e fica em z-40, abaixo de menus e gavetas.
  * - aria-haspopup="dialog": avisa leitores de tela que o botão abre uma janela.
@@ -64,7 +64,7 @@ function BarraFixaDoCelular({ icone, oculta = false, somenteCelular = true, rese
             type="button"
             aria-haspopup="dialog"
             className={cn(
-              "flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-body leading-6 font-semibold text-primary-foreground shadow-[var(--shadow-lg)] transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&_svg]:size-5 [&_svg]:shrink-0",
+              "flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-body leading-6 font-semibold text-primary-foreground shadow-[var(--shadow-lg)] transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 [&_svg]:size-5 [&_svg]:shrink-0",
               className,
             )}
             {...props}

@@ -91,7 +91,7 @@ export function PartesDoComponente({ prefixo, partes }: { prefixo: string; parte
 
 /** Texto corrido de uma parte (visão geral, explicações curtas). */
 export function TextoDaParte({ children }: { children: React.ReactNode }) {
-  return <div className="max-w-[65ch] space-y-3 text-body leading-relaxed text-foreground [text-wrap:pretty]">{children}</div>;
+  return <div className="max-w-[65ch] space-y-3 text-body leading-relaxed text-foreground">{children}</div>;
 }
 
 /** Moldura de um exemplo ao vivo, com um rótulo opcional. */

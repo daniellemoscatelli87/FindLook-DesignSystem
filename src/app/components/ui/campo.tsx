@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import { Eye, EyeOff, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
+import { Checkbox } from "./checkbox";
 
 /**
  * Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos
@@ -15,7 +16,7 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * - Sem children: desenha um Input do DS com o resto das props (type, value, onChange, placeholder…).
  * - Com children em função: entrega { id, "aria-invalid", "aria-describedby", required } para outro controle do DS
  *   (Select, Textarea, PasswordInput…):  <Campo rotulo="Mensagem" erro={erro}>{p => <Textarea {...p} />}</Campo>
- * - obrigatorio: acrescenta " *" ao rótulo (o aviso "* Campos obrigatórios" fica no topo do formulário) e required.
+ * - obrigatorio: acrescenta " *" ao rótulo (o aviso "Campo(s) marcado(s) com (*) são obrigatório(s)." fica no topo do formulário) e required.
  * - Ajuda embaixo; com erro, o erro ocupa o lugar da ajuda (ícone + texto na cor de erro, nunca só a cor). Com
  *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (o erro primeiro, colado ao campo,
  *   porque é o que a pessoa precisa resolver; a ajuda depois, porque continua valendo).
@@ -23,11 +24,15 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  *   para ligar o conteúdo de `depois` (por exemplo, os requisitos da senha) ao campo.
  * - `opcional` ("(opcional)" depois do rótulo), `acaoDoRotulo` (link curto à direita do rótulo) e, com
  *   type="password", o botão Mostrar senha / Ocultar senha (`textosDaSenha`), com 44 px no toque.
+ * - `acao`: um campo só com uma ação (por exemplo, e-mail + Enviar). O botão fica ao lado do campo, na mesma linha,
+ *   e o campo fica mais curto (até 384 px), os dois alinhados à esquerda. Onde não cabem lado a lado (celular, card
+ *   estreito: menos de 448 px de largura), o botão desce para baixo do campo e ocupa a largura toda. Vale para o
+ *   campo padrão (sem children). Formulários com mais campos usam a linha de ações (AcoesDoCard) no fim.
  * Altura do campo: 44 px no toque (variante toque) e 40 px no computador.
  *
  * Também aqui: MensagemDeErro, GradeDeCampos (um campo por linha; dois só quando cada um fica com 240 px ou mais),
- * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj e
- * cnpjValido (os mesmos do DS Dani Moscatelli).
+ * ResumoDeErros (com 2 erros ou mais) e as máscaras CampoDeTelefone (com o país e a opção WhatsApp), CampoDeCnpj,
+ * mascaraTelefone, mascaraCnpj e cnpjValido. E-mail, LinkedIn, site, CEP e UF + Cidade: ui/campos-de-formulario.tsx.
  */
 
 type PropsDoControle = { id: string; "aria-invalid"?: true; "aria-describedby"?: string; required?: boolean };
@@ -57,11 +62,13 @@ export type CampoProps = Omit<React.ComponentProps<typeof Input>, "children"> & 
    * ainda serve para corrigir ("Use pelo menos 8 caracteres", o formato do CNPJ).
    */
   manterAjudaNoErro?: boolean;
+  /** Um campo só com uma ação: o botão (Button do DS) ao lado do campo; onde não cabe, embaixo, na largura toda. */
+  acao?: React.ReactNode;
 };
 
 function Campo({
   rotulo, ajuda, erro, icone, obrigatorio, inteiro, depois, classeDoBloco, className, id: idProp, children, required,
-  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type,
+  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type, acao,
   "aria-describedby": descritosDeFora, ...props
 }: CampoProps) {
   const autoId = React.useId();
@@ -78,7 +85,7 @@ function Campo({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Label htmlFor={id} className={cn("inline text-body-sm font-semibold leading-snug", erro && "text-error-text")}>
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
           {opcional && <span className="font-normal text-muted-foreground"> (opcional)</span>}
         </Label>
         {acaoDoRotulo && <span className="text-body-sm">{acaoDoRotulo}</span>}
@@ -86,6 +93,7 @@ function Campo({
       {children ? (
         children(controle)
       ) : (
+        <ComAcao acao={acao}>
         <div className="relative">
           {icone && <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-muted-foreground [&>svg]:size-4">{icone}</span>}
           <Input
@@ -107,23 +115,38 @@ function Campo({
             </button>
           )}
         </div>
+        </ComAcao>
       )}
       {depois}
-      {erro && <MensagemDeErro id={`${id}-erro`}>{erro}</MensagemDeErro>}
-      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{ajuda}</p>}
+      {erro && <MensagemDeErro id={`${id}-erro`}>{semViuvasNos(erro)}</MensagemDeErro>}
+      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{semViuvasNos(ajuda)}</p>}
+    </div>
+  );
+}
+
+/* O campo e o botão do `acao`: lado a lado quando a área tem 448 px ou mais (o campo até 384 px); abaixo disso, o
+   botão embaixo do campo, na largura toda. A largura que conta é a da área do campo, não a da tela. */
+function ComAcao({ acao, children }: { acao?: React.ReactNode; children: React.ReactNode }) {
+  if (!acao) return <>{children}</>;
+  return (
+    <div data-slot="campo-com-acao" className="@container/acao">
+      <div className="flex flex-col gap-2 @min-[28rem]/acao:flex-row @min-[28rem]/acao:items-start">
+        <div className="min-w-0 @min-[28rem]/acao:max-w-sm @min-[28rem]/acao:flex-1">{children}</div>
+        <div className="flex shrink-0 [&>[data-slot=button]]:w-full @min-[28rem]/acao:[&>[data-slot=button]]:w-auto">{acao}</div>
+      </div>
     </div>
   );
 }
 
 /**
  * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa
- * (nos dois DS): caixa clara no tom do erro (--error-muted), cantos
+ * (nos dois DS): caixa clara no tom do erro (--mensagem-de-erro-fundo, o rosa do erro a 6%), cantos
  * de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio na cor do erro com "!" (nunca só a cor).
  * Fica logo abaixo do campo, aparece depois que a pessoa toca no botão (que continua ativo) e some quando ela corrige.
  */
 function MensagemDeErro({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 rounded-md bg-error-muted px-3 py-2 text-body-sm leading-5 font-semibold text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
+    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 rounded-md bg-mensagem-de-erro-fundo px-3 py-2 text-body-sm leading-5 font-semibold text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
       <span aria-hidden className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-error text-caption font-extrabold leading-none text-error-foreground">!</span>
       <span className="min-w-0">{children}</span>
     </p>
@@ -165,11 +188,15 @@ function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; v
   return <p data-slot="anuncio-de-erros" role="status" aria-live="assertive" className="sr-only">{texto}</p>;
 }
 
-/** Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). */
+/**
+ * Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre
+ * os campos é o padrão de todo formulário do DS (tokens --campos-espaco-*, classe .ds-grade-de-campos): entre um
+ * campo e o de baixo, 24 px em todas as telas; entre colunas, 16 px no celular e 24 px do tablet em diante.
+ */
 function GradeDeCampos({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div data-slot="grade-de-campos" className={cn("@container/campos min-w-0", className)}>
-      <div className="grid gap-x-4 gap-y-6 @min-[31rem]/campos:grid-cols-2">{children}</div>
+      <div className="ds-grade-de-campos grid @min-[31rem]/campos:grid-cols-2">{children}</div>
     </div>
   );
 }
@@ -191,8 +218,11 @@ function ResumoDeErros({ erros, titulo, onIrPara, className }: { erros: ErroDoRe
       <AlertDescription>
         <ul className="grid gap-1">
           {erros.map((e) => (
-            <li key={e.id}>
-              <button type="button" onClick={() => ir(e.id)} className="rounded-sm text-left font-semibold text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <li key={e.id} className="leading-5">
+              {/* Link dentro da linha de texto: sem a altura mínima de 44 px dos botões (data-alvo-compacto) e com a
+                  altura de linha do texto (20 px, a do corpo pequeno), para a quebra não abrir um vão entre as linhas
+                  do mesmo item. */}
+              <button type="button" data-alvo-compacto onClick={() => ir(e.id)} className="inline rounded-sm p-0 text-left align-baseline font-semibold leading-[inherit] text-error-text underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {e.rotulo}
               </button>
               <span>: {e.mensagem}</span>
@@ -241,9 +271,43 @@ function cnpjValido(valor: string) {
 
 type CampoComMascaraProps = Omit<CampoProps, "value" | "onChange" | "children"> & { valor: string; onValorChange: (valor: string) => void };
 
-/** Telefone com DDD; teclado numérico no celular. */
-function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", ...props }: CampoComMascaraProps) {
-  return <Campo type="tel" inputMode="tel" autoComplete="tel" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} />;
+type CampoDeTelefoneProps = CampoComMascaraProps & {
+  /** Código do país, fixo antes do número (padrão "+55"). null tira o código. Não entra no valor. */
+  pais?: string | null;
+  /**
+   * A caixinha "Este número é WhatsApp", na coluna ao lado do campo (embaixo dele quando não cabe): evita pedir o mesmo
+   * número duas vezes. Use com `inteiro` dentro da GradeDeCampos: o número fica com a largura de uma coluna.
+   */
+  whatsapp?: { marcado: boolean; onMarcadoChange: (marcado: boolean) => void; rotulo?: string };
+};
+
+/**
+ * Telefone: o país fixo antes do número (+55) e o DDD com a máscara, com um exemplo dentro do campo; teclado de
+ * telefone no celular. O exemplo já mostra o DDD, então o campo não precisa da dica "Informe o número com DDD".
+ * Com `whatsapp`, a caixinha "Este número é WhatsApp" fica ao lado do campo.
+ */
+function CampoDeTelefone({ valor, onValorChange, placeholder = "(41) 99999-9999", pais = "+55", whatsapp, ...props }: CampoDeTelefoneProps) {
+  const autoId = React.useId();
+  const id = props.id ?? autoId;
+  // Com a caixinha ao lado (31 rem ou mais), o bloco do Campo vira "contents": rótulo, caixa do campo e mensagens entram
+  // direto na grade do telefone, na primeira coluna, e a caixinha fica na segunda coluna, na linha da caixa do campo.
+  const campo = <Campo type="tel" inputMode="tel" autoComplete="tel-national" prefixo={pais ?? undefined} placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraTelefone(e.target.value))} {...props} id={id} classeDoBloco={whatsapp ? "@min-[31rem]/telefone:contents" : props.classeDoBloco} inteiro={whatsapp ? false : props.inteiro} />;
+  if (!whatsapp) return campo;
+  return (
+    <div data-slot="campo-de-telefone" className={cn("@container/telefone min-w-0", props.inteiro && "col-span-full", props.classeDoBloco)}>
+      {/* A partir de 31 rem (o ponto da GradeDeCampos), duas colunas iguais às da grade: o número com a largura de um
+          campo e a caixinha na coluna ao lado, na segunda linha (a da caixa do campo), com a mesma altura dela e o
+          texto no meio: fica no centro da caixa do campo, mesmo quando o rótulo quebra em duas linhas. Antes disso,
+          embaixo do campo, depois da ajuda. */}
+      <div className="grid gap-x-[var(--campos-espaco-colunas)] gap-y-2 @min-[31rem]/telefone:grid-cols-2 @min-[31rem]/telefone:gap-y-0 @min-[31rem]/telefone:[&>[data-slot=campo]>*]:col-start-1">
+        {campo}
+        <label htmlFor={`${id}-whatsapp`} className="flex min-h-10 w-fit cursor-pointer items-center gap-2 self-start text-body-sm text-foreground toque:min-h-11 @min-[31rem]/telefone:col-start-2 @min-[31rem]/telefone:row-start-2">
+          <Checkbox id={`${id}-whatsapp`} checked={whatsapp.marcado} onCheckedChange={(v) => whatsapp.onMarcadoChange(v === true)} />
+          {whatsapp.rotulo ?? "Este número é WhatsApp"}
+        </label>
+      </div>
+    </div>
+  );
 }
 
 /** CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário. */

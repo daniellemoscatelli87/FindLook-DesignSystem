@@ -112,7 +112,7 @@ function EscolhaOrdenada({
               data-travada={travada || undefined}
               className={cn(
                 "relative flex min-h-14 items-center gap-3 rounded-xl border-2 px-4 py-3 transition-[border-color,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
-                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-0 has-[:focus-visible]:ring-offset-background",
                 escolhida
                   ? "border-primary bg-primary-suave"
                   : travada
@@ -146,7 +146,7 @@ function EscolhaOrdenada({
                 {escolhida && (o.exclusiva ? <Check className="size-4" strokeWidth={3} /> : tx.selo(pos + 1))}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={cn("block text-body leading-snug text-pretty", escolhida ? "font-semibold text-foreground" : travada ? "text-disabled-foreground" : "text-foreground")}>
+                <span className={cn("block text-body leading-snug", escolhida ? "font-semibold text-foreground" : travada ? "text-disabled-foreground" : "text-foreground")}>
                   {o.titulo}
                   {escolhida && <span className="sr-only">, {o.exclusiva ? tx.escolhida : tx.lugar(pos + 1)}</span>}
                 </span>

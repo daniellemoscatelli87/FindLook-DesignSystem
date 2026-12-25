@@ -21,7 +21,7 @@ import { cn } from "./utils";
  * Altura: 44 px no celular (alvo de toque) e 36 px do 640 px em diante.
  */
 
-const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background";
 
 export type ChipFiltravelProps = Omit<React.ComponentProps<"button">, "onChange"> & {
   ativo: boolean;

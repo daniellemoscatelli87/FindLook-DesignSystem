@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Keyboard, Lock, MousePointerClick, Smartphone, Store, FoldVertical } from "lucide-react";
 import { TokenTable, type TokenGroup } from "./shared/TokenTable";
 import {
-  SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter,
+  SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions,
 } from "@/app/components/ui/side-panel";
+import { Button } from "../ui/button";
+import { Campo, CampoDeTelefone } from "../ui/campo";
 import { SectionHeader } from "./shared/SectionHeader";
 import { GradeDeCards } from "../ui/grade-de-cards";
 import { SecaoFaixasDoPainel, SecaoQualPainelUsar } from "./shared/SecaoFaixasDoPainel";
@@ -23,19 +25,8 @@ function ShowcaseCard({ children, className = "" }: { children: React.ReactNode;
   );
 }
 
-const field =
-  "w-full rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-4 py-2 text-body-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:bg-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-[invalid=true]:border-error";
-
-function maskPhone(v: string) {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d ? `(${d}` : "";
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
-
-/* ── Variante: formulário "Cadastrar minha loja" (demonstração) ── */
-function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false }: { triggerLabel?: string; outline?: boolean }) {
+/* ── Variante: formulário "Cadastrar loja" (demonstração) ── */
+function StorePanelDemo({ triggerLabel = "Cadastrar loja", outline = false }: { triggerLabel?: string; outline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -43,7 +34,7 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
   const [values, setValues] = useState({ loja: "", whatsapp: "", bairro: "", tipo: "" });
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setValues(v => ({ ...v, [k]: k === "whatsapp" ? maskPhone(e.target.value) : e.target.value }));
+    setValues(v => ({ ...v, [k]: e.target.value }));
 
   const validate = () => {
     const bad: Record<string, boolean> = {};
@@ -68,22 +59,21 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
       <SidePanelTrigger asChild>
         <button className={outline
           ? "inline-flex h-10 items-center gap-2 rounded-md border border-border bg-card px-4 text-button font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-body-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"}>
+          : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-body-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"}>
           <Store className="h-4 w-4" aria-hidden /> {triggerLabel}
         </button>
       </SidePanelTrigger>
       <SidePanelContent closeLabel="Fechar cadastro da loja">
         {!sent && (
           <SidePanelHeader
-            eyebrow="Para quem vende"
-            title="Cadastrar minha loja"
+            title="Cadastrar loja"
             description="Crie o perfil da sua loja para aparecer na busca de quem já procura o que você vende. Nada é publicado sem a sua confirmação."
           />
         )}
         <SidePanelBody>
           {sent ? (
             <div className="flex flex-col items-center space-y-4 px-4 py-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted text-primary-text"><Check className="h-8 w-8" strokeWidth={2.5} aria-hidden /></div>
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-base-do-icone text-primary-text"><Check className="h-8 w-8" strokeWidth={2.5} aria-hidden /></div>
               <div>
                 <h3 className="text-h4 font-bold text-foreground">Perfil criado!</h3>
                 <p className="mx-auto mt-2 max-w-xs text-body-sm text-muted-foreground">Próximo passo: cadastre produtos ou importe sua planilha. Depois, revise, publique e seja encontrado.</p>
@@ -91,11 +81,11 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
               <button type="button" onClick={() => setOpen(false)} className="mt-4 rounded-full bg-muted px-6 py-2 text-label font-semibold text-foreground transition-colors hover:bg-accent">Fechar</button>
             </div>
           ) : (
-            <form id="fl-store-form" noValidate onSubmit={submit} className="flex flex-col gap-2">
+            <form id="fl-store-form" noValidate onSubmit={submit} className="ds-campos">
               <p className="rounded-md bg-[var(--surface-tint)] px-3 py-2 text-label text-muted-foreground">Demonstração: campos de exemplo, nada é enviado.</p>
-              <input className={field} aria-invalid={!!invalid.loja} placeholder="Nome da loja ou brechó *" aria-label="Nome da loja ou brechó" autoComplete="organization" value={values.loja} onChange={set("loja")} />
-              <input className={field} aria-invalid={!!invalid.whatsapp} type="tel" placeholder="WhatsApp da loja *" aria-label="WhatsApp da loja" autoComplete="tel" value={values.whatsapp} onChange={set("whatsapp")} />
-              <input className={field} aria-invalid={!!invalid.bairro} placeholder="Bairro e cidade *" aria-label="Bairro e cidade" autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} />
+              <Campo rotulo="Nome da loja ou brechó" obrigatorio autoComplete="organization" value={values.loja} onChange={set("loja")} erro={invalid.loja ? "Informe o nome da loja." : null} />
+              <CampoDeTelefone rotulo="WhatsApp da loja" obrigatorio valor={values.whatsapp} onValorChange={(v) => setValues((a) => ({ ...a, whatsapp: v }))} erro={invalid.whatsapp ? "Informe o WhatsApp com DDD." : null} />
+              <Campo rotulo="Bairro e cidade" obrigatorio autoComplete="address-level2" value={values.bairro} onChange={set("bairro")} erro={invalid.bairro ? "Informe o bairro e a cidade." : null} />
               <fieldset className={`rounded-md border bg-muted/40 p-3 ${invalid.tipo ? "border-error" : "border-border"}`}>
                 <legend className="px-1 text-label font-semibold text-foreground">Tipo *</legend>
                 <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
@@ -113,15 +103,11 @@ function StorePanelDemo({ triggerLabel = "Cadastrar minha loja", outline = false
         </SidePanelBody>
         {!sent && (
           <>
-            <SidePanelActions>
-              <button type="submit" form="fl-store-form" disabled={sending} className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-body-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-md)] transition-all hover:bg-[var(--primary-hover)] hover:shadow-[var(--shadow-lg)] disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                {sending ? "Enviando…" : "Criar perfil da loja"}
-                {!sending && <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
-              </button>
+            {/* Cadastro com WhatsApp e endereço da loja (dados pessoais): aqui a nota "Ambiente seguro." faz sentido. */}
+            <SidePanelActions ambienteSeguro>
+              <SidePanelClose asChild><Button type="button" variant="secondary" disabled={sending}>Cancelar</Button></SidePanelClose>
+              <Button type="submit" form="fl-store-form" carregando={sending} textoCarregando="Enviando…">Criar perfil<ArrowRight aria-hidden /></Button>
             </SidePanelActions>
-            <SidePanelFooter>
-              <Lock aria-hidden /> Ambiente seguro.
-            </SidePanelFooter>
           </>
         )}
       </SidePanelContent>
@@ -168,7 +154,7 @@ export function SidePanelShowcase() {
                 ["1", "Cabeçalho", "Rótulo pequeno, título, texto de apoio e botão fechar, numa faixa que se dissolve no corpo. Fixo.", "faixa-topo"],
                 ["2", "Corpo", "Rola sozinho. Guarda o formulário ou o conteúdo.", "bg-muted/30 min-h-[120px]"],
                 ["3", "Barra de ação", "Um botão principal, largura total, na faixa espelhada; o corpo rola por baixo do degradê dela. Fixo.", "faixa-base"],
-                ["4", "Nota de segurança", "Opcional: cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca.", "faixa-cheia"],
+                ["4", "Nota de segurança", "Opcional e desligada por padrão (ambienteSeguro na barra de ação): cadeado + \"Ambiente seguro.\", centralizada, na mesma faixa, sem linha e sem nome de marca. Só em painéis que pedem dados pessoais ou pagamento.", "faixa-cheia"],
               ].map(([n, title, desc, bg]) => (
                 // Faixas: degradê com a cor da faixa do painel, sem linha entre as zonas; a nota fica na mesma faixa da barra de ação.
                 <div key={n} className={`flex items-start gap-3 px-4 py-3 ${bg.startsWith("faixa") ? "" : bg}`} style={bg === "faixa-cheia" ? { background: "var(--painel-lateral-faixa)" } : bg === "faixa-topo" ? { background: "linear-gradient(to bottom, var(--painel-lateral-faixa) 70%, transparent)" } : bg === "faixa-base" ? { background: "linear-gradient(to top, var(--painel-lateral-faixa) 70%, transparent)" } : undefined}>
@@ -203,6 +189,7 @@ export function SidePanelShowcase() {
                 [Keyboard, "Fecha com Esc, com o botão fechar, clicando no fundo e, em formulários, com o botão Fechar do estado de sucesso."],
                 [Lock, "Enquanto aberto: foco preso dentro, rolagem da página travada, diálogo aria-modal com título e descrição."],
                 [CheckCircle2, "Ao fechar: o foco volta ao elemento que abriu; um formulário mantém o rascunho, a menos que a tarefa tenha sido concluída."],
+                [FoldVertical, "Cabeçalho que encolhe ao rolar (compactOnScroll): com conteúdo extra embaixo do título, como o progresso de um cadastro, rolar o corpo deixa só esse conteúdo; de volta ao topo, o cabeçalho volta. O painel é o modelo \"lateral\" de Janelas e folhas e tem a mesma anatomia."],
                 [Smartphone, "Celular: largura e altura totais; a barra de ação fica acima do teclado; campos com 16 px para evitar zoom."],
               ].map(([Icon, text], i) => {
                 const I = Icon as React.ElementType;
@@ -221,7 +208,7 @@ export function SidePanelShowcase() {
       <section id="sidepanel-store">
         <SectionHeader
           title="Variante: formulário em painel"
-          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar minha loja”, com poucos campos. O padrão é o de um formulário de contato: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
+          description="Exemplo de demonstração com a jornada do lojista: “Cadastrar loja”, com poucos campos. O padrão é o de um formulário de contato: uma mensagem de erro abaixo do formulário, campos inválidos destacados, estado “Enviando…” e sucesso dentro do próprio painel."
         />
         <ShowcaseCard>
           <div className="flex flex-wrap items-center gap-4">
@@ -270,15 +257,18 @@ export function SidePanelShowcase() {
       <section id="sidepanel-usage">
         <SectionHeader title="Uso" description="Composição do componente em código." />
         <ShowcaseCard>
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-label leading-relaxed text-muted-foreground"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions, SidePanelFooter } from "@/app/components/ui/side-panel";
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-label leading-relaxed text-muted-foreground"><code>{`import { SidePanel, SidePanelTrigger, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelActions } from "@/app/components/ui/side-panel";
 
 <SidePanel>
-  <SidePanelTrigger asChild><button>Cadastrar minha loja</button></SidePanelTrigger>
+  <SidePanelTrigger asChild><button>Cadastrar loja</button></SidePanelTrigger>
   <SidePanelContent closeLabel="Fechar cadastro da loja">
-    <SidePanelHeader eyebrow="Para quem vende" title="Cadastrar minha loja" description="…" />
+    <SidePanelHeader title="Cadastrar loja" description="…" />
     <SidePanelBody>{/* formulário */}</SidePanelBody>
-    <SidePanelActions><button type="submit" form="loja">Criar perfil da loja</button></SidePanelActions>
-    <SidePanelFooter><Lock aria-hidden /> Ambiente seguro.</SidePanelFooter>
+    {/* ambienteSeguro: só em painéis que pedem dados pessoais ou pagamento (desligado por padrão) */}
+    <SidePanelActions ambienteSeguro>
+      <SidePanelClose asChild><Button variant="secondary">Cancelar</Button></SidePanelClose>
+      <Button type="submit" form="loja">Criar perfil</Button>
+    </SidePanelActions>
   </SidePanelContent>
 </SidePanel>`}</code></pre>
         </ShowcaseCard>

@@ -645,7 +645,7 @@ function CartaoDoCatalogo({ nome, componente, quando, cuidado, dados, children }
       )}
       <div className="mt-4">
         <button type="button" aria-expanded={aberto} aria-controls={id} onClick={() => setAberto(v => !v)}
-          className="ml-auto flex w-fit items-center gap-1 rounded-sm toque:min-h-11 text-body-sm font-semibold text-[var(--primary-text,var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          className="ml-auto flex w-fit items-center gap-1 rounded-sm toque:min-h-11 text-body-sm font-semibold text-[var(--primary-text,var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0">
           {aberto ? "Ocultar dados" : "Ver dados"}
           <ChevronDown aria-hidden className={`h-4 w-4 transition-transform motion-reduce:transition-none ${aberto ? "rotate-180" : ""}`} />
         </button>
@@ -661,7 +661,7 @@ function Familia({ id, icone: Icone, nome, descricao, children }: { id: string; 
   return (
     <div id={id} className="scroll-mt-32">
       <div className="mb-4 flex items-start gap-3">
-        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-[var(--primary-text)]"><Icone className="h-[18px] w-[18px]" /></span>
+        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-base-do-icone text-[var(--primary-text)]"><Icone className="h-[18px] w-[18px]" /></span>
         <div>
           <h3 className="text-subtitle font-bold text-foreground">{nome}</h3>
           <p className="text-body-sm leading-relaxed text-muted-foreground">{descricao}</p>
@@ -841,7 +841,7 @@ function GraficosShowcaseBase() {
           {FAMILIAS.map(f => (
             <Cartao key={f.nome}>
               <div className="mb-3 flex items-center gap-3">
-                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-md bg-muted text-[var(--primary-text)]"><f.icone className="h-[18px] w-[18px]" /></span>
+                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-md bg-base-do-icone text-[var(--primary-text)]"><f.icone className="h-[18px] w-[18px]" /></span>
                 <h3 className="text-body font-bold text-foreground">{f.nome}</h3>
               </div>
               <p className="text-body-sm leading-relaxed text-foreground">{f.quando}</p>

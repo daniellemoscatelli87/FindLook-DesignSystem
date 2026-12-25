@@ -253,7 +253,7 @@ const BotaoRecolherMenu = React.forwardRef<HTMLButtonElement, BotaoRecolherMenuP
       onClick={(e) => { onClick?.(e); if (!e.defaultPrevented) alternar(); }}
       className={cn(
         "flex h-9 items-center gap-2 rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         recolhido ? "w-9 justify-center" : "w-full pr-2",
         className,
       )}
@@ -324,7 +324,7 @@ function SeletorDeLoja({ loja, foto, verificada = true, className, ...props }: S
           aria-label={`Loja atual: ${loja}${verificada ? ", verificada" : ""}. Trocar de loja`}
           className={cn(
             "mx-auto flex h-10 w-10 items-center justify-center rounded-full transition-shadow hover:ring-2 hover:ring-border",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
             className,
           )}
           {...props}
@@ -341,7 +341,7 @@ function SeletorDeLoja({ loja, foto, verificada = true, className, ...props }: S
       aria-label={`Loja atual: ${loja}${verificada ? ", verificada" : ""}. Trocar de loja`}
       className={cn(
         "flex w-full items-center gap-3 rounded-md border border-border bg-card px-3 py-2 text-left transition-colors hover:bg-muted/60",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         className,
       )}
       {...props}
@@ -384,7 +384,7 @@ const ItemDoMenu = React.forwardRef<HTMLAnchorElement, ItemDoMenuProps>(function
       aria-current={ativo ? "page" : undefined}
       className={cn(
         "group relative flex min-h-9 items-center gap-2 rounded-sm px-3 py-2 text-body-sm font-medium transition-[background-color,color] duration-150 toque:min-h-11",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         ativo
           ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]"
           : "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -468,7 +468,7 @@ function GrupoDoMenu({ titulo, children, className, expansivel, icone, padraoAbe
       onClick={() => { if (recolhido) { setRecolhido(false); mudar(true); } else mudar(!aberto); }}
       className={cn(
         "flex min-h-9 w-full items-center gap-2 rounded-sm px-3 py-2 toque:min-h-11 text-left text-body-sm font-medium transition-[background-color,color] duration-150",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         destacado ? "bg-[var(--primary-suave)] text-[var(--primary-text,var(--primary))]" : "text-muted-foreground hover:bg-accent hover:text-foreground",
         recolhido && "justify-center px-0",
       )}
@@ -519,7 +519,7 @@ function CardDePlano({ compacto, plano, preco, descricao, acao = "Gerenciar plan
           aria-label={`Seu plano: ${plano}${preco ? `, ${preco} por mês` : ""}. ${acao}`}
           className={cn(
             "mx-auto flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity hover:opacity-90",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
             className,
           )}
         >
@@ -540,7 +540,7 @@ function CardDePlano({ compacto, plano, preco, descricao, acao = "Gerenciar plan
             {preco && <p className="text-label font-medium leading-tight">{preco} / mês</p>}
           </div>
         </div>
-        <button type="button" onClick={onAcao} className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1 rounded-sm bg-primary-foreground text-label font-semibold text-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary">
+        <button type="button" onClick={onAcao} className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1 rounded-sm bg-primary-foreground text-label font-semibold text-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0 focus-visible:ring-offset-primary">
           {acao} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -557,7 +557,7 @@ function CardDePlano({ compacto, plano, preco, descricao, acao = "Gerenciar plan
       <button
         type="button"
         onClick={onAcao}
-        className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1 rounded-md bg-primary-foreground text-body-sm font-semibold text-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+        className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1 rounded-md bg-primary-foreground text-body-sm font-semibold text-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0 focus-visible:ring-offset-primary"
       >
         {acao} <ArrowRight aria-hidden className="h-4 w-4" />
       </button>
@@ -578,7 +578,7 @@ function CardDeAjuda({ titulo = "Precisa de ajuda?", texto = "Acesse a central d
           rel="noreferrer"
           className={cn(
             "mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-input bg-card text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
             className,
           )}
         >
@@ -596,7 +596,7 @@ function CardDeAjuda({ titulo = "Precisa de ajuda?", texto = "Acesse a central d
       rel="noreferrer"
       className={cn(
         "flex items-center gap-3 rounded-md border border-border bg-card p-3 transition-colors hover:bg-muted/60",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         className,
       )}
     >
@@ -620,8 +620,8 @@ function CampoDeBuscaGlobal({ placeholder = "Buscar no painel (produtos, pedidos
       onClick={onAbrir}
       aria-keyshortcuts={atalho === "Ctrl + K" ? "Control+K" : undefined}
       className={cn(
-        "flex h-10 w-full items-center gap-3 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card px-3 text-left text-body-sm text-muted-foreground transition-colors hover:bg-muted/60",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "flex h-10 w-full items-center gap-3 rounded-md border-(length:--input-borda-largura) border-input-borda bg-card px-3 text-left text-body-sm text-muted-foreground outline-none transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none focus-visible:bg-input-fundo-foco",
+        "focus-visible:border-input-borda-foco",
         className,
       )}
     >
@@ -646,7 +646,7 @@ const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, React.ComponentP
       aria-label={naoLidas ? `Notificações: ${naoLidas} não lidas` : "Notificações"}
       className={cn(
         "relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         className,
       )}
       {...props}
@@ -677,7 +677,7 @@ const GatilhoDaConta = React.forwardRef<HTMLButtonElement, GatilhoDaContaProps>(
       type="button"
       className={cn(
         "flex items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background",
         className,
       )}
       {...props}
