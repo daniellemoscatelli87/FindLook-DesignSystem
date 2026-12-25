@@ -24,6 +24,10 @@ import { Checkbox } from "./checkbox";
  *   para ligar o conteúdo de `depois` (por exemplo, os requisitos da senha) ao campo.
  * - `opcional` ("(opcional)" depois do rótulo), `acaoDoRotulo` (link curto à direita do rótulo) e, com
  *   type="password", o botão Mostrar senha / Ocultar senha (`textosDaSenha`), com 44 px no toque.
+ * - `acao`: um campo só com uma ação (por exemplo, e-mail + Enviar). O botão fica ao lado do campo, na mesma linha,
+ *   e o campo fica mais curto (até 384 px), os dois alinhados à esquerda. Onde não cabem lado a lado (celular, card
+ *   estreito: menos de 448 px de largura), o botão desce para baixo do campo e ocupa a largura toda. Vale para o
+ *   campo padrão (sem children). Formulários com mais campos usam a linha de ações (AcoesDoCard) no fim.
  * Altura do campo: 44 px no toque (variante toque) e 40 px no computador.
  *
  * Também aqui: MensagemDeErro, GradeDeCampos (um campo por linha; dois só quando cada um fica com 240 px ou mais),
@@ -58,11 +62,13 @@ export type CampoProps = Omit<React.ComponentProps<typeof Input>, "children"> & 
    * ainda serve para corrigir ("Use pelo menos 8 caracteres", o formato do CNPJ).
    */
   manterAjudaNoErro?: boolean;
+  /** Um campo só com uma ação: o botão (Button do DS) ao lado do campo; onde não cabe, embaixo, na largura toda. */
+  acao?: React.ReactNode;
 };
 
 function Campo({
   rotulo, ajuda, erro, icone, obrigatorio, inteiro, depois, classeDoBloco, className, id: idProp, children, required,
-  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type,
+  opcional, acaoDoRotulo, textosDaSenha = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" }, manterAjudaNoErro = false, type, acao,
   "aria-describedby": descritosDeFora, ...props
 }: CampoProps) {
   const autoId = React.useId();
@@ -87,6 +93,7 @@ function Campo({
       {children ? (
         children(controle)
       ) : (
+        <ComAcao acao={acao}>
         <div className="relative">
           {icone && <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-muted-foreground [&>svg]:size-4">{icone}</span>}
           <Input
@@ -108,10 +115,25 @@ function Campo({
             </button>
           )}
         </div>
+        </ComAcao>
       )}
       {depois}
       {erro && <MensagemDeErro id={`${id}-erro`}>{semViuvasNos(erro)}</MensagemDeErro>}
       {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{semViuvasNos(ajuda)}</p>}
+    </div>
+  );
+}
+
+/* O campo e o botão do `acao`: lado a lado quando a área tem 448 px ou mais (o campo até 384 px); abaixo disso, o
+   botão embaixo do campo, na largura toda. A largura que conta é a da área do campo, não a da tela. */
+function ComAcao({ acao, children }: { acao?: React.ReactNode; children: React.ReactNode }) {
+  if (!acao) return <>{children}</>;
+  return (
+    <div data-slot="campo-com-acao" className="@container/acao">
+      <div className="flex flex-col gap-2 @min-[28rem]/acao:flex-row @min-[28rem]/acao:items-start">
+        <div className="min-w-0 @min-[28rem]/acao:max-w-sm @min-[28rem]/acao:flex-1">{children}</div>
+        <div className="flex shrink-0 [&>[data-slot=button]]:w-full @min-[28rem]/acao:[&>[data-slot=button]]:w-auto">{acao}</div>
+      </div>
     </div>
   );
 }

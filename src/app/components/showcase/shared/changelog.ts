@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Campo: um campo com uma ação, o botão ao lado"),
+    desc: pt("Um campo só com uma ação (e-mail e Enviar) ganha o botão ao lado do campo. No celular, o botão desce para baixo dele e ocupa a largura toda."),
+    detalhes: pt("Regras da dona do produto (25/12/2026, imagem com as regras principais da pergunta \"Formulário: uma ação\"): área estreita, duas ações lado a lado sempre com a mesma largura (já era a regra do AcoesDoCard); formulários de uma coluna e largos, botões juntos à direita; um campo com uma ação, o botão ao lado do campo, o campo mais curto, os dois à esquerda; no celular, o botão embaixo do campo, na largura toda. Nova prop acao no Campo: lado a lado a partir de 448 px de largura da área do campo (o campo até 384 px); abaixo disso, o botão embaixo do campo, na largura toda. O exemplo \"Formulário: uma ação\" virou \"Um campo com uma ação\"."),
+    page: "buttons", anchor: "botoes-alinhamento", icone: "campo",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Card de publicação: título sem palavra curta solta no fim da linha"),
     desc: pt("O título segue a regra de quebra de linha: quebra normal, e a palavra curta fica junto da seguinte."),
     detalhes: pt("Observação da dona do produto (25/12/2026): a data ao lado do tema está aprovada; o título não seguia a regra de quebra de linha. CardDePublicacao e htmlDoCardDePublicacao passam a aplicar semViuvas no título, e o título deixa de usar text-wrap: balance."),

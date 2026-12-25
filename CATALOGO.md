@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 181 arquivos de componentes em `src/app/components/ui/` com 574 componentes exportados · 126 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 208 tokens · 42 páginas e 347 âncoras no site (https://designsystem.findlook.com.br) · 92 propostas de componente.
+**Resumo:** 181 arquivos de componentes em `src/app/components/ui/` com 574 componentes exportados · 127 templates e padrões ainda só em demonstração · 54 seções com marcação feita à mão · 208 tokens · 42 páginas e 347 âncoras no site (https://designsystem.findlook.com.br) · 92 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -295,7 +295,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/campo.tsx](src/app/components/ui/campo.tsx)
 - **Quando usar:** Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos vínculos de acessibilidade. Mesma API do Campo do design system Dani Moscatelli (um campo só nos dois DS); o CampoDoCadastro do cadastro do lojista é este mesmo componente.
 - **Componentes:**
-  - `Campo` (props: `rotulo`, `ajuda`, `erro`, `icone`, `obrigatorio`, `inteiro`, `depois`, `classeDoBloco`, `className`, `id`, `children`, `required`, `opcional`, `acaoDoRotulo`, `textosDaSenha`, `manterAjudaNoErro`, `type`)
+  - `Campo` (props: `rotulo`, `ajuda`, `erro`, `icone`, `obrigatorio`, `inteiro`, `depois`, `classeDoBloco`, `className`, `id`, `children`, `required`, `opcional`, `acaoDoRotulo`, `textosDaSenha`, `manterAjudaNoErro`, `type`, `acao`)
   - `MensagemDeErro` (props: `id`, `children`, `className`): Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa (nos dois DS): caixa clara no tom do erro (--mensagem-de-erro-fundo, o rosa do erro a 6%), cantos de 12 px, texto de 14 px seminegrito em …
   - `AnuncioDeErros` (props: `quantidade`, `vez`, `textos`): Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir ("Confira 2 campos marcados em vermelho."). Invisível na tela (as mensagens já estão embaixo de cada campo).
   - `GradeDeCampos` (props: `children`, `className`): Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). O espaço entre os campos é o padrão de todo formulário do DS (tokens --campos-espaco-*, classe .ds-grade-de-campos): entre um campo e o de …
@@ -1942,7 +1942,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `ContactTemplate` | Templates › Painel de gestão (protótipo) (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesShowcase.tsx:1018](src/app/components/showcase/TemplatesShowcase.tsx#L1018) | `AcoesDoCard`, `Button`, `CabecalhoDaPagina`, `CardComCabecalho`, `Checkbox` | 5 |
 | `LandingTemplate` | Templates › Landing page para parceiros (`templates#template-landing`) | [src/app/components/showcase/TemplatesShowcase.tsx:1407](src/app/components/showcase/TemplatesShowcase.tsx#L1407) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `Campo`, `Checkbox`, `ConteudoDaDicaDeGrafico`, `GradeDeCards` +3 | 77 |
 
-### 2.2 Padrões nas páginas de componentes (63)
+### 2.2 Padrões nas páginas de componentes (64)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1959,7 +1959,8 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `CadastroEmEtapasDemo` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:206](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L206) | `Alert`, `AlertDescription`, `AlertTitle`, `BarraDaEtapa`, `BlocoDeRevisao`, `Button`, `CampoDeCep`, `CampoDeEmail` +22 | 2 |
 | `CombinacoesDoCadastro` | Padrões do produto › Cadastro do lojista (`produto#produto-cadastro`) | [src/app/components/showcase/CadastroEmEtapasDemo.tsx:796](src/app/components/showcase/CadastroEmEtapasDemo.tsx#L796) | `GradeDeCards` | 4 |
 | `VitrineDeExemplo` | Padrões do produto › Vitrine da loja (`produto#produto-vitrine`) | [src/app/components/showcase/ProdutoShowcase.tsx:437](src/app/components/showcase/ProdutoShowcase.tsx#L437) | `BarraDeSelecao`, `CabecalhoDaVitrine`, `ProductCard` | 3 |
-| `FormularioDeExemplo`<br>Formulário curto de exemplo, com a linha da ação no fim (uma ação ou, com `duas`, Cancelar e Salvar). | Botões › Alinhamento das ações (`buttons#botoes-alinhamento`) | [src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx:34](src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx#L34) | `AcoesDoCard`, `Button`, `Campo` | 1 |
+| `FormularioDeExemplo`<br>Formulário curto de exemplo, com a linha da ação no fim (Cancelar e Salvar). | Botões › Alinhamento das ações (`buttons#botoes-alinhamento`) | [src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx:34](src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx#L34) | `AcoesDoCard`, `Button`, `Campo` | 1 |
+| `CampoComUmaAcao`<br>Um campo só com uma ação: o Campo com `acao` (o botão ao lado; no celular, embaixo). | Botões › Alinhamento das ações (`buttons#botoes-alinhamento`) | [src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx:57](src/app/components/showcase/shared/AlinhamentoDasAcoesDocs.tsx#L57) | `Button`, `Campo` | 1 |
 | `MolduraDoExemplo`<br>Moldura de um exemplo ao vivo, com um rótulo opcional. | Botões › Alinhamento das ações (`buttons#botoes-alinhamento`) (+4) | [src/app/components/showcase/shared/DocDeComponente.tsx:98](src/app/components/showcase/shared/DocDeComponente.tsx#L98) |  | 1 |
 | `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/BackgroundsShowcase.tsx:498](src/app/components/showcase/BackgroundsShowcase.tsx#L498) | `SegmentedControl` | 4 |
 | `EscolhaEmLista`<br>Escolha com mais de 3 opções nas demonstrações: rótulo em cima e a lista de seleção do DS (Select). | Cards › Testar o vidro (`cards#card-glass-teste`) | [src/app/components/showcase/CardShowcase.tsx:52](src/app/components/showcase/CardShowcase.tsx#L52) | `Select`, `SelectContent`, `SelectItem`, `SelectTrigger`, `SelectValue` | 1 |
