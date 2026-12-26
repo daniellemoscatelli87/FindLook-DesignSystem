@@ -8366,7 +8366,7 @@
     {
       "arquivo": "src/app/components/ui/degrade-animado.tsx",
       "nome": "degrade-animado",
-      "quandoUsar": "Degradê animado (tema claro): Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.",
+      "quandoUsar": "Degradê animado (tema claro): Fundo cinza bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -30286,7 +30286,7 @@
     "semanticas": [
       {
         "nome": "--degrade-base",
-        "claro": "var(--brand-rose)",
+        "claro": "var(--muted)",
         "escuro": null,
         "papel": "",
         "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"

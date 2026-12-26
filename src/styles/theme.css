@@ -91,7 +91,7 @@
   --brand-rose:      #FFF2F5; /* Rosa Claro: apoio / superfícies */
 
   /* ── Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel ── */
-  --degrade-base:        var(--brand-rose);
+  --degrade-base:        var(--muted);
   --degrade-rosa:        var(--pink-200);
   --degrade-rosa-claro:  var(--pink-100);
   --degrade-amarelo:     #FCE6C6; /* amarelo pastel (creme): só decorativo; nunca para aviso */

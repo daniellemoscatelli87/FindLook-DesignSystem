@@ -7,7 +7,7 @@ import { cn } from "./utils";
 /**
  * Degradê animado (tema claro)
  *
- * Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo
+ * Fundo cinza bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo
  * pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco.
  * As duas duplas atravessam a área e se cruzam no meio.
  *
@@ -34,12 +34,12 @@ type Foco = { tamanho: number; cor: string; opacidade: number; lado: 1 | -1 };
 /* Em cada dupla, o rosa e o amarelo ficam de lados opostos (lado). Na dupla espelhada, os lados também se invertem. */
 const DUPLAS: Foco[][] = [
   [
-    { tamanho: 520, cor: "var(--degrade-rosa)", opacidade: 0.8, lado: -1 },
-    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: 1 },
+    { tamanho: 400, cor: "var(--degrade-rosa)", opacidade: 0.8, lado: -1 },
+    { tamanho: 360, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: 1 },
   ],
   [
-    { tamanho: 520, cor: "var(--degrade-rosa-claro)", opacidade: 1, lado: 1 },
-    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: -1 },
+    { tamanho: 400, cor: "var(--degrade-rosa-claro)", opacidade: 1, lado: 1 },
+    { tamanho: 360, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: -1 },
   ],
 ];
 

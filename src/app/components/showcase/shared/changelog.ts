@@ -26,7 +26,7 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 export const changelog: ChangeEntry[] = [
   {
     date: "Dec 2026", kind: "New", title: pt("Degradê animado (componente)"),
-    desc: pt("Fundo rosa bem claro, em tons pastel, com duas duplas de focos de cor, rosa e amarelo pastel, que se cruzam atrás de um card e ficam sempre equilibradas."),
+    desc: pt("Fundo cinza bem claro com duas duplas de focos de cor em tons pastel, rosa e amarelo pastel, que se cruzam atrás de um card e ficam sempre equilibradas."),
     detalhes: pt("Aprovado pela dona do produto (26/12/2026) nas propostas da tela de login. Novo ui/degrade-animado.tsx (DegradeAnimado): fundo da página com duas duplas de focos difusos (rosa e amarelo pastel lado a lado, próximos e sem se sobrepor); a segunda dupla é o espelho da primeira em relação ao centro, para as cores nunca se acumularem de um lado só; volta de 20 s; parado com \"menos movimento\". Paleta pastel, a partir da ilustração de referência da dona do produto: tokens novos --degrade-base (brand-rose), --degrade-rosa (pink-200), --degrade-rosa-claro (pink-100) e --degrade-amarelo (#FCE6C6, creme), só decorativos; o âmbar de aviso continua só para aviso. Proposta em propostas/2026-12-26-degrade-animado.md."),
     page: "backgrounds", anchor: "degrade-animado",
   },
