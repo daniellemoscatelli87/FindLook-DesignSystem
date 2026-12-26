@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Degradê animado (componente)"),
+    desc: pt("Fundo claro com duas duplas de focos de cor, rosa e amarelo pastel, que se cruzam atrás de um card e ficam sempre equilibradas."),
+    detalhes: pt("Aprovado pela dona do produto (26/12/2026) nas propostas da tela de login. Novo ui/degrade-animado.tsx (DegradeAnimado): fundo da página com duas duplas de focos difusos (rosa e amarelo pastel lado a lado, próximos e sem se sobrepor); a segunda dupla é o espelho da primeira em relação ao centro, para as cores nunca se acumularem de um lado só; volta de 20 s; parado com \"menos movimento\". Tokens novos --degrade-rosa (pink-300), --degrade-rosa-claro (pink-200) e --degrade-amarelo (#F8DCA4, só decorativo; o âmbar de aviso continua só para aviso). Proposta em propostas/2026-12-26-degrade-animado.md."),
+    page: "backgrounds", anchor: "degrade-animado",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Moldura de conta: logo dentro do card no celular"),
+    desc: pt("No celular, o logo vai para dentro do card, no alto. Nova opção para mostrar o degradê animado atrás do card."),
+    detalhes: pt("Pedido da dona do produto (26/12/2026): ela não gostou do logo fora do card no celular. Abaixo de 768 px, o logo fica centralizado no alto, dentro do card; do 768 px em diante continua centralizado acima do card (ou dentro da coluna da marca, com lateral). Nova prop fundo=\"degrade\": DegradeAnimado atrás do card, e o card fica sem borda."),
+    page: "site", anchor: "site-conta",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Campo: um campo com uma ação, o botão ao lado"),
     desc: pt("Um campo só com uma ação (e-mail e Enviar) ganha o botão ao lado do campo. No celular, o botão desce para baixo dele e ocupa a largura toda."),
     detalhes: pt("Regras da dona do produto (25/12/2026, imagem com as regras principais da pergunta \"Formulário: uma ação\"): área estreita, duas ações lado a lado sempre com a mesma largura (já era a regra do AcoesDoCard); formulários de uma coluna e largos, botões juntos à direita; um campo com uma ação, o botão ao lado do campo, o campo mais curto, os dois à esquerda; no celular, o botão embaixo do campo, na largura toda. Nova prop acao no Campo: lado a lado a partir de 448 px de largura da área do campo (o campo até 384 px); abaixo disso, o botão embaixo do campo, na largura toda. O exemplo \"Formulário: uma ação\" virou \"Um campo com uma ação\"."),
