@@ -1847,7 +1847,7 @@ function SecaoDegradeAnimado() {
     <div className="space-y-6">
       <div>
         <h2 className="font-[family-name:var(--font-display)] text-h3 font-semibold tracking-[-0.02em] text-foreground">{t("Degradê animado", "Degradê animado")}</h2>
-        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("Um fundo claro de página com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.", "Um fundo claro de página com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.")}</p>
+        <p className="mt-1 max-w-2xl text-body-sm leading-relaxed text-muted-foreground">{t("Um fundo rosa bem claro, em tons pastel, com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.", "Um fundo rosa bem claro, em tons pastel, com focos de cor que se movem devagar atrás de um card. É um componente pronto: coloque dentro de uma área com relative isolate overflow-hidden, ou use fundo=\"degrade\" na moldura de conta.")}</p>
       </div>
       <div className="overflow-hidden rounded-xl border border-border">
         <MolduraDeConta
@@ -1894,10 +1894,10 @@ function SecaoDegradeAnimado() {
       <TokenTable groups={[{
         group: t("Degradê animado", "Degradê animado"),
         tokens: [
-          { name: "--degrade-rosa", description: t("Foco rosa da primeira dupla", "Foco rosa da primeira dupla"), light: "pink-300 · 55%" },
-          { name: "--degrade-rosa-claro", description: t("Foco rosa da segunda dupla", "Foco rosa da segunda dupla"), light: "pink-200 · 90%" },
-          { name: "--degrade-amarelo", description: t("Foco amarelo pastel das duas duplas (só decorativo)", "Foco amarelo pastel das duas duplas (só decorativo)"), light: "#F8DCA4 · 60%" },
-          { name: "base", description: t("Fundo da página atrás dos focos", "Fundo da página atrás dos focos"), light: "muted (graphite-50)" },
+          { name: "--degrade-rosa", description: t("Foco rosa da primeira dupla", "Foco rosa da primeira dupla"), light: "pink-200 · 80%" },
+          { name: "--degrade-rosa-claro", description: t("Foco rosa da segunda dupla", "Foco rosa da segunda dupla"), light: "pink-100 · 100%" },
+          { name: "--degrade-amarelo", description: t("Foco amarelo pastel das duas duplas (só decorativo)", "Foco amarelo pastel das duas duplas (só decorativo)"), light: "#FCE6C6 · 90%" },
+          { name: "--degrade-base", description: t("Fundo da página atrás dos focos", "Fundo da página atrás dos focos"), light: "brand-rose (#FFF2F5)" },
         ],
       }]} />
     </div>

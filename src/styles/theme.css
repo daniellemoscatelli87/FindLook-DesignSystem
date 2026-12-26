@@ -90,10 +90,11 @@
   --brand-white:     #FFFFFF;
   --brand-rose:      #FFF2F5; /* Rosa Claro: apoio / superfícies */
 
-  /* ── Degradê animado (só decorativo, componente DegradeAnimado) ── */
-  --degrade-rosa:        var(--pink-300);
-  --degrade-rosa-claro:  var(--pink-200);
-  --degrade-amarelo:     #F8DCA4; /* amarelo pastel: o âmbar de aviso (#F0B135) com 55% de branco; nunca para aviso */
+  /* ── Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel ── */
+  --degrade-base:        var(--brand-rose);
+  --degrade-rosa:        var(--pink-200);
+  --degrade-rosa-claro:  var(--pink-100);
+  --degrade-amarelo:     #FCE6C6; /* amarelo pastel (creme): só decorativo; nunca para aviso */
 
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive

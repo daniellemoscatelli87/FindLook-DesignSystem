@@ -7,7 +7,7 @@ import { cn } from "./utils";
 /**
  * Degradê animado (tema claro)
  *
- * Fundo cinza claro da página com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo
+ * Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo
  * pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco.
  * As duas duplas atravessam a área e se cruzam no meio.
  *
@@ -18,8 +18,8 @@ import { cn } from "./utils";
  * Fica atrás do conteúdo (-z-10): a área precisa de `relative isolate overflow-hidden`. Use atrás de um card de
  * borda (por exemplo, as telas de conta) ou de um hero curto, nunca atrás de texto corrido sem card.
  * Com "menos movimento", os focos ficam parados no ponto de partida.
- * Cores: tokens --degrade-rosa, --degrade-rosa-claro e --degrade-amarelo (amarelo pastel só decorativo; o amarelo
- * de aviso continua só para aviso).
+ * Cores: paleta pastel, tokens --degrade-base, --degrade-rosa, --degrade-rosa-claro e --degrade-amarelo (amarelo
+ * pastel só decorativo; o amarelo de aviso continua só para aviso).
  */
 export type DegradeAnimadoProps = React.ComponentProps<"div">;
 
@@ -34,12 +34,12 @@ type Foco = { tamanho: number; cor: string; opacidade: number; lado: 1 | -1 };
 /* Em cada dupla, o rosa e o amarelo ficam de lados opostos (lado). Na dupla espelhada, os lados também se invertem. */
 const DUPLAS: Foco[][] = [
   [
-    { tamanho: 520, cor: "var(--degrade-rosa)", opacidade: 0.55, lado: -1 },
-    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.6, lado: 1 },
+    { tamanho: 520, cor: "var(--degrade-rosa)", opacidade: 0.8, lado: -1 },
+    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: 1 },
   ],
   [
-    { tamanho: 520, cor: "var(--degrade-rosa-claro)", opacidade: 0.9, lado: 1 },
-    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.6, lado: -1 },
+    { tamanho: 520, cor: "var(--degrade-rosa-claro)", opacidade: 1, lado: 1 },
+    { tamanho: 480, cor: "var(--degrade-amarelo)", opacidade: 0.9, lado: -1 },
   ],
 ];
 
@@ -49,7 +49,7 @@ function DegradeAnimado({ className, ...props }: DegradeAnimadoProps) {
     <div
       aria-hidden="true"
       data-slot="degrade-animado"
-      className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-muted", className)}
+      className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[var(--degrade-base)]", className)}
       {...props}
     >
       {DUPLAS.map((dupla, d) => {

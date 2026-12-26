@@ -9,7 +9,7 @@
     "componentesExportados": 579,
     "templatesEPadroesSoEmDemonstracao": 128,
     "secoesComMarcacaoAMao": 57,
-    "tokens": 211,
+    "tokens": 212,
     "paginas": 42,
     "ancoras": 359,
     "propostas": 98
@@ -8366,7 +8366,7 @@
     {
       "arquivo": "src/app/components/ui/degrade-animado.tsx",
       "nome": "degrade-animado",
-      "quandoUsar": "Degradê animado (tema claro): Fundo cinza claro da página com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.",
+      "quandoUsar": "Degradê animado (tema claro): Fundo rosa bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.",
       "fonteDescricao": "comentário do arquivo",
       "exports": [
         {
@@ -30285,25 +30285,32 @@
     ],
     "semanticas": [
       {
-        "nome": "--degrade-rosa",
-        "claro": "var(--pink-300)",
+        "nome": "--degrade-base",
+        "claro": "var(--brand-rose)",
         "escuro": null,
         "papel": "",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado)"
+        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
       },
       {
-        "nome": "--degrade-rosa-claro",
+        "nome": "--degrade-rosa",
         "claro": "var(--pink-200)",
         "escuro": null,
         "papel": "",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado)"
+        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
+      },
+      {
+        "nome": "--degrade-rosa-claro",
+        "claro": "var(--pink-100)",
+        "escuro": null,
+        "papel": "",
+        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
       },
       {
         "nome": "--degrade-amarelo",
-        "claro": "#F8DCA4",
+        "claro": "#FCE6C6",
         "escuro": null,
-        "papel": "amarelo pastel: o âmbar de aviso (#F0B135) com 55% de branco; nunca para aviso",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado)"
+        "papel": "amarelo pastel (creme): só decorativo; nunca para aviso",
+        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
       },
       {
         "nome": "--background",
