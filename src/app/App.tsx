@@ -357,7 +357,6 @@ const navGroups: { group: string; items: NavItem[] }[] = [
     items: [
       { id: "backgrounds", label: "Backgrounds", icon: Image,
         items: [
-          { id: "degrade-animado",   label: "Degradê animado",    sectionId: "backgrounds" },
           { id: "gradient-anim-bg",  label: "Gradient Animation", sectionId: "backgrounds" },
           { id: "vortex-bg",         label: "Vortex",             sectionId: "backgrounds" },
           { id: "bg-lines-bg",       label: "Background Lines",   sectionId: "backgrounds" },

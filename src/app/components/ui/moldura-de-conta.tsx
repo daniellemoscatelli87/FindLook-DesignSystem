@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn, semViuvasNos } from "./utils";
 import { Logo } from "./logo";
 import { EtiquetaComMarcador } from "./etiqueta";
-import { DegradeAnimado } from "./degrade-animado";
+import { GradienteAnimado } from "./gradiente-animado";
 
 /**
  * MolduraDeConta (telas de conta): mesma API da MolduraDeConta do design system Dani Moscatelli.
@@ -11,7 +11,7 @@ import { DegradeAnimado } from "./degrade-animado";
  * e embaixo um card só de borda (sem sombra sobre o cinza) com a etiqueta opcional ("Área administrativa"), o
  * título (h1, 32 px), uma frase de apoio, o formulário (children: Campo, Alert, Button) e um rodapé opcional,
  * separado por um divisor ("Ainda não tem conta? Cadastre-se").
- * fundo="degrade": o DegradeAnimado atrás do card, e o card fica sem borda.
+ * fundo="gradiente": o GradienteAnimado (escala de cinza) atrás do card, e o card fica sem borda.
  * Alinhamento: logo, etiqueta, título e frase centralizados; campos, botões e alertas alinhados à esquerda, na
  * largura toda do card; rodapé centralizado. Dentro do formulário: "Esqueci minha senha" logo abaixo do campo de
  * senha (Button variant="link" com ícone) e o botão principal no fim, na largura toda, com ícone; o alerta de erro
@@ -37,8 +37,8 @@ export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & 
   lateral?: React.ReactNode;
   /** Só neste DS: o link do produto no logo. */
   comoLink?: React.ElementType;
-  /** Fundo da página: "liso" (padrão) ou "degrade" (o DegradeAnimado atrás do card; o card fica sem borda). */
-  fundo?: "liso" | "degrade";
+  /** Fundo da página: "liso" (padrão) ou "gradiente" (o GradienteAnimado atrás do card; o card fica sem borda). */
+  fundo?: "liso" | "gradiente";
 };
 
 function MolduraDeConta({
@@ -61,10 +61,10 @@ function MolduraDeConta({
   return (
     <main
       data-slot="moldura-de-conta"
-      className={cn("flex w-full flex-col items-center justify-center px-4 py-12", fundo === "degrade" ? "relative isolate overflow-hidden" : "bg-muted", telaCheia && "min-h-svh", className)}
+      className={cn("flex w-full flex-col items-center justify-center px-4 py-12", fundo === "gradiente" ? "relative isolate overflow-hidden" : "bg-muted", telaCheia && "min-h-svh", className)}
       {...props}
     >
-      {fundo === "degrade" && <DegradeAnimado />}
+      {fundo === "gradiente" && <GradienteAnimado />}
       {!lateral && (
         <Link href={inicioHref} aria-label={rotuloInicio} className="mb-8 hidden min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 md:inline-flex">
           {logo ?? <Logo variante="horizontal" superficie="auto" className="h-10" />}
@@ -72,11 +72,11 @@ function MolduraDeConta({
       )}
       <div className={cn(
         "w-full overflow-hidden rounded-xl bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
-        fundo === "degrade" ? "border-0" : "border border-border",
+        fundo === "gradiente" ? "border-0" : "border border-border",
         lateral ? "max-w-4xl md:grid md:grid-cols-[0.9fr_1.1fr]" : "max-w-md",
       )}>
         {lateral && (
-          <div data-slot="moldura-de-conta-lateral" className={cn("hidden bg-[var(--brand-rose)] p-8 md:flex md:flex-col", fundo !== "degrade" && "border-r border-border")}>
+          <div data-slot="moldura-de-conta-lateral" className={cn("hidden bg-[var(--brand-rose)] p-8 md:flex md:flex-col", fundo !== "gradiente" && "border-r border-border")}>
             <Link href={inicioHref} aria-label={rotuloInicio} className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 self-start">
               {logo ?? <Logo variante="horizontal" superficie="auto" className="h-10" />}
             </Link>

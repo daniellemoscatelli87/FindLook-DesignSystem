@@ -25,15 +25,15 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
-    date: "Dec 2026", kind: "New", title: pt("Degradê animado (componente)"),
-    desc: pt("Fundo cinza bem claro com duas duplas de focos de cor em tons pastel, rosa e amarelo pastel, que se cruzam atrás de um card e ficam sempre equilibradas."),
-    detalhes: pt("Aprovado pela dona do produto (26/12/2026) nas propostas da tela de login. Novo ui/degrade-animado.tsx (DegradeAnimado): fundo da página com duas duplas de focos difusos (rosa e amarelo pastel lado a lado, próximos e sem se sobrepor); a segunda dupla é o espelho da primeira em relação ao centro, para as cores nunca se acumularem de um lado só; volta de 20 s; parado com \"menos movimento\". Paleta pastel, a partir da ilustração de referência da dona do produto: tokens novos --degrade-base (brand-rose), --degrade-rosa (pink-200), --degrade-rosa-claro (pink-100) e --degrade-amarelo (#FCE6C6, creme), só decorativos; o âmbar de aviso continua só para aviso. Proposta em propostas/2026-12-26-degrade-animado.md."),
-    page: "backgrounds", anchor: "degrade-animado",
+    date: "Dec 2026", kind: "New", title: pt("Gradiente animado vira componente"),
+    desc: pt("O gradiente animado agora pode ser usado nas telas: focos difusos que andam devagar, em escala de cinza por padrão, com cores personalizáveis."),
+    detalhes: pt("Decisão da dona do produto (26 a 28/12/2026), depois das propostas da tela de login: em vez de um componente novo, o Gradiente animado que já existia como demonstração vira componente (ui/gradiente-animado.tsx, GradienteAnimado), com o movimento que ela aprovou (opção A): até 8 focos difusos em 4 caminhos, cada um com o seu espelho em relação ao centro (regra de equilíbrio), volta de 30 a 48 segundos, leve respiração de escala, parado com \"menos movimento\". Padrão em escala de cinza (6 focos, do branco ao graphite-300, sobre --muted), tokens --gradiente-animado-base e --gradiente-animado-1 a 6, com versão para o tema escuro. Cores personalizáveis pela prop cores (até 8); a demonstração da página usa o componente e a paleta continua escolhível, com \"Voltar ao padrão\". O componente DegradeAnimado e os tokens --degrade-* das propostas anteriores saíram antes de serem publicados. Proposta em propostas/2026-12-26-gradiente-animado.md."),
+    page: "backgrounds", anchor: "gradient-anim-bg",
   },
   {
     date: "Dec 2026", kind: "Updated", title: pt("Moldura de conta: logo dentro do card no celular"),
-    desc: pt("No celular, o logo vai para dentro do card, no alto. Nova opção para mostrar o degradê animado atrás do card."),
-    detalhes: pt("Pedido da dona do produto (26/12/2026): ela não gostou do logo fora do card no celular. Abaixo de 768 px, o logo fica centralizado no alto, dentro do card; do 768 px em diante continua centralizado acima do card (ou dentro da coluna da marca, com lateral). Nova prop fundo=\"degrade\": DegradeAnimado atrás do card, e o card fica sem borda."),
+    desc: pt("No celular, o logo vai para dentro do card, no alto. Nova opção para mostrar o gradiente animado atrás do card."),
+    detalhes: pt("Pedido da dona do produto (26/12/2026): ela não gostou do logo fora do card no celular. Abaixo de 768 px, o logo fica centralizado no alto, dentro do card; do 768 px em diante continua centralizado acima do card (ou dentro da coluna da marca, com lateral). Nova prop fundo=\"gradiente\": GradienteAnimado (escala de cinza) atrás do card, e o card fica sem borda."),
     page: "site", anchor: "site-conta",
   },
   {

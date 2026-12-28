@@ -9,9 +9,9 @@
     "componentesExportados": 579,
     "templatesEPadroesSoEmDemonstracao": 128,
     "secoesComMarcacaoAMao": 57,
-    "tokens": 212,
+    "tokens": 215,
     "paginas": 42,
-    "ancoras": 359,
+    "ancoras": 358,
     "propostas": 98
   },
   "componentes": [
@@ -1174,7 +1174,7 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -2518,22 +2518,10 @@
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
-          "ancora": "degrade-animado",
-          "titulo": "Degradê animado",
-          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Button"
-          ]
-        },
-        {
-          "pagina": "backgrounds",
-          "paginaRotulo": "Fundos",
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2545,7 +2533,7 @@
           "ancora": "canvas-reveal-bg",
           "titulo": null,
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1653,
+          "linha": 1625,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -2557,7 +2545,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1668,
+          "linha": 1640,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -4232,10 +4220,10 @@
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
-          "ancora": "degrade-animado",
-          "titulo": "Degradê animado",
+          "ancora": "gradient-anim-bg",
+          "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Campo"
@@ -8364,29 +8352,6 @@
       ]
     },
     {
-      "arquivo": "src/app/components/ui/degrade-animado.tsx",
-      "nome": "degrade-animado",
-      "quandoUsar": "Degradê animado (tema claro): Fundo cinza bem claro com duas duplas de focos de cor difusos. Cada dupla tem um foco rosa e um amarelo pastel lado a lado, próximos e sem se sobrepor, que andam juntos e se aproximam e se afastam um pouco. As duas duplas atravessam a área e se cruzam no meio.",
-      "fonteDescricao": "comentário do arquivo",
-      "exports": [
-        {
-          "nome": "DegradeAnimado",
-          "tipo": "componente",
-          "linha": 46,
-          "descricao": "",
-          "props": [
-            "className"
-          ],
-          "reexportaDe": null
-        }
-      ],
-      "tipos": [
-        "DegradeAnimadoProps"
-      ],
-      "variantes": {},
-      "ondeVer": []
-    },
-    {
       "arquivo": "src/app/components/ui/dialog.tsx",
       "nome": "dialog",
       "quandoUsar": "Janela modal para tarefas que pedem foco.",
@@ -8747,7 +8712,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1668,
+          "linha": 1640,
           "uso": "dentro de outro exemplo",
           "exports": [
             "doodleTextureFiles",
@@ -12646,6 +12611,43 @@
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeSemanal"
+          ]
+        }
+      ]
+    },
+    {
+      "arquivo": "src/app/components/ui/gradiente-animado.tsx",
+      "nome": "gradiente-animado",
+      "quandoUsar": "Gradiente animado: Fundo com focos de cor difusos que andam devagar, cada um no seu ritmo, e se misturam como luz e sombra. O padrão é a escala de cinza: seis focos do branco ao cinza médio sobre o cinza bem claro da página (no tema escuro, tons de grafite sobre o fundo escuro).",
+      "fonteDescricao": "comentário do arquivo",
+      "exports": [
+        {
+          "nome": "GradienteAnimado",
+          "tipo": "componente",
+          "linha": 57,
+          "descricao": "",
+          "props": [
+            "cores",
+            "className"
+          ],
+          "reexportaDe": null
+        }
+      ],
+      "tipos": [
+        "GradienteAnimadoProps"
+      ],
+      "variantes": {},
+      "ondeVer": [
+        {
+          "pagina": "backgrounds",
+          "paginaRotulo": "Fundos",
+          "ancora": "gradient-anim-bg",
+          "titulo": "Gradiente animado",
+          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
+          "linha": 1619,
+          "uso": "dentro de outro exemplo",
+          "exports": [
+            "GradienteAnimado"
           ]
         }
       ]
@@ -17141,10 +17143,10 @@
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
-          "ancora": "degrade-animado",
-          "titulo": "Degradê animado",
+          "ancora": "gradient-anim-bg",
+          "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "MolduraDeConta"
@@ -20722,7 +20724,7 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -20734,7 +20736,7 @@
           "ancora": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1658,
+          "linha": 1630,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -20746,7 +20748,7 @@
           "ancora": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1663,
+          "linha": 1635,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -20758,7 +20760,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1668,
+          "linha": 1640,
           "uso": "dentro de outro exemplo",
           "exports": [
             "SegmentedControl"
@@ -24053,22 +24055,10 @@
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
-          "ancora": "degrade-animado",
-          "titulo": "Degradê animado",
-          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643,
-          "uso": "dentro de outro exemplo",
-          "exports": [
-            "Dica"
-          ]
-        },
-        {
-          "pagina": "backgrounds",
-          "paginaRotulo": "Fundos",
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648,
+          "linha": 1619,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -24080,7 +24070,7 @@
           "ancora": "backgrounds-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1818,
+          "linha": 1790,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -25469,7 +25459,7 @@
       "nome": "GradientControls",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 161,
+      "linha": 139,
       "descricao": "Inline control panel — lives inside the card, outside the preview",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25480,11 +25470,12 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648
+          "linha": 1619
         }
       ],
       "usaComponentes": [
         "Badge",
+        "Button",
         "Dica"
       ],
       "elementosFeitosAMao": 1
@@ -25493,7 +25484,7 @@
       "nome": "GradientAnimCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 207,
+      "linha": 192,
       "descricao": "Dedicated card for Gradient Animation — combines preview + controls + docs",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25504,13 +25495,14 @@
           "ancora": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648
+          "linha": 1619
         }
       ],
       "usaComponentes": [
         "Badge",
         "Button",
         "Dica",
+        "GradienteAnimado",
         "SegmentedControl"
       ],
       "elementosFeitosAMao": 3
@@ -25519,7 +25511,7 @@
       "nome": "CanvasRevealCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 501,
+      "linha": 486,
       "descricao": "Cards com revelação em canvas (usado na página Cards › Animação).",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25533,7 +25525,7 @@
       "nome": "BigBangCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1111,
+      "linha": 1096,
       "descricao": "BIG BANG CARD — previews with controls",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25544,7 +25536,7 @@
           "ancora": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1658
+          "linha": 1630
         }
       ],
       "usaComponentes": [
@@ -25556,7 +25548,7 @@
       "nome": "BgLinesCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1178,
+      "linha": 1163,
       "descricao": "BG LINES CARD — previews with controls",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25567,7 +25559,7 @@
           "ancora": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1663
+          "linha": 1635
         }
       ],
       "usaComponentes": [
@@ -25579,7 +25571,7 @@
       "nome": "EffectCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1391,
+      "linha": 1376,
       "descricao": "",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25593,7 +25585,7 @@
       "nome": "DoodleTextureCard",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1534,
+      "linha": 1510,
       "descricao": "DOODLE TEXTURE — textura de ícones de traço",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
@@ -25604,7 +25596,7 @@
           "ancora": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1668
+          "linha": 1640
         }
       ],
       "usaComponentes": [
@@ -25615,21 +25607,21 @@
       "elementosFeitosAMao": 7
     },
     {
-      "nome": "SecaoDegradeAnimado",
+      "nome": "SecaoGradienteAnimadoUso",
       "tipo": "demonstração de conceito",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1833,
-      "descricao": "Degradê animado: o componente DegradeAnimado (ui/degrade-animado.tsx) e o uso nas telas de conta.",
+      "linha": 1805,
+      "descricao": "Gradiente animado: regras, uso nas telas de conta, código e tokens.",
       "pagina": "backgrounds",
       "paginaRotulo": "Fundos",
       "onde": [
         {
           "pagina": "backgrounds",
           "paginaRotulo": "Fundos",
-          "ancora": "degrade-animado",
-          "titulo": "Degradê animado",
+          "ancora": "gradient-anim-bg",
+          "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643
+          "linha": 1619
         }
       ],
       "usaComponentes": [
@@ -27713,7 +27705,9 @@
       "pagina": "header-global",
       "paginaRotulo": "Header global",
       "onde": [],
-      "usaComponentes": [],
+      "usaComponentes": [
+        "GradienteAnimado"
+      ],
       "elementosFeitosAMao": 4
     },
     {
@@ -27725,7 +27719,9 @@
       "pagina": "header-global",
       "paginaRotulo": "Header global",
       "onde": [],
-      "usaComponentes": [],
+      "usaComponentes": [
+        "GradienteAnimado"
+      ],
       "elementosFeitosAMao": 39
     },
     {
@@ -28933,7 +28929,7 @@
       "ancora": "section-backgrounds",
       "titulo": "Guia de composição",
       "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-      "linha": 1684,
+      "linha": 1656,
       "elementosFeitosAMao": 8,
       "usaComponentes": []
     },
@@ -30285,32 +30281,53 @@
     ],
     "semanticas": [
       {
-        "nome": "--degrade-base",
+        "nome": "--gradiente-animado-base",
         "claro": "var(--muted)",
-        "escuro": null,
+        "escuro": "var(--background)",
         "papel": "",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
       },
       {
-        "nome": "--degrade-rosa",
-        "claro": "var(--pink-200)",
-        "escuro": null,
+        "nome": "--gradiente-animado-1",
+        "claro": "color-mix(in srgb, var(--graphite-300) 40%, transparent)",
+        "escuro": "color-mix(in srgb, var(--graphite-600) 40%, transparent)",
         "papel": "",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
       },
       {
-        "nome": "--degrade-rosa-claro",
-        "claro": "var(--pink-100)",
-        "escuro": null,
+        "nome": "--gradiente-animado-2",
+        "claro": "#FFFFFF",
+        "escuro": "var(--graphite-900)",
         "papel": "",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
       },
       {
-        "nome": "--degrade-amarelo",
-        "claro": "#FCE6C6",
-        "escuro": null,
-        "papel": "amarelo pastel (creme): só decorativo; nunca para aviso",
-        "grupoCss": "Degradê animado (só decorativo, componente DegradeAnimado): paleta pastel"
+        "nome": "--gradiente-animado-3",
+        "claro": "color-mix(in srgb, var(--graphite-200) 65%, transparent)",
+        "escuro": "color-mix(in srgb, var(--graphite-700) 65%, transparent)",
+        "papel": "",
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
+      },
+      {
+        "nome": "--gradiente-animado-4",
+        "claro": "var(--graphite-100)",
+        "escuro": "var(--graphite-800)",
+        "papel": "",
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
+      },
+      {
+        "nome": "--gradiente-animado-5",
+        "claro": "color-mix(in srgb, #FFFFFF 90%, transparent)",
+        "escuro": "color-mix(in srgb, var(--graphite-900) 90%, transparent)",
+        "papel": "",
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
+      },
+      {
+        "nome": "--gradiente-animado-6",
+        "claro": "color-mix(in srgb, var(--graphite-300) 35%, transparent)",
+        "escuro": "color-mix(in srgb, var(--graphite-600) 35%, transparent)",
+        "papel": "",
+        "grupoCss": "Gradiente animado (componente GradienteAnimado): escala de cinza padrão; só decorativo"
       },
       {
         "nome": "--background",
@@ -31902,8 +31919,8 @@
       "componente": null
     },
     {
-      "arquivo": "propostas/2026-12-26-degrade-animado.md",
-      "titulo": "Degradê animado (26/12/2026)",
+      "arquivo": "propostas/2026-12-26-gradiente-animado.md",
+      "titulo": "Gradiente animado vira componente (26 a 28/12/2026)",
       "status": "sem status",
       "componente": null
     }
@@ -32499,53 +32516,47 @@
       "grupo": "Fundos",
       "ancoras": [
         {
-          "id": "degrade-animado",
-          "titulo": "Degradê animado",
-          "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1643
-        },
-        {
           "id": "gradient-anim-bg",
           "titulo": "Gradiente animado",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1648
+          "linha": 1619
         },
         {
           "id": "canvas-reveal-bg",
           "titulo": null,
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1653
+          "linha": 1625
         },
         {
           "id": "vortex-bg",
           "titulo": "Vórtice",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1658
+          "linha": 1630
         },
         {
           "id": "bg-lines-bg",
           "titulo": "Linhas de fundo",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1663
+          "linha": 1635
         },
         {
           "id": "doodle-bg",
           "titulo": "Textura doodle",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1668
+          "linha": 1640
         },
         {
           "id": "section-backgrounds",
           "titulo": "Guia de composição",
           "tituloEn": "Composition guide",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1684
+          "linha": 1656
         },
         {
           "id": "backgrounds-tokens",
           "titulo": "Tokens",
           "arquivo": "src/app/components/showcase/BackgroundsShowcase.tsx",
-          "linha": 1818
+          "linha": 1790
         }
       ]
     },
