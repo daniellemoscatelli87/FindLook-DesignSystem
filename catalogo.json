@@ -12,7 +12,7 @@
     "tokens": 215,
     "paginas": 42,
     "ancoras": 358,
-    "propostas": 98
+    "propostas": 99
   },
   "componentes": [
     {
@@ -1186,7 +1186,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Badge"
@@ -2029,7 +2029,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2041,7 +2041,7 @@
           "ancora": "card-orientacao",
           "titulo": "Vertical e horizontal",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1424,
+          "linha": 1435,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2053,7 +2053,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "direto",
           "exports": [
             "Button"
@@ -2725,7 +2725,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1290,
+          "linha": 1301,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Button"
@@ -5151,7 +5151,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1269,
+          "linha": 1280,
           "uso": "direto",
           "exports": [
             "Card"
@@ -5163,7 +5163,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1290,
+          "linha": 1301,
           "uso": "direto",
           "exports": [
             "Card"
@@ -5175,7 +5175,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1304,
+          "linha": 1315,
           "uso": "direto",
           "exports": [
             "Card"
@@ -5187,7 +5187,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1717,
+          "linha": 1728,
           "uso": "direto",
           "exports": [
             "Card"
@@ -5199,7 +5199,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1731,
+          "linha": 1742,
           "uso": "direto",
           "exports": [
             "Card"
@@ -5358,7 +5358,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "Card",
@@ -5374,7 +5374,7 @@
           "ancora": "card-orientacao",
           "titulo": "Vertical e horizontal",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1424,
+          "linha": 1435,
           "uso": "direto",
           "exports": [
             "Card",
@@ -5391,7 +5391,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "direto",
           "exports": [
             "Card",
@@ -5409,7 +5409,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1627,
+          "linha": 1638,
           "uso": "direto",
           "exports": [
             "Card"
@@ -9326,7 +9326,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "EsqueletoDoCard"
@@ -10273,7 +10273,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1627,
+          "linha": 1638,
           "uso": "direto",
           "exports": [
             "GlassCard"
@@ -10708,7 +10708,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1269,
+          "linha": 1280,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -10721,7 +10721,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1304,
+          "linha": 1315,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -10733,7 +10733,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -10746,7 +10746,7 @@
           "ancora": "card-orientacao",
           "titulo": "Vertical e horizontal",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1424,
+          "linha": 1435,
           "uso": "direto",
           "exports": [
             "GradeDeCards",
@@ -10759,7 +10759,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "direto",
           "exports": [
             "LIMITE_DE_DIFERENCA",
@@ -10772,7 +10772,7 @@
           "ancora": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1627,
+          "linha": 1638,
           "uso": "direto",
           "exports": [
             "GradeDeCards"
@@ -11411,7 +11411,7 @@
           "ancora": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1717,
+          "linha": 1728,
           "uso": "dentro de outro exemplo",
           "exports": [
             "GradeDeCards"
@@ -15393,7 +15393,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Label"
@@ -18339,7 +18339,7 @@
           "ancora": "faixa-beneficios",
           "titulo": "Faixa de benefícios",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329,
+          "linha": 1340,
           "uso": "direto",
           "exports": [
             "FaixaDeBeneficios"
@@ -18423,7 +18423,7 @@
           "ancora": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1304,
+          "linha": 1315,
           "uso": "direto",
           "exports": [
             "CardDoPainel",
@@ -18653,7 +18653,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1290,
+          "linha": 1301,
           "uso": "dentro de outro exemplo",
           "exports": [
             "CarrosselDeDicas",
@@ -19260,7 +19260,7 @@
           "ancora": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1269,
+          "linha": 1280,
           "uso": "direto",
           "exports": [
             "CardDePlano"
@@ -19821,7 +19821,7 @@
         {
           "nome": "ProductCard",
           "tipo": "componente",
-          "linha": 76,
+          "linha": 86,
           "descricao": "",
           "props": [
             "nome",
@@ -19830,6 +19830,8 @@
             "preco",
             "precoAntigo",
             "novo",
+            "destaque",
+            "descricao",
             "imagem",
             "icone",
             "favorito",
@@ -21014,7 +21016,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "Select"
@@ -21484,7 +21486,7 @@
           "ancora": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355,
+          "linha": 1366,
           "uso": "direto",
           "exports": [
             "BrilhoDeSelecionado",
@@ -21497,7 +21499,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "direto",
           "exports": [
             "shinePresets",
@@ -22513,7 +22515,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Switch"
@@ -24154,7 +24156,7 @@
           "ancora": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1731,
+          "linha": 1742,
           "uso": "dentro de outro exemplo",
           "exports": [
             "Dica"
@@ -24737,7 +24739,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461,
+          "linha": 1472,
           "uso": "dentro de outro exemplo",
           "exports": [
             "cn"
@@ -26722,7 +26724,7 @@
           "ancora": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1290
+          "linha": 1301
         }
       ],
       "usaComponentes": [
@@ -26771,7 +26773,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461
+          "linha": 1472
         }
       ],
       "usaComponentes": [
@@ -26805,7 +26807,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461
+          "linha": 1472
         }
       ],
       "usaComponentes": [
@@ -26833,7 +26835,7 @@
           "ancora": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461
+          "linha": 1472
         }
       ],
       "usaComponentes": [
@@ -31127,7 +31129,7 @@
         "titulo": "O que evitar",
         "resumo": "Card: o que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1627
+        "linha": 1638
       },
       {
         "ancora": "alerts",
@@ -31302,7 +31304,7 @@
         "ancora": "card-evitar",
         "titulo": "O que evitar",
         "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-        "linha": 1625
+        "linha": 1636
       },
       {
         "pagina": "sidepanel",
@@ -31921,6 +31923,12 @@
     {
       "arquivo": "propostas/2026-12-26-gradiente-animado.md",
       "titulo": "Gradiente animado vira componente (26 a 28/12/2026)",
+      "status": "sem status",
+      "componente": null
+    },
+    {
+      "arquivo": "propostas/2026-12-28-card-de-peca-sugerida.md",
+      "titulo": "Card de peça: peça sugerida (28/12/2026)",
       "status": "sem status",
       "componente": null
     }
@@ -33000,82 +33008,82 @@
           "id": "card-plano",
           "titulo": "Card de plano",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1269
+          "linha": 1280
         },
         {
           "id": "card-dica",
           "titulo": "Card de dica",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1290
+          "linha": 1301
         },
         {
           "id": "card-mostrar-mais",
           "titulo": "Card com Mostrar mais",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1304
+          "linha": 1315
         },
         {
           "id": "faixa-beneficios",
           "titulo": "Faixa de benefícios",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1329
+          "linha": 1340
         },
         {
           "id": "card-parte-estados",
           "titulo": "Estados",
           "tituloEn": "States",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1353
+          "linha": 1364
         },
         {
           "id": "card-states",
           "titulo": "Estados",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1355
+          "linha": 1366
         },
         {
           "id": "card-parte-comportamentos",
           "titulo": "Comportamentos",
           "tituloEn": "Behaviours",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1422
+          "linha": 1433
         },
         {
           "id": "card-orientacao",
           "titulo": "Vertical e horizontal",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1424
+          "linha": 1435
         },
         {
           "id": "card-mesma-altura",
           "titulo": "Mesma altura ou um por linha",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1461
+          "linha": 1472
         },
         {
           "id": "card-evitar",
           "titulo": "O que evitar",
           "tituloEn": "What to avoid",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1625
+          "linha": 1636
         },
         {
           "id": "card-guidelines",
           "titulo": "O que evitar",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1627
+          "linha": 1638
         },
         {
           "id": "card-accessibility",
           "titulo": "Acessibilidade do card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1717
+          "linha": 1728
         },
         {
           "id": "card-tokens",
           "titulo": "Tokens de card",
           "arquivo": "src/app/components/showcase/CardShowcase.tsx",
-          "linha": 1731
+          "linha": 1742
         },
         {
           "id": "card-acao",

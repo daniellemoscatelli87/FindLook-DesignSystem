@@ -32,6 +32,11 @@ import { useOrientacaoDoCard } from "./grade-de-cards";
  * exemplo, pelos tamanhos) e estoque.legenda troca "Atualizado há …" (por exemplo, "Publicada há 3 dias"); cta.icone troca
  * o chevron; selecao mostra o botão "Marcar" (alternância com aria-pressed e check), para juntar várias peças numa
  * mensagem só (BarraDeSelecao). Com poucasAte={0} a tag de escassez não aparece.
+ * Peça sugerida (uma lista de peças parecidas com um pedido): `destaque` põe uma etiqueta curta sobre a imagem, no lugar
+ * da "Novo" (por exemplo, "A mais parecida"); na horizontal (imagem estreita), ela vai para o alto do conteúdo, acima do
+ * nome, como a tag de escassez; `descricao` mostra, abaixo da loja, uma frase curta que explica a peça (por
+ * que ela foi sugerida), em até 3 linhas; `cta={null}` tira a linha da ação, para quando não há o que fazer com a peça
+ * (a loja não tem como receber mensagem, por exemplo). Sem ação, o card não ganha divisor.
  */
 export type ProductStock = {
   quantidade: number;
@@ -54,13 +59,18 @@ export type ProductCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   precoAntigo?: number | string;
   /** Peça recém-cadastrada: etiqueta "Novo" sobre a imagem (EtiquetaComMarcador pequena), canto inferior esquerdo. */
   novo?: boolean;
+  /** Etiqueta curta de destaque sobre a imagem, no lugar da "Novo" (por exemplo, "A mais parecida"); na horizontal, acima do nome. */
+  destaque?: string;
+  /** Frase curta abaixo da loja que explica a peça (por exemplo, por que ela foi sugerida). Até 3 linhas. */
+  descricao?: React.ReactNode;
   /** Imagem da peça; sem ela, um ícone de moda ocupa a área. */
   imagem?: { src: string; alt: string };
   icone?: NomeIconeModa;
   favorito?: boolean;
   onFavoritar?: (favorito: boolean) => void;
   estoque: ProductStock;
-  cta?: { label?: string; href?: string; onClick?: () => void; /** Troca o chevron (por exemplo, o ícone de conversa). */ icone?: React.ReactNode };
+  /** Ação principal. `null` tira a linha da ação (sem divisor). */
+  cta?: { label?: string; href?: string; onClick?: () => void; /** Troca o chevron (por exemplo, o ícone de conversa). */ icone?: React.ReactNode } | null;
   /** Mostra o coração de favorito. Padrão: true. */
   mostrarFavorito?: boolean;
   /** Botão "Marcar" (alternância), para escolher várias peças. */
@@ -74,7 +84,7 @@ const formatarPreco = (v: number | string) =>
   typeof v === "number" ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : v;
 
 export function ProductCard({
-  nome, loja, estilo, preco, precoAntigo, novo = false, imagem, icone = "camiseta", favorito = false, onFavoritar, estoque, cta, mostrarFavorito = true, selecao, compacto = false, orientation: orientacaoFixa, className, ...props
+  nome, loja, estilo, preco, precoAntigo, novo = false, destaque, descricao, imagem, icone = "camiseta", favorito = false, onFavoritar, estoque, cta, mostrarFavorito = true, selecao, compacto = false, orientation: orientacaoFixa, className, ...props
 }: ProductCardProps) {
   const [fav, setFav] = React.useState(favorito);
   React.useEffect(() => setFav(favorito), [favorito]);
@@ -118,7 +128,7 @@ export function ProductCard({
             <IconeModa nome={icone} size={compacto ? 48 : horizontal ? 64 : 88} strokeWidth={1.5} className="text-[var(--primary-text,var(--primary))] opacity-80" titulo={nome} />
           )}
           {!horizontal && tagEstoque && <span className="absolute left-3 top-3">{tagEstoque}</span>}
-          {novo && <span className="absolute bottom-3 left-3"><EtiquetaComMarcador tamanho="pequena">Novo</EtiquetaComMarcador></span>}
+          {((destaque && !horizontal) || novo) && <span className="absolute bottom-3 left-3"><EtiquetaComMarcador tamanho="pequena">{destaque && !horizontal ? destaque : "Novo"}</EtiquetaComMarcador></span>}
         </div>
         {mostrarFavorito && <button
           type="button"
@@ -140,10 +150,12 @@ export function ProductCard({
         <div className={cn("flex min-w-0 flex-col", !horizontal && "flex-1", compacto || horizontal ? "gap-2" : "gap-3", esgotado && "grayscale")}>
           <div>
             {horizontal && tagEstoque && <div className="mb-2">{tagEstoque}</div>}
+            {horizontal && destaque && <div className="mb-2"><EtiquetaComMarcador tamanho="pequena">{destaque}</EtiquetaComMarcador></div>}
             {/* Nome em até duas linhas (regra dos títulos nos cards); o que passar termina em reticências. O nome inteiro
                 continua no texto (leitores de tela) e no title (quem usa o mouse). */}
             <h3 title={nome} className={cn("line-clamp-2 font-semibold tracking-[-0.01em] text-foreground [overflow-wrap:anywhere]", compacto || horizontal ? "text-body" : "text-subtitle")} style={{ fontFamily: "var(--font-sans)" }}>{nome}</h3>
             <p className="mt-1 truncate text-body-sm text-muted-foreground">{loja}{estilo ? ` · ${estilo}` : ""}</p>
+            {descricao && <p data-slot="product-card-descricao" className="mt-2 line-clamp-3 text-body-sm text-foreground">{descricao}</p>}
           </div>
           <div>
             {precoAntigo !== undefined && (
@@ -166,7 +178,7 @@ export function ProductCard({
         </div>
         {/* Linha da ação (regra da ação nos cards): divisor e os botões à direita; no celular, na largura toda.
             "Marcar" (secundária) vem antes de "Ver peça" (principal), que fica na ponta direita (e em cima, no celular). */}
-        <AcoesDoCard className={horizontal ? "mt-auto pt-3" : undefined}>
+        {cta !== null && <AcoesDoCard className={horizontal ? "mt-auto pt-3" : undefined}>
           {selecao && !esgotado && (
             <button
               type="button"
@@ -189,7 +201,7 @@ export function ProductCard({
               {esgotado && <Bell aria-hidden />}{!esgotado && cta?.icone}{ctaLabel}{!esgotado && !cta?.icone && <ChevronRight aria-hidden />}
             </Cta>
           </Button>
-        </AcoesDoCard>
+        </AcoesDoCard>}
       </div>
     </article>
   );

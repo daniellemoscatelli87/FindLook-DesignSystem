@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 186 arquivos de componentes em `src/app/components/ui/` com 579 componentes exportados · 128 templates e padrões ainda só em demonstração · 57 seções com marcação feita à mão · 215 tokens · 42 páginas e 358 âncoras no site (https://designsystem.findlook.com.br) · 98 propostas de componente.
+**Resumo:** 186 arquivos de componentes em `src/app/components/ui/` com 579 componentes exportados · 128 templates e padrões ainda só em demonstração · 57 seções com marcação feita à mão · 215 tokens · 42 páginas e 358 âncoras no site (https://designsystem.findlook.com.br) · 99 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -1460,7 +1460,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/product-card.tsx](src/app/components/ui/product-card.tsx)
 - **Quando usar:** ProductCard (card de peça): Card de uma peça na busca, nos favoritos ou na vitrine da loja. Segue a anatomia do Card do sistema: superfície `--card`, borda `--border`, raio `--radius`, sombra `--shadow-sm`; imagem em superfície de apoio (`--surface-tint`); ação principal com o Button padrão; favorito como botão de alternância com estado acessível (aria-pressed); estoque sempre com ícone + texto, nunca só cor.
 - **Componentes:**
-  - `ProductCard` (props: `nome`, `loja`, `estilo`, `preco`, `precoAntigo`, `novo`, `imagem`, `icone`, `favorito`, `onFavoritar`, `estoque`, `cta`, `mostrarFavorito`, `selecao`, `compacto`, `orientation`, `className`)
+  - `ProductCard` (props: `nome`, `loja`, `estilo`, `preco`, `precoAntigo`, `novo`, `destaque`, `descricao`, `imagem`, `icone`, `favorito`, `onFavoritar`, `estoque`, `cta`, `mostrarFavorito`, `selecao`, `compacto`, `orientation`, `className`)
 - **Onde ver:** Cards › Card de peça (`cards#card-produto`) · Padrões do produto › Vitrine da loja (`produto#produto-vitrine`)
 
 ### progress
@@ -2450,7 +2450,7 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Hierarquia de ações: principal, secundária e terciária** — Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · [src/app/components/showcase/UsabilityShowcase.tsx:284](src/app/components/showcase/UsabilityShowcase.tsx#L284)
 - **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:592](src/app/components/showcase/CardShowcase.tsx#L592)
 - **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:837](src/app/components/showcase/CardShowcase.tsx#L837)
-- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1627](src/app/components/showcase/CardShowcase.tsx#L1627)
+- **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1638](src/app/components/showcase/CardShowcase.tsx#L1638)
 - **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:320](src/app/components/showcase/FeedbackShowcase.tsx#L320)
 - **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:518](src/app/components/showcase/FeedbackShowcase.tsx#L518)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:141](src/app/components/showcase/GridShowcase.tsx#L141)
@@ -2584,6 +2584,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Sobreposição (Janelas e folhas)](propostas/2026-12-12-sobreposicao.md) | `Sobreposicao e partes em src/app/components/ui/sobreposicao.tsx` | em revisão |
 | [Ícone ilustrado e linha de dado com ícone (13/12/2026)](propostas/2026-12-13-icone-ilustrado.md) | — | sem status |
 | [Gradiente animado vira componente (26 a 28/12/2026)](propostas/2026-12-26-gradiente-animado.md) | — | sem status |
+| [Card de peça: peça sugerida (28/12/2026)](propostas/2026-12-28-card-de-peca-sugerida.md) | — | sem status |
 
 ## 6. Páginas e âncoras do site
 

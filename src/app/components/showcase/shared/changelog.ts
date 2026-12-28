@@ -25,6 +25,12 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "Updated", title: pt("Card de peça: peça sugerida"),
+    desc: pt("O card de peça ganhou uma etiqueta de destaque, uma frase que explica a peça e a opção de ficar sem botão, para listas de peças sugeridas."),
+    detalhes: pt("ProductCard (ui/product-card.tsx): props destaque (etiqueta curta sobre a imagem, no lugar da \"Novo\"), descricao (frase abaixo da loja, até 3 linhas) e cta={null} (sem a linha da ação e sem divisor). Nada muda em quem já usa o card. Documentação em Cards › Card de peça › Peça sugerida e nas regras da tabela. Proposta em propostas/2026-12-28-card-de-peca-sugerida.md."),
+    page: "cards", anchor: "card-produto", icone: "produto",
+  },
+  {
     date: "Dec 2026", kind: "New", title: pt("Gradiente animado vira componente"),
     desc: pt("O gradiente animado agora pode ser usado nas telas: focos difusos que andam devagar, em escala de cinza por padrão, com cores personalizáveis."),
     detalhes: pt("Decisão da dona do produto (26 a 28/12/2026), depois das propostas da tela de login: em vez de um componente novo, o Gradiente animado que já existia como demonstração vira componente (ui/gradiente-animado.tsx, GradienteAnimado), com o movimento que ela aprovou (opção A): até 8 focos difusos em 4 caminhos, cada um com o seu espelho em relação ao centro (regra de equilíbrio), volta de 30 a 48 segundos, leve respiração de escala, parado com \"menos movimento\". Padrão em escala de cinza (6 focos, do branco ao graphite-300, sobre --muted), tokens --gradiente-animado-base e --gradiente-animado-1 a 6, com versão para o tema escuro. Cores personalizáveis pela prop cores (até 8); a demonstração da página usa o componente e a paleta continua escolhível, com \"Voltar ao padrão\". O componente DegradeAnimado e os tokens --degrade-* das propostas anteriores saíram antes de serem publicados. Proposta em propostas/2026-12-26-gradiente-animado.md."),
