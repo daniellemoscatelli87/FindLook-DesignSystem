@@ -25,6 +25,18 @@ const pt = (text: string): Bi => ({ en: text, pt: text });
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "Dec 2026", kind: "New", title: pt("Gradiente animado vira componente"),
+    desc: pt("O gradiente animado agora pode ser usado nas telas: focos difusos que andam devagar, em escala de cinza por padrão, com cores personalizáveis."),
+    detalhes: pt("Decisão da dona do produto (26 a 28/12/2026), depois das propostas da tela de login: em vez de um componente novo, o Gradiente animado que já existia como demonstração vira componente (ui/gradiente-animado.tsx, GradienteAnimado), com o movimento que ela aprovou (opção A): até 8 focos difusos em 4 caminhos, cada um com o seu espelho em relação ao centro (regra de equilíbrio), volta de 30 a 48 segundos, leve respiração de escala, parado com \"menos movimento\". Padrão em escala de cinza (6 focos, do branco ao graphite-300, sobre --muted), tokens --gradiente-animado-base e --gradiente-animado-1 a 6, com versão para o tema escuro. Cores personalizáveis pela prop cores (até 8); a demonstração da página usa o componente e a paleta continua escolhível, com \"Voltar ao padrão\". O componente DegradeAnimado e os tokens --degrade-* das propostas anteriores saíram antes de serem publicados. Proposta em propostas/2026-12-26-gradiente-animado.md."),
+    page: "backgrounds", anchor: "gradient-anim-bg",
+  },
+  {
+    date: "Dec 2026", kind: "Updated", title: pt("Moldura de conta: logo dentro do card no celular"),
+    desc: pt("No celular, o logo vai para dentro do card, no alto. Nova opção para mostrar o gradiente animado atrás do card."),
+    detalhes: pt("Pedido da dona do produto (26/12/2026): ela não gostou do logo fora do card no celular. Abaixo de 768 px, o logo fica centralizado no alto, dentro do card; do 768 px em diante continua centralizado acima do card (ou dentro da coluna da marca, com lateral). Nova prop fundo=\"gradiente\": GradienteAnimado (escala de cinza) atrás do card, e o card fica sem borda."),
+    page: "site", anchor: "site-conta",
+  },
+  {
     date: "Dec 2026", kind: "Updated", title: pt("Campo: um campo com uma ação, o botão ao lado"),
     desc: pt("Um campo só com uma ação (e-mail e Enviar) ganha o botão ao lado do campo. No celular, o botão desce para baixo dele e ocupa a largura toda."),
     detalhes: pt("Regras da dona do produto (25/12/2026, imagem com as regras principais da pergunta \"Formulário: uma ação\"): área estreita, duas ações lado a lado sempre com a mesma largura (já era a regra do AcoesDoCard); formulários de uma coluna e largos, botões juntos à direita; um campo com uma ação, o botão ao lado do campo, o campo mais curto, os dois à esquerda; no celular, o botão embaixo do campo, na largura toda. Nova prop acao no Campo: lado a lado a partir de 448 px de largura da área do campo (o campo até 384 px); abaixo disso, o botão embaixo do campo, na largura toda. O exemplo \"Formulário: uma ação\" virou \"Um campo com uma ação\"."),
